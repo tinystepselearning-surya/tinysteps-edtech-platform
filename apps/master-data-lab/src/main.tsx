@@ -42,7 +42,6 @@ function Lab(){
  }
  function openSelectedPractice(questionIds:string[]){requestPractice({questionIds:questionIds.slice()});}
  function openChapterPractice(id:string){requestPractice({id});}
- useEffect(()=>{if(!practiceActive&&!timedActive)return;const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[practiceActive,timedActive]);
  const [lessonRequest,setLessonRequest]=useState<{id:string;sequence:number}>();
  function openLesson(id:string){setLessonRequest(prev=>({id,sequence:(prev?.sequence||0)+1}));navigate('learn');}
  function navigate(v:View){const r=routeFor(v);if(window.location.pathname!==r.path)window.history.pushState(null,'',r.path);setView(v);window.scrollTo(0,0);}
