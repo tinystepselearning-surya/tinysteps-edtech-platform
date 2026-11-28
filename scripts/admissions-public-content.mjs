@@ -37,5 +37,5 @@ const extra={
 export function guide(slug){return Object.hasOwn(extra,slug)?structuredClone(extra[slug]):pathwayGuide(slug);}
 export function programmeSource(slug){return slug==='jee'?sources.jee:slug==='neet'?sources.neet:slug==='tg-eapcet'?authoritySources.eapcet:['mpc','bipc','mec','cec'].includes(slug)?sources.intermediate:null;}
 export function integratedOverview(slug){return slug==='jee'?'Sri Raama lists integrated MPC and JEE Main/Advanced preparation. Students can plan intermediate coursework alongside conceptual and problem-solving practice for engineering entrance exams.':slug==='neet'?'Sri Raama lists integrated BiPC and NEET preparation. Students can plan intermediate coursework alongside biology revision, physics and chemistry practice for medical entrance exams.':null;}
-assert.equal(pages.length,27);assert.equal(pathways.length,7);assert.equal(Object.keys(campusContacts).length,9);
+assert.equal(pages.length,28);assert.equal(pathways.length,7);assert.equal(Object.keys(campusContacts).length,9);
 for(const c of partner.campuses){const x=campusContacts[c.slug];assert.ok(x&&x.phones.length===2&&x.phones.every(p=>/^\+91\d{10}$/.test(p)));assert.equal(x.map===null,heldLocations.includes(c.slug));}

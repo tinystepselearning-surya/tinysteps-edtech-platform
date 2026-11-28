@@ -85,6 +85,7 @@ jobs:
       - run: node scripts/verify-admissions-campus-experience.mjs
       - run: node scripts/verify-admissions-academic-guidance.mjs
       - run: node scripts/verify-admissions-search-candidate.mjs
+      - run: node --check scripts/build-admissions-public.mjs
       - run: node scripts/build-admissions-public.mjs
       - run: node scripts/verify-admissions-public.mjs
       - name: Install isolated browser tooling
