@@ -29,3 +29,24 @@ export function planPartSyllabus<T extends CatalogueItem>(items:readonly T[],all
  }
  return structuredClone({items:selected,cells,requested:limit,complete:selected.length===limit,missing:limit-selected.length,publicationReady:false as const});
 }
+
+// Concept-targeted tests are exact, not padded with questions from unrelated concepts.
+// A selected question can carry additional concept tags; it must include the requested concept.
+export function planConceptAssessment<T extends CatalogueItem>(items:readonly T[],allowedIds:readonly string[],subject:Subject,conceptId:string,limit:number,mix:Mix,excludedIds:readonly string[]=[]){
+ if(!testSubjects.includes(subject)||typeof conceptId!=='string'||!conceptId.trim()||conceptId.trim()!==conceptId||!Number.isSafeInteger(limit)||limit<1||limit>30||!['available','balanced',...difficulties].includes(mix))throw Error('Invalid concept assessment configuration');
+ const allowed=new Set(allowedIds),excluded=new Set(excludedIds),seen=new Set<string>();
+ const pool=items.filter(q=>{if(!allowed.has(q.id)||excluded.has(q.id)||q.subject!==subject||!q.conceptIds.includes(conceptId))return false;if(seen.has(q.id))throw Error('Repeated question ID in catalogue');seen.add(q.id);return true;}).slice().sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+ const targets=Array.from({length:limit},(_,i)=>mix==='available'?'any' as const:mix==='balanced'?difficulties[i%3]:mix);
+ const cells:Cell[]=[],selected:T[]=[];
+ for(const difficulty of new Set(targets)){
+  const requested=targets.filter(d=>d===difficulty).length;
+  const candidates=pool.filter(q=>difficulty==='any'||q.difficulty===difficulty);
+  const chosen=candidates.slice(0,requested);
+  selected.push(...chosen);cells.push({subject,difficulty,requested,available:candidates.length,selected:chosen.length});
+ }
+ return structuredClone({items:selected,cells,requested:limit,complete:selected.length===limit,missing:limit-selected.length,publicationReady:false as const});
+}
+// Exclusion is session-local and explicit: all completed timed tests, not just the latest.
+export function completedTimedQuestionIds(history:readonly {source:'practice'|'timed-test';result:{items:readonly {id:string}[]}}[]){
+ return [...new Set(history.filter(s=>s.source==='timed-test').flatMap(s=>s.result.items.map(q=>q.id)))].sort();
+}

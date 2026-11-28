@@ -16,6 +16,7 @@ import {KnowledgeWorkspace,KnowledgeLinks} from './KnowledgeWorkspace';
 import {PerformanceWorkspace} from './PerformanceWorkspace';
 import {recordSession,recordLessonView,type AssessmentResult,type SessionRecord,type LessonView} from '../../../packages/academy/assessment/performance';
 import {TestCentreWorkspace} from './TestCentreWorkspace';
+import {completedTimedQuestionIds} from '../../../packages/academy/assessment/blueprint';
 import {QuestionBankWorkspace} from './QuestionBankWorkspace';
 import {SiteReviewWorkspace} from './SiteReviewWorkspace';
 const registry=new Registry();
@@ -58,7 +59,7 @@ function Lab(){
  {(view==='exam-guide'||view.startsWith('subject-')||view.startsWith('chapter-'))&&<KnowledgeWorkspace view={view} go={navigate} onLesson={openLesson} onPractice={openChapterPractice} onConceptPractice={openSelectedPractice}/>}
  {(view==='revision'||view==='concepts'||view==='coverage')&&<RevisionWorkspace key={view} view={view} go={navigate} onLesson={openLesson} onPractice={openSelectedPractice}/>}
  {(view==='question-bank'||view==='daily-practice')&&<QuestionBankWorkspace key={view} daily={view==='daily-practice'} go={navigate} onPractice={openSelectedPractice}/>}
- <div hidden={view!=='test-centre'}><TestCentreWorkspace onComplete={(r,title)=>trackResult('timed-test',0,r,title)}/></div>
+ <div hidden={view!=='test-centre'}><TestCentreWorkspace completedQuestionIds={completedTimedQuestionIds(history)} onComplete={(r,title)=>trackResult('timed-test',0,r,title)}/></div>
  {view==='performance'&&<PerformanceWorkspace history={history} views={lessonViews} go={navigate} onPractice={openSelectedPractice} onLesson={openLesson}/>}
  <div hidden={view!=='practice'}><div className="workspace-heading"><p className="eyebrow">STUDENT EXPERIENCE · SAMPLE</p><h1>Put your understanding to work.</h1><p>Try a short concept-linked practice session and inspect your feedback.</p></div><nav className="knowledge-links" aria-label="Practice discovery"><SiteLink to="question-bank" go={navigate}>Question bank</SiteLink><SiteLink to="daily-practice" go={navigate}>Daily practice</SiteLink><SiteLink to="test-centre" go={navigate}>Timed tests</SiteLink></nav><PracticeWorkspace key={practiceRequest?.sequence||0} initialChapterId={practiceRequest?.id} initialQuestionIds={practiceRequest?.questionIds} onComplete={(r,title)=>trackResult('practice',practiceRequest?.sequence||0,r,title)}/></div>
  </main><footer className="inst-footer"><div className="inst-footer-grid"><div><strong>Tiny Steps Academy</strong><p>Online STEM and entrance preparation.</p><p>Development review. Enrolment not open.</p></div>{[{title:'Programmes',ids:['jee','neet','foundation','live']},{title:'Study & practice',ids:['resources','learn','practice','question-bank','daily-practice','test-centre','performance','revision','concepts','coverage','blog']},{title:'Academy',ids:['about','results','counselling']}].map(g=><div key={g.title}><h3>{g.title}</h3>{g.ids.map(id=><SiteLink key={id} to={id as View} go={navigate}>{routeFor(id as View).title}</SiteLink>)}</div>)}</div><p className="inst-footer-note">Original draft content and simulated records only. No database, registration or real student information. Review state resets on reload.</p></footer></>;
