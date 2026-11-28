@@ -3,7 +3,7 @@ import {planRevision as buildRevision,revisionModes} from '../packages/academy/a
 import {validateReference} from '../packages/academy/knowledge/registry.ts';
 const read=p=>JSON.parse(readFileSync(new URL('../packages/academy/'+p,import.meta.url),'utf8'));
 const ref=validateReference(read('knowledge/jee-main-2026-reference.json'));
-const drafts=['sample-drafts','jee-opening-units-drafts','jee-second-units-drafts','jee-third-units-drafts','jee-fourth-units-drafts','jee-fifth-units-drafts','jee-sixth-units-drafts','jee-seventh-units-drafts','jee-eighth-units-drafts','jee-ninth-units-drafts','jee-tenth-units-drafts','jee-eleventh-units-drafts','jee-twelfth-units-drafts','jee-thirteenth-units-drafts','jee-fourteenth-units-drafts','jee-fifteenth-units-drafts','jee-sixteenth-units-drafts'].flatMap(n=>read('content/'+n+'.json'));
+const drafts=['sample-drafts','jee-opening-units-drafts','jee-second-units-drafts','jee-third-units-drafts','jee-fourth-units-drafts','jee-fifth-units-drafts','jee-sixth-units-drafts','jee-seventh-units-drafts','jee-eighth-units-drafts','jee-ninth-units-drafts','jee-tenth-units-drafts','jee-eleventh-units-drafts','jee-twelfth-units-drafts','jee-thirteenth-units-drafts','jee-fourteenth-units-drafts','jee-fifteenth-units-drafts','jee-sixteenth-units-drafts','jee-seventeenth-units-drafts'].flatMap(n=>read('content/'+n+'.json'));
 const current=drafts.filter(q=>q.body.kind==='question').map(q=>({id:q.id,version:1,revision:3}));
 const planRevision=(ref,drafts,history,options)=>buildRevision(ref,drafts,history,options,current);
 const session=(...items)=>({result:{items:items.map(([id,outcome,version=1,revision=3])=>({id,outcome,version,revision}))}});
