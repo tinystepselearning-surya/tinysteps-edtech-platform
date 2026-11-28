@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "status": "BLOCKED",
+  "productionAuthorized": false,
+  "target": {
+    "projectId": "tiny-steps-admissions",
+    "projectNumber": "528333125571",
+    "databaseId": "(default)",
+    "region": "asia-south1"
+  },
+  "billing": "owner-reported-blaze-not-independently-verified",
+  "requiredGates": [
+    "approved-registry-and-delegation",
+    "verified-owner-bootstrap",
+    "invitation-and-verification",
+    "distributed-provider-recovery",
+    "dependency-lock-and-review",
+    "least-privilege-IAM",
+    "budget-alerts-and-instance-limits",
+    "measured-read-write-budget",
+    "privacy-and-retention",
+    "exact-head-security-tests",
+    "explicit-release-approval"
+  ],
+  "note": "No deployable function export or live configuration is authorized. Emulator credentials and fixture grants must never be copied to production."
+}

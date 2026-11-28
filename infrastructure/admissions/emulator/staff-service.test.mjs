@@ -144,3 +144,56 @@ test('verified staff activation, deny-first revocation and raw Firestore rule is
   const final=await svc.detail(token,r.personId);assert.equal(final.membershipStatus,'inactive');assert.ok(final.mappings.every(x=>x.effectiveEndAt!==null));
  }finally{await env.close();}
 });
+
+test('one-time owner bootstrap, scoped delegation, protected accounts and paginated directory',async()=>{
+ const env=openStaffEmulator(),{auth,db}=env,scope={tenant:'tenant-owner',organisation:'org-owner'};
+ const doc=(k,id)=>db.collection(collections[k]).doc(id);
+ let seq=0;const cmd=(action,fields={})=>({version:1,key:'request-owner-'+(++seq),action,...fields});
+ const target=r=>({personId:r.personId,expectedRevision:r.revision});
+ async function verifiedUser(email){const password=randomUUID(),user=await auth.createUser({email,password,emailVerified:true});return {uid:user.uid,token:await signIn(auth,email,password)};}
+ try{
+  const owner=await verifiedUser('sample-owner@example.invalid'),stranger=await verifiedUser('sample-stranger@example.invalid');
+  const svc=createStaffService({...env,bootstrapPolicy:{uid:owner.uid,...scope}});
+  await assert.rejects(()=>svc.bootstrapOwner(stranger.token));await assert.rejects(()=>svc.list(owner.token));
+  assert.equal((await svc.bootstrapOwner(owner.token)).state,'owner-established');await svc.bootstrapOwner(owner.token);
+  const wrong=createStaffService({...env,bootstrapPolicy:{uid:stranger.uid,...scope}});
+  await assert.rejects(()=>wrong.bootstrapOwner(stranger.token),/consumed/);
+  await doc('campuses','campus-owner').create({...scope,active:true});
+  async function staff(n){
+   const email='sample-delegate-'+n+'@example.invalid',password=randomUUID();
+   let r=await svc.execute(owner.token,cmd('create',{displayName:'Sample Staff '+n,email}));
+   const u=await auth.getUserByEmail(email);await auth.updateUser(u.uid,{password,emailVerified:true});
+   r=await svc.execute(owner.token,cmd('map',{...target(r),role:'central-admissions',funnel:'physical',campus:null}));
+   r=await svc.execute(owner.token,cmd('activate',target(r)));
+   return {r,email,password,uid:u.uid};
+  }
+  const a=await staff('Alpha'),b=await staff('Beta');
+  await new Promise(r=>setTimeout(r,1150));
+  const at=await signIn(auth,a.email,a.password),bt=await signIn(auth,b.email,b.password);
+  const grantA=cmd('grant',{personId:a.r.personId,expectedRevision:0});
+  await assert.rejects(()=>svc.delegate(at,grantA));
+  const g=await svc.delegate(owner.token,grantA);assert.equal(g.active,true);
+  assert.deepEqual(await svc.delegate(owner.token,grantA),g);
+  assert.equal((await svc.list(at)).people.length,2);
+  const page=await svc.list(at,{limit:1,after:null});assert.equal(page.people.length,1);assert.ok(page.nextCursor);
+  const next=await svc.list(at,{limit:1,after:page.nextCursor});assert.equal(next.people.length,1);assert.notEqual(next.people[0].personId,page.people[0].personId);assert.equal(next.nextCursor,null);
+  await assert.rejects(()=>svc.list(at,{limit:26,after:null}));await assert.rejects(()=>svc.list(at,{limit:1,after:'person-unknown'}));
+  await assert.rejects(()=>svc.delegate(at,cmd('grant',{personId:b.r.personId,expectedRevision:0})));
+  await assert.rejects(()=>svc.execute(at,cmd('suspend',target(a.r))),/privileged/);
+  const gb=await svc.delegate(owner.token,cmd('grant',{personId:b.r.personId,expectedRevision:0}));assert.equal(gb.revision,1);
+  await assert.rejects(()=>svc.execute(at,cmd('suspend',target(b.r))),/privileged/);
+  assert.equal((await svc.list(bt)).people.length,2);
+  const revoke=cmd('revoke',{personId:a.r.personId,expectedRevision:1});assert.equal((await svc.delegate(owner.token,revoke)).active,false);
+  await assert.rejects(()=>svc.list(at));await assert.rejects(()=>svc.delegate(owner.token,cmd('grant',{personId:a.r.personId,expectedRevision:1})),/Stale/);
+  assert.equal((await svc.delegate(owner.token,cmd('grant',{personId:a.r.personId,expectedRevision:2}))).revision,3);
+  assert.equal((await svc.list(at)).people.length,2);
+  let suspended=await svc.execute(owner.token,cmd('suspend',target(a.r)));await assert.rejects(()=>svc.list(at));
+  suspended=await svc.execute(owner.token,cmd('restore',target(suspended)));
+  await svc.execute(owner.token,cmd('activate',target(suspended)));
+  await new Promise(r=>setTimeout(r,1150));const fresh=await signIn(auth,a.email,a.password);
+  await assert.rejects(()=>svc.list(fresh),/Delegated administration unavailable/);
+  // Old grant is tied to the prior activation epoch; explicit revoke and new grant required.
+  await svc.delegate(owner.token,cmd('revoke',{personId:a.r.personId,expectedRevision:3}));
+  await svc.delegate(owner.token,cmd('grant',{personId:a.r.personId,expectedRevision:4}));assert.equal((await svc.list(fresh)).people.length,2);
+ }finally{await env.close();}
+});

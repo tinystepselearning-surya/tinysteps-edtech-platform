@@ -2,11 +2,11 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {initializeApp,deleteApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
-import {getFirestore} from 'firebase-admin/firestore';
+import {getFirestore,FieldPath} from 'firebase-admin/firestore';
 import {isBranchRole,validRoleFunnel} from '../../../scripts/admissions-review/staff-role-policy.mjs';
 
 export const projectId='demo-tiny-steps-admissions';
-export const collections=Object.freeze({admins:'reviewStaffAdminGrants',people:'reviewStaffPeople',identities:'reviewStaffAuthIdentities',members:'reviewStaffMemberships',assignments:'reviewStaffRoleAssignments',campuses:'reviewStaffCampuses',intents:'reviewStaffProvisioningIntents',receipts:'reviewStaffReceipts',audit:'reviewStaffAudit'});
+export const collections=Object.freeze({admins:'reviewStaffAdminGrants',bootstrap:'reviewStaffBootstrap',people:'reviewStaffPeople',identities:'reviewStaffAuthIdentities',members:'reviewStaffMemberships',assignments:'reviewStaffRoleAssignments',campuses:'reviewStaffCampuses',intents:'reviewStaffProvisioningIntents',receipts:'reviewStaffReceipts',audit:'reviewStaffAudit'});
 const fail=(condition,message)=>{if(!condition)throw Error(message);};
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const ref=(x,k)=>typeof x==='string'&&new RegExp('^'+k+'-[a-z0-9-]{1,80}$').test(x);
@@ -41,9 +41,11 @@ export function openStaffEmulator(){
  const auth=getAuth(app),db=getFirestore(app);
  return {auth,db,close:()=>deleteApp(app)};
 }
-export function createStaffService({auth,db,afterProviderCreated=async()=>{},afterLifecycleProvider=async()=>{}}){
+export function createStaffService({auth,db,afterProviderCreated=async()=>{},afterLifecycleProvider=async()=>{},bootstrapPolicy=null}){
  assertEmulatorEnvironment();
  fail(auth.app.options.projectId===projectId&&db.projectId===projectId,'Non-demo SDK binding denied');
+ const bootstrap=bootstrapPolicy===null?null:structuredClone(bootstrapPolicy);
+ fail(bootstrap===null||exact(bootstrap,['uid','tenant','organisation'])&&typeof bootstrap.uid==='string'&&bootstrap.uid.length>0&&bootstrap.uid.length<=128&&ref(bootstrap.tenant,'tenant')&&ref(bootstrap.organisation,'org'),'Invalid trusted bootstrap policy');
  const col=k=>db.collection(collections[k]);
  const doc=(k,id)=>col(k).doc(id);
  async function verified(token){
@@ -54,16 +56,24 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
   return t;
  }
  async function principal(token){return (await verified(token)).uid;}
- async function grant(tx,uid){
+ async function grant(tx,uid,authTime){
   const a=data(await tx.get(doc('admins',uid)));
   fail(a?.active===true&&rev(a.revision)&&a.permission==='staff-administration'&&ref(a.tenant,'tenant')&&ref(a.organisation,'org'),'Administration unavailable');
+  if(a.kind==='delegated'){
+   const i=data(await tx.get(doc('identities',a.personId))),p=data(await tx.get(doc('people',a.personId))),m=data(await tx.get(doc('members',a.personId)));
+   fail(i&&p&&m&&same(i,a)&&same(p,a)&&same(m,a)&&i.providerSubject===uid&&i.status==='active'&&p.status==='active'&&m.status==='active'&&Number.isSafeInteger(a.activationEpoch)&&i.minAuthTime===a.activationEpoch&&Number.isSafeInteger(authTime)&&authTime>a.activationEpoch,'Delegated administration unavailable');
+  }else if(a.kind==='owner'){
+   const marker=data(await tx.get(doc('bootstrap','owner')));
+   fail(marker?.uid===uid&&same(marker,a),'Owner bootstrap unavailable');
+  }else fail(a.kind===undefined,'Unknown administrator grant');
+  // Untyped legacy fixture grants are retained solely for earlier emulator tests; no grant creation API emits them.
   return a;
  }
  const safeReceipt=r=>({personId:r.personId,revision:r.revision,provisioning:r.provisioning,productionAuthorized:false});
- async function provision(uid,receiptId,fingerprint){
+ async function provision(uid,authTime,receiptId,fingerprint){
   // Read trusted intent under current admin grant. No Auth operation in a Firestore transaction.
   const item=await db.runTransaction(async tx=>{
-   const a=await grant(tx,uid),r=data(await tx.get(doc('receipts',receiptId)));
+   const a=await grant(tx,uid,authTime),r=data(await tx.get(doc('receipts',receiptId)));
    fail(r&&same(a,r)&&r.fingerprint===fingerprint&&r.actor===uid,'Receipt unavailable');
    if(r.provisioning==='disabled')return {done:true,receipt:r};
    const p=data(await tx.get(doc('intents',r.personId)));
@@ -86,7 +96,7 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
   fail(u.uid===p.uid&&u.email===p.email&&u.disabled===true,'Provider identity conflict');
   await afterProviderCreated(); // fault injection only; service is never exposed as a cloud function.
   return db.runTransaction(async tx=>{
-   const a=await grant(tx,uid);
+   const a=await grant(tx,uid,authTime);
    const r=data(await tx.get(doc('receipts',receiptId)));
    const intent=data(await tx.get(doc('intents',p.personId)));
    const person=data(await tx.get(doc('people',p.personId)));
@@ -106,11 +116,11 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
  const pendingStates=['activation-pending','disable-pending','archive-pending'];
  const lifecycleActions=['activate','suspend','archive'];
  function resultState(action){return action==='activate'?'enabled':action==='archive'?'archived':'disabled';}
- async function activationPreflight(uid,c,receiptId,fingerprint){
+ async function activationPreflight(uid,authTime,c,receiptId,fingerprint){
   // Fail before reserving a new transition if the reserved login is not verified.
   // Exact replay of an existing receipt is checked by execute's transaction.
   const identity=await db.runTransaction(async tx=>{
-   const a=await grant(tx,uid),previous=data(await tx.get(doc('receipts',receiptId)));
+   const a=await grant(tx,uid,authTime),previous=data(await tx.get(doc('receipts',receiptId)));
    if(previous){fail(same(a,previous)&&previous.actor===uid&&previous.fingerprint===fingerprint,'Conflicting replay');return null;}
    const p=data(await tx.get(doc('people',c.personId))),i=data(await tx.get(doc('identities',c.personId)));
    fail(p&&same(p,a)&&p.status==='active'&&p.revision===c.expectedRevision&&i&&same(i,a)&&i.status==='disabled','Activation unavailable');
@@ -118,9 +128,9 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
   });
   if(identity){const u=await auth.getUser(identity.providerSubject);fail(u.uid===identity.providerSubject&&u.emailVerified===true&&u.disabled===true,'Verified disabled provider login required');}
  }
- async function completeLifecycle(token,uid,receiptId,fingerprint){
+ async function completeLifecycle(token,uid,authTime,receiptId,fingerprint){
   const item=await db.runTransaction(async tx=>{
-   const a=await grant(tx,uid),r=data(await tx.get(doc('receipts',receiptId)));
+   const a=await grant(tx,uid,authTime),r=data(await tx.get(doc('receipts',receiptId)));
    fail(r&&same(r,a)&&r.actor===uid&&r.fingerprint===fingerprint&&lifecycleActions.includes(r.action),'Lifecycle receipt unavailable');
    if(!pendingStates.includes(r.provisioning))return {done:true,receipt:r};
    const i=data(await tx.get(doc('identities',r.personId))),p=data(await tx.get(doc('people',r.personId)));
@@ -145,7 +155,7 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
   fail(observed.disabled===!enable&&(!enable||observed.emailVerified===true),'Provider state mismatch');
   fail(await principal(token)===uid,'Administrator session unavailable');
   return db.runTransaction(async tx=>{
-   const a=await grant(tx,uid),latest=data(await tx.get(doc('receipts',receiptId))),identity=data(await tx.get(doc('identities',r.personId))),person=data(await tx.get(doc('people',r.personId)));
+   const a=await grant(tx,uid,authTime),latest=data(await tx.get(doc('receipts',receiptId))),identity=data(await tx.get(doc('identities',r.personId))),person=data(await tx.get(doc('people',r.personId)));
    fail(latest&&same(latest,a)&&latest.actor===uid&&latest.fingerprint===fingerprint&&identity&&same(identity,a)&&identity.providerSubject===observed.uid&&person&&same(person,a)&&person.revision===r.revision,'Lifecycle completion unavailable');
    if(!pendingStates.includes(latest.provisioning))return safeReceipt(latest);
    fail(identity.lifecycleReceipt===receiptId&&identity.status===latest.provisioning,'Lifecycle revision mismatch');
@@ -160,11 +170,11 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
  }
  async function execute(token,input){return serial(()=>executeUnlocked(token,input));}
  async function executeUnlocked(token,input){
-  const uid=await principal(token),c=command(input),fingerprint=sha(JSON.stringify(c)),receiptId=sha(uid+'\0'+c.key);
-  if(c.action==='activate')await activationPreflight(uid,c,receiptId,fingerprint);
+  const authenticated=await verified(token),uid=authenticated.uid,authTime=authenticated.auth_time,c=command(input),fingerprint=sha(JSON.stringify(c)),receiptId=sha(uid+'\0'+c.key);
+  if(c.action==='activate')await activationPreflight(uid,authTime,c,receiptId,fingerprint);
   const newId='person-'+randomUUID(),providerUid='staff-'+randomUUID(),assignmentId='assignment-'+randomUUID();
   const r=await db.runTransaction(async tx=>{
-   const a=await grant(tx,uid),previous=data(await tx.get(doc('receipts',receiptId)));
+   const a=await grant(tx,uid,authTime),previous=data(await tx.get(doc('receipts',receiptId)));
    if(previous){fail(same(a,previous)&&previous.actor===uid&&previous.fingerprint===fingerprint,'Conflicting replay');return previous;}
    const at=new Date().toISOString(),s=scopeOf(a);
    let personId,revision,provisioning='not-applicable';
@@ -180,6 +190,7 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
     const membership=data(await tx.get(doc('members',personId)));
     const identity=data(await tx.get(doc('identities',personId)));
     const intent=data(await tx.get(doc('intents',personId)));
+    if(a.kind==='delegated'&&identity){const protectedGrant=data(await tx.get(doc('admins',identity.providerSubject)));fail(!protectedGrant,'Delegated administrator cannot modify privileged staff');}
     fail(person&&same(person,a)&&membership&&same(membership,a)&&membership.status==='active'&&person.revision===c.expectedRevision&&person.status!=='archived','Target unavailable or stale');
     fail(identity&&same(identity,a)&&['disabled','active'].includes(identity.status)&&intent?.state==='completed','Provider account must be confirmed and not pending');
     const mappings=(await tx.get(col('assignments').where('personId','==',personId).limit(51))).docs;
@@ -214,22 +225,26 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
    tx.create(doc('audit',receiptId),{actor:uid,...s,action:c.action,entityReference:personId,revision,occurredAt:at});
    return receipt;
   });
-  return c.action==='create'?provision(uid,receiptId,fingerprint):lifecycleActions.includes(c.action)?completeLifecycle(token,uid,receiptId,fingerprint):safeReceipt(r);
+  return c.action==='create'?provision(uid,authTime,receiptId,fingerprint):lifecycleActions.includes(c.action)?completeLifecycle(token,uid,authTime,receiptId,fingerprint):safeReceipt(r);
  }
- async function list(token){
-  const uid=await principal(token);
+ // A scoped bounded directory. Cursor is validated against the same institution.
+ async function list(token,options={limit:25,after:null}){
+  const t=await verified(token),uid=t.uid,authTime=t.auth_time;
+  fail(exact(options,['limit','after'])&&Number.isInteger(options.limit)&&options.limit>=1&&options.limit<=25&&(options.after===null||ref(options.after,'person')),'Invalid page');
   return db.runTransaction(async tx=>{
-   const a=await grant(tx,uid);
-   // Org query is bounded and every row independently tenant-checked; no raw fallback.
-   const rows=(await tx.get(col('people').where('organisation','==',a.organisation).limit(26))).docs;
-   fail(rows.length<=25&&rows.every(r=>same(r.data(),a)),'Directory capacity or scope conflict');
-   return {people:rows.map(r=>{const p=r.data();return {personId:p.personId,displayName:p.displayName,status:p.status,revision:p.revision};}),productionAuthorized:false};
+   const a=await grant(tx,uid,authTime);
+   let query=col('people').where('organisation','==',a.organisation).orderBy(FieldPath.documentId());
+   if(options.after!==null){const cursor=data(await tx.get(doc('people',options.after)));fail(cursor&&same(cursor,a),'Cursor unavailable');query=query.startAfter(options.after);}
+   const rows=(await tx.get(query.limit(options.limit+1))).docs;
+   fail(rows.every(r=>same(r.data(),a)),'Directory scope conflict');
+   const visible=rows.slice(0,options.limit);
+   return {people:visible.map(r=>{const p=r.data();return {personId:p.personId,displayName:p.displayName,status:p.status,revision:p.revision};}),nextCursor:rows.length>options.limit?visible.at(-1).id:null,productionAuthorized:false};
   });
  }
  async function detail(token,personId){
-  const uid=await principal(token);fail(ref(personId,'person'),'Invalid target');
+  const t=await verified(token),uid=t.uid,authTime=t.auth_time;fail(ref(personId,'person'),'Invalid target');
   return db.runTransaction(async tx=>{
-   const a=await grant(tx,uid),p=data(await tx.get(doc('people',personId)));
+   const a=await grant(tx,uid,authTime),p=data(await tx.get(doc('people',personId)));
    fail(p&&same(p,a),'Target unavailable');
    const i=data(await tx.get(doc('identities',personId))),m=data(await tx.get(doc('members',personId)));
    const rows=(await tx.get(col('assignments').where('personId','==',personId).limit(51))).docs;
@@ -258,5 +273,48 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
    return {mappings:allowed,productionAuthorized:false};
   });
  }
- return {execute,list,detail,myAccess};
+ // Bootstrap is a trusted operator-only lab operation, not public signup or a route.
+ // Its UID and organisation are server configuration, not caller-selected inputs.
+ async function bootstrapOwner(token){
+  const t=await verified(token);
+  fail(bootstrap&&t.uid===bootstrap.uid,'Trusted bootstrap identity required');
+  const u=await auth.getUser(t.uid);
+  fail(!u.disabled&&u.emailVerified===true,'Verified owner required');
+  return db.runTransaction(async tx=>{
+   const marker=data(await tx.get(doc('bootstrap','owner'))),existing=data(await tx.get(doc('admins',t.uid)));
+   if(marker){fail(marker.uid===t.uid&&same(marker,bootstrap)&&existing?.kind==='owner'&&existing.active===true&&same(existing,bootstrap),'Bootstrap already consumed');return {state:'owner-established',productionAuthorized:false};}
+   fail(!existing,'Existing grant conflicts with bootstrap');
+   const at=new Date().toISOString(),scope=scopeOf(bootstrap);
+   tx.create(doc('bootstrap','owner'),{uid:t.uid,...scope,createdAt:at});
+   tx.create(doc('admins',t.uid),{kind:'owner',permission:'staff-administration',active:true,revision:1,...scope});
+   tx.create(doc('audit','owner-bootstrap'),{actor:t.uid,...scope,action:'owner-bootstrap',entityReference:'owner',occurredAt:at});
+   return {state:'owner-established',productionAuthorized:false};
+  });
+ }
+ // Explicit owner-only grant or revoke; separate from staff business-role mappings.
+ async function delegate(token,input){return serial(async()=>{
+  const t=await verified(token),uid=t.uid,authTime=t.auth_time;
+  fail(exact(input,['version','key','action','personId','expectedRevision'])&&input.version===1&&ref(input.key,'request')&&['grant','revoke'].includes(input.action)&&ref(input.personId,'person')&&Number.isSafeInteger(input.expectedRevision)&&input.expectedRevision>=0,'Invalid delegation');
+  const fingerprint=sha(JSON.stringify([input.version,input.key,input.action,input.personId,input.expectedRevision])),receiptId=sha(uid+'\\0delegation\\0'+input.key);
+  return db.runTransaction(async tx=>{
+   const a=await grant(tx,uid,authTime);fail(a.kind==='owner','Owner authority required');
+   const previous=data(await tx.get(doc('receipts',receiptId)));
+   if(previous){fail(previous.actor===uid&&same(previous,a)&&previous.fingerprint===fingerprint,'Conflicting replay');return previous.result;}
+   const p=data(await tx.get(doc('people',input.personId))),i=data(await tx.get(doc('identities',input.personId))),m=data(await tx.get(doc('members',input.personId)));
+   fail(p&&i&&m&&same(p,a)&&same(i,a)&&same(m,a)&&typeof i.providerSubject==='string'&&i.providerSubject!==uid,'Delegation target unavailable');
+   const g=data(await tx.get(doc('admins',i.providerSubject)));
+   fail(!g||g.kind==='delegated'&&g.personId===input.personId&&same(g,a),'Protected grant');
+   fail((g?.revision??0)===input.expectedRevision,'Stale grant revision');
+   if(input.action==='grant'){
+    fail(!g?.active&&p.status==='active'&&i.status==='active'&&m.status==='active'&&Number.isSafeInteger(i.minAuthTime),'Active verified staff required');
+   }else fail(g?.active===true,'Grant unavailable');
+   const revision=input.expectedRevision+1,active=input.action==='grant',at=new Date().toISOString(),scope=scopeOf(a);
+   tx.set(doc('admins',i.providerSubject),{kind:'delegated',permission:'staff-administration',personId:input.personId,active,revision,activationEpoch:i.minAuthTime,...scope});
+   const result={personId:input.personId,revision,active,productionAuthorized:false};
+   tx.create(doc('receipts',receiptId),{actor:uid,...scope,fingerprint,result});
+   tx.create(doc('audit',receiptId),{actor:uid,...scope,action:'admin-'+input.action,entityReference:input.personId,revision,occurredAt:at});
+   return result;
+  });
+ });}
+ return {execute,list,detail,myAccess,bootstrapOwner,delegate};
 }
