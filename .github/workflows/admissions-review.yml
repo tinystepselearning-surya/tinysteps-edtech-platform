@@ -5,6 +5,8 @@ on:
       - 'apps/admissions-review/**'
       - 'scripts/prerender-admissions-review.mjs'
       - 'tests/admissions-review.test.mjs'
+      - 'tests/admissions-seo.test.mjs'
+      - 'scripts/verify-admissions-seo.mjs'
       - '.github/workflows/admissions-review.yml'
       - 'package-lock.json'
       - 'package.json'
@@ -23,7 +25,7 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run typecheck
-      - run: node --test tests/admissions-review.test.mjs
+      - run: node --test tests/admissions-review.test.mjs tests/admissions-seo.test.mjs
       - run: node_modules/.bin/vite build apps/admissions-review
       - run: node_modules/.bin/vite build apps/admissions-review --ssr src/entry-server.tsx --outDir .ssr
       - run: node scripts/prerender-admissions-review.mjs
@@ -47,3 +49,9 @@ jobs:
           assert.match(readFileSync('apps/admissions-review/dist/robots.txt','utf8'),/Disallow: \//);
           console.log('All 19 internal preview routes verified');
           NODE
+
+      - run: node scripts/verify-admissions-seo.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admissions-internal-seo-plan
+          path: release-evidence/admissions-review/seo-plan.json

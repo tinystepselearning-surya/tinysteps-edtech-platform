@@ -85,16 +85,16 @@ export function buildPages(registry:readonly Partner[]):Page[]{
   seen.add(p.slug);ids.add(p.id);
   const prefix='/'+p.slug+'/';
   pages.push({path:prefix,title:p.name+' — Admissions',description:'Explore campus choices and academic pathways for '+p.name+'.',kind:'institution',partner:p},
-  {path:prefix+'campuses/',title:'Explore '+p.name+' campuses',description:'Compare draft campus locations and study formats.',kind:'directory',partner:p},
-  {path:prefix+'programmes/',title:'Explore academic pathways',description:'Compare possible intermediate and entrance preparation pathways.',kind:'programmes',partner:p},
-  {path:prefix+'apply/',title:'Plan your admission journey',description:'Review questions to prepare for an admissions conversation. No applications are accepted in this preview.',kind:'guidance',partner:p});
+  {path:prefix+'campuses/',title:'Explore '+p.name+' campuses',description:'Compare draft campus locations and study formats for '+p.name+'.',kind:'directory',partner:p},
+  {path:prefix+'programmes/',title:'Explore academic pathways | '+p.name,description:'Compare possible intermediate and entrance preparation pathways for '+p.name+'.',kind:'programmes',partner:p},
+  {path:prefix+'apply/',title:'Plan your admission journey | '+p.name,description:'Review questions for an admissions conversation with '+p.name+'. No applications are accepted in this preview.',kind:'guidance',partner:p});
   const local=new Set<string>();
   for(const c of p.campuses){
    if(!valid(c.slug)||local.has(c.slug)||ids.has(c.id))throw Error('Invalid or duplicate campus');
    local.add(c.slug);ids.add(c.id);
-   pages.push({path:prefix+'campuses/'+c.slug+'/',title:c.name+' | '+p.name,description:'Review the draft '+c.mode+' campus profile in '+c.area+'. Details require institutional verification.',kind:'campus',partner:p,campus:c});
+   pages.push({path:prefix+'campuses/'+c.slug+'/',title:c.name+' | '+p.name,description:'Review the draft '+c.name+' profile in '+c.area+' for '+p.name+'. Details require institutional verification.',kind:'campus',partner:p,campus:c});
   }
-  for(const programme of pathways)pages.push({path:prefix+'programmes/'+programme.slug+'/',title:programme.name+' | '+p.name+' admissions review',description:programme.description+' Availability is not confirmed.',kind:'programme',partner:p,programme});
+  for(const programme of pathways)pages.push({path:prefix+'programmes/'+programme.slug+'/',title:programme.name+' | '+p.name+' admissions review',description:programme.description+' Review proposed pathways for '+p.name+'; availability is not confirmed.',kind:'programme',partner:p,programme});
  }
  return pages;
 }
