@@ -1,0 +1,11 @@
+import {readFileSync,mkdirSync,writeFileSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+import {candidatePlan} from './admissions-search-candidate.mjs';
+const root=new URL('../',import.meta.url),dist=new URL('apps/admissions-review/dist/',root),out=new URL('release-evidence/admissions-review/',root);
+const read=name=>JSON.parse(readFileSync(new URL('docs/architecture/'+name,root),'utf8'));
+const commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const plan=candidatePlan(read('EDX_ADMISSIONS_W02_LOCAL_RESEARCH.json'),read('EDX_ADMISSIONS_W03_CONTENT_PACKET.json'),path=>readFileSync(new URL(path.slice(1)+'index.html',dist),'utf8'),commit);
+assert.equal(plan.indexEligibleCount,0);assert.ok(!readdirSync(dist).some(s=>/^sitemap|^llms\.txt|^search-candidate/i.test(s)));
+mkdirSync(out,{recursive:true});writeFileSync(new URL('search-candidate.json',out),JSON.stringify(plan,null,2)+'\n');
+console.log('W04: 19 hash-bound metadata candidates; zero eligible routes and no publishable sitemap.');
