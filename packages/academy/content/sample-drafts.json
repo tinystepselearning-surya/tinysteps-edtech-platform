@@ -1,0 +1,217 @@
+[
+  {
+    "id": "lesson-set-operations",
+    "title": "Set operations and counting",
+    "conceptIds": [
+      "math-set-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Union contains members belonging to either set, including members in both. Intersection contains only common members. A shared member must not be counted twice."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Let A = {1, 2, 4} and B = {2, 3, 4}. A ∪ B = {1, 2, 3, 4}; A ∩ B = {2, 4}. The union count is 3 + 3 − 2 = 4."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For C = {2, 5, 7} and D = {1, 5, 7, 9}, find the union and intersection. Explain your count."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Without looking at the example, explain why n(A ∪ B) = n(A) + n(B) − n(A ∩ B) for finite sets."
+        },
+        {
+          "kind": "misconception",
+          "text": "Adding the two set sizes is valid only when their intersection is empty."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-set-count",
+    "title": "Counting overlapping groups",
+    "conceptIds": [
+      "math-set-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In a group of 30 students, 18 chose mathematics practice, 14 chose physics practice and 6 chose both. How many chose neither?",
+      "solution": "At least one = 18 + 14 − 6 = 26. Neither = 30 − 26 = 4.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "4",
+            "rationale": "Correct: subtract the union size from the group size."
+          },
+          {
+            "id": "choice-b",
+            "text": "6",
+            "rationale": "This is the intersection, not neither."
+          },
+          {
+            "id": "choice-c",
+            "text": "26",
+            "rationale": "This is the number choosing at least one."
+          },
+          {
+            "id": "choice-d",
+            "text": "12",
+            "rationale": "This is the number choosing mathematics only."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lesson-dimensions",
+    "title": "Dimensional consistency",
+    "conceptIds": [
+      "physics-dimensional-check"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A valid physical equation must have matching dimensions on both sides. Numerical constants without units do not change dimensions. Dimensional consistency is necessary but not sufficient for physical correctness."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For s = ut + at²/2, ut has dimensions L T⁻¹ × T = L; at² has L T⁻² × T² = L. Both terms have the dimension of displacement."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Determine whether v² = u² + 2as is dimensionally consistent. Write the dimensions of every term."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a dimensionally consistent equation may still be physically wrong."
+        },
+        {
+          "kind": "misconception",
+          "text": "Dimensional analysis cannot determine a dimensionless numerical coefficient such as 1/2."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-dimensions",
+    "title": "Dimensions of a coefficient",
+    "conceptIds": [
+      "physics-dimensional-check"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "The position x is given by x = A + Bt², where t is time and x is length. What are the dimensions of B?",
+      "solution": "Bt² must have dimension L. Dividing by T² gives L T⁻².",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "L T⁻¹",
+            "rationale": "These are velocity dimensions."
+          },
+          {
+            "id": "choice-b",
+            "text": "L T²",
+            "rationale": "Multiplying by T² instead of dividing yields incorrect dimensions."
+          },
+          {
+            "id": "choice-c",
+            "text": "L T⁻²",
+            "rationale": "Correct: multiplying by T² gives length."
+          },
+          {
+            "id": "choice-d",
+            "text": "T⁻²",
+            "rationale": "The length dimension is missing."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "lesson-mole",
+    "title": "Amount of substance and molar mass",
+    "conceptIds": [
+      "chem-amount-substance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Amount of substance n is measured in moles. For a pure substance, n = m/M, where m is mass and M is molar mass. Use compatible mass units."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A sample has mass 9 g and molar mass 18 g mol⁻¹. Its amount is 9/18 = 0.5 mol. The gram units cancel."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the amount of a 22 g sample with molar mass 44 g mol⁻¹. State the unit."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Recall the relation between mass, molar mass and amount of substance. Explain why the units cancel."
+        },
+        {
+          "kind": "misconception",
+          "text": "Moles measure amount of substance, not mass. Equal masses of different substances may have different amounts."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-mole",
+    "title": "Molar mass calculation",
+    "conceptIds": [
+      "chem-amount-substance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A pure compound has molar mass 40 g mol⁻¹. What is the amount in moles of a 10 g sample? Enter a decimal number.",
+      "solution": "n = m/M = 10/40 = 0.25 mol.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.25"
+      }
+    }
+  }
+]
