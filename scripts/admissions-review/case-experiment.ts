@@ -5,13 +5,14 @@ type Role='central-admissions'|'institution-manager'|'branch-manager'|'branch-co
 type Membership=Scope & {id:string;actor:string;role:Role;campus:string|null;revision:number;active:boolean;startAt:string;endAt:string|null};
 type LeadFixture=Scope & {leadId:string;revision:number};
 type CampusFixture={id:string;tenant:string;organisation:string};
-type CaseRecord={admissionCaseId:string;tenantId:string;leadId:string;learnerProfileId:null;status:'opened';openedAt:string};
+type CaseRecord={admissionCaseId:string;tenantId:string;leadId:string;learnerProfileId:null;status:'opened'|'counselling'|'closed';openedAt:string};
 type CaseRow={record:CaseRecord;scope:Scope;campus:string|null;intent:string;revision:number};
 type Assignment={id:string;caseReference:string;responsibleMembershipReference:string;effectiveStartAt:string;effectiveEndAt:string|null;decisionEvidenceReference:string};
-type Audit={actorMembership:string;caseReference:string;action:'open'|'assign'|'reassign';at:string;revision:number;assignmentReference:string|null};
-type Receipt={caseReference:string;revision:number;assignmentReference:string|null};
-type State={cases:CaseRow[];assignments:Assignment[];audit:Audit[];receipts:{actorMembership:string;key:string;fingerprint:string;receipt:Receipt}[]};
-const empty=():State=>({cases:[],assignments:[],audit:[],receipts:[]});
+type Task={id:string;caseReference:string;ownerAssignmentReference:string;dueAt:string;taskType:'counselling-followup'|'document-followup';status:'open'|'completed'|'cancelled';outcomeReference:string|null;revision:number};
+type Audit={actorMembership:string;caseReference:string;action:'open'|'assign'|'reassign'|'schedule-task'|'reschedule-task'|'complete-task'|'cancel-task'|'transition-case';at:string;revision:number;assignmentReference:string|null;taskReference?:string;detail?:string;priorDueAt?:string;nextDueAt?:string;taskRevision?:number;priorState?:CaseRecord['status'];nextState?:CaseRecord['status']};
+type Receipt={caseReference:string;revision:number;assignmentReference:string|null;taskReference?:string;taskRevision?:number};
+type State={cases:CaseRow[];assignments:Assignment[];tasks:Task[];audit:Audit[];receipts:{actorMembership:string;key:string;fingerprint:string;receipt:Receipt}[]};
+const empty=():State=>({cases:[],assignments:[],tasks:[],audit:[],receipts:[]});
 function check(v:unknown,msg:string):asserts v{if(!v)throw Error(msg);}
 const ref=(v:unknown,k:string):v is string=>typeof v==='string'&&new RegExp('^sample-'+k+'-[a-z0-9]{1,24}$').test(v);
 const rev=(v:unknown):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=1;
@@ -54,7 +55,7 @@ export class CaseExperiment{
  }
  #managed(m:Membership,c:CaseRow){return manager(m)&&same(m,c.scope)&&(m.role!=='branch-manager'||m.campus===c.campus);}
  #replay(m:Membership,key:string,fingerprint:string){const old=this.#state.receipts.find(r=>r.actorMembership===m.id&&r.key===key);if(old){check(old.fingerprint===fingerprint,'Conflicting retry');return structuredClone(old.receipt);}return undefined;}
- #result(outcome:'created'|'assigned'|'reassigned'|'replayed',receipt:Receipt){return {outcome,receipt:structuredClone(receipt),productionAuthorized:false as const};}
+ #result(outcome:'created'|'assigned'|'reassigned'|'replayed'|'scheduled'|'rescheduled'|'completed'|'cancelled'|'transitioned',receipt:Receipt){return {outcome,receipt:structuredClone(receipt),productionAuthorized:false as const};}
  // Fixture harness control; not an IAM API.
  revokeForTest(id:string){const m=this.#members.find(v=>v.id===id);check(m&&m.active,'Fixture membership unavailable');m.active=false;m.revision++;}
  open(memberId:string,membershipRevision:number,now:string,input:unknown){
@@ -84,6 +85,8 @@ export class CaseExperiment{
   check(same(c.scope,target)&&((c.scope.funnel==='physical'&&target.role==='branch-counsellor'&&target.campus===c.campus)||(c.scope.funnel==='online'&&target.role==='academy-counsellor'&&target.campus===null)),'Target outside eligible scope');
   const fp=JSON.stringify(['assign',r]),old=this.#replay(m,r.key,fp);if(old)return this.#result('replayed',old);
   check(c.revision===r.expectedCaseRevision,'Stale case revision');
+  check(c.record.status!=='closed','Closed case');
+  check(!this.#state.tasks.some(t=>t.caseReference===r.caseReference&&t.status==='open'),'Resolve open tasks before reassignment');
   const previous=this.#state.assignments.find(a=>a.caseReference===r.caseReference&&a.effectiveEndAt===null);
   check(now>=c.record.openedAt&&(!previous||now>previous.effectiveStartAt),'Assignment time not monotonic');
   check(!previous||previous.responsibleMembershipReference!==target.id,'Already assigned');
@@ -98,11 +101,80 @@ export class CaseExperiment{
   next.receipts.push({actorMembership:m.id,key:r.key,fingerprint:fp,receipt});this.#state=next;
   return this.#result(previous?'reassigned':'assigned',receipt);
  }
+ // Workflows operate on the same fixture state and current assignment, never a copied authority snapshot.
+ #currentAssignment(c:CaseRow){return this.#state.assignments.find(a=>a.caseReference===c.record.admissionCaseId&&a.effectiveEndAt===null);}
+ #workAccess(m:Membership,c:CaseRow,a:Assignment|undefined){
+  return same(m,c.scope)&&(m.role==='central-admissions'||((m.role==='branch-counsellor'||m.role==='academy-counsellor')&&m.campus===c.campus&&a?.responsibleMembershipReference===m.id));
+ }
+ #activeOwner(a:Assignment,now:string){
+  const owner=this.#members.find(m=>m.id===a.responsibleMembershipReference);check(owner&&effective(owner,now),'Assignment owner unavailable');
+ }
+ scheduleTask(memberId:string,membershipRevision:number,now:string,input:unknown){
+  const m=this.#member(memberId,membershipRevision,now);
+  const r=exact(input,['version','key','caseReference','expectedCaseRevision','ownerAssignmentReference','dueAt','taskType']);
+  check(r.version===1&&ref(r.key,'request')&&ref(r.caseReference,'case')&&rev(r.expectedCaseRevision)&&ref(r.ownerAssignmentReference,'assignment')&&instant(r.dueAt)&&(r.taskType==='counselling-followup'||r.taskType==='document-followup'),'Invalid task command');
+  const c=this.#state.cases.find(x=>x.record.admissionCaseId===r.caseReference);check(c,'Case unavailable');
+  const a=this.#currentAssignment(c);check(a&&a.id===r.ownerAssignmentReference&&this.#workAccess(m,c,a),'Assignment unavailable');
+  this.#activeOwner(a,now);
+  const fp=JSON.stringify(['schedule-task',r]),old=this.#replay(m,r.key,fp);if(old)return this.#result('replayed',old);
+  check(c.record.status!=='closed'&&c.revision===r.expectedCaseRevision,'Case closed or stale');check(r.dueAt>now,'Due time must be future');
+  check(this.#state.tasks.length<50&&this.#state.audit.length<200,'Workflow capacity');
+  const next=structuredClone(this.#state),id='sample-task-'+(next.tasks.length+1);
+  next.tasks.push({id,caseReference:c.record.admissionCaseId,ownerAssignmentReference:a.id,dueAt:r.dueAt,taskType:r.taskType,status:'open',outcomeReference:null,revision:1});
+  const receipt={caseReference:c.record.admissionCaseId,revision:c.revision,assignmentReference:a.id,taskReference:id,taskRevision:1};
+  next.audit.push({actorMembership:m.id,caseReference:c.record.admissionCaseId,action:'schedule-task',at:now,revision:c.revision,assignmentReference:a.id,taskReference:id,taskRevision:1,nextDueAt:r.dueAt});
+  next.receipts.push({actorMembership:m.id,key:r.key,fingerprint:fp,receipt});this.#state=next;return this.#result('scheduled',receipt);
+ }
+ changeTask(memberId:string,membershipRevision:number,now:string,input:unknown){
+  const m=this.#member(memberId,membershipRevision,now);
+  const r=exact(input,['version','key','taskReference','expectedTaskRevision','operation','dueAt','outcomeReference']);
+  check(r.version===1&&ref(r.key,'request')&&ref(r.taskReference,'task')&&rev(r.expectedTaskRevision),'Invalid task command');
+  check(r.operation==='reschedule'?instant(r.dueAt)&&r.outcomeReference===null:(r.operation==='complete'||r.operation==='cancel')&&r.dueAt===null&&ref(r.outcomeReference,'outcome'),'Invalid task operation');
+  const t=this.#state.tasks.find(x=>x.id===r.taskReference);check(t,'Task unavailable');
+  const c=this.#state.cases.find(x=>x.record.admissionCaseId===t.caseReference)!;
+  const a=this.#currentAssignment(c);check(a&&a.id===t.ownerAssignmentReference&&this.#workAccess(m,c,a),'Task unavailable');
+  if(!(r.operation==='cancel'&&m.role==='central-admissions'))this.#activeOwner(a,now);
+  const fp=JSON.stringify(['change-task',r]),old=this.#replay(m,r.key,fp);if(old)return this.#result('replayed',old);
+  check(c.record.status!=='closed'&&t.status==='open'&&t.revision===r.expectedTaskRevision,'Task closed or stale');
+  check(this.#state.audit.length<200,'Workflow capacity');
+  const next=structuredClone(this.#state),row=next.tasks.find(x=>x.id===t.id)!;
+  let action:Audit['action'],outcome:'rescheduled'|'completed'|'cancelled';
+  if(r.operation==='reschedule'){check(typeof r.dueAt==='string'&&r.dueAt>now&&r.dueAt!==t.dueAt,'New future due time required');row.dueAt=r.dueAt;action='reschedule-task';outcome='rescheduled';}
+  else{row.status=r.operation==='complete'?'completed':'cancelled';row.outcomeReference=r.outcomeReference as string;action=r.operation==='complete'?'complete-task':'cancel-task';outcome=row.status;}
+  row.revision++;
+  const receipt={caseReference:c.record.admissionCaseId,revision:c.revision,assignmentReference:a.id,taskReference:row.id,taskRevision:row.revision};
+  next.audit.push({actorMembership:m.id,caseReference:c.record.admissionCaseId,action,at:now,revision:c.revision,assignmentReference:a.id,taskReference:row.id,taskRevision:row.revision,priorDueAt:t.dueAt,nextDueAt:row.dueAt,...(row.outcomeReference?{detail:row.outcomeReference}:{})});
+  next.receipts.push({actorMembership:m.id,key:r.key,fingerprint:fp,receipt});this.#state=next;return this.#result(outcome,receipt);
+ }
+ transitionCase(memberId:string,membershipRevision:number,now:string,input:unknown){
+  const m=this.#member(memberId,membershipRevision,now);
+  const r=exact(input,['version','key','caseReference','expectedCaseRevision','destinationState','decisionEvidenceReference']);
+  check(r.version===1&&ref(r.key,'request')&&ref(r.caseReference,'case')&&rev(r.expectedCaseRevision)&&(r.destinationState==='counselling'||r.destinationState==='closed')&&ref(r.decisionEvidenceReference,'decision'),'Invalid or held transition');
+  const c=this.#state.cases.find(x=>x.record.admissionCaseId===r.caseReference);check(c,'Case unavailable');
+  const a=this.#currentAssignment(c);check(this.#workAccess(m,c,a),'Case unavailable');
+  if(r.destinationState==='closed')check(m.role==='central-admissions','Closure requires central review');
+  else{check(a,'Assignment required');this.#activeOwner(a,now);}
+  const fp=JSON.stringify(['transition-case',r]),old=this.#replay(m,r.key,fp);if(old)return this.#result('replayed',old);
+  check(c.revision===r.expectedCaseRevision&&c.record.status!=='closed','Case closed or stale');
+  check(r.destinationState==='closed'||c.record.status==='opened','Invalid transition');
+  if(r.destinationState==='closed'){check(!this.#state.tasks.some(t=>t.caseReference===r.caseReference&&t.status==='open'),'Resolve open tasks before closure');check(!a||now>a.effectiveStartAt,'Closure time not monotonic');}
+  check(this.#state.audit.length<200,'Workflow capacity');
+  const next=structuredClone(this.#state),row=next.cases.find(x=>x.record.admissionCaseId===r.caseReference)!;
+  row.record.status=r.destinationState;row.revision++;
+  if(r.destinationState==='closed'&&a)next.assignments.find(x=>x.id===a.id)!.effectiveEndAt=now;
+  const receipt={caseReference:row.record.admissionCaseId,revision:row.revision,assignmentReference:a?.id??null};
+  next.audit.push({actorMembership:m.id,caseReference:row.record.admissionCaseId,action:'transition-case',at:now,revision:row.revision,assignmentReference:a?.id??null,priorState:c.record.status,nextState:row.record.status,detail:r.decisionEvidenceReference});
+  next.receipts.push({actorMembership:m.id,key:r.key,fingerprint:fp,receipt});this.#state=next;return this.#result('transitioned',receipt);
+ }
+ dueTasks(memberId:string,membershipRevision:number,now:string){
+  const view=this.inspect(memberId,membershipRevision,now);
+  return {tasks:view.tasks.filter(t=>t.status==='open'&&t.dueAt<=now).sort((a,b)=>a.dueAt.localeCompare(b.dueAt)||a.id.localeCompare(b.id)),productionAuthorized:false as const};
+ }
  inspect(memberId:string,membershipRevision:number,now:string){
   const m=this.#member(memberId,membershipRevision,now);
   const current=(id:string)=>this.#state.assignments.find(a=>a.caseReference===id&&a.effectiveEndAt===null&&a.effectiveStartAt<=now);
   const rows=this.#state.cases.filter(c=>c.record.openedAt<=now&&(this.#managed(m,c)||(!manager(m)&&same(m,c.scope)&&m.campus===c.campus&&current(c.record.admissionCaseId)?.responsibleMembershipReference===m.id)));
   const ids=new Set(rows.map(c=>c.record.admissionCaseId));
-  return structuredClone({cases:rows,assignments:this.#state.assignments.filter(a=>ids.has(a.caseReference)&&a.effectiveStartAt<=now&&(manager(m)||a.effectiveEndAt===null)),audit:manager(m)?this.#state.audit.filter(a=>ids.has(a.caseReference)&&a.at<=now):[],productionAuthorized:false as const});
+  return structuredClone({cases:rows,assignments:this.#state.assignments.filter(a=>ids.has(a.caseReference)&&a.effectiveStartAt<=now&&(manager(m)||a.effectiveEndAt===null)),tasks:this.#state.tasks.filter(t=>ids.has(t.caseReference)&&(manager(m)||current(t.caseReference)?.id===t.ownerAssignmentReference)),audit:manager(m)?this.#state.audit.filter(a=>ids.has(a.caseReference)&&a.at<=now):[],productionAuthorized:false as const});
  }
 }
