@@ -4,6 +4,7 @@ import {CampusEvidence,InstitutionEvidence} from './EvidenceReview';
 import {Breadcrumbs,SeoReview} from './SeoReview';
 import {InquiryReview} from './InquiryReview';
 import {EnquiryExperience} from './EnquiryExperience';
+import {StaffAdministrationReview} from './StaffAdministrationReview';
 import {AcademicConsiderations,ProgrammeExperience} from './AcademicExperience';
 import {CampusDirectory,InstitutionOverview,CampusProfile,LocalContentReview} from './CampusExperience';
 const base=(p:Partner)=>'/'+p.slug+'/';
@@ -26,6 +27,7 @@ export function App({path}:{path:string}){
  {p&&page?.kind==='guidance'&&<section><h2>Prepare for counselling</h2><ol><li>Identify your current class and preferred academic pathway.</li><li>Compare campus and study format options.</li><li>Confirm eligibility, fees and application dates with authorized staff.</li></ol><p className="warning">This preview does not collect personal information, accept applications or take payments.</p></section>}
  {p&&page&&['guidance','campus','programme'].includes(page.kind)&&<EnquiryExperience key={page.path} partner={p} page={page}/>}
  {p&&page&&['guidance','campus','programme'].includes(page.kind)&&<details className="review-disclosure"><summary>Internal inquiry and counsellor CRM simulation</summary><InquiryReview partner={p} page={page}/></details>}
+ {p&&page?.kind==='institution'&&<details className="review-disclosure"><summary>Internal staff administration workspace</summary><StaffAdministrationReview partner={p}/></details>}
  {page&&<details className="review-disclosure"><summary>Internal technical SEO plan</summary><SeoReview page={page}/></details>}
  </div><footer><div className="wrap">Tiny Steps EdTech · Development review only. Institutional branding, campus facts and programme availability require approval before publication.</div></footer></main>
 }

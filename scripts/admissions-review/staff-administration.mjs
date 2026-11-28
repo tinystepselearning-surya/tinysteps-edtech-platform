@@ -1,6 +1,6 @@
 // W06d.1: bounded staff administration experiment, not deployed Auth or Firestore authority.
 // Existing OS identity semantics are candidates; admissions-specific grants are unallocated.
-const roles=Object.freeze(['acquisition','central-admissions','branch-manager','branch-counsellor','institution-manager','academy-counsellor']);
+import {roles,isBranchRole,validRoleFunnel} from './staff-role-policy.mjs';
 export {roles};
 const ref=(x,k)=>typeof x==='string'&&new RegExp('^sample-'+k+'-[a-z0-9]{1,24}$').test(x);
 const revision=x=>Number.isSafeInteger(x)&&x>=1;
@@ -33,10 +33,9 @@ export class StaffAdministrationExperiment{
   if(action==='create'||action==='rename')need(sampleName(input.displayName),'Sample name required');
   if(action!=='create')need(ref(input.personId,'person')&&revision(input.expectedRevision),'Invalid target');
   if(action==='map'){
-   need(roles.includes(input.role)&&['physical','online'].includes(input.funnel),'Unknown role or funnel');
-   const branch=['branch-manager','branch-counsellor'].includes(input.role);
+   need(validRoleFunnel(input.role,input.funnel),'Unknown role or funnel');
+   const branch=isBranchRole(input.role);
    need(branch?input.funnel==='physical'&&this.#campuses.some(c=>c.id===input.campus&&same(c,a)):input.campus===null,'Campus scope invalid');
-   need(input.role==='academy-counsellor'?input.funnel==='online':(['institution-manager','branch-manager','branch-counsellor'].includes(input.role)?input.funnel==='physical':true),'Role/funnel invalid');
   }
   if(action==='unmap')need(ref(input.assignmentId,'assignment'),'Invalid assignment');
   const fingerprint=JSON.stringify(Object.fromEntries(['version','key','action',...fields[action]].map(k=>[k,input[k]])));
