@@ -57,7 +57,7 @@ function Lab(){
  <div hidden={view!=='resources'}><div className="workspace-heading"><p className="eyebrow">ACADEMIC RESOURCE DIRECTORY · DRAFT</p><h1>JEE Main study materials</h1><p>Explore Mathematics, Physics and Chemistry by chapter and concept.</p></div><KnowledgeLinks go={navigate}/><ResourceWorkspace onLesson={openLesson}/></div>
  <div hidden={view!=='site-plan'}><div className="workspace-heading"><p className="eyebrow">WEBSITE DEVELOPMENT REVIEW</p><h1>Academy website structure</h1></div><SiteReviewWorkspace onResources={()=>navigate('resources')} onPractice={()=>navigate('practice')}/></div>
  {(view==='exam-guide'||view.startsWith('subject-')||view.startsWith('chapter-'))&&<KnowledgeWorkspace view={view} go={navigate} onLesson={openLesson} onPractice={openChapterPractice} onConceptPractice={openSelectedPractice}/>}
- {(view==='revision'||view==='concepts'||view==='coverage')&&<RevisionWorkspace key={view} view={view} go={navigate} onLesson={openLesson} onPractice={openSelectedPractice}/>}
+ {(view==='revision'||view==='concepts'||view==='coverage')&&<RevisionWorkspace history={history} key={view} view={view} go={navigate} onLesson={openLesson} onPractice={openSelectedPractice}/>}
  {(view==='question-bank'||view==='daily-practice')&&<QuestionBankWorkspace key={view} daily={view==='daily-practice'} go={navigate} onPractice={openSelectedPractice}/>}
  <div hidden={view!=='test-centre'}><TestCentreWorkspace onPractice={openSelectedPractice} onLesson={openLesson} completedQuestionIds={completedTimedQuestionIds(history)} onComplete={(r,title)=>trackResult('timed-test',0,r,title)}/></div>
  {view==='performance'&&<PerformanceWorkspace history={history} views={lessonViews} go={navigate} onPractice={openSelectedPractice} onLesson={openLesson}/>}
