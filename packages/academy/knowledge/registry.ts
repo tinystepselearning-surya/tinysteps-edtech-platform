@@ -1,8 +1,8 @@
 // J01: pure local read model. Not an approval or publication service.
 export type Subject='mathematics'|'physics'|'chemistry';
 export type Concept={id:string;subject:Subject;title:string;prerequisites:string[];objective:string};
-export type Unit={id:string;subject:Subject;ordinal:number;title:string;sourceId:string;coverage:'unit-index-only'};
-export type Source={id:string;cycle:number;url:string;retrieved:string;verification:'extracted-text-only'|'listing-only'|'official-web-summary'|'not-published-on-page';scope:string};
+export type Unit={id:string;subject:Subject;ordinal:number;title:string;sourceId:string;coverage:'unit-index-only';pages:number[]};
+export type Source={id:string;cycle:number;url:string;retrieved:string;verification:'paper1-pages-inspected'|'extracted-text-only'|'listing-only'|'official-web-summary'|'not-published-on-page';scope:string};
 export type Mapping={conceptId:string;unitId:string;review:'draft'};
 export type Reference={schemaVersion:1;exam:'jee-main';paper:'paper-1';cycle:2026;status:'historical-reference';sources:Source[];units:Unit[];concepts:Concept[];mappings:Mapping[]};
 const expected:Record<Subject,number>={mathematics:14,physics:20,chemistry:20};
@@ -16,8 +16,8 @@ export function validateReference(input:Reference):Reference{
  check(input.schemaVersion===1&&input.exam==='jee-main'&&input.paper==='paper-1'&&input.cycle===2026&&input.status==='historical-reference','Historical reference scope required');
  check([input.sources,input.units,input.concepts,input.mappings].every(Array.isArray),'Arrays required');
  const sources=unique(input.sources),units=unique(input.units),concepts=unique(input.concepts);
- for(const s of sources.values()){fields(s,['id','cycle','url','retrieved','verification','scope']);const u=new URL(s.url);check(u.protocol==='https:'&&!u.username&&!u.password&&['nta.gov.in','www.nta.gov.in','jeemain.nta.nic.in','jeeadv.ac.in'].includes(u.hostname),'Unapproved source host');check([2026,2027].includes(s.cycle)&&/^20\d\d-\d\d-\d\d$/.test(s.retrieved)&&label(s.scope)&&['extracted-text-only','listing-only','official-web-summary','not-published-on-page'].includes(s.verification),'Invalid source metadata');}
- for(const u of units.values()){fields(u,['id','subject','ordinal','title','sourceId','coverage']);check(Object.hasOwn(expected,u.subject)&&label(u.title)&&u.coverage==='unit-index-only','Invalid unit');const s=sources.get(u.sourceId);check(s?.cycle===input.cycle&&s.verification==='extracted-text-only','Historical source required');check(Number.isInteger(u.ordinal)&&u.ordinal>=1&&u.ordinal<=expected[u.subject],'Invalid unit ordinal');}
+ for(const s of sources.values()){fields(s,['id','cycle','url','retrieved','verification','scope']);const u=new URL(s.url);check(u.protocol==='https:'&&!u.username&&!u.password&&['nta.gov.in','www.nta.gov.in','jeemain.nta.nic.in','jeeadv.ac.in','cdnbbsr.s3waas.gov.in'].includes(u.hostname),'Unapproved source host');check([2026,2027].includes(s.cycle)&&/^20\d\d-\d\d-\d\d$/.test(s.retrieved)&&label(s.scope)&&['paper1-pages-inspected','extracted-text-only','listing-only','official-web-summary','not-published-on-page'].includes(s.verification),'Invalid source metadata');}
+ for(const u of units.values()){fields(u,['id','subject','ordinal','title','sourceId','coverage','pages']);check(Object.hasOwn(expected,u.subject)&&label(u.title)&&u.coverage==='unit-index-only','Invalid unit');const s=sources.get(u.sourceId);check(s?.cycle===input.cycle&&s.verification==='paper1-pages-inspected','Historical source required');check(Array.isArray(u.pages)&&u.pages.length>0&&u.pages.every(p=>Number.isInteger(p)&&p>=1&&p<=11)&&new Set(u.pages).size===u.pages.length,'Invalid Paper 1 page anchor');check(Number.isInteger(u.ordinal)&&u.ordinal>=1&&u.ordinal<=expected[u.subject],'Invalid unit ordinal');}
  for(const subject of Object.keys(expected) as Subject[]){const rows=input.units.filter(u=>u.subject===subject);check(rows.length===expected[subject]&&new Set(rows.map(u=>u.ordinal)).size===expected[subject],'Incomplete or duplicate unit inventory');}
  for(const c of concepts.values()){fields(c,['id','subject','title','prerequisites','objective']);check(Object.hasOwn(expected,c.subject)&&label(c.title)&&label(c.objective)&&Array.isArray(c.prerequisites)&&new Set(c.prerequisites).size===c.prerequisites.length,'Invalid concept');for(const p of c.prerequisites)check(concepts.has(p)&&p!==c.id,'Invalid prerequisite');}
  const visiting=new Set<string>(),done=new Set<string>();
@@ -28,3 +28,6 @@ export function validateReference(input:Reference):Reference{
  return structuredClone(input);
 }
 export function coverage(input:Reference){const r=validateReference(input);return {cycle:r.cycle,unitCount:r.units.length,subjects:Object.fromEntries((Object.keys(expected) as Subject[]).map(s=>{const units=r.units.filter(u=>u.subject===s);return [s,{indexed:units.length,withDraftConcepts:units.filter(u=>r.mappings.some(m=>m.unitId===u.id)).length,facultyApproved:0}];})),conceptCount:r.concepts.length,approvedMappings:0,currentCycleVerified:false,publicationReady:false};}
+
+// Reconciliation is intentionally pending until the exact current PDF is obtained.
+export function reconciliationQueue(input:Reference){const r=validateReference(input);return r.units.map(u=>({historicalUnitId:u.id,subject:u.subject,sourcePages:u.pages.slice(),targetCycle:2027 as const,comparison:'not-compared' as const,facultyReview:'pending' as const}));}

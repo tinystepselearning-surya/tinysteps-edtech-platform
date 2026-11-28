@@ -8,10 +8,10 @@
     {
       "id": "nta-jm-2026-syllabus",
       "cycle": 2026,
-      "url": "https://nta.gov.in/cms/uploads/jee_Syllabus_2025_a16557f3cd.pdf",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/10/202510311323551056.pdf",
       "retrieved": "2026-11-28",
-      "verification": "extracted-text-only",
-      "scope": "Paper 1 unit index; PDF page images unavailable"
+      "verification": "paper1-pages-inspected",
+      "scope": "NTA 2026 PDF; Paper 1 pages 1–11 visually inspected; no binary checksum."
     },
     {
       "id": "nta-jm-2027-listing",
@@ -43,9 +43,12 @@
       "id": "jm26-mathematics-01",
       "subject": "mathematics",
       "ordinal": 1,
-      "title": "Sets and functions",
+      "title": "Sets, relations and functions",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        1
+      ]
     },
     {
       "id": "jm26-mathematics-02",
@@ -53,7 +56,10 @@
       "ordinal": 2,
       "title": "Complex numbers and quadratics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        1
+      ]
     },
     {
       "id": "jm26-mathematics-03",
@@ -61,7 +67,10 @@
       "ordinal": 3,
       "title": "Matrices and determinants",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        1
+      ]
     },
     {
       "id": "jm26-mathematics-04",
@@ -69,7 +78,10 @@
       "ordinal": 4,
       "title": "Counting and combinations",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        1
+      ]
     },
     {
       "id": "jm26-mathematics-05",
@@ -77,7 +89,10 @@
       "ordinal": 5,
       "title": "Binomial expansion",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        1
+      ]
     },
     {
       "id": "jm26-mathematics-06",
@@ -85,7 +100,10 @@
       "ordinal": 6,
       "title": "Sequences and progressions",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        1
+      ]
     },
     {
       "id": "jm26-mathematics-07",
@@ -93,7 +111,10 @@
       "ordinal": 7,
       "title": "Limits and differentiation",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        1
+      ]
     },
     {
       "id": "jm26-mathematics-08",
@@ -101,7 +122,11 @@
       "ordinal": 8,
       "title": "Integration",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        1,
+        2
+      ]
     },
     {
       "id": "jm26-mathematics-09",
@@ -109,7 +134,10 @@
       "ordinal": 9,
       "title": "Differential equations",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        2
+      ]
     },
     {
       "id": "jm26-mathematics-10",
@@ -117,7 +145,10 @@
       "ordinal": 10,
       "title": "Plane analytic geometry",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        2
+      ]
     },
     {
       "id": "jm26-mathematics-11",
@@ -125,7 +156,10 @@
       "ordinal": 11,
       "title": "Spatial analytic geometry",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        2
+      ]
     },
     {
       "id": "jm26-mathematics-12",
@@ -133,7 +167,10 @@
       "ordinal": 12,
       "title": "Vectors",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        2
+      ]
     },
     {
       "id": "jm26-mathematics-13",
@@ -141,7 +178,10 @@
       "ordinal": 13,
       "title": "Statistics and probability",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        2
+      ]
     },
     {
       "id": "jm26-mathematics-14",
@@ -149,7 +189,10 @@
       "ordinal": 14,
       "title": "Trigonometry",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        2
+      ]
     },
     {
       "id": "jm26-physics-01",
@@ -157,7 +200,10 @@
       "ordinal": 1,
       "title": "Measurement and dimensions",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        3
+      ]
     },
     {
       "id": "jm26-physics-02",
@@ -165,7 +211,10 @@
       "ordinal": 2,
       "title": "Kinematics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        3
+      ]
     },
     {
       "id": "jm26-physics-03",
@@ -173,7 +222,10 @@
       "ordinal": 3,
       "title": "Newtonian dynamics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        3
+      ]
     },
     {
       "id": "jm26-physics-04",
@@ -181,7 +233,10 @@
       "ordinal": 4,
       "title": "Work and energy",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        3
+      ]
     },
     {
       "id": "jm26-physics-05",
@@ -189,7 +244,10 @@
       "ordinal": 5,
       "title": "Rigid-body rotation",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        3
+      ]
     },
     {
       "id": "jm26-physics-06",
@@ -197,15 +255,22 @@
       "ordinal": 6,
       "title": "Gravity",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        3
+      ]
     },
     {
       "id": "jm26-physics-07",
       "subject": "physics",
       "ordinal": 7,
-      "title": "Solid and fluid properties",
+      "title": "Materials, fluids and thermal properties",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        3,
+        4
+      ]
     },
     {
       "id": "jm26-physics-08",
@@ -213,7 +278,10 @@
       "ordinal": 8,
       "title": "Thermodynamics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        4
+      ]
     },
     {
       "id": "jm26-physics-09",
@@ -221,7 +289,10 @@
       "ordinal": 9,
       "title": "Gas kinetic theory",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        4
+      ]
     },
     {
       "id": "jm26-physics-10",
@@ -229,7 +300,10 @@
       "ordinal": 10,
       "title": "Oscillations and waves",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        4
+      ]
     },
     {
       "id": "jm26-physics-11",
@@ -237,7 +311,10 @@
       "ordinal": 11,
       "title": "Electrostatics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        4
+      ]
     },
     {
       "id": "jm26-physics-12",
@@ -245,7 +322,10 @@
       "ordinal": 12,
       "title": "Electric circuits",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        5
+      ]
     },
     {
       "id": "jm26-physics-13",
@@ -253,7 +333,10 @@
       "ordinal": 13,
       "title": "Magnetic fields and materials",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        5
+      ]
     },
     {
       "id": "jm26-physics-14",
@@ -261,7 +344,10 @@
       "ordinal": 14,
       "title": "Induction and AC",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        5
+      ]
     },
     {
       "id": "jm26-physics-15",
@@ -269,7 +355,10 @@
       "ordinal": 15,
       "title": "Electromagnetic waves",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        5
+      ]
     },
     {
       "id": "jm26-physics-16",
@@ -277,7 +366,10 @@
       "ordinal": 16,
       "title": "Geometric and wave optics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        5
+      ]
     },
     {
       "id": "jm26-physics-17",
@@ -285,7 +377,10 @@
       "ordinal": 17,
       "title": "Quantum nature of matter and light",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        6
+      ]
     },
     {
       "id": "jm26-physics-18",
@@ -293,7 +388,10 @@
       "ordinal": 18,
       "title": "Atomic and nuclear physics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        6
+      ]
     },
     {
       "id": "jm26-physics-19",
@@ -301,7 +399,10 @@
       "ordinal": 19,
       "title": "Semiconductor devices",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        6
+      ]
     },
     {
       "id": "jm26-physics-20",
@@ -309,7 +410,10 @@
       "ordinal": 20,
       "title": "Experimental physics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        6
+      ]
     },
     {
       "id": "jm26-chemistry-01",
@@ -317,7 +421,10 @@
       "ordinal": 1,
       "title": "Chemical quantities and stoichiometry",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        7
+      ]
     },
     {
       "id": "jm26-chemistry-02",
@@ -325,7 +432,10 @@
       "ordinal": 2,
       "title": "Atomic structure",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        7
+      ]
     },
     {
       "id": "jm26-chemistry-03",
@@ -333,7 +443,10 @@
       "ordinal": 3,
       "title": "Bonding and molecular geometry",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        7
+      ]
     },
     {
       "id": "jm26-chemistry-04",
@@ -341,7 +454,10 @@
       "ordinal": 4,
       "title": "Chemical thermodynamics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        7
+      ]
     },
     {
       "id": "jm26-chemistry-05",
@@ -349,7 +465,10 @@
       "ordinal": 5,
       "title": "Solutions",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        7
+      ]
     },
     {
       "id": "jm26-chemistry-06",
@@ -357,7 +476,10 @@
       "ordinal": 6,
       "title": "Chemical and ionic equilibrium",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        8
+      ]
     },
     {
       "id": "jm26-chemistry-07",
@@ -365,7 +487,10 @@
       "ordinal": 7,
       "title": "Redox and electrochemistry",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        8
+      ]
     },
     {
       "id": "jm26-chemistry-08",
@@ -373,7 +498,10 @@
       "ordinal": 8,
       "title": "Reaction kinetics",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        8
+      ]
     },
     {
       "id": "jm26-chemistry-09",
@@ -381,7 +509,10 @@
       "ordinal": 9,
       "title": "Periodic classification",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        8
+      ]
     },
     {
       "id": "jm26-chemistry-10",
@@ -389,7 +520,10 @@
       "ordinal": 10,
       "title": "p-block chemistry",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        8
+      ]
     },
     {
       "id": "jm26-chemistry-11",
@@ -397,7 +531,11 @@
       "ordinal": 11,
       "title": "d- and f-block chemistry",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        8,
+        9
+      ]
     },
     {
       "id": "jm26-chemistry-12",
@@ -405,7 +543,10 @@
       "ordinal": 12,
       "title": "Coordination chemistry",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        9
+      ]
     },
     {
       "id": "jm26-chemistry-13",
@@ -413,7 +554,10 @@
       "ordinal": 13,
       "title": "Organic separation and analysis",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        9
+      ]
     },
     {
       "id": "jm26-chemistry-14",
@@ -421,7 +565,10 @@
       "ordinal": 14,
       "title": "Organic chemistry foundations",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        9
+      ]
     },
     {
       "id": "jm26-chemistry-15",
@@ -429,7 +576,10 @@
       "ordinal": 15,
       "title": "Hydrocarbons",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        9
+      ]
     },
     {
       "id": "jm26-chemistry-16",
@@ -437,7 +587,10 @@
       "ordinal": 16,
       "title": "Halogenated organic compounds",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        9
+      ]
     },
     {
       "id": "jm26-chemistry-17",
@@ -445,7 +598,10 @@
       "ordinal": 17,
       "title": "Oxygen-containing organic compounds",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        10
+      ]
     },
     {
       "id": "jm26-chemistry-18",
@@ -453,7 +609,10 @@
       "ordinal": 18,
       "title": "Nitrogen-containing organic compounds",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        10
+      ]
     },
     {
       "id": "jm26-chemistry-19",
@@ -461,7 +620,10 @@
       "ordinal": 19,
       "title": "Biological molecules",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        10
+      ]
     },
     {
       "id": "jm26-chemistry-20",
@@ -469,7 +631,11 @@
       "ordinal": 20,
       "title": "Practical chemistry principles",
       "sourceId": "nta-jm-2026-syllabus",
-      "coverage": "unit-index-only"
+      "coverage": "unit-index-only",
+      "pages": [
+        10,
+        11
+      ]
     }
   ],
   "concepts": [
@@ -520,6 +686,213 @@
         "chem-amount-substance"
       ],
       "objective": "Use balanced equation coefficients to relate reactant and product amounts."
+    },
+    {
+      "id": "math-set-representation",
+      "subject": "mathematics",
+      "title": "Set representation",
+      "prerequisites": [
+        "math-set-membership"
+      ],
+      "objective": "Translate a finite set between a list and a defining condition."
+    },
+    {
+      "id": "math-set-complement",
+      "subject": "mathematics",
+      "title": "Complements",
+      "prerequisites": [
+        "math-set-operations"
+      ],
+      "objective": "Find the complement relative to a specified universal set."
+    },
+    {
+      "id": "math-set-laws",
+      "subject": "mathematics",
+      "title": "Set identities",
+      "prerequisites": [
+        "math-set-complement"
+      ],
+      "objective": "Test a set identity by reasoning about arbitrary membership."
+    },
+    {
+      "id": "math-power-set",
+      "subject": "mathematics",
+      "title": "Power sets",
+      "prerequisites": [
+        "math-set-membership"
+      ],
+      "objective": "Enumerate subsets of a small finite set and count them."
+    },
+    {
+      "id": "math-relations",
+      "subject": "mathematics",
+      "title": "Relations",
+      "prerequisites": [
+        "math-set-representation"
+      ],
+      "objective": "Represent a relation using ordered pairs and identify its domain and range."
+    },
+    {
+      "id": "math-equivalence",
+      "subject": "mathematics",
+      "title": "Equivalence relations",
+      "prerequisites": [
+        "math-relations"
+      ],
+      "objective": "Check reflexivity, symmetry and transitivity independently."
+    },
+    {
+      "id": "math-functions",
+      "subject": "mathematics",
+      "title": "Functions",
+      "prerequisites": [
+        "math-relations"
+      ],
+      "objective": "Decide whether each input is assigned exactly one output."
+    },
+    {
+      "id": "math-function-types",
+      "subject": "mathematics",
+      "title": "Function classification",
+      "prerequisites": [
+        "math-functions"
+      ],
+      "objective": "Determine injectivity and surjectivity relative to specified domain and codomain."
+    },
+    {
+      "id": "math-function-composition",
+      "subject": "mathematics",
+      "title": "Composition",
+      "prerequisites": [
+        "math-functions"
+      ],
+      "objective": "Compute a composition and determine where it is defined."
+    },
+    {
+      "id": "physics-si-units",
+      "subject": "physics",
+      "title": "Base and derived units",
+      "prerequisites": [
+        "physics-measurement-units"
+      ],
+      "objective": "Express a derived SI unit using base units."
+    },
+    {
+      "id": "physics-least-count",
+      "subject": "physics",
+      "title": "Instrument resolution",
+      "prerequisites": [
+        "physics-measurement-units"
+      ],
+      "objective": "Determine the smallest readable increment from an instrument scale."
+    },
+    {
+      "id": "physics-significant-figures",
+      "subject": "physics",
+      "title": "Significant figures",
+      "prerequisites": [
+        "physics-measurement-units"
+      ],
+      "objective": "Report a computed measurement at an appropriate significant-figure precision."
+    },
+    {
+      "id": "physics-measurement-error",
+      "subject": "physics",
+      "title": "Measurement error",
+      "prerequisites": [
+        "physics-least-count"
+      ],
+      "objective": "Distinguish absolute and relative measurement error in a stated example."
+    },
+    {
+      "id": "physics-dimensional-formula",
+      "subject": "physics",
+      "title": "Dimensions",
+      "prerequisites": [
+        "physics-si-units"
+      ],
+      "objective": "Express the dimensions of a derived quantity in base dimensions."
+    },
+    {
+      "id": "physics-dimensional-scaling",
+      "subject": "physics",
+      "title": "Dimensional scaling",
+      "prerequisites": [
+        "physics-dimensional-formula",
+        "physics-dimensional-check"
+      ],
+      "objective": "Infer a candidate power-law relationship and explain why dimensional consistency alone cannot prove it."
+    },
+    {
+      "id": "chem-matter-classification",
+      "subject": "chemistry",
+      "title": "Matter classification",
+      "prerequisites": [],
+      "objective": "Distinguish elements, compounds and mixtures from their descriptions."
+    },
+    {
+      "id": "chem-particle-model",
+      "subject": "chemistry",
+      "title": "Atomic and molecular models",
+      "prerequisites": [
+        "chem-matter-classification"
+      ],
+      "objective": "Use an atomic model to distinguish atoms, molecules and compounds."
+    },
+    {
+      "id": "chem-combination-laws",
+      "subject": "chemistry",
+      "title": "Chemical combination",
+      "prerequisites": [
+        "chem-particle-model"
+      ],
+      "objective": "Use mass data to test conservation and fixed composition."
+    },
+    {
+      "id": "chem-relative-mass",
+      "subject": "chemistry",
+      "title": "Relative masses",
+      "prerequisites": [
+        "chem-particle-model"
+      ],
+      "objective": "Calculate relative molecular mass from atomic masses."
+    },
+    {
+      "id": "chem-percent-composition",
+      "subject": "chemistry",
+      "title": "Mass composition",
+      "prerequisites": [
+        "chem-relative-mass"
+      ],
+      "objective": "Calculate each element's mass fraction in a compound."
+    },
+    {
+      "id": "chem-empirical-formula",
+      "subject": "chemistry",
+      "title": "Empirical formula",
+      "prerequisites": [
+        "chem-percent-composition",
+        "chem-amount-substance"
+      ],
+      "objective": "Derive the simplest whole-number atom ratio from composition data."
+    },
+    {
+      "id": "chem-molecular-formula",
+      "subject": "chemistry",
+      "title": "Molecular formula",
+      "prerequisites": [
+        "chem-empirical-formula"
+      ],
+      "objective": "Use molar mass and empirical formula mass to determine a molecular formula."
+    },
+    {
+      "id": "chem-balanced-equation",
+      "subject": "chemistry",
+      "title": "Balanced equations",
+      "prerequisites": [
+        "chem-particle-model"
+      ],
+      "objective": "Balance an equation without changing the chemical formula of any species."
     }
   ],
   "mappings": [
@@ -550,6 +923,121 @@
     },
     {
       "conceptId": "chem-stoichiometry",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-set-representation",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-set-complement",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-set-laws",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-power-set",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-relations",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-equivalence",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-functions",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-function-types",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-function-composition",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-si-units",
+      "unitId": "jm26-physics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-least-count",
+      "unitId": "jm26-physics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-significant-figures",
+      "unitId": "jm26-physics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-measurement-error",
+      "unitId": "jm26-physics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-dimensional-formula",
+      "unitId": "jm26-physics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-dimensional-scaling",
+      "unitId": "jm26-physics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-matter-classification",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-particle-model",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-combination-laws",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-relative-mass",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-percent-composition",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-empirical-formula",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-molecular-formula",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-balanced-equation",
       "unitId": "jm26-chemistry-01",
       "review": "draft"
     }
