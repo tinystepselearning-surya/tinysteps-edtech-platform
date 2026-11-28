@@ -8,6 +8,8 @@ import {isStaticReviewRoute} from '../packages/academy/site/static-review.ts';
 const learning=new Set(['home','jee','blog','about','resources','exam-guide','revision','question-bank','daily-practice','test-centre','concepts']);
 const planned=new Set(['live','neet','foundation','results','counselling']);
 export function pageClass(id){
+ if(id.startsWith('concept-'))return 'concept';
+ if(id.startsWith('solved-'))return 'solved-problem';
  if(id.startsWith('chapter-'))return 'chapter';
  if(id.startsWith('subject-'))return 'subject';
  if(learning.has(id))return 'public-candidate';
@@ -29,7 +31,7 @@ export function inspectPage(route,html){
  const canonical=links.find(t=>attribute(t,'rel').toLowerCase()==='canonical');
  // Exclude noscript fallback. This records markup, not semantic quality or a browser crawl.
  const visible=html.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi,'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
- return {id:route.id,path:route.path,category:pageClass(route.id),staticExpected:isStaticReviewRoute(route.id),title,description:description?attribute(description,'content'):'',canonical:canonical?attribute(canonical,'href'):'',noindex:!!robots&&attribute(robots,'content').split(',').some(x=>x.trim().toLowerCase()==='noindex'),initialH1Count:[...visible.matchAll(/<h1\b[^>]*>/gi)].length,emptyRoot:/<div id="root">\s*<\/div>/.test(visible),initialAnchorCount:[...visible.matchAll(/<a\b[^>]*href=/gi)].length,jsonLdCount:[...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["']/gi)].length};
+ return {id:route.id,path:route.path,category:pageClass(route.id),staticExpected:isStaticReviewRoute(route.id),title,description:description?attribute(description,'content'):'',canonical:canonical?attribute(canonical,'href'):'',noindex:!!robots&&attribute(robots,'content').split(',').some(x=>x.trim().toLowerCase()==='noindex'),initialH1Count:[...visible.matchAll(/<h1\b[^>]*>/gi)].length,emptyRoot:/<div\b[^>]*\bid="root"[^>]*>\s*<\/div>/.test(visible),initialAnchorCount:[...visible.matchAll(/<a\b[^>]*href=/gi)].length,jsonLdCount:[...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["']/gi)].length};
 }
 export function auditAcademy(read,exists){
  const rows=reviewRoutes.map(r=>inspectPage(r,read(reviewRouteFile(r.path))));

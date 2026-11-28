@@ -1,0 +1,20 @@
+import {conceptPages,solvedPages,academicReference} from '../../../packages/academy/site/academic-pages';
+import {subjectPages} from '../../../packages/academy/site/knowledge-pages';
+import type {ReviewView} from '../../../packages/academy/site/review-routes';
+import {SiteLink} from './InstitutionalPages';
+import {AcademicVisual} from './AcademicVisuals';
+const labels={explanation:'Understand the concept','worked-example':'Worked example', 'independent-practice':'Try independently',misconception:'Avoid this mistake',retrieval:'Recall and explain'};
+function answerText(answer:typeof solvedPages[number]['question']['body']['answer']){return answer.type==='numeric'?answer.value:answer.choices.find(c=>c.id===answer.correctId)?.text;}
+export function AcademicResourcePage({view,go,onPractice}:{view:ReviewView;go:(id:ReviewView)=>void;onPractice:(ids:string[])=>void}){
+ const concept=conceptPages.find(p=>p.id===view),solved=solvedPages.find(p=>p.id===view),page=concept||solved;
+ if(!page)return null;
+ const subject=subjectPages.find(s=>s.subject===page.concept.subject)!;
+ const linked=conceptPages.find(p=>p.concept.id===page.concept.id);
+ const related=solvedPages.filter(p=>p.concept.id===page.concept.id&&p.id!==view);
+ return <section className="inst-page"><nav aria-label="Academic breadcrumb" className="knowledge-links"><SiteLink to="resources" go={go}>Study materials</SiteLink><SiteLink to={subject.id} go={go}>{subject.title}</SiteLink><SiteLink to={page.chapter.id} go={go}>{page.chapter.title}</SiteLink></nav>
+ <div className="inst-page-heading"><p className="eyebrow">JEE MAIN · ORIGINAL HISTORICAL 2026 DRAFT</p><h1>{concept?concept.concept.title:solved!.question.title}</h1><p>{concept?concept.concept.objective:'Original worked problem · '+page.chapter.title}</p></div>
+ {concept&&<><section className="inst-section"><h2>Concept explanation and worked examples</h2>{concept.lessons.map(l=><article key={l.id}><h3>{l.title}</h3>{l.body.blocks.map((b,i)=><div key={i}><h4>{labels[b.kind]}</h4><p>{b.text}</p></div>)}<AcademicVisual lessonId={l.id}/></article>)}</section><section className="inst-section"><h2>Practise this concept</h2><p>{concept.questionIds.length} linked original draft questions.</p><button className="inst-primary" onClick={()=>onPractice(concept.questionIds.slice(0,30))}>Practise this concept</button></section></>}
+ {solved&&<section className="inst-section"><h2>Problem</h2><p>{solved.question.body.stem}</p><h2>Worked solution</h2><p>{solved.question.body.solution}</p><h2>Answer</h2><p>{answerText(solved.question.body.answer)}</p>{linked&&<p><SiteLink to={linked.id} go={go}>Understand {linked.concept.title}</SiteLink></p>}</section>}
+ <section className="inst-section"><h2>Prerequisite concepts</h2>{page.concept.prerequisites.length?<ul>{page.concept.prerequisites.map(id=>{const p=conceptPages.find(c=>c.concept.id===id),c=academicReference.concepts.find(c=>c.id===id);return <li key={id}>{p?<SiteLink to={p.id} go={go}>{p.concept.title}</SiteLink>:c?.title||id}</li>;})}</ul>:<p>No direct prerequisites indexed.</p>}<h2>Continue learning</h2><p><SiteLink to={page.chapter.id} go={go}>Return to {page.chapter.title}</SiteLink></p>{related.map(p=><p key={p.id}><SiteLink to={p.id} go={go}>{p.question.title}</SiteLink></p>)}<p><SiteLink to="revision" go={go}>Explore formula revision</SiteLink></p></section>
+ <p className="inst-note">Original academic draft. Historical 2026 reference. Independent faculty review and current-cycle reconciliation pending. Not an official examination question or certified syllabus guide.</p></section>;
+}

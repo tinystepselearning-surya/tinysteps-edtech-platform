@@ -1,5 +1,6 @@
 // Exact static route allowlist for the non-indexed development review only.
 import {chapterPages,subjectPages} from './knowledge-pages.ts';
+import {academicPages} from './academic-pages.ts';
 export const reviewRoutes=[
  {id:'home',path:'/',title:'Tiny Steps Academy',description:'Online STEM and competitive examination preparation.'},
  {id:'live',path:'/online-courses/live-programmes/',title:'Online preparation programmes',description:'Explore planned long-term, revision and test preparation pathways.'},
@@ -25,7 +26,8 @@ export const reviewRoutes=[
  {id:'concepts',path:'/jee-main/concepts/',title:'Concept and prerequisite explorer',description:'Explore indexed concepts and draft learning resources.'},
  {id:'coverage',path:'/review/academic-coverage/',title:'Academic coverage review',description:'Inspect draft resource links and missing concept materials.'},
  ...subjectPages.map(p=>({id:p.id,path:p.path,title:p.title,description:'Explore historical syllabus units, original draft notes and practice.'})),
- ...chapterPages.map(p=>({id:p.id,path:p.path,title:p.title,description:p.summary}))
+ ...chapterPages.map(p=>({id:p.id,path:p.path,title:p.title,description:p.summary})),
+ ...academicPages.map(({id,path,title,description})=>({id,path,title,description}))
 ] as const;
 export type ReviewView=typeof reviewRoutes[number]['id'];
 export function routeFor(id:ReviewView){const r=reviewRoutes.find(x=>x.id===id);if(!r)throw Error('Unknown review route');return r;}

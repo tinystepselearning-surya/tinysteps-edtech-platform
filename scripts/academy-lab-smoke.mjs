@@ -29,6 +29,7 @@ try{
    assert.ok(await staticPage.getByText('Spin-only magnetic moment',{exact:true}).first().isVisible());
   }finally{await staticContext.close();}
  }
+ if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/physics/electrostatics/');await page.getByRole('link',{name:'Capacitors',exact:true}).click();await page.getByRole('heading',{name:'Capacitors',exact:true,level:1}).waitFor();assert.match(await page.locator('main').innerText(),/Capacitance C=Q\/V/);await page.getByRole('link',{name:'Energy of capacitors in series',exact:true}).click();await page.getByRole('heading',{name:'Worked solution',exact:true}).waitFor();assert.match(await page.locator('main').innerText(),/600 μJ/);await page.getByRole('link',{name:'Understand Capacitors',exact:true}).click();await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/2 available questions/);}
  await page.goto(origin);
  const nav=page.getByRole('navigation',{name:'Main navigation'});
  await page.getByRole('heading',{name:/Prepare for your next academic milestone/}).waitFor();

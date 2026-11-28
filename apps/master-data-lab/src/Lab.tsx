@@ -11,6 +11,7 @@ import {PracticeWorkspace} from './PracticeWorkspace';
 import {LearningWorkspace} from './LearningWorkspace';
 import {ResourceWorkspace} from './ResourceWorkspace';
 import {RevisionWorkspace} from './RevisionWorkspace';
+import {AcademicResourcePage} from './AcademicResourcePage';
 import {KnowledgeWorkspace,KnowledgeLinks} from './KnowledgeWorkspace';
 import {PerformanceWorkspace} from './PerformanceWorkspace';
 import {recordSession,recordLessonView,type AssessmentResult,type SessionRecord,type LessonView} from '../../../packages/academy/assessment/performance';
@@ -64,6 +65,7 @@ export function Lab({initialView,prerendered=false}:{initialView:View;prerendere
  {(ready||view==='resources')&&<div hidden={view!=='resources'}><div className="workspace-heading"><p className="eyebrow">ACADEMIC RESOURCE DIRECTORY · DRAFT</p><h1>JEE Main study materials</h1><p>Explore Mathematics, Physics and Chemistry by chapter and concept.</p></div><KnowledgeLinks go={navigate}/><ResourceWorkspace onLesson={openLesson}/></div>}
  {(ready||view==='site-plan')&&<div hidden={view!=='site-plan'}><div className="workspace-heading"><p className="eyebrow">WEBSITE DEVELOPMENT REVIEW</p><h1>Academy website structure</h1></div><SiteReviewWorkspace onResources={()=>navigate('resources')} onPractice={()=>navigate('practice')}/></div>}
  {(view==='exam-guide'||view.startsWith('subject-')||view.startsWith('chapter-'))&&<KnowledgeWorkspace view={view} go={navigate} onLesson={openLesson} onPractice={openChapterPractice} onConceptPractice={openSelectedPractice}/>}
+ {(view.startsWith('concept-')||view.startsWith('solved-'))&&<AcademicResourcePage view={view} go={navigate} onPractice={openSelectedPractice}/>}
  {(view==='revision'||view==='concepts'||view==='coverage')&&<RevisionWorkspace history={history} key={view} view={view} go={navigate} onLesson={openLesson} onPractice={openSelectedPractice}/>}
  {(view==='question-bank'||view==='daily-practice')&&<QuestionBankWorkspace key={view} daily={view==='daily-practice'} go={navigate} onPractice={openSelectedPractice}/>}
  {(ready||view==='test-centre')&&<div hidden={view!=='test-centre'}><TestCentreWorkspace onActiveChange={setTimedActive} otherAssessmentActive={practiceActive} onPractice={openSelectedPractice} onLesson={openLesson} completedQuestionIds={completedTimedQuestionIds(history)} onComplete={(r,title)=>trackResult('timed-test',0,r,title)}/></div>}
