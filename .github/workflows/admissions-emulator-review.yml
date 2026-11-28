@@ -1,0 +1,35 @@
+name: Admissions Auth and Firestore emulator verification
+on:
+  pull_request:
+    paths:
+      - 'infrastructure/admissions/**'
+      - 'scripts/admissions-review/staff-role-policy.mjs'
+      - 'firebase.admissions-emulator-review.json'
+      - '.github/workflows/admissions-emulator-review.yml'
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install isolated pinned emulator tooling
+        run: npm install --prefix infrastructure/admissions/emulator --ignore-scripts --no-audit --no-fund --no-package-lock
+      - name: Run isolated Firebase integration tests
+        env:
+          GCLOUD_PROJECT: demo-tiny-steps-admissions
+          FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
+          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+          CI: 'true'
+        run: |
+          infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/staff-service.test.mjs"
