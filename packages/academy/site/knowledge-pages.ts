@@ -309,6 +309,86 @@ export const chapterPages=[
         "condition": "Constant temperature; consistent units."
       }
     ]
+  },
+  {
+    "id": "chapter-mathematics-05",
+    "unitId": "jm26-mathematics-05",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/binomial-theorem/",
+    "title": "Binomial theorem",
+    "summary": "Use finite expansions, coefficients and constant terms.",
+    "formulas": [
+      {
+        "title": "General term",
+        "expression": "Tᵣ₊₁ = C(n,r)aⁿ⁻ʳbʳ",
+        "condition": "Integer n nonnegative; r=0,…,n."
+      },
+      {
+        "title": "Coefficient sum",
+        "expression": "Σ C(n,r)=2ⁿ",
+        "condition": "Evaluate (1+x)ⁿ at x=1."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-05",
+    "unitId": "jm26-physics-05",
+    "subject": "physics",
+    "path": "/jee-main/physics/rotational-motion/",
+    "title": "Rotational motion",
+    "summary": "Connect mass distribution, torque and angular motion.",
+    "formulas": [
+      {
+        "title": "Centre of mass",
+        "expression": "rCM = Σmᵢrᵢ / Σmᵢ",
+        "condition": "Mass-weighted position."
+      },
+      {
+        "title": "Torque",
+        "expression": "τ = r × F",
+        "condition": "About specified origin."
+      },
+      {
+        "title": "Parallel axis",
+        "expression": "I = ICM + Md²",
+        "condition": "Parallel axis through centre of mass as reference."
+      },
+      {
+        "title": "Rotational energy",
+        "expression": "K = Iω²/2",
+        "condition": "Fixed-axis rigid rotation."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-05",
+    "unitId": "jm26-chemistry-05",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/solutions/",
+    "title": "Solutions",
+    "summary": "Concentration, vapour pressure and colligative effects.",
+    "formulas": [
+      {
+        "title": "Molality",
+        "expression": "m = nsolute / kg solvent",
+        "condition": "Not solution mass."
+      },
+      {
+        "title": "Raoult's law",
+        "expression": "pᵢ = xᵢpᵢ°",
+        "condition": "Ideal solution."
+      },
+      {
+        "title": "Freezing depression",
+        "expression": "ΔTf = iKfm",
+        "condition": "Dilute solution approximation."
+      },
+      {
+        "title": "Osmotic pressure",
+        "expression": "π = iCRT",
+        "condition": "Dilute ideal approximation, absolute temperature."
+      }
+    ]
   }
 ] as const;
 export const subjectPages=[{id:'subject-mathematics',subject:'mathematics',path:'/jee-main/mathematics/',title:'JEE Main Mathematics'},{id:'subject-physics',subject:'physics',path:'/jee-main/physics/',title:'JEE Main Physics'},{id:'subject-chemistry',subject:'chemistry',path:'/jee-main/chemistry/',title:'JEE Main Chemistry'}] as const;

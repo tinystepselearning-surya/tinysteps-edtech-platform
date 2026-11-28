@@ -3,9 +3,11 @@ import opening from '../../../packages/academy/content/jee-opening-units-drafts.
 import second from '../../../packages/academy/content/jee-second-units-drafts.json';
 import third from '../../../packages/academy/content/jee-third-units-drafts.json';
 import fourth from '../../../packages/academy/content/jee-fourth-units-drafts.json';
+import fifth from '../../../packages/academy/content/jee-fifth-units-drafts.json';
+export const fifthDrafts=fifth;
 export const fourthDrafts=fourth;
 export const initialDrafts=initial;
 export const openingDrafts=opening;
 export const secondDrafts=second;
 export const thirdDrafts=third;
-export const allDrafts=[...initial,...opening,...second,...third,...fourth];
+export const allDrafts=[...initial,...opening,...second,...third,...fourth,...fifth];
