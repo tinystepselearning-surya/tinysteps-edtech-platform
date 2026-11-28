@@ -1,7 +1,7 @@
 # EDX-02C/D — guarded initial Hosting release
 Status: candidate; no production approval. This is a permanent foundation with preview-only content, not a launch. No SDK or live collection is enabled.
 ## Scope and preconditions
-Architecture PR #1 remains unmerged. Confirm rules in the console, IAM separately, and project identities before release. Obtain an approved exact commit with a committed npm lockfile, passing npm ci, audit (review moderate/low findings too), tests, static render checks and browser smoke tests. Verify Firebase CLI config parsing via isolated emulation before live use. No Firebase credentials in CI. No broad deploy command. No write to English or demonstration project.
+Architecture PR #1 and application PR #2 require integration and passing main CI. Owner-provided direct IAM and client rules evidence reviewed; remaining IAM checks and scoped release authorization are separate. Obtain an approved exact commit with a committed npm lockfile, passing npm ci, audit (review moderate/low findings too), tests, static render checks and browser smoke tests. Verify Firebase CLI config parsing via isolated emulation before live use. No Firebase credentials in CI. No broad deploy command. No write to English or demonstration project.
 ## Local verification
 Use the pinned Node version. npm ci; npm test; npm run build. Run both release plans, compare hashes with approved build. Configs are at repository root; plans are read-only and fail on wrong project/site/build directory, missing noindex or unexpected files. Plans are not authorization and cannot prevent an operator with broader cloud permissions from bypassing them.
 ## Hosting target and domain sequence
@@ -11,4 +11,4 @@ Use the pinned Node version. npm ci; npm test; npm run build. Run both release p
 4. Only after both new sites are connected, verified and accepted, inspect old sites and confirm no domain, release, or traffic dependencies. Owner separately authorizes deleting tinysteps-learning-academy and tinysteps-learning-admissions from tinysteps-react-v1. Never delete tinysteps-react-v1 default site. Site deletion is irreversible.
 Reference: https://firebase.google.com/docs/hosting/custom-domain
 ## Release gates still open
-Committed lockfile; actual dependency audit result; browser and Hosting emulator checks; deployed rules/IAM verification; architecture review; release approval; DNS and HTTPS verification. Noindex is not authentication; avoid sensitive content in publicly reachable preview.
+Integrated main CI; scoped deployment identity or owner-operated explicitly targeted release; inherited/resource IAM and key review before live backend; exact preview release approval; DNS and HTTPS verification. Noindex is not authentication; avoid sensitive content in publicly reachable preview.
