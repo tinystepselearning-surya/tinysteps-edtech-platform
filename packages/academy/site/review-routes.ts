@@ -19,6 +19,7 @@ export const reviewRoutes=[
  {id:'exam-guide',path:'/jee-main/exam/',title:'JEE Main examination guide',description:'Official examination resources and historical-reference scope.'},
  {id:'question-bank',path:'/jee-main/question-bank/',title:'JEE Main question bank',description:'Filter original draft questions and prepare a custom practice set.'},
  {id:'daily-practice',path:'/jee-main/daily-practice/',title:'Daily practice problems',description:'Rotating draft PCM practice selection.'},
+ {id:'test-centre',path:'/jee-main/test-centre/',title:'Timed test centre',description:'Chapter and PCM part-syllabus test simulations.'},
  ...subjectPages.map(p=>({id:p.id,path:p.path,title:p.title,description:'Explore historical syllabus units, original draft notes and practice.'})),
  ...chapterPages.map(p=>({id:p.id,path:p.path,title:p.title,description:p.summary}))
 ] as const;
