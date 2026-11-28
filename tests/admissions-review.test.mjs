@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildPages,pages,partners,resolvePage} from '../apps/admissions-review/src/catalogue.ts';
+test('nine draft campuses have stable unique tenant-scoped routes',()=>{assert.equal(partners[0].campuses.length,9);assert.equal(pages.filter(p=>p.kind==='campus').length,9);assert.equal(new Set(pages.map(p=>p.path)).size,pages.length);assert.equal(new Set(pages.filter(p=>p.kind==='campus').map(p=>p.title)).size,9);assert.ok(pages.every(p=>p.title&&p.description));});
+test('unknown or malformed paths fail closed',()=>{assert.equal(resolvePage('/other/campuses/kukatpally/'),undefined);assert.equal(resolvePage('/sri-rama/../'),undefined);assert.equal(resolvePage('//sri-rama/'),undefined);assert.equal(resolvePage('/sri-rama/campuses/kukatpally')?.campus?.id,'campus-kukatpally');});
+test('partner paths isolate campus ownership',()=>{const p=partners[0];const extra={...p,id:'partner-example',slug:'example',name:'Fictional test partner',campuses:[{...p.campuses[0],id:'example-campus'}]};const all=buildPages([p,extra]);assert.equal(all.find(x=>x.path==='/example/campuses/kukatpally/')?.partner?.id,'partner-example');assert.throws(()=>buildPages([p,p]));assert.throws(()=>buildPages([{...p,campuses:[p.campuses[0],p.campuses[0]]}]));});
