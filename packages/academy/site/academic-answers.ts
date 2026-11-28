@@ -2,6 +2,48 @@ import {academicReference} from './academic-pages.ts';
 type AnswerPair=readonly [string,string];
 const conceptAnswers:Record<string,AnswerPair>={
 
+  "math-trig-functions": [
+    "How do the unit circle and periodicity determine trigonometric values?",
+    "On a unit circle the point at angle θ has coordinates (cos θ,sin θ). The sine and cosine repeat every 2π radians; tangent is their ratio, defined when cosine is nonzero, and repeats every π. Quadrant and reference angle determine the signs and magnitudes. One revolution is 2π radians or 360°."
+  ],
+  "math-trig-identities": [
+    "How do trigonometric identities simplify expressions?",
+    "The identity sin²θ+cos²θ=1 follows from the unit circle. The addition formula sin(A+B)=sin A cos B+cos A sin B and cosine addition formula lead to double-angle identities. In particular cos 2θ=1−2sin²θ=2cos²θ−1. Dividing identities is allowed only where denominators are nonzero; an algebraic simplification need not extend the original domain."
+  ],
+  "math-inverse-trig": [
+    "Why are principal ranges needed for inverse trigonometric functions?",
+    "Trigonometric functions are periodic and therefore not one-to-one on their full domains. Restrict sine to [−π/2,π/2], cosine to [0,π], and tangent to (−π/2,π/2) to define their inverses. Arcsine and arccosine take inputs from [−1,1]; arctangent accepts any real input. The inverse returns the unique angle in its principal range, not every solution of a trigonometric equation."
+  ],
+  "physics-induction": [
+    "How does changing magnetic flux induce an emf?",
+    "Magnetic flux through a planar loop in a uniform field is Φ=B A cos θ, with θ measured from the oriented area normal. Faraday's law gives induced emf ε=−N dΦ/dt for N identical turns linked by the same flux. Lenz's law fixes the sign: the induced current, if the circuit is closed, produces a magnetic effect opposing the change in flux. A moving conducting rod may develop motional emf Bℓv when field, rod and velocity are mutually perpendicular."
+  ],
+  "physics-ac-circuit": [
+    "How are impedance and average power calculated in a series RLC circuit?",
+    "For sinusoidal voltage v=Vm sin ωt, Vrms=Vm/√2; similarly Irms=Im/√2 for sinusoidal current. In a series RLC circuit XL=ωL and XC=1/(ωC). Impedance Z=√[R²+(XL−XC)²], current Irms=Vrms/Z and average power P=Vrms Irms cos φ, with cos φ=R/Z. Resonance occurs at ω₀=1/√(LC), where reactances cancel and current is maximal for fixed voltage and nonzero R."
+  ],
+  "physics-transformer": [
+    "How do transformer turns ratios determine voltage and current?",
+    "A transformer uses changing magnetic flux to induce emf in a secondary winding. For an ideal transformer with both windings linked by the same alternating flux, Vs/Vp=Ns/Np and Ip/Is=Ns/Np, using RMS magnitudes. Input and output average powers are equal in the lossless model. A step-up transformer increases voltage and reduces current for a specified transmitted power; steady DC cannot sustain transformer action."
+  ],
+  "chem-organic-names": [
+    "How are simple organic compounds classified and named?",
+    "Classify organic compounds by their carbon skeleton and functional groups, such as alcohol, aldehyde, ketone, carboxylic acid and amine. For simple IUPAC names, choose a parent chain containing the principal characteristic group and relevant multiple bonds, number it according to the applicable priority rules, name substituents with locants, and apply the appropriate suffix. An aldehyde has a terminal carbonyl carbon bonded to hydrogen; a ketone carbonyl carbon is bonded to two carbons."
+  ],
+  "chem-organic-isomerism": [
+    "What is the difference between constitutional isomers and stereoisomers?",
+    "Isomers share a molecular formula. Constitutional isomers differ in atom connectivity, including chain, position and functional-group isomerism. Stereoisomers have the same connectivity but different spatial arrangements. Restricted rotation can produce alkene geometrical isomers when each alkene carbon has two different substituents. A tetrahedral carbon with four distinct substituents can be a stereogenic centre; chirality means a structure is not superimposable on its mirror image."
+  ],
+  "chem-organic-electron-effects": [
+    "How do electronic effects influence organic intermediate stability?",
+    "Inductive effects transmit electron withdrawal or donation through sigma bonds and usually weaken with distance. Resonance describes electron delocalisation over connected orbitals; valid contributors retain atom connectivity and differ in electron arrangement. Hyperconjugation involves interaction of adjacent sigma bonds with a suitable orbital. These effects can stabilise charge or radical character, but comparisons depend on structure and conditions."
+  ],
+  "chem-organic-reaction-types": [
+    "How are common organic reactions classified?",
+    "A nucleophile donates an electron pair to form a bond; an electrophile accepts an electron pair. Substitution replaces an atom or group, addition joins groups across a multiple bond, elimination removes groups and creates a multiple bond, and rearrangement changes connectivity. Homolytic bond cleavage gives radicals; heterolytic cleavage assigns the bonding pair to one fragment. Reaction conditions and mechanisms determine which pathway is favoured."
+  ]
+,
+
   "math-data-centre": [
     "How do mean, median and mode describe data?",
     "The arithmetic mean is the sum divided by the number of observations; for frequencies it is Σfx/Σf. The median is the middle ordered observation, or mean of the two middle observations for even sample size. The mode is the most frequent value. For grouped intervals, class midpoints estimate the mean; median and mode can be estimated using within-class interpolation."
@@ -227,6 +269,20 @@ const conceptAnswers:Record<string,AnswerPair>={
   ]
 };
 const chapterAnswers:Record<string,AnswerPair>={
+
+  "jm26-mathematics-14": [
+    "What does trigonometry study?",
+    "Trigonometry relates angles to ratios and coordinates through periodic functions. Identities connect these functions, while inverse functions recover principal angles on restricted ranges. Domain restrictions are essential when simplifying expressions or solving equations."
+  ],
+  "jm26-physics-14": [
+    "What links electromagnetic induction and alternating current?",
+    "A change in magnetic flux induces an emf according to Faraday's law. Periodically varying flux can generate alternating voltage, whose circuit behaviour depends on resistance, inductance and capacitance. Transformers use mutual induction to change voltage levels."
+  ],
+  "jm26-chemistry-14": [
+    "What is general organic chemistry?",
+    "General organic chemistry explains how carbon compounds are named, how their structures differ, how electron distribution influences stability and how bonds change during reactions. These principles provide a foundation for studying specific families of organic compounds."
+  ]
+,
 
   "jm26-mathematics-13": [
     "How do statistics and probability differ?",

@@ -1162,6 +1162,122 @@ export const chapterPages=[
         "condition": "Only if compound contains exclusively C,H,O."
       }
     ]
+  },
+
+  {
+    "id": "chapter-mathematics-14",
+    "unitId": "jm26-mathematics-14",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/trigonometry/",
+    "title": "Trigonometry",
+    "summary": "Trigonometric functions, identities, periodicity and inverse principal values.",
+    "formulas": [
+      {
+        "title": "Unit circle",
+        "expression": "sin²θ+cos²θ=1",
+        "condition": "Real θ."
+      },
+      {
+        "title": "Tangent",
+        "expression": "tan θ=sin θ/cos θ",
+        "condition": "cos θ nonzero."
+      },
+      {
+        "title": "Sine addition",
+        "expression": "sin(A+B)=sin A cos B+cos A sin B",
+        "condition": "Real angles."
+      },
+      {
+        "title": "Cosine addition",
+        "expression": "cos(A+B)=cos A cos B−sin A sin B",
+        "condition": "Real angles."
+      },
+      {
+        "title": "Double angle",
+        "expression": "cos 2θ=1−2sin²θ",
+        "condition": "Real θ."
+      },
+      {
+        "title": "Principal inverse ranges",
+        "expression": "arcsin: [−π/2,π/2]; arccos: [0,π]; arctan: (−π/2,π/2)",
+        "condition": "Real-valued inverse functions."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-14",
+    "unitId": "jm26-physics-14",
+    "subject": "physics",
+    "path": "/jee-main/physics/electromagnetic-induction-alternating-current/",
+    "title": "Electromagnetic induction and alternating current",
+    "summary": "Flux, induced emf, series RLC circuits, resonance, average power and transformers.",
+    "formulas": [
+      {
+        "title": "Magnetic flux",
+        "expression": "Φ=BA cos θ",
+        "condition": "Uniform field, planar loop; θ to area normal."
+      },
+      {
+        "title": "Faraday law",
+        "expression": "ε=−N dΦ/dt",
+        "condition": "Identical flux linkage per turn."
+      },
+      {
+        "title": "Sinusoidal RMS",
+        "expression": "Vrms=Vm/√2",
+        "condition": "Sinusoidal waveform."
+      },
+      {
+        "title": "Series RLC impedance",
+        "expression": "Z=√[R²+(ωL−1/(ωC))²]",
+        "condition": "Steady sinusoidal series RLC."
+      },
+      {
+        "title": "Resonance",
+        "expression": "ω₀=1/√(LC)",
+        "condition": "Ideal series RLC with positive R."
+      },
+      {
+        "title": "Average power",
+        "expression": "P=Vrms Irms cos φ",
+        "condition": "Sinusoidal steady state."
+      },
+      {
+        "title": "Ideal transformer",
+        "expression": "Vs/Vp=Ns/Np; Ip/Is=Ns/Np",
+        "condition": "Lossless ideal transformer under AC."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-14",
+    "unitId": "jm26-chemistry-14",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/general-organic-chemistry/",
+    "title": "General organic chemistry",
+    "summary": "Functional groups, nomenclature, isomerism, electronic effects and fundamental reaction types.",
+    "formulas": [
+      {
+        "title": "Organic nomenclature",
+        "expression": "Parent + substituent locants + principal suffix",
+        "condition": "Apply the relevant IUPAC priority rules."
+      },
+      {
+        "title": "Alkene E/Z criterion",
+        "expression": "Two different substituents on each double-bond carbon",
+        "condition": "For the stated alkene stereoisomerism."
+      },
+      {
+        "title": "Resonance",
+        "expression": "Same nuclei/connectivity; differing electron arrangements",
+        "condition": "Valid contributors to a delocalised structure."
+      },
+      {
+        "title": "Reaction classes",
+        "expression": "Substitution / addition / elimination / rearrangement",
+        "condition": "Classify net connectivity change."
+      }
+    ]
   }
 
 ] as const;

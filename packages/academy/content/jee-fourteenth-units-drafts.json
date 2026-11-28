@@ -1,0 +1,1044 @@
+[
+  {
+    "id": "lesson-trig-periodicity",
+    "title": "Trigonometric functions and periodicity",
+    "conceptIds": [
+      "math-trig-functions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "On a unit circle the point at angle θ has coordinates (cos θ,sin θ). The sine and cosine repeat every 2π radians; tangent is their ratio, defined when cosine is nonzero, and repeats every π. Quadrant and reference angle determine the signs and magnitudes. One revolution is 2π radians or 360°."
+        },
+        {
+          "kind": "worked-example",
+          "text": "At 150° the reference angle is 30°. Sine is 1/2, cosine is −√3/2 and tangent is −1/√3."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find sin 330°, cos 330° and tan 330°."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Reference angle 30°, fourth quadrant: −1/2, √3/2, −1/√3 respectively."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not assume that all three functions have the same period or that tangent exists at odd multiples of π/2."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does adding π change the sign of sine but not the value of tangent?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-trig-identities",
+    "title": "Trigonometric identities and domains",
+    "conceptIds": [
+      "math-trig-identities"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The identity sin²θ+cos²θ=1 follows from the unit circle. The addition formula sin(A+B)=sin A cos B+cos A sin B and cosine addition formula lead to double-angle identities. In particular cos 2θ=1−2sin²θ=2cos²θ−1. Dividing identities is allowed only where denominators are nonzero; an algebraic simplification need not extend the original domain."
+        },
+        {
+          "kind": "worked-example",
+          "text": "sin 75°=sin(45°+30°)=(√6+√2)/4. Also 1−cos 2θ=2sin²θ."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Simplify (1−cos 2θ)/sin θ and state the restriction."
+        },
+        {
+          "kind": "worked-example",
+          "text": "It equals 2sin θ on the original domain sin θ nonzero."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not cancel factors without excluding their zero values, and do not distribute sine over addition."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive cos 2θ using the cosine addition formula."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-inverse-trig",
+    "title": "Inverse trigonometric principal values",
+    "conceptIds": [
+      "math-inverse-trig"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Trigonometric functions are periodic and therefore not one-to-one on their full domains. Restrict sine to [−π/2,π/2], cosine to [0,π], and tangent to (−π/2,π/2) to define their inverses. Arcsine and arccosine take inputs from [−1,1]; arctangent accepts any real input. The inverse returns the unique angle in its principal range, not every solution of a trigonometric equation."
+        },
+        {
+          "kind": "worked-example",
+          "text": "arcsin(sin 5π/6)=π/6, since sin 5π/6=1/2 and π/6 lies in the arcsine principal range."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find arccos(cos 5π/3) and arctan(tan 3π/4)."
+        },
+        {
+          "kind": "worked-example",
+          "text": "π/3 and −π/4 respectively."
+        },
+        {
+          "kind": "misconception",
+          "text": "Inverse sine means arcsine, not the reciprocal cosecant. Cancellation requires the original angle to lie in the principal range."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why arccos(−1/2) is 2π/3 rather than 4π/3."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-electromagnetic-induction",
+    "title": "Magnetic flux, Faraday and Lenz laws",
+    "conceptIds": [
+      "physics-induction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Magnetic flux through a planar loop in a uniform field is Φ=B A cos θ, with θ measured from the oriented area normal. Faraday's law gives induced emf ε=−N dΦ/dt for N identical turns linked by the same flux. Lenz's law fixes the sign: the induced current, if the circuit is closed, produces a magnetic effect opposing the change in flux. A moving conducting rod may develop motional emf Bℓv when field, rod and velocity are mutually perpendicular."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 50-turn coil of area 0.02 m² has its normal aligned with a field changing from 0.1 T to 0.4 T in 0.1 s. Emf magnitude=50×0.02×0.3/0.1=3 V."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A single loop of area 0.04 m² turns from normal parallel to B=0.5 T to normal perpendicular in 0.2 s. Find average emf magnitude."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Flux changes from 0.02 Wb to zero; magnitude=0.1 V."
+        },
+        {
+          "kind": "misconception",
+          "text": "Flux is not the field strength alone; a stationary loop in a constant field has no induced emf unless its flux changes."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does Lenz's law oppose the change in flux rather than always oppose the field itself?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-ac-circuits",
+    "title": "Sinusoidal AC, impedance and resonance",
+    "conceptIds": [
+      "physics-ac-circuit"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For sinusoidal voltage v=Vm sin ωt, Vrms=Vm/√2; similarly Irms=Im/√2 for sinusoidal current. In a series RLC circuit XL=ωL and XC=1/(ωC). Impedance Z=√[R²+(XL−XC)²], current Irms=Vrms/Z and average power P=Vrms Irms cos φ, with cos φ=R/Z. Resonance occurs at ω₀=1/√(LC), where reactances cancel and current is maximal for fixed voltage and nonzero R."
+        },
+        {
+          "kind": "worked-example",
+          "text": "If R=6 Ω, XL=10 Ω, XC=2 Ω and Vrms=20 V, Z=10 Ω, Irms=2 A and power=24 W."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find Z and Irms for R=8 Ω, XL=9 Ω, XC=3 Ω and Vrms=50 V."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Z=√(64+36)=10 Ω; Irms=5 A."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not add reactance magnitudes directly; inductive and capacitive reactances oppose one another. RMS is not peak voltage."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is the average power of an ideal purely inductive load zero?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-transformer-ratios",
+    "title": "Ideal transformers and energy transfer",
+    "conceptIds": [
+      "physics-transformer"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A transformer uses changing magnetic flux to induce emf in a secondary winding. For an ideal transformer with both windings linked by the same alternating flux, Vs/Vp=Ns/Np and Ip/Is=Ns/Np, using RMS magnitudes. Input and output average powers are equal in the lossless model. A step-up transformer increases voltage and reduces current for a specified transmitted power; steady DC cannot sustain transformer action."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Np=200, Ns=1000, Vp=12 V RMS. Vs=60 V RMS. If a resistive load draws Is=0.5 A, ideal primary current is 2.5 A."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Np=600, Ns=150, Vp=120 V RMS, Is=2 A. Find Vs and Ip for an ideal transformer."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Vs=30 V and Ip=0.5 A."
+        },
+        {
+          "kind": "misconception",
+          "text": "Voltage increase does not create energy. Real transformers have losses, and turns ratios do not predict output current without a load."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is alternating or otherwise changing flux required?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-organic-nomenclature",
+    "title": "Functional groups and organic nomenclature",
+    "conceptIds": [
+      "chem-organic-names"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Classify organic compounds by their carbon skeleton and functional groups, such as alcohol, aldehyde, ketone, carboxylic acid and amine. For simple IUPAC names, choose a parent chain containing the principal characteristic group and relevant multiple bonds, number it according to the applicable priority rules, name substituents with locants, and apply the appropriate suffix. An aldehyde has a terminal carbonyl carbon bonded to hydrogen; a ketone carbonyl carbon is bonded to two carbons."
+        },
+        {
+          "kind": "worked-example",
+          "text": "CH₃CH(OH)CH₃ is propan-2-ol. CH₃COCH₃ is propanone, a ketone. CH₃CH₂COOH is propanoic acid."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Name CH₃CH₂CH₂CHO and identify its functional group."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Butanal; aldehyde. The aldehyde carbon is part of the four-carbon parent."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not omit the carbonyl carbon from the parent of a simple aldehyde or carboxylic acid."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why are propanal and propanone assigned different suffixes?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-organic-isomers",
+    "title": "Constitutional and stereoisomerism",
+    "conceptIds": [
+      "chem-organic-isomerism"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Isomers share a molecular formula. Constitutional isomers differ in atom connectivity, including chain, position and functional-group isomerism. Stereoisomers have the same connectivity but different spatial arrangements. Restricted rotation can produce alkene geometrical isomers when each alkene carbon has two different substituents. A tetrahedral carbon with four distinct substituents can be a stereogenic centre; chirality means a structure is not superimposable on its mirror image."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Butane and 2-methylpropane are chain isomers; ethanol and methoxymethane are functional-group isomers. But-2-ene can have E and Z configurations."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Explain why propene does not have E/Z isomers but but-2-ene does."
+        },
+        {
+          "kind": "worked-example",
+          "text": "One propene alkene carbon has two H atoms. Each but-2-ene alkene carbon has two different substituents."
+        },
+        {
+          "kind": "misconception",
+          "text": "Not every double bond creates E/Z isomerism, and a stereogenic centre is not the only possible source of chirality."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does free rotation about an ordinary single bond usually prevent stable cis/trans configurations?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-organic-electron-effects",
+    "title": "Inductive, resonance and hyperconjugation effects",
+    "conceptIds": [
+      "chem-organic-electron-effects"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Inductive effects transmit electron withdrawal or donation through sigma bonds and usually weaken with distance. Resonance describes electron delocalisation over connected orbitals; valid contributors retain atom connectivity and differ in electron arrangement. Hyperconjugation involves interaction of adjacent sigma bonds with a suitable orbital. These effects can stabilise charge or radical character, but comparisons depend on structure and conditions."
+        },
+        {
+          "kind": "worked-example",
+          "text": "The acetate ion distributes negative charge over two oxygen atoms in equivalent resonance contributors, whereas ethoxide has its negative charge mainly on one oxygen. This helps explain the greater acidity of acetic acid than ethanol."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Which is more resonance-stabilised: benzyl carbocation or a comparable isolated primary alkyl carbocation? Explain."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Benzyl carbocation: its empty p orbital can conjugate with the aromatic ring, distributing positive charge."
+        },
+        {
+          "kind": "misconception",
+          "text": "Resonance contributors do not represent molecules oscillating between structures. Do not move nuclei when drawing contributors."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does an electron-withdrawing group often stabilise a nearby negative charge through induction?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-organic-reaction-types",
+    "title": "Nucleophiles, electrophiles and reaction classes",
+    "conceptIds": [
+      "chem-organic-reaction-types"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A nucleophile donates an electron pair to form a bond; an electrophile accepts an electron pair. Substitution replaces an atom or group, addition joins groups across a multiple bond, elimination removes groups and creates a multiple bond, and rearrangement changes connectivity. Homolytic bond cleavage gives radicals; heterolytic cleavage assigns the bonding pair to one fragment. Reaction conditions and mechanisms determine which pathway is favoured."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A hydroxide ion can act as a nucleophile in substitution of bromide from a suitable primary bromoalkane. Addition of HBr across an alkene removes the original π bond and forms new sigma bonds."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify conversion of ethanol to ethene by removal of water and identify the role of the removed groups."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Elimination: removal of H and OH as water overall, with formation of C=C."
+        },
+        {
+          "kind": "misconception",
+          "text": "A nucleophile need not have negative charge, and an electrophile need not have positive charge."
+        },
+        {
+          "kind": "retrieval",
+          "text": "How can the same substrate undergo substitution or elimination under different conditions?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-trig-sine-reference",
+    "title": "Sine reference angle",
+    "conceptIds": [
+      "math-trig-functions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Evaluate 2 sin 150°.",
+      "solution": "sin 150°=1/2, so 2 sin 150°=1.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "q-trig-tan-period",
+    "title": "Tangent period",
+    "conceptIds": [
+      "math-trig-functions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "What is the least positive period of tan θ?",
+      "solution": "tan(θ+π)=tan θ wherever defined.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2π",
+            "rationale": "A period, but not the least positive one."
+          },
+          {
+            "id": "choice-2",
+            "text": "π",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "π/2",
+            "rationale": "Tangent is not unchanged."
+          },
+          {
+            "id": "choice-4",
+            "text": "π/4",
+            "rationale": "Not a period."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-trig-double-angle",
+    "title": "Double-angle identity",
+    "conceptIds": [
+      "math-trig-identities"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which expression equals cos 2θ for every real θ?",
+      "solution": "cos 2θ=cos²θ−sin²θ=1−2sin²θ.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2sin θ cos θ",
+            "rationale": "This is sin 2θ."
+          },
+          {
+            "id": "choice-2",
+            "text": "1+2sin²θ",
+            "rationale": "Wrong sign."
+          },
+          {
+            "id": "choice-3",
+            "text": "1−2sin²θ",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "cos²θ+sin²θ",
+            "rationale": "Equals one."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-trig-domain-cancel",
+    "title": "Domain after simplification",
+    "conceptIds": [
+      "math-trig-identities"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Simplify (1−cos 2θ)/sin θ on its original domain.",
+      "solution": "Numerator=2sin²θ; cancel only when sin θ nonzero.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2cos θ for all θ",
+            "rationale": "Wrong expression."
+          },
+          {
+            "id": "choice-2",
+            "text": "2sin θ for all θ",
+            "rationale": "Extends original domain improperly."
+          },
+          {
+            "id": "choice-3",
+            "text": "sin θ for sin θ nonzero",
+            "rationale": "Missing factor 2."
+          },
+          {
+            "id": "choice-4",
+            "text": "2sin θ for sin θ nonzero",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-trig-principal-degrees",
+    "title": "Arcsine principal value",
+    "conceptIds": [
+      "math-inverse-trig"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find arcsin(sin 210°) in degrees.",
+      "solution": "sin 210°=−1/2, principal arcsine=−30°.",
+      "answer": {
+        "type": "numeric",
+        "value": "-30"
+      }
+    }
+  },
+  {
+    "id": "q-trig-arccos-range",
+    "title": "Arccosine principal angle",
+    "conceptIds": [
+      "math-inverse-trig"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Evaluate arccos(cos 7π/6).",
+      "solution": "cos 7π/6=−√3/2; within [0,π] angle=5π/6.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "5π/6",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "7π/6",
+            "rationale": "Outside principal range."
+          },
+          {
+            "id": "choice-3",
+            "text": "π/6",
+            "rationale": "Cosine positive."
+          },
+          {
+            "id": "choice-4",
+            "text": "−5π/6",
+            "rationale": "Outside principal range."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-induction-coil-emf",
+    "title": "Average induced emf",
+    "conceptIds": [
+      "physics-induction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A 20-turn coil has flux per turn change by 0.03 Wb in 0.2 s. Find average emf magnitude in volts.",
+      "solution": "N|ΔΦ|/Δt=20×0.03/0.2=3 V.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "q-induction-lenz",
+    "title": "Lenz law reasoning",
+    "conceptIds": [
+      "physics-induction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "The upward magnetic flux through a closed stationary loop increases. What direction is the induced field through the loop?",
+      "solution": "Induced field opposes increase of upward flux, so downward.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Upward",
+            "rationale": "Reinforces the increase."
+          },
+          {
+            "id": "choice-2",
+            "text": "Downward",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "Zero",
+            "rationale": "Flux changes in a closed conducting loop."
+          },
+          {
+            "id": "choice-4",
+            "text": "Always horizontal",
+            "rationale": "Not Lenz's law."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-ac-rms",
+    "title": "RMS sinusoidal voltage",
+    "conceptIds": [
+      "physics-ac-circuit"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A sinusoidal source has peak voltage 100√2 V. What is its RMS voltage?",
+      "solution": "Vrms=Vm/√2=100 V.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "100√2 V",
+            "rationale": "Peak value."
+          },
+          {
+            "id": "choice-2",
+            "text": "200 V",
+            "rationale": "Wrong conversion."
+          },
+          {
+            "id": "choice-3",
+            "text": "100 V",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "50 V",
+            "rationale": "Wrong conversion."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-ac-series-resonance",
+    "title": "Series resonance",
+    "conceptIds": [
+      "physics-ac-circuit"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At resonance in a series RLC circuit with positive resistance, what is the impedance?",
+      "solution": "XL=XC, so Z=R.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "XL+XC",
+            "rationale": "Reactances oppose."
+          },
+          {
+            "id": "choice-2",
+            "text": "Zero",
+            "rationale": "Positive resistance remains."
+          },
+          {
+            "id": "choice-3",
+            "text": "R+XL",
+            "rationale": "Reactive contributions cancel."
+          },
+          {
+            "id": "choice-4",
+            "text": "R",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-transformer-primary-current",
+    "title": "Ideal transformer current",
+    "conceptIds": [
+      "physics-transformer"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Ideal transformer: Np=400, Ns=100, secondary RMS current 8 A into a resistive load. Find primary RMS current in amperes.",
+      "solution": "Ip/Is=Ns/Np=1/4; Ip=2 A.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "q-transformer-power",
+    "title": "Transformer power conservation",
+    "conceptIds": [
+      "physics-transformer"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An ideal transformer supplies a 40 V RMS resistive load drawing 3 A. Primary voltage is 120 V RMS. Find primary current.",
+      "solution": "Power=120 W; primary current=120/120=1 A.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "1 A",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "3 A",
+            "rationale": "Voltage differs."
+          },
+          {
+            "id": "choice-3",
+            "text": "9 A",
+            "rationale": "Turns/current relationship reversed."
+          },
+          {
+            "id": "choice-4",
+            "text": "120 A",
+            "rationale": "Power confused with current."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-organic-aldehyde-name",
+    "title": "Aldehyde nomenclature",
+    "conceptIds": [
+      "chem-organic-names"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "What is the IUPAC name of CH₃CH₂CHO?",
+      "solution": "Three carbons including aldehyde carbon; propanal.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Propanone",
+            "rationale": "Ketone suffix."
+          },
+          {
+            "id": "choice-2",
+            "text": "Propanal",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "Ethanal",
+            "rationale": "Incorrect carbon count."
+          },
+          {
+            "id": "choice-4",
+            "text": "Propanol",
+            "rationale": "Alcohol suffix."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-organic-functional-isomers",
+    "title": "Functional-group isomerism",
+    "conceptIds": [
+      "chem-organic-isomerism"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Ethanol and methoxymethane have formula C₂H₆O. How are they related?",
+      "solution": "Alcohol versus ether connectivity; functional-group isomers.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Enantiomers",
+            "rationale": "Different connectivity."
+          },
+          {
+            "id": "choice-2",
+            "text": "Identical compounds",
+            "rationale": "Different functional groups."
+          },
+          {
+            "id": "choice-3",
+            "text": "Functional-group isomers",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Geometrical isomers",
+            "rationale": "Not spatial arrangement of the same connectivity."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-organic-resonance",
+    "title": "Resonance contributors",
+    "conceptIds": [
+      "chem-organic-electron-effects"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which feature must be unchanged between valid resonance contributors?",
+      "solution": "Atom connectivity remains; electrons redistribute.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Positions of all electron pairs",
+            "rationale": "Electron distribution changes."
+          },
+          {
+            "id": "choice-2",
+            "text": "All formal charges on each atom",
+            "rationale": "Formal charge can redistribute."
+          },
+          {
+            "id": "choice-3",
+            "text": "All bond orders",
+            "rationale": "Bond orders can differ."
+          },
+          {
+            "id": "choice-4",
+            "text": "Atom connectivity",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-organic-butene-isomers",
+    "title": "Geometric isomer count",
+    "conceptIds": [
+      "chem-organic-isomerism"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "How many E/Z configurations are possible for but-2-ene, ignoring conformers?",
+      "solution": "Both alkene carbons have H and CH₃; E and Z give two.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "q-organic-carboxyl-count",
+    "title": "Carboxylic acid carbon count",
+    "conceptIds": [
+      "chem-organic-names"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "How many carbons are in 2-methylbutanoic acid including the carboxyl carbon?",
+      "solution": "Four parent carbons plus methyl substituent=5.",
+      "answer": {
+        "type": "numeric",
+        "value": "5"
+      }
+    }
+  },
+  {
+    "id": "q-organic-elimination",
+    "title": "Reaction class",
+    "conceptIds": [
+      "chem-organic-reaction-types"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Conversion of a suitable haloalkane to an alkene by net removal of HX is which reaction class?",
+      "solution": "Removal of groups and formation of a double bond is elimination.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Elimination",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "Addition",
+            "rationale": "Opposite bond transformation."
+          },
+          {
+            "id": "choice-3",
+            "text": "Substitution",
+            "rationale": "No replacement group forms the product."
+          },
+          {
+            "id": "choice-4",
+            "text": "Polymerisation",
+            "rationale": "No repeating chain formed."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  }
+]
