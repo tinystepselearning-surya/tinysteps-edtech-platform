@@ -1,3 +1,4 @@
+import {ScienceModel} from './ScienceModels';
 import {createElement,useId,useState,type ReactNode} from 'react';
 import {formulaFor,tangentAt,waterGaugePressure,teachingVisuals,type MathNode} from '../../../packages/academy/content/math-display';
 function mathNode(n:MathNode):ReactNode{
@@ -27,6 +28,6 @@ function Galvanic(){
 }
 export function AcademicVisual({unitId,lessonId}:{unitId?:string;lessonId?:string}){
  const v=teachingVisuals.find(v=>unitId===v.unitId||lessonId===v.lessonId);
- if(!v)return null;
+ if(!v)return <ScienceModel unitId={unitId} lessonId={lessonId}/>;
  return v.id==='tangent'?<Tangent/>:v.id==='hydrostatic'?<Hydrostatic/>:<Galvanic/>;
 }
