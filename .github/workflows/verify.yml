@@ -29,3 +29,25 @@ jobs:
         with:
           name: edx-release-plans
           path: release-evidence/
+      - name: Install isolated verification toolchain
+        run: |
+          mkdir -p "$RUNNER_TEMP/edx-tools"
+          npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
+          "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser checks through isolated Firebase Hosting emulators
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
+          node scripts/prepare-hosting-emulator.mjs
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy --config .edx-emulator-academy.json "node scripts/browser-hosting-smoke.mjs academy"
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-admissions --config .edx-emulator-admissions.json "node scripts/browser-hosting-smoke.mjs admissions"
+      - name: Capture browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edx-browser-evidence
+          path: release-evidence/browser/
+          if-no-files-found: ignore
