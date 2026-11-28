@@ -1,5 +1,5 @@
 # TSOS-EDX — Enterprise Implementation Programme
-Revision 1 — 2026-11-28 | Draft for owner review | EDX-00
+Revision 2 — 2026-11-28 | Owner-authorized repository integration | EDX-00
 
 ## Decisions and baseline
 - Tiny Steps owns the new online education platform and operations. Sri Rama is the first academic/institutional partner, not platform owner. Partner agreements and evidence permissions must be confirmed before public claims or transfers of personal data.
@@ -8,9 +8,9 @@ Revision 1 — 2026-11-28 | Draft for owner review | EDX-00
 | Division | Project ID | Intended database | Public hostname |
 |---|---|---|---|
 | English | tinysteps-react-v1 | (default), existing, protected | tinystepslearning.com |
-| Academy | tiny-steps-academy-7a886 | (default), proposed | academy.tinystepslearning.com |
-| Admissions | tiny-steps-admissions | (default), proposed | admissions.tinystepslearning.com |
-- New project existence shown by owner screenshot; database existence, edition, region, billing, IAM, app registration and analytics links not independently verified. Target: Standard Native, asia-south1, deny client access initially, deletion protection enabled, backup/PITR plan before live data. One eligible free database per project; quotas not pooled.
+| Academy | tiny-steps-academy-7a886 | (default), created | academy.tinystepslearning.com |
+| Admissions | tiny-steps-admissions | (default), created | admissions.tinystepslearning.com |
+- Owner CLI evidence confirms both default databases: Standard Native, asia-south1, freeTier true, deletion protection enabled, Spark billing, PITR disabled. Web app identity verified from CLI output; Admissions rules screenshot and Academy owner attestation show deny-all client access. Direct project IAM reviewed; inherited IAM, keys and resource grants not inspected. GA4 identifiers confirmed, collection not enabled. Backup/PITR decision required before live data. See evidence files.
 - Old Hosting sites tinysteps-learning-academy and tinysteps-learning-admissions are in English project; CNAMEs currently point there. Do not delete, detach or change DNS until replacement sites, release targets and controlled domain cutover/rollback are reviewed. Custom-domain TLS status unverified.
 - Proposed GA4 properties distinct under central account where possible; no personal data in analytics. No tracking enabled by this document.
 
@@ -27,9 +27,9 @@ English main inspected at 6b289bf1bd30c151328f2582bdec1b31e6f2d977; React/TypeSc
 ## Implementation ledger
 | ID | Work | Status / exit evidence |
 |---|---|---|
-| EDX-00 | Architecture and programme | Draft; owner review, ownership and approved boundaries |
+| EDX-00 | Architecture and programme | Repository integration authorized; partner agreements and detailed contracts remain gated |
 | EDX-01 | Code reuse and OS V2 assessment | Initial inventory; detailed identity, privacy and compatibility review pending |
-| EDX-02 | Repository and infrastructure | Repo created, two projects reported; verify database and Hosting inventory, local scaffold, CI without deploy |
+| EDX-02 | Repository and infrastructure | Both projects and databases verified by owner evidence; scaffold and CI passed; cloud release, domain transfer and cleanup pending |
 | EDX-03 | Security and identity | Pending; rules, IAM, auth, isolation negative tests |
 | EDX-04 | Partner/campus registry | Pending; validated facts, approvals and audit |
 | EDX-05 | Shared design | Pending; accessibility and responsive review |
@@ -47,4 +47,4 @@ English main inspected at 6b289bf1bd30c151328f2582bdec1b31e6f2d977; React/TypeSc
 ## Release constraints
 R1 lead generation first; R2 commercial operations; R3 pilot academic delivery; R4 broader integration. Dates not committed. Independent build/test/deploy paths and explicit project/site allowlists; deny English and demo deployment targets. No production credentials in repo, no live deployment on PR, no shared privileged CI identity. Separate deploy identities and manual approval gates before activation. Previews noindex and no live collection. Test target mismatch, unauthorised access, malformed requests and duplicate events; verify rollback and monitoring before release. No changes to existing English production or demo project under this programme without separate approval.
 ## Immediate next gate
-Owner to verify new project IDs with CLI, Firestore databases and locations, existing hosting inventory and billing status. If absent, create new default databases with approved configuration and locked rules only. Review architecture and current OS V2 identity contract before enabling shared identity services. Scaffold permanent apps on an isolated branch with no cloud credentials or production deployment. Plan domain transfer separately.
+Owner authorized review and merge of architecture and application code. This does not authorize cloud deployment, DNS edits, deletion or data collection. Verify integrated main CI before exact preview release approval. Review OS V2 identity contract before shared identity activation. Plan domain transfer separately.
