@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {verifyContracts} from '../scripts/verify-admissions-contracts.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../docs/architecture/'+p,import.meta.url),'utf8'));
+const manifest=read('EDX_ADMISSIONS_A05_G1C_CONTRACT_MANIFEST.json'),cross=read('EDX_ADMISSIONS_A05_G1_OS_RECORD_CROSSWALK.json');
+test('G1c metadata conforms to reviewed crosswalk and remains held',()=>{assert.deepEqual(verifyContracts(manifest,cross),{commands:11,queries:6,gaps:10,productionEnabled:false});});
+const reject=mutate=>{const m=structuredClone(manifest);mutate(m);assert.throws(()=>verifyContracts(m,cross));};
+test('no competing financial, enrollment or student success writer',()=>{for(const code of ['PAY','ENR','FUP','CNS','DEM'])reject(m=>m.commands[0].records.push(code));reject(m=>m.commands[1].owner='admissions');});
+test('deny activation, synthetic roles as authority and caller-controlled scope',()=>{reject(m=>m.productionEnabled=true);reject(m=>m.roleSelectionGrantsAuthority=true);reject(m=>m.commandEnvelope.clientFields.push('tenantId'));reject(m=>m.commands[0].inputs.push('tenantId'));reject(m=>m.commands[0].availability='active');reject(m=>m.commands[0].roleIds.push('global-admin'));reject(m=>m.commands.find(c=>c.name==='requestVisit').roleIds.push('academy-counsellor'));});
+test('record and field identity may not be independently allocated',()=>{reject(m=>m.gaps[0].recordCode='ABC');reject(m=>m.commands[0].records.push('ABC'));reject(m=>m.registrySource.commit='unverified');reject(m=>m.gaps.push(m.gaps[0]));});
+test('management reporting cannot bypass T-1 or promote referral-ready to conversion',()=>{reject(m=>m.queries[3].rawFallback=true);reject(m=>m.queries[3].watermark='current');reject(m=>m.queries[3].source='raw-leads');reject(m=>m.queries[3].maxPageSize=1000);reject(m=>m.metrics[3].source='ADC');reject(m=>m.metrics[3].referralReadyCounts=true);reject(m=>m.holds.pop());});
