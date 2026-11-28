@@ -389,6 +389,96 @@ export const chapterPages=[
         "condition": "Dilute ideal approximation, absolute temperature."
       }
     ]
+  },
+  {
+    "id": "chapter-mathematics-06",
+    "unitId": "jm26-mathematics-06",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/sequences-series/",
+    "title": "Sequences and series",
+    "summary": "Arithmetic and geometric progressions, finite sums and means.",
+    "formulas": [
+      {
+        "title": "AP term",
+        "expression": "aₙ = a+(n−1)d",
+        "condition": "Constant difference."
+      },
+      {
+        "title": "AP sum",
+        "expression": "Sₙ = n[2a+(n−1)d]/2",
+        "condition": "n positive integer."
+      },
+      {
+        "title": "GP sum",
+        "expression": "Sₙ = a(1−rⁿ)/(1−r)",
+        "condition": "r not equal to 1."
+      },
+      {
+        "title": "Infinite GP",
+        "expression": "S∞ = a/(1−r)",
+        "condition": "Magnitude of r below 1."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-06",
+    "unitId": "jm26-physics-06",
+    "subject": "physics",
+    "path": "/jee-main/physics/gravitation/",
+    "title": "Gravitation",
+    "summary": "Gravitational fields, energy, escape and orbits.",
+    "formulas": [
+      {
+        "title": "Field",
+        "expression": "g = GM/r²",
+        "condition": "Outside spherical body."
+      },
+      {
+        "title": "Potential energy",
+        "expression": "U = −GMm/r",
+        "condition": "Zero at infinity."
+      },
+      {
+        "title": "Escape speed",
+        "expression": "v = √(2GM/r)",
+        "condition": "Ideal isolated spherical body."
+      },
+      {
+        "title": "Circular period",
+        "expression": "T² = 4π²r³/(GM)",
+        "condition": "Dominant central mass."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-06",
+    "unitId": "jm26-chemistry-06",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/equilibrium/",
+    "title": "Chemical and ionic equilibrium",
+    "summary": "Dynamic equilibrium, acid-base reactions and solubility.",
+    "formulas": [
+      {
+        "title": "Reaction direction",
+        "expression": "Compare Q with K",
+        "condition": "Same expression and temperature."
+      },
+      {
+        "title": "pH",
+        "expression": "pH = −log₁₀(aH⁺)",
+        "condition": "Activity approximated by concentration in dilute ideal cases."
+      },
+      {
+        "title": "Buffer",
+        "expression": "pH = pKa + log₁₀([A⁻]/[HA])",
+        "condition": "Dilute buffer approximation."
+      },
+      {
+        "title": "Solubility product",
+        "expression": "Ksp = product of ion activities",
+        "condition": "Powers follow stoichiometry."
+      }
+    ]
   }
 ] as const;
 export const subjectPages=[{id:'subject-mathematics',subject:'mathematics',path:'/jee-main/mathematics/',title:'JEE Main Mathematics'},{id:'subject-physics',subject:'physics',path:'/jee-main/physics/',title:'JEE Main Physics'},{id:'subject-chemistry',subject:'chemistry',path:'/jee-main/chemistry/',title:'JEE Main Chemistry'}] as const;
