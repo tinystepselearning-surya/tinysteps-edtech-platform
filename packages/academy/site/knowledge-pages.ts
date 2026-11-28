@@ -479,6 +479,91 @@ export const chapterPages=[
         "condition": "Powers follow stoichiometry."
       }
     ]
+  },
+  {
+    "id": "chapter-mathematics-07",
+    "unitId": "jm26-mathematics-07",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/limits-differentiation/",
+    "title": "Limits, continuity and differentiation",
+    "summary": "Interpret function graphs, limits and rates of change.",
+    "formulas": [
+      {
+        "title": "Derivative",
+        "expression": "f′(x) = lim [f(x+h)−f(x)]/h as h→0",
+        "condition": "Finite two-sided limit."
+      },
+      {
+        "title": "Chain rule",
+        "expression": "(f∘g)′(x)=f′(g(x))g′(x)",
+        "condition": "Differentiable functions."
+      },
+      {
+        "title": "Product rule",
+        "expression": "(uv)′=u′v+uv′",
+        "condition": "Differentiable factors."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-07",
+    "unitId": "jm26-physics-07",
+    "subject": "physics",
+    "path": "/jee-main/physics/materials-fluids-thermal/",
+    "title": "Materials, fluids and thermal properties",
+    "summary": "Elasticity, ideal flow, interfaces and heat.",
+    "formulas": [
+      {
+        "title": "Young's modulus",
+        "expression": "Y = (F/A)/(ΔL/L)",
+        "condition": "Linear elastic response."
+      },
+      {
+        "title": "Hydrostatic pressure",
+        "expression": "Δp=ρgh",
+        "condition": "Stationary constant-density fluid."
+      },
+      {
+        "title": "Continuity",
+        "expression": "A₁v₁=A₂v₂",
+        "condition": "Steady incompressible flow."
+      },
+      {
+        "title": "Heat",
+        "expression": "Q=mcΔT",
+        "condition": "Constant specific heat, no phase change."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-07",
+    "unitId": "jm26-chemistry-07",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/redox-electrochemistry/",
+    "title": "Redox and electrochemistry",
+    "summary": "Electron accounting, cell potentials and conductivity.",
+    "formulas": [
+      {
+        "title": "Standard cell potential",
+        "expression": "E°cell=E°cathode−E°anode",
+        "condition": "Both electrode potentials are reduction potentials."
+      },
+      {
+        "title": "Nernst equation",
+        "expression": "E=E°−(RT/nF) ln Q",
+        "condition": "Reaction quotient for the written reaction."
+      },
+      {
+        "title": "Molar conductivity",
+        "expression": "Λm=κ/c",
+        "condition": "Consistent SI concentration."
+      },
+      {
+        "title": "Electron amount",
+        "expression": "n(e⁻)=It/F",
+        "condition": "Constant current."
+      }
+    ]
   }
 ] as const;
 export const subjectPages=[{id:'subject-mathematics',subject:'mathematics',path:'/jee-main/mathematics/',title:'JEE Main Mathematics'},{id:'subject-physics',subject:'physics',path:'/jee-main/physics/',title:'JEE Main Physics'},{id:'subject-chemistry',subject:'chemistry',path:'/jee-main/chemistry/',title:'JEE Main Chemistry'}] as const;

@@ -1,0 +1,837 @@
+[
+  {
+    "id": "lesson-limits-graphs",
+    "title": "Function graphs and limits",
+    "conceptIds": [
+      "math-function-graphs",
+      "math-limits"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The domain restricts inputs for which a function is defined. A limit describes nearby values, not necessarily the value at the point itself. A finite two-sided limit exists when both one-sided limits exist and agree. Direct substitution works for functions continuous at the point; an indeterminate quotient such as 0/0 requires further analysis. Factorization, rationalization and standard limits can remove apparent singularities. The standard limit sin x/x→1 as x→0 uses radians."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For x approaching 3, (x²−9)/(x−3) equals x+3 whenever x differs from 3. Nearby values approach 6, even though the original expression is undefined at 3. For x approaching 0, (√(1+x)−1)/x equals 1/(√(1+x)+1) near zero, so its limit is 1/2."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the limit of (x²−16)/(x−4) as x approaches 4. Then find the limit of sin(3x)/x as x approaches zero in radians."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Factor the first numerator to get x+4, giving 8. For the second, write 3 sin(3x)/(3x), giving 3."
+        },
+        {
+          "kind": "misconception",
+          "text": "Cancelling a factor can simplify nearby values without defining the original expression at the excluded point. A limit need not equal the function value."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how a removable hole differs from a jump discontinuity."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-continuity-corners",
+    "title": "Continuity and differentiability at boundaries",
+    "conceptIds": [
+      "math-continuity",
+      "math-limits",
+      "math-derivative-rules"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A function is continuous at a point a when f(a) exists, the two-sided limit exists and the limit equals f(a). Differentiability requires a finite two-sided limit of the difference quotient [f(a+h)−f(a)]/h as h approaches zero. Differentiability implies continuity, but continuity alone does not imply differentiability. For piecewise functions check the branch values and slopes separately."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Define f(x)=2x+1 for x below 1, and kx² for x at or above 1. Continuity requires k=3. The left derivative is 2 while the right derivative is 2k=6. The continuous function is not differentiable there."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Define f(x)=ax+b for negative x and x²+2 for nonnegative x. Find a and b making f differentiable at zero."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Continuity requires b=2. The left slope a must equal the right slope at zero, which is 0. Thus a=0, b=2."
+        },
+        {
+          "kind": "misconception",
+          "text": "A corner may be continuous. Checking equality of derivatives without first checking continuity is insufficient."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is the absolute value function continuous but not differentiable at zero?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-derivative-chain-extrema",
+    "title": "Differentiation rules and stationary points",
+    "conceptIds": [
+      "math-derivative-rules",
+      "math-derivative-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The derivative measures instantaneous change. Use linearity, the power rule, product and quotient rules, and the chain rule for composite functions. For implicit differentiation, differentiate both sides with respect to the independent variable and treat y as a function of x. On intervals where a derivative is positive a differentiable function increases; where negative it decreases. Interior extrema may occur at stationary or nondifferentiable points; compare endpoints when optimizing over closed intervals. A change from negative to positive derivative indicates a local minimum."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For f(x)=(2x+1)³, f′(x)=6(2x+1)² by the chain rule. For g(x)=x³−3x, g′(x)=3(x²−1), so g increases outside the interval from −1 to 1 and decreases inside. The point x=−1 is a local maximum; x=1 is a local minimum."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Differentiate x² sin x. Find the minimum of h(x)=x²−6x+10 over all real x."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Product rule gives 2x sin x+x² cos x. For h, h′=2x−6 vanishes at 3, changing from negative to positive. Minimum h(3)=1."
+        },
+        {
+          "kind": "misconception",
+          "text": "A zero derivative is not enough to establish an extremum: x³ has zero slope at zero but is increasing on both sides."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why the chain rule includes the derivative of the inner function."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-elastic-response",
+    "title": "Stress, strain and elastic moduli",
+    "conceptIds": [
+      "physics-elasticity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Normal stress is normal force divided by cross-sectional area. Longitudinal strain is fractional length change, and Young's modulus is stress divided by strain in the linear elastic regime. Shear and bulk moduli describe shape and volume response respectively. For a uniform wire of length L and area A under small axial force F, extension is FL/(AY). Elastic energy stored per unit volume in a linear uniaxial response is half the product of stress and strain."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A wire has L=2 m, A=10⁻⁶ m² and Y=2×10¹¹ Pa. Under 100 N its stress is 10⁸ Pa and strain 0.0005. Extension is 0.001 m."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A wire has length 1 m, area 2×10⁻⁶ m², Y=10¹¹ Pa and load 200 N within its linear elastic range. Find extension in metres."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Extension=200/(2×10⁻⁶×10¹¹)=0.001 m."
+        },
+        {
+          "kind": "misconception",
+          "text": "Young's modulus is a material parameter in the linear regime, not the spring constant of a particular wire. Strain is dimensionless."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how doubling the cross-sectional area changes extension under the same force."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-fluid-pressure-flow",
+    "title": "Hydrostatic pressure and ideal fluid flow",
+    "conceptIds": [
+      "physics-fluid-pressure",
+      "physics-fluid-flow"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a stationary liquid of constant density, pressure increases with depth by ρgh. Pascal's principle concerns transmission of pressure changes in a confined fluid. Buoyant force equals the weight of displaced fluid. For steady incompressible flow in a pipe, Av is constant. Bernoulli's equation relates pressure, kinetic and gravitational energy per unit volume along a streamline for steady inviscid incompressible flow. Viscous drag dissipates mechanical energy; for a small sphere at low Reynolds number Stokes drag is 6πηrv."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Water of density 1000 kg/m³ at depth 3 m has gauge pressure 30 kPa for g=10 m/s². In a horizontal ideal pipe, if area halves and inlet speed is 2 m/s, outlet speed is 4 m/s. Pressure decreases by ½ρ(16−4)=6000 Pa."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A fully submerged object displaces 0.003 m³ of water. Find buoyancy with g=10 m/s². For a pipe whose area decreases by factor four, find speed if initial speed is 1 m/s."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Buoyancy=1000×10×0.003=30 N. Continuity gives speed 4 m/s."
+        },
+        {
+          "kind": "misconception",
+          "text": "Pressure at a given depth in a stationary liquid does not depend on vessel shape. Bernoulli's equation is not a universal pressure-speed rule across arbitrary streamlines."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how continuity and Bernoulli's equation provide different constraints."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-surface-thermal",
+    "title": "Surface tension, capillarity and thermal properties",
+    "conceptIds": [
+      "physics-surface-tension",
+      "physics-thermal-transfer"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Surface tension is force per unit length and surface energy per unit area for a simple liquid interface at fixed conditions. Excess pressure inside a spherical liquid drop is 2γ/r, and for a thin soap bubble with two interfaces it is 4γ/r. Ideal capillary rise is 2γ cosθ/(ρgr). Heat needed for a temperature change is mcΔT when specific heat is constant; for a phase change use mL. Small linear thermal expansion is ΔL=αLΔT. Conduction, convection and radiation transfer energy by different mechanisms."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A drop of radius 0.002 m and surface tension 0.06 N/m has excess pressure 60 Pa. Heating 0.5 kg water by 10 K with c=4200 J/(kg K) requires 21000 J, assuming no heat loss."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find excess pressure for a soap bubble of radius 0.004 m with γ=0.04 N/m. Find expansion of a 2 m rod with α=10⁻⁵ K⁻¹ and temperature rise 50 K."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Bubble excess pressure=4×0.04/0.004=40 Pa. Expansion=2×10⁻⁵×50=0.001 m."
+        },
+        {
+          "kind": "misconception",
+          "text": "A soap bubble has two interfaces, unlike a liquid drop. During equilibrium melting at fixed pressure, added heat changes phase rather than temperature."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a smaller radius increases excess pressure for the same surface tension."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-redox-accounting",
+    "title": "Oxidation states and redox balancing",
+    "conceptIds": [
+      "chem-redox"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Oxidation involves electron loss and increase in oxidation number; reduction involves electron gain and decrease in oxidation number. Oxidation numbers are formal assignments whose sum equals total species charge. The oxidizing agent is reduced and the reducing agent is oxidized. In acidic aqueous half-reaction balancing, balance non-hydrogen and non-oxygen atoms, oxygen with water, hydrogen with hydrogen ions, then charge with electrons. Scale half-reactions to cancel electrons and verify atoms and charge. In basic medium neutralize added hydrogen ions with hydroxide and simplify water."
+        },
+        {
+          "kind": "worked-example",
+          "text": "In Fe²⁺→Fe³⁺+e⁻ iron loses one electron. For MnO₄⁻ reduction to Mn²⁺ in acid, balance oxygen with four waters on the right, eight hydrogen ions on the left, then five electrons on the left. Charges are +2 on both sides. Combining with five Fe²⁺ oxidations cancels five electrons."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the oxidation state of chromium in Cr₂O₇²⁻. How many electrons are accepted per chromium atom when it becomes Cr³⁺?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "2x−14=−2 gives x=+6. Reduction to +3 accepts three electrons per chromium."
+        },
+        {
+          "kind": "misconception",
+          "text": "Oxidation number is not always the actual ionic charge. Balancing mass without balancing charge is not enough."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why the oxidizing agent itself undergoes reduction."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-electrochemical-cell",
+    "title": "Galvanic cells, potentials and the Nernst equation",
+    "conceptIds": [
+      "chem-electrochemical-cell",
+      "chem-redox"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In a galvanic cell, spontaneous redox chemistry supplies electrical energy. Oxidation occurs at the anode, reduction at the cathode; electrons travel through the external circuit from anode to cathode. A salt bridge permits ionic charge balance. Standard cell potential equals standard cathode reduction potential minus standard anode reduction potential. Multiplying a half-reaction does not multiply its potential. For the written reaction, ΔG=−nFE and E=E°−RT ln Q/(nF). At 298 K the base-10 coefficient RT ln(10)/F is approximately 0.05916 V."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For Zn²⁺/Zn at −0.76 V and Cu²⁺/Cu at +0.34 V, standard cell potential for zinc oxidation and copper reduction is 1.10 V. With n=2 and Q=100 at 298 K, E≈1.10−(0.05916/2)×2=1.041 V."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A cell has E°=0.80 V, n=2 and Q=10⁴ at 298 K. Estimate E. State the forward reaction's thermodynamic favourability."
+        },
+        {
+          "kind": "worked-example",
+          "text": "E≈0.80−(0.05916/2)×4=0.68168 V, about 0.682 V. Positive E means negative ΔG for the written direction."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not multiply voltage by a stoichiometric coefficient. A salt bridge carries ions, not electrons through the solution."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain the effect of increasing Q on cell potential at fixed temperature."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-conductivity-electrolysis",
+    "title": "Electrolyte conductivity and Faraday calculations",
+    "conceptIds": [
+      "chem-electrolyte-conduction",
+      "chem-electrochemical-cell"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Conductance is reciprocal resistance; conductivity κ=Gl/A for a uniform cell of electrode spacing l and cross-sectional area A. Molar conductivity Λm=κ/c in consistent SI units with c in mol/m³. It generally increases on dilution as interionic effects weaken; weak electrolytes also ionize more. In electrolysis, charge Q=It for constant current, and moles of electrons Q/F, where F≈96485 C/mol. Ideal deposition of one mole of a metal ion requiring z electrons consumes zF coulombs; actual current efficiency may differ."
+        },
+        {
+          "kind": "worked-example",
+          "text": "If conductivity is 0.2 S/m and concentration 20 mol/m³, molar conductivity is 0.01 S m²/mol. Passing 96500 C corresponds to about one mole of electrons using F=96500 C/mol; for Cu²⁺ reduction it ideally deposits 0.5 mol copper."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find molar conductivity for κ=0.15 S/m and c=30 mol/m³. Find moles of electrons transferred by 2 A for 965 s using F=96500 C/mol."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Λm=0.15/30=0.005 S m²/mol. Charge=1930 C, electron amount=0.02 mol."
+        },
+        {
+          "kind": "misconception",
+          "text": "Conductivity and molar conductivity are distinct quantities. Do not confuse current with total charge."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why molar conductivity can increase while conductivity decreases on dilution."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-limit-factor",
+    "title": "Removable singularity",
+    "conceptIds": [
+      "math-limits"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find the limit of (x²−25)/(x−5) as x approaches 5.",
+      "solution": "Cancel x−5 for nearby x; limit of x+5 is 10.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "question-limit-radian",
+    "title": "Standard trigonometric limit",
+    "conceptIds": [
+      "math-limits"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find limit of sin(4x)/(2x) as x approaches zero in radians.",
+      "solution": "2 times the standard sin(4x)/(4x) limit gives 2.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "question-continuity-corner",
+    "title": "Continuity versus differentiability",
+    "conceptIds": [
+      "math-continuity",
+      "math-derivative-rules"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which statement holds for f(x)=|x| at zero?",
+      "solution": "The nearby values tend to zero but left and right slopes are −1 and +1.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Neither continuous nor differentiable",
+            "rationale": "The limit equals f(0)."
+          },
+          {
+            "id": "choice-b",
+            "text": "Continuous and differentiable",
+            "rationale": "Slopes differ."
+          },
+          {
+            "id": "choice-c",
+            "text": "Continuous but not differentiable",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "Differentiable but not continuous",
+            "rationale": "Differentiability implies continuity."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-continuity-parameter",
+    "title": "Piecewise continuity",
+    "conceptIds": [
+      "math-continuity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A function equals 3x+2 below x=2 and k at x=2. Find k required for left continuity.",
+      "solution": "Left limit 3×2+2=8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "question-chain-rule-value",
+    "title": "Composite derivative",
+    "conceptIds": [
+      "math-derivative-rules"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For f(x)=(3x+1)² find f′(1).",
+      "solution": "f′=6(3x+1); at 1 this is 24.",
+      "answer": {
+        "type": "numeric",
+        "value": "24"
+      }
+    }
+  },
+  {
+    "id": "question-derivative-minimum",
+    "title": "Quadratic minimum",
+    "conceptIds": [
+      "math-derivative-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find minimum value of x²−8x+19 for real x.",
+      "solution": "Complete square: (x−4)²+3; minimum 3.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "question-elastic-stress",
+    "title": "Axial stress",
+    "conceptIds": [
+      "physics-elasticity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A 200 N tensile force acts on area 0.0001 m². Find stress in pascals.",
+      "solution": "200/0.0001=2000000 Pa.",
+      "answer": {
+        "type": "numeric",
+        "value": "2000000"
+      }
+    }
+  },
+  {
+    "id": "question-hydrostatic-pressure",
+    "title": "Gauge pressure at depth",
+    "conceptIds": [
+      "physics-fluid-pressure"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find gauge pressure in Pa at depth 2 m in water of density 1000 kg/m³, g=10 m/s².",
+      "solution": "ρgh=1000×10×2=20000.",
+      "answer": {
+        "type": "numeric",
+        "value": "20000"
+      }
+    }
+  },
+  {
+    "id": "question-ideal-pipe-speed",
+    "title": "Continuity equation",
+    "conceptIds": [
+      "physics-fluid-flow"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In steady incompressible flow, pipe area drops to one third of its initial area. Initial speed is 2 m/s. Find final speed.",
+      "solution": "Av constant gives 6 m/s.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "question-surface-drop-pressure",
+    "title": "Liquid drop pressure",
+    "conceptIds": [
+      "physics-surface-tension"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A spherical liquid drop has γ=0.05 N/m and radius 0.001 m. Find excess internal pressure in Pa.",
+      "solution": "2γ/r=0.1/0.001=100.",
+      "answer": {
+        "type": "numeric",
+        "value": "100"
+      }
+    }
+  },
+  {
+    "id": "question-thermal-heat",
+    "title": "Sensible heat",
+    "conceptIds": [
+      "physics-thermal-transfer"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Heat 2 kg of a material by 5 K, c=400 J/(kg K). Find heat in J, neglect losses.",
+      "solution": "mcΔT=2×400×5=4000.",
+      "answer": {
+        "type": "numeric",
+        "value": "4000"
+      }
+    }
+  },
+  {
+    "id": "question-bernoulli-assumptions",
+    "title": "Ideal flow assumptions",
+    "conceptIds": [
+      "physics-fluid-flow"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For steady horizontal inviscid incompressible flow along a streamline, what happens to static pressure when speed increases?",
+      "solution": "Bernoulli at equal elevation gives p+½ρv² constant.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Increases",
+            "rationale": "Kinetic energy term increases."
+          },
+          {
+            "id": "choice-b",
+            "text": "Decreases",
+            "rationale": "Correct under stated conditions."
+          },
+          {
+            "id": "choice-c",
+            "text": "Always unchanged",
+            "rationale": "Would require equal speeds."
+          },
+          {
+            "id": "choice-d",
+            "text": "Must become zero",
+            "rationale": "No such requirement."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-redox-sulfur",
+    "title": "Oxidation state in sulfate",
+    "conceptIds": [
+      "chem-redox"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find sulfur oxidation number in SO₄²⁻, taking oxygen as −2.",
+      "solution": "x−8=−2 gives +6.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "question-redox-agent",
+    "title": "Reducing agent identification",
+    "conceptIds": [
+      "chem-redox"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In Zn+Cu²⁺→Zn²⁺+Cu, which species is the reducing agent?",
+      "solution": "Zn loses electrons and reduces copper ions.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Cu²⁺",
+            "rationale": "This species is reduced."
+          },
+          {
+            "id": "choice-b",
+            "text": "Zn",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Zn²⁺",
+            "rationale": "This is the oxidized product."
+          },
+          {
+            "id": "choice-d",
+            "text": "Cu",
+            "rationale": "This is the reduced product."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-cell-voltage",
+    "title": "Standard cell potential",
+    "conceptIds": [
+      "chem-electrochemical-cell"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Standard reduction potentials are +0.50 V at cathode and −0.20 V at anode. Find standard cell potential.",
+      "solution": "0.50−(−0.20)=0.70 V.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.7"
+      }
+    }
+  },
+  {
+    "id": "question-cell-nernst-direction",
+    "title": "Reaction quotient effect",
+    "conceptIds": [
+      "chem-electrochemical-cell"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At fixed temperature and n, what happens to E when Q increases?",
+      "solution": "E=E°−RT ln Q/(nF), so E decreases.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Increases",
+            "rationale": "Sign of logarithmic term is negative."
+          },
+          {
+            "id": "choice-b",
+            "text": "Decreases",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Unchanged",
+            "rationale": "Depends on Q."
+          },
+          {
+            "id": "choice-d",
+            "text": "Always becomes zero",
+            "rationale": "Only at equilibrium."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-conductivity-molar",
+    "title": "SI molar conductivity",
+    "conceptIds": [
+      "chem-electrolyte-conduction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Conductivity is 0.4 S/m at concentration 20 mol/m³. Find molar conductivity in S m²/mol.",
+      "solution": "0.4/20=0.02.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.02"
+      }
+    }
+  },
+  {
+    "id": "question-faraday-deposition",
+    "title": "Ideal electron stoichiometry",
+    "conceptIds": [
+      "chem-electrochemical-cell"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Exactly 0.6 mol electrons are used to reduce Al³⁺ to Al with 100% current efficiency. Find moles of aluminium.",
+      "solution": "Three electrons per atom; 0.6/3=0.2.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.2"
+      }
+    }
+  }
+]
