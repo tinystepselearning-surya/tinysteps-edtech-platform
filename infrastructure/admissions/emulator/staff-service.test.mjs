@@ -63,7 +63,7 @@ test('actual Auth/Firestore emulator provisioning, CRUD, recovery and scope deni
   await doc('admins',a.uid).update({active:false,revision:2});
   await assert.rejects(()=>svc.execute(a.token,create));
   await assert.rejects(()=>svc.list(a.token));
-  const audit=await db.collection(collections.audit).get();assert.equal(audit.size,11);assert.doesNotMatch(JSON.stringify(audit.docs.map(x=>x.data())),/example\.invalid/);
+  const audit=await db.collection(collections.audit).where('organisation','==',scope.organisation).get();assert.ok(audit.docs.every(d=>d.data().tenant===scope.tenant));assert.equal(audit.size,11);assert.doesNotMatch(JSON.stringify(audit.docs.map(x=>x.data())),/example\.invalid/);
  }finally{await env.close();}
 });
 
