@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {reviewRoutes,reviewRouteFile} from '../packages/academy/site/review-routes.ts';
+// Classification is planning only. Every route remains non-indexable in review.
+const learning=new Set(['home','jee','blog','about','resources','exam-guide','revision','question-bank','daily-practice','test-centre','concepts']);
+const planned=new Set(['live','neet','foundation','results','counselling']);
+export function pageClass(id){
+ if(id.startsWith('chapter-'))return 'chapter';
+ if(id.startsWith('subject-'))return 'subject';
+ if(learning.has(id))return 'public-candidate';
+ if(planned.has(id))return 'pending-programme-or-evidence';
+ if(['learn','practice','performance','academic','content','site-plan','coverage'].includes(id))return 'session-or-internal';
+ throw Error('Unclassified Academy route: '+id);
+}
+function duplicates(rows,key){
+ const groups=new Map();
+ for(const row of rows){const value=row[key]?.trim().replace(/\s+/g,' ').toLowerCase();if(!value)continue;const paths=groups.get(value)||[];paths.push(row.path);groups.set(value,paths);}
+ return [...groups.values()].filter(paths=>paths.length>1);
+}
+function attribute(tag,name){return tag.match(new RegExp('\\b'+name+'=["\']([^"\']*)["\']','i'))?.[1]||'';}
+export function inspectPage(route,html){
+ const meta=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]),links=[...html.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]);
+ const title=html.match(/<title>([^<]*)<\/title>/i)?.[1]||'';
+ const description=meta.find(t=>attribute(t,'name').toLowerCase()==='description');
+ const robots=meta.find(t=>attribute(t,'name').toLowerCase()==='robots');
+ const canonical=links.find(t=>attribute(t,'rel').toLowerCase()==='canonical');
+ // Exclude noscript fallback. This records markup, not semantic quality or a browser crawl.
+ const visible=html.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi,'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
+ return {id:route.id,path:route.path,category:pageClass(route.id),title,description:description?attribute(description,'content'):'',canonical:canonical?attribute(canonical,'href'):'',noindex:!!robots&&attribute(robots,'content').split(',').some(x=>x.trim().toLowerCase()==='noindex'),initialH1Count:[...visible.matchAll(/<h1\b[^>]*>/gi)].length,emptyRoot:/<div id="root">\s*<\/div>/.test(visible),initialAnchorCount:[...visible.matchAll(/<a\b[^>]*href=/gi)].length,jsonLdCount:[...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["']/gi)].length};
+}
+export function auditAcademy(read,exists){
+ const rows=reviewRoutes.map(r=>inspectPage(r,read(reviewRouteFile(r.path))));
+ const robots=read('robots.txt');
+ const duplicateTitles=duplicates(rows,'title'),duplicateDescriptions=duplicates(rows,'description');
+ return {mode:'review-baseline',scope:'Generated HTML only; not live crawl, keyword research or search visibility',total:rows.length,categories:Object.fromEntries([...new Set(rows.map(r=>r.category))].map(k=>[k,rows.filter(r=>r.category===k).length])),summary:{withTitle:rows.filter(r=>r.title).length,withDescription:rows.filter(r=>r.description).length,duplicateTitles,duplicateDescriptions,withCanonical:rows.filter(r=>r.canonical).length,withInitialH1:rows.filter(r=>r.initialH1Count>0).length,emptyRoot:rows.filter(r=>r.emptyRoot).length,withInitialLinks:rows.filter(r=>r.initialAnchorCount>0).length,withJsonLd:rows.filter(r=>r.jsonLdCount>0).length,noindex:rows.filter(r=>r.noindex).length,robotsDisallowAll:/^Disallow:\s*\/\s*$/m.test(robots),sitemapExists:exists('sitemap.xml')},rows};
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const dist=resolve('apps/master-data-lab/dist'),read=p=>readFileSync(resolve(dist,p),'utf8');
+ const {existsSync}=await import('node:fs');
+ const report=auditAcademy(read,p=>existsSync(resolve(dist,p)));
+ assert.equal(report.summary.noindex,report.total,'Review must retain noindex');
+ assert.ok(report.summary.robotsDisallowAll,'Review must retain crawler block');
+ assert.equal(report.summary.withTitle,report.total,'Missing page title');
+ assert.equal(report.summary.withDescription,report.total,'Missing page description');
+ assert.equal(report.summary.duplicateTitles.length,0,'Duplicate page titles');
+ assert.equal(report.summary.sitemapExists,false,'Review must not expose an indexable sitemap');
+ const output=resolve(process.argv[2]||'release-evidence/academy-seo-baseline.json');mkdirSync(dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({total:report.total,categories:report.categories,...report.summary},null,2));
+}

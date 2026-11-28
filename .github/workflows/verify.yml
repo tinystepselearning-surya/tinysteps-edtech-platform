@@ -48,6 +48,11 @@ jobs:
         run: |
           npm run build:academy-review
           node scripts/academy-review-plan.mjs tiny-steps-academy-7a886 academy-review > release-evidence/academy-review.json
+          npm run audit:academy-seo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edx-academy-seo-baseline
+          path: release-evidence/academy-seo-baseline.json
       - name: Academy built review workflow (no deployment)
         run: EDX_REVIEW_BUILT=1 EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools" node scripts/academy-lab-smoke.mjs
       - uses: actions/upload-artifact@v4
