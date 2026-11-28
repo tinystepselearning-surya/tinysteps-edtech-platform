@@ -9,6 +9,8 @@ on:
       - 'tests/admissions-inquiry.test.mjs'
       - 'tests/admissions-crm.test.mjs'
       - 'tests/admissions-contracts.test.mjs'
+      - 'tests/admissions-typed-contracts.test.mjs'
+      - 'scripts/admissions-review/**'
       - 'scripts/verify-admissions-contracts.mjs'
       - 'docs/architecture/EDX_ADMISSIONS_A05_G1*.json'
       - 'scripts/verify-admissions-seo.mjs'
@@ -30,7 +32,8 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run typecheck
-      - run: node --test tests/admissions-review.test.mjs tests/admissions-seo.test.mjs tests/admissions-inquiry.test.mjs tests/admissions-crm.test.mjs tests/admissions-contracts.test.mjs
+      - run: node_modules/.bin/tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --skipLibCheck scripts/admissions-review/typed-contracts.ts
+      - run: node --test tests/admissions-review.test.mjs tests/admissions-seo.test.mjs tests/admissions-inquiry.test.mjs tests/admissions-crm.test.mjs tests/admissions-contracts.test.mjs tests/admissions-typed-contracts.test.mjs
       - run: node_modules/.bin/vite build apps/admissions-review
       - run: node_modules/.bin/vite build apps/admissions-review --ssr src/entry-server.tsx --outDir .ssr
       - run: node scripts/prerender-admissions-review.mjs
