@@ -15,18 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - name: Resolve lockfile candidate (bootstrap only)
-        if: ${{ hashFiles('package-lock.json') == '' }}
-        run: npm install --package-lock-only --ignore-scripts --no-fund --no-audit
-      - name: Capture lockfile candidate
-        if: ${{ hashFiles('package-lock.json') != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: edx-dependency-lock
-          path: package-lock.json
-      - name: Emit lockfile for review
-        run: |
-          node -e "const fs=require('fs');const b=fs.readFileSync('package-lock.json').toString('base64'); for(let i=0;i<b.length;i+=4000) console.log('EDX_LOCK '+b.slice(i,i+4000));"
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm test
       - run: npm run build
