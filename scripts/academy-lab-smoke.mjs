@@ -33,10 +33,20 @@ try{
  await content.getByRole('button',{name:'Save content draft'}).click();
  assert.match(await lesson.innerText(),/Version 2/);
  assert.equal(await content.locator('ol li').count(),5);
+ const practice=page.getByRole('region',{name:'Practice assessment lab'});
+ await practice.getByRole('button',{name:'Start sample practice'}).click();
+ await practice.getByRole('radio',{name:'4',exact:true}).check();
+ await practice.getByRole('radio',{name:'L T⁻²',exact:true}).check();
+ await practice.getByLabel('Numerical response').fill('0.2500');
+ await practice.getByRole('button',{name:'Save numerical response'}).click();
+ await practice.getByRole('button',{name:'Submit sample practice'}).click();
+ assert.match(await practice.getByRole('region',{name:'Practice result'}).innerText(),/Score: 12 \/ 12/);
+ assert.match(await practice.innerText(),/Not a mastery rating/);
  await mkdir('release-evidence/browser',{recursive:true});await page.screenshot({path:'release-evidence/browser/academy-lab-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile overflow');await page.screenshot({path:'release-evidence/browser/academy-lab-mobile.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  await page.reload();await page.getByRole('heading',{name:'Academy course governance'}).waitFor();assert.equal(await page.locator('.workspace ol li').count(),0);
  assert.equal(await page.getByRole('region',{name:'Academic content lab'}).locator('ol li').count(),0);
- console.log('Academy lab: curriculum, offering, price and content workflow, audit, mobile layout and reset PASS');
+ assert.equal(await page.getByRole('region',{name:'Practice result'}).count(),0);
+ console.log('Academy lab: curriculum, offering, price, content and practice workflow, audit, mobile layout and reset PASS');
 }finally{if(browser)await browser.close();server.kill('SIGTERM');}
