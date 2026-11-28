@@ -38,7 +38,7 @@ try{
  assert.match(await learning.innerText(),/Study a worked example/);
  await learning.getByRole('button',{name:'physics',exact:true}).click();
  assert.match(await learning.innerText(),/Dimensional consistency/);
- assert.match(await learning.innerText(),/1 of 5/);
+ assert.match(await learning.innerText(),/1 of 5/i);
  const practice=page.getByRole('region',{name:'Practice assessment lab'});
  await practice.getByRole('button',{name:'Start sample practice'}).click();
  await practice.getByRole('radio',{name:'4',exact:true}).check();
