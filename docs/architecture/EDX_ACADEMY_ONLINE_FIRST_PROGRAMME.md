@@ -1,0 +1,15 @@
+# Academy online-first programme — owner direction 2026-11-28
+## Architectural reference
+Tiny Steps School OS v2 programme, PR 968 exact inspected head a0bc68125036110a1f07513c313e256e05a5cd4c, revision 62, section 2 ADRs A01–A12. This is an active proposed programme, not a merged or live authorization contract. Adopt modular ownership, typed commands, stable opaque IDs, versioned read models, scoped principals, traceability and progressive release gates. No proprietary Epic implementation, no claim of Epic compliance. Do not fork Person/Household/Learner/role contracts before approved OS V2 compatibility review. Independent projects remain the approved EDX deployment boundary.
+## Online first; offline deferred
+Academy owns online learning and commercial operations. Admissions owns institutional partner/campus facts; minimal approved partner projections only. Keep existing partner/campus model dormant as prerequisite, not an offline campus delivery project. No synthetic showcase data, real faculty identities, partner results or fee claims in production.
+## Vertical slices
+1. Academic catalogue and governance: programme, subject, curriculum version and learning objectives; separately offering (audience, annual/crash/test-series), price/version, cohort, delivery calendar. Initial candidate includes programme-to-offering draft validation only. Grade 6–10 configurable foundation scope is a planning choice, not an approved curriculum or launch commitment. Initial commercial focus may be narrowed to grades 7–8+ following academic review. Fees optional until approved.
+2. Public Academy experience: evidence-backed programme pages, faculty permissions, syllabus, demo/inquiry funnel, canonical routes and accessibility; no indexing until release review. Content and conversion claims must be verified.
+3. CRM and counselling: consent, attribution allowlist, deduplication, lifecycle, assignment, follow-up, audit, retention, reconciliation. No direct unauthenticated Firestore writes.
+4. Commercial and enrolment: offers, pricing, checkout, payment reconciliation, enrolment state, entitlements and refunds. Separate financial truth from lead status.
+5. Academic delivery: cohort/batch and faculty allocation, scheduling, live classes, attendance, learning content and learner progress; approved access and revision gates.
+6. Assessment: versioned question banks, blueprint, attempts, scoring, feedback, analytics and exam integrity.
+7. Integration: approved OS V2 identity mapping, cross-project events, durable outbox, reconciliation, reporting and operational monitoring; no global access by default.
+## Acceptance for every slice
+Closed contracts, authority and data owner, evidence and tests, unauthorized/invalid/replay/conflict cases where applicable, browser and emulator checks, rollback and explicit cloud release approval. No live writes, payment credentials, billing upgrade or public claims in this increment. Scope and sequence beyond the owner decision online-first are proposed. Physical persistence, authenticated roles, revisions/amendments, evidence review, consent, real content and approved fee rules remain open.

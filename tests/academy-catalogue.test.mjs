@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Registry} from '../packages/master-data/registry.ts';
+import {createOfferingDraft} from '../packages/academy/catalogue.ts';
+const editor={id:'academy-editor',owner:'academy',role:'editor'},reviewer={id:'academy-reviewer',owner:'academy',role:'reviewer'};
+function registry(category='school-stem',approve=true){const r=new Registry();r.create({kind:'programme',id:'programme-one',name:'Example programme',owner:'academy',category,subjects:['mathematics'],evidenceRef:'sample-evidence'},editor);if(approve){r.transition('programme-one',1,'submit',editor);r.transition('programme-one',2,'approve',reviewer);}return r;}
+const input={id:'offering-one',programmeId:'programme-one',title:'Example online foundation',audience:{kind:'school',grade:7},format:'annual',delivery:'online',academicYear:'2027-2028'};
+test('online offering starts draft without invented fees or batches',()=>{const d=createOfferingDraft(input,registry());assert.equal(d.status,'draft');assert.equal(d.revision,1);assert.ok(!('price' in d));assert.ok(!('batchId' in d));});
+test('requires approved, matching programme',()=>{assert.throws(()=>createOfferingDraft(input,registry('school-stem',false)));assert.throws(()=>createOfferingDraft(input,registry('jee')));assert.throws(()=>createOfferingDraft({...input,programmeId:'missing-id'},registry()));});
+test('grade, delivery, format and year are validated',()=>{for(const patch of [{audience:{kind:'school',grade:11}},{audience:{kind:'school',grade:7,exam:'jee'}},{delivery:'offline'},{format:'unknown'},{academicYear:'2027-2029'},{status:'approved'}])assert.throws(()=>createOfferingDraft({...input,...patch},registry()));});
+test('distinct exam and intermediate pathways',()=>{assert.equal(createOfferingDraft({...input,audience:{kind:'entrance',exam:'neet'},format:'crash'},registry('neet')).format,'crash');assert.equal(createOfferingDraft({...input,audience:{kind:'intermediate',year:1}},registry('intermediate-mpc')).audience.year,1);});
+test('optional INR prices use safe integer paise and closed fields',()=>{assert.deepEqual(createOfferingDraft({...input,price:{currency:'INR',amountPaise:999900}},registry()).price,{currency:'INR',amountPaise:999900});for(const price of [{currency:'USD',amountPaise:5},{currency:'INR',amountPaise:-1},{currency:'INR',amountPaise:0.1},{currency:'INR',amountPaise:1,tax:'unknown'}])assert.throws(()=>createOfferingDraft({...input,price},registry()));});
