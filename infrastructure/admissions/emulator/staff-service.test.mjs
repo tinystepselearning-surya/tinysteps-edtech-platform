@@ -160,7 +160,7 @@ test('one-time owner bootstrap, scoped delegation, protected accounts and pagina
   await assert.rejects(()=>wrong.bootstrapOwner(stranger.token),/consumed/);
   await doc('campuses','campus-owner').create({...scope,active:true});
   async function staff(n){
-   const email='sample-delegate-'+n+'@example.invalid',password=randomUUID();
+   const email='sample-delegate-'+n.toLowerCase()+'@example.invalid',password=randomUUID();
    let r=await svc.execute(owner.token,cmd('create',{displayName:'Sample Staff '+n,email}));
    const u=await auth.getUserByEmail(email);await auth.updateUser(u.uid,{password,emailVerified:true});
    r=await svc.execute(owner.token,cmd('map',{...target(r),role:'central-admissions',funnel:'physical',campus:null}));
