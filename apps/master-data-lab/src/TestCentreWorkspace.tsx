@@ -7,7 +7,7 @@ import {allDrafts} from './draft-inventory';
 type Attempt=ReturnType<PracticeEngine['start']>;
 type Result=ReturnType<PracticeEngine['submit']>;
 const learner='test-learner';
-export function TestCentreWorkspace(){
+export function TestCentreWorkspace({onComplete}:{onComplete?:(result:Result,title:string)=>void}={}){
  const [engine]=useState(createEngine),[mode,setMode]=useState<TestMode>('chapter'),[chapter,setChapter]=useState(()=>draftResources.find(c=>c.questions.length)!.unitId),[limit,setLimit]=useState(15),[minutes,setMinutes]=useState(30);
  const [attempt,setAttempt]=useState<Attempt>(),[result,setResult]=useState<Result>(),[current,setCurrent]=useState(0),[visited,setVisited]=useState<string[]>([]),[marked,setMarked]=useState<string[]>([]),[number,setNumber]=useState(''),[confirm,setConfirm]=useState(false),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now),[sequence,setSequence]=useState(0);
  const active=!!attempt&&!result&&attempt.status==='active';
@@ -17,9 +17,9 @@ export function TestCentreWorkspace(){
  const remaining=attempt?Math.max(0,Math.ceil((attempt.deadline-now)/1000)):0;
  function action(f:()=>void){try{f();setMessage('');}catch(e){setMessage(e instanceof Error?e.message:'Action rejected');}}
  function start(){action(()=>{const n=sequence+1,id='test-'+n;engine.createBlueprint({id,title:mode==='chapter'?'Chapter test simulation':'PCM part-syllabus simulation',mode:'practice-simulation',durationSeconds:minutes*60,sections:testSubjects.flatMap(s=>{const refs=selected.filter(x=>x.subject===s).map(({id,version,revision})=>({id,version,revision}));return refs.length?[{id:'section-'+s,subject:s,items:refs,rule:{correct:4,incorrect:-1,blank:0}}]:[];})});const a=engine.start(id,'test-attempt-'+n,learner);setAttempt(a);setSequence(n);setResult(undefined);setCurrent(0);setVisited([a.sections[0].items[0].id]);setMarked([]);setNumber('');setConfirm(false);setNow(Date.now());});}
- function finish(){if(attempt)action(()=>{setResult(engine.submit(attempt.id,learner,attempt.revision));setConfirm(false);});}
+ function finish(){if(attempt)action(()=>{const r=engine.submit(attempt.id,learner,attempt.revision);setResult(r);onComplete?.(r,attempt.title);setConfirm(false);});}
  useEffect(()=>{if(!active)return;const timer=setInterval(()=>setNow(Date.now()),250);return()=>clearInterval(timer);},[active]);
- useEffect(()=>{if(active&&remaining===0&&attempt){try{setResult(engine.submit(attempt.id,learner,attempt.revision));setConfirm(false);}catch(e){setMessage(e instanceof Error?e.message:'Unable to submit expired attempt');}}},[active,remaining,attempt,engine]);
+ useEffect(()=>{if(active&&remaining===0&&attempt){try{const r=engine.submit(attempt.id,learner,attempt.revision);setResult(r);onComplete?.(r,attempt.title);setConfirm(false);}catch(e){setMessage(e instanceof Error?e.message:'Unable to submit expired attempt');}}},[active,remaining,attempt,engine]);
  function jump(i:number){if(!attempt||i<0||i>=questions.length)return;const next=questions[i];const saved=attempt.answers[next.id];setCurrent(i);setVisited(old=>old.includes(next.id)?old:[...old,next.id]);setNumber(saved?.type==='numeric'?saved.value:'');setConfirm(false);}
  function save(value:unknown){if(attempt&&q)action(()=>setAttempt(engine.save(attempt.id,learner,attempt.revision,q.id,value)));}
  const saved=q&&attempt?.answers[q.id];
