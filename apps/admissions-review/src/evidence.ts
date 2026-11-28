@@ -36,6 +36,8 @@ export function sharedLocations(partner:Partner,campus:Campus):Campus[]{
 }
 export function seedEvidence(partner:Partner):Evidence[]{
  // Only the original showcase draft facts are copied; nothing is reviewed.
+ // A different tenant requires its own explicit evidence provenance.
+ if(partner.id!=='partner-sri-rama'||partner.slug!=='sri-rama')return [];
  return partner.campuses.flatMap(c=>[['campus-identity',c.name],['address',c.address+' · '+c.area],['format',c.mode]].map(([field,value])=>({partnerId:partner.id,campusId:c.id,field:field as Field,status:'draft' as const,sourceRef:SHOWCASE_SOURCE,value})));
 }
 function assess(partnerId:string,campusId:string|undefined,defs:readonly (readonly [Field,string])[],records:readonly Evidence[],asOf:string):Requirement[]{
