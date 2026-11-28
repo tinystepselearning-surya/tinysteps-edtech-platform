@@ -9,7 +9,7 @@ type Blueprint={id:string;version:1;title:string;mode:'practice-simulation';dura
 type Answer={type:'single-choice';choiceId:string}|{type:'numeric';value:string};
 type Attempt={id:string;actor:string;blueprint:Blueprint;items:Item[];startedAt:number;deadline:number;lastTime:number;revision:number;answers:Map<string,Answer>;status:'active'|'submitted'|'invalidated';result?:Result};
 type Outcome='correct'|'incorrect'|'blank';
-type Result={attemptId:string;blueprintId:string;score:number;maximum:number;correct:number;incorrect:number;blank:number;submittedAt:number;reason:'submitted'|'deadline';items:{id:string;version:number;outcome:Outcome;points:number;solution:string;answer:Question['answer'];response?:Answer}[];conceptEvidence:{conceptId:string;correct:number;incorrect:number;blank:number}[];masteryEstablished:false};
+type Result={attemptId:string;blueprintId:string;score:number;maximum:number;correct:number;incorrect:number;blank:number;submittedAt:number;reason:'submitted'|'deadline';items:(ReturnType<typeof metadata>&{rule:Rule;outcome:Outcome;points:number;solution:string;answer:Question['answer'];response?:Answer})[];conceptEvidence:{conceptId:string;correct:number;incorrect:number;blank:number}[];masteryEstablished:false};
 function require(ok:unknown,msg:string):asserts ok{if(!ok)throw new Error(msg);}
 const validId=(v:unknown):v is string=>typeof v==='string'&&/^[a-z][a-z0-9-]{2,79}$/.test(v);
 const copy=<T,>(v:T):T=>structuredClone(v);
@@ -49,7 +49,7 @@ export class PracticeEngine{
  submit(id:string,actor:string,revision:number):Result{const a=this.#read(id,actor);if(a.status==='submitted')return copy(a.result!);require(a.status==='active'&&a.revision===revision,'Closed attempt or stale revision');this.#checkCurrent(a);const now=this.#time(a);
   const evidence=new Map<string,{conceptId:string;correct:number;incorrect:number;blank:number}>();const rows:Result['items']=[];let maximum=0;
   for(const s of a.blueprint.sections)for(const ref of s.items){const q=a.items.find(r=>r.id===ref.id)!;const answer=q.body.answer,response=a.answers.get(q.id);const outcome:Outcome=!response?'blank':answer.type==='single-choice'&&response.type==='single-choice'&&answer.correctId===response.choiceId||answer.type==='numeric'&&response.type==='numeric'&&decimal(answer.value)===response.value?'correct':'incorrect';
-   maximum+=s.rule.correct;rows.push({id:q.id,version:q.version,outcome,points:s.rule[outcome],solution:q.body.solution,answer:copy(answer),...(response?{response:copy(response)}:{})});
+   maximum+=s.rule.correct;rows.push({...metadata(q),rule:copy(s.rule),outcome,points:s.rule[outcome],solution:q.body.solution,answer:copy(answer),...(response?{response:copy(response)}:{})});
    for(const conceptId of q.conceptIds){const e=evidence.get(conceptId)||{conceptId,correct:0,incorrect:0,blank:0};e[outcome]++;evidence.set(conceptId,e);}
   }
   const result:Result={attemptId:a.id,blueprintId:a.blueprint.id,score:rows.reduce((n,r)=>n+r.points,0),maximum,correct:rows.filter(r=>r.outcome==='correct').length,incorrect:rows.filter(r=>r.outcome==='incorrect').length,blank:rows.filter(r=>r.outcome==='blank').length,submittedAt:Math.min(now,a.deadline),reason:now>=a.deadline?'deadline':'submitted',items:rows,conceptEvidence:[...evidence.values()],masteryEstablished:false};

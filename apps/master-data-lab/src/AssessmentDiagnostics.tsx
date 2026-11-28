@@ -1,13 +1,13 @@
-import {assessDiagnostics,attemptEvidence} from '../../../packages/academy/assessment/diagnostics';
+import {assessDiagnostics} from '../../../packages/academy/assessment/diagnostics';
 import type {PracticeEngine} from '../../../packages/academy/assessment/engine';
 import historical from '../../../packages/academy/knowledge/jee-main-2026-reference.json';
 import {allDrafts} from './draft-inventory';
 const titles=new Map(historical.concepts.map(c=>[c.id,c.title]));
 const lessons=allDrafts.filter(d=>d.body.kind==='lesson');
 const pct=(n:number|null)=>n===null?'Not available':n.toFixed(1)+'%';
-type Props={result:ReturnType<PracticeEngine['submit']>;attempt:ReturnType<PracticeEngine['start']>;onPractice?:(ids:string[])=>void;onLesson?:(id:string)=>void};
-export function AssessmentDiagnostics({result,attempt,onPractice,onLesson}:Props){
- const d=assessDiagnostics(result,attemptEvidence(attempt));
+type Props={result:ReturnType<PracticeEngine['submit']>;onPractice?:(ids:string[])=>void;onLesson?:(id:string)=>void};
+export function AssessmentDiagnostics({result,onPractice,onLesson}:Props){
+ const d=assessDiagnostics(result);
  return <section className="inst-section" aria-label="Assessment diagnostics"><h3>Assessment diagnostics</h3><div className="inst-metrics"><div><strong>{pct(d.overview.accuracy)}</strong><span>Attempted accuracy</span></div><div><strong>{pct(d.overview.completion)}</strong><span>Question completion</span></div><div><strong>{d.overview.attempted} / {d.overview.total}</strong><span>Answered</span></div></div>
  <p>Accuracy excludes blank responses. Completion includes every question. Marks retain the original assessment scoring rule.</p>
  <h4>Difficulty breakdown</h4><div className="assessment-table-scroll" role="region" aria-label="Scrollable difficulty breakdown" tabIndex={0}><table><caption>Response outcomes by draft difficulty label</caption><thead><tr><th scope="col">Difficulty</th><th scope="col">Correct</th><th scope="col">Incorrect</th><th scope="col">Blank</th><th scope="col">Accuracy</th></tr></thead><tbody>{d.difficulty.map(r=><tr key={r.difficulty}><th scope="row">{r.difficulty}</th><td>{r.correct}</td><td>{r.incorrect}</td><td>{r.blank}</td><td>{pct(r.accuracy)}</td></tr>)}</tbody></table></div>
