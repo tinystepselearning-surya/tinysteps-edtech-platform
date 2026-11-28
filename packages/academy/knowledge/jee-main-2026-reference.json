@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "exam": "jee-main",
+  "paper": "paper-1",
+  "cycle": 2026,
+  "status": "historical-reference",
+  "sources": [
+    {
+      "id": "nta-jm-2026-syllabus",
+      "cycle": 2026,
+      "url": "https://nta.gov.in/cms/uploads/jee_Syllabus_2025_a16557f3cd.pdf",
+      "retrieved": "2026-11-28",
+      "verification": "extracted-text-only",
+      "scope": "Paper 1 unit index; PDF page images unavailable"
+    },
+    {
+      "id": "nta-jm-2027-listing",
+      "cycle": 2027,
+      "url": "https://jeemain.nta.nic.in/document/syllabus-2027/",
+      "retrieved": "2026-11-28",
+      "verification": "listing-only",
+      "scope": "Document listed; underlying PDF not retrieved"
+    },
+    {
+      "id": "nta-jm-2027-overview",
+      "cycle": 2027,
+      "url": "https://www.nta.gov.in/exams/jee/",
+      "retrieved": "2026-11-28",
+      "verification": "official-web-summary",
+      "scope": "Paper 1 overview; bulletin verification pending"
+    },
+    {
+      "id": "jee-advanced-2027-listing",
+      "cycle": 2027,
+      "url": "https://jeeadv.ac.in/syllabus.html",
+      "retrieved": "2026-11-28",
+      "verification": "not-published-on-page",
+      "scope": "Coming soon"
+    }
+  ],
+  "units": [
+    {
+      "id": "jm26-mathematics-01",
+      "subject": "mathematics",
+      "ordinal": 1,
+      "title": "Sets and functions",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-02",
+      "subject": "mathematics",
+      "ordinal": 2,
+      "title": "Complex numbers and quadratics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-03",
+      "subject": "mathematics",
+      "ordinal": 3,
+      "title": "Matrices and determinants",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-04",
+      "subject": "mathematics",
+      "ordinal": 4,
+      "title": "Counting and combinations",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-05",
+      "subject": "mathematics",
+      "ordinal": 5,
+      "title": "Binomial expansion",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-06",
+      "subject": "mathematics",
+      "ordinal": 6,
+      "title": "Sequences and progressions",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-07",
+      "subject": "mathematics",
+      "ordinal": 7,
+      "title": "Limits and differentiation",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-08",
+      "subject": "mathematics",
+      "ordinal": 8,
+      "title": "Integration",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-09",
+      "subject": "mathematics",
+      "ordinal": 9,
+      "title": "Differential equations",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-10",
+      "subject": "mathematics",
+      "ordinal": 10,
+      "title": "Plane analytic geometry",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-11",
+      "subject": "mathematics",
+      "ordinal": 11,
+      "title": "Spatial analytic geometry",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-12",
+      "subject": "mathematics",
+      "ordinal": 12,
+      "title": "Vectors",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-13",
+      "subject": "mathematics",
+      "ordinal": 13,
+      "title": "Statistics and probability",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-mathematics-14",
+      "subject": "mathematics",
+      "ordinal": 14,
+      "title": "Trigonometry",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-01",
+      "subject": "physics",
+      "ordinal": 1,
+      "title": "Measurement and dimensions",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-02",
+      "subject": "physics",
+      "ordinal": 2,
+      "title": "Kinematics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-03",
+      "subject": "physics",
+      "ordinal": 3,
+      "title": "Newtonian dynamics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-04",
+      "subject": "physics",
+      "ordinal": 4,
+      "title": "Work and energy",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-05",
+      "subject": "physics",
+      "ordinal": 5,
+      "title": "Rigid-body rotation",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-06",
+      "subject": "physics",
+      "ordinal": 6,
+      "title": "Gravity",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-07",
+      "subject": "physics",
+      "ordinal": 7,
+      "title": "Solid and fluid properties",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-08",
+      "subject": "physics",
+      "ordinal": 8,
+      "title": "Thermodynamics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-09",
+      "subject": "physics",
+      "ordinal": 9,
+      "title": "Gas kinetic theory",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-10",
+      "subject": "physics",
+      "ordinal": 10,
+      "title": "Oscillations and waves",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-11",
+      "subject": "physics",
+      "ordinal": 11,
+      "title": "Electrostatics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-12",
+      "subject": "physics",
+      "ordinal": 12,
+      "title": "Electric circuits",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-13",
+      "subject": "physics",
+      "ordinal": 13,
+      "title": "Magnetic fields and materials",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-14",
+      "subject": "physics",
+      "ordinal": 14,
+      "title": "Induction and AC",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-15",
+      "subject": "physics",
+      "ordinal": 15,
+      "title": "Electromagnetic waves",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-16",
+      "subject": "physics",
+      "ordinal": 16,
+      "title": "Geometric and wave optics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-17",
+      "subject": "physics",
+      "ordinal": 17,
+      "title": "Quantum nature of matter and light",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-18",
+      "subject": "physics",
+      "ordinal": 18,
+      "title": "Atomic and nuclear physics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-19",
+      "subject": "physics",
+      "ordinal": 19,
+      "title": "Semiconductor devices",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-physics-20",
+      "subject": "physics",
+      "ordinal": 20,
+      "title": "Experimental physics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-01",
+      "subject": "chemistry",
+      "ordinal": 1,
+      "title": "Chemical quantities and stoichiometry",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-02",
+      "subject": "chemistry",
+      "ordinal": 2,
+      "title": "Atomic structure",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-03",
+      "subject": "chemistry",
+      "ordinal": 3,
+      "title": "Bonding and molecular geometry",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-04",
+      "subject": "chemistry",
+      "ordinal": 4,
+      "title": "Chemical thermodynamics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-05",
+      "subject": "chemistry",
+      "ordinal": 5,
+      "title": "Solutions",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-06",
+      "subject": "chemistry",
+      "ordinal": 6,
+      "title": "Chemical and ionic equilibrium",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-07",
+      "subject": "chemistry",
+      "ordinal": 7,
+      "title": "Redox and electrochemistry",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-08",
+      "subject": "chemistry",
+      "ordinal": 8,
+      "title": "Reaction kinetics",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-09",
+      "subject": "chemistry",
+      "ordinal": 9,
+      "title": "Periodic classification",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-10",
+      "subject": "chemistry",
+      "ordinal": 10,
+      "title": "p-block chemistry",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-11",
+      "subject": "chemistry",
+      "ordinal": 11,
+      "title": "d- and f-block chemistry",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-12",
+      "subject": "chemistry",
+      "ordinal": 12,
+      "title": "Coordination chemistry",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-13",
+      "subject": "chemistry",
+      "ordinal": 13,
+      "title": "Organic separation and analysis",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-14",
+      "subject": "chemistry",
+      "ordinal": 14,
+      "title": "Organic chemistry foundations",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-15",
+      "subject": "chemistry",
+      "ordinal": 15,
+      "title": "Hydrocarbons",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-16",
+      "subject": "chemistry",
+      "ordinal": 16,
+      "title": "Halogenated organic compounds",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-17",
+      "subject": "chemistry",
+      "ordinal": 17,
+      "title": "Oxygen-containing organic compounds",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-18",
+      "subject": "chemistry",
+      "ordinal": 18,
+      "title": "Nitrogen-containing organic compounds",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-19",
+      "subject": "chemistry",
+      "ordinal": 19,
+      "title": "Biological molecules",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    },
+    {
+      "id": "jm26-chemistry-20",
+      "subject": "chemistry",
+      "ordinal": 20,
+      "title": "Practical chemistry principles",
+      "sourceId": "nta-jm-2026-syllabus",
+      "coverage": "unit-index-only"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "math-set-membership",
+      "subject": "mathematics",
+      "title": "Set membership",
+      "prerequisites": [],
+      "objective": "Determine whether a given object belongs to a specified set."
+    },
+    {
+      "id": "math-set-operations",
+      "subject": "mathematics",
+      "title": "Set operations",
+      "prerequisites": [
+        "math-set-membership"
+      ],
+      "objective": "Use union and intersection to model overlapping conditions."
+    },
+    {
+      "id": "physics-measurement-units",
+      "subject": "physics",
+      "title": "Measurement units",
+      "prerequisites": [],
+      "objective": "Convert quantities between consistent units before calculation."
+    },
+    {
+      "id": "physics-dimensional-check",
+      "subject": "physics",
+      "title": "Dimensional consistency",
+      "prerequisites": [
+        "physics-measurement-units"
+      ],
+      "objective": "Identify equations that cannot be dimensionally consistent."
+    },
+    {
+      "id": "chem-amount-substance",
+      "subject": "chemistry",
+      "title": "Amount of substance",
+      "prerequisites": [],
+      "objective": "Relate amount in moles to mass and molar mass."
+    },
+    {
+      "id": "chem-stoichiometry",
+      "subject": "chemistry",
+      "title": "Stoichiometric ratios",
+      "prerequisites": [
+        "chem-amount-substance"
+      ],
+      "objective": "Use balanced equation coefficients to relate reactant and product amounts."
+    }
+  ],
+  "mappings": [
+    {
+      "conceptId": "math-set-membership",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-set-operations",
+      "unitId": "jm26-mathematics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-measurement-units",
+      "unitId": "jm26-physics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-dimensional-check",
+      "unitId": "jm26-physics-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-amount-substance",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-stoichiometry",
+      "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    }
+  ]
+}
