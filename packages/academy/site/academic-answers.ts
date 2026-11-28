@@ -2,6 +2,32 @@ import {academicReference} from './academic-pages.ts';
 type AnswerPair=readonly [string,string];
 const conceptAnswers:Record<string,AnswerPair>={
 
+  "physics-photoelectric": [
+    "How does the photoelectric effect reveal the particle nature of light?",
+    "In the single-photon photoelectric model, a photon of frequency f transfers energy hf to an electron. The work function φ is the minimum energy needed to remove an electron from the material. Einstein's equation gives maximum kinetic energy Kmax=hf−φ when emission is energetically possible; threshold frequency is φ/h. A retarding potential of magnitude Vs can stop even the fastest emitted electrons, so eVs=Kmax. Increasing frequency increases maximum kinetic energy; increasing intensity at fixed frequency above threshold generally increases emission rate under ordinary unsaturated conditions, not maximum kinetic energy."
+  ],
+  "physics-matter-waves": [
+    "How is the de Broglie wavelength of a particle calculated?",
+    "A particle with momentum magnitude p has de Broglie wavelength λ=h/p. For nonrelativistic motion p=mv; with kinetic energy K=p²/(2m), λ=h/√(2mK). A particle of charge magnitude q accelerated from rest through a potential difference of magnitude V that increases its kinetic energy gains K=qV, neglecting losses. These nonrelativistic formulas require speeds much smaller than light speed. Electron diffraction provides evidence of wave-like matter behaviour."
+  ],
+  "chem-alcohol-phenol": [
+    "How do alcohols and phenols differ in structure and acidity?",
+    "Alcohols have an OH group bonded to a saturated carbon; in common primary, secondary and tertiary alcohols the OH-bearing carbon is attached to one, two or three other carbons respectively (methanol is a special case with none). Phenols have OH directly attached to an aromatic ring. Phenol is generally more acidic than ordinary aliphatic alcohols because its conjugate base is resonance-stabilised; substituents and solvent can modify acidity. Primary and secondary alcohols can undergo representative oxidation to carbonyl compounds, while ordinary tertiary alcohols resist oxidation without carbon–carbon bond cleavage."
+  ],
+  "chem-ether-structure": [
+    "What distinguishes an ether from an alcohol?",
+    "An ether contains an oxygen atom singly bonded to two carbon groups, R–O–R′. An alcohol contains an O–H bond as part of a hydroxyl group attached to saturated carbon. An acyclic saturated monoether and monohydric alcohol can share the molecular formula CₙH₂ₙ₊₂O, making them functional-group isomers when connectivity differs. Simple ethers act as hydrogen-bond acceptors but lack an O–H hydrogen-bond donor. Their intermolecular interactions and boiling points therefore differ from comparable alcohols."
+  ],
+  "chem-carbonyl-reactivity": [
+    "Why are aldehydes and ketones susceptible to nucleophilic addition?",
+    "The carbonyl C=O bond is polar; carbon is electrophilic and oxygen carries partial negative character. Nucleophilic addition forms a bond to carbonyl carbon while the π electrons move toward oxygen, followed by steps appropriate to the reaction conditions. Aldehydes are often more reactive toward representative nucleophilic addition than comparable ketones because they have less steric hindrance and typically less electron donation from carbon substituents. Aldehydes contain at least one hydrogen on carbonyl carbon; ketones have two carbon substituents. Representative reduction gives primary alcohols from aldehydes and secondary alcohols from ketones."
+  ],
+  "chem-carboxylic-acidity": [
+    "How do substituents influence carboxylic acid strength?",
+    "Carboxylic acids contain the COOH group and lose a proton to form a carboxylate ion. The negative charge is delocalised over two oxygen atoms in equivalent resonance contributors for an unsubstituted carboxylate group. Electron-withdrawing substituents generally stabilise the conjugate base and increase acidity, especially when close to the acidic group. Electron-donating substituents can have the opposite effect. In the same solvent and conditions, smaller pKa indicates a stronger acid; pKa=−log₁₀Ka."
+  ]
+,
+
   "physics-ray-optics": [
     "How do reflection and refraction determine image formation?",
     "Reflection obeys equality of incidence and reflection angles measured from the normal. Refraction at a boundary obeys n₁ sin i=n₂ sin r. Total internal reflection requires travel from higher to lower refractive index and incidence exceeding the critical angle, with sin ic=n₂/n₁. With the Cartesian sign convention and incident light travelling left to right, a thin lens obeys 1/f=1/v−1/u and transverse magnification m=v/u. Spherical mirrors instead obey 1/f=1/v+1/u and m=−v/u. Distances and focal lengths must be signed consistently."
@@ -317,6 +343,16 @@ const conceptAnswers:Record<string,AnswerPair>={
   ]
 };
 const chapterAnswers:Record<string,AnswerPair>={
+
+  "jm26-physics-17": [
+    "What is the dual nature of matter and radiation?",
+    "Light exhibits wave phenomena and transfers energy in photons, while matter particles can exhibit diffraction and interference. The photoelectric equation relates photon energy to emitted electrons, and de Broglie's relation connects a particle's momentum to its wavelength."
+  ],
+  "jm26-chemistry-17": [
+    "What are oxygen-containing organic compounds?",
+    "Oxygen-containing organic compounds include alcohols, phenols, ethers, aldehydes, ketones and carboxylic acids. Their connectivity and electron distribution determine characteristic interactions, acidity and reaction patterns such as carbonyl addition."
+  ]
+,
 
   "jm26-physics-16": [
     "How do ray optics and wave optics differ?",

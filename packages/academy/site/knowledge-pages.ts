@@ -1430,6 +1430,82 @@ export const chapterPages=[
         "condition": "Halogen directly bonded to aromatic carbon."
       }
     ]
+  },
+
+  {
+    "id": "chapter-physics-17",
+    "unitId": "jm26-physics-17",
+    "subject": "physics",
+    "path": "/jee-main/physics/dual-nature-matter-radiation/",
+    "title": "Dual nature of matter and radiation",
+    "summary": "Photoelectric energy balance, threshold frequency, stopping potential and de Broglie matter waves.",
+    "formulas": [
+      {
+        "title": "Photon energy",
+        "expression": "E=hf",
+        "condition": "Single photon."
+      },
+      {
+        "title": "Threshold frequency",
+        "expression": "f₀=φ/h",
+        "condition": "Single-photon photoelectric model."
+      },
+      {
+        "title": "Photoelectric equation",
+        "expression": "Kmax=hf−φ=eVs",
+        "condition": "Emission possible; Vs is stopping-potential magnitude."
+      },
+      {
+        "title": "de Broglie wavelength",
+        "expression": "λ=h/p",
+        "condition": "Momentum magnitude p is nonzero."
+      },
+      {
+        "title": "Nonrelativistic matter wave",
+        "expression": "λ=h/√(2mK)",
+        "condition": "Nonrelativistic kinetic energy K."
+      },
+      {
+        "title": "Accelerated charged particle",
+        "expression": "λ=h/√(2mqV)",
+        "condition": "From rest, nonrelativistic, q and V are energy-gain magnitudes."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-17",
+    "unitId": "jm26-chemistry-17",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/oxygen-containing-organic-compounds/",
+    "title": "Oxygen-containing organic compounds",
+    "summary": "Alcohols, phenols, ethers, aldehydes, ketones and carboxylic acids.",
+    "formulas": [
+      {
+        "title": "Alcohol and ether connectivity",
+        "expression": "R–OH; R–O–R′",
+        "condition": "Alcohol OH attached to saturated carbon."
+      },
+      {
+        "title": "Phenol connectivity",
+        "expression": "Ar–OH",
+        "condition": "OH directly bonded to aromatic ring."
+      },
+      {
+        "title": "Carbonyl reduction",
+        "expression": "R–CHO → R–CH₂OH; R–CO–R′ → R–CH(OH)–R′",
+        "condition": "Representative reduction without skeleton change."
+      },
+      {
+        "title": "Carboxylate formation",
+        "expression": "R–COOH ⇌ R–COO⁻ + H⁺",
+        "condition": "Proton dissociation; solvent effects apply."
+      },
+      {
+        "title": "Acidity scale",
+        "expression": "pKa=−log₁₀Ka",
+        "condition": "Compare in the same solvent and conditions."
+      }
+    ]
   }
 
 ] as const;

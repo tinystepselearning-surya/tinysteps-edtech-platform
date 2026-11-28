@@ -1,0 +1,890 @@
+[
+  {
+    "id": "lesson-photoelectric-energy",
+    "title": "Photoelectric effect and stopping potential",
+    "conceptIds": [
+      "physics-photoelectric"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In the single-photon photoelectric model, a photon of frequency f transfers energy hf to an electron. The work function φ is the minimum energy needed to remove an electron from the material. Einstein's equation gives maximum kinetic energy Kmax=hf−φ when emission is energetically possible; threshold frequency is φ/h. A retarding potential of magnitude Vs can stop even the fastest emitted electrons, so eVs=Kmax. Increasing frequency increases maximum kinetic energy; increasing intensity at fixed frequency above threshold generally increases emission rate under ordinary unsaturated conditions, not maximum kinetic energy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "If photon energy is 5 eV and work function is 2 eV, maximum electron kinetic energy is 3 eV and stopping potential magnitude is 3 V."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For a metal with work function 3 eV, compare photoemission by photons of energy 2 eV and 4 eV under the single-photon model."
+        },
+        {
+          "kind": "worked-example",
+          "text": "2 eV photons cannot produce emission; 4 eV photons can produce electrons with maximum kinetic energy 1 eV."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not interpret a negative result from hf−φ as negative electron kinetic energy. Below threshold the ordinary single-photon process cannot eject electrons."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can increasing intensity below threshold fail to produce photoelectrons?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-de-broglie-matter-waves",
+    "title": "Matter waves and momentum",
+    "conceptIds": [
+      "physics-matter-waves"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A particle with momentum magnitude p has de Broglie wavelength λ=h/p. For nonrelativistic motion p=mv; with kinetic energy K=p²/(2m), λ=h/√(2mK). A particle of charge magnitude q accelerated from rest through a potential difference of magnitude V that increases its kinetic energy gains K=qV, neglecting losses. These nonrelativistic formulas require speeds much smaller than light speed. Electron diffraction provides evidence of wave-like matter behaviour."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For an electron accelerated from rest through 100 V, the nonrelativistic estimate λ≈1.227/√100 nm=0.1227 nm."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "If a nonrelativistic electron's accelerating voltage increases from 100 V to 400 V, find the ratio of its new wavelength to the original."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Momentum doubles and wavelength halves because λ is proportional to 1/√V."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not use the photon relation E=pc for a nonrelativistic massive particle. The de Broglie relation uses momentum, not speed alone."
+        },
+        {
+          "kind": "retrieval",
+          "text": "At the same nonrelativistic kinetic energy, why does a more massive particle have shorter wavelength?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-alcohol-phenol-acidity",
+    "title": "Alcohol classes and phenol acidity",
+    "conceptIds": [
+      "chem-alcohol-phenol"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Alcohols have an OH group bonded to a saturated carbon; in common primary, secondary and tertiary alcohols the OH-bearing carbon is attached to one, two or three other carbons respectively (methanol is a special case with none). Phenols have OH directly attached to an aromatic ring. Phenol is generally more acidic than ordinary aliphatic alcohols because its conjugate base is resonance-stabilised; substituents and solvent can modify acidity. Primary and secondary alcohols can undergo representative oxidation to carbonyl compounds, while ordinary tertiary alcohols resist oxidation without carbon–carbon bond cleavage."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Propan-1-ol is primary, propan-2-ol is secondary, and 2-methylpropan-2-ol is tertiary. Phenol is not classified by counting alkyl groups on a saturated OH-bearing carbon."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify CH₃CH(OH)CH₂CH₃ and identify the carbonyl product of its representative oxidation without carbon–carbon bond cleavage."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Butan-2-ol is secondary; the product is butan-2-one."
+        },
+        {
+          "kind": "misconception",
+          "text": "An OH group anywhere in an aromatic molecule does not automatically make it a phenol: benzyl alcohol has OH on the side chain."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does resonance stabilisation of phenoxide favour proton loss relative to a typical alkoxide?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-ether-connectivity",
+    "title": "Ether bonding and functional isomerism",
+    "conceptIds": [
+      "chem-ether-structure"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "An ether contains an oxygen atom singly bonded to two carbon groups, R–O–R′. An alcohol contains an O–H bond as part of a hydroxyl group attached to saturated carbon. An acyclic saturated monoether and monohydric alcohol can share the molecular formula CₙH₂ₙ₊₂O, making them functional-group isomers when connectivity differs. Simple ethers act as hydrogen-bond acceptors but lack an O–H hydrogen-bond donor. Their intermolecular interactions and boiling points therefore differ from comparable alcohols."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Methoxymethane CH₃OCH₃ and ethanol CH₃CH₂OH both have formula C₂H₆O but different functional groups. Ethanol can donate and accept hydrogen bonds; methoxymethane accepts but cannot donate through O–H."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Identify the functional group and simple IUPAC name of CH₃OCH₂CH₃."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Ether; methoxyethane."
+        },
+        {
+          "kind": "misconception",
+          "text": "An oxygen atom alone does not identify an alcohol; inspect its bonded neighbours."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can an ether accept a hydrogen bond from water without donating an O–H hydrogen bond?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-carbonyl-nucleophilic-addition",
+    "title": "Aldehydes, ketones and carbonyl addition",
+    "conceptIds": [
+      "chem-carbonyl-reactivity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The carbonyl C=O bond is polar; carbon is electrophilic and oxygen carries partial negative character. Nucleophilic addition forms a bond to carbonyl carbon while the π electrons move toward oxygen, followed by steps appropriate to the reaction conditions. Aldehydes are often more reactive toward representative nucleophilic addition than comparable ketones because they have less steric hindrance and typically less electron donation from carbon substituents. Aldehydes contain at least one hydrogen on carbonyl carbon; ketones have two carbon substituents. Representative reduction gives primary alcohols from aldehydes and secondary alcohols from ketones."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Reduction of ethanal CH₃CHO gives ethanol CH₃CH₂OH; reduction of propanone CH₃COCH₃ gives propan-2-ol."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Predict the alcohol obtained by representative reduction of butan-2-one."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Butan-2-ol, a secondary alcohol."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not infer that all aldehydes always react faster than every ketone regardless of substituents and reaction conditions."
+        },
+        {
+          "kind": "retrieval",
+          "text": "What happens to the carbonyl π bond during nucleophilic addition?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-carboxylic-acid-effects",
+    "title": "Carboxylic acids and substituent effects",
+    "conceptIds": [
+      "chem-carboxylic-acidity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Carboxylic acids contain the COOH group and lose a proton to form a carboxylate ion. The negative charge is delocalised over two oxygen atoms in equivalent resonance contributors for an unsubstituted carboxylate group. Electron-withdrawing substituents generally stabilise the conjugate base and increase acidity, especially when close to the acidic group. Electron-donating substituents can have the opposite effect. In the same solvent and conditions, smaller pKa indicates a stronger acid; pKa=−log₁₀Ka."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Chloroacetic acid is generally stronger than acetic acid because chlorine withdraws electron density through sigma bonds. The inductive effect weakens with distance."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Compare the usual acidity of 2-chlorobutanoic acid and 4-chlorobutanoic acid in the same solvent."
+        },
+        {
+          "kind": "worked-example",
+          "text": "2-chlorobutanoic acid is generally stronger because the electron-withdrawing substituent is closer to COOH."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not confuse stronger acid with higher pKa, and do not attribute acidity solely to the presence of an O–H bond."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why the carboxylate conjugate base is more resonance-stabilised than a typical alkoxide."
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-binomial-even-coefficients",
+    "title": "Even-power coefficient sum",
+    "conceptIds": [
+      "math-binomial-terms",
+      "math-binomial-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find the sum of coefficients of even powers of x in (1+x)⁸.",
+      "solution": "Let P(x)=(1+x)⁸. Adding P(1) and P(−1) cancels odd terms, so even sum=(256+0)/2=128.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "256",
+            "rationale": "Sum of all coefficients."
+          },
+          {
+            "id": "choice-2",
+            "text": "128",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "64",
+            "rationale": "Divides by four instead of two."
+          },
+          {
+            "id": "choice-4",
+            "text": "0",
+            "rationale": "P(−1) is the alternating sum."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-sequence-ap-gp-middle",
+    "title": "Progression compatibility",
+    "conceptIds": [
+      "math-arithmetic-sequences",
+      "math-geometric-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Three positive numbers are consecutive terms of an arithmetic progression with sum 18. The first, the second and twice the third form a geometric progression in that order. Find the square of the arithmetic common difference.",
+      "solution": "Write 6−d, 6, 6+d. Geometric condition 36=2(6−d)(6+d)=72−2d², so d²=18.",
+      "answer": {
+        "type": "numeric",
+        "value": "18"
+      }
+    }
+  },
+  {
+    "id": "q-ode-separable-initial",
+    "title": "Separable differential equation",
+    "conceptIds": [
+      "math-separable-ode",
+      "math-antiderivatives"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A positive function y satisfies dy/dx=2xy and y(0)=3. Find y(1).",
+      "solution": "Separate dy/y=2x dx, giving ln y=x²+C. Initial condition gives y=3e^(x²), so y(1)=3e.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "3e²",
+            "rationale": "Integrates 2x incorrectly."
+          },
+          {
+            "id": "choice-2",
+            "text": "e/3",
+            "rationale": "Initial multiplier wrong."
+          },
+          {
+            "id": "choice-3",
+            "text": "3e",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "6e",
+            "rationale": "Extra factor of two."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-circle-line-tangent",
+    "title": "Line tangency to circle",
+    "conceptIds": [
+      "math-straight-lines",
+      "math-circle-geometry"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which line is tangent to the circle x²+y²=25?",
+      "solution": "A line is tangent when its perpendicular distance from the centre equals the radius 5. For 3x+4y=25 the distance is 25/5=5.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "3x+4y=10",
+            "rationale": "Distance 2; secant."
+          },
+          {
+            "id": "choice-2",
+            "text": "x+y=5",
+            "rationale": "Distance 5/√2; secant."
+          },
+          {
+            "id": "choice-3",
+            "text": "x=6",
+            "rationale": "Distance 6; no intersection."
+          },
+          {
+            "id": "choice-4",
+            "text": "3x+4y=25",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-vector-parallelogram-area",
+    "title": "Area from three points",
+    "conceptIds": [
+      "math-vector-components",
+      "math-cross-product"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A=(1,1,0), B=(4,1,0), C=(2,5,0). Find the area of the parallelogram with adjacent sides AB and AC.",
+      "solution": "AB=(3,0,0), AC=(1,4,0); cross product=(0,0,12); magnitude=12.",
+      "answer": {
+        "type": "numeric",
+        "value": "12"
+      }
+    }
+  },
+  {
+    "id": "q-quadratic-conjugate-coefficients",
+    "title": "Real quadratic from complex roots",
+    "conceptIds": [
+      "math-complex-arithmetic",
+      "math-quadratic-roots"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A monic quadratic with real coefficients has root 2+3i. Which polynomial is it?",
+      "solution": "The conjugate 2−3i is also a root. Sum=4, product=13, hence x²−4x+13.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "x²−4x+13",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "x²−4x−13",
+            "rationale": "Product sign wrong."
+          },
+          {
+            "id": "choice-3",
+            "text": "x²+4x+13",
+            "rationale": "Root sum sign wrong."
+          },
+          {
+            "id": "choice-4",
+            "text": "x²−2x+3",
+            "rationale": "Confuses components and coefficients."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-photoelectric-stopping-voltage",
+    "title": "Stopping potential",
+    "conceptIds": [
+      "physics-photoelectric"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Photons of energy 6 eV illuminate a metal of work function 2.5 eV. Find stopping potential magnitude in volts.",
+      "solution": "Maximum kinetic energy=6−2.5=3.5 eV; stopping potential=3.5 V.",
+      "answer": {
+        "type": "numeric",
+        "value": "3.5"
+      }
+    }
+  },
+  {
+    "id": "q-photoelectric-intensity",
+    "title": "Intensity and kinetic energy",
+    "conceptIds": [
+      "physics-photoelectric"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For fixed photon frequency above threshold, what happens to maximum photoelectron kinetic energy when intensity doubles in the ordinary single-photon regime?",
+      "solution": "Kmax=hf−φ does not depend on intensity.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Doubles",
+            "rationale": "Intensity changes photon arrival rate, not individual photon energy."
+          },
+          {
+            "id": "choice-2",
+            "text": "Remains unchanged",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "Halves",
+            "rationale": "No inverse intensity dependence."
+          },
+          {
+            "id": "choice-4",
+            "text": "Becomes zero",
+            "rationale": "Frequency remains above threshold."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-matter-wave-momentum",
+    "title": "Momentum and wavelength",
+    "conceptIds": [
+      "physics-matter-waves"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A particle's momentum magnitude triples. How does its de Broglie wavelength change?",
+      "solution": "λ=h/p, hence new wavelength is one-third the original.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Triples",
+            "rationale": "Inverse relation."
+          },
+          {
+            "id": "choice-2",
+            "text": "Unchanged",
+            "rationale": "Momentum changed."
+          },
+          {
+            "id": "choice-3",
+            "text": "Becomes one-third",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Becomes one-ninth",
+            "rationale": "Not inverse square."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-electron-voltage-ratio",
+    "title": "Accelerating voltage and wavelength",
+    "conceptIds": [
+      "physics-matter-waves"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Two electrons start from rest and gain kinetic energy through 25 V and 100 V respectively, remaining nonrelativistic. What is λ25/λ100?",
+      "solution": "λ proportional to 1/√V, so ratio=√(100/25)=2.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "1/4",
+            "rationale": "Wrong dependence and direction."
+          },
+          {
+            "id": "choice-2",
+            "text": "1/2",
+            "rationale": "Ratio reversed."
+          },
+          {
+            "id": "choice-3",
+            "text": "4",
+            "rationale": "Not inverse linear in voltage."
+          },
+          {
+            "id": "choice-4",
+            "text": "2",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-photoelectric-frequency-factor",
+    "title": "Threshold energy comparison",
+    "conceptIds": [
+      "physics-photoelectric"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A metal has threshold frequency f₀ and work function 2 eV. Incident photon frequency is 2.5f₀. Find maximum kinetic energy in eV.",
+      "solution": "hf=2.5φ=5 eV, Kmax=5−2=3 eV.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "q-matter-wave-energy-mass",
+    "title": "Mass at equal kinetic energy",
+    "conceptIds": [
+      "physics-matter-waves"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Two nonrelativistic particles have equal kinetic energy and masses m and 4m. Find wavelength of the heavier divided by wavelength of the lighter.",
+      "solution": "λ=h/√(2mK), so ratio=1/√4=1/2.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "1/2",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "2",
+            "rationale": "Ratio reversed."
+          },
+          {
+            "id": "choice-3",
+            "text": "1/4",
+            "rationale": "Not inverse linear in mass."
+          },
+          {
+            "id": "choice-4",
+            "text": "1",
+            "rationale": "Equal energy does not imply equal momentum."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-alcohol-secondary-structure",
+    "title": "Alcohol classification",
+    "conceptIds": [
+      "chem-alcohol-phenol"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which compound is a secondary alcohol?",
+      "solution": "The OH-bearing carbon of propan-2-ol is bonded to two carbons.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Propan-1-ol",
+            "rationale": "Primary."
+          },
+          {
+            "id": "choice-2",
+            "text": "Propan-2-ol",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "2-methylpropan-2-ol",
+            "rationale": "Tertiary."
+          },
+          {
+            "id": "choice-4",
+            "text": "Phenol",
+            "rationale": "OH attached directly to aromatic carbon."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-ether-carbon-count",
+    "title": "Ether carbon count",
+    "conceptIds": [
+      "chem-ether-structure"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many carbon atoms are in methoxyethane?",
+      "solution": "One carbon in methoxy and two in ethane; total 3.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "q-carbonyl-reduction-product",
+    "title": "Ketone reduction",
+    "conceptIds": [
+      "chem-carbonyl-reactivity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Representative reduction of butan-2-one without carbon skeleton change gives which product?",
+      "solution": "Ketone carbonyl becomes CHOH, producing butan-2-ol.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Butan-1-ol",
+            "rationale": "OH position wrong."
+          },
+          {
+            "id": "choice-2",
+            "text": "Butanal",
+            "rationale": "An aldehyde, not the expected reduction product."
+          },
+          {
+            "id": "choice-3",
+            "text": "Butan-2-ol",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Butanoic acid",
+            "rationale": "Not a reduction product."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-acid-inductive-position",
+    "title": "Inductive effect and acidity",
+    "conceptIds": [
+      "chem-carboxylic-acidity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In the same solvent and conditions, which is generally more acidic?",
+      "solution": "The closer chlorine substituent stabilises carboxylate more strongly through induction.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "4-chlorobutanoic acid only because its chain is longer",
+            "rationale": "Both have the same carbon count."
+          },
+          {
+            "id": "choice-2",
+            "text": "Butanoic acid",
+            "rationale": "Lacks the withdrawing chlorine."
+          },
+          {
+            "id": "choice-3",
+            "text": "Both chlorobutanoic acids necessarily have equal acidity",
+            "rationale": "Position matters."
+          },
+          {
+            "id": "choice-4",
+            "text": "2-chlorobutanoic acid compared with 4-chlorobutanoic acid",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-acid-pka-ratio",
+    "title": "Acid dissociation constant ratio",
+    "conceptIds": [
+      "chem-carboxylic-acidity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Two acids have pKa values 3 and 5 in the same solvent. Find Ka of the first divided by Ka of the second.",
+      "solution": "Ka=10^(−pKa), ratio=10^(−3)/10^(−5)=100.",
+      "answer": {
+        "type": "numeric",
+        "value": "100"
+      }
+    }
+  },
+  {
+    "id": "q-phenol-conjugate-base",
+    "title": "Phenol acidity reasoning",
+    "conceptIds": [
+      "chem-alcohol-phenol"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Why is phenol generally more acidic than cyclohexanol in comparable conditions?",
+      "solution": "Phenoxide has resonance delocalisation into the aromatic system; cyclohexoxide lacks that stabilisation.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Phenoxide conjugate base has resonance stabilisation",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "Cyclohexanol has no O–H bond",
+            "rationale": "It does."
+          },
+          {
+            "id": "choice-3",
+            "text": "Phenol is always fully dissociated in water",
+            "rationale": "It is a weak acid."
+          },
+          {
+            "id": "choice-4",
+            "text": "Cyclohexanol forms an aromatic conjugate base",
+            "rationale": "It does not."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  }
+]
