@@ -19,6 +19,7 @@ try{
    await staticPage.goto(origin+'/jee-main/physics/electrostatics/');
    await staticPage.getByRole('heading',{name:'Electrostatics',exact:true,level:1}).waitFor();
    assert.equal(await staticPage.locator('h1').count(),1);
+   const schema=JSON.parse(await staticPage.locator('head script[data-academy-schema]').textContent());assert.equal(schema['@graph'][1]['@type'],'BreadcrumbList');assert.deepEqual(schema['@graph'][1].itemListElement.map(x=>x.name),['Study materials','JEE Main Physics','Electrostatics']);
    await staticPage.getByRole('heading',{name:'What does electrostatics study?',exact:true}).waitFor();
    const evidence=staticPage.getByRole('region',{name:'Academic source and review status',exact:true});assert.match(await evidence.innerText(),/Independent faculty approval and current-cycle reconciliation pending/);assert.match(await evidence.getByRole('link',{name:'National Testing Agency — historical 2026 syllabus (PDF)'}).getAttribute('href'),/#page=4$/);
    await staticPage.getByText('Coulomb force, electric field and flux',{exact:true}).filter({visible:true}).first().waitFor();
@@ -42,6 +43,7 @@ try{
   await page.getByRole('link',{name:'Capacitors',exact:true}).click();
   await page.getByRole('heading',{name:'Capacitors',level:1,exact:true}).waitFor();
   assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'),'https://academy.tinystepslearning.com/jee-main/physics/electrostatics/concepts/capacitance/');
+  assert.equal(JSON.parse(await page.locator('head script[data-academy-schema]').textContent())['@graph'][0].name,'Capacitors');
   await page.goBack();await page.getByRole('heading',{name:'Electrostatics',exact:true,level:1}).waitFor();
   assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'),'https://academy.tinystepslearning.com/jee-main/physics/electrostatics/');
  }

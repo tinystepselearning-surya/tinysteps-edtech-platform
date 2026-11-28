@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {reviewRoutes,reviewRouteFile} from '../packages/academy/site/review-routes.ts';
 import {isStaticReviewRoute} from '../packages/academy/site/static-review.ts';
 import {academyOrigin,reviewMetadata} from '../packages/academy/site/metadata.ts';
+import {academicStructuredData} from '../packages/academy/site/structured-data.ts';
 // Classification is planning only. Every route remains non-indexable in review.
 const learning=new Set(['home','jee','blog','about','resources','exam-guide','revision','question-bank','daily-practice','test-centre','concepts']);
 const planned=new Set(['live','neet','foundation','results','counselling']);
@@ -32,8 +33,9 @@ export function inspectPage(route,html){
  const canonicals=links.filter(t=>attribute(t,'rel').toLowerCase()==='canonical'),canonical=canonicals[0];
  // Exclude noscript fallback. This records markup, not semantic quality or a browser crawl.
  const visible=html.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi,'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
+ const jsonLd=[...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map(m=>JSON.parse(m[1]));
  const internalLinks=[...new Set([...visible.matchAll(/<a\b[^>]*>/gi)].map(m=>attribute(m[0],'href')).filter(h=>h.startsWith('/')&&!h.startsWith('//')).map(h=>new URL(h,academyOrigin).pathname))].sort();
- return {academicAnswer:/data-academic-answer="true"/.test(visible),academicEvidence:/data-academic-evidence="true"/.test(visible),internalLinks,canonicalCount:canonicals.length,id:route.id,path:route.path,category:pageClass(route.id),staticExpected:isStaticReviewRoute(route.id),title,description:description?attribute(description,'content'):'',canonical:canonical?attribute(canonical,'href'):'',noindex:!!robots&&attribute(robots,'content').split(',').some(x=>x.trim().toLowerCase()==='noindex'),initialH1Count:[...visible.matchAll(/<h1\b[^>]*>/gi)].length,emptyRoot:/<div\b[^>]*\bid="root"[^>]*>\s*<\/div>/.test(visible),initialAnchorCount:[...visible.matchAll(/<a\b[^>]*href=/gi)].length,jsonLdCount:[...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["']/gi)].length};
+ return {jsonLd,academicAnswer:/data-academic-answer="true"/.test(visible),academicEvidence:/data-academic-evidence="true"/.test(visible),internalLinks,canonicalCount:canonicals.length,id:route.id,path:route.path,category:pageClass(route.id),staticExpected:isStaticReviewRoute(route.id),title,description:description?attribute(description,'content'):'',canonical:canonical?attribute(canonical,'href'):'',noindex:!!robots&&attribute(robots,'content').split(',').some(x=>x.trim().toLowerCase()==='noindex'),initialH1Count:[...visible.matchAll(/<h1\b[^>]*>/gi)].length,emptyRoot:/<div\b[^>]*\bid="root"[^>]*>\s*<\/div>/.test(visible),initialAnchorCount:[...visible.matchAll(/<a\b[^>]*href=/gi)].length,jsonLdCount:[...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["']/gi)].length};
 }
 export function linkGraph(rows){
  const byPath=new Map(rows.map(r=>[r.path,r])),incoming=new Map(rows.map(r=>[r.path,new Set()]));
@@ -61,7 +63,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  assert.equal(report.summary.duplicateDescriptions.length,0,'Duplicate page descriptions');
  assert.equal(report.summary.graph.broken.length,0,'Broken initial HTML internal links');
  assert.equal(report.summary.graph.staticUnreachable.length,0,'Static page not reachable from homepage');
- for(const row of report.rows){const expected=reviewMetadata(row.id);assert.equal(row.canonicalCount,1,'Expected single canonical: '+row.path);assert.equal(row.canonical,expected.canonical,'Incorrect canonical: '+row.path);}
+ for(const row of report.rows){const expected=reviewMetadata(row.id);assert.equal(row.canonicalCount,1,'Expected single canonical: '+row.path);assert.equal(row.canonical,expected.canonical,'Incorrect canonical: '+row.path);const schema=academicStructuredData(row.id);assert.deepEqual(row.jsonLd,schema?[schema]:[],'Incorrect schema: '+row.path);}
  for(const row of report.rows.filter(r=>['chapter','concept','solved-problem'].includes(r.category))){assert.ok(row.academicAnswer,'Missing direct academic answer: '+row.path);assert.ok(row.academicEvidence,'Missing source evidence: '+row.path);}
  assert.equal(report.summary.sitemapExists,false,'Review must not expose an indexable sitemap');
  for(const row of report.rows.filter(r=>r.staticExpected)){assert.equal(row.emptyRoot,false,'Empty static root: '+row.path);assert.equal(row.initialH1Count,1,'Expected one initial H1: '+row.path);assert.ok(row.initialAnchorCount>0,'Missing initial links: '+row.path);}

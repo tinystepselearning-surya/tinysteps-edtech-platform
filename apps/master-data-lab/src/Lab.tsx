@@ -11,6 +11,7 @@ import {PracticeWorkspace} from './PracticeWorkspace';
 import {LearningWorkspace} from './LearningWorkspace';
 import {ResourceWorkspace} from './ResourceWorkspace';
 import {reviewMetadata} from '../../../packages/academy/site/metadata';
+import {structuredDataText} from '../../../packages/academy/site/structured-data';
 import {RevisionWorkspace} from './RevisionWorkspace';
 import {AcademicResourcePage} from './AcademicResourcePage';
 import {KnowledgeWorkspace,KnowledgeLinks} from './KnowledgeWorkspace';
@@ -49,7 +50,7 @@ export function Lab({initialView,prerendered=false}:{initialView:View;prerendere
  function openLesson(id:string){setLessonRequest(prev=>({id,sequence:(prev?.sequence||0)+1}));navigate('learn');}
  function navigate(v:View){const r=routeFor(v);if(window.location.pathname!==r.path)window.history.pushState(null,'',r.path);setView(v);window.scrollTo(0,0);}
  useEffect(()=>{const back=()=>setView(resolveReviewRoute(window.location.pathname)?.id||'home');window.addEventListener('popstate',back);return()=>window.removeEventListener('popstate',back);},[]);
- useEffect(()=>{const m=reviewMetadata(view);document.title=m.title;let description=document.head.querySelector<HTMLMetaElement>('meta[name="description"]');if(!description){description=document.createElement('meta');description.name='description';document.head.append(description);}description.content=m.description;let canonical=document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}canonical.href=m.canonical;},[view]);
+ useEffect(()=>{const m=reviewMetadata(view);document.title=m.title;let description=document.head.querySelector<HTMLMetaElement>('meta[name="description"]');if(!description){description=document.createElement('meta');description.name='description';document.head.append(description);}description.content=m.description;let canonical=document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}canonical.href=m.canonical;const json=structuredDataText(view);let script=document.head.querySelector<HTMLScriptElement>('script[data-academy-schema]');if(json){if(!script){script=document.createElement('script');script.type='application/ld+json';script.dataset.academySchema='true';document.head.append(script);}script.textContent=json;}else script?.remove();},[view]);
  const [division,setDivision]=useState<Division>('academy');
  const [version,setVersion]=useState(0),[message,setMessage]=useState('');
  const rows=registry.list(division);

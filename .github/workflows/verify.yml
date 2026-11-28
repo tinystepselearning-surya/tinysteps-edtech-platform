@@ -49,6 +49,11 @@ jobs:
           npm run build:academy-review
           node scripts/academy-review-plan.mjs tiny-steps-academy-7a886 academy-review > release-evidence/academy-review.json
           npm run audit:academy-seo
+          node scripts/academy-publication-plan.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edx-academy-publication-plan
+          path: release-evidence/academy-publication-plan.json
       - uses: actions/upload-artifact@v4
         with:
           name: edx-academy-seo-baseline
