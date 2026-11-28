@@ -1663,6 +1663,107 @@ export const chapterPages=[
         "condition": "General classification, not medical advice."
       }
     ]
+  },
+
+  {
+    "id": "chapter-physics-20",
+    "unitId": "jm26-physics-20",
+    "subject": "physics",
+    "path": "/jee-main/physics/experimental-skills/",
+    "title": "Experimental skills",
+    "summary": "Instrument readings, mechanics, fluid, thermal, sound, circuit, optics and electronics observations.",
+    "formulas": [
+      {
+        "title": "Zero correction",
+        "expression": "corrected=observed−signed zero error",
+        "condition": "Calipers and screw gauge."
+      },
+      {
+        "title": "Pendulum relation",
+        "expression": "T²≈4π²L/g",
+        "condition": "Small amplitude."
+      },
+      {
+        "title": "Capillary rise",
+        "expression": "h=2γ cosθ/(ρgr)",
+        "condition": "Narrow circular capillary at equilibrium."
+      },
+      {
+        "title": "Stokes terminal speed",
+        "expression": "v=2r²(ρs−ρf)g/(9η)",
+        "condition": "Small sphere, low Reynolds number, negligible wall effects."
+      },
+      {
+        "title": "Calorimetry",
+        "expression": "Q=mcΔT",
+        "condition": "No phase change; constant specific heat."
+      },
+      {
+        "title": "Resonance tube",
+        "expression": "v=2fΔL",
+        "condition": "Consecutive resonances, constant end correction."
+      },
+      {
+        "title": "Metre bridge",
+        "expression": "X/R=l/(100−l)",
+        "condition": "Uniform wire, unknown in left gap; l in cm."
+      },
+      {
+        "title": "Real lens image",
+        "expression": "f=UV/(U+V)",
+        "condition": "Positive distance magnitudes for real object and image."
+      },
+      {
+        "title": "Prism minimum deviation",
+        "expression": "n=sin[(A+δm)/2]/sin(A/2)",
+        "condition": "Prism in air at minimum deviation."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-20",
+    "unitId": "jm26-chemistry-20",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/practical-chemistry/",
+    "title": "Principles related to practical chemistry",
+    "summary": "Interpretation of supplied qualitative tests, yield, titration, salt equilibrium, calorimetry and kinetics data.",
+    "formulas": [
+      {
+        "title": "Percentage yield",
+        "expression": "100×actual/theoretical",
+        "condition": "Intended product mass; consistent units."
+      },
+      {
+        "title": "Titration equivalence",
+        "expression": "CA VA/a=CB VB/b",
+        "condition": "Balanced reaction aA+bB; volumes in consistent units."
+      },
+      {
+        "title": "Ionic product",
+        "expression": "Q=[M⁺][X⁻]",
+        "condition": "Hypothetical 1:1 salt; free ion activities approximated by concentrations."
+      },
+      {
+        "title": "Precipitation criterion",
+        "expression": "Q exceeds Ksp",
+        "condition": "Specified temperature and model."
+      },
+      {
+        "title": "Calorimetry",
+        "expression": "qreaction=−(mcΔT+CcalΔT)",
+        "condition": "Insulated constant-pressure model."
+      },
+      {
+        "title": "Molar reaction enthalpy",
+        "expression": "ΔH=qreaction/nreaction",
+        "condition": "Amount defined by reaction stoichiometry."
+      },
+      {
+        "title": "Average disappearance rate",
+        "expression": "−ΔC/Δt",
+        "condition": "For reactant concentration over measured interval."
+      }
+    ]
   }
 
 ] as const;

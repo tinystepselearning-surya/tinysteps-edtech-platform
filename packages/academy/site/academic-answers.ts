@@ -2,6 +2,60 @@ import {academicReference} from './academic-pages.ts';
 type AnswerPair=readonly [string,string];
 const conceptAnswers:Record<string,AnswerPair>={
 
+  "physics-experiment-dimensions": [
+    "How is a zero-corrected instrument reading calculated?",
+    "For a direct vernier caliper, least count is one main-scale division minus one vernier-scale division. The observed reading is the main-scale reading immediately before the vernier zero plus the coinciding vernier division number times least count. For a screw gauge, least count is pitch divided by circular-scale divisions; add the main-scale reading and circular-scale contribution. In either case, subtract the signed zero error from the observed reading. Distinguish resolution from measurement accuracy."
+  ],
+  "physics-experiment-mechanics": [
+    "How are mechanics experiments interpreted using measured data?",
+    "For a small-amplitude pendulum, T≈2π√(L/g); plotting T² against L gives slope 4π²/g. A damped oscillator loses mechanical energy as amplitude decreases; for a linear spring, energy at a turning point is kA²/2. For a balanced lever the clockwise and anticlockwise moments about the pivot are equal, using perpendicular moment arms. In the linear elastic region, Young's modulus Y=(F/A)/(ΔL/L). These models require their stated approximations and consistent units."
+  ],
+  "physics-experiment-fluids": [
+    "How can surface tension and viscosity be inferred from fluid observations?",
+    "For a narrow circular capillary under equilibrium conditions, h=2γ cosθ/(ρgr), neglecting gas density and meniscus-volume corrections. Here γ is surface tension, θ contact angle measured through liquid, ρ density and r tube radius. A small sphere moving at terminal speed through a Newtonian liquid in the low-Reynolds-number Stokes regime obeys v=2r²(ρs−ρf)g/(9η) for a denser sphere settling far from boundaries. Terminal speed means net force is zero, not that drag is absent."
+  ],
+  "physics-experiment-thermal-sound": [
+    "How are specific heat and sound speed estimated from experimental data?",
+    "In an ideal insulated calorimetry model, heat lost by hotter components equals heat gained by cooler components, including the calorimeter if its heat capacity is significant. For a temperature change without phase transition, Q=mcΔT. For an ideal closed-open resonance tube, consecutive resonance lengths differ by λ/2 when end correction is unchanged; sound speed is v=fλ. The length difference removes a constant end correction. Measurement uncertainty and heat exchange with the surroundings limit accuracy."
+  ],
+  "physics-experiment-electric": [
+    "How do bridge measurements determine an unknown resistance?",
+    "At balance in an ideal Wheatstone bridge the galvanometer current is zero and opposite branch ratios satisfy P/Q=R/S with the usual paired arm labelling. In a uniform metre bridge of length 100 cm, if unknown X is in the left gap and known R in the right gap, X/R=l/(100−l), where l is balance length from the left end. A resistance may also be inferred from the slope of a voltage-versus-current graph for ohmic behaviour. The axes and circuit arrangement determine the correct formula."
+  ],
+  "physics-experiment-optics": [
+    "How is focal length or refractive index inferred from optical measurements?",
+    "For a converging thin lens forming a real image, using positive object and image distance magnitudes U and V gives 1/f=1/U+1/V. Thus f=UV/(U+V). In the Cartesian convention the object distance is negative and the equivalent formula is 1/f=1/v−1/u. For a prism of apex angle A in air at minimum deviation δm, refractive index n=sin[(A+δm)/2]/sin(A/2). At minimum deviation the path is symmetric. These formulas assume the specified imaging or prism geometry."
+  ],
+  "physics-experiment-electronics": [
+    "How are components identified from current-voltage measurements?",
+    "For an ohmic resistor at constant temperature, the current-voltage graph is a straight line through the origin. A conventional p–n diode has strongly asymmetric current-voltage behaviour: forward current increases substantially as voltage rises, while reverse leakage is small before breakdown. A Zener diode is specified for a rated reverse breakdown region. A capacitor stores charge, with Q=CV in its linear regime; a steady ideal capacitor carries no conduction current once charged. Identification requires considering measurement conditions and possible nonidealities."
+  ],
+  "chem-practical-organic": [
+    "How are organic functional groups inferred from reported test observations?",
+    "Qualitative organic tests provide evidence about functional groups or additional elements. For example, reported positive Tollens-type oxidation evidence is consistent with many aldehydes, but other reducing compounds can also respond; a negative result does not uniquely identify a ketone. Reported carbonate effervescence can support the presence of a sufficiently acidic group, such as a carboxylic acid. A combination of independent observations and known sample composition is stronger than a single test. These are interpretation exercises using supplied results, not instructions for conducting chemical tests."
+  ],
+  "chem-practical-preparation": [
+    "How is percentage yield calculated from a reported preparation?",
+    "A balanced reaction equation establishes the stoichiometric ratio of reactants and products. Determine the limiting reagent by comparing available moles divided by their stoichiometric coefficients. Theoretical yield follows from the limiting amount and product molar mass. Percentage yield is actual isolated mass divided by theoretical mass times 100, assuming the isolated mass refers to the intended product. Purification can reduce recovered mass while improving purity. A reported yield above 100% suggests issues such as retained solvent, contamination or incorrect assumptions."
+  ],
+  "chem-practical-titration": [
+    "How is unknown concentration obtained from titration data?",
+    "At equivalence the amounts of titrant and analyte satisfy the balanced reaction ratio. For aA+bB→products, nA/a=nB/b and n=CV when concentration is in mol L⁻¹ and volume in litres. Use the actual stoichiometric coefficients rather than assuming every reaction has a one-to-one ratio. An indicator endpoint estimates equivalence; it may differ slightly. Repeated concordant measurements help assess precision, but do not eliminate systematic error. All examples use reported data only."
+  ],
+  "chem-practical-salts": [
+    "How do solubility observations support identification of ions?",
+    "Qualitative inorganic analysis uses reported observations such as precipitate formation, colour and changes in solubility. The ionic product Q for a sparingly soluble salt can be compared with its solubility product Ksp: precipitation is thermodynamically favoured when Q exceeds Ksp, while an unsaturated solution has Q below Ksp. Complex formation and pH can change free-ion concentrations. A precipitate colour alone is rarely conclusive, so interpret multiple observations within the stated candidate set. This resource does not provide laboratory preparation or reagent-handling procedures."
+  ],
+  "chem-practical-energetics": [
+    "How can reaction enthalpy be estimated from calorimetry observations?",
+    "For an insulated constant-pressure calorimetry model, heat gained by the solution and calorimeter equals heat lost by the reacting system. The solution heat is q=mcΔT, and the calorimeter contribution is CcalΔT when its heat capacity is known. Under the model, qreaction=−(qsolution+qcalorimeter). Divide by the amount of reaction defined by the balanced equation to obtain molar reaction enthalpy. Heat exchange, dilution, incomplete reaction and assumed heat capacity can affect experimental estimates."
+  ],
+  "chem-practical-colloids-kinetics": [
+    "How can colloid behaviour and reaction rates be interpreted from supplied observations?",
+    "Colloidal dispersions contain dispersed particles in a continuous medium. Light scattering by suitably sized dispersed particles can produce a visible beam path, called the Tyndall effect; this is evidence of scattering, not a universal identity test. Colloid stability depends on particle interactions and medium conditions. For kinetic data, average disappearance rate of a reactant is minus its concentration change divided by elapsed time; for a reaction rate normalised to stoichiometry, divide by the corresponding coefficient. Compare initial rates only when relevant experimental conditions are controlled."
+  ]
+,
+
   "physics-semiconductor-diode": [
     "How does a semiconductor diode rectify alternating current?",
     "An intrinsic semiconductor has mobile electrons and holes. Donor doping makes electrons majority carriers in n-type material; acceptor doping makes holes majority carriers in p-type material. Joining the two forms a depletion region and built-in potential. Forward bias reduces the barrier and permits substantial current; reverse bias increases it and generally allows only small leakage before breakdown. A rectifier exploits this asymmetry to produce unidirectional pulsating output from AC. A half-wave rectifier conducts on one half-cycle; a full-wave rectifier uses both half-cycles. A filter can reduce ripple."
@@ -391,6 +445,16 @@ const conceptAnswers:Record<string,AnswerPair>={
   ]
 };
 const chapterAnswers:Record<string,AnswerPair>={
+
+  "jm26-physics-20": [
+    "What are experimental skills in physics?",
+    "Experimental skills connect measured observations to physical models through instrument resolution, signed corrections, appropriate formulas, graphs and uncertainty. Interpreting reported mechanics, fluid, thermal, electrical and optical data requires checking the assumptions of each model."
+  ],
+  "jm26-chemistry-20": [
+    "What principles are used to interpret practical chemistry observations?",
+    "Practical chemistry uses stoichiometry, equilibrium, energy conservation and reaction-rate reasoning to interpret reported laboratory observations. Qualitative evidence supports identification within its limitations, while quantitative data can establish concentration, yield or enthalpy under stated assumptions."
+  ]
+,
 
   "jm26-physics-19": [
     "What are semiconductor devices?",

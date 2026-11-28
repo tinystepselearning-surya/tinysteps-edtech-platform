@@ -1,0 +1,1356 @@
+[
+  {
+    "id": "lesson-experimental-instrument-readings",
+    "title": "Caliper and screw gauge readings",
+    "conceptIds": [
+      "physics-experiment-dimensions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a direct vernier caliper, least count is one main-scale division minus one vernier-scale division. The observed reading is the main-scale reading immediately before the vernier zero plus the coinciding vernier division number times least count. For a screw gauge, least count is pitch divided by circular-scale divisions; add the main-scale reading and circular-scale contribution. In either case, subtract the signed zero error from the observed reading. Distinguish resolution from measurement accuracy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A caliper has least count 0.01 cm, main reading 2.4 cm, sixth vernier division coincident, and positive zero error 0.02 cm. Observed reading=2.46 cm; corrected reading=2.44 cm."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A screw gauge has pitch 0.5 mm and 50 circular divisions. Main reading=2 mm, circular reading=23 divisions, zero error=−0.03 mm. Find corrected reading."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Least count=0.01 mm, observed=2.23 mm, corrected=2.26 mm."
+        },
+        {
+          "kind": "misconception",
+          "text": "Subtract the signed zero error, not its magnitude in every case. Least count alone does not establish total uncertainty."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why must a negative zero error be added in magnitude to the observed reading?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-experimental-mechanics-data",
+    "title": "Oscillations, moments and elasticity data",
+    "conceptIds": [
+      "physics-experiment-mechanics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a small-amplitude pendulum, T≈2π√(L/g); plotting T² against L gives slope 4π²/g. A damped oscillator loses mechanical energy as amplitude decreases; for a linear spring, energy at a turning point is kA²/2. For a balanced lever the clockwise and anticlockwise moments about the pivot are equal, using perpendicular moment arms. In the linear elastic region, Young's modulus Y=(F/A)/(ΔL/L). These models require their stated approximations and consistent units."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A linear oscillator's amplitude decreases from 4 cm to 2 cm. At its turning points the energy ratio is (2/4)²=1/4, so 75% of the initial mechanical energy has been lost."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A lever has a 2 N force at perpendicular distance 0.3 m on one side and a force F at 0.2 m on the other. Find F for balance."
+        },
+        {
+          "kind": "worked-example",
+          "text": "2×0.3=F×0.2; F=3 N."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not infer energy loss proportional to amplitude loss. Lever arms are perpendicular distances to lines of action."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does plotting T² against L help estimate g?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-experimental-fluid-data",
+    "title": "Capillary rise and terminal-speed observations",
+    "conceptIds": [
+      "physics-experiment-fluids"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a narrow circular capillary under equilibrium conditions, h=2γ cosθ/(ρgr), neglecting gas density and meniscus-volume corrections. Here γ is surface tension, θ contact angle measured through liquid, ρ density and r tube radius. A small sphere moving at terminal speed through a Newtonian liquid in the low-Reynolds-number Stokes regime obeys v=2r²(ρs−ρf)g/(9η) for a denser sphere settling far from boundaries. Terminal speed means net force is zero, not that drag is absent."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Two capillaries of radii r and 2r contact the same liquid with the same contact angle. Their rise heights have ratio 2:1."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Two settling spheres of radii r and 2r have the same density, in the same liquid under Stokes conditions. Compare their terminal speeds."
+        },
+        {
+          "kind": "worked-example",
+          "text": "The larger sphere has four times the terminal speed."
+        },
+        {
+          "kind": "misconception",
+          "text": "Use radius, not diameter, and check that the flow regime justifies Stokes' law."
+        },
+        {
+          "kind": "retrieval",
+          "text": "What forces balance on a settling sphere at terminal speed?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-experimental-thermal-acoustic",
+    "title": "Calorimetry and resonance observations",
+    "conceptIds": [
+      "physics-experiment-thermal-sound"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In an ideal insulated calorimetry model, heat lost by hotter components equals heat gained by cooler components, including the calorimeter if its heat capacity is significant. For a temperature change without phase transition, Q=mcΔT. For an ideal closed-open resonance tube, consecutive resonance lengths differ by λ/2 when end correction is unchanged; sound speed is v=fλ. The length difference removes a constant end correction. Measurement uncertainty and heat exchange with the surroundings limit accuracy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A resonance tube at 500 Hz has consecutive resonances at 0.16 m and 0.50 m. Difference=0.34 m, wavelength=0.68 m, speed=340 m/s."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A 0.2 kg sample receives 840 J and warms by 10 K without heat loss. Find specific heat."
+        },
+        {
+          "kind": "worked-example",
+          "text": "c=840/(0.2×10)=420 J kg⁻¹ K⁻¹."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not assume the first observed resonance length equals exactly λ/4 if end correction matters. Include calorimeter heat capacity when relevant."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is the difference of consecutive resonance lengths useful?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-experimental-circuit-data",
+    "title": "Bridge and electrical measurement data",
+    "conceptIds": [
+      "physics-experiment-electric"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "At balance in an ideal Wheatstone bridge the galvanometer current is zero and opposite branch ratios satisfy P/Q=R/S with the usual paired arm labelling. In a uniform metre bridge of length 100 cm, if unknown X is in the left gap and known R in the right gap, X/R=l/(100−l), where l is balance length from the left end. A resistance may also be inferred from the slope of a voltage-versus-current graph for ohmic behaviour. The axes and circuit arrangement determine the correct formula."
+        },
+        {
+          "kind": "worked-example",
+          "text": "With unknown resistance in the left gap, known resistance 6 Ω in the right and balance at 40 cm, X=6×40/60=4 Ω."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For a voltage-versus-current straight line through the origin with V=3 V at I=0.5 A, find resistance."
+        },
+        {
+          "kind": "worked-example",
+          "text": "R=V/I=6 Ω."
+        },
+        {
+          "kind": "misconception",
+          "text": "A balanced galvanometer does not imply zero current through every resistor. Reversing gap labels changes the bridge ratio."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why do contact and end resistances affect practical metre bridge results?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-experimental-optics-data",
+    "title": "Lens and prism measurement interpretation",
+    "conceptIds": [
+      "physics-experiment-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a converging thin lens forming a real image, using positive object and image distance magnitudes U and V gives 1/f=1/U+1/V. Thus f=UV/(U+V). In the Cartesian convention the object distance is negative and the equivalent formula is 1/f=1/v−1/u. For a prism of apex angle A in air at minimum deviation δm, refractive index n=sin[(A+δm)/2]/sin(A/2). At minimum deviation the path is symmetric. These formulas assume the specified imaging or prism geometry."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For U=30 cm and V=60 cm, f=1800/90=20 cm."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A prism has A=60° and minimum deviation 60°. Find its refractive index in air."
+        },
+        {
+          "kind": "worked-example",
+          "text": "n=sin60°/sin30°=√3."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not substitute a general deviation angle into the minimum-deviation formula. Do not mix signed and unsigned distance conventions."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is the ray path symmetric at minimum deviation?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-experimental-electronic-curves",
+    "title": "Electronic components and diode characteristics",
+    "conceptIds": [
+      "physics-experiment-electronics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For an ohmic resistor at constant temperature, the current-voltage graph is a straight line through the origin. A conventional p–n diode has strongly asymmetric current-voltage behaviour: forward current increases substantially as voltage rises, while reverse leakage is small before breakdown. A Zener diode is specified for a rated reverse breakdown region. A capacitor stores charge, with Q=CV in its linear regime; a steady ideal capacitor carries no conduction current once charged. Identification requires considering measurement conditions and possible nonidealities."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A supplied component curve gives currents 2, 4 and 6 mA at voltages 1, 2 and 3 V. The ratio V/I is constant at 500 Ω, consistent with an ohmic resistor."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A second supplied curve has substantial forward current but very small reverse current over the measured range. Which component is consistent with this pattern?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "A conventional semiconductor diode."
+        },
+        {
+          "kind": "misconception",
+          "text": "A nonlinear graph alone does not uniquely prove a diode. A real forward voltage is not a universal constant."
+        },
+        {
+          "kind": "retrieval",
+          "text": "What does asymmetry under voltage reversal tell us about the likely component?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-practical-organic-observations",
+    "title": "Interpreting organic qualitative tests",
+    "conceptIds": [
+      "chem-practical-organic"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Qualitative organic tests provide evidence about functional groups or additional elements. For example, reported positive Tollens-type oxidation evidence is consistent with many aldehydes, but other reducing compounds can also respond; a negative result does not uniquely identify a ketone. Reported carbonate effervescence can support the presence of a sufficiently acidic group, such as a carboxylic acid. A combination of independent observations and known sample composition is stronger than a single test. These are interpretation exercises using supplied results, not instructions for conducting chemical tests."
+        },
+        {
+          "kind": "worked-example",
+          "text": "An unknown known to be either ethanal or propanone gives a reported positive aldehyde-type oxidation test. Among those two candidates, ethanal is the supported choice."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "An unknown known to be either ethanol or ethanoic acid gives a reported positive carbonate-effervescence test. Which candidate is more consistent?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "Ethanoic acid, because its carboxylic group is sufficiently acidic to release carbon dioxide from carbonate."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not claim that a single positive observation uniquely identifies every possible unknown. Some tests have interferents."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does restricting the candidate list strengthen the inference from a reported observation?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-practical-yield-analysis",
+    "title": "Preparation principles and percentage yield",
+    "conceptIds": [
+      "chem-practical-preparation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A balanced reaction equation establishes the stoichiometric ratio of reactants and products. Determine the limiting reagent by comparing available moles divided by their stoichiometric coefficients. Theoretical yield follows from the limiting amount and product molar mass. Percentage yield is actual isolated mass divided by theoretical mass times 100, assuming the isolated mass refers to the intended product. Purification can reduce recovered mass while improving purity. A reported yield above 100% suggests issues such as retained solvent, contamination or incorrect assumptions."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A reaction has theoretical product mass 10 g and isolated pure product mass 7.5 g. Percentage yield=75%."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A reported preparation has theoretical yield 12 g and actual pure yield 9 g. Calculate percentage yield."
+        },
+        {
+          "kind": "worked-example",
+          "text": "100×9/12=75%."
+        },
+        {
+          "kind": "misconception",
+          "text": "Yield and purity are different measures. A wet solid can appear to have an excessive mass yield."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can purification decrease recovered mass but improve product quality?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-practical-titration-stoichiometry",
+    "title": "Titration equivalence and concentration",
+    "conceptIds": [
+      "chem-practical-titration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "At equivalence the amounts of titrant and analyte satisfy the balanced reaction ratio. For aA+bB→products, nA/a=nB/b and n=CV when concentration is in mol L⁻¹ and volume in litres. Use the actual stoichiometric coefficients rather than assuming every reaction has a one-to-one ratio. An indicator endpoint estimates equivalence; it may differ slightly. Repeated concordant measurements help assess precision, but do not eliminate systematic error. All examples use reported data only."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 25.0 mL sample of a monoprotic acid is equivalent to 20.0 mL of 0.100 mol L⁻¹ base in a 1:1 reaction. Acid concentration=0.100×20.0/25.0=0.0800 mol L⁻¹."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A 20 mL sample of a diprotic acid is fully neutralised by 40 mL of 0.10 mol L⁻¹ monovalent base. Find acid concentration."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Base moles=0.004; acid moles=0.002; concentration=0.10 mol L⁻¹."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not equate acid and base moles without checking stoichiometry. Endpoint and equivalence point are not identical by definition."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does complete neutralisation of a diprotic acid require twice as many hydroxide ions per acid molecule?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-practical-salt-observation",
+    "title": "Qualitative salt analysis and equilibrium",
+    "conceptIds": [
+      "chem-practical-salts"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Qualitative inorganic analysis uses reported observations such as precipitate formation, colour and changes in solubility. The ionic product Q for a sparingly soluble salt can be compared with its solubility product Ksp: precipitation is thermodynamically favoured when Q exceeds Ksp, while an unsaturated solution has Q below Ksp. Complex formation and pH can change free-ion concentrations. A precipitate colour alone is rarely conclusive, so interpret multiple observations within the stated candidate set. This resource does not provide laboratory preparation or reagent-handling procedures."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For a hypothetical 1:1 salt MX, Ksp=1×10⁻⁸ and supplied free concentrations [M⁺]=[X⁻]=1×10⁻³ mol L⁻¹, Q=1×10⁻⁶, so precipitation is favoured."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For the same salt, both free ion concentrations are 1×10⁻⁵ mol L⁻¹. Compare Q with Ksp."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Q=1×10⁻¹⁰, below Ksp; the solution is unsaturated."
+        },
+        {
+          "kind": "misconception",
+          "text": "Use free-ion concentrations, not automatically total analytical concentrations. Do not infer unique identity from colour alone."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can complex formation increase the apparent solubility of a precipitate?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-practical-calorimetry-enthalpy",
+    "title": "Calorimetry and reaction enthalpy",
+    "conceptIds": [
+      "chem-practical-energetics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For an insulated constant-pressure calorimetry model, heat gained by the solution and calorimeter equals heat lost by the reacting system. The solution heat is q=mcΔT, and the calorimeter contribution is CcalΔT when its heat capacity is known. Under the model, qreaction=−(qsolution+qcalorimeter). Divide by the amount of reaction defined by the balanced equation to obtain molar reaction enthalpy. Heat exchange, dilution, incomplete reaction and assumed heat capacity can affect experimental estimates."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A solution of mass 100 g and specific heat 4.2 J g⁻¹ K⁻¹ warms by 5 K. Neglect calorimeter heat capacity and losses. It gains 2100 J, so the reaction releases 2100 J."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "If the stated heat release corresponds to 0.050 mol of reaction, calculate molar reaction enthalpy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "ΔH=−2100/0.050=−42000 J mol⁻¹=−42 kJ mol⁻¹."
+        },
+        {
+          "kind": "misconception",
+          "text": "A positive solution temperature rise corresponds to negative reaction heat in the stated insulated model."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does ignoring the calorimeter heat capacity underestimate the magnitude of an exothermic enthalpy change?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-practical-colloids-rate-observations",
+    "title": "Colloid observations and reaction-rate data",
+    "conceptIds": [
+      "chem-practical-colloids-kinetics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Colloidal dispersions contain dispersed particles in a continuous medium. Light scattering by suitably sized dispersed particles can produce a visible beam path, called the Tyndall effect; this is evidence of scattering, not a universal identity test. Colloid stability depends on particle interactions and medium conditions. For kinetic data, average disappearance rate of a reactant is minus its concentration change divided by elapsed time; for a reaction rate normalised to stoichiometry, divide by the corresponding coefficient. Compare initial rates only when relevant experimental conditions are controlled."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A reported reactant concentration falls from 0.10 to 0.06 mol L⁻¹ in 20 s. Average disappearance rate=0.04/20=0.002 mol L⁻¹ s⁻¹."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "In otherwise identical observations, concentration falls by 0.03 mol L⁻¹ in 10 s and by 0.03 mol L⁻¹ in 30 s. Compare average disappearance rates."
+        },
+        {
+          "kind": "worked-example",
+          "text": "The first rate is three times the second."
+        },
+        {
+          "kind": "misconception",
+          "text": "A visible beam path indicates scattering but does not by itself establish exact particle size. Average rate and instantaneous rate differ."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why must the same amount of concentration change be compared over the actual elapsed times?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-committee-conditional-count",
+    "title": "Committee counting",
+    "conceptIds": [
+      "math-combinations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A committee of three is selected from five women and four men. How many selections contain exactly two women?",
+      "solution": "Choose two of five and one of four: C(5,2)×C(4,1)=40.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "20",
+            "rationale": "Omits some selections."
+          },
+          {
+            "id": "choice-2",
+            "text": "40",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "60",
+            "rationale": "Wrong combination count."
+          },
+          {
+            "id": "choice-4",
+            "text": "84",
+            "rationale": "Counts all committees."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-complex-modulus-shift",
+    "title": "Complex modulus difference",
+    "conceptIds": [
+      "math-complex-plane"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For z=3+4i, find |z+i|²−|z|².",
+      "solution": "|3+5i|²=34 and |3+4i|²=25; difference=9.",
+      "answer": {
+        "type": "numeric",
+        "value": "9"
+      }
+    }
+  },
+  {
+    "id": "q-geometric-tail-fraction",
+    "title": "Infinite geometric tail",
+    "conceptIds": [
+      "math-geometric-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An infinite geometric series has first term 12 and common ratio 1/3. What fraction of its total sum remains after the first two terms?",
+      "solution": "The tail is r² of the total, hence 1/9.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "1/3",
+            "rationale": "Tail after one term."
+          },
+          {
+            "id": "choice-2",
+            "text": "2/9",
+            "rationale": "Wrong tail ratio."
+          },
+          {
+            "id": "choice-3",
+            "text": "1/9",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "8/9",
+            "rationale": "Fraction already included."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-plane-equidistant-locus",
+    "title": "Equidistant locus",
+    "conceptIds": [
+      "math-plane-distance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which equation describes points (x,y) equidistant from (2,0) and (0,4)?",
+      "solution": "(x−2)²+y²=x²+(y−4)² gives x−2y=−3.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "x+2y=3",
+            "rationale": "Wrong sign."
+          },
+          {
+            "id": "choice-2",
+            "text": "x−2y=3",
+            "rationale": "Constant sign wrong."
+          },
+          {
+            "id": "choice-3",
+            "text": "2x−y=−3",
+            "rationale": "Coefficients reversed."
+          },
+          {
+            "id": "choice-4",
+            "text": "x−2y=−3",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-ellipse-focus-distance",
+    "title": "Ellipse focal separation",
+    "conceptIds": [
+      "math-conic-forms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find the distance between foci of x²/25+y²/9=1.",
+      "solution": "c²=25−9=16; distance=2c=8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "q-set-complement-cardinality",
+    "title": "Complement of union",
+    "conceptIds": [
+      "math-set-complement"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A universal set has 40 elements. Sets A and B have 19 and 17 elements respectively, and their intersection has 6. How many elements are outside both?",
+      "solution": "Union size=19+17−6=30; complement size=10.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "10",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "4",
+            "rationale": "Ignores overlap."
+          },
+          {
+            "id": "choice-3",
+            "text": "30",
+            "rationale": "Union rather than complement."
+          },
+          {
+            "id": "choice-4",
+            "text": "6",
+            "rationale": "Intersection size."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-variance-constant-observations",
+    "title": "Variance of symmetric data",
+    "conceptIds": [
+      "math-data-dispersion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find population variance of 2,4,6,8,10.",
+      "solution": "Mean=6; squared deviations sum=16+4+0+4+16=40; variance=8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "q-quadratic-shifted-root-sum",
+    "title": "Shifted quadratic roots",
+    "conceptIds": [
+      "math-quadratic-roots"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Roots α and β satisfy x²−5x+6=0. Which monic quadratic has roots α+2 and β+2?",
+      "solution": "Original sum 5, product 6; new sum 9, product=6+2×5+4=20.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "x²−5x+20",
+            "rationale": "New sum wrong."
+          },
+          {
+            "id": "choice-2",
+            "text": "x²−9x+20",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "x²−9x+6",
+            "rationale": "Product unchanged incorrectly."
+          },
+          {
+            "id": "choice-4",
+            "text": "x²+9x+20",
+            "rationale": "Wrong sign of sum."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-instrument-vernier-corrected",
+    "title": "Corrected caliper reading",
+    "conceptIds": [
+      "physics-experiment-dimensions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Main scale reads 1.2 cm, fourth vernier division coincides, least count 0.01 cm, signed zero error +0.01 cm. Find corrected reading in cm.",
+      "solution": "1.2+4×0.01−0.01=1.23 cm.",
+      "answer": {
+        "type": "numeric",
+        "value": "1.23"
+      }
+    }
+  },
+  {
+    "id": "q-mechanics-damped-energy-ratio",
+    "title": "Damped amplitude energy",
+    "conceptIds": [
+      "physics-experiment-mechanics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A linear spring oscillator has amplitude reduced to one-third its original value. What fraction of its original turning-point energy remains?",
+      "solution": "Energy is kA²/2; ratio=1/9.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "1/3",
+            "rationale": "Amplitude ratio, not energy."
+          },
+          {
+            "id": "choice-2",
+            "text": "1/9",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "2/3",
+            "rationale": "Not the energy fraction."
+          },
+          {
+            "id": "choice-4",
+            "text": "8/9",
+            "rationale": "Fraction lost, not remaining."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-fluid-capillary-radius-ratio",
+    "title": "Capillary rise scaling",
+    "conceptIds": [
+      "physics-experiment-fluids"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Two ideal capillary tubes have radii r and 3r in the same liquid with equal contact angle. What is h(r)/h(3r)?",
+      "solution": "Rise varies inversely with radius, ratio=3.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "1/3",
+            "rationale": "Ratio reversed."
+          },
+          {
+            "id": "choice-2",
+            "text": "9",
+            "rationale": "Not inverse-square dependence."
+          },
+          {
+            "id": "choice-3",
+            "text": "3",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "1",
+            "rationale": "Radius matters."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-sound-resonance-length",
+    "title": "Sound speed from resonance",
+    "conceptIds": [
+      "physics-experiment-thermal-sound"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Consecutive resonances of a closed-open tube at 400 Hz occur at 0.19 m and 0.62 m. Find sound speed in m/s.",
+      "solution": "λ=2×(0.62−0.19)=0.86 m; v=400×0.86=344 m/s.",
+      "answer": {
+        "type": "numeric",
+        "value": "344"
+      }
+    }
+  },
+  {
+    "id": "q-bridge-resistance-observation",
+    "title": "Metre bridge ratio",
+    "conceptIds": [
+      "physics-experiment-electric"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Unknown X in left gap balances a known 8 Ω right gap at 60 cm from the left end. Find X.",
+      "solution": "X/8=60/40=1.5; X=12 Ω.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "8 Ω",
+            "rationale": "Equal balance would be at centre."
+          },
+          {
+            "id": "choice-2",
+            "text": "16 Ω",
+            "rationale": "Wrong ratio."
+          },
+          {
+            "id": "choice-3",
+            "text": "4 Ω",
+            "rationale": "Wrong ratio."
+          },
+          {
+            "id": "choice-4",
+            "text": "12 Ω",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-optics-lens-measured-focal",
+    "title": "Focal length from observation",
+    "conceptIds": [
+      "physics-experiment-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A converging thin lens forms a real image at V=30 cm for object distance magnitude U=15 cm. Find focal length in cm.",
+      "solution": "f=UV/(U+V)=450/45=10 cm.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "q-electronics-ohmic-curve",
+    "title": "Ohmic characteristic interpretation",
+    "conceptIds": [
+      "physics-experiment-electronics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A measured voltage-current graph is linear through the origin at fixed temperature. Which interpretation is consistent?",
+      "solution": "Constant V/I is consistent with an ohmic resistor.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "An ohmic resistor",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "An ideal rectifier conducting only on one polarity",
+            "rationale": "Its curve is asymmetric."
+          },
+          {
+            "id": "choice-3",
+            "text": "A component with necessarily zero resistance",
+            "rationale": "Slope need not be zero."
+          },
+          {
+            "id": "choice-4",
+            "text": "A component with necessarily infinite resistance",
+            "rationale": "Nonzero current is measured."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-instrument-negative-zero",
+    "title": "Negative zero correction",
+    "conceptIds": [
+      "physics-experiment-dimensions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A screw gauge observed reading is 2.56 mm and signed zero error is −0.04 mm. What is corrected reading?",
+      "solution": "Corrected=observed−signed error=2.60 mm.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2.52 mm",
+            "rationale": "Subtracts magnitude incorrectly."
+          },
+          {
+            "id": "choice-2",
+            "text": "2.60 mm",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "2.56 mm",
+            "rationale": "No correction."
+          },
+          {
+            "id": "choice-4",
+            "text": "0.04 mm",
+            "rationale": "Only error magnitude."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-organic-reported-acid-test",
+    "title": "Reported acidic-group observation",
+    "conceptIds": [
+      "chem-practical-organic"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A sample known to be either ethanol or ethanoic acid gives reported carbonate effervescence. Which candidate is supported?",
+      "solution": "Ethanoic acid is sufficiently acidic to react with carbonate.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Ethanol",
+            "rationale": "Ordinary ethanol does not produce this observation."
+          },
+          {
+            "id": "choice-2",
+            "text": "Ethanoic acid",
+            "rationale": "Correct within the stated candidate list."
+          },
+          {
+            "id": "choice-3",
+            "text": "Both must be present",
+            "rationale": "Not supported."
+          },
+          {
+            "id": "choice-4",
+            "text": "Neither could be present",
+            "rationale": "Acid is consistent."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-practical-yield-percent",
+    "title": "Reported percentage yield",
+    "conceptIds": [
+      "chem-practical-preparation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A reported synthesis gives 6.4 g pure product against 8.0 g theoretical yield. Find percentage yield.",
+      "solution": "6.4/8.0×100=80%.",
+      "answer": {
+        "type": "numeric",
+        "value": "80"
+      }
+    }
+  },
+  {
+    "id": "q-titration-equivalence-ratio",
+    "title": "Equivalence ratio",
+    "conceptIds": [
+      "chem-practical-titration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For complete neutralisation of a diprotic acid by hydroxide, what is the hydroxide-to-acid mole ratio?",
+      "solution": "Two acidic protons are neutralised per acid molecule; ratio 2:1.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "1:2",
+            "rationale": "Ratio reversed."
+          },
+          {
+            "id": "choice-2",
+            "text": "1:1",
+            "rationale": "Only one proton counted."
+          },
+          {
+            "id": "choice-3",
+            "text": "2:1",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "3:1",
+            "rationale": "Too many hydroxides."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-salt-ionic-product",
+    "title": "Precipitation prediction",
+    "conceptIds": [
+      "chem-practical-salts"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For a hypothetical 1:1 salt, the supplied ionic product is 10⁻⁶ and Ksp is 10⁻⁸. What is predicted?",
+      "solution": "Q exceeds Ksp, so precipitation is thermodynamically favoured.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Unsaturated solution",
+            "rationale": "Q would be below Ksp."
+          },
+          {
+            "id": "choice-2",
+            "text": "Exactly saturated",
+            "rationale": "Q would equal Ksp."
+          },
+          {
+            "id": "choice-3",
+            "text": "No possible solid phase",
+            "rationale": "Not supported."
+          },
+          {
+            "id": "choice-4",
+            "text": "Precipitation favoured",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-calorimetry-reaction-enthalpy",
+    "title": "Enthalpy from temperature rise",
+    "conceptIds": [
+      "chem-practical-energetics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A 200 g solution with specific heat 4 J g⁻¹ K⁻¹ warms by 3 K for 0.10 mol of reaction. Neglect losses and calorimeter heat capacity. Find reaction enthalpy in kJ mol⁻¹.",
+      "solution": "Solution gains 2400 J. Reaction loses 2.4 kJ, divided by 0.10 mol gives −24 kJ mol⁻¹.",
+      "answer": {
+        "type": "numeric",
+        "value": "-24"
+      }
+    }
+  },
+  {
+    "id": "q-colloid-scattering-evidence",
+    "title": "Tyndall effect inference",
+    "conceptIds": [
+      "chem-practical-colloids-kinetics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A supplied observation reports a visible light-beam path through a dispersion. Which interpretation is appropriate?",
+      "solution": "Scattering by dispersed particles can produce a visible beam path; this is consistent with the Tyndall effect.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Consistent with particle scattering, not a unique identity test",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "Proves the exact particle diameter",
+            "rationale": "Not from this observation alone."
+          },
+          {
+            "id": "choice-3",
+            "text": "Proves no dispersed phase exists",
+            "rationale": "Contrary to scattering interpretation."
+          },
+          {
+            "id": "choice-4",
+            "text": "Measures reaction enthalpy directly",
+            "rationale": "Unrelated."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-practical-average-disappearance",
+    "title": "Average disappearance rate",
+    "conceptIds": [
+      "chem-practical-colloids-kinetics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Reactant concentration falls from 0.080 to 0.020 mol L⁻¹ in 30 s. Find average disappearance rate in mol L⁻¹ s⁻¹.",
+      "solution": "(0.080−0.020)/30=0.002 mol L⁻¹ s⁻¹.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.002"
+      }
+    }
+  },
+  {
+    "id": "q-practical-yield-purity",
+    "title": "Excess apparent yield",
+    "conceptIds": [
+      "chem-practical-preparation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A reported isolated product mass exceeds theoretical yield. Which explanation should be investigated?",
+      "solution": "Retained solvent or impurities may inflate the measured mass; check stoichiometry and measurement.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Mass conservation has necessarily failed",
+            "rationale": "No such conclusion follows."
+          },
+          {
+            "id": "choice-2",
+            "text": "Retained solvent or impurities may inflate mass",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "The product is necessarily perfectly pure",
+            "rationale": "Not established."
+          },
+          {
+            "id": "choice-4",
+            "text": "The balanced equation no longer matters",
+            "rationale": "Stoichiometry remains essential."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  }
+]
