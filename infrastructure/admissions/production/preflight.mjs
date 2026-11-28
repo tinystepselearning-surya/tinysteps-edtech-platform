@@ -36,6 +36,13 @@ export async function inspect({uid,email,request,expectedRules,env=process.env})
  result.blockers=[...(!result.billingEnabled?['billing-not-enabled']:[]),...(!result.owner.enabled?['owner-disabled']:[]),...(!result.owner.emailVerified?['owner-email-not-verified']:[]),...(!result.rules.matchesRepositoryDenyAll?['live-rules-differ-review-required']:[]),'production-registry-IAM-and-release-gates-pending'];
  return result;
 }
+// ErrorInfo reasons only. Never log raw Google response, credentials, or account data.
+export function safeApiFailure(status,host,payload){
+ const known=new Set(['SERVICE_DISABLED','ACCESS_TOKEN_SCOPE_INSUFFICIENT','USER_PROJECT_DENIED','CONSUMER_INVALID','IAM_PERMISSION_DENIED','PERMISSION_DENIED','BILLING_DISABLED','API_KEY_SERVICE_BLOCKED','QUOTA_EXCEEDED','RATE_LIMIT_EXCEEDED','ACCESS_DENIED','UNAUTHENTICATED','NOT_FOUND','INVALID_ARGUMENT','SERVICE_USAGE_DENIED','PROJECT_DENIED','forbidden','insufficientPermissions','accessNotConfigured']);
+ const e=payload?.error;
+ const reasons=[e?.status,...(Array.isArray(e?.details)?e.details.map(x=>x?.reason):[]),...(Array.isArray(e?.errors)?e.errors.map(x=>x?.reason):[])].filter(x=>known.has(x));
+ return 'Read-only API request failed (HTTP '+status+', '+host+'; reason: '+([...new Set(reasons)].join(', ')||'unavailable')+')';
+}
 async function main(){
  const uid=process.env.ADMISSIONS_OWNER_UID,email=process.env.ADMISSIONS_OWNER_EMAIL;
  validateInput(uid,email);
@@ -43,8 +50,8 @@ async function main(){
  const token=execFileSync('gcloud',['auth','print-access-token','--quiet'],{encoding:'utf8',stdio:['ignore','pipe','ignore'],timeout:30000}).trim();
  check(token.length>0,'Google Cloud authentication unavailable');
  const request=async(url,body)=>{
-  const r=await fetch(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),redirect:'error',signal:AbortSignal.timeout(20000)});
-  check(r.ok,'Read-only API request failed (HTTP '+r.status+', '+new URL(url).hostname+')');
+  const r=await fetch(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'X-Goog-User-Project':target.projectId,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),redirect:'error',signal:AbortSignal.timeout(20000)});
+  if(!r.ok){let payload=null;try{payload=await r.json();}catch{}throw Error(safeApiFailure(r.status,new URL(url).hostname,payload));}
   return r.json();
  };
  const expectedRules=await readFile(new URL('../firestore.rules',import.meta.url),'utf8');
