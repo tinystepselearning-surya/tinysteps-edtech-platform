@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "status": "PROPOSED_NOT_ALLOCATED",
+  "productionAuthorized": false,
+  "projectId": "tiny-steps-admissions",
+  "databaseId": "(default)",
+  "ownerScope": {
+    "tenant": "Tiny Steps Admissions operating tenant (stable opaque identifier pending binding)",
+    "organisation": "Tiny Steps operating organisation (company; stable opaque identifier pending binding)",
+    "notGranted": [
+      "Sri Raama institutional ownership",
+      "Academy or English project authority",
+      "global cross-tenant business access"
+    ]
+  },
+  "recordCandidates": [
+    {
+      "family": "TEN",
+      "purpose": "tenant boundary",
+      "binding": "pending central review"
+    },
+    {
+      "family": "ORG",
+      "collectionCandidate": "organisations",
+      "purpose": "operating company"
+    },
+    {
+      "family": "PER",
+      "collectionCandidate": "people",
+      "purpose": "adult person stable ID"
+    },
+    {
+      "family": "AUT",
+      "collectionCandidate": "authIdentities",
+      "purpose": "Firebase provider identity; unique subject"
+    },
+    {
+      "family": "MEM",
+      "collectionCandidate": "organisationMemberships",
+      "purpose": "active member"
+    },
+    {
+      "family": "TMB",
+      "purpose": "tenant membership",
+      "binding": "pending central review"
+    },
+    {
+      "family": "CFG",
+      "purpose": "one-time bootstrap marker",
+      "binding": "extension review required"
+    },
+    {
+      "family": "AUD",
+      "purpose": "bootstrap audit evidence",
+      "binding": "review required"
+    },
+    {
+      "family": null,
+      "purpose": "separate owner staff-administration grant, no global business role",
+      "binding": "extension review required"
+    }
+  ],
+  "constraints": [
+    "No new record/item IDs allocated",
+    "No fixture collections deployed",
+    "No owner email/UID in repo or public assets",
+    "No public bootstrap endpoint",
+    "No permanent deletion",
+    "No production write until approved storage mapping, authority, IAM and exact-head acceptance"
+  ]
+}

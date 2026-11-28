@@ -8,10 +8,10 @@
     "databaseId": "(default)",
     "region": "asia-south1"
   },
-  "billing": "owner-reported-blaze-not-independently-verified",
+  "billing": "verified-owner-operated-preflight-2026-11-29",
   "requiredGates": [
     "approved-registry-and-delegation",
-    "verified-owner-bootstrap",
+    "approved-owner-authority-bootstrap",
     "invitation-and-verification",
     "distributed-provider-recovery",
     "dependency-lock-and-review",
@@ -22,5 +22,18 @@
     "exact-head-security-tests",
     "explicit-release-approval"
   ],
-  "note": "No deployable function export or live configuration is authorized. Emulator credentials and fixture grants must never be copied to production."
+  "note": "No deployable function export or live configuration is authorized. Emulator credentials and fixture grants must never be copied to production.",
+  "verifiedEvidence": {
+    "projectActive": true,
+    "billingEnabled": true,
+    "databaseNativeMumbai": true,
+    "deleteProtection": true,
+    "ownerUidEmailMatch": true,
+    "ownerEmailVerified": true,
+    "ownerSignInObserved": true,
+    "liveRulesExactAfterWhitespaceAlignment": true,
+    "liveRulesHash": "ecf30f940747dcc3c5ba4993093e9a11ac9fc5df7e14b2a1512d2446923d84eb",
+    "previousCI": "7a4aa17a57b25c92162889a4b483252ff5edfdcb",
+    "source": "owner-executed CLI evidence and source comparison; not direct assistant cloud access"
+  }
 }

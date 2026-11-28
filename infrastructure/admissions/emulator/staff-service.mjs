@@ -64,7 +64,9 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
    fail(i&&p&&m&&same(i,a)&&same(p,a)&&same(m,a)&&i.providerSubject===uid&&i.status==='active'&&p.status==='active'&&m.status==='active'&&Number.isSafeInteger(a.activationEpoch)&&i.minAuthTime===a.activationEpoch&&Number.isSafeInteger(authTime)&&authTime>a.activationEpoch,'Delegated administration unavailable');
   }else if(a.kind==='owner'){
    const marker=data(await tx.get(doc('bootstrap','owner')));
-   fail(marker?.uid===uid&&same(marker,a),'Owner bootstrap unavailable');
+   fail(marker?.uid===uid&&same(marker,a)&&marker.personId===a.personId&&ref(a.personId,'person'),'Owner bootstrap unavailable');
+   const p=data(await tx.get(doc('people',a.personId))),i=data(await tx.get(doc('identities',a.personId))),m=data(await tx.get(doc('members',a.personId)));
+   fail(p&&i&&m&&same(p,a)&&same(i,a)&&same(m,a)&&p.status==='active'&&i.status==='active'&&i.provider==='firebase'&&i.providerSubject===uid&&m.status==='active','Owner identity unavailable');
   }else fail(a.kind===undefined,'Unknown administrator grant');
   // Untyped legacy fixture grants are retained solely for earlier emulator tests; no grant creation API emits them.
   return a;
@@ -190,7 +192,7 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
     const membership=data(await tx.get(doc('members',personId)));
     const identity=data(await tx.get(doc('identities',personId)));
     const intent=data(await tx.get(doc('intents',personId)));
-    if(a.kind==='delegated'&&identity){const protectedGrant=data(await tx.get(doc('admins',identity.providerSubject)));fail(!protectedGrant,'Delegated administrator cannot modify privileged staff');}
+    if(identity){const protectedGrant=data(await tx.get(doc('admins',identity.providerSubject)));fail(protectedGrant?.kind!=='owner','Owner identity is protected');if(a.kind==='delegated')fail(!protectedGrant,'Delegated administrator cannot modify privileged staff');}
     fail(person&&same(person,a)&&membership&&same(membership,a)&&membership.status==='active'&&person.revision===c.expectedRevision&&person.status!=='archived','Target unavailable or stale');
     fail(identity&&same(identity,a)&&['disabled','active'].includes(identity.status)&&intent?.state==='completed','Provider account must be confirmed and not pending');
     const mappings=(await tx.get(col('assignments').where('personId','==',personId).limit(51))).docs;
@@ -280,14 +282,26 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
   fail(bootstrap&&t.uid===bootstrap.uid,'Trusted bootstrap identity required');
   const u=await auth.getUser(t.uid);
   fail(!u.disabled&&u.emailVerified===true,'Verified owner required');
+  const personId='person-'+randomUUID(),identityId='auth-'+randomUUID(),membershipId='membership-'+randomUUID();
   return db.runTransaction(async tx=>{
    const marker=data(await tx.get(doc('bootstrap','owner'))),existing=data(await tx.get(doc('admins',t.uid)));
-   if(marker){fail(marker.uid===t.uid&&same(marker,bootstrap)&&existing?.kind==='owner'&&existing.active===true&&same(existing,bootstrap),'Bootstrap already consumed');return {state:'owner-established',productionAuthorized:false};}
+   if(marker){
+    fail(marker.uid===t.uid&&same(marker,bootstrap)&&existing?.kind==='owner'&&existing.active===true&&same(existing,bootstrap)&&marker.personId===existing.personId,'Bootstrap already consumed');
+    await grant(tx,t.uid,t.auth_time);
+    return {state:'owner-established',productionAuthorized:false};
+   }
    fail(!existing,'Existing grant conflicts with bootstrap');
+   const aliases=(await tx.get(col('identities').where('providerSubject','==',t.uid).limit(1))).docs;
+   fail(aliases.length===0,'Existing identity requires reviewed reconciliation');
    const at=new Date().toISOString(),scope=scopeOf(bootstrap);
-   tx.create(doc('bootstrap','owner'),{uid:t.uid,...scope,createdAt:at});
-   tx.create(doc('admins',t.uid),{kind:'owner',permission:'staff-administration',active:true,revision:1,...scope});
-   tx.create(doc('audit','owner-bootstrap'),{actor:t.uid,...scope,action:'owner-bootstrap',entityReference:'owner',occurredAt:at});
+   // Same review authority collections, not a second owner-specific directory.
+   // Candidate scope and review documents must not be copied into production.
+   tx.create(doc('people',personId),{personId,kind:'adult',displayName:'Sample Staff Owner',status:'active',revision:1,...scope,createdAt:at,updatedAt:at});
+   tx.create(doc('identities',personId),{authIdentityId:identityId,personId,provider:'firebase',providerSubject:t.uid,status:'active',...scope,createdAt:at});
+   tx.create(doc('members',personId),{organisationMembershipId:membershipId,personId,...scope,status:'active',effectiveStartAt:at,effectiveEndAt:null});
+   tx.create(doc('bootstrap','owner'),{uid:t.uid,personId,...scope,createdAt:at});
+   tx.create(doc('admins',t.uid),{kind:'owner',personId,permission:'staff-administration',active:true,revision:1,...scope});
+   tx.create(doc('audit','owner-bootstrap'),{actor:t.uid,...scope,action:'owner-bootstrap',entityReference:personId,occurredAt:at});
    return {state:'owner-established',productionAuthorized:false};
   });
  }
