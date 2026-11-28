@@ -47,7 +47,9 @@ export class CaseExperiment{
   this.#members=structuredClone([...members]);this.#leads=structuredClone([...leads]);this.#campuses=structuredClone([...campuses]);
  }
  #member(id:string,revision:number,now:string){
-  check(instant(now),'Invalid fixture time');const m=this.#members.find(v=>v.id===id);
+  check(instant(now),'Invalid fixture time');
+  const last=this.#state.audit.at(-1);check(!last||now>=last.at,'Historical observation held');
+  const m=this.#members.find(v=>v.id===id);
   check(m&&rev(revision)&&m.revision===revision&&effective(m,now),'Fixture membership unavailable');return m;
  }
  #managed(m:Membership,c:CaseRow){return manager(m)&&same(m,c.scope)&&(m.role!=='branch-manager'||m.campus===c.campus);}
