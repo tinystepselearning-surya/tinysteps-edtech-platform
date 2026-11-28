@@ -1,0 +1,286 @@
+import {academicReference} from './academic-pages.ts';
+type AnswerPair=readonly [string,string];
+const conceptAnswers:Record<string,AnswerPair>={
+  "math-set-operations": [
+    "What are the basic set operations?",
+    "Union includes elements belonging to either set, intersection includes elements common to both, and difference includes elements of the first set that are not in the second. A complement is defined relative to a specified universal set."
+  ],
+  "physics-dimensional-check": [
+    "What can dimensional analysis tell us?",
+    "Every term added or equated in a physically valid equation must have the same dimensions. Dimensional consistency can reject an impossible equation, but cannot establish numerical constants or prove a physical law."
+  ],
+  "chem-amount-substance": [
+    "How is amount of substance calculated?",
+    "Amount of substance n is measured in moles. For mass m and molar mass M, n=m/M using consistent mass units. One mole contains exactly 6.02214076×10²³ specified elementary entities."
+  ],
+  "math-complex-plane": [
+    "How is a complex number represented geometrically?",
+    "The complex number z=a+ib corresponds to the point (a,b) in the complex plane. Its modulus is √(a²+b²); for nonzero z, its argument is the angle of the position vector, defined modulo 2π."
+  ],
+  "math-matrix-operations": [
+    "When can two matrices be multiplied?",
+    "The number of columns of the first matrix must equal the number of rows of the second. Each entry of the product is the dot product of a row of the first matrix with a column of the second. Matrix multiplication is generally not commutative."
+  ],
+  "math-determinant": [
+    "What does a determinant tell us?",
+    "The determinant of a square matrix is a scalar that measures signed volume scaling for the corresponding real linear transformation. A square matrix is invertible exactly when its determinant is nonzero."
+  ],
+  "math-counting-rule": [
+    "When should the multiplication rule of counting be used?",
+    "For a sequence of choices with m possibilities for the first stage and n possibilities for the second stage for each first-stage choice, there are mn outcomes. Add counts instead for mutually exclusive alternatives."
+  ],
+  "math-binomial-terms": [
+    "What is the general term in a binomial expansion?",
+    "For a nonnegative integer n, the (r+1)th term of (a+b)ⁿ is C(n,r)aⁿ⁻ʳbʳ, where r runs from 0 to n and C(n,r)=n!/[r!(n−r)!]."
+  ],
+  "math-arithmetic-sequences": [
+    "What makes a sequence an arithmetic progression?",
+    "An arithmetic progression has a constant difference d between successive terms. With first term a, its nth term is a+(n−1)d and its first n terms sum to n[2a+(n−1)d]/2."
+  ],
+  "math-geometric-sequences": [
+    "What makes a sequence a geometric progression?",
+    "A geometric progression has successive terms obtained by multiplying by a fixed ratio r. Its nth term is arⁿ⁻¹. The finite sum is a(1−rⁿ)/(1−r) for r≠1; the infinite sum converges to a/(1−r) when |r| is less than 1."
+  ],
+  "math-ode-classification": [
+    "How are order and degree of a differential equation different?",
+    "Order is the order of the highest derivative present. Degree is the power of that derivative when the equation is expressed as a polynomial in its derivatives; degree is not defined if such a polynomial representation is unavailable."
+  ],
+  "math-separable-ode": [
+    "How is a separable differential equation solved?",
+    "For dy/dx=g(x)h(y), separate variables to integrate dy/h(y)=g(x)dx wherever h(y) is nonzero. Check constant solutions h(y)=0 separately before dividing, and use any initial condition to determine the integration constant."
+  ],
+  "math-space-coordinates": [
+    "How do you find the distance between two points in three dimensions?",
+    "Subtract corresponding coordinates and take the square root of the sum of their squares: d=√[(x₂−x₁)²+(y₂−y₁)²+(z₂−z₁)²]. This is the three-dimensional Pythagorean relation."
+  ],
+  "math-space-lines": [
+    "How is a straight line represented in three dimensions?",
+    "A line through position vector a with nonzero direction vector b is r=a+tb for real t. Components of b are direction ratios; the acute angle between two unoriented lines follows from the absolute dot product of their normalised directions."
+  ],
+  "physics-projectile": [
+    "Why is ideal projectile motion parabolic?",
+    "With uniform downward gravity, negligible air resistance and nonzero horizontal velocity, horizontal displacement is linear in time while vertical displacement is quadratic. Eliminating time gives a quadratic relation between the coordinates."
+  ],
+  "physics-work-power": [
+    "How are work and power related?",
+    "Work is energy transferred by a force through displacement, W=∫F·dr. Power is the rate of doing work; instantaneous mechanical power is P=F·v."
+  ],
+  "physics-rotational-inertia": [
+    "What is moment of inertia?",
+    "Moment of inertia measures resistance to angular acceleration about a specified axis. For point masses it is I=Σmr², where r is perpendicular distance from that axis. Its value depends on mass distribution and axis choice."
+  ],
+  "physics-gravity-field": [
+    "What is gravitational field strength?",
+    "Gravitational field strength is gravitational force per unit test mass. Outside an isolated spherical mass M, its magnitude is GM/r² at distance r from the centre and its direction is toward the centre."
+  ],
+  "physics-elasticity": [
+    "What is Young's modulus?",
+    "Young's modulus is longitudinal stress divided by longitudinal strain in the linear elastic regime: Y=(F/A)/(ΔL/L). It measures stiffness in pascals, not the maximum stress a material can withstand."
+  ],
+  "physics-ideal-gas": [
+    "What is the ideal gas equation?",
+    "The ideal gas relation is pV=nRT, with absolute pressure p, volume V, amount n, gas constant R and absolute temperature T in kelvin. It models gases whose intermolecular interactions and molecular volumes can be neglected."
+  ],
+  "physics-shm": [
+    "What defines simple harmonic motion?",
+    "Simple harmonic motion has acceleration proportional to displacement from equilibrium and directed toward equilibrium: a=−ω²x. Its period is 2π/ω, independent of amplitude for an ideal linear oscillator."
+  ],
+  "physics-electric-potential": [
+    "How are electric potential and potential energy related?",
+    "Electric potential is potential energy per unit charge. A charge q moved through a potential difference ΔV has electric potential energy change ΔU=qΔV; the electrostatic field does work −ΔU."
+  ],
+  "physics-capacitance": [
+    "What is capacitance?",
+    "Capacitance is the ratio of charge magnitude on either plate to potential difference, C=Q/V, for a linear capacitor. It is measured in farads. For ideal parallel plates, C=εA/d, neglecting fringing."
+  ],
+  "chem-atomic-spectra": [
+    "Why do atoms produce discrete emission spectra?",
+    "An atom emits a photon when it transitions from a higher energy state to a lower one. The photon energy equals the difference between the levels, hν=Eupper−Elower, so discrete allowed energy differences produce characteristic spectral lines."
+  ],
+  "chem-lewis-bonding": [
+    "What does a Lewis structure represent?",
+    "A Lewis structure represents valence electrons as bonding pairs and lone pairs. It is a useful bookkeeping model for connectivity and formal charge, but does not by itself establish the three-dimensional shape or accurately describe every type of bond."
+  ],
+  "chem-thermo-state": [
+    "What is a thermodynamic state function?",
+    "A state function depends only on the state of the system, not the path used to reach it. Internal energy and enthalpy are state functions; heat and work describe energy transfer along a process and are path dependent."
+  ],
+  "chem-concentration": [
+    "How are molarity and molality different?",
+    "Molarity is moles of solute per litre of solution. Molality is moles of solute per kilogram of solvent. Molarity can change with temperature as solution volume changes, whereas molality is unchanged if the masses remain fixed."
+  ],
+  "chem-redox": [
+    "How can oxidation and reduction be identified?",
+    "Oxidation involves electron loss or an increase in oxidation number; reduction involves electron gain or a decrease in oxidation number. Balancing the electron loss and gain is essential when balancing redox reactions."
+  ],
+  "chem-rate-law": [
+    "What does a reaction rate law describe?",
+    "A rate law relates reaction rate to reactant concentrations, for example r=k[A]ᵐ[B]ⁿ. Reaction orders m and n are determined experimentally and are not generally inferred from the overall balanced equation."
+  ],
+  "chem-periodic-table": [
+    "How are elements arranged in the modern periodic table?",
+    "Elements are arranged by increasing atomic number. Periods correspond to recurring patterns of electronic structure, and elements in a group often share related valence configurations and chemical properties, with exceptions."
+  ],
+  "chem-periodic-trends": [
+    "Why does atomic radius generally decrease across a period?",
+    "Across a period, effective nuclear attraction generally increases as protons are added and electrons enter the same principal shell. Imperfect shielding means the electron cloud tends to contract, though trends can have exceptions."
+  ],
+  "chem-p-block": [
+    "What are the p-block elements?",
+    "The p-block comprises groups 13–18, with typical outer configurations ns²np¹ through ns²np⁶. Helium is placed in group 18 by its filled shell and chemical behaviour even though its configuration is 1s²."
+  ],
+  "chem-transition-metals": [
+    "What is a transition element?",
+    "A transition element has an incomplete d subshell in its atom or in a cation it can form. Transition elements often show variable oxidation states; unpaired d electrons can produce paramagnetism."
+  ],
+  "chem-transition-oxidants": [
+    "How many electrons do permanganate and dichromate accept in acid?",
+    "In acidic solution, MnO₄⁻ reduced to Mn²⁺ accepts five electrons per ion, while Cr₂O₇²⁻ reduced to two Cr³⁺ ions accepts six electrons per ion. The permanganate product and electron count depend on the reaction medium."
+  ],
+  "chem-inner-transition": [
+    "What causes lanthanoid contraction?",
+    "Lanthanoid contraction is the gradual decrease in radii of comparable lanthanoid ions across the series. Increasing nuclear charge is imperfectly shielded by added 4f electrons, so effective attraction increases and the ions generally become smaller."
+  ]
+};
+const chapterAnswers:Record<string,AnswerPair>={
+  "jm26-mathematics-01": [
+    "What connects sets, relations and functions?",
+    "Sets describe collections of objects. A relation is a set of ordered pairs, while a function assigns exactly one output in its codomain to each input in its domain."
+  ],
+  "jm26-mathematics-02": [
+    "How are complex numbers useful in quadratic equations?",
+    "Complex numbers extend the real number system using i²=−1. A quadratic with real coefficients and negative discriminant has two nonreal conjugate roots."
+  ],
+  "jm26-mathematics-03": [
+    "How do matrices and determinants work together?",
+    "Matrices represent arrays and linear transformations. Determinants of square matrices identify invertibility; a nonzero determinant of a coefficient matrix guarantees a unique solution to the corresponding square linear system."
+  ],
+  "jm26-mathematics-04": [
+    "How do permutations differ from combinations?",
+    "Permutations count ordered selections; combinations count selections without regard to order. For r distinct objects selected from n without replacement, P(n,r)=n!/(n−r)! and C(n,r)=P(n,r)/r!."
+  ],
+  "jm26-mathematics-05": [
+    "What is the binomial theorem used for?",
+    "The binomial theorem expands a nonnegative integer power of a two-term expression using binomial coefficients. It helps find a particular term or coefficient without multiplying all factors individually."
+  ],
+  "jm26-mathematics-06": [
+    "How do arithmetic and geometric progressions differ?",
+    "Arithmetic progressions add a fixed difference at each step; geometric progressions multiply by a fixed ratio. Their term and sum formulas reflect these different patterns."
+  ],
+  "jm26-mathematics-07": [
+    "What is the relationship between limits and derivatives?",
+    "A limit describes the value approached by a function. A derivative is the limit of the difference quotient, when it exists, and represents instantaneous rate of change."
+  ],
+  "jm26-mathematics-08": [
+    "What is the difference between indefinite and definite integration?",
+    "An indefinite integral represents antiderivatives with an arbitrary constant on an interval. A definite integral gives a signed accumulation between limits and can be evaluated using an antiderivative when the fundamental theorem applies."
+  ],
+  "jm26-mathematics-09": [
+    "What is a differential equation?",
+    "A differential equation relates an unknown function to one or more of its derivatives. Solving it means finding functions satisfying the relation, including any specified initial or boundary conditions."
+  ],
+  "jm26-mathematics-10": [
+    "What is coordinate geometry?",
+    "Coordinate geometry describes geometric objects using coordinates and algebraic equations. Distances, slopes, intersections and conic equations allow geometric questions to be solved algebraically."
+  ],
+  "jm26-mathematics-11": [
+    "How does three-dimensional geometry extend plane geometry?",
+    "Three-dimensional geometry uses three coordinates and vector directions. Two nonparallel lines may intersect or be skew; the scalar triple product detects coplanarity and helps calculate shortest separation."
+  ],
+  "jm26-physics-01": [
+    "Why are units and dimensions important in physics?",
+    "Units specify measurement scales, while dimensions describe the physical nature of a quantity. Consistent units and dimensions help check calculations and equations."
+  ],
+  "jm26-physics-02": [
+    "What does kinematics describe?",
+    "Kinematics describes motion using position, displacement, velocity and acceleration without specifying its causes. Constant-acceleration equations apply only when acceleration is constant over the interval considered."
+  ],
+  "jm26-physics-03": [
+    "How does Newton's second law explain motion?",
+    "In an inertial frame, the net external force equals the time rate of change of momentum. For a constant-mass object, this becomes ΣF=ma."
+  ],
+  "jm26-physics-04": [
+    "How does net work affect kinetic energy?",
+    "The work-energy theorem states that the net work on a particle equals its change in kinetic energy. Mechanical energy is conserved when the relevant nonconservative work is zero."
+  ],
+  "jm26-physics-05": [
+    "What connects torque and rotational motion?",
+    "Net torque about a fixed axis changes angular momentum. For a rigid body rotating about a fixed axis with constant moment of inertia, the axial torque is Iα."
+  ],
+  "jm26-physics-06": [
+    "What determines gravitational force between point masses?",
+    "Newtonian gravitation gives F=Gm₁m₂/r² for two point masses. The force is attractive and directed along the line joining them; the same exterior relation applies to isolated spherical bodies."
+  ],
+  "jm26-physics-07": [
+    "What distinguishes elasticity, fluid mechanics and thermal properties?",
+    "Elasticity concerns deformation under stress, fluid mechanics describes liquids and gases at rest or in motion, and thermal properties describe responses to temperature and heat transfer. Each uses models with specific assumptions."
+  ],
+  "jm26-physics-08": [
+    "What does the first law of thermodynamics state?",
+    "Energy is conserved in a thermodynamic process. With heat Q entering the system and work W done by it, the change in internal energy is ΔU=Q−W."
+  ],
+  "jm26-physics-09": [
+    "How does kinetic theory explain gas pressure?",
+    "Gas pressure arises from molecular momentum transfer during collisions with container walls. For an isotropic ideal gas, p=(1/3)ρvᵣₘₛ²."
+  ],
+  "jm26-physics-10": [
+    "How are oscillations and waves related?",
+    "An oscillation is a repeated variation about a state of equilibrium, while a wave propagates a disturbance and can transfer energy. In many mechanical waves, particles oscillate locally while the disturbance travels."
+  ],
+  "jm26-physics-11": [
+    "What does electrostatics study?",
+    "Electrostatics studies electric charges at rest and their forces, fields, potentials and stored energy. Coulomb's law describes point-charge interactions and Gauss's law relates closed-surface flux to enclosed charge."
+  ],
+  "jm26-chemistry-01": [
+    "How does stoichiometry relate quantities in a reaction?",
+    "Balanced chemical equations give mole ratios between reactants and products. Converting measured quantities to moles and identifying the limiting reactant allows theoretical product amounts to be calculated."
+  ],
+  "jm26-chemistry-02": [
+    "What does atomic structure explain?",
+    "Atomic structure describes the nucleus and electronic states of atoms. Quantised electron energies, quantum numbers and electron configurations help explain spectra and chemical behaviour."
+  ],
+  "jm26-chemistry-03": [
+    "What determines molecular shape?",
+    "Bonding and lone-pair electron domains influence molecular geometry. VSEPR predicts many main-group molecular shapes by arranging electron domains to reduce repulsion; it is a model rather than a complete theory of bonding."
+  ],
+  "jm26-chemistry-04": [
+    "How does chemical thermodynamics describe reactions?",
+    "Chemical thermodynamics relates energy, entropy and equilibrium to chemical change. At constant temperature and pressure, a negative Gibbs energy change indicates thermodynamic favourability in the specified direction, not reaction speed."
+  ],
+  "jm26-chemistry-05": [
+    "What is a solution in chemistry?",
+    "A solution is a homogeneous mixture whose components are dispersed at molecular or ionic scale. Concentration measures describe its composition, while solution models relate composition to properties under stated conditions."
+  ],
+  "jm26-chemistry-06": [
+    "What is dynamic chemical equilibrium?",
+    "Dynamic equilibrium occurs in a reversible process when forward and reverse rates are equal and macroscopic composition remains constant. The reaction quotient equals the equilibrium constant at equilibrium."
+  ],
+  "jm26-chemistry-07": [
+    "How are redox reactions related to electrochemistry?",
+    "Redox reactions involve coupled oxidation and reduction. Electrochemical cells connect these processes to electrical energy through electrode reactions, electron transfer and ionic conduction."
+  ],
+  "jm26-chemistry-08": [
+    "What determines the rate of a chemical reaction?",
+    "Reaction rate depends on the reaction mechanism, concentrations, temperature and other relevant conditions such as catalysts. Kinetics studies these rates and the laws describing them."
+  ],
+  "jm26-chemistry-09": [
+    "What causes periodic trends in element properties?",
+    "Recurring valence configurations and changes in effective nuclear charge, shielding and shell number help explain trends in atomic size, ionisation enthalpy and chemical behaviour. Individual trends may have exceptions."
+  ],
+  "jm26-chemistry-10": [
+    "Why do p-block elements show varied chemical behaviour?",
+    "Their valence electron configurations, atomic sizes, electronegativities and accessible oxidation states vary across groups and periods. First-member anomalies and the inert-pair effect help explain some important departures from simple trends."
+  ],
+  "jm26-chemistry-11": [
+    "How do d-block and f-block elements differ?",
+    "The d-block involves filling (n−1)d orbitals, while the f-block involves filling (n−2)f orbitals, with configuration exceptions. Variable oxidation states, magnetism and shielding effects explain many characteristic properties."
+  ]
+};
+export function academicAnswer(id:string){const answer=conceptAnswers[id]||chapterAnswers[id];if(!answer)throw Error('Missing original direct answer: '+id);return {question:answer[0],answer:answer[1]};}
+export function syllabusEvidence(unitId:string){
+ const unit=academicReference.units.find(u=>u.id===unitId);
+ const source=unit&&academicReference.sources.find(s=>s.id===unit.sourceId);
+ if(!unit||!source||source.cycle!==2026||source.verification!=='paper1-pages-inspected')throw Error('Missing historical syllabus anchor: '+unitId);
+ return {unitTitle:unit.title,cycle:source.cycle,pages:unit.pages.slice(),url:source.url,retrieved:source.retrieved,verification:source.verification,facultyApproved:false as const,currentCycleVerified:false as const};
+}
+export const solvedAnswerUnits:Record<string,string>={'q-space-skew-separation':'4 units','q-capacitor-series-energy':'600 μJ','q-transition-dichromate-electrons':'3 mol of electrons'};

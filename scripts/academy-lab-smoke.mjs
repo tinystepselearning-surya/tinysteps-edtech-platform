@@ -19,6 +19,8 @@ try{
    await staticPage.goto(origin+'/jee-main/physics/electrostatics/');
    await staticPage.getByRole('heading',{name:'Electrostatics',exact:true,level:1}).waitFor();
    assert.equal(await staticPage.locator('h1').count(),1);
+   await staticPage.getByRole('heading',{name:'What does electrostatics study?',exact:true}).waitFor();
+   const evidence=staticPage.getByRole('region',{name:'Academic source and review status',exact:true});assert.match(await evidence.innerText(),/Independent faculty approval and current-cycle reconciliation pending/);assert.match(await evidence.getByRole('link',{name:'National Testing Agency — historical 2026 syllabus (PDF)'}).getAttribute('href'),/#page=4$/);
    await staticPage.getByText('Coulomb force, electric field and flux',{exact:true}).filter({visible:true}).first().waitFor();
    await staticPage.locator('details.chapter-note').filter({hasText:'Coulomb force, electric field and flux'}).locator('summary').click();
    assert.match(await staticPage.locator('details.chapter-note[open]').innerText(),/Gauss's law.*closed surface/s);
