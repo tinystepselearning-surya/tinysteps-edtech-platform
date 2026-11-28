@@ -1,0 +1,235 @@
+// Original revision aids linked to historical unit IDs, not certified 2027 coverage.
+export const chapterPages=[
+  {
+    "id": "chapter-mathematics-01",
+    "unitId": "jm26-mathematics-01",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/sets-relations-functions/",
+    "title": "Sets, relations and functions",
+    "summary": "Understand membership, set operations, equivalence and functions.",
+    "formulas": [
+      {
+        "title": "Finite union",
+        "expression": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
+        "condition": "Subtract shared members once."
+      },
+      {
+        "title": "Power set",
+        "expression": "|P(A)| = 2ⁿ",
+        "condition": "A finite set has n elements."
+      },
+      {
+        "title": "Composition",
+        "expression": "(g ∘ f)(x) = g(f(x))",
+        "condition": "The image of f must lie in the domain of g."
+      }
+    ]
+  },
+  {
+    "id": "chapter-mathematics-02",
+    "unitId": "jm26-mathematics-02",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/complex-numbers-quadratics/",
+    "title": "Complex numbers and quadratics",
+    "summary": "Connect algebra to the Argand plane and root relationships.",
+    "formulas": [
+      {
+        "title": "Modulus",
+        "expression": "|a + ib| = √(a² + b²)",
+        "condition": "Use both components."
+      },
+      {
+        "title": "Discriminant",
+        "expression": "D = b² − 4ac",
+        "condition": "Real coefficients, a nonzero."
+      },
+      {
+        "title": "Root relationships",
+        "expression": "α + β = −b/a; αβ = c/a",
+        "condition": "For ax² + bx + c = 0."
+      }
+    ]
+  },
+  {
+    "id": "chapter-mathematics-03",
+    "unitId": "jm26-mathematics-03",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/matrices-determinants/",
+    "title": "Matrices and determinants",
+    "summary": "Reason about matrix products, determinants and linear systems.",
+    "formulas": [
+      {
+        "title": "Product entry",
+        "expression": "(AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ",
+        "condition": "Inner dimensions must agree."
+      },
+      {
+        "title": "Second-order determinant",
+        "expression": "det A = ad − bc",
+        "condition": "For A = [[a,b],[c,d]]."
+      },
+      {
+        "title": "Inverse",
+        "expression": "A⁻¹ = adj(A)/det A",
+        "condition": "Only if det A is nonzero."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-01",
+    "unitId": "jm26-physics-01",
+    "subject": "physics",
+    "path": "/jee-main/physics/units-measurements/",
+    "title": "Units and measurements",
+    "summary": "Use consistent units, measurement precision and dimensional reasoning.",
+    "formulas": [
+      {
+        "title": "Relative error",
+        "expression": "|measured − reference| / |reference|",
+        "condition": "Reference must be nonzero; multiply by 100 for percent."
+      },
+      {
+        "title": "Dimensional formula",
+        "expression": "[F] = M L T⁻²",
+        "condition": "From force = mass × acceleration."
+      },
+      {
+        "title": "Screw gauge resolution",
+        "expression": "Least count = pitch / divisions",
+        "condition": "For the ideal instrument model."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-02",
+    "unitId": "jm26-physics-02",
+    "subject": "physics",
+    "path": "/jee-main/physics/kinematics/",
+    "title": "Kinematics",
+    "summary": "Analyse motion, graphs and vectors.",
+    "formulas": [
+      {
+        "title": "Constant acceleration",
+        "expression": "v = u + at; s = ut + at²/2",
+        "condition": "Constant signed acceleration."
+      },
+      {
+        "title": "Velocity-position relation",
+        "expression": "v² = u² + 2as",
+        "condition": "Constant acceleration; sign requires separate reasoning."
+      },
+      {
+        "title": "Projectile components",
+        "expression": "x = uₓt; y = uᵧt − gt²/2",
+        "condition": "Negligible air resistance and uniform downward g."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-03",
+    "unitId": "jm26-physics-03",
+    "subject": "physics",
+    "path": "/jee-main/physics/laws-of-motion/",
+    "title": "Laws of motion",
+    "summary": "Isolate bodies, resolve forces and apply dynamics.",
+    "formulas": [
+      {
+        "title": "Net force",
+        "expression": "ΣF = ma",
+        "condition": "Inertial frame, constant mass."
+      },
+      {
+        "title": "Static friction",
+        "expression": "|fₛ| ≤ μₛN",
+        "condition": "Actual friction adjusts up to the limit."
+      },
+      {
+        "title": "Impulse",
+        "expression": "J = Δp",
+        "condition": "Vector change in momentum."
+      },
+      {
+        "title": "Radial acceleration",
+        "expression": "aᵣ = v²/r",
+        "condition": "Directed inward in circular motion."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-01",
+    "unitId": "jm26-chemistry-01",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/basic-concepts/",
+    "title": "Basic concepts of chemistry",
+    "summary": "Relate amount, mass and balanced equations.",
+    "formulas": [
+      {
+        "title": "Amount of substance",
+        "expression": "n = m/M",
+        "condition": "Compatible mass units."
+      },
+      {
+        "title": "Mass percentage",
+        "expression": "100 × element mass / total mass",
+        "condition": "Same sample basis."
+      },
+      {
+        "title": "Reaction extent",
+        "expression": "min(nᵢ/νᵢ)",
+        "condition": "For reactants in a single reaction assumed to go to completion."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-02",
+    "unitId": "jm26-chemistry-02",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/atomic-structure/",
+    "title": "Atomic structure",
+    "summary": "Connect energy levels, wave models and electronic configurations.",
+    "formulas": [
+      {
+        "title": "Hydrogen-like energy",
+        "expression": "Eₙ ≈ −13.6 Z²/n² eV",
+        "condition": "One-electron Bohr model."
+      },
+      {
+        "title": "Matter wavelength",
+        "expression": "λ = h/p",
+        "condition": "Momentum magnitude p."
+      },
+      {
+        "title": "Shell capacity",
+        "expression": "2n² electrons",
+        "condition": "Maximum under the orbital model."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-03",
+    "unitId": "jm26-chemistry-03",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/chemical-bonding/",
+    "title": "Chemical bonding",
+    "summary": "Predict Lewis structures, geometry, polarity and bond order.",
+    "formulas": [
+      {
+        "title": "Formal charge",
+        "expression": "V − N − B/2",
+        "condition": "V valence electrons, N nonbonding electrons, B bonding electrons."
+      },
+      {
+        "title": "MO bond order",
+        "expression": "(N bonding − N antibonding)/2",
+        "condition": "Molecular orbital occupancy model."
+      },
+      {
+        "title": "Molecular polarity",
+        "expression": "Vector sum of bond dipoles",
+        "condition": "Use molecular geometry."
+      }
+    ]
+  }
+] as const;
+export const subjectPages=[{id:'subject-mathematics',subject:'mathematics',path:'/jee-main/mathematics/',title:'JEE Main Mathematics'},{id:'subject-physics',subject:'physics',path:'/jee-main/physics/',title:'JEE Main Physics'},{id:'subject-chemistry',subject:'chemistry',path:'/jee-main/chemistry/',title:'JEE Main Chemistry'}] as const;
+export const examSourceLinks=[{title:'Official JEE Main website',url:'https://jeemain.nta.nic.in/'},{title:'Official notices and documents',url:'https://jeemain.nta.nic.in/documents/'},{title:'2027 syllabus listing',url:'https://jeemain.nta.nic.in/document/syllabus-2027/'}] as const;

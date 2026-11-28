@@ -12,10 +12,10 @@ const secondIds=new Set(secondDrafts.filter(x=>x.body.kind==='question').map(x=>
 const openingIds=new Set(openingDrafts.filter(x=>x.body.kind==='question').map(x=>x.id));
 const thirdIds=new Set(thirdDrafts.filter(x=>x.body.kind==='question').map(x=>x.id));
 const quickIds=new Set(initialDrafts.filter(x=>x.body.kind==='question').map(x=>x.id));
-export function PracticeWorkspace(){
+export function PracticeWorkspace({initialChapterId}:{initialChapterId?:string}={}){
  const [engine]=useState(createEngine);
- const [set,setSet]=useState<'quick'|'opening'|'second'|'third'|'chapter'>('quick');
- const [chapter,setChapter]=useState(()=>draftResources.find(c=>c.questions.length>0)!.unitId);
+ const [set,setSet]=useState<'quick'|'opening'|'second'|'third'|'chapter'>(()=>initialChapterId?'chapter':'quick');
+ const [chapter,setChapter]=useState(()=>initialChapterId||draftResources.find(c=>c.questions.length>0)!.unitId);
  const chapterQuestions=new Set(draftResources.find(c=>c.unitId===chapter)?.questions.map(q=>q.id)||[]);
  const [subject,setSubject]=useState<Subject|'all'>('all'),[difficulty,setDifficulty]=useState<'all'|'foundation'|'application'|'challenge'>('all');
  const [attempt,setAttempt]=useState<ReturnType<PracticeEngine['start']>>(),[result,setResult]=useState<ReturnType<PracticeEngine['submit']>>();

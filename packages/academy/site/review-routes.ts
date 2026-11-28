@@ -1,4 +1,5 @@
 // Exact static route allowlist for the non-indexed development review only.
+import {chapterPages,subjectPages} from './knowledge-pages.ts';
 export const reviewRoutes=[
  {id:'home',path:'/',title:'Tiny Steps Academy',description:'Online STEM and competitive examination preparation.'},
  {id:'live',path:'/online-courses/live-programmes/',title:'Online preparation programmes',description:'Explore planned long-term, revision and test preparation pathways.'},
@@ -15,6 +16,9 @@ export const reviewRoutes=[
  {id:'academic',path:'/review/academic/',title:'Academic engineering review',description:'Fictional academic governance simulation.'},
  {id:'content',path:'/review/content/',title:'Content engineering review',description:'Fictional authoring and review simulation.'},
  {id:'site-plan',path:'/review/site-plan/',title:'Website structure review',description:'Internal planned page inventory and evidence requirements.'}
+ {id:'exam-guide',path:'/jee-main/exam/',title:'JEE Main examination guide',description:'Official examination resources and historical-reference scope.'},
+ ...subjectPages.map(p=>({id:p.id,path:p.path,title:p.title,description:'Explore historical syllabus units, original draft notes and practice.'})),
+ ...chapterPages.map(p=>({id:p.id,path:p.path,title:p.title,description:p.summary}))
 ] as const;
 export type ReviewView=typeof reviewRoutes[number]['id'];
 export function routeFor(id:ReviewView){const r=reviewRoutes.find(x=>x.id===id);if(!r)throw Error('Unknown review route');return r;}
