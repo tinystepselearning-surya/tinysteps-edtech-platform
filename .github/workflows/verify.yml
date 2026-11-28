@@ -44,6 +44,8 @@ jobs:
           node scripts/prepare-hosting-emulator.mjs
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy --config .edx-emulator-academy.json "node scripts/browser-hosting-smoke.mjs academy"
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-admissions --config .edx-emulator-admissions.json "node scripts/browser-hosting-smoke.mjs admissions"
+      - name: Academy local governance workflow
+        run: EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools" node scripts/academy-lab-smoke.mjs
       - name: Capture browser evidence
         if: always()
         uses: actions/upload-artifact@v4

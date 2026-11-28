@@ -6,6 +6,7 @@ const editor:Actor={id:'sample-editor',owner:'academy',role:'editor'},reviewer:A
 export function AcademyWorkspace({registry}:{registry:Registry}){
  const [g]=useState(()=>new AcademicGovernance(registry,createOfferingDraft));
  const [message,setMessage]=useState(''),[grade,setGrade]=useState(7),[title,setTitle]=useState('Sample mathematics foundation'),[objective,setObjective]=useState('Explain a mathematical relationship.'),[fee,setFee]=useState(''),[unitTitle,setUnitTitle]=useState('Sample concept');
+ const [,refresh]=useState(0);
  const snapshot=g.snapshot();
  const programmes=registry.list('academy').filter(p=>p.kind==='programme'&&p.status==='approved');
  const [selected,setSelected]=useState('sample-programme');
@@ -13,7 +14,7 @@ export function AcademyWorkspace({registry}:{registry:Registry}){
  const [subject,setSubject]=useState('mathematics');
  const [chosenCurriculum,setChosenCurriculum]=useState('');
  const [chosenOffering,setChosenOffering]=useState('');
- const action=(f:()=>unknown)=>{try{f();setMessage('Local simulation saved.');}catch(e){setMessage(e instanceof Error?e.message:'Rejected');}};
+ const action=(f:()=>unknown)=>{try{f();refresh(n=>n+1);setMessage('Local simulation saved.');}catch(e){setMessage(e instanceof Error?e.message:'Rejected');}};
  const review=(kind:'curriculum'|'offering'|'price',id:string,revision:number,status:string)=>action(()=>{const a=status==='draft'?'submit':'approve',actor=a==='submit'?editor:reviewer;return kind==='curriculum'?g.reviewCurriculum(id,revision,a,actor):kind==='offering'?g.reviewOffering(id,revision,a,actor):g.reviewPrice(id,revision,a,actor);});
  return <section className="workspace"><h2>Academy course governance</h2><p>Use fictional inputs only. This workspace is not a live administrator portal.</p>
  <div className="records"><article><h3>1. Curriculum version</h3><label>Approved programme<select value={selected} onChange={e=>{setSelected(e.target.value);setSubject(programmes.find(p=>p.id===e.target.value)?.subjects?.[0]||'');}}><option value="">Choose programme</option>{programmes.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label><label>Subject<select value={subject} onChange={e=>setSubject(e.target.value)}>{programme?.subjects?.map(s=><option key={s}>{s}</option>)}</select></label><label>Unit title<input value={unitTitle} onChange={e=>setUnitTitle(e.target.value)}/></label><label>Learning objective<textarea value={objective} onChange={e=>setObjective(e.target.value)}/></label><button disabled={!programme} onClick={()=>action(()=>g.createCurriculum({id:'curriculum-'+(snapshot.curricula.length+1),programmeId:selected,evidenceRef:'sample-evidence',units:[{id:'unit-one',subject,title:unitTitle,objectives:[objective]}]},editor))}>Create curriculum draft</button></article>
