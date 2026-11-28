@@ -3,7 +3,7 @@ import {prerequisitePath,prerequisiteDiagnostic as buildDiagnostic} from '../pac
 import {validateReference} from '../packages/academy/knowledge/registry.ts';
 const read=p=>JSON.parse(readFileSync(new URL('../packages/academy/'+p,import.meta.url),'utf8'));
 const ref=validateReference(read('knowledge/jee-main-2026-reference.json'));
-const drafts=['sample-drafts','jee-opening-units-drafts','jee-second-units-drafts','jee-third-units-drafts','jee-fourth-units-drafts','jee-fifth-units-drafts','jee-sixth-units-drafts','jee-seventh-units-drafts','jee-eighth-units-drafts','jee-ninth-units-drafts','jee-tenth-units-drafts','jee-eleventh-units-drafts','jee-twelfth-units-drafts'].flatMap(n=>read('content/'+n+'.json'));
+const drafts=['sample-drafts','jee-opening-units-drafts','jee-second-units-drafts','jee-third-units-drafts','jee-fourth-units-drafts','jee-fifth-units-drafts','jee-sixth-units-drafts','jee-seventh-units-drafts','jee-eighth-units-drafts','jee-ninth-units-drafts','jee-tenth-units-drafts','jee-eleventh-units-drafts','jee-twelfth-units-drafts','jee-thirteenth-units-drafts'].flatMap(n=>read('content/'+n+'.json'));
 const current=drafts.filter(q=>q.body.kind==='question').map(q=>({id:q.id,version:1,revision:3}));
 const prerequisiteDiagnostic=(ref,drafts,history,target)=>buildDiagnostic(ref,drafts,history,target,current);
 const session=(...items)=>({result:{items:items.map(([id,outcome,version=1,revision=3])=>({id,outcome,version,revision}))}});
