@@ -16,7 +16,7 @@ const conceptAnswers:Record<string,AnswerPair>={
   ],
   "math-conditional-probability": [
     "What is conditional probability and how does Bayes' rule work?",
-    "Conditional probability P(A|B)=P(A∩B)/P(B) when P(B)>0. For a partition Aᵢ of the sample space, P(B)=ΣP(B|Aᵢ)P(Aᵢ). Bayes' rule reverses conditioning: P(Aᵢ|B)=P(B|Aᵢ)P(Aᵢ)/P(B), provided the denominator is positive."
+    "Conditional probability P(A|B)=P(A∩B)/P(B) when P(B) is positive. For a partition Aᵢ of the sample space, P(B)=ΣP(B|Aᵢ)P(Aᵢ). Bayes' rule reverses conditioning: P(Aᵢ|B)=P(B|Aᵢ)P(Aᵢ)/P(B), provided the denominator is positive."
   ],
   "math-random-variable": [
     "What makes a discrete probability distribution valid?",
@@ -36,7 +36,7 @@ const conceptAnswers:Record<string,AnswerPair>={
   ],
   "physics-meter-conversion": [
     "How is a galvanometer converted into an ammeter or voltmeter?",
-    "A galvanometer with resistance G and full-scale current Ig becomes an ammeter of range I by adding a parallel shunt S=IgG/(I−Ig), for I>Ig. It becomes a voltmeter of range V by adding series resistance R=V/Ig−G, provided V exceeds its original full-scale voltage. The ammeter is connected in series; voltmeter in parallel."
+    "A galvanometer with resistance G and full-scale current Ig becomes an ammeter of range I by adding a parallel shunt S=IgG/(I−Ig), for I exceeds Ig. It becomes a voltmeter of range V by adding series resistance R=V/Ig−G, provided V exceeds its original full-scale voltage. The ammeter is connected in series; voltmeter in parallel."
   ],
   "chem-organic-purification": [
     "How is a purification method selected for an organic compound?",

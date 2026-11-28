@@ -134,7 +134,7 @@
       "blocks": [
         {
           "kind": "explanation",
-          "text": "Conditional probability P(A|B)=P(A∩B)/P(B) when P(B)>0. For a partition Aᵢ of the sample space, P(B)=ΣP(B|Aᵢ)P(Aᵢ). Bayes' rule reverses conditioning: P(Aᵢ|B)=P(B|Aᵢ)P(Aᵢ)/P(B), provided the denominator is positive."
+          "text": "Conditional probability P(A|B)=P(A∩B)/P(B) when P(B) is positive. For a partition Aᵢ of the sample space, P(B)=ΣP(B|Aᵢ)P(Aᵢ). Bayes' rule reverses conditioning: P(Aᵢ|B)=P(B|Aᵢ)P(Aᵢ)/P(B), provided the denominator is positive."
         },
         {
           "kind": "worked-example",
@@ -334,7 +334,7 @@
       "blocks": [
         {
           "kind": "explanation",
-          "text": "A galvanometer with resistance G and full-scale current Ig becomes an ammeter of range I by adding a parallel shunt S=IgG/(I−Ig), for I>Ig. It becomes a voltmeter of range V by adding series resistance R=V/Ig−G, provided V exceeds its original full-scale voltage. The ammeter is connected in series; voltmeter in parallel."
+          "text": "A galvanometer with resistance G and full-scale current Ig becomes an ammeter of range I by adding a parallel shunt S=IgG/(I−Ig), for I exceeds Ig. It becomes a voltmeter of range V by adding series resistance R=V/Ig−G, provided V exceeds its original full-scale voltage. The ammeter is connected in series; voltmeter in parallel."
         },
         {
           "kind": "worked-example",
