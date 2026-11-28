@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {conicModel,additionalVisuals} from '../packages/academy/content/science-models.ts';
+const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-10);
+test('standard conic teaching models respect focal identities and equal scaling',()=>{for(const a of [1,2,3]){const circle=conicModel('circle',a),ellipse=conicModel('ellipse',a),parabola=conicModel('parabola',a),hyperbola=conicModel('hyperbola',a);assert.equal(circle.eccentricity,0);assert.equal(circle.b,a);near(ellipse.c**2,a*a-ellipse.b**2);near(ellipse.eccentricity,0.8);assert.equal(parabola.c,a);assert.equal(parabola.eccentricity,1);near(hyperbola.c**2,a*a+hyperbola.b**2);assert.ok(hyperbola.eccentricity>1);}});
+test('conic model rejects unsupported inputs and has explicit lesson mapping',()=>{for(const a of [NaN,Infinity,0,3.1])assert.throws(()=>conicModel('ellipse',a));assert.throws(()=>conicModel('unknown',2));assert.deepEqual(additionalVisuals.find(v=>v.id==='conics'),{id:'conics',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-conics'});});
