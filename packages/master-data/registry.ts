@@ -8,7 +8,7 @@ export type Actor={id:string;owner:Division;role:'editor'|'reviewer'};
 export type Audit={id:string;action:'create'|'submit'|'approve'|'retire';actor:string;revision:number};
 const idPattern=/^[a-z][a-z0-9-]{2,63}$/;
 const kinds=['partner','campus','faculty','programme'];
-const categories={partner:['academic','institutional','both'],campus:['boys','girls','coeducational'],faculty:['teaching','academic-review'],programme:['school-stem','intermediate-mpc','intermediate-bipc','jee','neet','eapcet']};
+const categories={partner:['academic','institutional','both'],campus:['boys','girls','coeducational'],faculty:['teaching','academic-review'],programme:['school-stem','intermediate-mpc','intermediate-bipc','jee','jee-main','jee-advanced','neet','eapcet']};
 const subjects=['mathematics','physics','chemistry','biology','science'];
 function check(ok:unknown,message:string):asserts ok {if(!ok)throw new Error(message);}
 function key(v:unknown):v is string{return typeof v==='string'&&idPattern.test(v);}
