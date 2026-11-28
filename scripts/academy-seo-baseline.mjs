@@ -19,7 +19,7 @@ function duplicates(rows,key){
  for(const row of rows){const value=row[key]?.trim().replace(/\s+/g,' ').toLowerCase();if(!value)continue;const paths=groups.get(value)||[];paths.push(row.path);groups.set(value,paths);}
  return [...groups.values()].filter(paths=>paths.length>1);
 }
-function attribute(tag,name){return tag.match(new RegExp('\\b'+name+'=["\']([^"\']*)["\']','i'))?.[1]||'';}
+function attribute(tag,name){return tag.match(new RegExp('\\b'+name+'="([^"]*)"','i'))?.[1]??tag.match(new RegExp("\\b"+name+"='([^']*)'",'i'))?.[1]??'';}
 export function inspectPage(route,html){
  const meta=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]),links=[...html.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]);
  const title=html.match(/<title>([^<]*)<\/title>/i)?.[1]||'';
