@@ -8,7 +8,7 @@ const MAX_BYTES=1024;
 const MAX_GRANTS=25;
 const reference=(v:unknown,kind:string):v is string=>typeof v==='string'&&new RegExp('^sample-'+kind+'-[a-z0-9]{1,24}$').test(v);
 const instant=(v:unknown):v is string=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
-type Grant={reference:string;submission:string;key:string;interest:string;consentReference:string;actorId:string;membershipRevision:number;expiresAt:string};
+export type Grant={reference:string;submission:string;key:string;interest:string;consentReference:string;actorId:string;membershipRevision:number;expiresAt:string};
 type Payload={version:1;grantReference:string;submissionReference:string;idempotencyKey:string;interestReference:string;consentReference:string};
 function parse(value:unknown):Payload|null{
  if(value===null||typeof value!=='object'||Array.isArray(value)||Object.getPrototypeOf(value)!==Object.prototype)return null;
@@ -33,7 +33,7 @@ async function readBounded(request:Request):Promise<string|null>{
 // The fixture issuer is intentionally outside this boundary. No public token minting or client-selected scope.
 // A grant binds one synthetic submission, request key, interest, consent placeholder and trusted actor.
 // The caller supplies the clock as a harness dependency, not a browser field.
-export function createInquiryBoundary(lab:IntakeExperiment,grants:readonly Grant[],clock:()=>string){
+export function createInquiryBoundary(lab:IntakeExperiment,grants:readonly Grant[],clock:()=>string,reviewConsent?: (grant:Readonly<Grant>,now:string)=>boolean){
  if(grants.length>MAX_GRANTS||new Set(grants.map(g=>g.reference)).size!==grants.length||new Set(grants.map(g=>g.submission)).size!==grants.length||new Set(grants.map(g=>g.key)).size!==grants.length||!grants.every(g=>reference(g.reference,'grant')&&reference(g.submission,'submission')&&reference(g.key,'request')&&reference(g.interest,'interest')&&reference(g.consentReference,'consent')&&reference(g.actorId,'actor')&&Number.isSafeInteger(g.membershipRevision)&&g.membershipRevision>=1&&instant(g.expiresAt)))throw Error('Invalid fixture grants');
  const byReference=new Map(structuredClone([...grants]).map(g=>[g.reference,g]));
  return async(request:Request):Promise<Response>=>{
@@ -50,6 +50,7 @@ export function createInquiryBoundary(lab:IntakeExperiment,grants:readonly Grant
   const g=byReference.get(input.grantReference),now=clock();
   if(!instant(now)||!g||now>=g.expiresAt||input.submissionReference!==g.submission||input.idempotencyKey!==g.key||input.interestReference!==g.interest||input.consentReference!==g.consentReference)return response(403,'request-denied');
   try{
+   if(reviewConsent&&reviewConsent(Object.freeze({...g}),now)!==true)return response(403,'request-denied');
    // Acquisition identity, time and scope come from fixture context. No existing-lead linking via this boundary.
    lab.submit(g.actorId,g.membershipRevision,now,{version:1,key:g.key,submission:g.submission,leadId:null,expectedRevision:null,interest:g.interest,campaignId:null,source:'direct'});
    // Identical first/replay response; no lead/inquiry IDs, existence or record data returned.
