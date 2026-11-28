@@ -13,7 +13,9 @@ function createReviewLibrary(){const l=new ContentLibrary(historical as Referenc
 // The review catalogue is fixed for this page session; attempts remain separate.
 const reviewLibrary=createReviewLibrary();
 export function createEngine(){return new PracticeEngine(reviewLibrary,()=>Date.now());}
-export const reviewQuestionRefs=createEngine().discover().map(({id,version,revision})=>({id,version,revision}));
+// Static review inventory: discover once per page, not on every timer tick.
+export const reviewQuestionCatalogue=createEngine().discover();
+export const reviewQuestionRefs=reviewQuestionCatalogue.map(({id,version,revision})=>({id,version,revision}));
 const learner='simulation-learner';
 const secondIds=new Set(secondDrafts.filter(x=>x.body.kind==='question').map(x=>x.id));
 const openingIds=new Set(openingDrafts.filter(x=>x.body.kind==='question').map(x=>x.id));
@@ -37,7 +39,7 @@ export function PracticeWorkspace({initialChapterId,initialQuestionIds,onComplet
  const [subject,setSubject]=useState<Subject|'all'>('all'),[difficulty,setDifficulty]=useState<'all'|'foundation'|'application'|'challenge'>('all');
  const [attempt,setAttempt]=useState<ReturnType<PracticeEngine['start']>>(),[result,setResult]=useState<ReturnType<PracticeEngine['submit']>>();
  const [message,setMessage]=useState(''),[numbers,setNumbers]=useState<Record<string,string>>({}),[sequence,setSequence]=useState(0),[now,setNow]=useState(Date.now);
- const items=engine.discover({subject:subject==='all'?undefined:subject,difficulty:difficulty==='all'?undefined:difficulty}).filter(q=>set==='quick'?quickIds.has(q.id):set==='second'?secondIds.has(q.id):set==='chapter'?chapterQuestions.has(q.id):set==='third'?thirdIds.has(q.id):set==='fourth'?fourthIds.has(q.id):set==='fifth'?fifthIds.has(q.id):set==='sixth'?sixthIds.has(q.id):set==='seventh'?seventhIds.has(q.id):set==='eighth'?eighthIds.has(q.id):set==='ninth'?ninthIds.has(q.id):set==='tenth'?tenthIds.has(q.id):set==='custom'?customIds.has(q.id):set==='retry'?retrySet.has(q.id):openingIds.has(q.id));
+ const items=reviewQuestionCatalogue.filter(q=>(subject==='all'||q.subject===subject)&&(difficulty==='all'||q.difficulty===difficulty)).filter(q=>set==='quick'?quickIds.has(q.id):set==='second'?secondIds.has(q.id):set==='chapter'?chapterQuestions.has(q.id):set==='third'?thirdIds.has(q.id):set==='fourth'?fourthIds.has(q.id):set==='fifth'?fifthIds.has(q.id):set==='sixth'?sixthIds.has(q.id):set==='seventh'?seventhIds.has(q.id):set==='eighth'?eighthIds.has(q.id):set==='ninth'?ninthIds.has(q.id):set==='tenth'?tenthIds.has(q.id):set==='custom'?customIds.has(q.id):set==='retry'?retrySet.has(q.id):openingIds.has(q.id));
  useEffect(()=>{if(!attempt||result||attempt.status!=='active')return;const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t);},[attempt?.id,result,attempt?.status]);
  function action(f:()=>void){try{f();setMessage('');}catch(e){setMessage(e instanceof Error?e.message:'Action rejected');}}
  function start(){action(()=>{if(otherAssessmentActive||attempt&&!result)throw Error('Finish the active assessment first');const n=sequence+1,id='practice-'+n;engine.createBlueprint({id,title:'Illustrative PCM practice',mode:'practice-simulation',durationSeconds:set==='quick'?300:items.length*150,sections:subjects.flatMap(s=>{const refs=items.filter(q=>q.subject===s).map(({id,version,revision})=>({id,version,revision}));return refs.length?[{id:'section-'+s,subject:s,items:refs,rule:{correct:4,incorrect:-1,blank:0}}]:[];})});setAttempt(engine.start(id,'attempt-'+n,learner));setSequence(n);setNumbers({});setResult(undefined);setNow(Date.now());onActiveChange?.(true);});}

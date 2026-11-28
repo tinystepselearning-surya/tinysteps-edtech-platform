@@ -63,6 +63,9 @@ export class ContentLibrary{
   else throw new Error('Unknown transition');
   x.revision++;return this.#write(x,action,a);
  }
+ // Read only the requested current revision, or the current catalogue, without copying history or audit events.
+ latestRevision(id:string){const row=this.#latest(id);return row?copy(row):undefined;}
+ latestRevisions(){return copy([...this.#items.values()].map(v=>v.at(-1)!));}
  snapshot(){return copy({latest:[...this.#items.values()].map(v=>v.at(-1)!),history:[...this.#items.values()].flat(),events:this.#events});}
  readiness(id:string){const x=this.#latest(id);require(x,'Unknown content');return {id,version:x.version,reviewStatus:x.status,cycleVerified:false,publicationReady:false,reason:'Current syllabus reconciliation and authenticated faculty review pending'};}
  // No publication API and no student-facing answer projection.

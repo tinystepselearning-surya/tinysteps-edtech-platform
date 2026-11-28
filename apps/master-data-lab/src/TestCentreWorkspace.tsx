@@ -1,6 +1,6 @@
 import {AssessmentDiagnostics} from './AssessmentDiagnostics';
 import {useEffect,useState} from 'react';
-import {createEngine} from './PracticeWorkspace';
+import {createEngine,reviewQuestionCatalogue} from './PracticeWorkspace';
 import {draftResources} from './resource-data';
 import {selectTestItems,navigationState,testAccuracy,testSubjects,type TestMode} from '../../../packages/academy/assessment/test-centre';
 import {planPartSyllabus,planConceptAssessment,difficulties,type Mix} from '../../../packages/academy/assessment/blueprint';
@@ -19,7 +19,7 @@ export function TestCentreWorkspace({onComplete,completedQuestionIds=[],onPracti
  const conceptOptions=chapterResource.conceptIds.map((id,i)=>({id,title:chapterResource.conceptTitles[i]})).filter(c=>chapterResource.questions.some(q=>q.conceptIds.includes(c.id)));
  const activeConcept=conceptOptions.some(c=>c.id===concept)?concept:conceptOptions[0]?.id;
  const allowed=mode==='part-syllabus'?draftResources.filter(c=>unitIds.includes(c.unitId)).flatMap(c=>c.questions.map(q=>q.id)):chapterResource.questions.map(q=>q.id);
- const pool=engine.discover(),excluded=avoidPrevious?[...new Set([...completedQuestionIds,...(result?.items.map(q=>q.id)||[])])]:[];
+ const pool=reviewQuestionCatalogue,excluded=avoidPrevious?[...new Set([...completedQuestionIds,...(result?.items.map(q=>q.id)||[])])]:[];
  const plan=mode==='part-syllabus'?planPartSyllabus(pool,allowed,limit,mix,excluded):mode==='concept'&&activeConcept?planConceptAssessment(pool,allowed,chapterResource.subject,activeConcept,limit,mix,excluded):undefined;
  const selected=plan?plan.items:mode==='concept'?[]:selectTestItems(pool.filter(q=>!excluded.includes(q.id)),allowed,mode,limit);
  const questions=attempt?.sections.flatMap(s=>s.items)||[],q=questions[current],nav=navigationState(questions.map(x=>x.id),attempt?.answers||{},visited,marked);

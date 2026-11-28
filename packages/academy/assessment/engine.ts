@@ -23,8 +23,8 @@ export class PracticeEngine{
  #library:ContentLibrary;#clock:()=>number;#blueprints=new Map<string,Blueprint>();#attempts=new Map<string,Attempt>();
  constructor(library:ContentLibrary,clock:()=>number){this.#library=library;this.#clock=clock;}
  #now(){const n=this.#clock();require(int(n,0,Number.MAX_SAFE_INTEGER-86400000),'Invalid clock');return n;}
- #current(ref:Ref){const r=this.#library.snapshot().latest.find(x=>x.id===ref.id);require(r&&asItem(r)&&r.version===ref.version&&r.revision===ref.revision,'Question approval or version no longer current');return r;}
- discover(filter:{subject?:Subject;conceptId?:string;difficulty?:Question['difficulty'];type?:Question['answer']['type']}={}){return this.#library.snapshot().latest.filter(asItem).filter(r=>(!filter.subject||r.subject===filter.subject)&&(!filter.conceptId||r.conceptIds.includes(filter.conceptId))&&(!filter.difficulty||r.body.difficulty===filter.difficulty)&&(!filter.type||r.body.answer.type===filter.type)).map(metadata);}
+ #current(ref:Ref){const r=this.#library.latestRevision(ref.id);require(r&&asItem(r)&&r.version===ref.version&&r.revision===ref.revision,'Question approval or version no longer current');return r;}
+ discover(filter:{subject?:Subject;conceptId?:string;difficulty?:Question['difficulty'];type?:Question['answer']['type']}={}){return this.#library.latestRevisions().filter(asItem).filter(r=>(!filter.subject||r.subject===filter.subject)&&(!filter.conceptId||r.conceptIds.includes(filter.conceptId))&&(!filter.difficulty||r.body.difficulty===filter.difficulty)&&(!filter.type||r.body.answer.type===filter.type)).map(metadata);}
  createBlueprint(value:unknown){
   const x=object(value,['id','title','mode','durationSeconds','sections']);require(validId(x.id)&&typeof x.title==='string'&&x.title.trim()===x.title&&x.title.length>0&&x.title.length<=160&&x.mode==='practice-simulation'&&int(x.durationSeconds,1,86400)&&Array.isArray(x.sections)&&x.sections.length>0&&x.sections.length<=20,'Invalid simulation blueprint');
   require(!this.#blueprints.has(x.id),'Duplicate blueprint');const seen=new Set<string>(),sectionIds=new Set<string>();
