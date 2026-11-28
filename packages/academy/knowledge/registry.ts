@@ -31,3 +31,7 @@ export function coverage(input:Reference){const r=validateReference(input);retur
 
 // Reconciliation is intentionally pending until the exact current PDF is obtained.
 export function reconciliationQueue(input:Reference){const r=validateReference(input);return r.units.map(u=>({historicalUnitId:u.id,subject:u.subject,sourcePages:u.pages.slice(),targetCycle:2027 as const,comparison:'not-compared' as const,facultyReview:'pending' as const}));}
+
+// Deterministic prerequisite-first review order; not a mandated teaching timetable.
+export function conceptReviewOrder(input:Reference):Concept[]{const r=validateReference(input);const byId=new Map(r.concepts.map(c=>[c.id,c]));const done=new Set<string>();const ordered:Concept[]=[];function visit(id:string){if(done.has(id))return;const c=byId.get(id)!;for(const p of [...c.prerequisites].sort())visit(p);done.add(id);ordered.push(c);}for(const id of [...byId.keys()].sort())visit(id);return structuredClone(ordered);}
+export function unitReviewQueue(input:Reference){const r=validateReference(input);return r.units.map(u=>({unitId:u.id,subject:u.subject,pages:u.pages.slice(),conceptIds:r.mappings.filter(m=>m.unitId===u.id).map(m=>m.conceptId).sort(),clauseCoverage:'not-verified' as const,currentCycleComparison:'not-compared' as const,facultyReview:'pending' as const,publicationReady:false as const}));}

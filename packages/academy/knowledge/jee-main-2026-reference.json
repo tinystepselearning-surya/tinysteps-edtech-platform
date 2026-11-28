@@ -893,6 +893,1559 @@
         "chem-particle-model"
       ],
       "objective": "Balance an equation without changing the chemical formula of any species."
+    },
+    {
+      "id": "math-complex-plane",
+      "subject": "mathematics",
+      "title": "Complex plane",
+      "prerequisites": [],
+      "objective": "Convert between a complex number and its coordinates; determine modulus and argument."
+    },
+    {
+      "id": "math-complex-arithmetic",
+      "subject": "mathematics",
+      "title": "Complex arithmetic",
+      "prerequisites": [
+        "math-complex-plane"
+      ],
+      "objective": "Perform operations on complex numbers and interpret conjugation."
+    },
+    {
+      "id": "math-quadratic-roots",
+      "subject": "mathematics",
+      "title": "Quadratic roots",
+      "prerequisites": [
+        "math-complex-arithmetic"
+      ],
+      "objective": "Solve a quadratic over the real or complex numbers and relate its roots to coefficients."
+    },
+    {
+      "id": "math-matrix-operations",
+      "subject": "mathematics",
+      "title": "Matrix operations",
+      "prerequisites": [],
+      "objective": "Determine compatible matrix dimensions and calculate products."
+    },
+    {
+      "id": "math-determinant",
+      "subject": "mathematics",
+      "title": "Determinants",
+      "prerequisites": [
+        "math-matrix-operations"
+      ],
+      "objective": "Evaluate a second- or third-order determinant and use it to find triangle area."
+    },
+    {
+      "id": "math-linear-systems",
+      "subject": "mathematics",
+      "title": "Linear systems",
+      "prerequisites": [
+        "math-determinant"
+      ],
+      "objective": "Use determinant and inverse methods to solve a consistent small linear system."
+    },
+    {
+      "id": "math-counting-rule",
+      "subject": "mathematics",
+      "title": "Counting strategies",
+      "prerequisites": [],
+      "objective": "Choose multiplication or addition for a multistage counting problem."
+    },
+    {
+      "id": "math-permutations",
+      "subject": "mathematics",
+      "title": "Ordered selections",
+      "prerequisites": [
+        "math-counting-rule"
+      ],
+      "objective": "Count arrangements under stated restrictions."
+    },
+    {
+      "id": "math-combinations",
+      "subject": "mathematics",
+      "title": "Unordered selections",
+      "prerequisites": [
+        "math-counting-rule"
+      ],
+      "objective": "Distinguish selections from arrangements and calculate their number."
+    },
+    {
+      "id": "math-binomial-terms",
+      "subject": "mathematics",
+      "title": "Binomial terms",
+      "prerequisites": [
+        "math-combinations"
+      ],
+      "objective": "Calculate a specified coefficient or middle term of a finite binomial expansion."
+    },
+    {
+      "id": "math-binomial-applications",
+      "subject": "mathematics",
+      "title": "Binomial applications",
+      "prerequisites": [
+        "math-binomial-terms"
+      ],
+      "objective": "Use a finite expansion to evaluate a simple algebraic expression."
+    },
+    {
+      "id": "math-arithmetic-sequences",
+      "subject": "mathematics",
+      "title": "Arithmetic progressions",
+      "prerequisites": [],
+      "objective": "Determine an arithmetic progression from given terms and compute a finite sum."
+    },
+    {
+      "id": "math-geometric-sequences",
+      "subject": "mathematics",
+      "title": "Geometric progressions",
+      "prerequisites": [],
+      "objective": "Determine the common ratio and finite sum of a geometric progression."
+    },
+    {
+      "id": "math-sequence-means",
+      "subject": "mathematics",
+      "title": "Inserted means",
+      "prerequisites": [
+        "math-arithmetic-sequences",
+        "math-geometric-sequences"
+      ],
+      "objective": "Insert arithmetic or geometric means and compare positive arithmetic and geometric means."
+    },
+    {
+      "id": "math-function-graphs",
+      "subject": "mathematics",
+      "title": "Function graphs",
+      "prerequisites": [
+        "math-functions"
+      ],
+      "objective": "Identify domains and interpret polynomial, rational, exponential and logarithmic graphs."
+    },
+    {
+      "id": "math-limits",
+      "subject": "mathematics",
+      "title": "Limits",
+      "prerequisites": [
+        "math-function-graphs"
+      ],
+      "objective": "Evaluate a limit by selecting a suitable algebraic or standard-limit method."
+    },
+    {
+      "id": "math-continuity",
+      "subject": "mathematics",
+      "title": "Continuity",
+      "prerequisites": [
+        "math-limits"
+      ],
+      "objective": "Determine continuity of a piecewise function at a boundary."
+    },
+    {
+      "id": "math-derivative-rules",
+      "subject": "mathematics",
+      "title": "Differentiation rules",
+      "prerequisites": [
+        "math-limits",
+        "math-function-composition"
+      ],
+      "objective": "Differentiate a composite or implicit expression using the appropriate rules."
+    },
+    {
+      "id": "math-derivative-applications",
+      "subject": "mathematics",
+      "title": "Derivative applications",
+      "prerequisites": [
+        "math-derivative-rules"
+      ],
+      "objective": "Use first and second derivatives to reason about rates, monotonicity and extrema."
+    },
+    {
+      "id": "math-antiderivatives",
+      "subject": "mathematics",
+      "title": "Antiderivatives",
+      "prerequisites": [
+        "math-derivative-rules"
+      ],
+      "objective": "Recognize a basic antiderivative and check it by differentiation."
+    },
+    {
+      "id": "math-integration-methods",
+      "subject": "mathematics",
+      "title": "Integration methods",
+      "prerequisites": [
+        "math-antiderivatives"
+      ],
+      "objective": "Choose substitution, parts, identities or partial fractions for a suitable integral."
+    },
+    {
+      "id": "math-definite-integrals",
+      "subject": "mathematics",
+      "title": "Definite integration",
+      "prerequisites": [
+        "math-antiderivatives"
+      ],
+      "objective": "Evaluate a definite integral using antiderivatives and symmetry."
+    },
+    {
+      "id": "math-curve-area",
+      "subject": "mathematics",
+      "title": "Area between curves",
+      "prerequisites": [
+        "math-definite-integrals"
+      ],
+      "objective": "Find intersection bounds and integrate the nonnegative vertical separation."
+    },
+    {
+      "id": "math-ode-classification",
+      "subject": "mathematics",
+      "title": "ODE classification",
+      "prerequisites": [],
+      "objective": "Identify order and degree when degree is defined."
+    },
+    {
+      "id": "math-separable-ode",
+      "subject": "mathematics",
+      "title": "Separable equations",
+      "prerequisites": [
+        "math-antiderivatives",
+        "math-ode-classification"
+      ],
+      "objective": "Separate variables and determine the solution satisfying an initial condition."
+    },
+    {
+      "id": "math-linear-ode",
+      "subject": "mathematics",
+      "title": "First-order equations",
+      "prerequisites": [
+        "math-separable-ode"
+      ],
+      "objective": "Choose an integrating factor for a linear equation or an appropriate substitution for a homogeneous equation."
+    },
+    {
+      "id": "math-plane-distance",
+      "subject": "mathematics",
+      "title": "Plane coordinates",
+      "prerequisites": [],
+      "objective": "Find the distance and internal division point of a line segment."
+    },
+    {
+      "id": "math-straight-lines",
+      "subject": "mathematics",
+      "title": "Line geometry",
+      "prerequisites": [
+        "math-plane-distance"
+      ],
+      "objective": "Convert line equations and calculate intersections, angles and point-to-line distance."
+    },
+    {
+      "id": "math-triangle-centres",
+      "subject": "mathematics",
+      "title": "Triangle centres",
+      "prerequisites": [
+        "math-straight-lines"
+      ],
+      "objective": "Determine a triangle centre from coordinate conditions."
+    },
+    {
+      "id": "math-circle-geometry",
+      "subject": "mathematics",
+      "title": "Circle geometry",
+      "prerequisites": [
+        "math-quadratic-roots",
+        "math-straight-lines"
+      ],
+      "objective": "Recover a circle's centre and radius and solve a line-circle intersection."
+    },
+    {
+      "id": "math-conic-forms",
+      "subject": "mathematics",
+      "title": "Conic equations",
+      "prerequisites": [
+        "math-circle-geometry"
+      ],
+      "objective": "Recognize a standard parabola, ellipse or hyperbola from its equation."
+    },
+    {
+      "id": "math-space-coordinates",
+      "subject": "mathematics",
+      "title": "Space coordinates",
+      "prerequisites": [
+        "math-plane-distance"
+      ],
+      "objective": "Calculate distance and a division point in three dimensions."
+    },
+    {
+      "id": "math-space-lines",
+      "subject": "mathematics",
+      "title": "Spatial lines",
+      "prerequisites": [
+        "math-vector-components",
+        "math-space-coordinates"
+      ],
+      "objective": "Use direction ratios to obtain a line equation and angle between lines."
+    },
+    {
+      "id": "math-skew-distance",
+      "subject": "mathematics",
+      "title": "Skew lines",
+      "prerequisites": [
+        "math-space-lines",
+        "math-cross-product"
+      ],
+      "objective": "Determine whether lines are skew and calculate their shortest separation."
+    },
+    {
+      "id": "math-vector-components",
+      "subject": "mathematics",
+      "title": "Vector components",
+      "prerequisites": [],
+      "objective": "Resolve and add vectors in two or three dimensions."
+    },
+    {
+      "id": "math-dot-product",
+      "subject": "mathematics",
+      "title": "Scalar product",
+      "prerequisites": [
+        "math-vector-components"
+      ],
+      "objective": "Compute a dot product and relate it to the angle between vectors."
+    },
+    {
+      "id": "math-cross-product",
+      "subject": "mathematics",
+      "title": "Vector product",
+      "prerequisites": [
+        "math-vector-components"
+      ],
+      "objective": "Calculate a cross product and interpret its direction and magnitude."
+    },
+    {
+      "id": "math-data-centre",
+      "subject": "mathematics",
+      "title": "Data summaries",
+      "prerequisites": [],
+      "objective": "Select and compute a suitable measure of centre for grouped or ungrouped data."
+    },
+    {
+      "id": "math-data-dispersion",
+      "subject": "mathematics",
+      "title": "Data spread",
+      "prerequisites": [
+        "math-data-centre"
+      ],
+      "objective": "Compare distributions using variance, standard deviation or mean deviation."
+    },
+    {
+      "id": "math-probability-events",
+      "subject": "mathematics",
+      "title": "Event probabilities",
+      "prerequisites": [
+        "math-set-operations"
+      ],
+      "objective": "Calculate probabilities of combined events without double-counting."
+    },
+    {
+      "id": "math-conditional-probability",
+      "subject": "mathematics",
+      "title": "Conditional probability",
+      "prerequisites": [
+        "math-probability-events"
+      ],
+      "objective": "Use conditional probabilities to update a probability with new evidence."
+    },
+    {
+      "id": "math-random-variable",
+      "subject": "mathematics",
+      "title": "Random variables",
+      "prerequisites": [
+        "math-probability-events"
+      ],
+      "objective": "Check that a discrete probability distribution is valid."
+    },
+    {
+      "id": "math-trig-functions",
+      "subject": "mathematics",
+      "title": "Trigonometric functions",
+      "prerequisites": [],
+      "objective": "Use periodicity and signs to determine values of trigonometric functions."
+    },
+    {
+      "id": "math-trig-identities",
+      "subject": "mathematics",
+      "title": "Trigonometric identities",
+      "prerequisites": [
+        "math-trig-functions"
+      ],
+      "objective": "Transform an expression using identities while respecting its domain."
+    },
+    {
+      "id": "math-inverse-trig",
+      "subject": "mathematics",
+      "title": "Inverse trigonometry",
+      "prerequisites": [
+        "math-trig-functions",
+        "math-functions"
+      ],
+      "objective": "Evaluate an inverse trigonometric function using its principal range."
+    },
+    {
+      "id": "physics-motion-reference",
+      "subject": "physics",
+      "title": "Reference frames",
+      "prerequisites": [],
+      "objective": "Distinguish distance from displacement and specify a reference frame."
+    },
+    {
+      "id": "physics-motion-graphs",
+      "subject": "physics",
+      "title": "Motion graphs",
+      "prerequisites": [
+        "physics-motion-reference"
+      ],
+      "objective": "Infer velocity and displacement from position-time and velocity-time graphs."
+    },
+    {
+      "id": "physics-constant-acceleration",
+      "subject": "physics",
+      "title": "Constant acceleration",
+      "prerequisites": [
+        "physics-motion-graphs"
+      ],
+      "objective": "Solve one-dimensional motion with constant acceleration."
+    },
+    {
+      "id": "physics-projectile",
+      "subject": "physics",
+      "title": "Projectile motion",
+      "prerequisites": [
+        "physics-constant-acceleration",
+        "math-vector-components"
+      ],
+      "objective": "Resolve a projectile's motion into horizontal and vertical components."
+    },
+    {
+      "id": "physics-relative-circular-motion",
+      "subject": "physics",
+      "title": "Relative and circular motion",
+      "prerequisites": [
+        "physics-motion-reference",
+        "math-vector-components"
+      ],
+      "objective": "Calculate relative velocity and distinguish changing velocity from constant speed in circular motion."
+    },
+    {
+      "id": "physics-force-diagrams",
+      "subject": "physics",
+      "title": "Force diagrams",
+      "prerequisites": [
+        "physics-motion-reference"
+      ],
+      "objective": "Identify interactions and draw forces acting on an isolated body."
+    },
+    {
+      "id": "physics-newton-dynamics",
+      "subject": "physics",
+      "title": "Newtonian dynamics",
+      "prerequisites": [
+        "physics-force-diagrams",
+        "physics-constant-acceleration"
+      ],
+      "objective": "Determine acceleration from the resultant external force."
+    },
+    {
+      "id": "physics-momentum-impulse",
+      "subject": "physics",
+      "title": "Impulse and momentum",
+      "prerequisites": [
+        "physics-newton-dynamics"
+      ],
+      "objective": "Apply impulse or conservation of momentum to an isolated system."
+    },
+    {
+      "id": "physics-friction",
+      "subject": "physics",
+      "title": "Friction",
+      "prerequisites": [
+        "physics-force-diagrams"
+      ],
+      "objective": "Determine the direction and permissible magnitude of static or kinetic friction."
+    },
+    {
+      "id": "physics-centripetal-dynamics",
+      "subject": "physics",
+      "title": "Circular dynamics",
+      "prerequisites": [
+        "physics-newton-dynamics",
+        "physics-relative-circular-motion"
+      ],
+      "objective": "Identify the net radial force on a vehicle on a level or banked road."
+    },
+    {
+      "id": "physics-work-power",
+      "subject": "physics",
+      "title": "Work and power",
+      "prerequisites": [
+        "math-dot-product",
+        "physics-force-diagrams"
+      ],
+      "objective": "Compute work from a force-displacement relation and calculate power."
+    },
+    {
+      "id": "physics-energy-balance",
+      "subject": "physics",
+      "title": "Energy balance",
+      "prerequisites": [
+        "physics-work-power"
+      ],
+      "objective": "Apply the work-energy theorem and distinguish conservative from dissipative forces."
+    },
+    {
+      "id": "physics-spring-vertical-energy",
+      "subject": "physics",
+      "title": "Spring and circular energy",
+      "prerequisites": [
+        "physics-energy-balance",
+        "physics-centripetal-dynamics"
+      ],
+      "objective": "Use mechanical energy and force constraints in spring or vertical-circle problems."
+    },
+    {
+      "id": "physics-collisions",
+      "subject": "physics",
+      "title": "Collisions",
+      "prerequisites": [
+        "physics-momentum-impulse",
+        "physics-energy-balance"
+      ],
+      "objective": "Compare momentum and kinetic energy before and after a collision."
+    },
+    {
+      "id": "physics-centre-mass",
+      "subject": "physics",
+      "title": "Centre of mass",
+      "prerequisites": [],
+      "objective": "Determine a system's mass-weighted position."
+    },
+    {
+      "id": "physics-torque",
+      "subject": "physics",
+      "title": "Torque",
+      "prerequisites": [
+        "math-cross-product",
+        "physics-force-diagrams"
+      ],
+      "objective": "Calculate the moment of a force and determine rotational equilibrium."
+    },
+    {
+      "id": "physics-rotational-inertia",
+      "subject": "physics",
+      "title": "Rotational inertia",
+      "prerequisites": [
+        "physics-centre-mass"
+      ],
+      "objective": "Relate mass distribution, axis choice and resistance to angular acceleration."
+    },
+    {
+      "id": "physics-angular-motion",
+      "subject": "physics",
+      "title": "Angular motion",
+      "prerequisites": [
+        "physics-torque",
+        "physics-rotational-inertia"
+      ],
+      "objective": "Apply angular momentum conservation or rotational equations to a rigid body."
+    },
+    {
+      "id": "physics-gravity-field",
+      "subject": "physics",
+      "title": "Gravitational field",
+      "prerequisites": [
+        "physics-newton-dynamics"
+      ],
+      "objective": "Calculate gravitational acceleration and its change with position."
+    },
+    {
+      "id": "physics-gravity-potential",
+      "subject": "physics",
+      "title": "Gravitational energy",
+      "prerequisites": [
+        "physics-gravity-field",
+        "physics-energy-balance"
+      ],
+      "objective": "Relate potential energy change to escape speed."
+    },
+    {
+      "id": "physics-orbits",
+      "subject": "physics",
+      "title": "Orbital motion",
+      "prerequisites": [
+        "physics-gravity-field",
+        "physics-centripetal-dynamics"
+      ],
+      "objective": "Calculate circular orbital speed and period and interpret Kepler's laws."
+    },
+    {
+      "id": "physics-elasticity",
+      "subject": "physics",
+      "title": "Elastic response",
+      "prerequisites": [],
+      "objective": "Relate deformation to stress and select an appropriate elastic modulus."
+    },
+    {
+      "id": "physics-fluid-pressure",
+      "subject": "physics",
+      "title": "Fluid pressure",
+      "prerequisites": [],
+      "objective": "Calculate hydrostatic pressure and explain pressure transmission."
+    },
+    {
+      "id": "physics-fluid-flow",
+      "subject": "physics",
+      "title": "Fluid motion",
+      "prerequisites": [
+        "physics-fluid-pressure"
+      ],
+      "objective": "Compare pressure and speed in ideal flow and interpret viscous terminal motion."
+    },
+    {
+      "id": "physics-surface-tension",
+      "subject": "physics",
+      "title": "Surface effects",
+      "prerequisites": [
+        "physics-fluid-pressure"
+      ],
+      "objective": "Relate curvature or capillary rise to surface tension."
+    },
+    {
+      "id": "physics-thermal-transfer",
+      "subject": "physics",
+      "title": "Thermal properties",
+      "prerequisites": [],
+      "objective": "Use heat capacity, phase change or expansion data and distinguish heat-transfer modes."
+    },
+    {
+      "id": "physics-thermal-equilibrium",
+      "subject": "physics",
+      "title": "Thermal equilibrium",
+      "prerequisites": [],
+      "objective": "Explain how temperature determines thermal equilibrium."
+    },
+    {
+      "id": "physics-first-law",
+      "subject": "physics",
+      "title": "Energy accounting",
+      "prerequisites": [
+        "physics-thermal-equilibrium"
+      ],
+      "objective": "Apply a clearly stated heat-work sign convention to the first law."
+    },
+    {
+      "id": "physics-thermo-processes",
+      "subject": "physics",
+      "title": "Thermal processes",
+      "prerequisites": [
+        "physics-first-law"
+      ],
+      "objective": "Compare isothermal and adiabatic changes and identify irreversible processes."
+    },
+    {
+      "id": "physics-ideal-gas",
+      "subject": "physics",
+      "title": "Ideal gas model",
+      "prerequisites": [],
+      "objective": "Relate pressure, volume, temperature and amount of gas."
+    },
+    {
+      "id": "physics-molecular-motion",
+      "subject": "physics",
+      "title": "Molecular motion",
+      "prerequisites": [
+        "physics-ideal-gas"
+      ],
+      "objective": "Connect molecular kinetic energy and RMS speed to absolute temperature."
+    },
+    {
+      "id": "physics-equipartition",
+      "subject": "physics",
+      "title": "Degrees of freedom",
+      "prerequisites": [
+        "physics-molecular-motion"
+      ],
+      "objective": "Estimate molar heat capacity from the degrees of freedom in an ideal model."
+    },
+    {
+      "id": "physics-shm",
+      "subject": "physics",
+      "title": "Harmonic motion",
+      "prerequisites": [
+        "physics-newton-dynamics",
+        "math-trig-functions"
+      ],
+      "objective": "Relate restoring acceleration to displacement and calculate period."
+    },
+    {
+      "id": "physics-shm-energy",
+      "subject": "physics",
+      "title": "Oscillator energy",
+      "prerequisites": [
+        "physics-shm",
+        "physics-energy-balance"
+      ],
+      "objective": "Track kinetic and potential energy over a spring oscillation."
+    },
+    {
+      "id": "physics-traveling-waves",
+      "subject": "physics",
+      "title": "Travelling waves",
+      "prerequisites": [],
+      "objective": "Interpret phase, wavelength, frequency and propagation speed."
+    },
+    {
+      "id": "physics-standing-waves",
+      "subject": "physics",
+      "title": "Standing waves",
+      "prerequisites": [
+        "physics-traveling-waves"
+      ],
+      "objective": "Apply boundary conditions to strings and pipes and distinguish beats from harmonics."
+    },
+    {
+      "id": "physics-electric-force",
+      "subject": "physics",
+      "title": "Electric interactions",
+      "prerequisites": [
+        "math-vector-components"
+      ],
+      "objective": "Calculate the resultant electrostatic force using superposition."
+    },
+    {
+      "id": "physics-electric-field",
+      "subject": "physics",
+      "title": "Field and flux",
+      "prerequisites": [
+        "physics-electric-force"
+      ],
+      "objective": "Calculate fields from point charges or symmetric distributions using flux."
+    },
+    {
+      "id": "physics-electric-potential",
+      "subject": "physics",
+      "title": "Potential energy",
+      "prerequisites": [
+        "physics-electric-field",
+        "physics-energy-balance"
+      ],
+      "objective": "Relate potential difference to the work required to move a charge."
+    },
+    {
+      "id": "physics-capacitance",
+      "subject": "physics",
+      "title": "Capacitors",
+      "prerequisites": [
+        "physics-electric-potential"
+      ],
+      "objective": "Calculate equivalent capacitance, stored energy and the effect of a dielectric."
+    },
+    {
+      "id": "physics-current-resistance",
+      "subject": "physics",
+      "title": "Current and resistance",
+      "prerequisites": [],
+      "objective": "Relate current to carrier motion and interpret current-voltage data."
+    },
+    {
+      "id": "physics-dc-networks",
+      "subject": "physics",
+      "title": "DC networks",
+      "prerequisites": [
+        "physics-current-resistance"
+      ],
+      "objective": "Apply junction and loop laws to resistor and cell networks."
+    },
+    {
+      "id": "physics-electrical-power",
+      "subject": "physics",
+      "title": "Electrical power",
+      "prerequisites": [
+        "physics-dc-networks"
+      ],
+      "objective": "Calculate energy dissipation and terminal voltage in a circuit."
+    },
+    {
+      "id": "physics-magnetic-fields",
+      "subject": "physics",
+      "title": "Magnetic fields",
+      "prerequisites": [
+        "physics-current-resistance"
+      ],
+      "objective": "Calculate magnetic field for a simple current geometry using an appropriate law."
+    },
+    {
+      "id": "physics-magnetic-force",
+      "subject": "physics",
+      "title": "Magnetic force",
+      "prerequisites": [
+        "physics-magnetic-fields",
+        "math-cross-product"
+      ],
+      "objective": "Determine the force on a moving charge or current and the torque on a loop."
+    },
+    {
+      "id": "physics-magnetic-materials",
+      "subject": "physics",
+      "title": "Magnetic response",
+      "prerequisites": [
+        "physics-magnetic-fields"
+      ],
+      "objective": "Compare magnetic material responses and explain the role of temperature."
+    },
+    {
+      "id": "physics-meter-conversion",
+      "subject": "physics",
+      "title": "Galvanometer applications",
+      "prerequisites": [
+        "physics-magnetic-force",
+        "physics-dc-networks"
+      ],
+      "objective": "Determine a shunt or series resistance for meter conversion."
+    },
+    {
+      "id": "physics-induction",
+      "subject": "physics",
+      "title": "Electromagnetic induction",
+      "prerequisites": [
+        "physics-magnetic-fields"
+      ],
+      "objective": "Predict induced emf and its direction from changing flux."
+    },
+    {
+      "id": "physics-ac-circuit",
+      "subject": "physics",
+      "title": "AC circuits",
+      "prerequisites": [
+        "physics-induction"
+      ],
+      "objective": "Calculate impedance, RMS quantities, resonance and average power."
+    },
+    {
+      "id": "physics-transformer",
+      "subject": "physics",
+      "title": "Transformers",
+      "prerequisites": [
+        "physics-induction"
+      ],
+      "objective": "Relate ideal transformer turns ratio to voltage and current."
+    },
+    {
+      "id": "physics-em-spectrum",
+      "subject": "physics",
+      "title": "Electromagnetic spectrum",
+      "prerequisites": [],
+      "objective": "Order electromagnetic bands and match them to representative applications."
+    },
+    {
+      "id": "physics-em-propagation",
+      "subject": "physics",
+      "title": "Electromagnetic propagation",
+      "prerequisites": [
+        "physics-em-spectrum",
+        "physics-induction"
+      ],
+      "objective": "Explain the transverse field geometry and the role of displacement current."
+    },
+    {
+      "id": "physics-ray-optics",
+      "subject": "physics",
+      "title": "Ray optics",
+      "prerequisites": [],
+      "objective": "Apply reflection and refraction with consistent sign conventions."
+    },
+    {
+      "id": "physics-optical-instruments",
+      "subject": "physics",
+      "title": "Optical instruments",
+      "prerequisites": [
+        "physics-ray-optics"
+      ],
+      "objective": "Calculate image properties or magnification for a simple optical system."
+    },
+    {
+      "id": "physics-wave-optics",
+      "subject": "physics",
+      "title": "Wave optics",
+      "prerequisites": [
+        "physics-traveling-waves"
+      ],
+      "objective": "Predict interference spacing and central diffraction width."
+    },
+    {
+      "id": "physics-polarization",
+      "subject": "physics",
+      "title": "Polarization",
+      "prerequisites": [
+        "physics-wave-optics"
+      ],
+      "objective": "Distinguish polarization from interference and apply Brewster's condition."
+    },
+    {
+      "id": "physics-photoelectric",
+      "subject": "physics",
+      "title": "Photoelectric effect",
+      "prerequisites": [],
+      "objective": "Relate photon energy, threshold frequency and stopping potential."
+    },
+    {
+      "id": "physics-matter-waves",
+      "subject": "physics",
+      "title": "Matter waves",
+      "prerequisites": [
+        "physics-momentum-impulse"
+      ],
+      "objective": "Calculate the de Broglie wavelength of a particle from its momentum."
+    },
+    {
+      "id": "physics-atomic-model",
+      "subject": "physics",
+      "title": "Atomic spectra",
+      "prerequisites": [
+        "physics-photoelectric"
+      ],
+      "objective": "Relate a hydrogen transition to photon energy and interpret scattering evidence."
+    },
+    {
+      "id": "physics-nuclear-binding",
+      "subject": "physics",
+      "title": "Nuclear binding",
+      "prerequisites": [],
+      "objective": "Calculate binding energy from a mass defect and compare fission and fusion energetics."
+    },
+    {
+      "id": "physics-semiconductor-diode",
+      "subject": "physics",
+      "title": "Semiconductor diode",
+      "prerequisites": [],
+      "objective": "Interpret forward and reverse current-voltage characteristics and rectification."
+    },
+    {
+      "id": "physics-semiconductor-devices",
+      "subject": "physics",
+      "title": "Electronic devices",
+      "prerequisites": [
+        "physics-semiconductor-diode"
+      ],
+      "objective": "Distinguish the functions of LED, photodiode, solar cell and voltage regulator."
+    },
+    {
+      "id": "physics-logic-gates",
+      "subject": "physics",
+      "title": "Logic gates",
+      "prerequisites": [],
+      "objective": "Determine outputs of elementary logic gates from a truth table."
+    },
+    {
+      "id": "physics-experiment-dimensions",
+      "subject": "physics",
+      "title": "Instrument readings",
+      "prerequisites": [
+        "physics-least-count"
+      ],
+      "objective": "Read calipers and screw gauge observations with zero correction."
+    },
+    {
+      "id": "physics-experiment-mechanics",
+      "subject": "physics",
+      "title": "Mechanics experiments",
+      "prerequisites": [
+        "physics-shm-energy",
+        "physics-torque",
+        "physics-elasticity"
+      ],
+      "objective": "Interpret data for oscillatory energy loss, moments and elastic response."
+    },
+    {
+      "id": "physics-experiment-fluids",
+      "subject": "physics",
+      "title": "Fluid experiments",
+      "prerequisites": [
+        "physics-surface-tension",
+        "physics-fluid-flow"
+      ],
+      "objective": "Interpret supplied capillary-rise and terminal-speed measurements."
+    },
+    {
+      "id": "physics-experiment-thermal-sound",
+      "subject": "physics",
+      "title": "Thermal and sound experiments",
+      "prerequisites": [
+        "physics-thermal-transfer",
+        "physics-standing-waves"
+      ],
+      "objective": "Infer specific heat or sound speed from provided observations."
+    },
+    {
+      "id": "physics-experiment-electric",
+      "subject": "physics",
+      "title": "Circuit experiments",
+      "prerequisites": [
+        "physics-dc-networks",
+        "physics-meter-conversion"
+      ],
+      "objective": "Interpret bridge, resistance and galvanometer measurement data."
+    },
+    {
+      "id": "physics-experiment-optics",
+      "subject": "physics",
+      "title": "Optics experiments",
+      "prerequisites": [
+        "physics-ray-optics"
+      ],
+      "objective": "Infer focal length, prism deviation or refractive index from supplied observations."
+    },
+    {
+      "id": "physics-experiment-electronics",
+      "subject": "physics",
+      "title": "Electronics experiments",
+      "prerequisites": [
+        "physics-semiconductor-diode"
+      ],
+      "objective": "Identify components from supplied characteristics and interpret diode curves."
+    },
+    {
+      "id": "chem-atomic-spectra",
+      "subject": "chemistry",
+      "title": "Atomic spectra",
+      "prerequisites": [],
+      "objective": "Connect hydrogen spectra and Bohr energy levels to discrete transitions."
+    },
+    {
+      "id": "chem-quantum-orbitals",
+      "subject": "chemistry",
+      "title": "Quantum orbitals",
+      "prerequisites": [],
+      "objective": "Interpret quantum numbers, orbital shapes and probability density."
+    },
+    {
+      "id": "chem-electron-configuration",
+      "subject": "chemistry",
+      "title": "Electron configuration",
+      "prerequisites": [
+        "chem-quantum-orbitals"
+      ],
+      "objective": "Assign electrons to orbitals while respecting filling and spin rules."
+    },
+    {
+      "id": "chem-atomic-wave-model",
+      "subject": "chemistry",
+      "title": "Wave model",
+      "prerequisites": [
+        "chem-atomic-spectra"
+      ],
+      "objective": "Explain limitations of the Bohr model and relate matter waves to uncertainty."
+    },
+    {
+      "id": "chem-lewis-bonding",
+      "subject": "chemistry",
+      "title": "Bond models",
+      "prerequisites": [
+        "chem-electron-configuration"
+      ],
+      "objective": "Construct a Lewis representation and distinguish ionic from covalent bonding."
+    },
+    {
+      "id": "chem-molecular-shape",
+      "subject": "chemistry",
+      "title": "Molecular shape",
+      "prerequisites": [
+        "chem-lewis-bonding"
+      ],
+      "objective": "Predict shape and polarity from electron domains and bond dipoles."
+    },
+    {
+      "id": "chem-bond-orbitals",
+      "subject": "chemistry",
+      "title": "Orbital bonding",
+      "prerequisites": [
+        "chem-quantum-orbitals",
+        "chem-lewis-bonding"
+      ],
+      "objective": "Compare hybridization and molecular-orbital models and infer bond order."
+    },
+    {
+      "id": "chem-intermolecular-bonding",
+      "subject": "chemistry",
+      "title": "Intermolecular interactions",
+      "prerequisites": [
+        "chem-molecular-shape"
+      ],
+      "objective": "Explain how hydrogen bonding changes selected physical properties."
+    },
+    {
+      "id": "chem-thermo-state",
+      "subject": "chemistry",
+      "title": "Thermodynamic state",
+      "prerequisites": [],
+      "objective": "Distinguish state properties from path quantities and intensive from extensive properties."
+    },
+    {
+      "id": "chem-enthalpy",
+      "subject": "chemistry",
+      "title": "Enthalpy calculations",
+      "prerequisites": [
+        "chem-thermo-state",
+        "chem-stoichiometry"
+      ],
+      "objective": "Use formation enthalpies or Hess cycles to calculate a reaction enthalpy."
+    },
+    {
+      "id": "chem-gibbs-energy",
+      "subject": "chemistry",
+      "title": "Spontaneity",
+      "prerequisites": [
+        "chem-enthalpy"
+      ],
+      "objective": "Assess spontaneity from Gibbs energy under specified conditions."
+    },
+    {
+      "id": "chem-concentration",
+      "subject": "chemistry",
+      "title": "Solution concentration",
+      "prerequisites": [
+        "chem-amount-substance"
+      ],
+      "objective": "Convert between molarity, molality, mole fraction and mass-based concentration."
+    },
+    {
+      "id": "chem-vapour-pressure",
+      "subject": "chemistry",
+      "title": "Solution vapour pressure",
+      "prerequisites": [
+        "chem-concentration"
+      ],
+      "objective": "Compare ideal and nonideal solution behavior with Raoult-law predictions."
+    },
+    {
+      "id": "chem-colligative-properties",
+      "subject": "chemistry",
+      "title": "Colligative effects",
+      "prerequisites": [
+        "chem-vapour-pressure"
+      ],
+      "objective": "Infer molar mass or effective particle count from dilute-solution data."
+    },
+    {
+      "id": "chem-dynamic-equilibrium",
+      "subject": "chemistry",
+      "title": "Dynamic equilibrium",
+      "prerequisites": [],
+      "objective": "Distinguish a dynamic equilibrium from a stopped reaction."
+    },
+    {
+      "id": "chem-equilibrium-constant",
+      "subject": "chemistry",
+      "title": "Equilibrium calculations",
+      "prerequisites": [
+        "chem-dynamic-equilibrium",
+        "chem-gibbs-energy"
+      ],
+      "objective": "Use reaction quotient and equilibrium constants to predict reaction direction."
+    },
+    {
+      "id": "chem-acid-base",
+      "subject": "chemistry",
+      "title": "Acid-base equilibria",
+      "prerequisites": [
+        "chem-equilibrium-constant",
+        "chem-concentration"
+      ],
+      "objective": "Classify acid-base pairs and calculate pH under stated assumptions."
+    },
+    {
+      "id": "chem-buffers-solubility",
+      "subject": "chemistry",
+      "title": "Buffer and solubility",
+      "prerequisites": [
+        "chem-acid-base"
+      ],
+      "objective": "Reason about buffer composition, salt hydrolysis and precipitation using equilibrium."
+    },
+    {
+      "id": "chem-redox",
+      "subject": "chemistry",
+      "title": "Redox accounting",
+      "prerequisites": [
+        "chem-balanced-equation"
+      ],
+      "objective": "Assign oxidation states and balance an electron-transfer equation."
+    },
+    {
+      "id": "chem-electrochemical-cell",
+      "subject": "chemistry",
+      "title": "Cell potentials",
+      "prerequisites": [
+        "chem-redox",
+        "chem-gibbs-energy"
+      ],
+      "objective": "Combine half-cell potentials and apply the Nernst relation under specified conditions."
+    },
+    {
+      "id": "chem-electrolyte-conduction",
+      "subject": "chemistry",
+      "title": "Electrolyte conduction",
+      "prerequisites": [
+        "chem-concentration"
+      ],
+      "objective": "Interpret molar conductivity and its concentration dependence."
+    },
+    {
+      "id": "chem-rate-law",
+      "subject": "chemistry",
+      "title": "Rate laws",
+      "prerequisites": [],
+      "objective": "Infer reaction order and rate constant from rate measurements."
+    },
+    {
+      "id": "chem-integrated-rate",
+      "subject": "chemistry",
+      "title": "Integrated kinetics",
+      "prerequisites": [
+        "chem-rate-law"
+      ],
+      "objective": "Distinguish zero- and first-order behavior from concentration-time data."
+    },
+    {
+      "id": "chem-activation-energy",
+      "subject": "chemistry",
+      "title": "Temperature effects",
+      "prerequisites": [
+        "chem-rate-law"
+      ],
+      "objective": "Use Arrhenius data to infer activation energy and compare rates."
+    },
+    {
+      "id": "chem-periodic-table",
+      "subject": "chemistry",
+      "title": "Periodic classification",
+      "prerequisites": [
+        "chem-electron-configuration"
+      ],
+      "objective": "Locate an element's block using electron configuration."
+    },
+    {
+      "id": "chem-periodic-trends",
+      "subject": "chemistry",
+      "title": "Periodic trends",
+      "prerequisites": [
+        "chem-periodic-table"
+      ],
+      "objective": "Compare atomic size and selected energetic properties using electron structure."
+    },
+    {
+      "id": "chem-p-block",
+      "subject": "chemistry",
+      "title": "p-block trends",
+      "prerequisites": [
+        "chem-periodic-trends"
+      ],
+      "objective": "Compare valence configurations and general trends across groups 13 to 18."
+    },
+    {
+      "id": "chem-p-block-anomalies",
+      "subject": "chemistry",
+      "title": "First-element behavior",
+      "prerequisites": [
+        "chem-p-block",
+        "chem-molecular-shape"
+      ],
+      "objective": "Explain selected departures of first elements from group trends."
+    },
+    {
+      "id": "chem-transition-metals",
+      "subject": "chemistry",
+      "title": "Transition elements",
+      "prerequisites": [
+        "chem-electron-configuration"
+      ],
+      "objective": "Relate d-electron configurations to oxidation states and magnetic properties."
+    },
+    {
+      "id": "chem-transition-oxidants",
+      "subject": "chemistry",
+      "title": "Transition-metal compounds",
+      "prerequisites": [
+        "chem-transition-metals",
+        "chem-redox"
+      ],
+      "objective": "Compare oxidation states and redox behavior of specified manganese and chromium compounds."
+    },
+    {
+      "id": "chem-inner-transition",
+      "subject": "chemistry",
+      "title": "Inner transition elements",
+      "prerequisites": [
+        "chem-periodic-trends"
+      ],
+      "objective": "Explain the lanthanoid contraction and compare f-block electronic configurations."
+    },
+    {
+      "id": "chem-coordination-names",
+      "subject": "chemistry",
+      "title": "Coordination structures",
+      "prerequisites": [
+        "chem-transition-metals"
+      ],
+      "objective": "Determine ligand denticity, coordination number and formal metal oxidation state."
+    },
+    {
+      "id": "chem-coordination-isomers",
+      "subject": "chemistry",
+      "title": "Coordination isomerism",
+      "prerequisites": [
+        "chem-coordination-names"
+      ],
+      "objective": "Distinguish structural and spatial isomers of a coordination compound."
+    },
+    {
+      "id": "chem-crystal-field",
+      "subject": "chemistry",
+      "title": "Crystal-field reasoning",
+      "prerequisites": [
+        "chem-coordination-names"
+      ],
+      "objective": "Relate d-orbital splitting and electron occupancy to magnetic behavior."
+    },
+    {
+      "id": "chem-organic-purification",
+      "subject": "chemistry",
+      "title": "Purification methods",
+      "prerequisites": [],
+      "objective": "Choose a separation method using differences in physical properties."
+    },
+    {
+      "id": "chem-organic-analysis",
+      "subject": "chemistry",
+      "title": "Organic analysis",
+      "prerequisites": [
+        "chem-empirical-formula"
+      ],
+      "objective": "Interpret supplied qualitative or quantitative observations to infer elemental composition."
+    },
+    {
+      "id": "chem-organic-names",
+      "subject": "chemistry",
+      "title": "Organic classification",
+      "prerequisites": [
+        "chem-lewis-bonding"
+      ],
+      "objective": "Identify functional groups and assign names to simple organic compounds."
+    },
+    {
+      "id": "chem-organic-isomerism",
+      "subject": "chemistry",
+      "title": "Organic isomerism",
+      "prerequisites": [
+        "chem-organic-names"
+      ],
+      "objective": "Distinguish connectivity and spatial arrangement for a pair of structures."
+    },
+    {
+      "id": "chem-organic-electron-effects",
+      "subject": "chemistry",
+      "title": "Electron effects",
+      "prerequisites": [
+        "chem-bond-orbitals"
+      ],
+      "objective": "Compare inductive and resonance effects and their influence on intermediate stability."
+    },
+    {
+      "id": "chem-organic-reaction-types",
+      "subject": "chemistry",
+      "title": "Reaction types",
+      "prerequisites": [
+        "chem-organic-electron-effects"
+      ],
+      "objective": "Identify an electrophile or nucleophile and classify a transformation."
+    },
+    {
+      "id": "chem-alkane-conformations",
+      "subject": "chemistry",
+      "title": "Alkane conformations",
+      "prerequisites": [
+        "chem-organic-isomerism",
+        "chem-organic-reaction-types"
+      ],
+      "objective": "Compare ethane conformations and recognize radical substitution."
+    },
+    {
+      "id": "chem-alkene-alkyne",
+      "subject": "chemistry",
+      "title": "Unsaturated hydrocarbons",
+      "prerequisites": [
+        "chem-organic-reaction-types"
+      ],
+      "objective": "Predict product types and regioselectivity for representative addition reactions."
+    },
+    {
+      "id": "chem-aromaticity",
+      "subject": "chemistry",
+      "title": "Aromatic hydrocarbons",
+      "prerequisites": [
+        "chem-organic-electron-effects"
+      ],
+      "objective": "Explain benzene stability and predict the orientation of a representative substitution."
+    },
+    {
+      "id": "chem-halogen-bond",
+      "subject": "chemistry",
+      "title": "Carbon-halogen bonding",
+      "prerequisites": [
+        "chem-organic-names"
+      ],
+      "objective": "Relate bond polarity to substitution behavior and environmental properties."
+    },
+    {
+      "id": "chem-substitution-mechanisms",
+      "subject": "chemistry",
+      "title": "Organic substitution",
+      "prerequisites": [
+        "chem-halogen-bond",
+        "chem-organic-reaction-types"
+      ],
+      "objective": "Compare unimolecular and bimolecular substitution under stated conditions."
+    },
+    {
+      "id": "chem-alcohol-phenol",
+      "subject": "chemistry",
+      "title": "Alcohols and phenols",
+      "prerequisites": [
+        "chem-organic-names"
+      ],
+      "objective": "Distinguish alcohol classes and compare acidity of alcohols and phenols."
+    },
+    {
+      "id": "chem-ether-structure",
+      "subject": "chemistry",
+      "title": "Ether structure",
+      "prerequisites": [
+        "chem-organic-isomerism"
+      ],
+      "objective": "Recognize ether connectivity and distinguish it from an isomeric alcohol."
+    },
+    {
+      "id": "chem-carbonyl-reactivity",
+      "subject": "chemistry",
+      "title": "Carbonyl chemistry",
+      "prerequisites": [
+        "chem-organic-reaction-types"
+      ],
+      "objective": "Compare aldehyde and ketone reactivity and predict a representative addition product."
+    },
+    {
+      "id": "chem-carboxylic-acidity",
+      "subject": "chemistry",
+      "title": "Carboxylic acidity",
+      "prerequisites": [
+        "chem-organic-electron-effects"
+      ],
+      "objective": "Explain how substituents influence carboxylic acid strength."
+    },
+    {
+      "id": "chem-amine-basicity",
+      "subject": "chemistry",
+      "title": "Amine classification",
+      "prerequisites": [
+        "chem-organic-electron-effects"
+      ],
+      "objective": "Classify amines and explain trends in basicity under specified conditions."
+    },
+    {
+      "id": "chem-diazonium",
+      "subject": "chemistry",
+      "title": "Diazonium chemistry",
+      "prerequisites": [
+        "chem-amine-basicity"
+      ],
+      "objective": "Recognize the role of diazonium intermediates in representative synthetic transformations."
+    },
+    {
+      "id": "chem-carbohydrates",
+      "subject": "chemistry",
+      "title": "Carbohydrates",
+      "prerequisites": [],
+      "objective": "Distinguish aldoses, ketoses and constituent units of common disaccharides."
+    },
+    {
+      "id": "chem-proteins",
+      "subject": "chemistry",
+      "title": "Proteins",
+      "prerequisites": [],
+      "objective": "Identify peptide linkages and explain levels of protein structure and denaturation."
+    },
+    {
+      "id": "chem-nucleic-acids",
+      "subject": "chemistry",
+      "title": "Nucleic acids",
+      "prerequisites": [],
+      "objective": "Compare the chemical components and biological roles of DNA and RNA."
+    },
+    {
+      "id": "chem-vitamins-hormones",
+      "subject": "chemistry",
+      "title": "Vitamins and hormones",
+      "prerequisites": [],
+      "objective": "Distinguish their general biological roles without making medical claims."
+    },
+    {
+      "id": "chem-practical-organic",
+      "subject": "chemistry",
+      "title": "Organic test interpretation",
+      "prerequisites": [
+        "chem-organic-analysis"
+      ],
+      "objective": "Infer a likely functional group or extra element from supplied test observations."
+    },
+    {
+      "id": "chem-practical-preparation",
+      "subject": "chemistry",
+      "title": "Preparation principles",
+      "prerequisites": [
+        "chem-stoichiometry"
+      ],
+      "objective": "Explain the chemical purpose of a reported preparation and interpret its theoretical yield."
+    },
+    {
+      "id": "chem-practical-titration",
+      "subject": "chemistry",
+      "title": "Titration analysis",
+      "prerequisites": [
+        "chem-redox",
+        "chem-concentration"
+      ],
+      "objective": "Determine concentration from a reported equivalence volume and reaction ratio."
+    },
+    {
+      "id": "chem-practical-salts",
+      "subject": "chemistry",
+      "title": "Salt analysis",
+      "prerequisites": [
+        "chem-buffers-solubility"
+      ],
+      "objective": "Interpret provided qualitative observations using solubility and equilibrium."
+    },
+    {
+      "id": "chem-practical-energetics",
+      "subject": "chemistry",
+      "title": "Experimental energetics",
+      "prerequisites": [
+        "chem-enthalpy"
+      ],
+      "objective": "Infer enthalpy change from supplied calorimetry measurements."
+    },
+    {
+      "id": "chem-practical-colloids-kinetics",
+      "subject": "chemistry",
+      "title": "Experimental colloids and kinetics",
+      "prerequisites": [
+        "chem-rate-law"
+      ],
+      "objective": "Compare supplied colloid observations or infer relative reaction rates from data."
     }
   ],
   "mappings": [
@@ -1039,6 +2592,886 @@
     {
       "conceptId": "chem-balanced-equation",
       "unitId": "jm26-chemistry-01",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-complex-plane",
+      "unitId": "jm26-mathematics-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-complex-arithmetic",
+      "unitId": "jm26-mathematics-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-quadratic-roots",
+      "unitId": "jm26-mathematics-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-matrix-operations",
+      "unitId": "jm26-mathematics-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-determinant",
+      "unitId": "jm26-mathematics-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-linear-systems",
+      "unitId": "jm26-mathematics-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-counting-rule",
+      "unitId": "jm26-mathematics-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-permutations",
+      "unitId": "jm26-mathematics-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-combinations",
+      "unitId": "jm26-mathematics-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-binomial-terms",
+      "unitId": "jm26-mathematics-05",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-binomial-applications",
+      "unitId": "jm26-mathematics-05",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-arithmetic-sequences",
+      "unitId": "jm26-mathematics-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-geometric-sequences",
+      "unitId": "jm26-mathematics-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-sequence-means",
+      "unitId": "jm26-mathematics-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-function-graphs",
+      "unitId": "jm26-mathematics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-limits",
+      "unitId": "jm26-mathematics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-continuity",
+      "unitId": "jm26-mathematics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-derivative-rules",
+      "unitId": "jm26-mathematics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-derivative-applications",
+      "unitId": "jm26-mathematics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-antiderivatives",
+      "unitId": "jm26-mathematics-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-integration-methods",
+      "unitId": "jm26-mathematics-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-definite-integrals",
+      "unitId": "jm26-mathematics-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-curve-area",
+      "unitId": "jm26-mathematics-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-ode-classification",
+      "unitId": "jm26-mathematics-09",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-separable-ode",
+      "unitId": "jm26-mathematics-09",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-linear-ode",
+      "unitId": "jm26-mathematics-09",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-plane-distance",
+      "unitId": "jm26-mathematics-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-straight-lines",
+      "unitId": "jm26-mathematics-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-triangle-centres",
+      "unitId": "jm26-mathematics-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-circle-geometry",
+      "unitId": "jm26-mathematics-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-conic-forms",
+      "unitId": "jm26-mathematics-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-space-coordinates",
+      "unitId": "jm26-mathematics-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-space-lines",
+      "unitId": "jm26-mathematics-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-skew-distance",
+      "unitId": "jm26-mathematics-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-vector-components",
+      "unitId": "jm26-mathematics-12",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-dot-product",
+      "unitId": "jm26-mathematics-12",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-cross-product",
+      "unitId": "jm26-mathematics-12",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-data-centre",
+      "unitId": "jm26-mathematics-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-data-dispersion",
+      "unitId": "jm26-mathematics-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-probability-events",
+      "unitId": "jm26-mathematics-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-conditional-probability",
+      "unitId": "jm26-mathematics-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-random-variable",
+      "unitId": "jm26-mathematics-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-trig-functions",
+      "unitId": "jm26-mathematics-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-trig-identities",
+      "unitId": "jm26-mathematics-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "math-inverse-trig",
+      "unitId": "jm26-mathematics-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-motion-reference",
+      "unitId": "jm26-physics-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-motion-graphs",
+      "unitId": "jm26-physics-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-constant-acceleration",
+      "unitId": "jm26-physics-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-projectile",
+      "unitId": "jm26-physics-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-relative-circular-motion",
+      "unitId": "jm26-physics-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-force-diagrams",
+      "unitId": "jm26-physics-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-newton-dynamics",
+      "unitId": "jm26-physics-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-momentum-impulse",
+      "unitId": "jm26-physics-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-friction",
+      "unitId": "jm26-physics-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-centripetal-dynamics",
+      "unitId": "jm26-physics-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-work-power",
+      "unitId": "jm26-physics-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-energy-balance",
+      "unitId": "jm26-physics-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-spring-vertical-energy",
+      "unitId": "jm26-physics-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-collisions",
+      "unitId": "jm26-physics-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-centre-mass",
+      "unitId": "jm26-physics-05",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-torque",
+      "unitId": "jm26-physics-05",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-rotational-inertia",
+      "unitId": "jm26-physics-05",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-angular-motion",
+      "unitId": "jm26-physics-05",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-gravity-field",
+      "unitId": "jm26-physics-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-gravity-potential",
+      "unitId": "jm26-physics-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-orbits",
+      "unitId": "jm26-physics-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-elasticity",
+      "unitId": "jm26-physics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-fluid-pressure",
+      "unitId": "jm26-physics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-fluid-flow",
+      "unitId": "jm26-physics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-surface-tension",
+      "unitId": "jm26-physics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-thermal-transfer",
+      "unitId": "jm26-physics-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-thermal-equilibrium",
+      "unitId": "jm26-physics-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-first-law",
+      "unitId": "jm26-physics-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-thermo-processes",
+      "unitId": "jm26-physics-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-ideal-gas",
+      "unitId": "jm26-physics-09",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-molecular-motion",
+      "unitId": "jm26-physics-09",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-equipartition",
+      "unitId": "jm26-physics-09",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-shm",
+      "unitId": "jm26-physics-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-shm-energy",
+      "unitId": "jm26-physics-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-traveling-waves",
+      "unitId": "jm26-physics-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-standing-waves",
+      "unitId": "jm26-physics-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-electric-force",
+      "unitId": "jm26-physics-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-electric-field",
+      "unitId": "jm26-physics-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-electric-potential",
+      "unitId": "jm26-physics-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-capacitance",
+      "unitId": "jm26-physics-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-current-resistance",
+      "unitId": "jm26-physics-12",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-dc-networks",
+      "unitId": "jm26-physics-12",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-electrical-power",
+      "unitId": "jm26-physics-12",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-magnetic-fields",
+      "unitId": "jm26-physics-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-magnetic-force",
+      "unitId": "jm26-physics-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-magnetic-materials",
+      "unitId": "jm26-physics-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-meter-conversion",
+      "unitId": "jm26-physics-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-induction",
+      "unitId": "jm26-physics-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-ac-circuit",
+      "unitId": "jm26-physics-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-transformer",
+      "unitId": "jm26-physics-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-em-spectrum",
+      "unitId": "jm26-physics-15",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-em-propagation",
+      "unitId": "jm26-physics-15",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-ray-optics",
+      "unitId": "jm26-physics-16",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-optical-instruments",
+      "unitId": "jm26-physics-16",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-wave-optics",
+      "unitId": "jm26-physics-16",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-polarization",
+      "unitId": "jm26-physics-16",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-photoelectric",
+      "unitId": "jm26-physics-17",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-matter-waves",
+      "unitId": "jm26-physics-17",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-atomic-model",
+      "unitId": "jm26-physics-18",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-nuclear-binding",
+      "unitId": "jm26-physics-18",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-semiconductor-diode",
+      "unitId": "jm26-physics-19",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-semiconductor-devices",
+      "unitId": "jm26-physics-19",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-logic-gates",
+      "unitId": "jm26-physics-19",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-experiment-dimensions",
+      "unitId": "jm26-physics-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-experiment-mechanics",
+      "unitId": "jm26-physics-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-experiment-fluids",
+      "unitId": "jm26-physics-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-experiment-thermal-sound",
+      "unitId": "jm26-physics-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-experiment-electric",
+      "unitId": "jm26-physics-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-experiment-optics",
+      "unitId": "jm26-physics-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "physics-experiment-electronics",
+      "unitId": "jm26-physics-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-atomic-spectra",
+      "unitId": "jm26-chemistry-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-quantum-orbitals",
+      "unitId": "jm26-chemistry-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-electron-configuration",
+      "unitId": "jm26-chemistry-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-atomic-wave-model",
+      "unitId": "jm26-chemistry-02",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-lewis-bonding",
+      "unitId": "jm26-chemistry-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-molecular-shape",
+      "unitId": "jm26-chemistry-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-bond-orbitals",
+      "unitId": "jm26-chemistry-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-intermolecular-bonding",
+      "unitId": "jm26-chemistry-03",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-thermo-state",
+      "unitId": "jm26-chemistry-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-enthalpy",
+      "unitId": "jm26-chemistry-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-gibbs-energy",
+      "unitId": "jm26-chemistry-04",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-concentration",
+      "unitId": "jm26-chemistry-05",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-vapour-pressure",
+      "unitId": "jm26-chemistry-05",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-colligative-properties",
+      "unitId": "jm26-chemistry-05",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-dynamic-equilibrium",
+      "unitId": "jm26-chemistry-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-equilibrium-constant",
+      "unitId": "jm26-chemistry-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-acid-base",
+      "unitId": "jm26-chemistry-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-buffers-solubility",
+      "unitId": "jm26-chemistry-06",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-redox",
+      "unitId": "jm26-chemistry-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-electrochemical-cell",
+      "unitId": "jm26-chemistry-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-electrolyte-conduction",
+      "unitId": "jm26-chemistry-07",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-rate-law",
+      "unitId": "jm26-chemistry-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-integrated-rate",
+      "unitId": "jm26-chemistry-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-activation-energy",
+      "unitId": "jm26-chemistry-08",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-periodic-table",
+      "unitId": "jm26-chemistry-09",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-periodic-trends",
+      "unitId": "jm26-chemistry-09",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-p-block",
+      "unitId": "jm26-chemistry-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-p-block-anomalies",
+      "unitId": "jm26-chemistry-10",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-transition-metals",
+      "unitId": "jm26-chemistry-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-transition-oxidants",
+      "unitId": "jm26-chemistry-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-inner-transition",
+      "unitId": "jm26-chemistry-11",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-coordination-names",
+      "unitId": "jm26-chemistry-12",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-coordination-isomers",
+      "unitId": "jm26-chemistry-12",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-crystal-field",
+      "unitId": "jm26-chemistry-12",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-organic-purification",
+      "unitId": "jm26-chemistry-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-organic-analysis",
+      "unitId": "jm26-chemistry-13",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-organic-names",
+      "unitId": "jm26-chemistry-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-organic-isomerism",
+      "unitId": "jm26-chemistry-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-organic-electron-effects",
+      "unitId": "jm26-chemistry-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-organic-reaction-types",
+      "unitId": "jm26-chemistry-14",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-alkane-conformations",
+      "unitId": "jm26-chemistry-15",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-alkene-alkyne",
+      "unitId": "jm26-chemistry-15",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-aromaticity",
+      "unitId": "jm26-chemistry-15",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-halogen-bond",
+      "unitId": "jm26-chemistry-16",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-substitution-mechanisms",
+      "unitId": "jm26-chemistry-16",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-alcohol-phenol",
+      "unitId": "jm26-chemistry-17",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-ether-structure",
+      "unitId": "jm26-chemistry-17",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-carbonyl-reactivity",
+      "unitId": "jm26-chemistry-17",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-carboxylic-acidity",
+      "unitId": "jm26-chemistry-17",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-amine-basicity",
+      "unitId": "jm26-chemistry-18",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-diazonium",
+      "unitId": "jm26-chemistry-18",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-carbohydrates",
+      "unitId": "jm26-chemistry-19",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-proteins",
+      "unitId": "jm26-chemistry-19",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-nucleic-acids",
+      "unitId": "jm26-chemistry-19",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-vitamins-hormones",
+      "unitId": "jm26-chemistry-19",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-practical-organic",
+      "unitId": "jm26-chemistry-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-practical-preparation",
+      "unitId": "jm26-chemistry-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-practical-titration",
+      "unitId": "jm26-chemistry-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-practical-salts",
+      "unitId": "jm26-chemistry-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-practical-energetics",
+      "unitId": "jm26-chemistry-20",
+      "review": "draft"
+    },
+    {
+      "conceptId": "chem-practical-colloids-kinetics",
+      "unitId": "jm26-chemistry-20",
       "review": "draft"
     }
   ]
