@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {spawn} from 'node:child_process';
 const origin='http://127.0.0.1:4175';
 const {chromium}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
-const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','apps/master-data-lab','--host','127.0.0.1','--port','4175','--strictPort'],{stdio:'inherit'});
+const server=spawn(process.execPath,['node_modules/vite/bin/vite.js',...(process.env.EDX_REVIEW_BUILT?['preview','apps/master-data-lab']:['apps/master-data-lab']),'--host','127.0.0.1','--port','4175','--strictPort'],{stdio:'inherit'});
 let browser;
 try{
  for(let i=0;i<80;i++){if(server.exitCode!==null)throw Error('Lab server exited');try{if((await fetch(origin)).ok)break;}catch{}if(i===79)throw Error('Lab server unavailable');await new Promise(r=>setTimeout(r,250));}
@@ -33,6 +33,12 @@ try{
  await content.getByRole('button',{name:'Save content draft'}).click();
  assert.match(await lesson.innerText(),/Version 2/);
  assert.equal(await content.locator('ol li').count(),5);
+ const learning=page.getByRole('region',{name:'Learning experience lab'});
+ await learning.getByRole('button',{name:'Next step'}).click();
+ assert.match(await learning.innerText(),/Study a worked example/);
+ await learning.getByRole('button',{name:'physics',exact:true}).click();
+ assert.match(await learning.innerText(),/Dimensional consistency/);
+ assert.match(await learning.innerText(),/1 of 5/);
  const practice=page.getByRole('region',{name:'Practice assessment lab'});
  await practice.getByRole('button',{name:'Start sample practice'}).click();
  await practice.getByRole('radio',{name:'4',exact:true}).check();
