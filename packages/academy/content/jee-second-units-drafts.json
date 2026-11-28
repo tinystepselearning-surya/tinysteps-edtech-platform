@@ -14,7 +14,7 @@
       "blocks": [
         {
           "kind": "explanation",
-          "text": "Write z = a + ib, with a and b real and i² = −1. Its point in the Argand plane is (a,b). The modulus r = √(a²+b²) is distance from the origin. For z ≠ 0, its argument is an angle θ satisfying cos θ = a/r and sin θ = b/r. Choose the quadrant using both signs; the principal argument convention here is −π < θ ≤ π. Polar form is z = r(cos θ+i sin θ). Zero has modulus zero and no defined argument. The equation |z−w|=R describes a circle of radius R about w for R>0."
+          "text": "Write z = a + ib, with a and b real and i² = −1. Its point in the Argand plane is (a,b). The modulus r = √(a²+b²) is distance from the origin. For z ≠ 0, its argument is an angle θ satisfying cos θ = a/r and sin θ = b/r. Choose the quadrant using both signs; the principal argument convention here is θ greater than −π and at most π. Polar form is z = r(cos θ+i sin θ). Zero has modulus zero and no defined argument. The equation |z−w|=R describes a circle of radius R about w for positive R."
         },
         {
           "kind": "worked-example",
@@ -108,7 +108,7 @@
         },
         {
           "kind": "worked-example",
-          "text": "D=k²−36. Repeated roots at k=±6. Distinct positive roots require D>0, sum k>0 and product 9>0, giving k>6."
+          "text": "D=k²−36. Repeated roots at k=±6. Distinct positive roots require positive D, sum positive k and product positive 9, giving k greater than 6."
         },
         {
           "kind": "misconception",
@@ -590,7 +590,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For x²−kx+16=0, when are both roots real, distinct and positive?",
-      "solution": "D=k²−64>0, sum k>0 and product 16>0. Thus k>8.",
+      "solution": "D=k²−64 must be positive, sum positive k and product positive 16. Thus k greater than 8.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-d",
@@ -602,17 +602,17 @@
           },
           {
             "id": "choice-b",
-            "text": "k<−8",
+            "text": "k less than −8",
             "rationale": "Both roots negative."
           },
           {
             "id": "choice-c",
-            "text": "|k|>8",
+            "text": "|k| greater than 8",
             "rationale": "Includes negative roots."
           },
           {
             "id": "choice-d",
-            "text": "k>8",
+            "text": "k greater than 8",
             "rationale": "Correct: all constraints satisfied."
           }
         ]
