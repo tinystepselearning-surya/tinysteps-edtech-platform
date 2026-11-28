@@ -32,4 +32,4 @@ jobs:
           FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
           CI: 'true'
         run: |
-          infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/staff-service.test.mjs"
+          infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test --test-concurrency=1 infrastructure/admissions/emulator/staff-service.test.mjs infrastructure/admissions/emulator/portal-server.test.mjs"

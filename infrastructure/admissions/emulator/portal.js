@@ -1,0 +1,50 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const campuses=['kukatpally','nizampet','mehdipatnam','miyapur-ac','gokul-non-ac','gokul-ac','gokul-semi-ac','miyapur-girls','gudimalkapur'];
+for(const c of campuses){const o=document.createElement('option');o.value='campus-'+c;o.textContent=c.replaceAll('-',' ');$('campus').append(o);}
+let token=null,selected=null,cursor=null,pending=null,busy=false;
+const status=text=>$('status').textContent=text;
+function button(text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);return b;}
+async function api(path,data){
+ const r=await fetch('/surya/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data),cache:'no-store'});
+ const result=await r.json();if(!r.ok)throw Error(result.error??'Operation unavailable');return result;
+}
+async function task(fn){if(busy)return;busy=true;try{await fn();}catch(e){status(e.message??'Operation unavailable');}finally{busy=false;}}
+function reset(){token=null;selected=null;cursor=null;pending=null;$('workspace').hidden=true;$('login').hidden=false;$('password').value='';$('email').value='';$('name').value='';$('staffEmail').value='';$('rename').value='';$('directory').replaceChildren();$('mappings').replaceChildren();$('selected').textContent='Select a staff member';$('details').hidden=true;$('retry').hidden=true;$('next').hidden=true;}
+async function list(after=null){
+ const r=await api('list',{limit:25,after});cursor=r.nextCursor;$('directory').replaceChildren();
+ for(const p of r.people)$('directory').append(button(p.displayName+' · '+p.status,()=>task(()=>detail(p.personId))));
+ if(!r.people.length)$('directory').textContent='No staff records on this page.';
+ $('next').hidden=!cursor;
+}
+async function detail(id){
+ const p=await api('detail',{personId:id});selected=p;$('selected').textContent=p.displayName+' · '+p.status+' · login: '+p.loginStatus;$('rename').value=p.displayName;$('details').hidden=false;
+ $('mappings').replaceChildren();
+ for(const m of p.mappings){const line=document.createElement('div');line.className='mapping';line.textContent=m.role+' · '+(m.campus??'Institution')+' · '+m.funnel+' · '+(m.effectiveEndAt?'Ended':'Current');if(!m.effectiveEndAt&&p.status!=='archived')line.append(button('Remove mapping',()=>task(()=>command('unmap',{assignmentId:m.assignmentId}))));$('mappings').append(line);}
+ for(const b of document.querySelectorAll('[data-action]'))b.disabled=p.status==='archived'||(b.dataset.action==='activate'&&(p.status!=='active'||p.loginStatus!=='disabled'))||(b.dataset.action==='suspend'&&p.status!=='active')||(b.dataset.action==='restore'&&p.status!=='suspended');
+ $('save').disabled=p.status==='archived';$('map').disabled=p.status!=='active';
+}
+async function sendPending(){
+ if(!pending)return;
+ const r=await api('command',pending);
+ pending=null;$('retry').hidden=true;
+ status('Command confirmed in the emulator.');
+ await list();await detail(r.personId);
+}
+async function command(action,fields={}){
+ if(pending){status('Resolve the last uncertain command before sending a new one.');return;}
+ if(action!=='create'&&!selected)return;
+ pending={version:1,key:'request-'+crypto.randomUUID(),action,...(action==='create'?{}:{personId:selected.personId,expectedRevision:selected.revision}),...fields};
+ $('retry').hidden=false;await sendPending();
+}
+$('signin').addEventListener('click',()=>task(async()=>{try{const r=await api('login',{email:$('email').value.trim().toLowerCase(),password:$('password').value});token=r.token;await list();$('login').hidden=true;$('workspace').hidden=false;status('Signed in to the local emulator.');}catch(e){reset();throw e;}finally{$('password').value='';}}));
+$('logout').addEventListener('click',()=>{if(busy)return;reset();status('Signed out locally.');});
+$('refresh').addEventListener('click',()=>task(()=>list()));
+$('next').addEventListener('click',()=>task(()=>list(cursor)));
+$('create').addEventListener('click',()=>task(()=>command('create',{displayName:$('name').value.trim(),email:$('staffEmail').value.trim().toLowerCase()})));
+$('save').addEventListener('click',()=>task(()=>command('rename',{displayName:$('rename').value.trim()})));
+function roleChanged(){const r=$('role').value,branch=r.startsWith('branch-');$('campusLabel').hidden=!branch;for(const o of $('funnel').options)o.disabled=r==='academy-counsellor'?o.value!=='online':branch||r==='institution-manager'?o.value!=='physical':false;if($('funnel').selectedOptions[0].disabled)$('funnel').value=r==='academy-counsellor'?'online':'physical';}
+$('role').addEventListener('change',roleChanged);roleChanged();
+$('map').addEventListener('click',()=>task(()=>command('map',{role:$('role').value,funnel:$('funnel').value,campus:$('role').value.startsWith('branch-')?$('campus').value:null})));
+for(const b of document.querySelectorAll('[data-action]'))b.addEventListener('click',()=>task(async()=>{if(b.dataset.action==='archive'&&!confirm('Archive this staff account and end its current mappings?'))return;await command(b.dataset.action);}));
+$('retry').addEventListener('click',()=>task(sendPending));
