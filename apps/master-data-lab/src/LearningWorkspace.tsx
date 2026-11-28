@@ -8,8 +8,8 @@ const lessons=([...samples,...openingUnits,...secondUnits] as DraftInput[]).filt
 const subjectOf=(l:DraftInput)=>historical.concepts.find(c=>c.id===l.conceptIds[0])?.subject;
 const subjects=['mathematics','physics','chemistry'] as const;
 const headings={'explanation':'Understand the concept','worked-example':'Study a worked example','independent-practice':'Try independently','retrieval':'Recall and explain','misconception':'Check your reasoning'};
-export function LearningWorkspace(){
- const [selected,setSelected]=useState(0),[step,setStep]=useState(0),[reflection,setReflection]=useState('');
+export function LearningWorkspace({initialLessonId}:{initialLessonId?:string}={}){
+ const [selected,setSelected]=useState(()=>Math.max(0,lessons.findIndex(l=>l.id===initialLessonId))),[step,setStep]=useState(0),[reflection,setReflection]=useState('');
  const lesson=lessons[selected],block=lesson.body.blocks[step];
  return <section className="learning-workspace" aria-label="Learning experience lab"><h2>JEE digital learning experience</h2><p>JEE draft learning library · historical syllabus reference · not faculty-certified.</p>
  <nav aria-label="Sample lessons">{subjects.map(s=><button key={s} aria-pressed={subjectOf(lesson)===s} onClick={()=>{setSelected(lessons.findIndex(l=>subjectOf(l)===s));setStep(0);setReflection('');}}>{s}</button>)}</nav>

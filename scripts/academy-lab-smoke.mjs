@@ -22,6 +22,16 @@ try{
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Home mobile overflow');
  await page.screenshot({path:'release-evidence/browser/academy-home-mobile.png',fullPage:true});
  await page.setViewportSize({width:1440,height:900});
+ await nav.getByRole('button',{name:'Study materials',exact:true}).click();
+ const directory=page.getByRole('region',{name:'Study material directory'});
+ assert.match(await directory.innerText(),/6 matching chapters/);
+ await directory.getByLabel('Search chapters or concepts').fill('projectile');
+ assert.match(await directory.innerText(),/1 matching chapters/);
+ await directory.getByRole('button',{name:'Projectile motion and component reasoning',exact:true}).click();
+ assert.match(await page.getByRole('region',{name:'Learning experience lab'}).innerText(),/Projectile motion and component reasoning/);
+ await nav.getByRole('button',{name:'Study materials',exact:true}).click();
+ await directory.getByLabel('Search chapters or concepts').fill('');
+ await directory.getByRole('button',{name:'Set operations and counting',exact:true}).click();
  await nav.getByRole('button',{name:'Academic workspace',exact:true}).click();
  await page.getByRole('heading',{name:'Master data management'}).waitFor();
  const programme=page.locator('article').filter({has:page.getByRole('heading',{name:'Example STEM Programme (fictional)'})});
@@ -82,6 +92,9 @@ try{
  assert.match(await practice.innerText(),/8 available questions/);
  await practice.getByLabel('Question subject').selectOption('all');
  assert.match(await practice.innerText(),/24 available questions/);
+ await practice.getByLabel('Practice set').selectOption('chapter');
+ await practice.getByLabel('Practice chapter').selectOption('jm26-physics-02');
+ assert.match(await practice.innerText(),/8 available questions/);
  await mkdir('release-evidence/browser',{recursive:true});await page.screenshot({path:'release-evidence/browser/academy-lab-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile overflow');await page.screenshot({path:'release-evidence/browser/academy-lab-mobile.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);

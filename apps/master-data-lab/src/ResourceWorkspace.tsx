@@ -1,0 +1,13 @@
+import {useState} from 'react';
+import type {Subject} from '../../../packages/academy/knowledge/registry';
+import {searchResourceDirectory} from '../../../packages/academy/resources/directory';
+import {draftResources} from './resource-data';
+export function ResourceWorkspace({onLesson}:{onLesson:(id:string)=>void}){
+ const [subject,setSubject]=useState<Subject|'all'>('all'),[query,setQuery]=useState(''),[available,setAvailable]=useState(true);
+ const rows=searchResourceDirectory(draftResources,{subject:subject==='all'?undefined:subject,query,withMaterial:available});
+ return <section aria-label="Study material directory"><p>JEE Main Paper 1 · historical 2026 reference · draft resources, not current-cycle certified.</p>
+ <div className="practice-controls"><label>Search chapters or concepts<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="e.g. projectile, quadratic"/></label><label>Study subject<select value={subject} onChange={e=>setSubject(e.target.value as Subject|'all')}><option value="all">All subjects</option>{['mathematics','physics','chemistry'].map(s=><option key={s}>{s}</option>)}</select></label><label><input type="checkbox" checked={available} onChange={e=>setAvailable(e.target.checked)}/> Show chapters with draft materials only</label></div>
+ <p role="status">{rows.length} matching chapters</p>
+ <div className="records">{rows.map(r=><article key={r.unitId}><span>{r.subject} · Unit {r.ordinal}</span><h2>{r.title}</h2><p>{r.conceptIds.length} indexed concepts · {r.lessons.length} draft lessons · {r.questions.length} draft questions</p>{r.status==='indexed-only'?<p>Content not yet developed.</p>:<><h3>Lessons</h3>{r.lessons.map(l=><button key={l.id} onClick={()=>onLesson(l.id)}>{l.title}</button>)}<p>Questions are available in Practice using the chapter filter.</p></>}<details><summary>Indexed concepts</summary><ul>{r.conceptTitles.map((t,i)=><li key={r.conceptIds[i]}>{t}</li>)}</ul></details></article>)}</div>
+ {!rows.length&&<p>No matching chapters. Try a different search or include indexed-only chapters.</p>}</section>;
+}
