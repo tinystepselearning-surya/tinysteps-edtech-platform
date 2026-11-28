@@ -2,6 +2,24 @@ import {academicReference} from './academic-pages.ts';
 type AnswerPair=readonly [string,string];
 const conceptAnswers:Record<string,AnswerPair>={
 
+  "physics-atomic-model": [
+    "How do hydrogen spectral lines provide evidence for quantized energy levels?",
+    "Rutherford scattering shows that much of the positive charge and mass of an atom is concentrated in a small nucleus: most alpha particles undergo little deflection, while a small fraction undergo large deflections. In the Bohr model of a hydrogen-like one-electron ion, the bound-state energy is approximately En=−13.6 Z²/n² eV, where Z is nuclear charge number and n is a positive integer. A transition from a higher to a lower level emits a photon of energy Ei−Ef=hf; absorption reverses the energy transfer. Hydrogen spectral wavelengths satisfy 1/λ=RH(1/nf²−1/ni²) for emission with ni greater than nf. The Bohr model is useful for hydrogen-like spectra but is not a general description of multi-electron atoms."
+  ],
+  "physics-nuclear-binding": [
+    "How is nuclear binding energy calculated from mass defect?",
+    "A nucleus has Z protons and N neutrons; mass number A=Z+N. For a bound nucleus, mass defect Δm=Zmp+Nmn−Mnucleus. Binding energy B=Δmc² is the energy needed to separate the nucleus into free nucleons. When using neutral atomic masses consistently, one can use Z times the neutral hydrogen atom mass plus N neutron masses minus the neutral atom mass, neglecting small electron binding corrections. A mass defect of 1 u corresponds to approximately 931.5 MeV. Binding energy per nucleon B/A helps compare relative nuclear stability. Fusion of light nuclei and fission of heavy nuclei can release energy when the products have greater total binding energy. Nuclear radius is approximately R=R₀A^(1/3), with R₀ about 1.2 fm."
+  ],
+  "chem-amine-basicity": [
+    "What determines the classification and basicity of amines?",
+    "Amines are derivatives of ammonia with one, two or three hydrogens replaced by carbon groups, giving primary RNH₂, secondary R₂NH and tertiary R₃N amines. Their classification counts carbon groups directly bonded to nitrogen, not carbon neighbours of an adjacent carbon. The nitrogen lone pair can accept a proton, so amines act as Brønsted bases. Alkyl groups can increase electron density by induction, while conjugation of the lone pair with an aromatic ring generally reduces availability for protonation, as in aniline. In solution, solvation, steric effects and substituents also matter, so there is no universal basicity order for all primary, secondary and tertiary amines."
+  ],
+  "chem-diazonium": [
+    "Why are aromatic diazonium ions useful in organic transformations?",
+    "An aromatic primary amine can be represented as forming an arenediazonium ion Ar–N₂⁺ by diazotisation under appropriate controlled laboratory conditions. The diazonium group can be replaced by other groups in representative transformations; loss of stable nitrogen gas can drive substitution. In azo coupling, the diazonium ion acts as an electrophile toward a suitably activated aromatic ring, forming an Ar–N=N–Ar′ linkage. The resulting extended conjugation can contribute to visible colour. Stability depends on structure and conditions; diazonium chemistry is studied here through theoretical transformations rather than experimental preparation or handling instructions."
+  ]
+,
+
   "physics-photoelectric": [
     "How does the photoelectric effect reveal the particle nature of light?",
     "In the single-photon photoelectric model, a photon of frequency f transfers energy hf to an electron. The work function φ is the minimum energy needed to remove an electron from the material. Einstein's equation gives maximum kinetic energy Kmax=hf−φ when emission is energetically possible; threshold frequency is φ/h. A retarding potential of magnitude Vs can stop even the fastest emitted electrons, so eVs=Kmax. Increasing frequency increases maximum kinetic energy; increasing intensity at fixed frequency above threshold generally increases emission rate under ordinary unsaturated conditions, not maximum kinetic energy."
@@ -343,6 +361,16 @@ const conceptAnswers:Record<string,AnswerPair>={
   ]
 };
 const chapterAnswers:Record<string,AnswerPair>={
+
+  "jm26-physics-18": [
+    "What do atomic spectra and nuclear binding reveal about matter?",
+    "Atomic spectra reveal discrete electronic energy levels through photon absorption and emission. Nuclear binding energy measures how much energy is needed to separate bound nucleons and is related to mass defect by E=mc²."
+  ],
+  "jm26-chemistry-18": [
+    "What are nitrogen-containing organic compounds studied in amine chemistry?",
+    "Amines contain nitrogen bonded to carbon groups and can act as bases through their nitrogen lone pair. Aromatic primary amines can participate in diazonium transformations, including representative substitution and azo coupling reactions."
+  ]
+,
 
   "jm26-physics-17": [
     "What is the dual nature of matter and radiation?",

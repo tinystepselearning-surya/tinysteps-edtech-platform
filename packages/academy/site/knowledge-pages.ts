@@ -1506,6 +1506,82 @@ export const chapterPages=[
         "condition": "Compare in the same solvent and conditions."
       }
     ]
+  },
+
+  {
+    "id": "chapter-physics-18",
+    "unitId": "jm26-physics-18",
+    "subject": "physics",
+    "path": "/jee-main/physics/atoms-and-nuclei/",
+    "title": "Atoms and nuclei",
+    "summary": "Rutherford scattering, hydrogen spectra, mass defect, nuclear binding and nuclear size.",
+    "formulas": [
+      {
+        "title": "Bohr energy",
+        "expression": "En=−13.6 Z²/n² eV",
+        "condition": "Hydrogen-like one-electron ion; approximate."
+      },
+      {
+        "title": "Emission energy",
+        "expression": "hf=Ei−Ef",
+        "condition": "Transition from higher to lower energy."
+      },
+      {
+        "title": "Hydrogen spectrum",
+        "expression": "1/λ=RH(1/nf²−1/ni²)",
+        "condition": "Hydrogen emission; ni greater than nf."
+      },
+      {
+        "title": "Mass defect",
+        "expression": "Δm=Zmp+Nmn−Mnucleus",
+        "condition": "Consistent bare nuclear masses."
+      },
+      {
+        "title": "Binding energy",
+        "expression": "B=Δmc²; 1 u c²≈931.5 MeV",
+        "condition": "Mass defect in consistent units."
+      },
+      {
+        "title": "Binding per nucleon",
+        "expression": "B/A",
+        "condition": "A is mass number."
+      },
+      {
+        "title": "Nuclear radius",
+        "expression": "R≈R₀A^(1/3)",
+        "condition": "Approximate model; R₀≈1.2 fm."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-18",
+    "unitId": "jm26-chemistry-18",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/nitrogen-containing-organic-compounds/",
+    "title": "Nitrogen-containing organic compounds",
+    "summary": "Amine classes, nitrogen lone-pair basicity and aromatic diazonium transformations.",
+    "formulas": [
+      {
+        "title": "Amine classification",
+        "expression": "RNH₂; R₂NH; R₃N",
+        "condition": "Primary, secondary and tertiary respectively."
+      },
+      {
+        "title": "Amine protonation",
+        "expression": "RNH₂+H⁺ ⇌ RNH₃⁺",
+        "condition": "Representative primary amine; medium affects equilibrium."
+      },
+      {
+        "title": "Aromatic diazonium",
+        "expression": "Ar–N₂⁺",
+        "condition": "Arenediazonium ion."
+      },
+      {
+        "title": "Azo linkage",
+        "expression": "Ar–N=N–Ar′",
+        "condition": "Representative aromatic azo compound."
+      }
+    ]
   }
 
 ] as const;
