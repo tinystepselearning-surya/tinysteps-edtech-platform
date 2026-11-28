@@ -16,6 +16,7 @@
   },
   "include": [
     "apps/**/*.tsx",
-    "packages/**/*.tsx"
+    "packages/**/*.tsx",
+    "packages/**/*.ts"
   ]
 }
