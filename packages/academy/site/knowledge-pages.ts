@@ -1278,6 +1278,72 @@ export const chapterPages=[
         "condition": "Classify net connectivity change."
       }
     ]
+  },
+
+  {
+    "id": "chapter-physics-15",
+    "unitId": "jm26-physics-15",
+    "subject": "physics",
+    "path": "/jee-main/physics/electromagnetic-waves/",
+    "title": "Electromagnetic waves",
+    "summary": "Electromagnetic spectrum, wave propagation, photon energy and displacement current.",
+    "formulas": [
+      {
+        "title": "Vacuum wave speed",
+        "expression": "c=fλ",
+        "condition": "Vacuum electromagnetic wave."
+      },
+      {
+        "title": "Photon energy",
+        "expression": "E=hf=hc/λ",
+        "condition": "Vacuum wavelength."
+      },
+      {
+        "title": "Plane wave field ratio",
+        "expression": "E₀=cB₀",
+        "condition": "Ideal plane wave in vacuum."
+      },
+      {
+        "title": "Displacement current",
+        "expression": "Id=ε₀ dΦE/dt",
+        "condition": "Electric flux in vacuum."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-15",
+    "unitId": "jm26-chemistry-15",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/hydrocarbons/",
+    "title": "Hydrocarbons",
+    "summary": "Alkane conformations, representative addition to unsaturated hydrocarbons and aromatic substitution.",
+    "formulas": [
+      {
+        "title": "Acyclic alkane",
+        "expression": "CₙH₂ₙ₊₂",
+        "condition": "Saturated acyclic hydrocarbons."
+      },
+      {
+        "title": "Acyclic monoalkene",
+        "expression": "CₙH₂ₙ",
+        "condition": "One C=C, no rings."
+      },
+      {
+        "title": "Acyclic monoalkyne",
+        "expression": "CₙH₂ₙ₋₂",
+        "condition": "One C≡C, no rings or other multiple bonds."
+      },
+      {
+        "title": "Hückel aromaticity",
+        "expression": "4n+2 π electrons",
+        "condition": "Planar cyclic fully conjugated system; nonnegative integer n."
+      },
+      {
+        "title": "Ethane conformations",
+        "expression": "Staggered 60°; eclipsed 0°",
+        "condition": "Nearest front–rear C–H dihedral angle."
+      }
+    ]
   }
 
 ] as const;

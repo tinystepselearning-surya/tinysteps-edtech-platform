@@ -2,6 +2,28 @@ import {academicReference} from './academic-pages.ts';
 type AnswerPair=readonly [string,string];
 const conceptAnswers:Record<string,AnswerPair>={
 
+  "physics-em-spectrum": [
+    "How is the electromagnetic spectrum organised?",
+    "Electromagnetic waves are ordered by increasing frequency as radio, microwave, infrared, visible, ultraviolet, X-ray and gamma radiation. In vacuum all travel at speed c and obey c=fλ, so higher frequency means shorter wavelength. Photon energy increases with frequency, E=hf. Band boundaries are approximate and some naming conventions overlap; X-rays and gamma rays may also be distinguished by their origin. Representative applications include radio communication, infrared thermal imaging, visible imaging and X-ray radiography."
+  ],
+  "physics-em-propagation": [
+    "How do electromagnetic waves propagate in vacuum?",
+    "In an ideal plane electromagnetic wave in vacuum, electric field E and magnetic field B are perpendicular to each other and to the propagation direction. The fields oscillate in phase and their amplitudes satisfy E₀=cB₀. A changing electric flux contributes displacement current Id=ε₀ dΦE/dt in vacuum. Maxwell's correction makes the magnetic-field law consistent for a charging capacitor even between its plates, where no conduction current crosses the ideal gap. Electromagnetic waves transfer energy and momentum without requiring a material medium."
+  ],
+  "chem-alkane-conformations": [
+    "Why do staggered and eclipsed ethane conformations have different energies?",
+    "Conformations arise through rotation around single bonds without changing atom connectivity. A Newman projection looks along a carbon–carbon bond. In ethane the staggered arrangement has a 60° dihedral angle between the nearest front and rear C–H bonds and is lower in energy than the eclipsed arrangement, whose nearest dihedral angle is zero. Alkanes are relatively unreactive, but representative halogenation under light can proceed by radical substitution: initiation forms radicals, propagation sustains the chain and termination consumes radicals."
+  ],
+  "chem-alkene-alkyne": [
+    "How do unsaturated hydrocarbons undergo addition reactions?",
+    "Alkenes and alkynes contain carbon–carbon π bonds that can participate in addition. Hydrogenation consumes hydrogen across a multiple bond. For ordinary electrophilic HX addition to an unsymmetrical alkene, Markovnikov orientation typically places H on the carbon already bearing more H atoms, consistent with the more stable intermediate in a simple carbocation pathway. HBr with radical initiators can show the opposite orientation; this is not a general rule for all hydrogen halides. Alkynes can undergo successive additions because they contain two π bonds."
+  ],
+  "chem-aromaticity": [
+    "Why does benzene favour substitution rather than simple addition?",
+    "Benzene is planar and has a cyclic conjugated system of six delocalised π electrons. A planar cyclic fully conjugated system with 4n+2 π electrons satisfies the simple Hückel aromaticity criterion. Benzene's aromatic stabilisation helps explain why representative electrophilic aromatic substitutions replace a hydrogen and restore aromaticity. Electron-donating groups such as methyl generally direct subsequent electrophilic substitution to ortho and para positions; strongly withdrawing groups such as nitro generally direct meta. Halogens are important exceptions: deactivating yet usually ortho/para directing."
+  ]
+,
+
   "math-trig-functions": [
     "How do the unit circle and periodicity determine trigonometric values?",
     "On a unit circle the point at angle θ has coordinates (cos θ,sin θ). The sine and cosine repeat every 2π radians; tangent is their ratio, defined when cosine is nonzero, and repeats every π. Quadrant and reference angle determine the signs and magnitudes. One revolution is 2π radians or 360°."
@@ -269,6 +291,16 @@ const conceptAnswers:Record<string,AnswerPair>={
   ]
 };
 const chapterAnswers:Record<string,AnswerPair>={
+
+  "jm26-physics-15": [
+    "What are electromagnetic waves?",
+    "Electromagnetic waves are propagating electric and magnetic fields that can carry energy and momentum through vacuum. In an ideal vacuum plane wave the fields are transverse, mutually perpendicular and related by E₀=cB₀. The spectrum spans a broad range of frequencies."
+  ],
+  "jm26-chemistry-15": [
+    "How are hydrocarbons classified?",
+    "Hydrocarbons contain only carbon and hydrogen. Alkanes are saturated, alkenes and alkynes contain carbon–carbon multiple bonds, and aromatic hydrocarbons contain aromatic ring systems. Their bonding and electronic structure help explain representative reaction patterns."
+  ]
+,
 
   "jm26-mathematics-14": [
     "What does trigonometry study?",
