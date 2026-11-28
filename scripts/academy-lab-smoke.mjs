@@ -11,7 +11,24 @@ try{
  for(let i=0;i<80;i++){if(server.exitCode!==null)throw Error('Lab server exited');try{if((await fetch(origin)).ok)break;}catch{}if(i===79)throw Error('Lab server unavailable');await new Promise(r=>setTimeout(r,250));}
  browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});const page=await context.newPage();const errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error'&&/hydrat|server.rendered|Minified React error #(?:418|423|425)/i.test(m.text()))errors.push(m.text());});
  await context.route('**/*',r=>{if(new URL(r.request().url()).origin!==origin){external.push(r.request().url());return r.abort();}return r.continue();});
+ if(process.env.EDX_REVIEW_BUILT){
+  const staticContext=await browser.newContext({javaScriptEnabled:false,viewport:{width:1280,height:900},serviceWorkers:'block'});
+  try{const staticPage=await staticContext.newPage();
+   await staticPage.goto(origin+'/jee-main/physics/electrostatics/');
+   await staticPage.getByRole('heading',{name:'Electrostatics',exact:true,level:1}).waitFor();
+   assert.equal(await staticPage.locator('h1').count(),1);
+   await staticPage.getByText('Coulomb force, electric field and flux',{exact:true}).filter({visible:true}).first().waitFor();
+   await staticPage.locator('details.chapter-note').filter({hasText:'Coulomb force, electric field and flux'}).locator('summary').click();
+   assert.match(await staticPage.locator('details.chapter-note[open]').innerText(),/Gauss's law.*closed surface/s);
+   await staticPage.getByRole('navigation',{name:'Chapter breadcrumb'}).getByRole('link',{name:'JEE Main Physics',exact:true}).click();
+   await staticPage.getByRole('heading',{name:'JEE Main Physics',exact:true,level:1}).waitFor();
+   await staticPage.goto(origin+'/jee-main/revision/');
+   await staticPage.getByRole('heading',{name:'Formula and revision centre',exact:true,level:1}).waitFor();
+   assert.ok(await staticPage.getByText('Spin-only magnetic moment',{exact:true}).first().isVisible());
+  }finally{await staticContext.close();}
+ }
  await page.goto(origin);
  const nav=page.getByRole('navigation',{name:'Main navigation'});
  await page.getByRole('heading',{name:/Prepare for your next academic milestone/}).waitFor();

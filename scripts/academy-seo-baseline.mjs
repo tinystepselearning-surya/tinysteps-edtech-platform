@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {reviewRoutes,reviewRouteFile} from '../packages/academy/site/review-routes.ts';
+import {isStaticReviewRoute} from '../packages/academy/site/static-review.ts';
 // Classification is planning only. Every route remains non-indexable in review.
 const learning=new Set(['home','jee','blog','about','resources','exam-guide','revision','question-bank','daily-practice','test-centre','concepts']);
 const planned=new Set(['live','neet','foundation','results','counselling']);
@@ -28,7 +29,7 @@ export function inspectPage(route,html){
  const canonical=links.find(t=>attribute(t,'rel').toLowerCase()==='canonical');
  // Exclude noscript fallback. This records markup, not semantic quality or a browser crawl.
  const visible=html.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi,'').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
- return {id:route.id,path:route.path,category:pageClass(route.id),title,description:description?attribute(description,'content'):'',canonical:canonical?attribute(canonical,'href'):'',noindex:!!robots&&attribute(robots,'content').split(',').some(x=>x.trim().toLowerCase()==='noindex'),initialH1Count:[...visible.matchAll(/<h1\b[^>]*>/gi)].length,emptyRoot:/<div id="root">\s*<\/div>/.test(visible),initialAnchorCount:[...visible.matchAll(/<a\b[^>]*href=/gi)].length,jsonLdCount:[...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["']/gi)].length};
+ return {id:route.id,path:route.path,category:pageClass(route.id),staticExpected:isStaticReviewRoute(route.id),title,description:description?attribute(description,'content'):'',canonical:canonical?attribute(canonical,'href'):'',noindex:!!robots&&attribute(robots,'content').split(',').some(x=>x.trim().toLowerCase()==='noindex'),initialH1Count:[...visible.matchAll(/<h1\b[^>]*>/gi)].length,emptyRoot:/<div id="root">\s*<\/div>/.test(visible),initialAnchorCount:[...visible.matchAll(/<a\b[^>]*href=/gi)].length,jsonLdCount:[...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["']/gi)].length};
 }
 export function auditAcademy(read,exists){
  const rows=reviewRoutes.map(r=>inspectPage(r,read(reviewRouteFile(r.path))));
@@ -46,5 +47,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  assert.equal(report.summary.withDescription,report.total,'Missing page description');
  assert.equal(report.summary.duplicateTitles.length,0,'Duplicate page titles');
  assert.equal(report.summary.sitemapExists,false,'Review must not expose an indexable sitemap');
+ for(const row of report.rows.filter(r=>r.staticExpected)){assert.equal(row.emptyRoot,false,'Empty static root: '+row.path);assert.equal(row.initialH1Count,1,'Expected one initial H1: '+row.path);assert.ok(row.initialAnchorCount>0,'Missing initial links: '+row.path);}
+
  const output=resolve(process.argv[2]||'release-evidence/academy-seo-baseline.json');mkdirSync(dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({total:report.total,categories:report.categories,...report.summary},null,2));
 }
