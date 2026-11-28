@@ -2,6 +2,7 @@ import { partners, pathways, resolvePage, type Partner, type Campus } from './ca
 import './review.css';
 import {CampusEvidence,InstitutionEvidence} from './EvidenceReview';
 import {Breadcrumbs,SeoReview} from './SeoReview';
+import {InquiryReview} from './InquiryReview';
 const base=(p:Partner)=>'/'+p.slug+'/';
 const campusLink=(p:Partner,c:Campus)=>base(p)+'campuses/'+c.slug+'/';
 function CampusCards({partner}:{partner:Partner}){return <div className="cards">{partner.campuses.map(c=><article key={c.id}><span className="tag">{c.mode}</span><h3><a href={campusLink(partner,c)}>{c.name}</a></h3><p>{c.area}</p><a className="more" href={campusLink(partner,c)}>Review campus details →</a></article>)}</div>}
@@ -22,6 +23,7 @@ export function App({path}:{path:string}){
  {p&&page?.kind==='programmes'&&<section><h2>Pathway directory</h2><ProgrammeCards partner={p}/><p>Programme availability and fees have not been approved.</p></section>}
  {p&&page?.kind==='programme'&&<section><h2>Before choosing a programme</h2><p>Discuss eligibility, academic goals, study format, faculty, assessment schedule and fees with authorized admissions staff. This page does not confirm a Sri Rama offering.</p><a className="action" href={base(p)+'campuses/'}>Review campus options</a></section>}
  {p&&page?.kind==='guidance'&&<section><h2>Prepare for counselling</h2><ol><li>Identify your current class and preferred academic pathway.</li><li>Compare campus and study format options.</li><li>Confirm eligibility, fees and application dates with authorized staff.</li></ol><p className="warning">This preview does not collect personal information, accept applications or take payments.</p></section>}
+ {p&&page&&['guidance','campus','programme'].includes(page.kind)&&<InquiryReview partner={p} page={page}/>}
  {page&&<SeoReview page={page}/>}
  </div><footer><div className="wrap">Tiny Steps EdTech · Development review only. Institutional branding, campus facts and programme availability require approval before publication.</div></footer></main>
 }
