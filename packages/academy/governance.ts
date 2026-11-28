@@ -19,7 +19,9 @@ export class AcademicGovernance{
  #offerings=new Map<string,Offering>();
  #prices=new Map<string,Price>();
  #events:{kind:string;id:string;revision:number;action:string;actor:string}[]=[];
- constructor(private readonly registry:Registry,private readonly draftOffering:(input:unknown,registry:Registry)=>OfferingDraft){}
+ private readonly registry:Registry;
+ private readonly draftOffering:(input:unknown,registry:Registry)=>OfferingDraft;
+ constructor(registry:Registry,draftOffering:(input:unknown,registry:Registry)=>OfferingDraft){this.registry=registry;this.draftOffering=draftOffering;}
  #programme(id:string){const p=this.registry.candidatePublicFacts(id);ensure(p.kind==='programme','Approved programme required');return p;}
  #record<T extends Item>(map:Map<string,T>,x:T,kind:string,action:string,actor:Actor){map.set(x.id,copy(x));this.#events.push({kind,id:x.id,revision:x.revision,action,actor:actor.id});return copy(x);}
  #fresh<T extends Item>(map:Map<string,T>,id:string){ensure(!map.has(id),'Duplicate identifier');}
