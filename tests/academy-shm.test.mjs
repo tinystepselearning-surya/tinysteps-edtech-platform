@@ -17,5 +17,5 @@ test('energy conservation, restoring acceleration and speed bound across 1,260 p
 });
 test('SHM rejects unsupported inputs and maps to its historical lesson',()=>{
  for(const patch of [{amplitude:0},{frequency:0},{frequency:NaN},{phaseDegrees:-1},{time:4.01},{time:Infinity}])assert.throws(()=>shmModel({...input,...patch}));
- assert.deepEqual(modelsFor('jm26-physics-10').map(v=>v.id),['shm']);assert.deepEqual(modelsFor(undefined,'lesson-shm-motion').map(v=>v.id),['shm']);
+ assert.deepEqual(modelsFor('jm26-physics-10').map(v=>v.id),['shm','waves']);assert.deepEqual(modelsFor(undefined,'lesson-shm-motion').map(v=>v.id),['shm']);
 });

@@ -44,13 +44,33 @@ export function shmModel({amplitude:A,frequency:f,phaseDegrees:phase,time:t}:Shm
  const kinetic=mass*velocity*velocity/2,potential=k*displacement*displacement/2,total=k*A*A/2;
  return {mass,omega,period,k,displacement,velocity,acceleration,kinetic,potential,total,maxSpeed:A*omega,maxAcceleration:A*omega*omega};
 }
+// Ideal linear sinusoidal waves; lengths, time and displacement in SI units.
+export type WaveInput={amplitude:number;wavelength:number;frequency:number;phaseDegrees:number;time:number;position:number};
+export function travellingWave({amplitude:A,wavelength:lambda,frequency:f,phaseDegrees:phase,time:t,position:x}:WaveInput){
+ bound(A,.05,.2);bound(lambda,.5,2);bound(f,.5,2);bound(phase,0,360);bound(t,0,2);bound(x,0,4);
+ const k=2*Math.PI/lambda,omega=2*Math.PI*f,theta=k*x-omega*t,delta=phase*Math.PI/180;
+ const first=A*Math.sin(theta),second=A*Math.sin(theta+delta);
+ return {first,second,resultant:first+second,resultantAmplitude:2*A*Math.abs(Math.cos(delta/2)),speed:f*lambda,k,omega,period:1/f};
+}
+// Ideal string of length 2 m with wave speed 2 m/s, fixed at both ends.
+// A is peak antinode displacement, not individual travelling-wave amplitude.
+export function standingWave(amplitude:number,harmonic:number,time:number,position:number){
+ bound(amplitude,.05,.2);bound(harmonic,1,4);bound(time,0,2);bound(position,0,2);
+ if(!Number.isInteger(harmonic))throw Error('Integer harmonic required');
+ const length=2,speed=2,wavelength=2*length/harmonic,frequency=speed/wavelength;
+ const envelope=amplitude*Math.sin(harmonic*Math.PI*position/length);
+ return {displacement:envelope*Math.cos(2*Math.PI*frequency*time),envelope,length,speed,wavelength,frequency,
+ nodes:Array.from({length:harmonic+1},(_,i)=>i*length/harmonic),
+ antinodes:Array.from({length:harmonic},(_,i)=>(i+.5)*length/harmonic)};
+}
 export const additionalVisuals=[
  {id:'integral-area',unitId:'jm26-mathematics-08',lessonId:'lesson-integral-definite-area'},
  {id:'isothermal',unitId:'jm26-physics-08',lessonId:'lesson-thermo-gas-processes'},
  {id:'kinetics',unitId:'jm26-chemistry-08',lessonId:'lesson-kinetics-integrated'},
  {id:'conics',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-conics'},
  {id:'straight-lines',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-lines'},
- {id:'shm',unitId:'jm26-physics-10',lessonId:'lesson-shm-motion'}
+ {id:'shm',unitId:'jm26-physics-10',lessonId:'lesson-shm-motion'},
+ {id:'waves',unitId:'jm26-physics-10',lessonId:'lesson-waves-boundaries'}
 ] as const;
 
 // Chapter views show all associated models; a lesson view selects only its own model.

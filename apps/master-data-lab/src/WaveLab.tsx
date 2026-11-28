@@ -1,0 +1,31 @@
+import {useState} from 'react';
+import {travellingWave,standingWave} from '../../../packages/academy/content/science-models';
+type Mode='travelling'|'interference'|'standing';
+const fmt=(n:number,d=3)=>Math.abs(n)<.5*10**(-d)?(0).toFixed(d):n.toFixed(d);
+export function WaveLab(){
+ const [mode,setMode]=useState<Mode>('travelling'),[amplitude,setA]=useState(.1),[wavelength,setL]=useState(1),[frequency,setF]=useState(1),[phaseDegrees,setPhase]=useState(0),[time,setTime]=useState(0),[harmonic,setH]=useState(2);
+ const input={amplitude,wavelength,frequency,phaseDegrees,time,position:0};
+ const w=travellingWave(input),s=standingWave(amplitude,harmonic,time,0),standing=mode==='standing',interference=mode==='interference',length=standing?s.length:4,limit=interference?.4:.2;
+ const px=(x:number)=>50+280*x/length,py=(y:number)=>120-82*y/limit;
+ const path=(fn:(x:number)=>number)=>Array.from({length:321},(_,i)=>{const x=i*length/320;return (i?'L':'M')+px(x)+' '+py(fn(x));}).join(' ');
+ const sample=(x:number)=>travellingWave({...input,position:x});
+ const range=(label:string,value:number,set:(v:number)=>void,min:number,max:number,step:number,unit:string,digits:number)=><label>{label}: {value.toFixed(digits)} {unit}<input aria-label={label} type="range" min={min} max={max} step={step} value={value} onChange={e=>set(Number(e.target.value))}/></label>;
+ const modeLabel=standing?'Fixed-end standing wave':interference?'Superposition of equal-frequency co-propagating waves':'Right-travelling sinusoidal wave';
+ return <figure className="academic-figure"><h3>Explore waves and superposition</h3><p>Predict the pattern, change one quantity, then scrub through time. Compare the motion of the pattern with the oscillation of the medium.</p>
+ <label>Wave model <select aria-label="Wave model" value={mode} onChange={e=>setMode(e.target.value as Mode)}><option value="travelling">Travelling wave</option><option value="interference">Interference</option><option value="standing">Standing wave</option></select></label>
+ {range('Wave amplitude',amplitude,setA,.05,.2,.05,'m',2)}
+ {!standing&&<>{range('Wave wavelength',wavelength,setL,.5,2,.25,'m',2)}{range('Wave frequency',frequency,setF,.5,2,.25,'Hz',2)}</>}
+ {interference&&range('Wave phase difference',phaseDegrees,setPhase,0,360,30,'°',0)}
+ {standing&&range('Standing harmonic',harmonic,setH,1,4,1,'',0)}
+ {range('Wave time',time,setTime,0,2,.01,'s',2)}
+ <button type="button" onClick={()=>{setMode('travelling');setA(.1);setL(1);setF(1);setPhase(0);setTime(0);setH(2);}}>Reset waves</button>
+ <svg viewBox="0 0 360 260" role="img" aria-label={modeLabel+' displacement versus position'}><rect x="50" y="38" width="280" height="164" fill="#f8fafc" stroke="#cbd5e1"/>
+ {[0,.25,.5,.75,1].map(r=><g key={r}><line x1={px(r*length)} x2={px(r*length)} y1="38" y2="202" stroke="#dce4ea"/><text x={px(r*length)} y="220" textAnchor="middle" fontSize="10" fill="#334155">{r*length}</text></g>)}
+ {[-1,-.5,0,.5,1].map(r=><g key={r}><line x1="50" x2="330" y1={py(r*limit)} y2={py(r*limit)} stroke={r===0?'#64748b':'#dce4ea'}/><text x="44" y={py(r*limit)+4} textAnchor="end" fontSize="10" fill="#334155">{fmt(r*limit,2)}</text></g>)}
+ {standing?<><path d={path(x=>standingWave(amplitude,harmonic,time,x).envelope)} fill="none" stroke="#64748b" strokeDasharray="4 4"/><path d={path(x=>-standingWave(amplitude,harmonic,time,x).envelope)} fill="none" stroke="#64748b" strokeDasharray="4 4"/><path d={path(x=>standingWave(amplitude,harmonic,time,x).displacement)} fill="none" stroke="#10283f" strokeWidth="2.5"/>{s.nodes.map(x=><circle key={x} cx={px(x)} cy={py(0)} r="4" fill="#b45309"/>)}{s.antinodes.map(x=><line key={x} x1={px(x)} x2={px(x)} y1={py(amplitude)} y2={py(-amplitude)} stroke="#007a70" strokeDasharray="2 4" opacity=".65"/>)}</>:<>{interference&&<><path d={path(x=>sample(x).first)} fill="none" stroke="#2563eb" strokeWidth="1.5" strokeDasharray="6 4"/><path d={path(x=>sample(x).second)} fill="none" stroke="#b45309" strokeWidth="1.5" strokeDasharray="2 4"/></>}<path d={path(x=>interference?sample(x).resultant:sample(x).first)} fill="none" stroke="#10283f" strokeWidth="2.5"/></>}
+ <text x="50" y="22" fontSize="12" fill="#334155">Displacement (m)</text><text x="190" y="245" textAnchor="middle" fontSize="12" fill="#334155">Position (m)</text></svg>
+ {standing?<p role="status">Harmonic: {harmonic} · Frequency: {fmt(s.frequency)} Hz · Wavelength: {fmt(s.wavelength)} m · Wave speed: {fmt(s.speed)} m/s · Nodes: {s.nodes.length} · Antinodes: {s.antinodes.length}</p>:<p role="status">Wave speed: {fmt(w.speed)} m/s · Period: {fmt(w.period)} s{interference?' · Resultant amplitude: '+fmt(w.resultantAmplitude)+' m':''}</p>}
+ {standing?<p>Nodes (m): {s.nodes.map(x=>fmt(x)).join(', ')}. Antinodes (m): {s.antinodes.map(x=>fmt(x)).join(', ')}. Orange dots mark fixed nodes; vertical dashed guides mark antinodes; grey curves show the displacement limits.</p>:interference?<p>Blue dashed: wave 1. Orange dotted: wave 2. Dark solid: their algebraic sum. Both waves have equal amplitude, frequency, wavelength and direction.</p>:<p>Dark curve: y = A sin(kx − ωt). The pattern moves toward positive x; the medium oscillates transversely.</p>}
+ <details><summary>Check your prediction</summary>{standing?<p>At harmonic n the string has n antinodes and n+1 nodes, including its fixed endpoints. The wavelength is 2L/n and frequency is nv/(2L). The nodes remain at zero displacement for all times.</p>:interference?<p>At phase difference 0° the waves reinforce with amplitude 2A. At 180° they cancel completely. This example uses identical frequencies and is not a beat-frequency model.</p>:<p>For fixed wavelength, doubling frequency doubles propagation speed in this mathematical model. In a fixed nondispersive medium, speed is set by the medium and frequency and wavelength cannot be chosen independently.</p>}</details>
+ <figcaption>{standing?'Ideal fixed-fixed string, L = 2 m, v = 2 m/s. The amplitude control sets maximum antinode displacement.':'Ideal linear waves; wavelength and frequency are varied independently to explore v = fλ across different possible media.'} Time is scrubbed manually. This is a draft historical-reference teaching demonstration, not a laboratory measurement.</figcaption></figure>;
+}
