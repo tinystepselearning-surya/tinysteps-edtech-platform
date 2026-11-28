@@ -1582,6 +1582,87 @@ export const chapterPages=[
         "condition": "Representative aromatic azo compound."
       }
     ]
+  },
+
+  {
+    "id": "chapter-physics-19",
+    "unitId": "jm26-physics-19",
+    "subject": "physics",
+    "path": "/jee-main/physics/electronic-devices-semiconductors/",
+    "title": "Electronic devices and semiconductors",
+    "summary": "Semiconductor junctions, rectification, optical devices, Zener regulation and digital logic.",
+    "formulas": [
+      {
+        "title": "Forward diode bias",
+        "expression": "p potential higher than n potential",
+        "condition": "Conventional p–n diode."
+      },
+      {
+        "title": "Rectifier pulse frequency",
+        "expression": "half-wave f; full-wave 2f",
+        "condition": "Ideal sinusoidal input of frequency f."
+      },
+      {
+        "title": "LED and photodiode",
+        "expression": "Electrical to optical; optical to electrical",
+        "condition": "Representative device functions."
+      },
+      {
+        "title": "Zener regulation",
+        "expression": "Vout≈Vz",
+        "condition": "Rated breakdown operation with current limiting."
+      },
+      {
+        "title": "AND and OR",
+        "expression": "AND=1 only when both 1; OR=1 if either 1",
+        "condition": "Two-input positive logic."
+      },
+      {
+        "title": "NAND and NOR",
+        "expression": "NOT(AND); NOT(OR)",
+        "condition": "Two-input positive logic."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-19",
+    "unitId": "jm26-chemistry-19",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/biomolecules/",
+    "title": "Biomolecules",
+    "summary": "Carbohydrates, peptide structure, nucleic acid composition and vitamin and hormone classification.",
+    "formulas": [
+      {
+        "title": "Glucose and fructose",
+        "expression": "C₆H₁₂O₆",
+        "condition": "Different connectivity; open-chain aldose and ketose."
+      },
+      {
+        "title": "Sucrose hydrolysis",
+        "expression": "sucrose + water → glucose + fructose",
+        "condition": "Complete hydrolysis."
+      },
+      {
+        "title": "Peptide linkage",
+        "expression": "–CO–NH–",
+        "condition": "Adjacent amino acid residues."
+      },
+      {
+        "title": "Linear peptide bonds",
+        "expression": "n−1",
+        "condition": "One unbranched peptide of n residues."
+      },
+      {
+        "title": "DNA base pairing",
+        "expression": "A=T; G=C",
+        "condition": "Base counts in a conventional complete duplex."
+      },
+      {
+        "title": "Vitamin solubility",
+        "expression": "A,D,E,K fat-soluble; B,C water-soluble",
+        "condition": "General classification, not medical advice."
+      }
+    ]
   }
 
 ] as const;
