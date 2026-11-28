@@ -1,0 +1,53 @@
+name: EDX verification (no deployment)
+on:
+  pull_request:
+  push:
+    branches: [main, dev/edx-02-foundation]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm test
+      - run: npm run build
+      - name: Dependency advisory gate
+        run: npm audit --audit-level=high
+      - name: Independent release plans (no deployment)
+        run: |
+          mkdir -p release-evidence
+          node scripts/release-plan.mjs academy tiny-steps-academy-7a886 tiny-steps-academy-7a886 > release-evidence/academy.json
+          node scripts/release-plan.mjs admissions tiny-steps-admissions tiny-steps-admissions > release-evidence/admissions.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edx-release-plans
+          path: release-evidence/
+      - name: Install isolated verification toolchain
+        run: |
+          mkdir -p "$RUNNER_TEMP/edx-tools"
+          npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
+          "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser checks through isolated Firebase Hosting emulators
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
+          node scripts/prepare-hosting-emulator.mjs
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy --config .edx-emulator-academy.json "node scripts/browser-hosting-smoke.mjs academy"
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-admissions --config .edx-emulator-admissions.json "node scripts/browser-hosting-smoke.mjs admissions"
+      - name: Capture browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edx-browser-evidence
+          path: release-evidence/browser/
+          if-no-files-found: ignore

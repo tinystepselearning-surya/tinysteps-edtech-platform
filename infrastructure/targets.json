@@ -1,0 +1,24 @@
+{
+  "academy": {
+    "projectId": "tiny-steps-academy-7a886",
+    "siteId": "tiny-steps-academy-7a886",
+    "appId": "1:207685255578:web:4b6337db8d23c135af7a23",
+    "projectNumber": "207685255578",
+    "measurementId": "G-9PG73LDPK7",
+    "authDomain": "tiny-steps-academy-7a886.firebaseapp.com",
+    "storageBucket": "tiny-steps-academy-7a886.firebasestorage.app",
+    "domain": "academy.tinystepslearning.com",
+    "databaseId": "(default)"
+  },
+  "admissions": {
+    "projectId": "tiny-steps-admissions",
+    "siteId": "tiny-steps-admissions",
+    "appId": "1:528333125571:web:ab049091470bbdf383ef76",
+    "projectNumber": "528333125571",
+    "measurementId": "G-1R562HNRC8",
+    "authDomain": "tiny-steps-admissions.firebaseapp.com",
+    "storageBucket": "tiny-steps-admissions.firebasestorage.app",
+    "domain": "admissions.tinystepslearning.com",
+    "databaseId": "(default)"
+  }
+}

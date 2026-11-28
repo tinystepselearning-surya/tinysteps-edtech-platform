@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const name=process.argv[2];
+assert.ok(['academy','admissions'].includes(name),'Unknown application');
+const dir=new URL('../apps/'+name+'/',import.meta.url);
+const {render}=await import(new URL('.ssr/entry-server.js',dir).href);
+const path=new URL('dist/index.html',dir);
+const html=readFileSync(path,'utf8');
+const marker='<div id="root"></div>';
+assert.equal(html.split(marker).length,2,'Expected one empty root');
+const markup=render();
+assert.match(markup,/<h1[^>]*>/);
+writeFileSync(path,html.replace(marker,()=>'<div id="root">'+markup+'</div>'));
