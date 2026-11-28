@@ -21,9 +21,22 @@ try{
  await w.getByLabel('Approved curriculum').selectOption('curriculum-1');await w.getByRole('button',{name:'Create offering draft'}).click();await approve('offering-1');
  await w.getByLabel('Approved offering').selectOption('offering-1');await w.getByLabel('Illustrative fee (INR)').fill('5000');await w.getByRole('button',{name:'Create price draft'}).click();await approve('price-1');
  assert.equal(await w.locator('ol li').count(),9);
+ const content=page.getByRole('region',{name:'Academic content lab'});
+ await content.getByRole('button',{name:'Save content draft'}).click();
+ const lesson=content.locator('.content-queue article').filter({has:page.getByRole('heading',{name:'Set operations and counting',exact:true})});
+ await lesson.getByRole('button',{name:'Submit content'}).click();
+ await lesson.getByRole('button',{name:'Simulate approval'}).click();
+ assert.match(await lesson.innerText(),/approved/i);assert.match(await lesson.innerText(),/Publication blocked/);
+ await lesson.getByRole('button',{name:'Withdraw content'}).click();
+ assert.match(await lesson.innerText(),/withdrawn/i);
+ await lesson.getByRole('button',{name:'Load for amendment'}).click();
+ await content.getByRole('button',{name:'Save content draft'}).click();
+ assert.match(await lesson.innerText(),/Version 2/);
+ assert.equal(await content.locator('ol li').count(),5);
  await mkdir('release-evidence/browser',{recursive:true});await page.screenshot({path:'release-evidence/browser/academy-lab-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile overflow');await page.screenshot({path:'release-evidence/browser/academy-lab-mobile.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  await page.reload();await page.getByRole('heading',{name:'Academy course governance'}).waitFor();assert.equal(await page.locator('.workspace ol li').count(),0);
- console.log('Academy lab: curriculum, offering, price approval, audit, mobile layout and reset PASS');
+ assert.equal(await page.getByRole('region',{name:'Academic content lab'}).locator('ol li').count(),0);
+ console.log('Academy lab: curriculum, offering, price and content workflow, audit, mobile layout and reset PASS');
 }finally{if(browser)await browser.close();server.kill('SIGTERM');}
