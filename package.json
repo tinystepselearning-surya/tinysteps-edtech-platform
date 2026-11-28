@@ -11,18 +11,19 @@
     "dev:admissions": "vite apps/admissions --host 127.0.0.1 --port 4174 --strictPort",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
-    "build:academy": "vite build apps/academy",
-    "build:admissions": "vite build apps/admissions",
-    "build": "npm run typecheck && npm run build:academy && npm run build:admissions && node scripts/verify-build.mjs"
+    "build:academy": "vite build apps/academy && vite build apps/academy --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs academy",
+    "build:admissions": "vite build apps/admissions && vite build apps/admissions --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs admissions",
+    "build": "npm run typecheck && npm run build:academy && npm run build:admissions && node scripts/verify-build.mjs",
+    "release:plan": "node scripts/release-plan.mjs"
   },
   "dependencies": {
-    "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react": "~19.2.0",
+    "react-dom": "~19.2.0"
   },
   "devDependencies": {
     "@types/react": "19.2.0",
     "@types/react-dom": "19.2.0",
     "typescript": "5.9.3",
-    "vite": "7.2.2"
+    "vite": "^7.3.7"
   }
 }

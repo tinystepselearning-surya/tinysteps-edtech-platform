@@ -1,0 +1,14 @@
+# EDX-02C/D — guarded initial Hosting release
+Status: candidate; no production approval. This is a permanent foundation with preview-only content, not a launch. No SDK or live collection is enabled.
+## Scope and preconditions
+Architecture PR #1 remains unmerged. Confirm rules in the console, IAM separately, and project identities before release. Obtain an approved exact commit with a committed npm lockfile, passing npm ci, audit (review moderate/low findings too), tests, static render checks and browser smoke tests. Verify Firebase CLI config parsing via isolated emulation before live use. No Firebase credentials in CI. No broad deploy command. No write to English or demonstration project.
+## Local verification
+Use the pinned Node version. npm ci; npm test; npm run build. Run both release plans, compare hashes with approved build. Configs are at repository root; plans are read-only and fail on wrong project/site/build directory, missing noindex or unexpected files. Plans are not authorization and cannot prevent an operator with broader cloud permissions from bypassing them.
+## Hosting target and domain sequence
+1. Owner approves preview-only Hosting release; establish project-scoped deploy identities; verify no prior releases or capture rollback versions.
+2. Deploy only the approved Hosting artifact to tiny-steps-academy-7a886 or tiny-steps-admissions respectively, with explicit config and project. Do not deploy rules, functions, indexes, or storage. Confirm default web.app HTTPS and correct division, noindex header, correct 404, no data collection.
+3. Record existing DNS and domain state. Transfer one custom domain at a time via Firebase Hosting console using the destination site's actual transfer/setup instructions. Firebase Quick Setup supports transfers from other Hosting sites; follow actual console instructions, not guessed DNS values. Change only the specific CNAME if instructed. Confirm certificate and content on custom hostname from multiple resolvers. Reverify existing English site. Rollback: retain original site, original DNS values, and console state; reattach old domain if needed, allowing for DNS/TLS delays. Zero downtime is not guaranteed.
+4. Only after both new sites are connected, verified and accepted, inspect old sites and confirm no domain, release, or traffic dependencies. Owner separately authorizes deleting tinysteps-learning-academy and tinysteps-learning-admissions from tinysteps-react-v1. Never delete tinysteps-react-v1 default site. Site deletion is irreversible.
+Reference: https://firebase.google.com/docs/hosting/custom-domain
+## Release gates still open
+Committed lockfile; actual dependency audit result; browser and Hosting emulator checks; deployed rules/IAM verification; architecture review; release approval; DNS and HTTPS verification. Noindex is not authentication; avoid sensitive content in publicly reachable preview.

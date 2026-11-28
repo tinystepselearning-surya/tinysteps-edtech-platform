@@ -20,16 +20,16 @@ test('production target allowlist is exact and separate',()=>{
 });
 for(const name of Object.keys(expected)){
   test(name+' hosting config explicitly scopes the site and build output',()=>{
-    const h=JSON.parse(read('infrastructure/hosting/'+name+'.json')).hosting;
+    const h=JSON.parse(read('firebase.'+name+'.json')).hosting;
     assert.equal(h.site,expected[name]);
-    assert.equal(h.public,'../../apps/'+name+'/dist');
+    assert.equal(h.public,'apps/'+name+'/dist');
     assert.ok(h.headers.some(r=>r.source==='**'&&r.headers.some(x=>x.key==='X-Robots-Tag'&&x.value.includes('noindex'))));
     assert.ok(!('rewrites' in h));
   });
   test(name+' source has preview indexing protection and no SDK bootstrap',()=>{
     assert.match(read('apps/'+name+'/index.html'),/noindex,nofollow/);
     assert.match(read('apps/'+name+'/public/robots.txt'),/Disallow: \/\s*$/);
-    assert.doesNotMatch(read('apps/'+name+'/src/main.tsx'),/firebase|initializeApp|getFirestore|getAnalytics|fetch\(/i);
+    assert.doesNotMatch(read('apps/'+name+'/src/main.tsx')+read('apps/'+name+'/src/App.tsx'),/firebase|initializeApp|getFirestore|getAnalytics|fetch\(/i);
   });
 }
 test('draft rules deny client reads and writes',()=>assert.match(read('infrastructure/firestore/deny-all.rules'),/allow read, write: if false;/));
