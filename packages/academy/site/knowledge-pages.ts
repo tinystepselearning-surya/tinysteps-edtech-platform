@@ -1344,6 +1344,92 @@ export const chapterPages=[
         "condition": "Nearest front–rear C–H dihedral angle."
       }
     ]
+  },
+
+  {
+    "id": "chapter-physics-16",
+    "unitId": "jm26-physics-16",
+    "subject": "physics",
+    "path": "/jee-main/physics/ray-wave-optics/",
+    "title": "Ray optics and wave optics",
+    "summary": "Reflection, refraction, lenses, optical instruments, interference, diffraction and polarization.",
+    "formulas": [
+      {
+        "title": "Snell law",
+        "expression": "n₁ sin i=n₂ sin r",
+        "condition": "Angles from normal."
+      },
+      {
+        "title": "Critical angle",
+        "expression": "sin ic=n₂/n₁",
+        "condition": "From higher to lower index."
+      },
+      {
+        "title": "Thin lens",
+        "expression": "1/f=1/v−1/u; m=v/u",
+        "condition": "Cartesian convention; incident light left to right."
+      },
+      {
+        "title": "Spherical mirror",
+        "expression": "1/f=1/v+1/u; m=−v/u",
+        "condition": "Cartesian convention."
+      },
+      {
+        "title": "Telescope angular magnification",
+        "expression": "|M|=fo/fe",
+        "condition": "Normal adjustment."
+      },
+      {
+        "title": "Double slit",
+        "expression": "β=λD/d",
+        "condition": "Coherent sources; small angles."
+      },
+      {
+        "title": "Single slit central width",
+        "expression": "w≈2λD/a",
+        "condition": "Fraunhofer small-angle screen approximation."
+      },
+      {
+        "title": "Malus law",
+        "expression": "I=I₀ cos²θ",
+        "condition": "Linearly polarized incident light."
+      },
+      {
+        "title": "Brewster condition",
+        "expression": "tan iB=n₂/n₁",
+        "condition": "Transparent nonmagnetic dielectric interface."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-16",
+    "unitId": "jm26-chemistry-16",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/halogen-containing-organic-compounds/",
+    "title": "Halogen-containing organic compounds",
+    "summary": "Carbon–halogen bonding, haloalkanes, haloarenes and nucleophilic substitution mechanisms.",
+    "formulas": [
+      {
+        "title": "Simple SN1 rate",
+        "expression": "rate=k[substrate]",
+        "condition": "Rate-determining unimolecular ionisation."
+      },
+      {
+        "title": "Simple SN2 rate",
+        "expression": "rate=k[substrate][nucleophile]",
+        "condition": "Concerted bimolecular substitution."
+      },
+      {
+        "title": "SN2 stereochemistry",
+        "expression": "Backside attack; inversion",
+        "condition": "At reacting stereocentre under simple SN2."
+      },
+      {
+        "title": "Aryl halide bonding",
+        "expression": "Conjugation; partial C–X double-bond character",
+        "condition": "Halogen directly bonded to aromatic carbon."
+      }
+    ]
   }
 
 ] as const;

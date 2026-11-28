@@ -2,6 +2,32 @@ import {academicReference} from './academic-pages.ts';
 type AnswerPair=readonly [string,string];
 const conceptAnswers:Record<string,AnswerPair>={
 
+  "physics-ray-optics": [
+    "How do reflection and refraction determine image formation?",
+    "Reflection obeys equality of incidence and reflection angles measured from the normal. Refraction at a boundary obeys n₁ sin i=n₂ sin r. Total internal reflection requires travel from higher to lower refractive index and incidence exceeding the critical angle, with sin ic=n₂/n₁. With the Cartesian sign convention and incident light travelling left to right, a thin lens obeys 1/f=1/v−1/u and transverse magnification m=v/u. Spherical mirrors instead obey 1/f=1/v+1/u and m=−v/u. Distances and focal lengths must be signed consistently."
+  ],
+  "physics-optical-instruments": [
+    "How do optical instruments increase angular size?",
+    "A simple magnifier uses a converging lens to produce a virtual enlarged view. For a relaxed eye and final image at infinity, its angular magnification is D/f, where D is the conventional near-point distance (often 25 cm). A compound microscope uses an objective to form a magnified real intermediate image and an eyepiece to magnify its angular size. An astronomical refracting telescope in normal adjustment has angular magnification magnitude fo/fe and tube length fo+fe for positive objective and eyepiece focal lengths. Its image is inverted."
+  ],
+  "physics-wave-optics": [
+    "What determines fringe spacing in interference and diffraction?",
+    "Coherent waves maintain a stable phase relationship. In Young's double-slit experiment with equal-phase sources and small angles, constructive interference occurs at path difference mλ, destructive at (m+1/2)λ and fringe spacing β=λD/d, with screen distance D much larger than slit separation d. For Fraunhofer single-slit diffraction of width a, minima satisfy a sin θ=mλ for nonzero integer m; the central maximum spans approximately 2λD/a on a distant screen in the small-angle limit. Interference redistributes intensity; it does not destroy total energy."
+  ],
+  "physics-polarization": [
+    "What does polarization reveal about light?",
+    "Polarization describes the direction or time evolution of the electric-field oscillation transverse to light propagation. An ideal linear polarizer transmits half the intensity of unpolarized incident light. For linearly polarized incident light, Malus's law gives I=I₀ cos²θ where θ is the angle between polarization and transmission axis. At Brewster incidence at a transparent nonmagnetic dielectric interface, reflected light is ideally linearly polarized perpendicular to the plane of incidence, and tan iB=n₂/n₁."
+  ],
+  "chem-halogen-bond": [
+    "How does carbon–halogen bonding affect organic reactivity?",
+    "Carbon–halogen bonds in typical haloalkanes are polar, with electron density displaced toward the more electronegative halogen. Bond strength, leaving-group ability, carbon structure, solvent and nucleophile all influence substitution rates. Aryl halides differ from haloalkanes: conjugation gives the aryl carbon–halogen bond partial double-bond character and ordinary SN1 or SN2 pathways are usually unfavourable. Some stable halogenated compounds persist in the environment; specific chlorofluorocarbons contribute to stratospheric ozone depletion after releasing chlorine radicals under ultraviolet radiation."
+  ],
+  "chem-substitution-mechanisms": [
+    "How do SN1 and SN2 mechanisms differ?",
+    "In a simple SN1 mechanism the rate-determining ionisation forms a carbocation, giving rate k[substrate]; tertiary substrates and polar protic solvents often favour this pathway when suitable. A simple SN2 mechanism is concerted backside attack with simultaneous leaving-group departure, giving rate k[substrate][nucleophile] and inversion at the reacting stereocentre. Less hindered methyl and primary substrates often favour SN2, especially with suitable nucleophiles in polar aprotic solvents. SN1 may give a mixture of stereochemical products, not necessarily exactly equal amounts; elimination and rearrangement can compete."
+  ]
+,
+
   "physics-em-spectrum": [
     "How is the electromagnetic spectrum organised?",
     "Electromagnetic waves are ordered by increasing frequency as radio, microwave, infrared, visible, ultraviolet, X-ray and gamma radiation. In vacuum all travel at speed c and obey c=fλ, so higher frequency means shorter wavelength. Photon energy increases with frequency, E=hf. Band boundaries are approximate and some naming conventions overlap; X-rays and gamma rays may also be distinguished by their origin. Representative applications include radio communication, infrared thermal imaging, visible imaging and X-ray radiography."
@@ -291,6 +317,16 @@ const conceptAnswers:Record<string,AnswerPair>={
   ]
 };
 const chapterAnswers:Record<string,AnswerPair>={
+
+  "jm26-physics-16": [
+    "How do ray optics and wave optics differ?",
+    "Ray optics models light paths using reflection and refraction when wavelength effects are negligible. Wave optics describes interference, diffraction and polarization using phase and field behaviour. Both models apply in their appropriate regimes and explain different optical observations."
+  ],
+  "jm26-chemistry-16": [
+    "What determines the substitution behaviour of halogen-containing organic compounds?",
+    "The carbon structure, carbon–halogen bond, leaving group, nucleophile and solvent influence substitution. Simple SN1 and SN2 mechanisms have distinct rate laws and stereochemical consequences, while aryl halides are generally resistant to these ordinary pathways."
+  ]
+,
 
   "jm26-physics-15": [
     "What are electromagnetic waves?",
