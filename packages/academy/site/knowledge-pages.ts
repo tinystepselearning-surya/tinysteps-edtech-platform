@@ -839,7 +839,114 @@ export const chapterPages=[
         "condition": "Explanations depend on the property."
       }
     ]
+  },
+
+  {
+    "id": "chapter-mathematics-11",
+    "unitId": "jm26-mathematics-11",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/three-dimensional-geometry/",
+    "title": "Three-dimensional geometry",
+    "summary": "Spatial coordinates, direction ratios, lines and shortest separation.",
+    "formulas": [
+      {
+        "title": "Space distance",
+        "expression": "d=√[(Δx)²+(Δy)²+(Δz)²]",
+        "condition": "Cartesian coordinates."
+      },
+      {
+        "title": "Internal division",
+        "expression": "R=(nP+mQ)/(m+n)",
+        "condition": "PR:RQ=m:n, m,n positive."
+      },
+      {
+        "title": "Spatial line",
+        "expression": "r=a+tb",
+        "condition": "Nonzero direction vector b."
+      },
+      {
+        "title": "Angle between lines",
+        "expression": "cos θ=|b·d|/(|b||d|)",
+        "condition": "Acute angle between unoriented lines."
+      },
+      {
+        "title": "Skew line distance",
+        "expression": "D=|(c−a)·(b×d)|/|b×d|",
+        "condition": "Nonparallel directions."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-11",
+    "unitId": "jm26-physics-11",
+    "subject": "physics",
+    "path": "/jee-main/physics/electrostatics/",
+    "title": "Electrostatics",
+    "summary": "Coulomb interactions, electric fields, flux, potential and capacitors.",
+    "formulas": [
+      {
+        "title": "Coulomb force",
+        "expression": "F=k|q₁q₂|/r²",
+        "condition": "Point charges in vacuum."
+      },
+      {
+        "title": "Gauss's law",
+        "expression": "ΦE=Qenclosed/ε₀",
+        "condition": "Net outward electric flux through a closed surface in vacuum."
+      },
+      {
+        "title": "Point charge potential",
+        "expression": "V=kq/r",
+        "condition": "Zero potential at infinity."
+      },
+      {
+        "title": "Potential energy change",
+        "expression": "ΔU=qΔV",
+        "condition": "Work by field = −ΔU."
+      },
+      {
+        "title": "Parallel plate capacitor",
+        "expression": "C=εA/d",
+        "condition": "Uniform dielectric, negligible fringing."
+      },
+      {
+        "title": "Stored energy",
+        "expression": "U=CV²/2=Q²/(2C)",
+        "condition": "Linear capacitor."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-11",
+    "unitId": "jm26-chemistry-11",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/d-f-block-elements/",
+    "title": "D- and F-block elements",
+    "summary": "Transition-metal configurations, magnetism, redox and inner-transition trends.",
+    "formulas": [
+      {
+        "title": "Spin-only magnetic moment",
+        "expression": "μ=√[n(n+2)] BM",
+        "condition": "n unpaired electrons; neglect orbital contributions."
+      },
+      {
+        "title": "Acidic permanganate reduction",
+        "expression": "MnO₄⁻+8H⁺+5e⁻→Mn²⁺+4H₂O",
+        "condition": "Acidic medium, product Mn²⁺."
+      },
+      {
+        "title": "Acidic dichromate reduction",
+        "expression": "Cr₂O₇²⁻+14H⁺+6e⁻→2Cr³⁺+7H₂O",
+        "condition": "Acidic medium."
+      },
+      {
+        "title": "Lanthanoid contraction",
+        "expression": "Comparable Ln³⁺ radii generally decrease across the series",
+        "condition": "Imperfect 4f shielding; compare like oxidation state."
+      }
+    ]
   }
+
 ] as const;
 export const subjectPages=[{id:'subject-mathematics',subject:'mathematics',path:'/jee-main/mathematics/',title:'JEE Main Mathematics'},{id:'subject-physics',subject:'physics',path:'/jee-main/physics/',title:'JEE Main Physics'},{id:'subject-chemistry',subject:'chemistry',path:'/jee-main/chemistry/',title:'JEE Main Chemistry'}] as const;
 export const examSourceLinks=[{title:'Official JEE Main website',url:'https://jeemain.nta.nic.in/'},{title:'Official notices and documents',url:'https://jeemain.nta.nic.in/documents/'},{title:'2027 syllabus listing',url:'https://jeemain.nta.nic.in/document/syllabus-2027/'}] as const;
