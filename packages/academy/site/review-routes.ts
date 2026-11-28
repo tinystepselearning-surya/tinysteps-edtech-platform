@@ -15,7 +15,7 @@ export const reviewRoutes=[
  {id:'practice',path:'/practice/',title:'Practice and tests',description:'Try original draft practice questions and simulated feedback.'},
  {id:'academic',path:'/review/academic/',title:'Academic engineering review',description:'Fictional academic governance simulation.'},
  {id:'content',path:'/review/content/',title:'Content engineering review',description:'Fictional authoring and review simulation.'},
- {id:'site-plan',path:'/review/site-plan/',title:'Website structure review',description:'Internal planned page inventory and evidence requirements.'}
+ {id:'site-plan',path:'/review/site-plan/',title:'Website structure review',description:'Internal planned page inventory and evidence requirements.'},
  {id:'exam-guide',path:'/jee-main/exam/',title:'JEE Main examination guide',description:'Official examination resources and historical-reference scope.'},
  ...subjectPages.map(p=>({id:p.id,path:p.path,title:p.title,description:'Explore historical syllabus units, original draft notes and practice.'})),
  ...chapterPages.map(p=>({id:p.id,path:p.path,title:p.title,description:p.summary}))
