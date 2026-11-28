@@ -1,0 +1,19 @@
+# EDX assessment remediation — Phase 12.7
+Audit baseline 516c37ed954090f7b2be2e6260280f76699a9969; integrated run 46194943023 passed. No production access assumed. Each increment requires unit/build/browser verification and hosting review approval.
+
+| Finding | Action | Gate |
+|---|---|---|
+| A01 | Preserve active practice request; block concurrent practice/timed starts; warn on unload | 12.7A candidate browser checks |
+| A02 | Automatically submit saved practice answers on expiry, like timed tests | 12.7A candidate browser checks |
+| A06 | Immutable result question metadata, marking rules and reconciliation | 12.7B |
+| A07 | Use compatible version/revision evidence, remove hardcoded version 1 assumption | 12.7B |
+| A08 | Historical reporting from result snapshots, not mutable catalogue | 12.7B |
+| A09 | Indexed current revision lookup and discovery, benchmark realistic workloads | 12.7C |
+| Regression | Integrated lifecycle, scoring, version, mobile and release audit | 12.7D |
+| A03 | Server-only answer keys, separate student-safe question projections | Production backend gate |
+| A04 | Authenticated, server-authoritative attempts, deadlines, scoring, concurrency and idempotent submissions | Production backend gate |
+| A05 | Durable scoped assessment and learning records; retention, recovery and migration tests | Production backend gate |
+| A10 | Faculty difficulty labels and empirical calibration after sufficient validated data | Academic gate |
+| A11 | Current-cycle syllabus reconciliation and authenticated independent faculty review | Academic gate |
+
+12.7A: intra-app navigation retains active attempt; a replacement request redirects to the existing practice without remount. One active assessment across both local workspaces. Browser beforeunload warning is best effort only; reload/tab close still resets all local data. Practice expiry submits saved responses when the page is executing, including while hidden; background throttling and tab closure are not durable/server-authoritative deadlines. Scoring unchanged. Browser smoke uses controlled clock, checks saved response protection, cross-workspace exclusion, automatic submission, one recorded session and normal next-set preparation. No persistent data or production deployments. Do not consider A03–A05 or A10–A11 closed.
