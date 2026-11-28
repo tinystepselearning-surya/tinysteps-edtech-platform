@@ -78,6 +78,10 @@ try{
  assert.equal(await second.getByLabel('Numerical response').inputValue(),'5');
  await practice.getByRole('button',{name:'Submit sample practice'}).click();
  assert.match(await practice.getByRole('region',{name:'Practice result'}).innerText(),/Score: 8 \/ 24/);
+ await practice.getByLabel('Practice set').selectOption('second');
+ assert.match(await practice.innerText(),/8 available questions/);
+ await practice.getByLabel('Question subject').selectOption('all');
+ assert.match(await practice.innerText(),/24 available questions/);
  await mkdir('release-evidence/browser',{recursive:true});await page.screenshot({path:'release-evidence/browser/academy-lab-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile overflow');await page.screenshot({path:'release-evidence/browser/academy-lab-mobile.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);

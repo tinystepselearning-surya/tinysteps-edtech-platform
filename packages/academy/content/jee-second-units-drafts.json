@@ -1,0 +1,1069 @@
+[
+  {
+    "id": "lesson-complex-plane-polar",
+    "title": "Complex plane, modulus and argument",
+    "conceptIds": [
+      "math-complex-plane"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Write z = a + ib, with a and b real and i² = −1. Its point in the Argand plane is (a,b). The modulus r = √(a²+b²) is distance from the origin. For z ≠ 0, its argument is an angle θ satisfying cos θ = a/r and sin θ = b/r. Choose the quadrant using both signs; the principal argument convention here is −π < θ ≤ π. Polar form is z = r(cos θ+i sin θ). Zero has modulus zero and no defined argument. The equation |z−w|=R describes a circle of radius R about w for R>0."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For z = −3+3i, r = 3√2 and the point is in quadrant II. cos θ=−1/√2, sin θ=1/√2, so θ=3π/4. For |z−(2−i)|=5, the centre is (2,−1) and radius 5. Substituting z=x+iy gives (x−2)²+(y+1)²=25."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find modulus and principal argument of −2−2i. Identify centre and radius of |z+1−2i|=3."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Modulus = 2√2; both coordinates are negative, so principal argument = −3π/4. Since z+1−2i=z−(−1+2i), centre is (−1,2), radius 3."
+        },
+        {
+          "kind": "misconception",
+          "text": "An inverse tangent of b/a alone does not identify the quadrant; it is also undefined when a=0. An argument can differ by a multiple of 2π."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain the geometry of |z−w| and why a negative real number has principal argument π under our convention."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-complex-algebra",
+    "title": "Complex arithmetic and conjugation",
+    "conceptIds": [
+      "math-complex-arithmetic",
+      "math-complex-plane"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Addition combines real and imaginary components; multiplication expands as algebra with i²=−1. The conjugate of a+ib is a−ib, so z times its conjugate equals |z|². For division by nonzero w, multiply numerator and denominator by its conjugate. In polar form, multiplication multiplies moduli and adds arguments; division divides moduli and subtracts arguments, modulo 2π. A modulus triangle inequality follows from vector addition: |z+w|≤|z|+|w|."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Compute (4+i)/(1−2i). Multiply by 1+2i: numerator 4+8i+i+2i²=2+9i, denominator 1+4=5. Thus quotient = 2/5+9i/5. Check by multiplying the quotient by 1−2i; it returns 4+i."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Compute (2−3i)(1+4i) and (2−3i)/(1+4i). Compare the modulus of the product with the product of moduli."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Product = 2+8i−3i−12i² = 14+5i. Quotient numerator (2−3i)(1−4i)=−10−11i; denominator 17. Product modulus √221 = √13 × √17."
+        },
+        {
+          "kind": "misconception",
+          "text": "Conjugation reverses the imaginary sign, not the real sign. Division by zero is undefined. In general |z+w| is not |z|+|w|."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive z/conjugate(z) for a nonzero z of modulus 1. Why does it have modulus 1?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-quadratic-structure",
+    "title": "Quadratic roots, discriminants and coefficient relations",
+    "conceptIds": [
+      "math-quadratic-roots",
+      "math-complex-arithmetic"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For ax²+bx+c=0 with real coefficients and a≠0, multiply by 4a and complete the square: (2ax+b)²=b²−4ac. Thus x=(−b±√D)/(2a), where D=b²−4ac. D positive gives two distinct real roots; D zero gives a repeated real root; D negative gives a nonreal conjugate pair. Expanding a(x−α)(x−β) gives α+β=−b/a and αβ=c/a. These relations also hold for complex roots. To impose root conditions, use both the discriminant and sum/product."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For 2x²−6x+5=0, D=36−40=−4. Roots are (6±2i)/4=(3±i)/2. Sum 3 and product 5/2 agree with coefficients. To form a monic equation with roots α²,β², sum = (α+β)²−2αβ=9−5=4; product=(5/2)²=25/4. Equation y²−4y+25/4=0."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For x²−kx+9=0, find all real k giving a repeated root. Then find conditions for two distinct positive roots."
+        },
+        {
+          "kind": "worked-example",
+          "text": "D=k²−36. Repeated roots at k=±6. Distinct positive roots require D>0, sum k>0 and product 9>0, giving k>6."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not infer both roots positive from positive sum alone. For complex coefficients, the sign-of-discriminant classification is not applicable."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive the sum and product of roots by expanding the factorization. Why is a=0 excluded?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-motion-graphs",
+    "title": "Reference frames, motion graphs and signed quantities",
+    "conceptIds": [
+      "physics-motion-reference",
+      "physics-motion-graphs"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Choose an origin, positive direction and time reference. Displacement is final minus initial position; distance accumulates path length. Average velocity equals displacement/time, average speed equals distance/time. Instantaneous velocity is the slope of x–t, and acceleration is the slope of v–t. Signed area under v–t equals displacement; area under |v|–t equals distance. If velocity changes sign, separate intervals before summing distances."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A particle moves at +4 m/s for 3 s and −2 m/s for 5 s. First displacement +12 m; second −10 m. Net displacement +2 m, distance 22 m, elapsed time 8 s. Average velocity 0.25 m/s; average speed 2.75 m/s. A graph with constant negative velocity has a negative slope in x–t, not necessarily negative position."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For x(t)=t²−6t+8 metres, 0≤t≤5 s, find the turning time, displacement and distance."
+        },
+        {
+          "kind": "worked-example",
+          "text": "v=2t−6, zero at t=3. Positions x(0)=8, x(3)=−1, x(5)=3. Displacement −5 m; distance 9+4=13 m."
+        },
+        {
+          "kind": "misconception",
+          "text": "Zero velocity at an instant does not imply zero acceleration. Speed is nonnegative; velocity may be negative. The area beneath an x–t graph is not displacement."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Describe how to determine turning points and total distance from a velocity graph."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-constant-acceleration",
+    "title": "Constant acceleration and piecewise motion",
+    "conceptIds": [
+      "physics-constant-acceleration",
+      "physics-motion-graphs"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For constant signed acceleration a and initial velocity u, v=u+at follows by integrating acceleration. Displacement s=ut+at²/2 follows by integrating velocity or taking the area of its linear graph. Eliminating time yields v²=u²+2as. These equations apply within intervals of constant acceleration only. Choose signs consistently and carry the final state of one interval into the next."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A particle begins at +6 m/s and accelerates at +2 m/s² for 4 s. v=14 m/s; s=6×4+2×16/2=40 m. It then decelerates at −7 m/s² until stopping: time 2 s, distance 14×2−7×4/2=14 m. Total 54 m over 6 s."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "An object moves initially at +10 m/s with a=−4 m/s² for 4 s. Find final velocity, displacement and distance."
+        },
+        {
+          "kind": "worked-example",
+          "text": "v=−6 m/s; s=40−32=8 m. It reverses after 2.5 s, travelling 12.5 m forward then 4.5 m backward. Distance=17 m."
+        },
+        {
+          "kind": "misconception",
+          "text": "v²=u²+2as cannot by itself identify the sign of final velocity. Negative acceleration is not always slowing down; compare its direction with velocity."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive v²=u²+2as by eliminating time from the two constant-acceleration equations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-projectile-components",
+    "title": "Projectile motion and component reasoning",
+    "conceptIds": [
+      "physics-projectile"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In the ideal model, neglect air resistance, take constant downward g and resolve initial velocity into ux=u cos θ and uy=u sin θ. Horizontal displacement x=ux t; vertical displacement y=uy t−gt²/2 relative to launch. At the apex vy=0 while vx remains constant. For equal launch and landing levels, T=2uy/g, H=uy²/(2g), R=ux T. Unequal levels require solving the vertical equation for the physically valid time. Eliminating time gives a quadratic trajectory when ux≠0."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A projectile has ux=12 m/s, uy=16 m/s and g=10 m/s². Time to apex 1.6 s, height 12.8 m; same-level return time 3.2 s; range 38.4 m. At t=1 s, x=12 m and y=16−5=11 m. Its velocity is (12,6) m/s."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A horizontal launch has speed 8 m/s from a point 45 m above level ground. With g=10 m/s², find flight time, horizontal range and vertical velocity at impact."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Vertical drop 45=5t² gives t=3 s. Horizontal range=8×3=24 m. Vertical velocity=−10×3=−30 m/s."
+        },
+        {
+          "kind": "misconception",
+          "text": "The equal-level range formula does not apply to launches from a height. At the apex only the vertical velocity is zero; acceleration still points downward."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive y as a function of x by eliminating t, and state the assumptions under which the curve is parabolic."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-relative-circular",
+    "title": "Relative velocity and uniform circular motion",
+    "conceptIds": [
+      "physics-relative-circular-motion",
+      "physics-motion-reference"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Relative velocity of A with respect to B is vA−vB, using the same inertial coordinate axes. For perpendicular components, use vector subtraction before calculating magnitude. In uniform circular motion, speed v is constant but direction changes. Angular speed ω=v/r; period T=2π/ω. Centripetal acceleration magnitude is v²/r=ω²r and direction is inward. This is a kinematic relation, not an additional force."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Two particles move at (6,0) and (0,8) m/s. Relative velocity (6,−8), magnitude 10 m/s. Separately, motion with r=2 m and ω=3 rad/s gives v=6 m/s and inward acceleration 18 m/s²."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A boat moves east at 5 m/s relative to water flowing north at 12 m/s. Find speed relative to ground. A particle moves around a circle of radius 4 m at 8 m/s; find inward acceleration."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Ground velocity is (5,12), magnitude 13 m/s. Centripetal acceleration is 64/4=16 m/s²."
+        },
+        {
+          "kind": "misconception",
+          "text": "Constant speed does not mean constant velocity. Relative speed is not always the difference of the two speed magnitudes."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a particle moving in a circle has acceleration even if its kinetic energy stays unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-bohr-spectra",
+    "title": "Atomic models, hydrogen energy levels and spectra",
+    "conceptIds": [
+      "chem-atomic-spectra"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Rutherford scattering motivates a small positively charged nucleus, but classical orbiting electrons do not explain stable atoms and line spectra. For the ideal hydrogen-like one-electron Bohr model, Eₙ≈−13.6 Z²/n² eV and rₙ≈0.529 n²/Z Å. An emission transition from higher energy to lower energy releases photon energy Eᵢ−E𝒻=hν=hc/λ. Absorption raises the energy. The series is determined by the lower level; n=1 Lyman, n=2 Balmer. The model does not correctly describe general multielectron atoms."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For hydrogen, E₂=−3.4 eV and E₁=−13.6 eV. A transition 2→1 releases 10.2 eV. With hc≈1240 eV nm, wavelength≈121.6 nm. Ionization from level 2 requires 3.4 eV to reach zero energy."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For hydrogen-like He⁺, calculate E₂ and E₄, and photon energy for 4→2. Use Z=2."
+        },
+        {
+          "kind": "worked-example",
+          "text": "E₂=−13.6 eV, E₄=−3.4 eV. Emitted energy=10.2 eV."
+        },
+        {
+          "kind": "misconception",
+          "text": "An emitted photon always has positive energy even when the atom's energy change is negative. Bohr radius and energy relations are for hydrogen-like systems, not neutral helium."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why are line spectra discrete? Explain why ionization energy decreases for higher excited levels in this model."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-quantum-wave",
+    "title": "Matter waves, uncertainty and orbital quantum numbers",
+    "conceptIds": [
+      "chem-atomic-wave-model",
+      "chem-quantum-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Radiation has photon energy hν and momentum h/λ. The de Broglie wavelength of a particle is h/p; in nonrelativistic motion p=mv. Position and momentum uncertainties satisfy ΔxΔpₓ≥ħ/2; this is a property of quantum states, not just instrument error. An orbital is a quantum state with a spatial probability distribution, not a fixed orbit. For quantum numbers, n=1,2,...; l=0,...,n−1; mₗ=−l,...,+l; mₛ=±1/2. A subshell contains 2l+1 spatial orbitals. A shell has n² spatial orbitals and at most 2n² electrons."
+        },
+        {
+          "kind": "worked-example",
+          "text": "At n=3, l can be 0,1,2. Counts are 1+3+5=9 orbitals, maximum 18 electrons. A 3d orbital has l=2 and one of five allowed mₗ values. If a nonrelativistic particle's speed doubles with unchanged mass, p doubles and wavelength halves."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Check whether (n,l,mₗ,mₛ)=(3,2,−2,+1/2) and (2,2,0,−1/2) are allowed. Count orbitals for n=4, l=2."
+        },
+        {
+          "kind": "worked-example",
+          "text": "The first is allowed. The second is impossible because l≤n−1=1. For l=2 there are 5 orbitals and room for 10 electrons."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not equate orbital with a trajectory. Uncertainty does not mean any values of quantum numbers are possible."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive the n² count by summing the odd numbers 1,3,...,2n−1."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-electron-configuration",
+    "title": "Electron configurations, orbital occupancy and ions",
+    "conceptIds": [
+      "chem-electron-configuration",
+      "chem-quantum-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Pauli exclusion allows at most two electrons per spatial orbital with opposite spins. Hund's rule for degenerate orbitals favours singly occupying each with parallel spins before pairing. The common filling order helps predict ground-state configurations, with exceptions such as Cr and Cu. For many first-row transition-metal cations, remove 4s electrons before 3d electrons. Check electron count using atomic number adjusted for ionic charge. Unpaired electrons contribute to paramagnetic behaviour; paired configurations are diamagnetic in the simple atomic model."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Nitrogen (Z=7) has 1s²2s²2p³; the three 2p orbitals each carry one electron, giving three unpaired electrons. Fe (Z=26) is [Ar]3d⁶4s²; Fe²⁺ is [Ar]3d⁶. For an isolated ion in the degenerate-orbital model, five d orbitals are occupied singly before pairing one, giving four unpaired electrons."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Write the configurations of O (Z=8), O²⁻ and Cu (Z=29). Count unpaired electrons in isolated ground-state O and Cu."
+        },
+        {
+          "kind": "worked-example",
+          "text": "O: 1s²2s²2p⁴, two unpaired. O²⁻: 1s²2s²2p⁶, none. Cu: [Ar]3d¹⁰4s¹, one unpaired."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not remove 3d electrons first simply because 3d was written after 4s in a filling mnemonic. Ligand fields can change ion spin states; the isolated-ion model is not universal."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how the Pauli principle and Hund's rule differ. Why is Cu an exception to a simple filling prediction?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-complex-modulus",
+    "title": "Modulus of a complex number",
+    "conceptIds": [
+      "math-complex-plane"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find |−5+12i|.",
+      "solution": "Square components: 25+144=169, square root 13.",
+      "answer": {
+        "type": "numeric",
+        "value": "13"
+      }
+    }
+  },
+  {
+    "id": "question-complex-argument",
+    "title": "Principal argument",
+    "conceptIds": [
+      "math-complex-plane"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For z=−1−i, choose principal argument in (−π,π].",
+      "solution": "Quadrant III gives angle 5π/4 modulo 2π; principal value −3π/4.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "π/4",
+            "rationale": "Wrong quadrant."
+          },
+          {
+            "id": "choice-b",
+            "text": "3π/4",
+            "rationale": "Imaginary part would be positive."
+          },
+          {
+            "id": "choice-c",
+            "text": "−3π/4",
+            "rationale": "Correct: both components negative."
+          },
+          {
+            "id": "choice-d",
+            "text": "−π/4",
+            "rationale": "Real part would be positive."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-complex-product-real",
+    "title": "Complex multiplication",
+    "conceptIds": [
+      "math-complex-arithmetic"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the real part of (3−4i)(2+5i).",
+      "solution": "Expansion gives 6+15i−8i−20i²=26+7i; real part 26.",
+      "answer": {
+        "type": "numeric",
+        "value": "26"
+      }
+    }
+  },
+  {
+    "id": "question-complex-division-imag",
+    "title": "Complex division",
+    "conceptIds": [
+      "math-complex-arithmetic"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the imaginary coefficient of (7+i)/(2−i).",
+      "solution": "Multiply by 2+i: (13+9i)/5, so 9/5=1.8.",
+      "answer": {
+        "type": "numeric",
+        "value": "1.8"
+      }
+    }
+  },
+  {
+    "id": "question-complex-locus",
+    "title": "Argand-plane circle",
+    "conceptIds": [
+      "math-complex-plane"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "What is the centre of |z−3+2i|=4?",
+      "solution": "Rewrite as |z−(3−2i)|=4. Centre (3,−2).",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "(−3,2)",
+            "rationale": "Sign of centre reversed."
+          },
+          {
+            "id": "choice-b",
+            "text": "(3,−2)",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "(3,2)",
+            "rationale": "Imaginary sign incorrect."
+          },
+          {
+            "id": "choice-d",
+            "text": "(0,0)",
+            "rationale": "Only for |z|=4."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-quadratic-power-sum",
+    "title": "Root power sum",
+    "conceptIds": [
+      "math-quadratic-roots"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "If α and β are roots of x²−5x+3=0, find α³+β³.",
+      "solution": "Sum 5, product 3; α³+β³=(α+β)³−3αβ(α+β)=125−45=80.",
+      "answer": {
+        "type": "numeric",
+        "value": "80"
+      }
+    }
+  },
+  {
+    "id": "question-quadratic-positive",
+    "title": "Distinct positive roots",
+    "conceptIds": [
+      "math-quadratic-roots"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For x²−kx+16=0, when are both roots real, distinct and positive?",
+      "solution": "D=k²−64>0, sum k>0 and product 16>0. Thus k>8.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "k≥8",
+            "rationale": "k=8 repeats the root."
+          },
+          {
+            "id": "choice-b",
+            "text": "k<−8",
+            "rationale": "Both roots negative."
+          },
+          {
+            "id": "choice-c",
+            "text": "|k|>8",
+            "rationale": "Includes negative roots."
+          },
+          {
+            "id": "choice-d",
+            "text": "k>8",
+            "rationale": "Correct: all constraints satisfied."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-quadratic-conjugate",
+    "title": "Conjugate root product",
+    "conceptIds": [
+      "math-quadratic-roots"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A monic real quadratic has root 2+3i. Find its constant term.",
+      "solution": "Other root 2−3i; product 4+9=13.",
+      "answer": {
+        "type": "numeric",
+        "value": "13"
+      }
+    }
+  },
+  {
+    "id": "question-motion-signed-distance",
+    "title": "Distance with reversal",
+    "conceptIds": [
+      "physics-motion-reference",
+      "physics-motion-graphs"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A particle moves 18 m east then 11 m west. Find total distance in metres.",
+      "solution": "Distance 18+11=29 m; displacement is 7 m east.",
+      "answer": {
+        "type": "numeric",
+        "value": "29"
+      }
+    }
+  },
+  {
+    "id": "question-motion-derivative",
+    "title": "Instantaneous velocity",
+    "conceptIds": [
+      "physics-motion-graphs"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Position x=2t³−3t²+4 in metres. Find velocity in m/s at t=2 s.",
+      "solution": "v=6t²−6t; at 2, 24−12=12.",
+      "answer": {
+        "type": "numeric",
+        "value": "12"
+      }
+    }
+  },
+  {
+    "id": "question-accel-piecewise",
+    "title": "Two-stage displacement",
+    "conceptIds": [
+      "physics-constant-acceleration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Starting from rest, a particle accelerates at 3 m/s² for 4 s, then brakes at 6 m/s² until rest. Find total distance in m.",
+      "solution": "First distance 0.5×3×16=24. Final speed 12. Braking distance 12²/(2×6)=12. Total 36.",
+      "answer": {
+        "type": "numeric",
+        "value": "36"
+      }
+    }
+  },
+  {
+    "id": "question-accel-reversal",
+    "title": "Distance under constant acceleration",
+    "conceptIds": [
+      "physics-constant-acceleration",
+      "physics-motion-graphs"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Initial velocity +8 m/s, acceleration −4 m/s². Find distance over 5 s in m.",
+      "solution": "Turns at 2 s; travels 8 m forward, then 0.5×4×3²=18 m backward. Total 26.",
+      "answer": {
+        "type": "numeric",
+        "value": "26"
+      }
+    }
+  },
+  {
+    "id": "question-projectile-flight",
+    "title": "Equal-level range",
+    "conceptIds": [
+      "physics-projectile"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Initial horizontal and vertical components are 9 and 15 m/s. With g=10 m/s² and equal launch/landing levels, find range in m.",
+      "solution": "Flight time=2×15/10=3 s. Range=9×3=27.",
+      "answer": {
+        "type": "numeric",
+        "value": "27"
+      }
+    }
+  },
+  {
+    "id": "question-projectile-height",
+    "title": "Projectile from elevation",
+    "conceptIds": [
+      "physics-projectile"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A body launches horizontally at 6 m/s from a height of 20 m, with g=10 m/s². Find horizontal distance at impact in m.",
+      "solution": "20=5t², t=2 s; range=12 m.",
+      "answer": {
+        "type": "numeric",
+        "value": "12"
+      }
+    }
+  },
+  {
+    "id": "question-relative-velocity",
+    "title": "Perpendicular relative velocities",
+    "conceptIds": [
+      "physics-relative-circular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A moves east at 8 m/s and B north at 15 m/s. Find relative speed in m/s.",
+      "solution": "Relative vector (8,−15). Magnitude √(64+225)=17.",
+      "answer": {
+        "type": "numeric",
+        "value": "17"
+      }
+    }
+  },
+  {
+    "id": "question-circle-accel-direction",
+    "title": "Direction of acceleration",
+    "conceptIds": [
+      "physics-relative-circular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A particle moves with constant nonzero speed on a circle. What is true?",
+      "solution": "Velocity direction changes and acceleration points inward.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Acceleration is zero",
+            "rationale": "Direction of velocity changes."
+          },
+          {
+            "id": "choice-b",
+            "text": "Acceleration points inward",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Acceleration is tangent",
+            "rationale": "Tangential acceleration is zero at constant speed."
+          },
+          {
+            "id": "choice-d",
+            "text": "Acceleration points outward",
+            "rationale": "Centripetal acceleration points inward."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-bohr-helium-energy",
+    "title": "Hydrogen-like ion energy",
+    "conceptIds": [
+      "chem-atomic-spectra"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Using Eₙ=−13.6Z²/n² eV, find energy in eV of He⁺ at n=1.",
+      "solution": "Z=2, n=1, E=−13.6×4=−54.4.",
+      "answer": {
+        "type": "numeric",
+        "value": "-54.4"
+      }
+    }
+  },
+  {
+    "id": "question-bohr-ionization",
+    "title": "Excited-state ionization",
+    "conceptIds": [
+      "chem-atomic-spectra"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the hydrogen ionization energy from n=2 in eV, using ground energy −13.6 eV.",
+      "solution": "E₂=−13.6/4=−3.4; energy to reach zero is 3.4.",
+      "answer": {
+        "type": "numeric",
+        "value": "3.4"
+      }
+    }
+  },
+  {
+    "id": "question-photon-transition",
+    "title": "Emission versus absorption",
+    "conceptIds": [
+      "chem-atomic-spectra"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which hydrogen transition emits the highest energy photon?",
+      "solution": "Emission requires decreasing n; 4→1 has greater energy gap than 3→2 or 2→1.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "1→4",
+            "rationale": "Absorption."
+          },
+          {
+            "id": "choice-b",
+            "text": "3→2",
+            "rationale": "Small energy difference."
+          },
+          {
+            "id": "choice-c",
+            "text": "4→1",
+            "rationale": "Correct: largest emission gap."
+          },
+          {
+            "id": "choice-d",
+            "text": "2→1",
+            "rationale": "Emission but smaller gap than 4→1."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-matter-wave-ratio",
+    "title": "Momentum and wavelength",
+    "conceptIds": [
+      "chem-atomic-wave-model"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A particle's momentum magnitude triples. What happens to its de Broglie wavelength?",
+      "solution": "λ=h/p. Tripling p divides λ by three.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Triples",
+            "rationale": "Inverse relationship."
+          },
+          {
+            "id": "choice-b",
+            "text": "Becomes one-third",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Unchanged",
+            "rationale": "Momentum changed."
+          },
+          {
+            "id": "choice-d",
+            "text": "Becomes nine times",
+            "rationale": "No squared dependence."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-quantum-shell-count",
+    "title": "Shell orbital count",
+    "conceptIds": [
+      "chem-quantum-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many spatial orbitals belong to the n=4 shell?",
+      "solution": "Sum 1+3+5+7=16, or n².",
+      "answer": {
+        "type": "numeric",
+        "value": "16"
+      }
+    }
+  },
+  {
+    "id": "question-quantum-valid",
+    "title": "Allowed quantum numbers",
+    "conceptIds": [
+      "chem-quantum-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which tuple (n,l,mₗ,mₛ) is permitted?",
+      "solution": "For n=3, l=2 allowed; mₗ=−2 is in −2 to 2; spin +1/2.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "(2,2,0,+1/2)",
+            "rationale": "l cannot equal n."
+          },
+          {
+            "id": "choice-b",
+            "text": "(3,1,2,−1/2)",
+            "rationale": "|mₗ| exceeds l."
+          },
+          {
+            "id": "choice-c",
+            "text": "(1,0,0,0)",
+            "rationale": "Spin cannot be zero."
+          },
+          {
+            "id": "choice-d",
+            "text": "(3,2,−2,+1/2)",
+            "rationale": "Correct."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-nitrogen-unpaired",
+    "title": "Unpaired electrons",
+    "conceptIds": [
+      "chem-electron-configuration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many unpaired electrons does an isolated ground-state nitrogen atom have? Z=7.",
+      "solution": "1s²2s²2p³; three singly occupied p orbitals.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "question-chromium-ion",
+    "title": "Transition-metal ion configuration",
+    "conceptIds": [
+      "chem-electron-configuration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "How many unpaired electrons are in isolated ground-state Cr³⁺ under the degenerate d-orbital model? Z=24.",
+      "solution": "Cr is [Ar]3d⁵4s¹. Remove 4s then two d electrons: [Ar]3d³. Three unpaired.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  }
+]

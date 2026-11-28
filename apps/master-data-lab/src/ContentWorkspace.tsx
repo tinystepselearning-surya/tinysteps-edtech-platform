@@ -4,7 +4,8 @@ import {validateReference,type Reference,type Subject} from '../../../packages/a
 import historical from '../../../packages/academy/knowledge/jee-main-2026-reference.json';
 import initial from '../../../packages/academy/content/sample-drafts.json';
 import opening from '../../../packages/academy/content/jee-opening-units-drafts.json';
-const samples=[...initial,...opening];
+import second from '../../../packages/academy/content/jee-second-units-drafts.json';
+const samples=[...initial,...opening,...second];
 const subjects:Subject[]=['mathematics','physics','chemistry'];
 const author:ContentActor={id:'sample-author',role:'author',subjects};
 const reviewer:ContentActor={id:'sample-reviewer',role:'reviewer',subjects};
