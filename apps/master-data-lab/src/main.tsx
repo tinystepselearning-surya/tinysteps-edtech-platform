@@ -9,6 +9,7 @@ import {ContentWorkspace} from './ContentWorkspace';
 import {PracticeWorkspace} from './PracticeWorkspace';
 import {LearningWorkspace} from './LearningWorkspace';
 import {ResourceWorkspace} from './ResourceWorkspace';
+import {SiteReviewWorkspace} from './SiteReviewWorkspace';
 const registry=new Registry();
 const editor=(owner:Division):Actor=>({id:'sample-editor',owner,role:'editor'});
 const reviewer=(owner:Division):Actor=>({id:'sample-reviewer',owner,role:'reviewer'});
@@ -17,7 +18,7 @@ seed({kind:'partner',id:'sample-partner',name:'Example Institution (fictional)',
 seed({kind:'campus',id:'sample-campus',name:'Example Campus (fictional)',owner:'admissions',category:'coeducational',partnerId:'sample-partner',evidenceRef:'sample-evidence'});
 seed({kind:'faculty',id:'sample-faculty',name:'Example Faculty (fictional)',owner:'academy',category:'teaching',subjects:['mathematics'],evidenceRef:'sample-evidence'});
 seed({kind:'programme',id:'sample-programme',name:'Example STEM Programme (fictional)',owner:'academy',category:'school-stem',subjects:['mathematics','science'],partnerId:'sample-partner',evidenceRef:'sample-evidence'});
-type View='home'|'learn'|'practice'|'academic'|'content'|'resources';
+type View='home'|'learn'|'practice'|'academic'|'content'|'resources'|'site-plan';
 function Lab(){
  const [view,setView]=useState<View>('home');
  const [lessonRequest,setLessonRequest]=useState<{id:string;sequence:number}>();
@@ -27,7 +28,7 @@ function Lab(){
  const [version,setVersion]=useState(0),[message,setMessage]=useState('');
  const rows=registry.list(division);
  function act(x:Entry,action:'submit'|'approve'|'retire'){try{registry.transition(x.id,x.revision,action,action==='submit'?editor(x.owner):reviewer(x.owner));setMessage('Local simulation: '+action+' successful.');setVersion(v=>v+1);}catch(e){setMessage(e instanceof Error?e.message:'Action rejected');}}
- const tabs:{id:View;label:string}[]=[{id:'home',label:'Academy'},{id:'resources',label:'Study materials'},{id:'learn',label:'Learn'},{id:'practice',label:'Practice'},{id:'academic',label:'Academic workspace'},{id:'content',label:'Content studio'}];
+ const tabs:{id:View;label:string}[]=[{id:'home',label:'Academy'},{id:'site-plan',label:'Website structure'},{id:'resources',label:'Study materials'},{id:'learn',label:'Learn'},{id:'practice',label:'Practice'},{id:'academic',label:'Academic workspace'},{id:'content',label:'Content studio'}];
  return <><a className="skip-link" href="#academy-main">Skip to content</a><header className="academy-header"><div className="header-inner"><button className="brand" onClick={()=>navigate('home')}><span className="brand-mark" aria-hidden="true">TS</span><span><strong>Tiny Steps</strong><small>ACADEMY</small></span></button><nav aria-label="Main navigation">{tabs.map(t=><button key={t.id} aria-current={view===t.id?'page':undefined} onClick={()=>navigate(t.id)}>{t.label}</button>)}</nav><span className="preview-label">Development preview</span></div></header>
  <main id="academy-main" className={view==='home'?'home-main':'workspace-main'}>
  <div hidden={view!=='home'}><AcademyHome navigate={navigate}/></div>
@@ -35,6 +36,7 @@ function Lab(){
  <div hidden={view!=='content'}><div className="workspace-heading"><p className="eyebrow">FACULTY AUTHORING · SIMULATION</p><h1>Content studio</h1><p>Engineering review only. Raw draft editing is not the final faculty experience.</p></div><ContentWorkspace/></div>
  <div hidden={view!=='learn'}><div className="workspace-heading"><p className="eyebrow">STUDENT EXPERIENCE · SAMPLE</p><h1>Learn with understanding.</h1><p>Explore a short original lesson in Mathematics, Physics or Chemistry.</p></div><LearningWorkspace key={lessonRequest?.sequence||0} initialLessonId={lessonRequest?.id}/></div>
  <div hidden={view!=='resources'}><div className="workspace-heading"><p className="eyebrow">ACADEMIC RESOURCE DIRECTORY · DRAFT</p><h1>JEE Main study materials</h1><p>Explore Mathematics, Physics and Chemistry by chapter and concept.</p></div><ResourceWorkspace onLesson={openLesson}/></div>
+ <div hidden={view!=='site-plan'}><div className="workspace-heading"><p className="eyebrow">WEBSITE DEVELOPMENT REVIEW</p><h1>Academy website structure</h1></div><SiteReviewWorkspace onResources={()=>navigate('resources')} onPractice={()=>navigate('practice')}/></div>
  <div hidden={view!=='practice'}><div className="workspace-heading"><p className="eyebrow">STUDENT EXPERIENCE · SAMPLE</p><h1>Put your understanding to work.</h1><p>Try a short concept-linked practice session and inspect your feedback.</p></div><PracticeWorkspace/></div>
  </main><footer className="academy-footer"><div><strong>Tiny Steps Academy</strong><p>Online STEM and entrance preparation · development preview.</p></div><p>Original draft content and fictional records only. No login or database. Refresh resets the session. Do not enter personal information.</p></footer></>;
 }

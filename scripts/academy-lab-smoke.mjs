@@ -22,7 +22,12 @@ try{
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Home mobile overflow');
  await page.screenshot({path:'release-evidence/browser/academy-home-mobile.png',fullPage:true});
  await page.setViewportSize({width:1440,height:900});
- await nav.getByRole('button',{name:'Study materials',exact:true}).click();
+ await nav.getByRole('button',{name:'Website structure',exact:true}).click();
+ const site=page.getByRole('region',{name:'Academy website structure'});
+ await site.getByRole('button',{name:'NEET preparation',exact:true}).click();
+ assert.match(await site.innerText(),/content not developed/i);
+ await site.getByRole('button',{name:'JEE preparation',exact:true}).click();
+ await site.getByRole('button',{name:'Explore draft study materials',exact:true}).click();
  const directory=page.getByRole('region',{name:'Study material directory'});
  assert.match(await directory.innerText(),/6 matching chapters/);
  await directory.getByLabel('Search chapters or concepts').fill('projectile');
