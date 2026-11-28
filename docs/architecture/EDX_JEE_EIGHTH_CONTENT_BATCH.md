@@ -1,0 +1,2 @@
+# Eighth PCM draft batch
+Nine original lessons, eighteen mixed-format questions and three revision pages. Total 75 lessons, 159 questions, 24 historical units, 47 review routes. Integration techniques and area; thermodynamic energy accounting, processes and cycles; reaction rates, integrated laws and Arrhenius relation. Original draft explanations and problems, not independent faculty-reviewed or certified current-year material. Historical 2026 anchor retained. Previous visual candidate 303b10dc84fb41ed440e031d822e584b46175c86 passed CI 46158747728. No deployment.

@@ -564,6 +564,96 @@ export const chapterPages=[
         "condition": "Constant current."
       }
     ]
+  },
+  {
+    "id": "chapter-mathematics-08",
+    "unitId": "jm26-mathematics-08",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/integral-calculus/",
+    "title": "Integral calculus",
+    "summary": "Antiderivatives, integration techniques, definite integrals and areas.",
+    "formulas": [
+      {
+        "title": "Power rule",
+        "expression": "∫xⁿ dx = xⁿ⁺¹/(n+1)+C",
+        "condition": "n differs from −1; domain appropriate."
+      },
+      {
+        "title": "Integration by parts",
+        "expression": "∫u dv = uv−∫v du",
+        "condition": "Differentiable u and v."
+      },
+      {
+        "title": "Definite integral",
+        "expression": "∫ₐᵇ f(x) dx = F(b)−F(a)",
+        "condition": "Continuous f and antiderivative F."
+      },
+      {
+        "title": "Area between curves",
+        "expression": "A=∫ₐᵇ [upper(x)−lower(x)] dx",
+        "condition": "Split where curve order changes."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-08",
+    "unitId": "jm26-physics-08",
+    "subject": "physics",
+    "path": "/jee-main/physics/thermodynamics/",
+    "title": "Thermodynamics",
+    "summary": "Thermal equilibrium, heat and work, gas processes and heat engines.",
+    "formulas": [
+      {
+        "title": "First law",
+        "expression": "ΔU=Q−W",
+        "condition": "Physics convention: work by system positive."
+      },
+      {
+        "title": "Pressure-volume work",
+        "expression": "W=∫p dV",
+        "condition": "Quasistatic process."
+      },
+      {
+        "title": "Reversible adiabatic relation",
+        "expression": "pVᵞ=constant",
+        "condition": "Ideal gas, constant heat capacities."
+      },
+      {
+        "title": "Reversible engine efficiency",
+        "expression": "η=1−TC/TH",
+        "condition": "Absolute reservoir temperatures."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-08",
+    "unitId": "jm26-chemistry-08",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/chemical-kinetics/",
+    "title": "Chemical kinetics",
+    "summary": "Reaction rates, integrated laws and temperature dependence.",
+    "formulas": [
+      {
+        "title": "Rate law",
+        "expression": "r=k[A]ᵐ[B]ⁿ",
+        "condition": "Orders determined experimentally."
+      },
+      {
+        "title": "Zero-order law",
+        "expression": "[A]t=[A]₀−kt",
+        "condition": "Before depletion."
+      },
+      {
+        "title": "First-order half-life",
+        "expression": "t½=ln2/k",
+        "condition": "Simple first-order disappearance."
+      },
+      {
+        "title": "Arrhenius equation",
+        "expression": "k=Ae⁻ᴱᵃ/ᴿᵀ",
+        "condition": "Approximate constant A and Ea over interval."
+      }
+    ]
   }
 ] as const;
 export const subjectPages=[{id:'subject-mathematics',subject:'mathematics',path:'/jee-main/mathematics/',title:'JEE Main Mathematics'},{id:'subject-physics',subject:'physics',path:'/jee-main/physics/',title:'JEE Main Physics'},{id:'subject-chemistry',subject:'chemistry',path:'/jee-main/chemistry/',title:'JEE Main Chemistry'}] as const;
