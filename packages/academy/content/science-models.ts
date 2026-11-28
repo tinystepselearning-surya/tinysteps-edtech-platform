@@ -15,9 +15,35 @@ export function conicModel(kind:ConicKind,a:number){
  default:throw Error('Unknown conic model');
  }
 }
+// Slope-intercept or vertical lines with exact binary-representable teaching parameters.
+export type TeachingLine={slope:number|'vertical';intercept:number};
+export type PlanePoint={x:number;y:number};
+export const lineSlopes=[-2,-1,-0.5,0,0.5,1,2,'vertical'] as const;
+function lineNormal(l:TeachingLine){
+ if(!(lineSlopes as readonly unknown[]).includes(l.slope))throw Error('Unsupported teaching slope');
+ bound(l.intercept,-3,3);
+ if(!Number.isInteger(l.intercept))throw Error('Integer intercept required');
+ return l.slope==='vertical'?{A:1,B:0,C:-l.intercept}:{A:l.slope,B:-1,C:l.intercept};
+}
+export function straightLineModel(first:TeachingLine,second:TeachingLine,point:PlanePoint){
+ const u=lineNormal(first),v=lineNormal(second);
+ bound(point.x,-3,3);bound(point.y,-3,3);
+ const det=u.A*v.B-v.A*u.B;
+ const coincident=det===0&&u.A*v.C===v.A*u.C&&u.B*v.C===v.B*u.C;
+ const relation=det===0?(coincident?'coincident':'parallel'):(u.A*v.A+u.B*v.B===0?'perpendicular':'intersecting');
+ const intersection=det===0?null:{x:(u.B*v.C-v.B*u.C)/det,y:(u.C*v.A-v.C*u.A)/det};
+ const signed=u.A*point.x+u.B*point.y+u.C,norm2=u.A*u.A+u.B*u.B;
+ return {relation,intersection,distance:Math.abs(signed)/Math.sqrt(norm2),foot:{x:point.x-u.A*signed/norm2,y:point.y-u.B*signed/norm2}};
+}
 export const additionalVisuals=[
  {id:'integral-area',unitId:'jm26-mathematics-08',lessonId:'lesson-integral-definite-area'},
  {id:'isothermal',unitId:'jm26-physics-08',lessonId:'lesson-thermo-gas-processes'},
  {id:'kinetics',unitId:'jm26-chemistry-08',lessonId:'lesson-kinetics-integrated'},
- {id:'conics',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-conics'}
+ {id:'conics',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-conics'},
+ {id:'straight-lines',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-lines'}
 ] as const;
+
+// Chapter views show all associated models; a lesson view selects only its own model.
+export function modelsFor(unitId?:string,lessonId?:string){
+ return additionalVisuals.filter(v=>lessonId!==undefined?v.lessonId===lessonId:unitId!==undefined&&v.unitId===unitId);
+}
