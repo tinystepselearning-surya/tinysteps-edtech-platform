@@ -25,6 +25,8 @@ on:
       - 'scripts/admissions-public-content.mjs'
       - 'scripts/admissions-leadership-content.mjs'
       - 'scripts/admissions-brochure-content.mjs'
+      - 'scripts/admissions-result-panels.mjs'
+      - 'docs/architecture/EDX_ADMISSIONS_W05_7_RESULTS_EVIDENCE.json'
       - 'scripts/verify-admissions-public.mjs'
       - 'firebase.admissions-public.json'
       - 'scripts/verify-admissions-academic-guidance.mjs'
