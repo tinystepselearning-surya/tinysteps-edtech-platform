@@ -1,9 +1,9 @@
 import {useState} from 'react';
-import {pathways,type Partner,type Page} from './catalogue';
+import {pages,pathways,type Partner,type Page} from './catalogue';
 import {InquiryLab,contactTokens,requestTokens,sources,campaigns,cycles,onlineCourses,exams,noticeVersion,inquiryContext,type Request,type Lead} from './inquiry';
 export function InquiryReview({partner,page}:{partner:Partner;page:Page}){
- const context=inquiryContext(page.path);
- const [lab]=useState(()=>new InquiryLab());
+ const context=inquiryContext(pages,page.path);
+ const [lab]=useState(()=>new InquiryLab(pages));
  const [funnel,setFunnel]=useState<Request['funnel']>('campus');
  const [campus,setCampus]=useState(context.campusId??'');
  const [pathway,setPathway]=useState(context.pathway??'undecided');
