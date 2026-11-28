@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {pages as reviewPages,partners,pathways as reviewPathways} from '../apps/admissions-review/src/catalogue.ts';
 import {pathwayGuide} from '../apps/admissions-review/src/academic-guidance.ts';
+import {leadershipRoutes,authoritySources} from './admissions-leadership-content.mjs';
 export const sources=Object.freeze({contact:'https://sriraama.in/contact-us/',intermediate:'https://sriraama.in/best-intermediate-college-in-hyderabad/',jee:'https://sriraama.in/intermediate-mpc-with-jee-coaching-in-hyderabad/',neet:'https://sriraama.in/intermediate-bipc-with-neet-coaching-in-hyderabad/'});
 export const admissionsEmail='admissions@sriraama.in';
 const row=(address,phones,map=null)=>Object.freeze({address,phones:Object.freeze(phones),map});
@@ -25,14 +26,15 @@ export const pathways=Object.freeze([
 const partner=partners[0];
 export const pages=Object.freeze([
  ...reviewPages.map(p=>p.kind==='programme'?{...p,programme:pathways.find(x=>x.slug===p.programme.slug)}:p),
- ...pathways.filter(x=>['mec','cec'].includes(x.slug)).map(programme=>({path:'/sri-rama/programmes/'+programme.slug+'/',title:programme.name+' | '+partner.name,description:programme.description,kind:'programme',partner,programme}))
+ ...pathways.filter(x=>['mec','cec'].includes(x.slug)).map(programme=>({path:'/sri-rama/programmes/'+programme.slug+'/',title:programme.name+' | '+partner.name,description:programme.description,kind:'programme',partner,programme})),
+ ...leadershipRoutes.map(r=>({path:'/sri-rama/'+r.slug+'/',title:r.title,description:r.description,kind:r.kind,partner}))
 ]);
 const extra={
  mec:{summary:'MEC combines Mathematics, Economics and Commerce. It is suited to students exploring business, economics, finance and quantitative study after intermediate education.',subjects:['Mathematics — numerical and logical reasoning','Economics — markets, choices and economic systems','Commerce — business and financial concepts'],approach:['Build confidence in calculations and interpreting quantitative information.','Connect economics concepts with real-world examples.','Practise explaining business ideas and solving problems independently.'],questions:['Which MEC subjects and teaching arrangements apply for the intended year?','What support is available for mathematics and commerce?','Which higher-education pathways can students explore after intermediate?'],related:['cec','mpc']},
  cec:{summary:'CEC combines Commerce, Economics and Civics. Students explore business activity, economic decisions and civic institutions, with potential further study in commerce, social science and related disciplines.',subjects:['Commerce — business and financial concepts','Economics — resources, markets and decision-making','Civics — citizenship, governance and public institutions'],approach:['Connect classroom concepts with familiar business and civic examples.','Compare viewpoints and explain economic decisions using evidence.','Review subject understanding through written and discussion-based practice.'],questions:['Which CEC subject combination and timetable apply?','How are commerce, economics and civics assessed?','Which further-study pathways are relevant to the student’s goals?'],related:['mec','mpc']}
 };
 export function guide(slug){return Object.hasOwn(extra,slug)?structuredClone(extra[slug]):pathwayGuide(slug);}
-export function programmeSource(slug){return slug==='jee'?sources.jee:slug==='neet'?sources.neet:['mpc','bipc','mec','cec'].includes(slug)?sources.intermediate:null;}
+export function programmeSource(slug){return slug==='jee'?sources.jee:slug==='neet'?sources.neet:slug==='tg-eapcet'?authoritySources.eapcet:['mpc','bipc','mec','cec'].includes(slug)?sources.intermediate:null;}
 export function integratedOverview(slug){return slug==='jee'?'Sri Raama lists integrated MPC and JEE Main/Advanced preparation. Students can plan intermediate coursework alongside conceptual and problem-solving practice for engineering entrance exams.':slug==='neet'?'Sri Raama lists integrated BiPC and NEET preparation. Students can plan intermediate coursework alongside biology revision, physics and chemistry practice for medical entrance exams.':null;}
-assert.equal(pages.length,21);assert.equal(pathways.length,7);assert.equal(Object.keys(campusContacts).length,9);
+assert.equal(pages.length,24);assert.equal(pathways.length,7);assert.equal(Object.keys(campusContacts).length,9);
 for(const c of partner.campuses){const x=campusContacts[c.slug];assert.ok(x&&x.phones.length===2&&x.phones.every(p=>/^\+91\d{10}$/.test(p)));assert.equal(x.map===null,heldLocations.includes(c.slug));}
