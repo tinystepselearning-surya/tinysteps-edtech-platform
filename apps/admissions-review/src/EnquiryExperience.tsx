@@ -8,7 +8,7 @@ export function EnquiryExperience({page,partner}:{page:Page;partner:Partner}){
  const dispatch=(event:Event)=>setState(s=>transition(s,event,page,partner));
  useEffect(()=>{if(previous.current!==completed){previous.current=completed;heading.current?.focus();}},[completed]);
  useEffect(()=>{if(error)errorRef.current?.focus();},[error]);
- const field=(key:keyof Draft,label:string,options:readonly (readonly [string,string])[],placeholder:string)=> <label>{label}<select value={d[key]} onChange={e=>dispatch({type:'set',field:key,value:e.target.value})} aria-required="true"><option value="" disabled>{placeholder}</option>{options.map(([id,text])=><option key={id} value={id}>{text}</option>)}</select></label>;
+ const field=(key:keyof Draft,label:string,options:readonly (readonly [string,string])[],placeholder:string)=> <label>{label}<select aria-label={label} value={d[key]} onChange={e=>dispatch({type:'set',field:key,value:e.target.value})} aria-required="true"><option value="" disabled>{placeholder}</option>{options.map(([id,text])=><option key={id} value={id}>{text}</option>)}</select></label>;
  return <section className="enquiry-experience" aria-labelledby={uid+'-title'} data-enquiry-review="true">
  <div className="enquiry-panel">
  <p className="section-kicker">Sri Raama admissions · Internal preview</p>
