@@ -1,0 +1,942 @@
+[
+  {
+    "id": "lesson-ode-order-degree",
+    "title": "Order, degree and solution families",
+    "conceptIds": [
+      "math-ode-classification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "An ordinary differential equation relates a function of one independent variable to its derivatives. Order is the highest derivative present. Degree is the exponent of the highest-order derivative when the equation is polynomial in derivatives; if no such polynomial representation is established, degree is not defined in the elementary sense. A general solution contains arbitrary constants, while a particular solution satisfies additional specified conditions. Verify a proposed solution by differentiating and substituting into the original equation on its domain."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For y″+3(y′)²=0, the order is two and degree one. For y′=2x, integrating yields y=x²+C. The condition y(1)=5 determines C=4."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Determine order and degree of (y‴)²+y′=0. Verify whether y=3x+2 solves y′=3."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Order three, degree two. The derivative of 3x+2 is 3, so it solves the second equation."
+        },
+        {
+          "kind": "misconception",
+          "text": "Degree does not mean the largest exponent anywhere in the equation. An initial condition need not guarantee a unique solution without suitable conditions."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Distinguish order from degree using an example with a squared first derivative and a linear second derivative."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-ode-separable",
+    "title": "Separation of variables and initial conditions",
+    "conceptIds": [
+      "math-separable-ode"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For dy/dx=g(x)h(y), separate variables where h(y) is nonzero: dy/h(y)=g(x)dx. Integrate both sides and determine any constant from the initial condition. Before dividing, check whether h(y)=0 produces constant solutions that would otherwise be lost. A solution is valid only on intervals where the original equation and derived expression are defined."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Solve y′=2xy with y(0)=3. For nonzero y, ln|y|=x²+C. The given positive initial value yields y=3 exp(x²). The zero function also solves the differential equation but not this initial condition."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Solve y′=4x/y with y(0)=2, on the positive branch."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Integrate y dy=4x dx, giving y²/2=2x²+C. At zero C=2. Hence y=√(4x²+4)."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not divide by a potentially zero expression without checking excluded solutions. Retain the initial-condition-compatible sign after taking a square root."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why checking constant solutions matters for y′=xy."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-ode-linear-homogeneous",
+    "title": "Linear first-order and homogeneous equations",
+    "conceptIds": [
+      "math-linear-ode",
+      "math-separable-ode"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A first-order linear equation y′+P(x)y=Q(x) has integrating factor μ=e raised to ∫P dx on an interval of continuity. Multiplication turns the left side into (μy)′. Integrate and divide by μ. For a homogeneous first-order equation y′=F(y/x) on a region with x nonzero, put y=vx, so y′=v+xv′ and separate when possible. Homogeneous here refers to the ratio form, not necessarily a linear equation with zero right-hand side."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Solve y′+2y=6 with y(0)=1. The integrating factor is e²ˣ. Integration gives y=3+Ce⁻²ˣ; C=−2, so y=3−2e⁻²ˣ. For y′=y/x on x positive, separation gives y=Cx."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Solve y′+y=4 with y(0)=2. In y′=1+y/x, substitute y=vx and determine the separated equation."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Linear solution y=4−2e⁻ˣ. For the ratio equation, v+xv′=1+v, so v′=1/x and y=x(ln|x|+C)."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not apply an integrating factor before putting the coefficient of y′ equal to one. The substitution y=vx requires x nonzero."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how the integrating factor converts the equation into an exact product derivative."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-gas-ideal-model",
+    "title": "Ideal gases and molecular number density",
+    "conceptIds": [
+      "physics-ideal-gas"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The ideal gas equation pV=nRT=NkBT relates pressure, volume, absolute temperature and amount or molecule count. Here R is the molar gas constant and kB the Boltzmann constant. The model neglects molecular volume and intermolecular forces except idealized collisions. At fixed temperature and amount, pressure varies inversely with volume; at fixed volume and amount, pressure is proportional to absolute temperature."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A fixed gas occupies 2 L at 100 kPa and 300 K. At constant temperature, reducing volume to 1 L doubles pressure to 200 kPa. If instead volume stays 2 L and temperature rises to 450 K, pressure becomes 150 kPa."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "At fixed amount and pressure, a gas occupies 3 L at 300 K. Find volume at 400 K."
+        },
+        {
+          "kind": "worked-example",
+          "text": "V₂/V₁=T₂/T₁, so volume=4 L."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not substitute Celsius directly into gas-law ratios. Use consistent pressure-volume units."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain when the ideal gas approximation may become inaccurate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-gas-rms-motion",
+    "title": "Molecular motion, pressure and RMS speed",
+    "conceptIds": [
+      "physics-molecular-motion",
+      "physics-ideal-gas"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In the isotropic ideal gas model, molecular collisions with vessel walls produce pressure. Momentum transfer yields p=(1/3)ρvrms². The mean translational kinetic energy per molecule is 3kBT/2, giving vrms=√(3RT/M), where M is molar mass in kg/mol. Different molecules have a distribution of speeds; RMS is not the speed of every molecule. At equal temperature, lighter molecules have greater RMS speed but equal mean translational kinetic energy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A gas has density 1.2 kg/m³ and RMS speed 500 m/s. Pressure=(1/3)×1.2×250000=100000 Pa. For the same gas, increasing temperature from 300 K to 1200 K doubles RMS speed."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "At equal temperature, gases A and B have molar masses 4 and 16 g/mol. Find the ratio of their RMS speeds A:B."
+        },
+        {
+          "kind": "worked-example",
+          "text": "vrms varies as inverse square root of molar mass. Ratio=√(16/4)=2:1."
+        },
+        {
+          "kind": "misconception",
+          "text": "RMS speed is the square root of the mean squared speed, not the arithmetic mean speed. Convert molar mass to kg/mol for SI calculations."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why equal-temperature gases can have different typical molecular speeds."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-gas-equipartition",
+    "title": "Degrees of freedom and ideal gas heat capacities",
+    "conceptIds": [
+      "physics-equipartition",
+      "physics-molecular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In the classical equipartition model, each active quadratic degree of freedom contributes kBT/2 per molecule. A monatomic ideal gas has three translational degrees, so U=3nRT/2 and molar Cv=3R/2. A rigid diatomic molecule with active rotations but negligible vibration has five degrees, so Cv=5R/2. For an ideal gas Cp−Cv=R and γ=Cp/Cv=(f+2)/f. Vibrational contributions depend on temperature; do not assume a universal degree count for all gases."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For two moles of monatomic ideal gas heated by 100 K at constant volume, use R=8 J/(mol K). ΔU=nCvΔT=2×12×100=2400 J. At constant pressure, heat input would be nCpΔT=4000 J."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For a rigid diatomic ideal gas with f=5, find Cv/R, Cp/R and γ."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Cv/R=2.5, Cp/R=3.5 and γ=7/5=1.4."
+        },
+        {
+          "kind": "misconception",
+          "text": "Equipartition applies to active quadratic modes in the classical limit. Cp and Cv are not identical for an ideal gas."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does heating at constant pressure require more heat than at constant volume for the same ideal gas temperature rise?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-periodic-configuration",
+    "title": "Periodic classification and electron configuration",
+    "conceptIds": [
+      "chem-periodic-table"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Modern periodic classification orders elements by atomic number. Periods reflect the highest occupied principal shell for ordinary ground-state configurations; blocks reflect the subshell being filled across a series. Main-group s and p blocks are classified by characteristic valence configurations; d-block and f-block elements involve inner subshell filling. Electron configuration has exceptions to simple filling rules, and helium is in group 18 despite its 1s² configuration."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Sodium has configuration [Ne]3s¹, placing it in period 3, group 1, s-block. Chlorine [Ne]3s²3p⁵ lies in period 3, group 17, p-block. For main-group elements with ns²np³, group 15 is typical."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Locate magnesium [Ne]3s² and phosphorus [Ne]3s²3p³ by period and group."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Both are period 3. Magnesium is group 2, s-block; phosphorus is group 15, p-block."
+        },
+        {
+          "kind": "misconception",
+          "text": "Atomic mass is not the ordering principle of the modern table. Do not infer transition-element groups from simple main-group rules."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why elements in a main-group family often exhibit similar valence chemistry."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-periodic-size-ionization",
+    "title": "Atomic and ionic size, ionization enthalpy",
+    "conceptIds": [
+      "chem-periodic-trends",
+      "chem-periodic-table"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Across a period, increasing effective nuclear charge generally draws the valence electron cloud inward, reducing comparable atomic radii. Down a group, added shells generally increase radius. Cations are usually smaller than their parent atoms and anions larger. In an isoelectronic series, greater nuclear charge generally reduces size. First ionization enthalpy is energy required to remove an electron from an isolated gaseous ground-state atom; it tends to rise across periods and fall down groups, with exceptions caused by subshell energies and electron pairing."
+        },
+        {
+          "kind": "worked-example",
+          "text": "O²⁻, F⁻, Na⁺ and Mg²⁺ each have ten electrons. Increasing nuclear charge gives decreasing radius in that order. First ionization enthalpy of B is lower than Be because the electron removed from B occupies a higher-energy 2p subshell."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Order Na⁺, Al³⁺ and Mg²⁺ from largest to smallest radius. Explain why first ionization enthalpy of O can be lower than N."
+        },
+        {
+          "kind": "worked-example",
+          "text": "All three ions have ten electrons; Na⁺ is largest, then Mg²⁺, then Al³⁺. In O a paired 2p electron experiences repulsion, making removal easier than from N's half-filled 2p subshell."
+        },
+        {
+          "kind": "misconception",
+          "text": "Periodic trends are general tendencies, not exceptionless rules. Compare radii using consistent definitions."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why isoelectronic ions differ in size despite equal electron counts."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-periodic-affinity-electronegativity",
+    "title": "Electron gain enthalpy, electronegativity and chemical trends",
+    "conceptIds": [
+      "chem-periodic-trends"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Electron gain enthalpy is the enthalpy change when a gaseous atom gains an electron; an exothermic first attachment has a negative value under this convention. Electronegativity describes an atom's tendency to attract shared electron density in a bond and is scale dependent. It generally increases across a period and decreases down a group, but electron gain enthalpy is less regular. Metallic character often decreases across a period as electron removal becomes less favourable. Chemical trends also depend on bonding and oxidation state."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Chlorine's first electron gain enthalpy is generally more negative than fluorine's because adding an electron to fluorine's compact 2p shell incurs stronger repulsion. Fluorine is nevertheless more electronegative on the Pauling scale. These are distinct concepts."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Which is generally more electronegative, Na or Cl? Which has the more negative first electron gain enthalpy, F or Cl?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "Cl is more electronegative than Na. Cl generally has more negative first electron gain enthalpy than F."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not equate electron gain enthalpy with electronegativity. A negative electron gain enthalpy is an energy release, not necessarily a smaller tendency to gain electrons."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a trend in one electronic property does not automatically determine another."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-ode-highest-order",
+    "title": "Differential equation order",
+    "conceptIds": [
+      "math-ode-classification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find order of y‴+2(y″)²+y=0.",
+      "solution": "Highest derivative is third order.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "question-ode-degree-polynomial",
+    "title": "Degree of differential equation",
+    "conceptIds": [
+      "math-ode-classification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "What is degree of (y″)³+(y′)⁵=0?",
+      "solution": "Highest-order derivative y″ has exponent three.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "2",
+            "rationale": "This is order."
+          },
+          {
+            "id": "choice-b",
+            "text": "5",
+            "rationale": "Exponent of lower-order derivative."
+          },
+          {
+            "id": "choice-c",
+            "text": "3",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "8",
+            "rationale": "Exponents are not added."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-ode-separation-value",
+    "title": "Initial condition and integration",
+    "conceptIds": [
+      "math-separable-ode"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Given y′=6x² and y(0)=2, find y(2).",
+      "solution": "y=2x³+2, hence 18.",
+      "answer": {
+        "type": "numeric",
+        "value": "18"
+      }
+    }
+  },
+  {
+    "id": "question-ode-equilibrium-solution",
+    "title": "Constant solutions",
+    "conceptIds": [
+      "math-separable-ode"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which constant function solves y′=x(y−2)?",
+      "solution": "The right side vanishes for y=2.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "y=0",
+            "rationale": "Right side is −2x."
+          },
+          {
+            "id": "choice-b",
+            "text": "y=1",
+            "rationale": "Right side is −x."
+          },
+          {
+            "id": "choice-c",
+            "text": "y=2",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "y=3",
+            "rationale": "Right side is x."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-ode-linear-initial-slope",
+    "title": "Linear initial value",
+    "conceptIds": [
+      "math-linear-ode"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For y′+3y=12 with y(0)=2, find y′(0).",
+      "solution": "12−3×2=6.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "question-ode-homogeneous-substitution",
+    "title": "Ratio-form substitution",
+    "conceptIds": [
+      "math-linear-ode"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For y′=1+y/x with x nonzero, which is a general solution?",
+      "solution": "Set y=vx, yielding v′=1/x and y=x(ln|x|+C).",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "y=x+C",
+            "rationale": "Does not satisfy the equation generally."
+          },
+          {
+            "id": "choice-b",
+            "text": "y=x(ln|x|+C)",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "y=ln|x|+C",
+            "rationale": "Missing factor x."
+          },
+          {
+            "id": "choice-d",
+            "text": "y=Cx",
+            "rationale": "Derivative lacks extra 1."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-gas-fixed-temperature",
+    "title": "Boyle law calculation",
+    "conceptIds": [
+      "physics-ideal-gas"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A fixed gas at constant temperature occupies 6 L at 100 kPa. Find pressure in kPa at 3 L.",
+      "solution": "pV constant gives 200.",
+      "answer": {
+        "type": "numeric",
+        "value": "200"
+      }
+    }
+  },
+  {
+    "id": "question-gas-number-law",
+    "title": "Ideal gas amount",
+    "conceptIds": [
+      "physics-ideal-gas"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "An ideal gas has pV=4800 J at 300 K. Use R=8 J/(mol K). Find amount in moles.",
+      "solution": "n=4800/(8×300)=2.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "question-gas-rms-ratio",
+    "title": "Temperature and RMS speed",
+    "conceptIds": [
+      "physics-molecular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Same ideal gas is heated from 200 K to 800 K. Find final-to-initial RMS speed ratio.",
+      "solution": "√(800/200)=2.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "question-gas-mean-energy",
+    "title": "Equal temperature comparison",
+    "conceptIds": [
+      "physics-molecular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Two ideal gases of different molecular masses have equal temperature. Which mean quantity is equal per molecule?",
+      "solution": "Mean translational kinetic energy is 3kBT/2.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "RMS speed",
+            "rationale": "Depends on molecular mass."
+          },
+          {
+            "id": "choice-b",
+            "text": "Momentum magnitude",
+            "rationale": "Depends on mass and speed."
+          },
+          {
+            "id": "choice-c",
+            "text": "Translational kinetic energy",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "Molecular mass",
+            "rationale": "Given different."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-gas-monatomic-cv",
+    "title": "Monatomic internal energy",
+    "conceptIds": [
+      "physics-equipartition"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "One mole of monatomic ideal gas warms by 50 K. Use R=8 J/(mol K). Find internal energy increase in J.",
+      "solution": "(3/2)×8×50=600.",
+      "answer": {
+        "type": "numeric",
+        "value": "600"
+      }
+    }
+  },
+  {
+    "id": "question-gas-diatomic-gamma",
+    "title": "Rigid diatomic heat capacity ratio",
+    "conceptIds": [
+      "physics-equipartition"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For five active quadratic degrees of freedom, find γ=Cp/Cv.",
+      "solution": "(5+2)/5=1.4.",
+      "answer": {
+        "type": "numeric",
+        "value": "1.4"
+      }
+    }
+  },
+  {
+    "id": "question-periodic-modern-order",
+    "title": "Modern periodic ordering",
+    "conceptIds": [
+      "chem-periodic-table"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Modern periodic table orders elements by which quantity?",
+      "solution": "Atomic number is number of protons.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Atomic mass",
+            "rationale": "Historical ordering is not modern principle."
+          },
+          {
+            "id": "choice-b",
+            "text": "Atomic number",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Neutron count",
+            "rationale": "Isotopes differ."
+          },
+          {
+            "id": "choice-d",
+            "text": "Density",
+            "rationale": "Not the ordering principle."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-periodic-phosphorus-group",
+    "title": "Main-group configuration",
+    "conceptIds": [
+      "chem-periodic-table"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find group number for [Ne]3s²3p³.",
+      "solution": "Five main-group valence electrons correspond to group 15.",
+      "answer": {
+        "type": "numeric",
+        "value": "15"
+      }
+    }
+  },
+  {
+    "id": "question-periodic-isoelectronic-size",
+    "title": "Isoelectronic ionic radii",
+    "conceptIds": [
+      "chem-periodic-trends"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which ten-electron ion generally has smallest radius?",
+      "solution": "Al³⁺ has highest nuclear charge among the choices.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "O²⁻",
+            "rationale": "Lower nuclear charge."
+          },
+          {
+            "id": "choice-b",
+            "text": "F⁻",
+            "rationale": "Lower nuclear charge."
+          },
+          {
+            "id": "choice-c",
+            "text": "Na⁺",
+            "rationale": "Lower nuclear charge."
+          },
+          {
+            "id": "choice-d",
+            "text": "Al³⁺",
+            "rationale": "Correct."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-periodic-ionization-exception",
+    "title": "Ionization enthalpy exception",
+    "conceptIds": [
+      "chem-periodic-trends"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Why can B have lower first ionization enthalpy than Be?",
+      "solution": "B loses a higher-energy 2p electron rather than a 2s electron.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "B has fewer protons",
+            "rationale": "B has more."
+          },
+          {
+            "id": "choice-b",
+            "text": "B loses a 2p electron",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Be loses a 1s electron",
+            "rationale": "Be loses a valence 2s electron."
+          },
+          {
+            "id": "choice-d",
+            "text": "B has no valence electrons",
+            "rationale": "Incorrect."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-periodic-affinity-exception",
+    "title": "Electron gain enthalpy comparison",
+    "conceptIds": [
+      "chem-periodic-trends"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Which halogen has generally more negative first electron gain enthalpy than fluorine?",
+      "solution": "Chlorine's less compact valence subshell reduces added-electron repulsion.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Chlorine",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-b",
+            "text": "Iodine",
+            "rationale": "Less negative than fluorine generally."
+          },
+          {
+            "id": "choice-c",
+            "text": "Astatine",
+            "rationale": "Not the usual more negative comparison."
+          },
+          {
+            "id": "choice-d",
+            "text": "None",
+            "rationale": "Chlorine is the known exception."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-periodic-electronegativity",
+    "title": "Electronegativity meaning",
+    "conceptIds": [
+      "chem-periodic-trends"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Electronegativity describes which tendency?",
+      "solution": "It describes attraction of shared electron density in a bond.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Removing a neutron",
+            "rationale": "Unrelated."
+          },
+          {
+            "id": "choice-b",
+            "text": "Attracting shared electron density",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Increasing nuclear radius",
+            "rationale": "Unrelated."
+          },
+          {
+            "id": "choice-d",
+            "text": "Releasing heat on any reaction",
+            "rationale": "Not its definition."
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,2 @@
+# Ninth PCM draft batch
+Nine original lessons, eighteen mixed-format questions, three revision pages. Total 84 lessons, 177 questions, 27 historical units and 50 review routes. Differential equations, ideal gas kinetic theory and periodic classification/trends. Original drafts, not independent faculty-reviewed or certified current-year material. Historical 2026 anchor retained. Previous textbook candidate 530fefae048d02ff6a14629cfae933158e3c5062 passed CI 46159244201. No production deployment.

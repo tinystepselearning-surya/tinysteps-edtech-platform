@@ -654,6 +654,86 @@ export const chapterPages=[
         "condition": "Approximate constant A and Ea over interval."
       }
     ]
+  },
+  {
+    "id": "chapter-mathematics-09",
+    "unitId": "jm26-mathematics-09",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/differential-equations/",
+    "title": "Differential equations",
+    "summary": "Classify equations and solve separable, linear and ratio-form first-order equations.",
+    "formulas": [
+      {
+        "title": "Separable equation",
+        "expression": "dy/h(y)=g(x) dx",
+        "condition": "Check constant solutions before division."
+      },
+      {
+        "title": "Linear integrating factor",
+        "expression": "μ=exp(∫P(x) dx)",
+        "condition": "For y′+P(x)y=Q(x)."
+      },
+      {
+        "title": "Linear solution",
+        "expression": "μy=∫μQ dx+C",
+        "condition": "On an interval where coefficients are continuous."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-09",
+    "unitId": "jm26-physics-09",
+    "subject": "physics",
+    "path": "/jee-main/physics/kinetic-theory/",
+    "title": "Kinetic theory of gases",
+    "summary": "Ideal gas law, molecular speed and heat capacities.",
+    "formulas": [
+      {
+        "title": "Ideal gas law",
+        "expression": "pV=nRT=NkBT",
+        "condition": "Absolute temperature and consistent units."
+      },
+      {
+        "title": "RMS speed",
+        "expression": "vrms=√(3RT/M)",
+        "condition": "Ideal gas; M in kg/mol for SI."
+      },
+      {
+        "title": "Molecular pressure",
+        "expression": "p=ρvrms²/3",
+        "condition": "Isotropic molecular motion."
+      },
+      {
+        "title": "Equipartition",
+        "expression": "Cv=fR/2; γ=(f+2)/f",
+        "condition": "Classical ideal gas with f active quadratic modes."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-09",
+    "unitId": "jm26-chemistry-09",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/periodic-classification/",
+    "title": "Classification and periodicity",
+    "summary": "Connect electron configuration to groups, sizes and energetic trends.",
+    "formulas": [
+      {
+        "title": "Isoelectronic comparison",
+        "expression": "Higher nuclear charge → generally smaller radius",
+        "condition": "Compare species with equal electron count."
+      },
+      {
+        "title": "Ionization enthalpy",
+        "expression": "X(g) → X⁺(g)+e⁻",
+        "condition": "First removal from gaseous ground-state atom."
+      },
+      {
+        "title": "Electron gain enthalpy",
+        "expression": "X(g)+e⁻ → X⁻(g)",
+        "condition": "Negative ΔH means exothermic attachment."
+      }
+    ]
   }
 ] as const;
 export const subjectPages=[{id:'subject-mathematics',subject:'mathematics',path:'/jee-main/mathematics/',title:'JEE Main Mathematics'},{id:'subject-physics',subject:'physics',path:'/jee-main/physics/',title:'JEE Main Physics'},{id:'subject-chemistry',subject:'chemistry',path:'/jee-main/chemistry/',title:'JEE Main Chemistry'}] as const;
