@@ -30,6 +30,19 @@ try{
   }finally{await staticContext.close();}
  }
  if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/physics/electrostatics/');await page.getByRole('link',{name:'Capacitors',exact:true}).click();await page.getByRole('heading',{name:'Capacitors',exact:true,level:1}).waitFor();assert.match(await page.locator('main').innerText(),/Capacitance C=Q\/V/);await page.getByRole('link',{name:'Energy of capacitors in series',exact:true}).click();await page.getByRole('heading',{name:'Worked solution',exact:true}).waitFor();assert.match(await page.locator('main').innerText(),/600 μJ/);await page.getByRole('link',{name:'Understand Capacitors',exact:true}).click();await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/2 available questions/);}
+ if(process.env.EDX_REVIEW_BUILT){
+  await page.goto(origin+'/study-materials/');const directory=page.getByRole('region',{name:'Study material directory',exact:true});
+  await directory.getByRole('link',{name:'Open Electrostatics chapter',exact:true}).click();
+  await page.getByRole('heading',{name:'Electrostatics',exact:true,level:1}).waitFor();
+  assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'),'https://academy.tinystepslearning.com/jee-main/physics/electrostatics/');
+  assert.match(await page.locator('head meta[name="description"]').getAttribute('content'),/electrostatic|Coulomb/i);
+  assert.match(await page.title(),/Electrostatics.*JEE Main Physics/);
+  await page.getByRole('link',{name:'Capacitors',exact:true}).click();
+  await page.getByRole('heading',{name:'Capacitors',level:1,exact:true}).waitFor();
+  assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'),'https://academy.tinystepslearning.com/jee-main/physics/electrostatics/concepts/capacitance/');
+  await page.goBack();await page.getByRole('heading',{name:'Electrostatics',exact:true,level:1}).waitFor();
+  assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'),'https://academy.tinystepslearning.com/jee-main/physics/electrostatics/');
+ }
  await page.goto(origin);
  const nav=page.getByRole('navigation',{name:'Main navigation'});
  await page.getByRole('heading',{name:/Prepare for your next academic milestone/}).waitFor();

@@ -25,8 +25,8 @@ export const reviewRoutes=[
  {id:'revision',path:'/jee-main/revision/',title:'Formula and revision centre',description:'Search original chapter formulae and revision entries.'},
  {id:'concepts',path:'/jee-main/concepts/',title:'Concept and prerequisite explorer',description:'Explore indexed concepts and draft learning resources.'},
  {id:'coverage',path:'/review/academic-coverage/',title:'Academic coverage review',description:'Inspect draft resource links and missing concept materials.'},
- ...subjectPages.map(p=>({id:p.id,path:p.path,title:p.title,description:'Explore historical syllabus units, original draft notes and practice.'})),
- ...chapterPages.map(p=>({id:p.id,path:p.path,title:p.title,description:p.summary})),
+ ...subjectPages.map(p=>({id:p.id,path:p.path,title:p.title,description:'Explore JEE Main '+p.subject+' chapters, original draft lessons, worked examples and practice by historical syllabus unit.'})),
+ ...chapterPages.map(p=>({id:p.id,path:p.path,title:p.title+' | JEE Main '+p.subject[0].toUpperCase()+p.subject.slice(1),description:p.summary+' Original JEE Main '+p.subject+' notes, formulas and practice.'})),
  ...academicPages.map(({id,path,title,description})=>({id,path,title,description}))
 ] as const;
 export type ReviewView=typeof reviewRoutes[number]['id'];
