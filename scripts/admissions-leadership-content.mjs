@@ -24,7 +24,7 @@ export const methods=Object.freeze([
 export const milestones=Object.freeze([
  {year:'2023',title:'Engineering and medical pathways',text:'The 2023 brochure records student progression to IIT Kharagpur, IIT Dhanbad, NIT Jamshedpur and medical colleges.',source:'brochure2023'},
  {year:'2024',title:'Engineering admissions',text:'The 2025 brochure’s 2024 engineering results section lists IIT Roorkee, IIT Kharagpur, IIT Dhanbad and NIT Jamshedpur among student destinations.',source:'brochure2025'},
- {year:'2024',title:'Intermediate and NEET outcomes',text:'The 2025 brochure also highlights intermediate examination performance across MPC, BiPC, MEC and CEC and reports medical admission outcomes for the 2024 cohort.',source:'brochure2025'}
+ {year:'2024',title:'Intermediate and NEET outcomes',text:'The 2025 brochure also highlights intermediate examination performance across MPC, BiPC, MEC and CEC and reports medical admission examples; some of these also appear in the earlier brochure.',source:'brochure2025'}
 ]);
 export const leadershipRoutes=Object.freeze([
  {slug:'about-us',kind:'leadership',title:'Our leadership',description:'Meet V. Vijay Vardhan, founder and managing director, and K. Hari Prasad, academic director with an IIT Mumbai and IIM Lucknow background.'},
