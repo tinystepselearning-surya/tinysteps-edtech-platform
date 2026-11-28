@@ -229,6 +229,86 @@ export const chapterPages=[
         "condition": "Use molecular geometry."
       }
     ]
+  },
+  {
+    "id": "chapter-mathematics-04",
+    "unitId": "jm26-mathematics-04",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/permutations-combinations/",
+    "title": "Permutations and combinations",
+    "summary": "Count arrangements and selections under restrictions.",
+    "formulas": [
+      {
+        "title": "Ordered selection",
+        "expression": "nPr = n!/(n−r)!",
+        "condition": "Distinct objects, no replacement."
+      },
+      {
+        "title": "Unordered selection",
+        "expression": "nCr = n!/[r!(n−r)!]",
+        "condition": "Order irrelevant."
+      },
+      {
+        "title": "Circular arrangement",
+        "expression": "(n−1)!",
+        "condition": "Distinct objects; rotations equivalent, reflections distinct."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-04",
+    "unitId": "jm26-physics-04",
+    "subject": "physics",
+    "path": "/jee-main/physics/work-energy-power/",
+    "title": "Work, energy and power",
+    "summary": "Connect force, displacement, energy and collisions.",
+    "formulas": [
+      {
+        "title": "Work",
+        "expression": "W = ∫F·dr",
+        "condition": "Line integral over the path."
+      },
+      {
+        "title": "Work-energy theorem",
+        "expression": "Wnet = ΔK",
+        "condition": "Constant-mass particle."
+      },
+      {
+        "title": "Spring energy",
+        "expression": "U = kx²/2",
+        "condition": "Ideal Hooke-law spring."
+      },
+      {
+        "title": "Power",
+        "expression": "P = F·v",
+        "condition": "Instantaneous mechanical power."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-04",
+    "unitId": "jm26-chemistry-04",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/chemical-thermodynamics/",
+    "title": "Chemical thermodynamics",
+    "summary": "Apply the first law, enthalpy cycles and Gibbs energy.",
+    "formulas": [
+      {
+        "title": "First law",
+        "expression": "ΔU = q + w",
+        "condition": "Chemistry convention: work on system positive."
+      },
+      {
+        "title": "Enthalpy",
+        "expression": "H = U + PV",
+        "condition": "At constant pressure with only PV work, ΔH = qp."
+      },
+      {
+        "title": "Gibbs energy",
+        "expression": "ΔG = ΔH − TΔS",
+        "condition": "Constant temperature; consistent units."
+      }
+    ]
   }
 ] as const;
 export const subjectPages=[{id:'subject-mathematics',subject:'mathematics',path:'/jee-main/mathematics/',title:'JEE Main Mathematics'},{id:'subject-physics',subject:'physics',path:'/jee-main/physics/',title:'JEE Main Physics'},{id:'subject-chemistry',subject:'chemistry',path:'/jee-main/chemistry/',title:'JEE Main Chemistry'}] as const;

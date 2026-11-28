@@ -1,0 +1,872 @@
+[
+  {
+    "id": "lesson-counting-principles",
+    "title": "Counting principles and complementary counting",
+    "conceptIds": [
+      "math-counting-rule"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For mutually exclusive cases, add their counts. For sequential choices with a fixed number of options at each stage, multiply the counts. If the number of later choices depends on earlier ones, separate into cases. Complementary counting subtracts forbidden outcomes from all outcomes in a defined sample space. Decide whether zero is allowed at the beginning of a number, whether repetition is allowed and whether positions are distinct before counting."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Count three-digit even numbers using digits 0,1,2,3,4 without repetition. If the units digit is zero, the first digit has four choices and the middle three, giving 12. If the units digit is 2 or 4, there are two choices for it, three nonzero choices for hundreds, and three for tens, giving 18. Total 30."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Count four-digit numbers from digits 0,1,2,3,4 with repetition allowed that contain at least one zero."
+        },
+        {
+          "kind": "worked-example",
+          "text": "All four-digit numbers: 4×5³=500. With no zero: 4⁴=256. Difference=244."
+        },
+        {
+          "kind": "misconception",
+          "text": "Adding counts of overlapping cases double counts their intersection. A leading zero is not permitted in an ordinary four-digit number."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why treating zero as an ordinary first digit gives an incorrect count."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-ordered-arrangements",
+    "title": "Permutations, repeated objects and restrictions",
+    "conceptIds": [
+      "math-permutations",
+      "math-counting-rule"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For r ordered selections from n distinct objects without replacement, multiply n(n−1)…(n−r+1)=n!/(n−r)!. Arranging all n gives n!. When indistinguishable objects repeat with multiplicities a,b,..., divide by a!b!... . To keep objects together, treat them as a block and then account for internal order. For circular arrangements of n distinct people with rotations equivalent but reflections distinct, fix one person and arrange the rest: (n−1)!."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Arrange six distinct books so that two specified books are together. Treat the two as one block, so five objects can be arranged in 5! ways; the pair has 2! internal orders. Total 240."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "How many distinct arrangements of BANANA exist? How many arrangements of five distinct people around a round table have two specified people adjacent?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "BANANA has 6 letters, three A and two N: 6!/(3!2!)=60. In the circle, the pair forms a block, giving four circular objects: 3!×2=12."
+        },
+        {
+          "kind": "misconception",
+          "text": "Dividing by a repeated multiplicity is appropriate only for indistinguishable objects. Circular arrangements depend on whether rotations or reflections are equivalent."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why counting a pair as a block requires multiplication by two for distinct members."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-unordered-selections",
+    "title": "Combinations and selection constraints",
+    "conceptIds": [
+      "math-combinations",
+      "math-counting-rule"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For choosing r distinct objects from n without regard to order, each unordered selection corresponds to r! ordered selections. Thus C(n,r)=n!/[r!(n−r)!]. Complement selection gives C(n,r)=C(n,n−r). For categories, choose independently within each and multiply, then sum disjoint cases. Pascal's identity follows by separating selections that include a specified object from those that do not."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Choose four students from five girls and four boys with at least two girls. Cases: two girls and two boys gives C(5,2)C(4,2)=60; three girls and one boy gives 10×4=40; four girls gives 5. Total 105."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Choose a committee of three from seven people including at least one of two specified people. Count by complement, then by cases."
+        },
+        {
+          "kind": "worked-example",
+          "text": "All committees C(7,3)=35. Excluding both: C(5,3)=10. Answer 25. Exactly one specified: 2C(5,2)=20; both: C(5,1)=5."
+        },
+        {
+          "kind": "misconception",
+          "text": "Selecting a committee is not arranging its members. If roles differ, order may matter."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive Pascal's identity by splitting according to membership of one distinguished object."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-work-variable-power",
+    "title": "Work, variable force and power",
+    "conceptIds": [
+      "physics-work-power"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Work is the line integral of force along displacement. For constant force, W=Fs cos θ. Along one dimension, signed area under the force-position graph gives work. Instantaneous power is the dot product F·v; average power is total work divided by time. Work and power may be negative; both are scalars. The net work on a constant-mass particle equals the change of kinetic energy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A force F(x)=3x N acts along +x, with x in metres, from 0 to 4 m. Area under its straight-line graph is ½×4×12=24 J. If the particle speed is 2 m/s at x=4, instantaneous power is 12×2=24 W."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A constant 10 N force makes 60° with a 6 m displacement. Find work; if the displacement takes 3 s, find average power."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Work=10×6×0.5=30 J; average power=30/3=10 W."
+        },
+        {
+          "kind": "misconception",
+          "text": "A large force perpendicular to displacement does zero work. The signed force-position area is not always positive."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain the difference between average and instantaneous power using a variable force."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-energy-spring-circle",
+    "title": "Mechanical energy, springs and vertical circles",
+    "conceptIds": [
+      "physics-energy-balance",
+      "physics-spring-vertical-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a conservative force, work equals minus the change of its potential energy. Near Earth's surface use U=mgh; for an ideal spring U=kx²/2 relative to natural length. If nonconservative work is zero, K+U remains constant; otherwise its change equals nonconservative work on the chosen mechanical system. For a mass on a light string in a vertical circle, energy gives speed while the radial force equation determines whether tension can remain nonnegative. At the top, T+mg=mv²/r."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 1 kg block is released from rest by a compressed spring of k=200 N/m and compression 0.2 m on a smooth horizontal surface. Stored energy is 4 J, so ½mv²=4 and speed=√8 m/s. For a string circle of radius 2 m with g=10 m/s², minimum top speed is √20 m/s; energy from bottom to top gives minimum bottom speed √100=10 m/s."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A 2 kg body descends 3 m from rest with a nonconservative work of −20 J; g=10 m/s². Find final kinetic energy and speed."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Gravitational potential decreases by 60 J. K=60−20=40 J. Speed=√(80/2)=√40 m/s."
+        },
+        {
+          "kind": "misconception",
+          "text": "Conserving mechanical energy alone does not establish that the string stays taut. A spring's force and stored energy are different quantities."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why must we apply both energy conservation and a radial force condition in vertical-circle questions?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-collision-energy",
+    "title": "Elastic and inelastic collisions",
+    "conceptIds": [
+      "physics-collisions",
+      "physics-energy-balance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For an isolated collision, total momentum is conserved. Elastic collisions also conserve total kinetic energy; perfectly inelastic collisions leave bodies with a common velocity. In a one-dimensional collision of two bodies, the coefficient of restitution e is relative separation speed divided by approach speed. With signed velocities and the initial first body approaching the second, v₂−v₁=e(u₁−u₂). For a passive collision e is between zero and one. Energy lost from translational motion may become internal energy, deformation or sound."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 2 kg body at +6 m/s strikes a stationary 4 kg body and sticks. Initial momentum=12 kg m/s; common speed=2 m/s. Initial K=36 J; final K=12 J; kinetic energy decreases by 24 J."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Two equal masses collide head-on elastically; the first moves at +5 m/s and the second is at rest. Find the final velocities and explain why momentum alone is insufficient."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For a genuine elastic collision of equal masses, velocities exchange: first 0, second +5 m/s. Momentum plus kinetic energy or e=1 is needed; momentum alone supplies only one equation."
+        },
+        {
+          "kind": "misconception",
+          "text": "Total energy is conserved in an isolated system even when kinetic energy is not. Do not assume all collisions are elastic."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Compare the momentum and kinetic energy conditions for elastic and perfectly inelastic collisions."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-thermo-first-law",
+    "title": "Systems, state functions and the first law",
+    "conceptIds": [
+      "chem-thermo-state"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A system is the part under study; surroundings are everything outside it. Open systems exchange matter and energy, closed systems exchange energy but not matter, and ideal isolated systems exchange neither. Temperature and pressure are intensive; mass, volume and total internal energy are extensive. Internal energy is a state function, while heat and work depend on the path. Use the chemistry convention ΔU=q+w: heat entering and work done on the system are positive. At constant external pressure, expansion work w=−PextΔV."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A closed system absorbs 300 J of heat and expands against a constant pressure, doing 120 J of work on its surroundings. q=+300 J and w=−120 J, so ΔU=180 J."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A gas releases 80 J of heat and is compressed by work of 150 J. Find ΔU and state the signs."
+        },
+        {
+          "kind": "worked-example",
+          "text": "q=−80 J, w=+150 J, ΔU=+70 J."
+        },
+        {
+          "kind": "misconception",
+          "text": "A system does not contain heat or work as state properties. Do not mix the physics and chemistry work sign conventions."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why two paths can have different q and w but the same ΔU between identical states."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-enthalpy-hess",
+    "title": "Enthalpy, Hess cycles and reaction heat",
+    "conceptIds": [
+      "chem-enthalpy",
+      "chem-thermo-state"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Define H=U+PV. At constant pressure with only pressure-volume work, heat entering equals ΔH. For a reaction involving ideal gases at constant temperature, ΔH=ΔU+Δn_gRT when condensed-phase PV changes are negligible. Hess's law follows from enthalpy being a state function: reverse a reaction to reverse its ΔH; scale its coefficients to scale ΔH. Standard reaction enthalpy is the stoichiometric sum of product formation enthalpies minus reactant formation enthalpies, with states specified."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Given hypothetical A→B, ΔH=+40 kJ per reaction as written, and B→C, ΔH=−90 kJ, A→C has ΔH=−50 kJ. Now reverse the entire A→C reaction to obtain C→A, ΔH=+50 kJ; doubling gives 2C→2A, +100 kJ."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A reaction X+2Y→Z has formation enthalpies −20, −30 and −110 kJ/mol respectively. Find reaction enthalpy per mole of reaction."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Products −110; reactants −20+2(−30)=−80. Difference=−30 kJ per mole of reaction."
+        },
+        {
+          "kind": "misconception",
+          "text": "Formation enthalpy is zero for elements in their standard reference states, not all forms of an element. Changing physical state changes enthalpy."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how reversing and scaling equations affects the corresponding enthalpy changes."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-entropy-gibbs",
+    "title": "Entropy, Gibbs energy and spontaneity",
+    "conceptIds": [
+      "chem-gibbs-energy",
+      "chem-enthalpy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Entropy is a state property related to accessible microscopic configurations; for reversible heat transfer dS=δq_rev/T. The second law requires positive total entropy production for a spontaneous irreversible process. At fixed temperature and pressure, the Gibbs energy change ΔG=ΔH−TΔS determines the favourable direction for a closed reacting system under the stated constraints. Negative reaction Gibbs energy favours the forward direction, positive favours reverse and zero indicates equilibrium. Standard ΔG° differs from actual ΔG when composition differs from standard conditions. Spontaneity does not determine rate."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Suppose ΔH=+24 kJ/mol and ΔS=+80 J/(mol K). Convert entropy to 0.080 kJ/(mol K). At 400 K, ΔG=24−400×0.080=−8 kJ/mol. Under the approximation of constant ΔH and ΔS, the sign changes at 300 K."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For ΔH=−30 kJ/mol and ΔS=−100 J/(mol K), calculate ΔG at 200 K and 400 K."
+        },
+        {
+          "kind": "worked-example",
+          "text": "At 200 K: −30+20=−10 kJ/mol. At 400 K: −30+40=+10 kJ/mol. With constant ΔH and ΔS, lower temperature favours the forward direction."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not compare kJ with J without conversion. Exothermic does not automatically mean spontaneous at every temperature. A negative ΔG does not imply a fast reaction."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain the temperature dependence for positive ΔH and positive ΔS."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-count-password",
+    "title": "Restricted digit codes",
+    "conceptIds": [
+      "math-counting-rule"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many three-position codes can be formed from digits 0–5 without repetition? Leading zero is allowed.",
+      "solution": "6×5×4=120.",
+      "answer": {
+        "type": "numeric",
+        "value": "120"
+      }
+    }
+  },
+  {
+    "id": "question-count-even",
+    "title": "Even three-digit integers",
+    "conceptIds": [
+      "math-counting-rule"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Using digits 0,1,2,3,4 without repetition, count three-digit even integers.",
+      "solution": "Units zero gives 4×3=12; units 2 or 4 gives 2×3×3=18; total 30.",
+      "answer": {
+        "type": "numeric",
+        "value": "30"
+      }
+    }
+  },
+  {
+    "id": "question-perm-block",
+    "title": "Adjacent books",
+    "conceptIds": [
+      "math-permutations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Arrange seven distinct books on a shelf with two specified books adjacent. How many arrangements?",
+      "solution": "Six objects including the block: 6!×2=1440.",
+      "answer": {
+        "type": "numeric",
+        "value": "1440"
+      }
+    }
+  },
+  {
+    "id": "question-perm-repeat",
+    "title": "Repeated-letter arrangements",
+    "conceptIds": [
+      "math-permutations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the number of distinct permutations of the letters in LEVEL.",
+      "solution": "5!/(2!2!)=30.",
+      "answer": {
+        "type": "numeric",
+        "value": "30"
+      }
+    }
+  },
+  {
+    "id": "question-perm-circle",
+    "title": "Circular arrangements",
+    "conceptIds": [
+      "math-permutations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Six distinct people sit at a round table; rotations equivalent, reflections distinct. Two specified people must not sit adjacent. Count arrangements.",
+      "solution": "All 5!=120; adjacent 4!×2=48; difference 72.",
+      "answer": {
+        "type": "numeric",
+        "value": "72"
+      }
+    }
+  },
+  {
+    "id": "question-comb-committee",
+    "title": "Committee selection",
+    "conceptIds": [
+      "math-combinations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many committees of three can be selected from eight distinct people?",
+      "solution": "8×7×6/(3×2×1)=56.",
+      "answer": {
+        "type": "numeric",
+        "value": "56"
+      }
+    }
+  },
+  {
+    "id": "question-comb-categories",
+    "title": "Selection with two categories",
+    "conceptIds": [
+      "math-combinations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Choose four students from five girls and five boys, exactly two from each. Find the count.",
+      "solution": "C(5,2)²=100.",
+      "answer": {
+        "type": "numeric",
+        "value": "100"
+      }
+    }
+  },
+  {
+    "id": "question-comb-exclusion",
+    "title": "At least one distinguished member",
+    "conceptIds": [
+      "math-combinations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A committee of four is chosen from ten people. Two specified people cannot both be excluded. Find the count.",
+      "solution": "C(10,4)−C(8,4)=210−70=140.",
+      "answer": {
+        "type": "numeric",
+        "value": "140"
+      }
+    }
+  },
+  {
+    "id": "question-work-angled",
+    "title": "Work by oblique force",
+    "conceptIds": [
+      "physics-work-power"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A 20 N constant force acts at 60° to a 5 m displacement. Find work in J.",
+      "solution": "20×5×0.5=50.",
+      "answer": {
+        "type": "numeric",
+        "value": "50"
+      }
+    }
+  },
+  {
+    "id": "question-work-variable",
+    "title": "Work from a linear force",
+    "conceptIds": [
+      "physics-work-power"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "F(x)=4x N along the x-axis. Find work in J from x=1 m to x=3 m.",
+      "solution": "Integral of 4x is 2x²; difference 18−2=16.",
+      "answer": {
+        "type": "numeric",
+        "value": "16"
+      }
+    }
+  },
+  {
+    "id": "question-power-dot",
+    "title": "Instantaneous power",
+    "conceptIds": [
+      "physics-work-power"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Force components (3,4) N act on a body with velocity (2,−1) m/s. Find power in W.",
+      "solution": "Dot product=6−4=2.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "question-energy-friction",
+    "title": "Work-energy with dissipation",
+    "conceptIds": [
+      "physics-energy-balance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A body starts from rest, loses 80 J of gravitational potential energy and experiences −30 J nonconservative work. Find final kinetic energy in J.",
+      "solution": "80−30=50.",
+      "answer": {
+        "type": "numeric",
+        "value": "50"
+      }
+    }
+  },
+  {
+    "id": "question-spring-storage",
+    "title": "Spring potential energy",
+    "conceptIds": [
+      "physics-spring-vertical-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "An ideal spring of 300 N/m is compressed by 0.2 m. Find energy stored in J.",
+      "solution": "½×300×0.04=6.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "question-circle-bottom",
+    "title": "Minimum bottom speed squared",
+    "conceptIds": [
+      "physics-spring-vertical-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A mass on a light string completes a frictionless vertical circle of radius 3 m. Taking g=10 m/s², find minimum bottom speed squared in m²/s².",
+      "solution": "At top v²=gr; energy difference gives bottom v²=gr+4gr=5gr=150.",
+      "answer": {
+        "type": "numeric",
+        "value": "150"
+      }
+    }
+  },
+  {
+    "id": "question-collision-loss",
+    "title": "Kinetic energy lost in sticking collision",
+    "conceptIds": [
+      "physics-collisions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A 3 kg body moving at 4 m/s strikes a stationary 1 kg body and sticks. Find kinetic energy lost in J.",
+      "solution": "Initial K=24 J. Common velocity=3 m/s. Final K=18 J. Loss=6 J.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "question-collision-restitution",
+    "title": "Relative separation speed",
+    "conceptIds": [
+      "physics-collisions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Two bodies approach at relative speed 10 m/s and coefficient of restitution 0.6. Find relative separation speed in m/s.",
+      "solution": "e×approach speed=0.6×10=6.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "question-thermo-sign",
+    "title": "First law sign convention",
+    "conceptIds": [
+      "chem-thermo-state"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A system absorbs 500 J heat and does 200 J work on the surroundings. Find ΔU in J.",
+      "solution": "q=+500, w=−200, ΔU=300.",
+      "answer": {
+        "type": "numeric",
+        "value": "300"
+      }
+    }
+  },
+  {
+    "id": "question-thermo-compression",
+    "title": "Compression and heat loss",
+    "conceptIds": [
+      "chem-thermo-state"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A system loses 150 J heat while 230 J work is done on it. Find ΔU in J.",
+      "solution": "−150+230=80.",
+      "answer": {
+        "type": "numeric",
+        "value": "80"
+      }
+    }
+  },
+  {
+    "id": "question-hess-cycle",
+    "title": "Hess cycle",
+    "conceptIds": [
+      "chem-enthalpy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A→B has ΔH=−45 kJ; B→C has ΔH=+20 kJ. Find ΔH for C→A in kJ.",
+      "solution": "A→C=−25; reverse=+25.",
+      "answer": {
+        "type": "numeric",
+        "value": "25"
+      }
+    }
+  },
+  {
+    "id": "question-formation-enthalpy",
+    "title": "Reaction formation enthalpy",
+    "conceptIds": [
+      "chem-enthalpy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For A+2B→C, formation enthalpies are −10, −25, −90 kJ/mol. Find reaction enthalpy in kJ/mol of reaction.",
+      "solution": "−90−(−10−50)=−30.",
+      "answer": {
+        "type": "numeric",
+        "value": "-30"
+      }
+    }
+  },
+  {
+    "id": "question-enthalpy-gas",
+    "title": "Ideal gas enthalpy correction",
+    "conceptIds": [
+      "chem-enthalpy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For a reaction at constant temperature, ΔU=−50 kJ/mol, Δn_g=2 and RT=2.5 kJ/mol. Neglect condensed-phase PV changes. Find ΔH in kJ/mol.",
+      "solution": "−50+2×2.5=−45.",
+      "answer": {
+        "type": "numeric",
+        "value": "-45"
+      }
+    }
+  },
+  {
+    "id": "question-gibbs-temperature",
+    "title": "Gibbs energy with unit conversion",
+    "conceptIds": [
+      "chem-gibbs-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At 300 K, ΔH=15 kJ/mol and ΔS=70 J/(mol K). Find ΔG in kJ/mol.",
+      "solution": "15−300×0.070=−6.",
+      "answer": {
+        "type": "numeric",
+        "value": "-6"
+      }
+    }
+  },
+  {
+    "id": "question-gibbs-threshold",
+    "title": "Temperature of sign change",
+    "conceptIds": [
+      "chem-gibbs-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Assume ΔH=48 kJ/mol and ΔS=120 J/(mol K) are constant. Find the temperature in K where ΔG=0.",
+      "solution": "T=48/0.120=400.",
+      "answer": {
+        "type": "numeric",
+        "value": "400"
+      }
+    }
+  },
+  {
+    "id": "question-gibbs-negative-entropy",
+    "title": "Negative entropy reaction",
+    "conceptIds": [
+      "chem-gibbs-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "At 500 K, ΔH=−40 kJ/mol and ΔS=−60 J/(mol K). Find ΔG in kJ/mol.",
+      "solution": "−40−500×(−0.060)=−10.",
+      "answer": {
+        "type": "numeric",
+        "value": "-10"
+      }
+    }
+  }
+]
