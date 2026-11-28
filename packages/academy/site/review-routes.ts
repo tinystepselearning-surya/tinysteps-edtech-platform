@@ -21,6 +21,9 @@ export const reviewRoutes=[
  {id:'daily-practice',path:'/jee-main/daily-practice/',title:'Daily practice problems',description:'Rotating draft PCM practice selection.'},
  {id:'test-centre',path:'/jee-main/test-centre/',title:'Timed test centre',description:'Chapter and PCM part-syllabus test simulations.'},
  {id:'performance',path:'/my-learning/',title:'My learning and revision',description:'Local session results, lesson steps viewed and missed-question revision.'},
+ {id:'revision',path:'/jee-main/revision/',title:'Formula and revision centre',description:'Search original chapter formulae and revision entries.'},
+ {id:'concepts',path:'/jee-main/concepts/',title:'Concept and prerequisite explorer',description:'Explore indexed concepts and draft learning resources.'},
+ {id:'coverage',path:'/review/academic-coverage/',title:'Academic coverage review',description:'Inspect draft resource links and missing concept materials.'},
  ...subjectPages.map(p=>({id:p.id,path:p.path,title:p.title,description:'Explore historical syllabus units, original draft notes and practice.'})),
  ...chapterPages.map(p=>({id:p.id,path:p.path,title:p.title,description:p.summary}))
 ] as const;
