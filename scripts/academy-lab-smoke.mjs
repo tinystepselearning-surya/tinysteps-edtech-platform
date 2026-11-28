@@ -16,7 +16,7 @@ try{
  const programme=page.locator('article').filter({has:page.getByRole('heading',{name:'Example STEM Programme (fictional)'})});
  await programme.getByRole('button',{name:'Submit for review'}).click();await programme.getByRole('button',{name:'Simulate approval'}).click();
  const w=page.locator('.workspace');await w.getByRole('button',{name:'Create curriculum draft'}).click();
- async function approve(id){const a=w.locator('article').filter({has:w.getByRole('heading',{name:id,exact:true})});await a.getByRole('button',{name:'Submit',exact:true}).click();await a.getByRole('button',{name:'Simulate approval'}).click();assert.match(await a.innerText(),/approved/);}
+ async function approve(id){const a=w.locator('article').filter({has:page.getByRole('heading',{name:id,exact:true})});await a.getByRole('button',{name:'Submit',exact:true}).click();await a.getByRole('button',{name:'Simulate approval'}).click();assert.match(await a.innerText(),/approved/);}
  await approve('curriculum-1');
  await w.getByLabel('Approved curriculum').selectOption('curriculum-1');await w.getByRole('button',{name:'Create offering draft'}).click();await approve('offering-1');
  await w.getByLabel('Approved offering').selectOption('offering-1');await w.getByLabel('Illustrative fee (INR)').fill('5000');await w.getByRole('button',{name:'Create price draft'}).click();await approve('price-1');
