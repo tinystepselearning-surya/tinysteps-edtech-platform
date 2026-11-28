@@ -34,9 +34,22 @@ try{
    results.push({path:p.path,width,status:200,overflow,keyboardDisclosure:true});
    assert.deepEqual(errors,[],p.path+' browser errors');assert.deepEqual(external,[],p.path+' external requests');
   }
+  await tab.goto(origin+'/sri-rama/apply/',{waitUntil:'networkidle'});
+  const review=tab.locator('[data-enquiry-review]');
+  await review.getByRole('button',{name:'Continue',exact:true}).click();await review.getByRole('alert').waitFor();
+  await review.getByLabel('Academic pathway').selectOption('jee');await review.getByRole('button',{name:'Continue',exact:true}).click();
+  await review.getByLabel('Who is making this enquiry?').selectOption('minor-self');await review.getByRole('button',{name:'Continue',exact:true}).click();assert.match(await review.getByRole('alert').textContent(),/parent or legal guardian/);assert.equal(await review.getByLabel('Preferred contact method').count(),0);
+  await review.getByLabel('Who is making this enquiry?').selectOption('adult-guardian');await review.getByLabel('Preferred contact method').selectOption('phone');await review.getByLabel('Fictional adult contact').selectOption('sample-contact-a');await review.getByRole('button',{name:'Continue',exact:true}).click();
+  await review.getByRole('button',{name:'Complete sample enquiry'}).click();assert.match(await review.getByRole('alert').textContent(),/Acknowledge/);await review.getByRole('button',{name:'Acknowledge sample notice'}).click();
+  await review.screenshot({path:resolve(out,'enquiry-review-'+width+'.png')});await review.getByRole('button',{name:'Complete sample enquiry'}).click();assert.match(await review.getByRole('status').textContent(),/No request was transmitted/);
+  assert.equal(await tab.evaluate(()=>localStorage.length+sessionStorage.length),0);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);assert.ok(await tab.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)-innerWidth)<=1);
+  await tab.reload({waitUntil:'networkidle'});assert.equal(await review.getByLabel('Academic pathway').inputValue(),'');
+  await tab.goto(origin+'/sri-rama/campuses/kukatpally/',{waitUntil:'networkidle'});assert.equal(await review.getByLabel('Preferred campus').inputValue(),'campus-kukatpally');
+  await tab.goto(origin+'/sri-rama/programmes/jee/',{waitUntil:'networkidle'});assert.equal(await review.getByLabel('Academic pathway').inputValue(),'jee');
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   const missing=await tab.request.get(origin+'/unknown-route/');assert.equal(missing.status(),404);
   await ctx.close();
  }
- writeFileSync(resolve(out,'browser-checks.json'),JSON.stringify({mode:'loopback-internal-review',checks:results,externalRequests:0,pageErrors:0,notFoundCheck:'local static harness only'},null,2)+'\n');
+ writeFileSync(resolve(out,'browser-checks.json'),JSON.stringify({mode:'loopback-internal-review',checks:results,externalRequests:0,pageErrors:0,enquiryFlowWidths:[360,768,1440],notFoundCheck:'local static harness only'},null,2)+'\n');
  console.log('W04: '+results.length+' route/viewport checks passed.');
 }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}
