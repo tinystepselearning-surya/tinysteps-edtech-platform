@@ -1,4 +1,4 @@
-import {testSubjects,type TestItem} from './test-centre';
+import {testSubjects,type TestItem} from './test-centre.ts';
 import type {Question} from '../content/library';
 import type {Subject} from '../knowledge/registry';
 export const difficulties=['foundation','application','challenge'] as const;

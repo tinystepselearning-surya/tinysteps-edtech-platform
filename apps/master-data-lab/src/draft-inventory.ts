@@ -8,6 +8,8 @@ import sixth from '../../../packages/academy/content/jee-sixth-units-drafts.json
 import seventh from '../../../packages/academy/content/jee-seventh-units-drafts.json';
 import eighth from '../../../packages/academy/content/jee-eighth-units-drafts.json';
 import ninth from '../../../packages/academy/content/jee-ninth-units-drafts.json';
+import tenth from '../../../packages/academy/content/jee-tenth-units-drafts.json';
+export const tenthDrafts=tenth;
 export const ninthDrafts=ninth;
 export const eighthDrafts=eighth;
 export const seventhDrafts=seventh;
@@ -18,4 +20,4 @@ export const initialDrafts=initial;
 export const openingDrafts=opening;
 export const secondDrafts=second;
 export const thirdDrafts=third;
-export const allDrafts=[...initial,...opening,...second,...third,...fourth,...fifth,...sixth,...seventh,...eighth,...ninth];
+export const allDrafts=[...initial,...opening,...second,...third,...fourth,...fifth,...sixth,...seventh,...eighth,...ninth,...tenth];

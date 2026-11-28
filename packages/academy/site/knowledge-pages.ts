@@ -734,6 +734,111 @@ export const chapterPages=[
         "condition": "Negative ΔH means exothermic attachment."
       }
     ]
+  },
+{
+    "id": "chapter-mathematics-10",
+    "unitId": "jm26-mathematics-10",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/coordinate-geometry/",
+    "title": "Coordinate geometry",
+    "summary": "Plane coordinates, lines, triangle centres, circles and standard conics.",
+    "formulas": [
+      {
+        "title": "Distance",
+        "expression": "d=√[(x₂−x₁)²+(y₂−y₁)²]",
+        "condition": "Cartesian coordinates."
+      },
+      {
+        "title": "Internal division",
+        "expression": "R=(nP+mQ)/(m+n)",
+        "condition": "PR:RQ=m:n with m,n positive."
+      },
+      {
+        "title": "Point-to-line distance",
+        "expression": "d=|Ax₀+By₀+C|/√(A²+B²)",
+        "condition": "A and B not both zero."
+      },
+      {
+        "title": "Circle",
+        "expression": "(x−h)²+(y−k)²=r²",
+        "condition": "Positive radius."
+      },
+      {
+        "title": "Conic foci",
+        "expression": "c²=a²−b² (ellipse); c²=a²+b² (hyperbola)",
+        "condition": "Standard horizontal forms; ellipse a>b."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-10",
+    "unitId": "jm26-physics-10",
+    "subject": "physics",
+    "path": "/jee-main/physics/oscillations-waves/",
+    "title": "Oscillations and waves",
+    "summary": "Restoring motion, energy, travelling waves and ideal resonance.",
+    "formulas": [
+      {
+        "title": "SHM acceleration",
+        "expression": "a=−ω²x",
+        "condition": "Displacement from equilibrium."
+      },
+      {
+        "title": "Spring period",
+        "expression": "T=2π√(m/k)",
+        "condition": "Ideal undamped mass-spring system."
+      },
+      {
+        "title": "Oscillator energy",
+        "expression": "E=kA²/2; K=k(A²−x²)/2",
+        "condition": "Ideal conservative spring oscillator."
+      },
+      {
+        "title": "Wave speed",
+        "expression": "v=fλ",
+        "condition": "Travelling periodic wave."
+      },
+      {
+        "title": "Resonance",
+        "expression": "fₙ=nv/(2L); closed-open fₙ=nv/(4L)",
+        "condition": "Fixed string/open-open pipe: positive integers; closed-open pipe: odd positive integers."
+      },
+      {
+        "title": "Beat frequency",
+        "expression": "fbeat=|f₁−f₂|",
+        "condition": "Two nearby frequencies."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-10",
+    "unitId": "jm26-chemistry-10",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/p-block-elements/",
+    "title": "P-block elements",
+    "summary": "Configurations, general periodic trends and first-member differences.",
+    "formulas": [
+      {
+        "title": "Outer configuration",
+        "expression": "ns²np¹ to ns²np⁶",
+        "condition": "Groups 13–18; helium is 1s²."
+      },
+      {
+        "title": "Oxidation state balance",
+        "expression": "Σ oxidation numbers=overall charge",
+        "condition": "Sum includes atom multiplicity."
+      },
+      {
+        "title": "Inert-pair trend",
+        "expression": "Relative stability of lower state often increases down heavier groups",
+        "condition": "Depends on element, ligand and conditions."
+      },
+      {
+        "title": "First-element differences",
+        "expression": "Compact 2p orbitals; small size; high charge density",
+        "condition": "Explanations depend on the property."
+      }
+    ]
   }
 ] as const;
 export const subjectPages=[{id:'subject-mathematics',subject:'mathematics',path:'/jee-main/mathematics/',title:'JEE Main Mathematics'},{id:'subject-physics',subject:'physics',path:'/jee-main/physics/',title:'JEE Main Physics'},{id:'subject-chemistry',subject:'chemistry',path:'/jee-main/chemistry/',title:'JEE Main Chemistry'}] as const;
