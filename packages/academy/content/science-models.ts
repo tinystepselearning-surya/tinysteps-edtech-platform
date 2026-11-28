@@ -35,12 +35,22 @@ export function straightLineModel(first:TeachingLine,second:TeachingLine,point:P
  const signed=u.A*point.x+u.B*point.y+u.C,norm2=u.A*u.A+u.B*u.B;
  return {relation,intersection,distance:Math.abs(signed)/Math.sqrt(norm2),foot:{x:point.x-u.A*signed/norm2,y:point.y-u.B*signed/norm2}};
 }
+// Ideal undamped horizontal spring, fixed mass 1 kg; SI units throughout.
+export type ShmInput={amplitude:number;frequency:number;phaseDegrees:number;time:number};
+export function shmModel({amplitude:A,frequency:f,phaseDegrees:phase,time:t}:ShmInput){
+ bound(A,0.05,0.25);bound(f,0.5,2);bound(phase,0,360);bound(t,0,4);
+ const mass=1,omega=2*Math.PI*f,period=1/f,k=mass*omega*omega,theta=omega*t+phase*Math.PI/180;
+ const displacement=A*Math.cos(theta),velocity=-A*omega*Math.sin(theta),acceleration=-omega*omega*displacement;
+ const kinetic=mass*velocity*velocity/2,potential=k*displacement*displacement/2,total=k*A*A/2;
+ return {mass,omega,period,k,displacement,velocity,acceleration,kinetic,potential,total,maxSpeed:A*omega,maxAcceleration:A*omega*omega};
+}
 export const additionalVisuals=[
  {id:'integral-area',unitId:'jm26-mathematics-08',lessonId:'lesson-integral-definite-area'},
  {id:'isothermal',unitId:'jm26-physics-08',lessonId:'lesson-thermo-gas-processes'},
  {id:'kinetics',unitId:'jm26-chemistry-08',lessonId:'lesson-kinetics-integrated'},
  {id:'conics',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-conics'},
- {id:'straight-lines',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-lines'}
+ {id:'straight-lines',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-lines'},
+ {id:'shm',unitId:'jm26-physics-10',lessonId:'lesson-shm-motion'}
 ] as const;
 
 // Chapter views show all associated models; a lesson view selects only its own model.
