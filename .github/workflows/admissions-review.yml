@@ -14,6 +14,8 @@ on:
       - 'tests/admissions-intake-experiment.test.mjs'
       - 'tests/admissions-case-experiment.test.mjs'
       - 'tests/admissions-workflow-experiment.test.mjs'
+      - 'tests/admissions-campus-experience.test.mjs'
+      - 'scripts/verify-admissions-campus-experience.mjs'
       - 'scripts/verify-admissions-relationships.mjs'
       - 'scripts/admissions-review/**'
       - 'scripts/verify-admissions-contracts.mjs'
@@ -38,7 +40,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run typecheck
       - run: node_modules/.bin/tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --skipLibCheck scripts/admissions-review/typed-contracts.ts scripts/admissions-review/relationship-fixtures.ts scripts/admissions-review/intake-experiment.ts scripts/admissions-review/case-experiment.ts
-      - run: node --test tests/admissions-review.test.mjs tests/admissions-seo.test.mjs tests/admissions-inquiry.test.mjs tests/admissions-crm.test.mjs tests/admissions-contracts.test.mjs tests/admissions-typed-contracts.test.mjs tests/admissions-relationships.test.mjs tests/admissions-intake-experiment.test.mjs tests/admissions-case-experiment.test.mjs tests/admissions-workflow-experiment.test.mjs
+      - run: node --test tests/admissions-review.test.mjs tests/admissions-seo.test.mjs tests/admissions-inquiry.test.mjs tests/admissions-crm.test.mjs tests/admissions-contracts.test.mjs tests/admissions-typed-contracts.test.mjs tests/admissions-relationships.test.mjs tests/admissions-intake-experiment.test.mjs tests/admissions-case-experiment.test.mjs tests/admissions-workflow-experiment.test.mjs tests/admissions-campus-experience.test.mjs
       - run: node_modules/.bin/vite build apps/admissions-review
       - run: node_modules/.bin/vite build apps/admissions-review --ssr src/entry-server.tsx --outDir .ssr
       - run: node scripts/prerender-admissions-review.mjs
@@ -64,6 +66,7 @@ jobs:
           NODE
 
       - run: node scripts/verify-admissions-seo.mjs
+      - run: node scripts/verify-admissions-campus-experience.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: admissions-internal-seo-plan
