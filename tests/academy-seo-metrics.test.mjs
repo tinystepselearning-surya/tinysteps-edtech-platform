@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {sizeMetrics,textFingerprint,exactDuplicates,similarPairs} from '../scripts/academy-seo-metrics.mjs';
+test('deterministic normalized text fingerprints and exact duplicate grouping',()=>{assert.equal(textFingerprint(' A  Concept '),textFingerprint('a concept'));assert.notEqual(textFingerprint('a concept'),textFingerprint('another concept'));assert.deepEqual(exactDuplicates([{path:'/a/',fingerprint:'x'},{path:'/b/',fingerprint:'x'},{path:'/c/'},{path:'/d/',fingerprint:'y'}]),[['/a/','/b/']]);});
+test('near duplicate screening is advisory and uses actual trigram similarity',()=>{const text=Array.from({length:60},(_,i)=>'word'+i).join(' ');assert.deepEqual(similarPairs([{path:'/a/',text},{path:'/b/',text:text+' extra'},{path:'/c/',text:'unrelated tiny page'}]).map(x=>[x.a,x.b]),[['/a/','/b/']]);assert.equal(sizeMetrics('abc').bytes,3);assert.ok(sizeMetrics('abc').gzipBytes>0);});

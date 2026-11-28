@@ -64,6 +64,15 @@ jobs:
         with:
           name: edx-academy-review-plan
           path: release-evidence/academy-review.json
+      - name: Academy route-wide SEO audit through isolated Hosting emulator
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
+          node scripts/prepare-academy-review-emulator.mjs
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-review --config .edx-emulator-academy-review.json "node scripts/academy-seo-route-audit.mjs"
       - name: Capture browser evidence
         if: always()
         uses: actions/upload-artifact@v4
