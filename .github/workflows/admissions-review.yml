@@ -22,6 +22,7 @@ on:
       - 'scripts/verify-admissions-search-candidate.mjs'
       - 'scripts/verify-admissions-browser.mjs'
       - 'scripts/build-admissions-public.mjs'
+      - 'scripts/admissions-public-content.mjs'
       - 'scripts/verify-admissions-public.mjs'
       - 'firebase.admissions-public.json'
       - 'scripts/verify-admissions-academic-guidance.mjs'
