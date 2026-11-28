@@ -1,0 +1,964 @@
+[
+  {
+    "id": "lesson-set-structure",
+    "title": "Sets, subsets and power sets",
+    "conceptIds": [
+      "math-set-membership",
+      "math-set-representation",
+      "math-power-set"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A set is determined by its elements; order and repetition do not affect it. The notation x ∈ A says x is an element, while B ⊆ A says every element of B belongs to A. The empty set is a subset of every set. The power set P(A) consists of all subsets of A. For a finite n-element set, each element has two independent choices: included or excluded. Hence there are 2ⁿ subsets, including the empty set and the entire set."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Take A = {1, 3, 5}. Subsets are grouped by size: one empty set, three singleton sets, three two-element sets and one three-element set. Thus |P(A)| = 1 + 3 + 3 + 1 = 8. Exactly seven are proper subsets. Notice that 1 ∈ A but {1} ⊆ A; these statements describe different relationships."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Let B = {2, 4, 6, 8}. How many subsets contain 2 but do not contain 8? List them before checking the next step."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Fix 2 as included and 8 as excluded. Each of 4 and 6 can be independently included or omitted: 2² = 4. They are {2}, {2, 4}, {2, 6}, {2, 4, 6}."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not confuse the empty set with a set containing the empty set. The latter has one element. Also, a proper subset is not the same as a nonempty subset."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain the factor of 2 for every free element. Derive the number of subsets of a five-element set that contain two specified elements."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-set-identities",
+    "title": "Complements, differences and set identities",
+    "conceptIds": [
+      "math-set-complement",
+      "math-set-laws",
+      "math-set-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Fix a universal set U. The complement of A consists of the elements of U outside A. A difference A ∖ B contains members of A that do not belong to B. To prove an identity, consider an arbitrary member x and translate each operation into logical conditions. De Morgan's laws follow because not belonging to either of two sets means being outside both; not belonging to both means being outside at least one. These laws depend on the same universal set."
+        },
+        {
+          "kind": "worked-example",
+          "text": "With U = {1, 2, 3, 4, 5, 6}, A = {1, 2, 3}, B = {3, 4}, A ∪ B = {1, 2, 3, 4}. Its complement is {5, 6}. Separately Aᶜ = {4, 5, 6} and Bᶜ = {1, 2, 5, 6}; their intersection is {5, 6}. Thus (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ in this example."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Using the same U, A and B, find (A ∩ B)ᶜ and Aᶜ ∪ Bᶜ. Then find A ∖ B."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A ∩ B = {3}, so its complement is {1, 2, 4, 5, 6}. The union of the two complements gives exactly the same set. A ∖ B = {1, 2}."
+        },
+        {
+          "kind": "misconception",
+          "text": "Difference is not commutative. A ∖ B and B ∖ A generally differ. A complement is meaningless unless the universal set is specified or understood."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Give a membership argument for (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ, without relying on a particular example."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-relations-functions",
+    "title": "Relations, equivalence and function composition",
+    "conceptIds": [
+      "math-relations",
+      "math-equivalence",
+      "math-functions",
+      "math-function-types",
+      "math-function-composition"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A relation from A to B is a subset of A × B. On A, reflexivity requires (a,a) for every a; symmetry requires the reverse of every included pair; transitivity requires (a,c) whenever (a,b) and (b,c) are included. All three define an equivalence relation. A function assigns each input exactly one output. Injectivity means distinct inputs have distinct outputs; surjectivity means every codomain element is attained. Composition g∘f first applies f, then g, and requires f(x) in the domain of g."
+        },
+        {
+          "kind": "worked-example",
+          "text": "On A = {0, 1, 2, 3}, define aRb if a and b have the same parity. Each a has its own parity, equality of parity reverses, and it chains through any intermediate element. Therefore R is an equivalence relation with classes {0,2} and {1,3}. For f(x)=2x+1 and g(x)=x² over real numbers, g∘f(x)=(2x+1)², whereas f∘g(x)=2x²+1."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Let f(x)=x² from the real numbers to the real numbers. Is it injective or surjective? Repeat with domain and codomain both the nonnegative reals. For g(x)=x+3, compute g∘f(2)."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Over the reals, f(−1)=f(1) and no negative output is attained, so neither property holds. With both sets nonnegative, each output has exactly one nonnegative square root, so f is bijective. g∘f(2)=4+3=7."
+        },
+        {
+          "kind": "misconception",
+          "text": "A function may be many-to-one; it cannot assign two different outputs to a single input. Surjectivity depends on the specified codomain. Composition is generally not commutative."
+        },
+        {
+          "kind": "retrieval",
+          "text": "State all three equivalence properties, explain how a codomain affects surjectivity, and describe the order of operations in g∘f."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-si-conversions",
+    "title": "SI units, conversion factors and derived quantities",
+    "conceptIds": [
+      "physics-measurement-units",
+      "physics-si-units",
+      "physics-dimensional-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A physical quantity has a numerical magnitude and a unit. The SI base units are metre, kilogram, second, ampere, kelvin, mole and candela. Derived units are algebraic combinations: newton = kg m s⁻²; joule = kg m² s⁻². Converting uses a ratio equal to one, preserving the physical quantity. For area and volume, square or cube the entire length conversion factor. Dimensions express dependence on base quantities, independent of the unit chosen."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Convert 72 km h⁻¹ to SI: 72 × 1000/3600 = 20 m s⁻¹. Convert 2.5 g cm⁻³ to kg m⁻³: 2.5 × 10⁻³ / 10⁻⁶ = 2500 kg m⁻³. The cubic centimetre converts to 10⁻⁶ cubic metres, not 10⁻²."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Convert 180 km h⁻¹ to m s⁻¹; convert 0.8 g cm⁻³ to kg m⁻³; express pressure in SI base units."
+        },
+        {
+          "kind": "worked-example",
+          "text": "180/3.6 = 50 m s⁻¹. Density = 0.8 × 1000 = 800 kg m⁻³. Pressure = force/area, so Pa = kg m⁻¹ s⁻²."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not use a linear length conversion for area or volume. A unit such as cm³ and a dimension such as L³ are related but are not identical."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Without notes, derive the units of power and momentum from energy/time and mass × velocity."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-measurement-precision",
+    "title": "Instrument resolution, significant figures and error",
+    "conceptIds": [
+      "physics-least-count",
+      "physics-significant-figures",
+      "physics-measurement-error"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Resolution is the smallest increment an instrument can distinguish. Accuracy concerns closeness to a reference; precision concerns agreement or measurement resolution. If a stated measured length differs from a reference, absolute error is the magnitude of that difference and relative error divides by the nonzero reference magnitude. For products and quotients of measured quantities, round to the least number of significant figures; for sums and differences, round to the least precise decimal place. Keep guard digits until the final result. A resolution alone does not specify every source of uncertainty."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A length reference is 20.0 cm and a reading is 19.8 cm: absolute error = 0.2 cm, relative error = 0.01, or 1%. A rectangle measured as 4.21 cm by 2.0 cm has calculated area 8.42 cm²; reporting two significant figures gives 8.4 cm². For a vernier with 10 vernier divisions spanning 9 main divisions of 1 mm, least count = 1 − 0.9 = 0.1 mm."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the relative percentage error for a 49.5 g reading of a 50.0 g reference. Round the product 3.24 × 1.5 appropriately. Find the least count of a screw gauge with pitch 0.5 mm and 50 divisions."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Absolute error = 0.5 g; relative percentage error = (0.5/50.0) × 100 = 1%. Product 4.86 rounds to 4.9 (two significant figures). Gauge least count = 0.5/50 = 0.01 mm."
+        },
+        {
+          "kind": "misconception",
+          "text": "Significant figures and decimal places are different rules. Leading zeros do not count; the zeros between nonzero digits and written trailing zeros after a decimal can indicate precision. Repeated readings do not automatically remove a systematic error."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a precise instrument can yield inaccurate readings, and when to use percentage error rather than absolute error."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-dimensional-scaling",
+    "title": "Dimensional scaling and its limits",
+    "conceptIds": [
+      "physics-dimensional-formula",
+      "physics-dimensional-check",
+      "physics-dimensional-scaling"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Use powers of base dimensions to test equations or infer a candidate relation. Addition and subtraction require compatible dimensions. For a proposed monomial y = k aᵖ bᑫ, write the dimensions on both sides and equate exponents, assuming k is dimensionless. This method depends on choosing the relevant variables; it cannot prove a law, determine dimensionless constants, or distinguish arbitrary dimensionless functions."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Suppose a simple pendulum period τ depends only on length l and gravitational acceleration g by τ = k lᵃ gᵇ. Dimensions: T = Lᵃ(L T⁻²)ᵇ = Lᵃ⁺ᵇ T⁻²ᵇ. Therefore −2b = 1 and a+b = 0, giving b = −1/2 and a = 1/2. The candidate is τ = k√(l/g). Small-angle dynamics, not dimensions, establishes k = 2π."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Assume a wave speed v depends only on string tension F and linear mass density μ by v = k Fᵃ μᵇ. Determine a and b and explain what the result cannot establish."
+        },
+        {
+          "kind": "worked-example",
+          "text": "[F] = M L T⁻²; [μ] = M L⁻¹; [v] = L T⁻¹. Match time: −2a = −1 so a=1/2. Match mass: a+b=0 so b=−1/2. Length exponent a−b=1 agrees. Candidate v = k√(F/μ); a dynamical model is needed for k."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not assume dimensionally consistent means physically correct. Ratios of quantities with equal dimensions can form dimensionless arguments, and a missing variable can change the law."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Describe the three exponent equations for a dimensional scaling problem. Why could both τ = √(l/g) and τ = 2π√(l/g) pass the same dimensional check?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-chemical-composition",
+    "title": "Matter, chemical combination and composition",
+    "conceptIds": [
+      "chem-matter-classification",
+      "chem-particle-model",
+      "chem-combination-laws",
+      "chem-relative-mass",
+      "chem-percent-composition"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "An element contains atoms of one atomic number; a compound has elements in a defined chemical composition, while mixtures can have variable composition. In a closed ordinary chemical system, total mass is conserved to ordinary chemical measurement precision. A pure compound has a fixed elemental mass ratio. Relative molecular mass sums the relative atomic masses of its atoms. Percentage by mass = (mass contribution of an element / total formula mass) × 100. Use formula subscripts as atom counts, not as coefficients."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Use atomic masses C=12, H=1, O=16. For CO₂ the relative molecular mass is 12 + 2(16) = 44. Carbon percentage = 12/44 × 100 ≈ 27.27%, oxygen ≈ 72.73%. In a 22 g sample, carbon mass is 6 g and oxygen mass is 16 g. The two masses add to 22 g."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For CaCO₃, use Ca=40, C=12 and O=16. Determine formula mass and each elemental mass percentage. How much oxygen is in 25 g of pure CaCO₃?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "Formula mass = 40+12+48=100; mass percentages Ca 40%, C 12%, O 48%. Oxygen mass = 25 × 0.48 = 12 g. Check that percentages sum to 100%."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not confuse an element's mass percentage with its atom fraction. In CO₂, oxygen has two of three atoms but about 72.73% of the mass."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how fixed composition distinguishes a pure compound from a mixture. Derive the mass percentage expression for an element occurring twice in a formula."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-empirical-molecular",
+    "title": "Empirical and molecular formula calculations",
+    "conceptIds": [
+      "chem-empirical-formula",
+      "chem-molecular-formula",
+      "chem-percent-composition",
+      "chem-amount-substance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The empirical formula expresses the simplest whole-number atom ratio. Convert elemental masses to amounts by dividing by atomic molar masses, divide each amount by the smallest, then multiply all ratios by a common small integer if needed. The molecular formula is a whole-number multiple of the empirical formula for a molecular substance. Find the multiplier from molecular molar mass / empirical formula molar mass. Use stated atomic masses and do not round a ratio such as 1.5 to 2."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A compound contains 24 g C and 4 g H. Using C=12 and H=1, amounts are 2 and 4 mol of atoms; ratio 1:2 gives CH₂. Empirical formula molar mass is 14 g mol⁻¹. If the molecular molar mass is 56 g mol⁻¹, multiplier 4 gives C₄H₈."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A molecular substance contains 12 g C, 2 g H and 16 g O. Atomic masses are 12, 1 and 16. Its molar mass is 90 g mol⁻¹. Determine both formulas."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Amounts of atoms: 1 mol C, 2 mol H, 1 mol O. Empirical formula CH₂O, mass 30 g mol⁻¹. Multiplier 90/30 = 3, molecular formula C₃H₆O₃."
+        },
+        {
+          "kind": "misconception",
+          "text": "A percentage composition can be treated as grams in a hypothetical 100 g sample. You cannot generally find the molecular formula from composition alone; molar mass or equivalent information is needed."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a ratio of 1:1.5 should be multiplied by 2 and why a molecular formula can differ from its empirical formula."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-stoich-limiting",
+    "title": "Balanced equations, limiting reactants and yield",
+    "conceptIds": [
+      "chem-balanced-equation",
+      "chem-stoichiometry",
+      "chem-amount-substance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Balance the atom counts with coefficients before using reaction ratios. Convert each supplied mass to moles. For a single reaction assumed to go to completion, compare nᵢ/νᵢ for reactants, where νᵢ is its positive stoichiometric coefficient. The smallest quotient determines the maximum reaction extent. Product amount is its coefficient times that extent. Remaining excess equals starting amount minus consumed amount. Percent yield = actual/theoretical × 100, assuming the same product basis."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Use 2CO + O₂ → 2CO₂. Start with 5 mol CO and 2 mol O₂. Compare 5/2 = 2.5 and 2/1 = 2. Oxygen limits the reaction; the maximum extent is 2 mol. It produces 4 mol CO₂ and leaves 1 mol CO. If actual CO₂ is 3 mol, yield is 75%."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For N₂ + 3H₂ → 2NH₃, suppose 4 mol N₂ and 9 mol H₂ are available. Find the limiting reactant, theoretical product amount and unused reactant. If 4.5 mol NH₃ is obtained, find the yield."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Compare 4/1=4 and 9/3=3. Hydrogen limits; theoretical NH₃ = 2×3 = 6 mol. Nitrogen remaining = 4−3=1 mol. Yield = 4.5/6×100 = 75%."
+        },
+        {
+          "kind": "misconception",
+          "text": "The reactant with the smallest number of moles is not necessarily limiting; compare amounts divided by coefficients. Never change formula subscripts to balance an equation. These are theoretical calculations, not instructions to perform reactions."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Describe a general limiting-reactant calculation. Explain why the product can be below theoretical yield even if the stoichiometric coefficients are correct."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-subset-restrictions",
+    "title": "Restricted subsets",
+    "conceptIds": [
+      "math-power-set"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A set has six distinct elements. How many subsets contain two specified elements and exclude a third specified element?",
+      "solution": "Three remaining elements are free. Each has two choices, so 2³ = 8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "question-set-difference",
+    "title": "Noncommutative set difference",
+    "conceptIds": [
+      "math-set-complement"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A = {1,2,3,5}, B = {2,4,5}. Which is A ∖ B?",
+      "solution": "Remove the common elements 2 and 5 from A. The result is {1,3}.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "{1,3}",
+            "rationale": "Correct: keep only members of A outside B."
+          },
+          {
+            "id": "choice-b",
+            "text": "{4}",
+            "rationale": "This is B ∖ A."
+          },
+          {
+            "id": "choice-c",
+            "text": "{2,5}",
+            "rationale": "These are common members."
+          },
+          {
+            "id": "choice-d",
+            "text": "{1,3,4}",
+            "rationale": "This is the symmetric difference."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-set-three-count",
+    "title": "Three-set inclusion-exclusion",
+    "conceptIds": [
+      "math-set-operations",
+      "math-set-laws"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "In a population of 70, sets A, B and C have sizes 32, 28 and 25. Pairwise intersections AB, AC and BC have sizes 10, 9 and 8 respectively, each including the triple intersection of size 4. How many belong to none?",
+      "solution": "Union = 32+28+25−10−9−8+4 = 62. None = 70−62 = 8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "question-equivalence-remainders",
+    "title": "Equivalence by remainder",
+    "conceptIds": [
+      "math-equivalence"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "On the integers, define aRb when a−b is divisible by 4. Which statement is true?",
+      "solution": "Zero, negation and sum of multiples of 4 are multiples of 4. Thus the relation is reflexive, symmetric and transitive, so it is an equivalence relation.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Reflexive only",
+            "rationale": "Symmetry and transitivity also follow."
+          },
+          {
+            "id": "choice-b",
+            "text": "Symmetric but not transitive",
+            "rationale": "Sums of multiples of 4 prove transitivity."
+          },
+          {
+            "id": "choice-c",
+            "text": "An equivalence relation",
+            "rationale": "Correct: all three properties hold."
+          },
+          {
+            "id": "choice-d",
+            "text": "Transitive but not reflexive",
+            "rationale": "Every a−a is zero, a multiple of 4."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-function-codomain",
+    "title": "Injectivity and surjectivity",
+    "conceptIds": [
+      "math-function-types"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For f(x)=x², with domain all real numbers and codomain the nonnegative real numbers, which classification is correct?",
+      "solution": "Every nonnegative y has a real square root, so f is onto. But f(1)=f(−1), so it is not one-to-one.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Injective only",
+            "rationale": "Opposite nonzero inputs coincide."
+          },
+          {
+            "id": "choice-b",
+            "text": "Surjective only",
+            "rationale": "Correct: onto the stated codomain, not injective."
+          },
+          {
+            "id": "choice-c",
+            "text": "Bijective",
+            "rationale": "Injectivity fails."
+          },
+          {
+            "id": "choice-d",
+            "text": "Neither",
+            "rationale": "Surjectivity holds because codomain is nonnegative."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-composition-value",
+    "title": "Noncommuting composition",
+    "conceptIds": [
+      "math-function-composition"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Let f(x)=3x−2 and g(x)=x²+1. Find g(f(2))−f(g(2)).",
+      "solution": "f(2)=4, g(4)=17. g(2)=5, f(5)=13. Difference = 4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "question-density-si",
+    "title": "Density conversion",
+    "conceptIds": [
+      "physics-measurement-units"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Convert 1.35 g cm⁻³ to kg m⁻³. Enter the numerical value.",
+      "solution": "1 g cm⁻³ = 10⁻³ kg / 10⁻⁶ m³ = 1000 kg m⁻³. Therefore 1350.",
+      "answer": {
+        "type": "numeric",
+        "value": "1350"
+      }
+    }
+  },
+  {
+    "id": "question-power-dimensions",
+    "title": "Dimensions of power",
+    "conceptIds": [
+      "physics-dimensional-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which is the dimension of power?",
+      "solution": "Power = work/time. Work has M L² T⁻², giving M L² T⁻³.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "M L T⁻²",
+            "rationale": "Force dimensions."
+          },
+          {
+            "id": "choice-b",
+            "text": "M L² T⁻²",
+            "rationale": "Energy dimensions."
+          },
+          {
+            "id": "choice-c",
+            "text": "M L² T⁻³",
+            "rationale": "Correct: energy divided by time."
+          },
+          {
+            "id": "choice-d",
+            "text": "M L⁻¹ T⁻²",
+            "rationale": "Pressure dimensions."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-vernier-resolution",
+    "title": "Vernier least count",
+    "conceptIds": [
+      "physics-least-count"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Twenty vernier divisions span nineteen main scale divisions, each of length 1 mm. Find the least count in mm.",
+      "solution": "1 VSD = 19/20 mm = 0.95 mm. Least count = 1−0.95 = 0.05 mm.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.05"
+      }
+    }
+  },
+  {
+    "id": "question-sigfig-product",
+    "title": "Precision of a product",
+    "conceptIds": [
+      "physics-significant-figures"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A measured length is 3.16 cm and width is 2.4 cm. Which reported product has appropriate significant figures?",
+      "solution": "3.16×2.4=7.584 cm². Two significant figures are required, so 7.6 cm².",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "7.584 cm²",
+            "rationale": "Too many significant figures."
+          },
+          {
+            "id": "choice-b",
+            "text": "7.58 cm²",
+            "rationale": "Three rather than two significant figures."
+          },
+          {
+            "id": "choice-c",
+            "text": "8 cm²",
+            "rationale": "Only one significant figure."
+          },
+          {
+            "id": "choice-d",
+            "text": "7.6 cm²",
+            "rationale": "Correct: rounded to two significant figures."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-reference-error",
+    "title": "Relative percentage error",
+    "conceptIds": [
+      "physics-measurement-error"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A reference mass is 80.0 g and measured mass is 78.4 g. Find the magnitude of relative error as a percentage.",
+      "solution": "Difference 1.6 g. Divide by 80.0 g and multiply by 100: 2%.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "question-drag-scaling",
+    "title": "Dimensions of a drag coefficient",
+    "conceptIds": [
+      "physics-dimensional-scaling",
+      "physics-dimensional-check"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A model assumes drag force F = kρAv², where ρ is mass density, A is area, and v is speed. Which statement follows from dimensional analysis?",
+      "solution": "ρAv² has M L⁻³ × L² × L² T⁻² = M L T⁻², the force dimension. Thus k is dimensionless, but its value cannot be obtained by dimensional analysis.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "k has dimensions of length",
+            "rationale": "All dimensions already match force."
+          },
+          {
+            "id": "choice-b",
+            "text": "k must equal 1",
+            "rationale": "Matching dimensions cannot determine a pure number."
+          },
+          {
+            "id": "choice-c",
+            "text": "k is dimensionless but its value is not fixed",
+            "rationale": "Correct: the dimensionless coefficient needs other evidence."
+          },
+          {
+            "id": "choice-d",
+            "text": "The model is proved correct",
+            "rationale": "Dimensional consistency does not prove the model."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-oxygen-mass",
+    "title": "Mass percentage in a compound",
+    "conceptIds": [
+      "chem-percent-composition"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Use atomic masses S=32 and O=16. How many grams of oxygen are in 30 g of pure SO₃?",
+      "solution": "Formula molar mass = 32+48=80 g mol⁻¹. Oxygen mass fraction 48/80=0.6. Oxygen mass = 18 g.",
+      "answer": {
+        "type": "numeric",
+        "value": "18"
+      }
+    }
+  },
+  {
+    "id": "question-fixed-composition",
+    "title": "Fixed mass ratio",
+    "conceptIds": [
+      "chem-combination-laws"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Samples of a pure compound contain X and Y in mass ratio 2:3. A sample has 14 g X. What mass of Y is present?",
+      "solution": "Y mass = 14×3/2 = 21 g.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "9.33 g",
+            "rationale": "This reverses the ratio."
+          },
+          {
+            "id": "choice-b",
+            "text": "14 g",
+            "rationale": "The ratio is not 1:1."
+          },
+          {
+            "id": "choice-c",
+            "text": "21 g",
+            "rationale": "Correct: scale by 3/2."
+          },
+          {
+            "id": "choice-d",
+            "text": "35 g",
+            "rationale": "This is total sample mass."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-empirical-ratio",
+    "title": "Empirical formula from mass",
+    "conceptIds": [
+      "chem-empirical-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A compound has 27 g aluminium and 24 g oxygen. Use Al=27, O=16. What is its empirical formula?",
+      "solution": "Amounts are 1 mol Al and 1.5 mol O. Multiply both ratios by 2 to obtain 2:3, so Al₂O₃.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "AlO",
+            "rationale": "Not the 1:1.5 ratio."
+          },
+          {
+            "id": "choice-b",
+            "text": "AlO₂",
+            "rationale": "Rounding 1.5 to 2 loses the ratio."
+          },
+          {
+            "id": "choice-c",
+            "text": "Al₃O₂",
+            "rationale": "This reverses the ratio."
+          },
+          {
+            "id": "choice-d",
+            "text": "Al₂O₃",
+            "rationale": "Correct: multiply the ratio by 2."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-molecular-multiple",
+    "title": "Molecular formula multiplier",
+    "conceptIds": [
+      "chem-molecular-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "The empirical formula is CH and the molar mass of the molecular substance is 78 g mol⁻¹. Use C=12, H=1. Which molecular formula follows?",
+      "solution": "Empirical molar mass 13; 78/13=6; multiply each subscript by six, giving C₆H₆.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "CH",
+            "rationale": "Empirical mass is 13, not 78."
+          },
+          {
+            "id": "choice-b",
+            "text": "C₂H₂",
+            "rationale": "Molar mass would be 26."
+          },
+          {
+            "id": "choice-c",
+            "text": "C₆H₆",
+            "rationale": "Correct: multiplier 6."
+          },
+          {
+            "id": "choice-d",
+            "text": "C₆H₁₂",
+            "rationale": "The atom ratio is not 1:1."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-limiting-product",
+    "title": "Limiting-reactant calculation",
+    "conceptIds": [
+      "chem-stoichiometry",
+      "chem-balanced-equation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For the idealized reaction 2Mg + O₂ → 2MgO, start with 7 mol Mg and 2.5 mol O₂. Assuming completion, how many moles of MgO are produced?",
+      "solution": "Compare 7/2=3.5 with 2.5/1=2.5. Oxygen is limiting; extent is 2.5 mol, MgO = 2×2.5 = 5 mol.",
+      "answer": {
+        "type": "numeric",
+        "value": "5"
+      }
+    }
+  },
+  {
+    "id": "question-yield-percentage",
+    "title": "Reaction yield",
+    "conceptIds": [
+      "chem-stoichiometry"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "The theoretical mass of a product is 32 g; the isolated pure product is 28 g. Find the percentage yield.",
+      "solution": "Percent yield = (28/32)×100 = 87.5%.",
+      "answer": {
+        "type": "numeric",
+        "value": "87.5"
+      }
+    }
+  }
+]
