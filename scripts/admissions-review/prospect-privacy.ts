@@ -41,10 +41,10 @@ export class ProspectPrivacyExperiment{
  #scoped(id:string,revision:number,consentRef:string){const a=this.#custodian(id,revision);const r=this.#records.find(x=>x.consent.reference===consentRef&&same(x.scope,a));check(r,'Privacy fixture unavailable');return r;}
  revokeCustodianForTest(id:string){const a=this.#custodians.find(x=>x.id===id&&x.active);check(a,'Custodian unavailable');a.active=false;a.revision++;}
  // Only a boolean crosses the intake boundary. No contact, scope or consent details reach public responses.
- permits(grant:Readonly<Grant>,now:string):boolean{
+ permits(grant:Readonly<Grant>,now:string,lab:IntakeExperiment):boolean{
   this.#currentTime(now);
   const r=this.#records.find(x=>x.consent.reference===grant.consentReference),c=r?.contact,s=r?.consent;
-  return !!(r&&c&&s&&r.erasedAt===null&&s.withdrawnAt===null&&s.grantedAt<=now&&now<s.expiresAt&&now<c.retainUntil&&c.submission===grant.submission&&c.actorId===grant.actorId&&c.actorRevision===grant.membershipRevision);
+  return !!(r&&c&&s&&r.erasedAt===null&&s.withdrawnAt===null&&s.grantedAt<=now&&now<s.expiresAt&&now<c.retainUntil&&c.submission===grant.submission&&c.actorId===grant.actorId&&c.actorRevision===grant.membershipRevision&&lab.matchesScopeForReview(grant.actorId,grant.membershipRevision,c.scope));
  }
  // Fixture-only privacy custodian operations; no real subject-access or self-service interface.
  withdraw(id:string,memberRevision:number,consentRef:string,expectedRevision:number,now:string){
@@ -67,5 +67,5 @@ export class ProspectPrivacyExperiment{
  }
 }
 export function createPrivacyBoundInquiryBoundary(lab:IntakeExperiment,grants:readonly Grant[],clock:()=>string,privacy:ProspectPrivacyExperiment){
- return createInquiryBoundary(lab,grants,clock,(g,now)=>privacy.permits(g,now));
+ return createInquiryBoundary(lab,grants,clock,(g,now)=>privacy.permits(g,now,lab));
 }

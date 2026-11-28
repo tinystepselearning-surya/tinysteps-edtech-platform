@@ -49,6 +49,10 @@ export class IntakeExperiment{
   const a=this.#actors.find(x=>x.id===actorId);
   require(a&&a.active&&a.revision===revision,'Fixture authority unavailable');return a;
  }
+ // Local review scope predicate; does not expose actor membership or grant runtime access.
+ matchesScopeForReview(actorId:string,revision:number,scope:Scope):boolean{
+  try{return same(this.#current(actorId,revision),scope);}catch{return false;}
+ }
  // Harness control only, not an authorization or membership API.
  revokeForTest(actorId:string){const a=this.#actors.find(x=>x.id===actorId);require(a&&a.active,'Fixture actor unavailable');a.active=false;a.revision++;}
  submit(actorId:string,membershipRevision:number,receivedAt:string,input:unknown):{outcome:'created'|'linked'|'replayed';receipt:Receipt;productionAuthorized:false}{
