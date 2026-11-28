@@ -1,27 +1,36 @@
 import {useState,useEffect,useRef,useId} from 'react';
 import type {Page,Partner} from './catalogue';
-import {choices,contacts,initial,transition,type Event} from './enquiry-experience';
+import {choices,parentSamples,studentSamples,mobileSamples,initial,transition,type Event,type Draft} from './enquiry-experience';
 export function EnquiryExperience({page,partner}:{page:Page;partner:Partner}){
  const [state,setState]=useState(()=>initial(page,partner));
- const heading=useRef<HTMLHeadingElement>(null),errorRef=useRef<HTMLParagraphElement>(null),previous=useRef(state.step),uid=useId();
- const {step,draft:d,error}=state;
+ const heading=useRef<HTMLHeadingElement>(null),errorRef=useRef<HTMLParagraphElement>(null),previous=useRef(state.completed),uid=useId();
+ const {draft:d,error,completed,message,showMessage}=state;
  const dispatch=(event:Event)=>setState(s=>transition(s,event,page,partner));
- useEffect(()=>{if(previous.current!==step){previous.current=step;heading.current?.focus();}},[step]);
+ useEffect(()=>{if(previous.current!==completed){previous.current=completed;heading.current?.focus();}},[completed]);
  useEffect(()=>{if(error)errorRef.current?.focus();},[error]);
- const titles=['Academic interests','Contact preference','Review and permission'];
- const programme=choices.find(x=>x[0]===d.programme)?.[1]??'Not selected';
- const campus=partner.campuses.find(c=>c.id===d.campus)?.name??'Help me choose';
- const contact=contacts.find(c=>c[0]===d.contact)?.[1]??'Not selected';
- const minor=d.relationship==='minor-self';
+ const field=(key:keyof Draft,label:string,options:readonly (readonly [string,string])[],placeholder:string)=> <label>{label}<select value={d[key]} onChange={e=>dispatch({type:'set',field:key,value:e.target.value})} aria-required="true"><option value="" disabled>{placeholder}</option>{options.map(([id,text])=><option key={id} value={id}>{text}</option>)}</select></label>;
  return <section className="enquiry-experience" aria-labelledby={uid+'-title'} data-enquiry-review="true">
- <div className="enquiry-intro"><p className="section-kicker">Admissions experience preview</p><h2 id={uid+'-title'}>Start your academic journey</h2><p>Tell us what you are looking for. This preview uses fictional selections only; nothing is sent or saved.</p></div>
- <div className="enquiry-shell"><div className="enquiry-panel">
- {step!==4&&<ol className="enquiry-progress" aria-label="Enquiry steps">{titles.map((t,i)=><li key={t} aria-current={step===i+1?'step':undefined}><span>{i+1}</span><span>{t}</span></li>)}</ol>}
- <h3 ref={heading} tabIndex={-1}>{step===4?'Preview complete':titles[step-1]}</h3>
- {step===1&&<><p>Choose a pathway and a campus preference. You can ask for guidance if you are not sure.</p><div className="enquiry-fields"><label>Academic pathway <span>(required)</span><select value={d.programme} onChange={e=>dispatch({type:'set',field:'programme',value:e.target.value})}><option value="" disabled>Select a pathway</option>{choices.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label>Preferred campus <span>(optional)</span><select value={d.campus} onChange={e=>dispatch({type:'set',field:'campus',value:e.target.value})}><option value="">Help me choose</option>{partner.campuses.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label></div><p className="enquiry-hint">A preference is not a seat reservation or confirmation of programme availability.</p></>}
- {step===2&&<><p>Choose who will communicate with the admissions team. Only one contact method is needed.</p><div className="enquiry-fields"><label>Who is making this enquiry? <span>(required)</span><select value={d.relationship} onChange={e=>dispatch({type:'set',field:'relationship',value:e.target.value})}><option value="">Select relationship</option><option value="adult-guardian">Parent or legal guardian (18+)</option><option value="adult-self">Adult applicant (18+)</option><option value="minor-self">Applicant under 18</option></select></label>{minor?<p className="enquiry-hint" role="status">Please ask a parent or legal guardian to complete this enquiry. No contact details are requested from children.</p>:d.relationship&&<><label>Preferred contact method <span>(required)</span><select value={d.channel} onChange={e=>dispatch({type:'set',field:'channel',value:e.target.value})}><option value="">Select contact method</option><option value="phone">Phone</option><option value="email">Email</option></select></label>{d.channel&&<label>Fictional adult contact <span>(review only)</span><select value={d.contact} onChange={e=>dispatch({type:'set',field:'contact',value:e.target.value})}><option value="">Select sample contact</option>{contacts.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>}</>}</div><p className="enquiry-hint">The future live form will ask for an adult name and the chosen phone number or email. This review never accepts real contact data.</p></>}
- {step===3&&<><p>Check your choices before completing the sample.</p><dl className="enquiry-summary"><dt>Academic pathway</dt><dd>{programme}</dd><dt>Campus preference</dt><dd>{campus}</dd><dt>Relationship</dt><dd>{d.relationship==='adult-self'?'Adult applicant':'Parent or guardian'}</dd><dt>Contact method</dt><dd>{d.channel==='phone'?'Phone':'Email'}</dd><dt>Sample contact</dt><dd>{contact}</dd></dl><div className="enquiry-privacy"><h4>Admissions communication</h4><p>Candidate purpose: respond to this specific enquiry. Marketing, automatic partner sharing and unrelated communication are not included. The production privacy notice and retention policy are not approved yet.</p><button type="button" className="enquiry-consent" aria-pressed={d.consent} onClick={()=>dispatch({type:'consent',value:!d.consent})}>{d.consent?'Acknowledged — click to undo':'Acknowledge sample notice'}</button><p className="enquiry-hint">This is a simulated acknowledgement, not legally effective consent.</p></div></>}
- {step===4?<><p role="status">Your sample enquiry is complete. No request was transmitted, no seat was reserved, and no contact information was retained.</p><button type="button" className="enquiry-primary" onClick={()=>dispatch({type:'reset'})}>Start another sample</button></>:<>{error&&<p role="alert" tabIndex={-1} ref={errorRef} className="enquiry-error">{error}</p>}<div className="enquiry-controls">{step>1&&<button type="button" className="enquiry-secondary" onClick={()=>dispatch({type:'back'})}>Back</button>}<button type="button" className="enquiry-primary" onClick={()=>dispatch({type:step===3?'submit':'next'})}>{step===3?'Complete sample enquiry':'Continue'}</button><button type="button" className="enquiry-reset" onClick={()=>dispatch({type:'reset'})}>Reset sample</button></div></>}
- </div><aside className="enquiry-aside"><p className="section-kicker">Your preferences</p><h3>{partner.name}</h3><dl><dt>Pathway</dt><dd>{programme}</dd><dt>Campus</dt><dd>{campus}</dd></dl><hr/><h3>What happens next?</h3><p>In the future live experience, an authorized admissions team will review the request and discuss programme availability and next steps. This sample does not trigger a call or message.</p><p className="enquiry-hint">No account, documents or payment are needed to explore the preview.</p></aside></div>
- </section>;
+ <div className="enquiry-panel">
+ <p className="section-kicker">Sri Raama admissions · Internal preview</p>
+ <h2 id={uid+'-title'} ref={heading} tabIndex={-1}>{completed?'Sample enquiry completed':'Admission enquiry'}</h2>
+ {!completed?<><p>Share your academic preferences and contact details with the admissions team. Use sample selections only in this preview.</p>
+ <div className="enquiry-fields">
+ {field('parentName','Parent name',parentSamples,'Select sample parent name')}
+ {field('studentName','Student name',studentSamples,'Select sample student name')}
+ {field('mobile','Parent mobile number',mobileSamples,'Select sample mobile number')}
+ {field('programme','Academic programme',choices,'Choose programme')}
+ <label className="enquiry-campus">Preferred campus <span>(optional)</span><select value={d.campus} onChange={e=>dispatch({type:'set',field:'campus',value:e.target.value})}><option value="">Help me choose</option>{partner.campuses.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+ </div>
+ <p className="enquiry-hint">For parents or legal guardians. In the live experience, submitting will request an admissions response by phone or WhatsApp. No marketing permission is requested. A production privacy notice and child-data safeguards must be approved before real collection.</p>
+ {error&&<p role="alert" tabIndex={-1} ref={errorRef} className="enquiry-error">{error}</p>}
+ <button type="button" className="enquiry-primary" onClick={()=>dispatch({type:'submit'})}>Submit</button>
+ <p className="enquiry-hint">Internal sample only. No information is transmitted or saved.</p>
+ </>:<>
+ <p role="status">Your sample enquiry is complete. No request was transmitted or stored in Firestore. In the live form, confirmation will appear only after the enquiry is saved successfully.</p>
+ <p>For an optional follow-up, the live WhatsApp button will prepare a message using the same enquiry details after submission.</p>
+ <button type="button" className="enquiry-whatsapp" aria-expanded={showMessage} aria-controls={uid+'-message'} onClick={()=>dispatch({type:'preview-message'})}>{showMessage?'Hide WhatsApp preview':'Preview WhatsApp message'}</button>
+ <div id={uid+'-message'} hidden={!showMessage}><pre className="enquiry-message">{message}</pre><p className="enquiry-hint">Sample message only. No WhatsApp link or recipient is active.</p></div>
+ <div className="enquiry-controls"><button type="button" className="enquiry-secondary" onClick={()=>dispatch({type:'reset'})}>Start another sample</button></div>
+ </>}
+ </div></section>;
 }
