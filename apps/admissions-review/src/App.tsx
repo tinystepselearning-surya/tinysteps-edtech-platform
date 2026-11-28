@@ -3,6 +3,7 @@ import './review.css';
 import {CampusEvidence,InstitutionEvidence} from './EvidenceReview';
 import {Breadcrumbs,SeoReview} from './SeoReview';
 import {InquiryReview} from './InquiryReview';
+import {AcademicConsiderations,ProgrammeExperience} from './AcademicExperience';
 import {CampusDirectory,InstitutionOverview,CampusProfile,LocalContentReview} from './CampusExperience';
 const base=(p:Partner)=>'/'+p.slug+'/';
 function ProgrammeCards({partner}:{partner:Partner}){return <div className="cards">{pathways.map(p=><article key={p.slug}><h3><a href={base(partner)+'programmes/'+p.slug+'/'}>{p.name}</a></h3><p>{p.description}</p></article>)}</div>}
@@ -15,12 +16,12 @@ export function App({path}:{path:string}){
  <div className="wrap content">
  {!page&&<a href="/">Return to admissions home</a>}
  {page?.kind==='home'&&<section><h2>Institutional partners under review</h2><div className="cards">{partners.map(partner=><article key={partner.id}><span className="tag">Draft partnership profile</span><h3><a href={base(partner)}>{partner.name}</a></h3><p>{partner.campuses.length} draft campus records</p><a className="more" href={base(partner)}>Explore institution →</a></article>)}</div></section>}
- {p&&page?.kind==='institution'&&<><InstitutionOverview partner={p}/><CampusDirectory partner={p}/><section><p className="section-kicker">Academic direction</p><h2>Explore academic pathways</h2><ProgrammeCards partner={p}/><p className="card-note">Pathways are for orientation; actual campus offerings are not yet confirmed.</p></section></>}
+ {p&&page?.kind==='institution'&&<><InstitutionOverview partner={p}/><CampusDirectory partner={p}/><section><p className="section-kicker">Academic direction</p><h2>Explore academic pathways</h2><ProgrammeCards partner={p}/><p className="card-note">Pathways are for orientation; actual campus offerings are not yet confirmed.</p></section><AcademicConsiderations/></>}
  {p&&page?.kind==='directory'&&<CampusDirectory partner={p}/>}
  {p&&page?.kind==='directory'&&<details className="review-disclosure"><summary>Internal campus evidence review</summary><InstitutionEvidence partner={p}/></details>}
  {p&&page?.kind==='campus'&&c&&<><CampusProfile partner={p} campus={c}/><details className="review-disclosure"><summary>Internal campus evidence and local SEO review</summary><CampusEvidence partner={p} campus={c}/><LocalContentReview partner={p} campus={c}/></details></>}
  {p&&page?.kind==='programmes'&&<section><h2>Pathway directory</h2><ProgrammeCards partner={p}/><p>Programme availability and fees have not been approved.</p></section>}
- {p&&page?.kind==='programme'&&<section><h2>Before choosing a programme</h2><p>Discuss eligibility, academic goals, study format, faculty, assessment schedule and fees with authorized admissions staff. This page does not confirm a Sri Rama offering.</p><a className="action" href={base(p)+'campuses/'}>Review campus options</a></section>}
+ {p&&page?.kind==='programme'&&page.programme&&<ProgrammeExperience partner={p} programme={page.programme}/>}
  {p&&page?.kind==='guidance'&&<section><h2>Prepare for counselling</h2><ol><li>Identify your current class and preferred academic pathway.</li><li>Compare campus and study format options.</li><li>Confirm eligibility, fees and application dates with authorized staff.</li></ol><p className="warning">This preview does not collect personal information, accept applications or take payments.</p></section>}
  {p&&page&&['guidance','campus','programme'].includes(page.kind)&&<details className="review-disclosure"><summary>Internal inquiry and counsellor CRM simulation</summary><InquiryReview partner={p} page={page}/></details>}
  {page&&<details className="review-disclosure"><summary>Internal technical SEO plan</summary><SeoReview page={page}/></details>}
