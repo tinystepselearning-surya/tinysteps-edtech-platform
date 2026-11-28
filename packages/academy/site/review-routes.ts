@@ -1,0 +1,22 @@
+// Exact static route allowlist for the non-indexed development review only.
+export const reviewRoutes=[
+ {id:'home',path:'/',title:'Tiny Steps Academy',description:'Online STEM and competitive examination preparation.'},
+ {id:'live',path:'/online-courses/live-programmes/',title:'Online preparation programmes',description:'Explore planned long-term, revision and test preparation pathways.'},
+ {id:'jee',path:'/jee/',title:'JEE preparation',description:'Explore engineering entrance preparation and draft Mathematics, Physics and Chemistry resources.'},
+ {id:'neet',path:'/neet/',title:'NEET preparation',description:'Explore the planned medical entrance preparation pathway.'},
+ {id:'foundation',path:'/classes-6-10/',title:'School STEM foundations',description:'Explore planned school mathematics and science pathways.'},
+ {id:'blog',path:'/blog/',title:'Academic articles and study guides',description:'Original draft guides for effective study and revision.'},
+ {id:'about',path:'/about-us/',title:'About Tiny Steps Academy',description:'Learn about our academic approach and evidence requirements.'},
+ {id:'results',path:'/results/',title:'Academic achievements',description:'Institutional evidence and historical achievements pending verification.'},
+ {id:'counselling',path:'/counselling/',title:'Find your preparation pathway',description:'Explore academic preferences without sharing contact information.'},
+ {id:'resources',path:'/study-materials/',title:'JEE Main study materials',description:'Browse draft chapter resources and original questions.'},
+ {id:'learn',path:'/learn/',title:'Learn concepts',description:'Explore draft lessons and worked examples.'},
+ {id:'practice',path:'/practice/',title:'Practice and tests',description:'Try original draft practice questions and simulated feedback.'},
+ {id:'academic',path:'/review/academic/',title:'Academic engineering review',description:'Fictional academic governance simulation.'},
+ {id:'content',path:'/review/content/',title:'Content engineering review',description:'Fictional authoring and review simulation.'},
+ {id:'site-plan',path:'/review/site-plan/',title:'Website structure review',description:'Internal planned page inventory and evidence requirements.'}
+] as const;
+export type ReviewView=typeof reviewRoutes[number]['id'];
+export function routeFor(id:ReviewView){const r=reviewRoutes.find(x=>x.id===id);if(!r)throw Error('Unknown review route');return r;}
+export function resolveReviewRoute(path:string){const normalized=path==='/'?'/':path.replace(/\/$/,'')+'/';return reviewRoutes.find(x=>x.path===normalized);}
+export function reviewRouteFile(path:string){const r=reviewRoutes.find(x=>x.path===path);if(!r)throw Error('Unknown review path');return r.path==='/'?'index.html':r.path.slice(1)+'index.html';}

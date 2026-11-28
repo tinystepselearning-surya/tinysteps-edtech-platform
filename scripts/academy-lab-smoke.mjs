@@ -14,7 +14,11 @@ try{
  await context.route('**/*',r=>{if(new URL(r.request().url()).origin!==origin){external.push(r.request().url());return r.abort();}return r.continue();});
  await page.goto(origin);
  const nav=page.getByRole('navigation',{name:'Main navigation'});
- await page.getByRole('heading',{name:/Understand deeply/}).waitFor();
+ await page.getByRole('heading',{name:/Prepare for your next academic milestone/}).waitFor();
+ const webnav=page.getByRole('navigation',{name:'Academy website navigation'});
+ for(const [path,title] of [['/jee/','JEE preparation'],['/neet/','NEET preparation'],['/classes-6-10/','School STEM foundations'],['/online-courses/live-programmes/','Structured online preparation'],['/blog/','Study smarter, one concept at a time'],['/about-us/','An Academy built around understanding'],['/results/','Results with transparent attribution'],['/counselling/','Find your preparation pathway']]){if(process.env.EDX_REVIEW_BUILT){const response=await page.goto(origin+path);assert.equal(response.status(),200);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();}}
+ await page.goto(origin);await webnav.getByRole('link',{name:'JEE',exact:true}).click();assert.equal(new URL(page.url()).pathname,'/jee/');await page.goBack();await page.getByRole('heading',{name:/Prepare for your next academic milestone/}).waitFor();
+ await page.getByText('Development review tools',{exact:true}).click();
  assert.equal(await page.getByRole('heading',{name:'Master data management'}).count(),0);
  assert.equal(await page.getByRole('textbox',{name:'Draft JSON'}).count(),0);
  await mkdir('release-evidence/browser',{recursive:true});
@@ -103,7 +107,7 @@ try{
  await mkdir('release-evidence/browser',{recursive:true});await page.screenshot({path:'release-evidence/browser/academy-lab-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile overflow');await page.screenshot({path:'release-evidence/browser/academy-lab-mobile.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
- await page.reload();await page.getByRole('heading',{name:/Understand deeply/}).waitFor();await nav.getByRole('button',{name:'Academic workspace',exact:true}).click();await page.getByRole('heading',{name:'Academy course governance'}).waitFor();assert.equal(await page.locator('.workspace ol li').count(),0);await nav.getByRole('button',{name:'Content studio',exact:true}).click();
+ await page.reload();await page.getByRole('heading',{name:'Put your understanding to work.',exact:true}).waitFor();await page.getByText('Development review tools',{exact:true}).click();await nav.getByRole('button',{name:'Academic workspace',exact:true}).click();await page.getByRole('heading',{name:'Academy course governance'}).waitFor();assert.equal(await page.locator('.workspace ol li').count(),0);await nav.getByRole('button',{name:'Content studio',exact:true}).click();
  assert.equal(await page.getByRole('region',{name:'Academic content lab'}).locator('ol li').count(),0);
  await nav.getByRole('button',{name:'Practice',exact:true}).click();assert.equal(await page.getByRole('region',{name:'Practice result'}).count(),0);
  console.log('Academy lab: curriculum, offering, price, content and practice workflow, audit, mobile layout and reset PASS');
