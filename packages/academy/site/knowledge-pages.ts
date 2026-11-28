@@ -1051,6 +1051,117 @@ export const chapterPages=[
         "condition": "n unpaired electrons; orbital effects neglected."
       }
     ]
+  },
+
+  {
+    "id": "chapter-mathematics-13",
+    "unitId": "jm26-mathematics-13",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/statistics-probability/",
+    "title": "Statistics and probability",
+    "summary": "Measures of centre and spread, event probabilities, conditioning and discrete random variables.",
+    "formulas": [
+      {
+        "title": "Weighted mean",
+        "expression": "x̄=Σfx/Σf",
+        "condition": "Nonnegative frequencies, positive total."
+      },
+      {
+        "title": "Population variance",
+        "expression": "σ²=Σfx²/Σf−x̄²",
+        "condition": "Population frequency distribution."
+      },
+      {
+        "title": "Union probability",
+        "expression": "P(A∪B)=P(A)+P(B)−P(A∩B)",
+        "condition": "Any two events."
+      },
+      {
+        "title": "Conditional probability",
+        "expression": "P(A|B)=P(A∩B)/P(B)",
+        "condition": "P(B) positive."
+      },
+      {
+        "title": "Bayes' rule",
+        "expression": "P(A|B)=P(B|A)P(A)/P(B)",
+        "condition": "P(A), P(B) positive."
+      },
+      {
+        "title": "Expectation",
+        "expression": "E(X)=Σxp(x)",
+        "condition": "Discrete variable; finite expectation."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-13",
+    "unitId": "jm26-physics-13",
+    "subject": "physics",
+    "path": "/jee-main/physics/magnetic-effects-current-magnetism/",
+    "title": "Magnetic effects of current and magnetism",
+    "summary": "Fields of steady currents, Lorentz force, magnetic materials and meter conversion.",
+    "formulas": [
+      {
+        "title": "Long wire field",
+        "expression": "B=μ₀I/(2πr)",
+        "condition": "Ideal long straight wire in vacuum."
+      },
+      {
+        "title": "Circular coil field",
+        "expression": "B=μ₀NI/(2R)",
+        "condition": "Centre of N-turn circular coil."
+      },
+      {
+        "title": "Magnetic force",
+        "expression": "F=q(v×B)",
+        "condition": "Moving charge."
+      },
+      {
+        "title": "Circular radius",
+        "expression": "r=mv/(|q|B)",
+        "condition": "Nonrelativistic perpendicular motion in uniform field."
+      },
+      {
+        "title": "Current loop torque",
+        "expression": "τ=NIAB sin θ",
+        "condition": "θ between loop normal and field."
+      },
+      {
+        "title": "Meter conversion",
+        "expression": "S=IgG/(I−Ig); R=V/Ig−G",
+        "condition": "Shunt for ammeter, series for voltmeter."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-13",
+    "unitId": "jm26-chemistry-13",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/organic-purification-characterisation/",
+    "title": "Purification and characterisation of organic compounds",
+    "summary": "Separation by physical properties and interpretation of elemental analysis.",
+    "formulas": [
+      {
+        "title": "Carbon from carbon dioxide",
+        "expression": "m(C)=m(CO₂)×12/44",
+        "condition": "Complete combustion; approximate molar masses."
+      },
+      {
+        "title": "Hydrogen from water",
+        "expression": "m(H)=m(H₂O)×2/18",
+        "condition": "Complete combustion."
+      },
+      {
+        "title": "Element mass percentage",
+        "expression": "%E=100m(E)/m(sample)",
+        "condition": "Consistent mass units."
+      },
+      {
+        "title": "Oxygen by difference",
+        "expression": "%O=100−%C−%H",
+        "condition": "Only if compound contains exclusively C,H,O."
+      }
+    ]
   }
 
 ] as const;

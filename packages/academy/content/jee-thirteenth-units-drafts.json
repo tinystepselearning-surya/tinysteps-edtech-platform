@@ -1,0 +1,1084 @@
+[
+  {
+    "id": "lesson-data-centre",
+    "title": "Mean, median and mode",
+    "conceptIds": [
+      "math-data-centre"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The arithmetic mean is the sum divided by the number of observations; for frequencies it is Σfx/Σf. The median is the middle ordered observation, or mean of the two middle observations for even sample size. The mode is the most frequent value. For grouped intervals, class midpoints estimate the mean; median and mode can be estimated using within-class interpolation."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For 2,3,3,8,14, mean=6, median=3, mode=3. The large value 14 pulls the mean above the median."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find mean, median and mode of 1,2,2,5,10."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Mean=4, median=2, mode=2."
+        },
+        {
+          "kind": "misconception",
+          "text": "Sort values before taking the median; the mean need not be an observed value."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Which measure better represents a typical salary when a few salaries are very high, and why?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-data-spread",
+    "title": "Variance and standard deviation",
+    "conceptIds": [
+      "math-data-dispersion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Population variance is the mean squared deviation from the population mean: σ²=Σ(x−μ)²/N=Σx²/N−μ². Standard deviation σ is its nonnegative square root. Mean deviation about a specified centre is the mean absolute deviation from that centre. For frequencies, weight each term by frequency. Adding a constant leaves spread unchanged; multiplying by k scales standard deviation by |k|."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For 2,4,6, mean=4; variance=(4+0+4)/3=8/3 and standard deviation=√(8/3)."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find population variance of 1,3,5,7."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Mean=4, variance=(9+1+1+9)/4=5."
+        },
+        {
+          "kind": "misconception",
+          "text": "Variance has squared units; standard deviation has original units. Population and sample variance denominators differ."
+        },
+        {
+          "kind": "retrieval",
+          "text": "What happens to variance when every observation is doubled?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-probability-events",
+    "title": "Union, intersection and complement",
+    "conceptIds": [
+      "math-probability-events"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For events A and B, P(A∪B)=P(A)+P(B)−P(A∩B). The complement rule is P(Aᶜ)=1−P(A). Mutually exclusive events have empty intersection, while independent events satisfy P(A∩B)=P(A)P(B). For equally likely finite outcomes, probability is favourable count divided by total count."
+        },
+        {
+          "kind": "worked-example",
+          "text": "On a fair die, A={2,4,6}, B={4,5,6}; union={2,4,5,6}, so probability=4/6."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find probability of at least one head in two independent fair coin tosses."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Complement TT has probability 1/4, so answer=3/4."
+        },
+        {
+          "kind": "misconception",
+          "text": "Mutually exclusive and independent are different: two mutually exclusive events of positive probability cannot be independent."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why must we subtract the intersection when adding two event probabilities?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-conditional-probability",
+    "title": "Conditional probability and Bayes' rule",
+    "conceptIds": [
+      "math-conditional-probability"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Conditional probability P(A|B)=P(A∩B)/P(B) when P(B)>0. For a partition Aᵢ of the sample space, P(B)=ΣP(B|Aᵢ)P(Aᵢ). Bayes' rule reverses conditioning: P(Aᵢ|B)=P(B|Aᵢ)P(Aᵢ)/P(B), provided the denominator is positive."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Two bags are chosen equally: bag A has 3 red and 1 blue, bag B has 1 red and 3 blue. P(red)=1/2; P(A|red)=(1/2×3/4)/(1/2)=3/4."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A box has 3 red and 2 blue balls. After drawing a red without replacement, find the probability the next is red."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Two red remain among four balls, so probability=1/2."
+        },
+        {
+          "kind": "misconception",
+          "text": "P(A|B) generally differs from P(B|A); denominators matter."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does observing the first draw alter probability without replacement?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-random-variables",
+    "title": "Discrete random variables and expectation",
+    "conceptIds": [
+      "math-random-variable"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A discrete random variable assigns numerical values to outcomes. Each probability must be nonnegative and the probabilities must sum to one. Its expectation is E(X)=Σxp(x), and variance is E(X²)−[E(X)]² when finite. A binomial model for n independent Bernoulli trials with common success probability p has P(X=r)=C(n,r)pʳ(1−p)ⁿ⁻ʳ."
+        },
+        {
+          "kind": "worked-example",
+          "text": "X=0,1,2 with probabilities 1/4,1/2,1/4: E(X)=1, E(X²)=1.5, variance=0.5."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the missing probability if X=0,1,2 have probabilities 0.2,k,0.3; calculate mean."
+        },
+        {
+          "kind": "worked-example",
+          "text": "k=0.5; mean=0×0.2+1×0.5+2×0.3=1.1."
+        },
+        {
+          "kind": "misconception",
+          "text": "An expected value need not be a possible outcome; negative probabilities are invalid."
+        },
+        {
+          "kind": "retrieval",
+          "text": "What assumptions make a count of successes binomial?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-magnetic-fields",
+    "title": "Magnetic fields of currents",
+    "conceptIds": [
+      "physics-magnetic-fields"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A steady current creates a magnetic field. In vacuum an ideal long straight wire gives B=μ₀I/(2πr), with circular field direction by the right-hand grip rule. At the centre of an N-turn circular coil of radius R, B=μ₀NI/(2R); an ideal long solenoid has B≈μ₀nI inside. Biot–Savart law handles current elements, and Ampère's law is especially useful with symmetry."
+        },
+        {
+          "kind": "worked-example",
+          "text": "At distance 0.1 m from a long wire carrying 5 A, using μ₀≈4π×10⁻⁷ H/m gives B≈10 μT."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A wire current doubles while distance triples. Find Bnew/Bold."
+        },
+        {
+          "kind": "worked-example",
+          "text": "B is proportional to I/r, so ratio=2/3."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not use the long-wire formula for a short wire or coil without checking geometry."
+        },
+        {
+          "kind": "retrieval",
+          "text": "How does the magnetic field direction reverse when the current reverses?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-magnetic-force",
+    "title": "Magnetic force, circular motion and torque",
+    "conceptIds": [
+      "physics-magnetic-force"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Magnetic force is F=q(v×B), magnitude |q|vB sin θ. It is perpendicular to velocity and field and does no work on the charge. For perpendicular motion in a uniform field, radius r=mv/(|q|B). A straight current segment has force I(L×B). A planar N-turn current loop has moment m=NIA and torque magnitude mB sin θ, where θ is the angle between the loop normal and field."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 2 μC charge moving at 3×10⁵ m/s perpendicular to 0.2 T has force 0.12 N. A negative charge reverses the force direction."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A 0.5 m wire carries 4 A perpendicular to 0.3 T. Find force magnitude."
+        },
+        {
+          "kind": "worked-example",
+          "text": "F=BIL=0.3×4×0.5=0.6 N."
+        },
+        {
+          "kind": "misconception",
+          "text": "Magnetic force alone does not increase a charged particle's kinetic energy."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is torque zero when the loop normal is aligned with the field?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-magnetic-materials",
+    "title": "Diamagnetism, paramagnetism and ferromagnetism",
+    "conceptIds": [
+      "physics-magnetic-materials"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Diamagnetic materials develop a weak opposing magnetisation in an applied field and have negative susceptibility. Paramagnetic materials have weak positive susceptibility from alignment of magnetic moments. Ferromagnets can have strong cooperative domain alignment, hysteresis and remanence; above their Curie temperature they lose spontaneous ferromagnetic order and usually become paramagnetic."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A weakly repelled bismuth sample is diamagnetic. Iron below its Curie temperature can retain magnetisation after the field is removed."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify a material that is weakly attracted but retains no appreciable magnetisation after field removal."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Paramagnetic is consistent with the observations."
+        },
+        {
+          "kind": "misconception",
+          "text": "Not all magnetic materials are ferromagnetic; attraction alone does not establish permanent magnetism."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does heating a ferromagnet above its Curie temperature destroy its spontaneous order?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-meter-conversion",
+    "title": "Galvanometer to ammeter and voltmeter",
+    "conceptIds": [
+      "physics-meter-conversion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A galvanometer with resistance G and full-scale current Ig becomes an ammeter of range I by adding a parallel shunt S=IgG/(I−Ig), for I>Ig. It becomes a voltmeter of range V by adding series resistance R=V/Ig−G, provided V exceeds its original full-scale voltage. The ammeter is connected in series; voltmeter in parallel."
+        },
+        {
+          "kind": "worked-example",
+          "text": "G=100 Ω, Ig=1 mA: for a 1 A ammeter, S=0.1/0.999≈0.1001 Ω. For a 10 V voltmeter, series R=10/0.001−100=9900 Ω."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "G=50 Ω, Ig=2 mA. Find series resistance for 2 V full scale."
+        },
+        {
+          "kind": "worked-example",
+          "text": "R=2/0.002−50=950 Ω."
+        },
+        {
+          "kind": "misconception",
+          "text": "A shunt goes in parallel, not series. A voltmeter uses a large series resistance."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why an ideal ammeter has low resistance and an ideal voltmeter high resistance."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-organic-purification",
+    "title": "Organic purification methods",
+    "conceptIds": [
+      "chem-organic-purification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Choose separation according to physical properties. Recrystallisation exploits temperature-dependent solubility; sublimation separates a sublimable solid from nonvolatile impurities. Distillation exploits volatility differences; fractional distillation suits closer boiling liquids, reduced-pressure distillation suits high-boiling heat-sensitive liquids, and steam distillation can suit steam-volatile water-immiscible compounds. Chromatography uses differential interactions with stationary and mobile phases."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A soluble solid with insoluble impurities may be purified by recrystallisation when an appropriate solvent has much higher hot than cold solubility. A mixture of miscible liquids with close boiling points suggests fractional distillation."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Which technique suits a heat-sensitive high-boiling liquid whose pressure-dependent boiling point can be reduced?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "Reduced-pressure distillation."
+        },
+        {
+          "kind": "misconception",
+          "text": "Filtration alone does not remove dissolved impurities. A boiling-point difference is not always sufficient for complete separation, for example azeotropes."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why reducing pressure lowers boiling temperature."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-organic-analysis",
+    "title": "Qualitative and quantitative organic analysis",
+    "conceptIds": [
+      "chem-organic-analysis"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Qualitative tests indicate which elements may be present, while quantitative analysis determines amounts. In ideal complete combustion, carbon mass equals CO₂ mass×12/44 and hydrogen mass equals water mass×2/18 using approximate molar masses. Divide each element mass by sample mass and multiply by 100 for mass percentage. For a compound known to contain only C, H and O, oxygen can be calculated by difference. Classical nitrogen, sulfur and halogen tests require appropriate laboratory controls; interpret supplied observations rather than treating one result as proof of identity."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 0.30 g sample gives 0.44 g CO₂ and 0.18 g water: carbon=0.12 g (40%), hydrogen=0.02 g (6.67%). If only C,H,O are present, oxygen=53.33%."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A 0.50 g sample gives 0.88 g CO₂. Find carbon mass percentage."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Carbon=0.88×12/44=0.24 g, percentage=48%."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not equate CO₂ mass with carbon mass or infer oxygen by difference when other elements may be present."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can two different compounds have identical elemental mass percentages?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-data-weighted-mean",
+    "title": "Weighted mean",
+    "conceptIds": [
+      "math-data-centre"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Values 2,4,8 have frequencies 1,2,1. Find the arithmetic mean.",
+      "solution": "Σfx=18, Σf=4, mean=4.5.",
+      "answer": {
+        "type": "numeric",
+        "value": "4.5"
+      }
+    }
+  },
+  {
+    "id": "q-data-scale-variance",
+    "title": "Variance transformation",
+    "conceptIds": [
+      "math-data-dispersion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Population variance of X is 4. What is variance of 3X+7?",
+      "solution": "Adding 7 leaves variance unchanged; scaling by 3 multiplies variance by 9.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "12",
+            "rationale": "Variance scales quadratically."
+          },
+          {
+            "id": "choice-2",
+            "text": "36",
+            "rationale": "Correct: 9×4."
+          },
+          {
+            "id": "choice-3",
+            "text": "19",
+            "rationale": "Shift does not affect spread."
+          },
+          {
+            "id": "choice-4",
+            "text": "43",
+            "rationale": "Do not add the shift."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-probability-union",
+    "title": "Union probability",
+    "conceptIds": [
+      "math-probability-events"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "P(A)=0.5, P(B)=0.4, P(A∩B)=0.2. Find P(A∪B).",
+      "solution": "0.5+0.4−0.2=0.7.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "0.9",
+            "rationale": "Double-counts intersection."
+          },
+          {
+            "id": "choice-2",
+            "text": "0.2",
+            "rationale": "Intersection only."
+          },
+          {
+            "id": "choice-3",
+            "text": "0.7",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "0.1",
+            "rationale": "Not the union."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-probability-bayes",
+    "title": "Posterior bag probability",
+    "conceptIds": [
+      "math-conditional-probability"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Choose bag A with probability 0.6, B with 0.4. Red probabilities are 0.5 and 0.25 respectively. Given red, find P(A|red).",
+      "solution": "P(red)=0.3+0.1=0.4; posterior=0.3/0.4=0.75.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "0.6",
+            "rationale": "Prior only."
+          },
+          {
+            "id": "choice-2",
+            "text": "0.3",
+            "rationale": "Joint probability."
+          },
+          {
+            "id": "choice-3",
+            "text": "0.5",
+            "rationale": "Likelihood, not posterior."
+          },
+          {
+            "id": "choice-4",
+            "text": "0.75",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-random-expectation",
+    "title": "Discrete expectation",
+    "conceptIds": [
+      "math-random-variable"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "X takes 0,2,4 with probabilities 0.2,0.5,0.3. Find E(X).",
+      "solution": "0+1+1.2=2.2.",
+      "answer": {
+        "type": "numeric",
+        "value": "2.2"
+      }
+    }
+  },
+  {
+    "id": "q-probability-independent",
+    "title": "Conditional independence",
+    "conceptIds": [
+      "math-conditional-probability"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A and B are independent with P(A)=0.3 and P(B)=0.5. Find P(A|B).",
+      "solution": "Independence gives P(A∩B)=0.15; divide by 0.5 to obtain 0.3.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "0.3",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "0.15",
+            "rationale": "Joint probability."
+          },
+          {
+            "id": "choice-3",
+            "text": "0.5",
+            "rationale": "Probability of B."
+          },
+          {
+            "id": "choice-4",
+            "text": "0.8",
+            "rationale": "Not conditional probability."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-magnetic-wire-field",
+    "title": "Field of long wire",
+    "conceptIds": [
+      "physics-magnetic-fields"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A long straight wire carries 10 A. At radius 0.2 m, find magnetic field in microtesla using μ₀=4π×10⁻⁷ H/m.",
+      "solution": "B=2×10⁻⁷×10/0.2 T=10 μT.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "q-magnetic-material-sign",
+    "title": "Susceptibility sign",
+    "conceptIds": [
+      "physics-magnetic-materials"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which material class has weak negative magnetic susceptibility?",
+      "solution": "Diamagnetism opposes applied field.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Paramagnetic",
+            "rationale": "Weak positive susceptibility."
+          },
+          {
+            "id": "choice-2",
+            "text": "Diamagnetic",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "Ferromagnetic",
+            "rationale": "Strong cooperative response."
+          },
+          {
+            "id": "choice-4",
+            "text": "All three",
+            "rationale": "Their responses differ."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-magnetic-charge-force",
+    "title": "Force at an angle",
+    "conceptIds": [
+      "physics-magnetic-force"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A charge moves parallel to a uniform magnetic field. What is the magnetic force?",
+      "solution": "sin 0=0, so force vanishes.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "qvB",
+            "rationale": "Applies at 90° in magnitude."
+          },
+          {
+            "id": "choice-2",
+            "text": "qB/v",
+            "rationale": "Incorrect relation."
+          },
+          {
+            "id": "choice-3",
+            "text": "Zero",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Along velocity",
+            "rationale": "Magnetic force is perpendicular when nonzero."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-magnetic-coil-ratio",
+    "title": "Coil field scaling",
+    "conceptIds": [
+      "physics-magnetic-fields"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "An ideal circular coil doubles its turns and radius, keeping current fixed. How does central field change?",
+      "solution": "B∝NI/R, so factors cancel.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Doubles",
+            "rationale": "Radius also doubles."
+          },
+          {
+            "id": "choice-2",
+            "text": "Halves",
+            "rationale": "Turns also double."
+          },
+          {
+            "id": "choice-3",
+            "text": "Quadruples",
+            "rationale": "Factors divide."
+          },
+          {
+            "id": "choice-4",
+            "text": "Unchanged",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-meter-series-resistance",
+    "title": "Voltmeter conversion",
+    "conceptIds": [
+      "physics-meter-conversion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A galvanometer has G=80 Ω, Ig=2 mA. Find series resistance in ohms for 6 V full scale.",
+      "solution": "R=6/0.002−80=2920 Ω.",
+      "answer": {
+        "type": "numeric",
+        "value": "2920"
+      }
+    }
+  },
+  {
+    "id": "q-magnetic-loop-torque",
+    "title": "Loop torque orientation",
+    "conceptIds": [
+      "physics-magnetic-force"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "At what angle between magnetic moment and uniform field is torque magnitude maximal?",
+      "solution": "τ=mB sin θ reaches maximum at 90°.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "90°",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "0°",
+            "rationale": "Torque zero."
+          },
+          {
+            "id": "choice-3",
+            "text": "180°",
+            "rationale": "Torque zero."
+          },
+          {
+            "id": "choice-4",
+            "text": "30°",
+            "rationale": "Only half maximum."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-organic-carbon-percent",
+    "title": "Carbon percentage",
+    "conceptIds": [
+      "chem-organic-analysis"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A 0.40 g sample gives 0.44 g CO₂ in complete combustion. Find carbon mass percentage using C=12,O=16.",
+      "solution": "Carbon=0.44×12/44=0.12 g; 30%.",
+      "answer": {
+        "type": "numeric",
+        "value": "30"
+      }
+    }
+  },
+  {
+    "id": "q-organic-sublimation",
+    "title": "Sublimation selection",
+    "conceptIds": [
+      "chem-organic-purification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A solid sublimes readily while its solid impurity is nonvolatile. Which method is suitable?",
+      "solution": "Sublimation separates the volatile solid from nonvolatile residue.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Fractional distillation",
+            "rationale": "For volatile liquids."
+          },
+          {
+            "id": "choice-2",
+            "text": "Sublimation",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "Decantation",
+            "rationale": "Not based on sublimation."
+          },
+          {
+            "id": "choice-4",
+            "text": "Simple filtration",
+            "rationale": "Does not separate mixed solids by volatility."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-organic-fractional",
+    "title": "Close boiling liquids",
+    "conceptIds": [
+      "chem-organic-purification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Two miscible liquids have close boiling points and no azeotrope in the relevant composition range. Which method is usually preferable to simple distillation?",
+      "solution": "Fractionating column enables repeated vapour-liquid equilibration.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Sublimation",
+            "rationale": "For suitable solids."
+          },
+          {
+            "id": "choice-2",
+            "text": "Filtration",
+            "rationale": "Miscible liquids pass through."
+          },
+          {
+            "id": "choice-3",
+            "text": "Fractional distillation",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Recrystallisation",
+            "rationale": "Usually for solids."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-organic-hydrogen-percent",
+    "title": "Hydrogen from water",
+    "conceptIds": [
+      "chem-organic-analysis"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A 0.20 g sample yields 0.18 g H₂O in complete combustion. Find hydrogen mass percentage using H=1,O=16.",
+      "solution": "H mass=0.18×2/18=0.02 g; percentage=10%.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "90%",
+            "rationale": "Water mass is not hydrogen mass."
+          },
+          {
+            "id": "choice-2",
+            "text": "20%",
+            "rationale": "Incorrect hydrogen fraction."
+          },
+          {
+            "id": "choice-3",
+            "text": "5%",
+            "rationale": "Incorrect division."
+          },
+          {
+            "id": "choice-4",
+            "text": "10%",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-organic-oxygen-difference",
+    "title": "Oxygen by difference",
+    "conceptIds": [
+      "chem-organic-analysis"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A compound containing only C,H,O has 40% carbon and 6% hydrogen by mass. Find oxygen percentage.",
+      "solution": "100−40−6=54%.",
+      "answer": {
+        "type": "numeric",
+        "value": "54"
+      }
+    }
+  },
+  {
+    "id": "q-organic-vacuum-distillation",
+    "title": "Heat-sensitive liquid",
+    "conceptIds": [
+      "chem-organic-purification"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A high-boiling organic liquid decomposes near its normal boiling point but can be distilled at reduced pressure. Which method is appropriate?",
+      "solution": "Lower pressure lowers boiling temperature.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Reduced-pressure distillation",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "Atmospheric fractional distillation",
+            "rationale": "May still reach decomposition temperature."
+          },
+          {
+            "id": "choice-3",
+            "text": "Filtration",
+            "rationale": "Does not exploit boiling point."
+          },
+          {
+            "id": "choice-4",
+            "text": "Sublimation",
+            "rationale": "Not the stated liquid process."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  }
+]

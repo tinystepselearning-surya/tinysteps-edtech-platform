@@ -2,6 +2,52 @@ import {academicReference} from './academic-pages.ts';
 type AnswerPair=readonly [string,string];
 const conceptAnswers:Record<string,AnswerPair>={
 
+  "math-data-centre": [
+    "How do mean, median and mode describe data?",
+    "The arithmetic mean is the sum divided by the number of observations; for frequencies it is Σfx/Σf. The median is the middle ordered observation, or mean of the two middle observations for even sample size. The mode is the most frequent value. For grouped intervals, class midpoints estimate the mean; median and mode can be estimated using within-class interpolation."
+  ],
+  "math-data-dispersion": [
+    "How is standard deviation calculated?",
+    "Population variance is the mean squared deviation from the population mean: σ²=Σ(x−μ)²/N=Σx²/N−μ². Standard deviation σ is its nonnegative square root. Mean deviation about a specified centre is the mean absolute deviation from that centre. For frequencies, weight each term by frequency. Adding a constant leaves spread unchanged; multiplying by k scales standard deviation by |k|."
+  ],
+  "math-probability-events": [
+    "How is the probability of either of two events calculated?",
+    "For events A and B, P(A∪B)=P(A)+P(B)−P(A∩B). The complement rule is P(Aᶜ)=1−P(A). Mutually exclusive events have empty intersection, while independent events satisfy P(A∩B)=P(A)P(B). For equally likely finite outcomes, probability is favourable count divided by total count."
+  ],
+  "math-conditional-probability": [
+    "What is conditional probability and how does Bayes' rule work?",
+    "Conditional probability P(A|B)=P(A∩B)/P(B) when P(B)>0. For a partition Aᵢ of the sample space, P(B)=ΣP(B|Aᵢ)P(Aᵢ). Bayes' rule reverses conditioning: P(Aᵢ|B)=P(B|Aᵢ)P(Aᵢ)/P(B), provided the denominator is positive."
+  ],
+  "math-random-variable": [
+    "What makes a discrete probability distribution valid?",
+    "A discrete random variable assigns numerical values to outcomes. Each probability must be nonnegative and the probabilities must sum to one. Its expectation is E(X)=Σxp(x), and variance is E(X²)−[E(X)]² when finite. A binomial model for n independent Bernoulli trials with common success probability p has P(X=r)=C(n,r)pʳ(1−p)ⁿ⁻ʳ."
+  ],
+  "physics-magnetic-fields": [
+    "How do currents produce magnetic fields?",
+    "A steady current creates a magnetic field. In vacuum an ideal long straight wire gives B=μ₀I/(2πr), with circular field direction by the right-hand grip rule. At the centre of an N-turn circular coil of radius R, B=μ₀NI/(2R); an ideal long solenoid has B≈μ₀nI inside. Biot–Savart law handles current elements, and Ampère's law is especially useful with symmetry."
+  ],
+  "physics-magnetic-force": [
+    "How does a magnetic field exert force on a moving charge?",
+    "Magnetic force is F=q(v×B), magnitude |q|vB sin θ. It is perpendicular to velocity and field and does no work on the charge. For perpendicular motion in a uniform field, radius r=mv/(|q|B). A straight current segment has force I(L×B). A planar N-turn current loop has moment m=NIA and torque magnitude mB sin θ, where θ is the angle between the loop normal and field."
+  ],
+  "physics-magnetic-materials": [
+    "How do diamagnetic, paramagnetic and ferromagnetic materials differ?",
+    "Diamagnetic materials develop a weak opposing magnetisation in an applied field and have negative susceptibility. Paramagnetic materials have weak positive susceptibility from alignment of magnetic moments. Ferromagnets can have strong cooperative domain alignment, hysteresis and remanence; above their Curie temperature they lose spontaneous ferromagnetic order and usually become paramagnetic."
+  ],
+  "physics-meter-conversion": [
+    "How is a galvanometer converted into an ammeter or voltmeter?",
+    "A galvanometer with resistance G and full-scale current Ig becomes an ammeter of range I by adding a parallel shunt S=IgG/(I−Ig), for I>Ig. It becomes a voltmeter of range V by adding series resistance R=V/Ig−G, provided V exceeds its original full-scale voltage. The ammeter is connected in series; voltmeter in parallel."
+  ],
+  "chem-organic-purification": [
+    "How is a purification method selected for an organic compound?",
+    "Choose separation according to physical properties. Recrystallisation exploits temperature-dependent solubility; sublimation separates a sublimable solid from nonvolatile impurities. Distillation exploits volatility differences; fractional distillation suits closer boiling liquids, reduced-pressure distillation suits high-boiling heat-sensitive liquids, and steam distillation can suit steam-volatile water-immiscible compounds. Chromatography uses differential interactions with stationary and mobile phases."
+  ],
+  "chem-organic-analysis": [
+    "How are elemental percentages in organic compounds determined?",
+    "Qualitative tests indicate which elements may be present, while quantitative analysis determines amounts. In ideal complete combustion, carbon mass equals CO₂ mass×12/44 and hydrogen mass equals water mass×2/18 using approximate molar masses. Divide each element mass by sample mass and multiply by 100 for mass percentage. For a compound known to contain only C, H and O, oxygen can be calculated by difference. Classical nitrogen, sulfur and halogen tests require appropriate laboratory controls; interpret supplied observations rather than treating one result as proof of identity."
+  ]
+,
+
   "math-vector-components": [
     "How are vectors added using components?",
     "A vector has magnitude and direction. In orthonormal Cartesian coordinates its magnitude is √(ax²+ay²+az²). Add vectors component by component; divide a nonzero vector by its magnitude for a unit vector. A planar vector of magnitude A making angle θ with the positive x-axis has components A cos θ and A sin θ."
@@ -181,6 +227,20 @@ const conceptAnswers:Record<string,AnswerPair>={
   ]
 };
 const chapterAnswers:Record<string,AnswerPair>={
+
+  "jm26-mathematics-13": [
+    "How do statistics and probability differ?",
+    "Statistics summarises observed data and its variability, while probability models uncertainty about outcomes. Measures of centre and spread describe distributions; probability rules and random variables quantify uncertain events and their numerical consequences."
+  ],
+  "jm26-physics-13": [
+    "What connects electric current and magnetism?",
+    "Moving charges and steady currents create magnetic fields, and a magnetic field exerts forces on moving charges and current-carrying conductors. These effects underlie current-loop torque and galvanometer operation, while materials differ in their magnetic response."
+  ],
+  "jm26-chemistry-13": [
+    "How are organic compounds purified and characterised?",
+    "Purification separates impurities using properties such as solubility, volatility and adsorption. Characterisation uses experimental observations, including elemental analysis, to establish composition and other properties; composition alone does not uniquely identify a molecular structure."
+  ]
+,
 
   "jm26-mathematics-12": [
     "How are scalar and vector products used in vector algebra?",
