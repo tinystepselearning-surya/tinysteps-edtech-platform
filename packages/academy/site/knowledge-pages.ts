@@ -945,6 +945,112 @@ export const chapterPages=[
         "condition": "Imperfect 4f shielding; compare like oxidation state."
       }
     ]
+  },
+
+  {
+    "id": "chapter-mathematics-12",
+    "unitId": "jm26-mathematics-12",
+    "subject": "mathematics",
+    "path": "/jee-main/mathematics/vector-algebra/",
+    "title": "Vector algebra",
+    "summary": "Vector components, scalar products, projections, vector products and area.",
+    "formulas": [
+      {
+        "title": "Vector magnitude",
+        "expression": "|a|=√(ax²+ay²+az²)",
+        "condition": "Orthonormal Cartesian coordinates."
+      },
+      {
+        "title": "Unit vector",
+        "expression": "â=a/|a|",
+        "condition": "Nonzero a."
+      },
+      {
+        "title": "Scalar product",
+        "expression": "a·b=|a||b|cos θ",
+        "condition": "Nonzero vectors."
+      },
+      {
+        "title": "Scalar projection",
+        "expression": "a·b/|b|",
+        "condition": "Nonzero b; signed."
+      },
+      {
+        "title": "Vector product area",
+        "expression": "A=|a×b|; triangle A=|a×b|/2",
+        "condition": "Adjacent sides from common vertex."
+      }
+    ]
+  },
+  {
+    "id": "chapter-physics-12",
+    "unitId": "jm26-physics-12",
+    "subject": "physics",
+    "path": "/jee-main/physics/current-electricity/",
+    "title": "Current electricity",
+    "summary": "Current, resistance, Kirchhoff laws, resistor networks, electrical power and cells.",
+    "formulas": [
+      {
+        "title": "Current",
+        "expression": "I=dQ/dt; |I|=neAvd",
+        "condition": "Uniform carriers."
+      },
+      {
+        "title": "Resistance",
+        "expression": "R=ρL/A; V=IR",
+        "condition": "Uniform wire; ohmic conditions."
+      },
+      {
+        "title": "Series and parallel",
+        "expression": "Rs=ΣRᵢ; 1/Rp=Σ1/Rᵢ",
+        "condition": "Ideal positive resistors."
+      },
+      {
+        "title": "Kirchhoff laws",
+        "expression": "ΣI=0; ΣΔV=0",
+        "condition": "Steady DC and consistent signs."
+      },
+      {
+        "title": "Cell terminal voltage",
+        "expression": "V=E−Ir",
+        "condition": "Discharging cell."
+      },
+      {
+        "title": "Power",
+        "expression": "P=VI=I²R=V²/R",
+        "condition": "Last two forms for ohmic resistor."
+      }
+    ]
+  },
+  {
+    "id": "chapter-chemistry-12",
+    "unitId": "jm26-chemistry-12",
+    "subject": "chemistry",
+    "path": "/jee-main/chemistry/coordination-compounds/",
+    "title": "Coordination compounds",
+    "summary": "Coordination structures, ligand denticity, nomenclature, isomerism and crystal-field reasoning.",
+    "formulas": [
+      {
+        "title": "Coordination number",
+        "expression": "CN=total directly bonded donor atoms",
+        "condition": "Count donor sites."
+      },
+      {
+        "title": "Oxidation state",
+        "expression": "x+Σ ligand charges=complex charge",
+        "condition": "Include multiplicity."
+      },
+      {
+        "title": "Octahedral splitting",
+        "expression": "t₂g lower; e_g higher",
+        "condition": "Octahedral field Δo."
+      },
+      {
+        "title": "Spin-only moment",
+        "expression": "μ=√[n(n+2)] BM",
+        "condition": "n unpaired electrons; orbital effects neglected."
+      }
+    ]
   }
 
 ] as const;

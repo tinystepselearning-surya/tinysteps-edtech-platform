@@ -1,6 +1,44 @@
 import {academicReference} from './academic-pages.ts';
 type AnswerPair=readonly [string,string];
 const conceptAnswers:Record<string,AnswerPair>={
+
+  "math-vector-components": [
+    "How are vectors added using components?",
+    "A vector has magnitude and direction. In orthonormal Cartesian coordinates its magnitude is √(ax²+ay²+az²). Add vectors component by component; divide a nonzero vector by its magnitude for a unit vector. A planar vector of magnitude A making angle θ with the positive x-axis has components A cos θ and A sin θ."
+  ],
+  "math-dot-product": [
+    "What is the scalar product of two vectors?",
+    "The scalar product a·b=axbx+ayby+azbz=|a||b|cos θ for nonzero vectors at angle θ. It is negative for obtuse angles and zero for perpendicular directions. Signed scalar projection of a along b is a·b/|b|; vector projection is (a·b)/(b·b) times b."
+  ],
+  "math-cross-product": [
+    "How does the vector product determine area and direction?",
+    "The cross product a×b has magnitude |a||b|sin θ and direction perpendicular to both factors by the right-hand rule when nonzero. Components are (aybz−azby, azbx−axbz, axby−aybx). Its magnitude gives parallelogram area, half gives triangle area. Reversing factors reverses the normal."
+  ],
+  "physics-current-resistance": [
+    "How are current and carrier motion related?",
+    "Electric current is charge flow rate I=dQ/dt. For uniform carrier density n, charge magnitude e, area A and drift speed vd, |I|=neAvd. Conventional current is opposite to electron drift in metals. Ohmic conductors obey V=IR at fixed physical conditions; uniform wire resistance R=ρL/A."
+  ],
+  "physics-dc-networks": [
+    "How do Kirchhoff's laws solve resistor networks?",
+    "At a steady-current junction, incoming and outgoing currents balance by charge conservation. Around a closed DC loop the algebraic sum of potential changes is zero. Series resistances add; parallel conductances add. In a balanced ideal Wheatstone bridge the ratios of the two branch resistances are equal and bridge current is zero."
+  ],
+  "physics-electrical-power": [
+    "How are terminal voltage and electrical power calculated?",
+    "Power delivered to a component is P=VI; for an ohmic resistor P=I²R=V²/R. Energy at constant power is Pt. A discharging cell with emf E and internal resistance r has terminal voltage V=E−Ir; with external R, current is E/(R+r). Internal loss is I²r."
+  ],
+  "chem-coordination-names": [
+    "How are coordination number and oxidation state determined?",
+    "A coordination entity has a central metal bound to ligands through donor atoms. Coordination number counts bonded donor atoms; denticity counts donor sites of one ligand. Metal oxidation state plus ligand charges equals overall complex charge. Ligand names precede the metal in common nomenclature, with oxidation state in Roman numerals and -ate for anionic metal complexes where appropriate."
+  ],
+  "chem-coordination-isomers": [
+    "What types of isomerism occur in coordination compounds?",
+    "Structural isomers differ in connectivity: linkage uses different donor atoms and ionisation exchanges a bound ligand with a counter-ion. Stereoisomers share connectivity but differ spatially. Square-planar [MA₂B₂] admits cis/trans; octahedral [MA₃B₃] admits fac/mer. Chiral complexes have non-superimposable mirror images."
+  ],
+  "chem-crystal-field": [
+    "How does crystal-field splitting affect magnetism?",
+    "In an octahedral ligand field, d orbitals split into lower t₂g and higher e_g orbitals separated by Δo. For octahedral d⁴–d⁷, splitting relative to pairing energy determines high or low spin. Unpaired electrons produce paramagnetism; spin-only μ=√[n(n+2)] BM neglects orbital contributions. Tetrahedral splitting has reversed ordering and is generally smaller."
+  ]
+,
   "math-set-operations": [
     "What are the basic set operations?",
     "Union includes elements belonging to either set, intersection includes elements common to both, and difference includes elements of the first set that are not in the second. A complement is defined relative to a specified universal set."
@@ -143,6 +181,20 @@ const conceptAnswers:Record<string,AnswerPair>={
   ]
 };
 const chapterAnswers:Record<string,AnswerPair>={
+
+  "jm26-mathematics-12": [
+    "How are scalar and vector products used in vector algebra?",
+    "A scalar product measures relative direction and projection as a number, while a vector product gives an oriented normal whose magnitude measures parallelogram area. Cartesian components allow both to be calculated directly."
+  ],
+  "jm26-physics-12": [
+    "What does current electricity study?",
+    "Current electricity studies charge flow in conductors and circuits. Current, voltage and resistance describe circuit behaviour; conservation laws determine junction currents and loop voltages, and power measures energy transfer per unit time."
+  ],
+  "jm26-chemistry-12": [
+    "What is a coordination compound?",
+    "A coordination compound contains a central metal bound to ligands through donor atoms. Coordination number, ligand arrangement and oxidation state describe its structure, while ligand-field splitting helps explain colour and magnetic behaviour."
+  ]
+,
   "jm26-mathematics-01": [
     "What connects sets, relations and functions?",
     "Sets describe collections of objects. A relation is a set of ordered pairs, while a function assigns exactly one output in its codomain to each input in its domain."

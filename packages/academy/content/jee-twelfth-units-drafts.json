@@ -1,0 +1,1004 @@
+[
+  {
+    "id": "lesson-vector-components",
+    "title": "Vector components and magnitude",
+    "conceptIds": [
+      "math-vector-components"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A vector has magnitude and direction. In orthonormal Cartesian coordinates its magnitude is √(ax²+ay²+az²). Add vectors component by component; divide a nonzero vector by its magnitude for a unit vector. A planar vector of magnitude A making angle θ with the positive x-axis has components A cos θ and A sin θ."
+        },
+        {
+          "kind": "worked-example",
+          "text": "(3,−4,0)+(−1,2,2)=(2,−2,2), magnitude √12. The unit vector along the first is (3/5,−4/5,0)."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the resultant and its magnitude for (2,3,0) and (−2,1,3)."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Sum=(0,4,3), magnitude=5."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not add magnitudes unless vectors point in the same direction. The zero vector has no defined unit direction."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a negative x component and positive y component specify the second quadrant."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-vector-dot",
+    "title": "Scalar product and projection",
+    "conceptIds": [
+      "math-dot-product"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The scalar product a·b=axbx+ayby+azbz=|a||b|cos θ for nonzero vectors at angle θ. It is negative for obtuse angles and zero for perpendicular directions. Signed scalar projection of a along b is a·b/|b|; vector projection is (a·b)/(b·b) times b."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For a=(2,1,2), b=(1,2,2), dot product=8, magnitudes=3 each, cos θ=8/9 and signed projection=8/3."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Project (3,4,0) onto (1,0,0)."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Scalar projection=3, vector projection=(3,0,0)."
+        },
+        {
+          "kind": "misconception",
+          "text": "The dot product can be negative; a vector magnitude cannot. A zero vector does not define an angle."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain what happens to the signed projection when b is reversed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-vector-cross",
+    "title": "Vector product and area",
+    "conceptIds": [
+      "math-cross-product"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The cross product a×b has magnitude |a||b|sin θ and direction perpendicular to both factors by the right-hand rule when nonzero. Components are (aybz−azby, azbx−axbz, axby−aybx). Its magnitude gives parallelogram area, half gives triangle area. Reversing factors reverses the normal."
+        },
+        {
+          "kind": "worked-example",
+          "text": "(2,0,0)×(1,3,0)=(0,0,6); parallelogram area=6, triangle area=3."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Calculate (1,2,0)×(0,1,3) and its magnitude."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Result=(6,−3,1), magnitude=√46."
+        },
+        {
+          "kind": "misconception",
+          "text": "The cross product is not commutative; area is the magnitude, not a signed component."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does exchanging the vectors preserve area?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-current-resistance",
+    "title": "Current, drift velocity and resistance",
+    "conceptIds": [
+      "physics-current-resistance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Electric current is charge flow rate I=dQ/dt. For uniform carrier density n, charge magnitude e, area A and drift speed vd, |I|=neAvd. Conventional current is opposite to electron drift in metals. Ohmic conductors obey V=IR at fixed physical conditions; uniform wire resistance R=ρL/A."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 6 Ω wire across 12 V carries 2 A. Doubling length at unchanged cross-section and resistivity doubles R and halves I."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A 3 Ω wire is stretched to twice its length at constant volume and resistivity. Find R."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Area halves; new R=4×3=12 Ω."
+        },
+        {
+          "kind": "misconception",
+          "text": "Current is not consumed by a resistor; energy is transferred."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is a fixed-temperature ohmic voltage-current graph linear?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-dc-networks",
+    "title": "DC networks and Kirchhoff laws",
+    "conceptIds": [
+      "physics-dc-networks"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "At a steady-current junction, incoming and outgoing currents balance by charge conservation. Around a closed DC loop the algebraic sum of potential changes is zero. Series resistances add; parallel conductances add. In a balanced ideal Wheatstone bridge the ratios of the two branch resistances are equal and bridge current is zero."
+        },
+        {
+          "kind": "worked-example",
+          "text": "6 Ω and 3 Ω in parallel give 2 Ω. Adding 4 Ω in series across 12 V gives 2 A. Parallel voltage=4 V; branch currents 2/3 and 4/3 A."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find current and drops across 2 Ω and 4 Ω in series across 12 V."
+        },
+        {
+          "kind": "worked-example",
+          "text": "R=6 Ω, I=2 A, drops=4 V and 8 V."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not add parallel resistances directly."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how junction and loop equations express conservation."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-electrical-power",
+    "title": "Electrical power and internal resistance",
+    "conceptIds": [
+      "physics-electrical-power"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Power delivered to a component is P=VI; for an ohmic resistor P=I²R=V²/R. Energy at constant power is Pt. A discharging cell with emf E and internal resistance r has terminal voltage V=E−Ir; with external R, current is E/(R+r). Internal loss is I²r."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 12 V cell with r=1 Ω and R=5 Ω supplies 2 A. Terminal voltage=10 V, load power=20 W, internal loss=4 W."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For E=9 V, r=1 Ω, R=2 Ω, find current, terminal voltage and load energy over 10 s."
+        },
+        {
+          "kind": "worked-example",
+          "text": "I=3 A, V=6 V, load power=18 W, energy=180 J."
+        },
+        {
+          "kind": "misconception",
+          "text": "Emf is not necessarily terminal voltage; use the voltage across the specific load."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does a real cell warm when supplying current?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-coordination-structure",
+    "title": "Ligands, coordination number and nomenclature",
+    "conceptIds": [
+      "chem-coordination-names"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A coordination entity has a central metal bound to ligands through donor atoms. Coordination number counts bonded donor atoms; denticity counts donor sites of one ligand. Metal oxidation state plus ligand charges equals overall complex charge. Ligand names precede the metal in common nomenclature, with oxidation state in Roman numerals and -ate for anionic metal complexes where appropriate."
+        },
+        {
+          "kind": "worked-example",
+          "text": "[Co(en)₂Cl₂]⁺ has two neutral bidentate en and two chlorido ligands: Co(+3), coordination number six. Name: dichloridobis(ethane-1,2-diamine)cobalt(III)."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find Fe oxidation state and coordination number of [Fe(CN)₆]⁴⁻, cyanido monodentate and −1."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Fe(+2), coordination number six; hexacyanidoferrate(II)."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not equate overall charge with metal oxidation state or count bidentate ligands as one donor."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can complexes with equal coordination number have different ligand counts?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-coordination-isomerism",
+    "title": "Structural and spatial isomerism",
+    "conceptIds": [
+      "chem-coordination-isomers"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Structural isomers differ in connectivity: linkage uses different donor atoms and ionisation exchanges a bound ligand with a counter-ion. Stereoisomers share connectivity but differ spatially. Square-planar [MA₂B₂] admits cis/trans; octahedral [MA₃B₃] admits fac/mer. Chiral complexes have non-superimposable mirror images."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Square-planar [Pt(NH₃)₂Cl₂] can have adjacent or opposite chlorido ligands. Octahedral [M(en)₃] can have two enantiomers."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Compare fac and mer arrangements of octahedral [MA₃B₃]."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Fac has three mutually cis A ligands; mer has one trans A pair."
+        },
+        {
+          "kind": "misconception",
+          "text": "Tetrahedral [MA₂B₂] does not have cis/trans forms because all vertex pairs are equivalent."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does changing the donor atom count as structural isomerism?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-crystal-field",
+    "title": "Crystal-field splitting and magnetism",
+    "conceptIds": [
+      "chem-crystal-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In an octahedral ligand field, d orbitals split into lower t₂g and higher e_g orbitals separated by Δo. For octahedral d⁴–d⁷, splitting relative to pairing energy determines high or low spin. Unpaired electrons produce paramagnetism; spin-only μ=√[n(n+2)] BM neglects orbital contributions. Tetrahedral splitting has reversed ordering and is generally smaller."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Octahedral d⁶ high spin t₂g⁴e_g² has four unpaired electrons; low spin t₂g⁶ has none."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find unpaired electron counts for octahedral d⁵ high and low spin."
+        },
+        {
+          "kind": "worked-example",
+          "text": "High spin t₂g³e_g²: five. Low spin t₂g⁵: one."
+        },
+        {
+          "kind": "misconception",
+          "text": "D count alone does not determine magnetic behaviour; geometry and field strength matter."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does large Δo favour pairing in lower orbitals?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-vector-resultant",
+    "title": "Resultant magnitude",
+    "conceptIds": [
+      "math-vector-components"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find the magnitude of (3,−2,1)+(−3,5,3).",
+      "solution": "Sum=(0,3,4); magnitude=5.",
+      "answer": {
+        "type": "numeric",
+        "value": "5"
+      }
+    }
+  },
+  {
+    "id": "q-vector-unit",
+    "title": "Unit vector direction",
+    "conceptIds": [
+      "math-vector-components"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which is the unit vector along (−3,4,0)?",
+      "solution": "Divide components by magnitude 5.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "(3/5,4/5,0)",
+            "rationale": "Wrong x sign."
+          },
+          {
+            "id": "choice-2",
+            "text": "(−3/5,4/5,0)",
+            "rationale": "Correct: same direction, magnitude one."
+          },
+          {
+            "id": "choice-3",
+            "text": "(−3,4,0)",
+            "rationale": "Magnitude is five."
+          },
+          {
+            "id": "choice-4",
+            "text": "(−4/5,3/5,0)",
+            "rationale": "Component ratio changes."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-vector-dot-angle",
+    "title": "Angle from dot product",
+    "conceptIds": [
+      "math-dot-product"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the angle between (1,2,2) and (2,1,−2).",
+      "solution": "Dot=2+2−4=0, both nonzero, angle=90°.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "0°",
+            "rationale": "Not parallel."
+          },
+          {
+            "id": "choice-2",
+            "text": "60°",
+            "rationale": "Cosine is zero."
+          },
+          {
+            "id": "choice-3",
+            "text": "90°",
+            "rationale": "Correct: perpendicular."
+          },
+          {
+            "id": "choice-4",
+            "text": "180°",
+            "rationale": "Not antiparallel."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-vector-projection",
+    "title": "Signed scalar projection",
+    "conceptIds": [
+      "math-dot-product"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find signed scalar projection of (2,−3,6) along (0,0,−2).",
+      "solution": "Dot=−12, direction magnitude=2; projection=−6.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "6",
+            "rationale": "Wrong sign."
+          },
+          {
+            "id": "choice-2",
+            "text": "−12",
+            "rationale": "Dot product, not projection."
+          },
+          {
+            "id": "choice-3",
+            "text": "−3",
+            "rationale": "Wrong axis."
+          },
+          {
+            "id": "choice-4",
+            "text": "−6",
+            "rationale": "Correct: divide by 2."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-vector-triangle-area",
+    "title": "Triangle area",
+    "conceptIds": [
+      "math-cross-product"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find area of triangle with vertices (0,0,0), (2,0,0), (1,5,0).",
+      "solution": "Cross product=(0,0,10), area=5.",
+      "answer": {
+        "type": "numeric",
+        "value": "5"
+      }
+    }
+  },
+  {
+    "id": "q-vector-normal",
+    "title": "Oriented normal",
+    "conceptIds": [
+      "math-cross-product"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For a=(1,2,3), b=(2,0,1), find a×b.",
+      "solution": "Component expansion gives (2,5,−4).",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "(2,5,−4)",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "(−2,−5,4)",
+            "rationale": "Reversed factors."
+          },
+          {
+            "id": "choice-3",
+            "text": "(2,−5,−4)",
+            "rationale": "Middle sign is wrong."
+          },
+          {
+            "id": "choice-4",
+            "text": "(2,5,4)",
+            "rationale": "Last sign is wrong."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-current-charge",
+    "title": "Transported charge",
+    "conceptIds": [
+      "physics-current-resistance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A constant 0.4 A flows for 25 s. Find charge in coulombs.",
+      "solution": "Q=It=10 C.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "q-resistance-geometry",
+    "title": "Wire dimensions",
+    "conceptIds": [
+      "physics-current-resistance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Same material and temperature: wire B is twice as long and twice the cross-sectional area of A. Find RB/RA.",
+      "solution": "R=ρL/A; factors cancel.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2",
+            "rationale": "Area also doubles."
+          },
+          {
+            "id": "choice-2",
+            "text": "1",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "4",
+            "rationale": "Factors divide, not multiply."
+          },
+          {
+            "id": "choice-4",
+            "text": "0.5",
+            "rationale": "Length also doubles."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-dc-parallel",
+    "title": "Parallel resistance",
+    "conceptIds": [
+      "physics-dc-networks"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find equivalent resistance of 6 Ω and 12 Ω in parallel.",
+      "solution": "1/R=1/6+1/12=1/4.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "18 Ω",
+            "rationale": "Series sum."
+          },
+          {
+            "id": "choice-2",
+            "text": "9 Ω",
+            "rationale": "Arithmetic average."
+          },
+          {
+            "id": "choice-3",
+            "text": "4 Ω",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "2 Ω",
+            "rationale": "Incorrect reciprocal sum."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-dc-junction",
+    "title": "Junction rule",
+    "conceptIds": [
+      "physics-dc-networks"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Incoming currents at a steady junction are 5 A and 2 A. One outgoing current is 3 A. Find other outgoing current.",
+      "solution": "5+2=3+I; I=4 A.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "10 A",
+            "rationale": "Wrong sign."
+          },
+          {
+            "id": "choice-2",
+            "text": "0 A",
+            "rationale": "Incoming exceeds 3 A."
+          },
+          {
+            "id": "choice-3",
+            "text": "7 A",
+            "rationale": "Known outgoing must be subtracted."
+          },
+          {
+            "id": "choice-4",
+            "text": "4 A",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-cell-load-power",
+    "title": "Real cell load power",
+    "conceptIds": [
+      "physics-electrical-power"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A 15 V cell with internal resistance 2 Ω supplies a 3 Ω load. Find external power in watts.",
+      "solution": "I=3 A; I²R=27 W.",
+      "answer": {
+        "type": "numeric",
+        "value": "27"
+      }
+    }
+  },
+  {
+    "id": "q-cell-energy-loss",
+    "title": "Internal energy loss",
+    "conceptIds": [
+      "physics-electrical-power"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A 10 V cell with r=1 Ω supplies 4 Ω for 20 s. Find energy dissipated inside cell.",
+      "solution": "I=2 A; I²rt=80 J.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "80 J",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "320 J",
+            "rationale": "External energy."
+          },
+          {
+            "id": "choice-3",
+            "text": "400 J",
+            "rationale": "Total emf energy."
+          },
+          {
+            "id": "choice-4",
+            "text": "20 J",
+            "rationale": "Omitted current squared."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-coordination-number",
+    "title": "Donor counting",
+    "conceptIds": [
+      "chem-coordination-names"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In [Cr(en)₂Cl₂]⁺ each en is bidentate and chlorido monodentate. Find coordination number.",
+      "solution": "Four en donor atoms plus two chlorido donors=6.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "q-coordination-oxidation",
+    "title": "Metal oxidation state",
+    "conceptIds": [
+      "chem-coordination-names"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find Fe oxidation state in [Fe(CN)₆]³⁻ with each cyanido −1.",
+      "solution": "x−6=−3, x=+3.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "+2",
+            "rationale": "Would give −4 charge."
+          },
+          {
+            "id": "choice-2",
+            "text": "+3",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "−3",
+            "rationale": "Overall charge."
+          },
+          {
+            "id": "choice-4",
+            "text": "+6",
+            "rationale": "Would give neutral complex."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-coordination-linkage",
+    "title": "Linkage isomer",
+    "conceptIds": [
+      "chem-coordination-isomers"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Otherwise identical complexes bind NO₂⁻ through N and O respectively. Identify isomerism.",
+      "solution": "Different donor atoms give linkage isomerism.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Optical",
+            "rationale": "Not mirror images."
+          },
+          {
+            "id": "choice-2",
+            "text": "Geometrical",
+            "rationale": "Connectivity differs."
+          },
+          {
+            "id": "choice-3",
+            "text": "Linkage",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Ionisation",
+            "rationale": "No counter-ion exchange."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-coordination-fac-mer",
+    "title": "Octahedral arrangements",
+    "conceptIds": [
+      "chem-coordination-isomers"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For ideal octahedral [MA₃B₃], which arrangement contains a 180° A–M–A angle?",
+      "solution": "Mer contains a trans pair; fac all cis.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Fac only",
+            "rationale": "All fac pairs cis."
+          },
+          {
+            "id": "choice-2",
+            "text": "Both",
+            "rationale": "Fac has no trans pair."
+          },
+          {
+            "id": "choice-3",
+            "text": "Neither",
+            "rationale": "Mer has a trans pair."
+          },
+          {
+            "id": "choice-4",
+            "text": "Mer only",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-crystal-low-spin",
+    "title": "Low-spin occupancy",
+    "conceptIds": [
+      "chem-crystal-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "How many unpaired electrons in octahedral low-spin d⁶?",
+      "solution": "t₂g⁶, all paired.",
+      "answer": {
+        "type": "numeric",
+        "value": "0"
+      }
+    }
+  },
+  {
+    "id": "q-crystal-spin-compare",
+    "title": "Compare d⁵ spin states",
+    "conceptIds": [
+      "chem-crystal-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For octahedral d⁵, give high-spin then low-spin unpaired counts.",
+      "solution": "t₂g³e_g² gives five; t₂g⁵ gives one.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "5 and 1",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "5 and 0",
+            "rationale": "Odd d count cannot all pair."
+          },
+          {
+            "id": "choice-3",
+            "text": "3 and 1",
+            "rationale": "High spin occupies all five orbitals singly."
+          },
+          {
+            "id": "choice-4",
+            "text": "1 and 5",
+            "rationale": "Reversed states."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  }
+]
