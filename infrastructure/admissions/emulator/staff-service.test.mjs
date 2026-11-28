@@ -63,6 +63,84 @@ test('actual Auth/Firestore emulator provisioning, CRUD, recovery and scope deni
   await doc('admins',a.uid).update({active:false,revision:2});
   await assert.rejects(()=>svc.execute(a.token,create));
   await assert.rejects(()=>svc.list(a.token));
-  const audit=await db.collection(collections.audit).get();assert.equal(audit.size,9);assert.doesNotMatch(JSON.stringify(audit.docs.map(x=>x.data())),/example\.invalid/);
+  const audit=await db.collection(collections.audit).get();assert.equal(audit.size,11);assert.doesNotMatch(JSON.stringify(audit.docs.map(x=>x.data())),/example\.invalid/);
+ }finally{await env.close();}
+});
+
+test('verified staff activation, deny-first revocation and raw Firestore rule isolation',async()=>{
+ const env=openStaffEmulator(),{auth,db}=env;
+ const doc=(k,id)=>db.collection(collections[k]).doc(id);
+ const s={tenant:'tenant-lifecycle',organisation:'org-lifecycle'};
+ let n=0;const cmd=(action,fields={})=>({version:1,key:'request-life-'+(++n),action,...fields});
+ const target=r=>({personId:r.personId,expectedRevision:r.revision});
+ const waitFresh=()=>new Promise(resolve=>setTimeout(resolve,1150));
+ async function login(email,password){return signIn(auth,email,password);}
+ async function denied(path,method,token,body){
+  const response=await fetch('http://127.0.0.1:8080/v1/projects/'+projectId+'/databases/(default)/documents'+path,{method,headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  assert.equal(response.status,403,method+' '+path+' direct access must be denied');
+ }
+ try{
+  const email='sample-admin-life@example.invalid',password=randomUUID(),admin=await auth.createUser({email,password,emailVerified:true});
+  await doc('admins',admin.uid).create({...s,active:true,revision:1,permission:'staff-administration'});
+  await doc('campuses','campus-life').create({...s,active:true});
+  const token=await login(email,password),svc=createStaffService(env);
+  const staffEmail='sample-staff-life@example.invalid',staffPassword=randomUUID();
+  let r=await svc.execute(token,cmd('create',{displayName:'Sample Staff Life',email:staffEmail}));
+  const provider=await auth.getUserByEmail(staffEmail);
+  await assert.rejects(()=>svc.execute(token,cmd('activate',target(r))),/Verified disabled/);
+  // Test fixture simulates completed verification and password setup. Not an invitation flow.
+  await auth.updateUser(provider.uid,{password:staffPassword,emailVerified:true});
+  await assert.rejects(()=>svc.execute(token,cmd('activate',target(r))),/mapping required/);
+  r=await svc.execute(token,cmd('map',{...target(r),role:'branch-counsellor',funnel:'physical',campus:'campus-life'}));
+  let crashEnable=true;
+  const interruptEnable=createStaffService({...env,afterLifecycleProvider:async action=>{if(action==='activate'&&crashEnable){crashEnable=false;throw Error('activation interruption');}}});
+  const activation=cmd('activate',target(r));
+  await assert.rejects(()=>interruptEnable.execute(token,activation),/activation interruption/);
+  assert.equal((await auth.getUser(provider.uid)).disabled,false);
+  assert.equal((await svc.detail(token,r.personId)).loginStatus,'activation-pending');
+  const pendingToken=await login(staffEmail,staffPassword);
+  await assert.rejects(()=>svc.myAccess(pendingToken));
+  await assert.rejects(()=>svc.execute(token,cmd('rename',{personId:r.personId,expectedRevision:r.revision+1,displayName:'Sample Staff Other'})));
+  r=await svc.execute(token,activation);assert.equal(r.provisioning,'enabled');
+  assert.deepEqual(await svc.execute(token,activation),r);
+  await waitFresh();
+  const staffToken=await login(staffEmail,staffPassword);
+  assert.deepEqual(await svc.myAccess(staffToken),{mappings:[{role:'branch-counsellor',funnel:'physical',campus:'campus-life'}],productionAuthorized:false});
+  await assert.rejects(()=>svc.list(staffToken));
+  await assert.rejects(()=>svc.execute(staffToken,cmd('create',{displayName:'Sample Staff Other',email:'sample-staff-other@example.invalid'})));
+  const path='/'+collections.people+'/'+r.personId;
+  for(const credential of [null,token,staffToken]){
+   await denied(path,'GET',credential);
+   await denied('/'+collections.people,'GET',credential);
+   await denied(path,'PATCH',credential,{fields:{displayName:{stringValue:'Sample Staff Tamper'}}});
+   await denied('/'+collections.admins+'/'+admin.uid,'DELETE',credential);
+   await denied('/'+collections.people,'POST',credential,{fields:{displayName:{stringValue:'Sample Staff Tamper'}}});
+  }
+  assert.equal((await svc.detail(token,r.personId)).displayName,'Sample Staff Life');
+  await doc('campuses','campus-life').update({active:false});
+  await assert.rejects(()=>svc.myAccess(staffToken));
+  await doc('campuses','campus-life').update({active:true});
+  let crashDisable=true;
+  const interruptDisable=createStaffService({...env,afterLifecycleProvider:async action=>{if(action==='suspend'&&crashDisable){crashDisable=false;throw Error('disable interruption');}}});
+  const suspend=cmd('suspend',target(r));
+  await assert.rejects(()=>interruptDisable.execute(token,suspend),/disable interruption/);
+  assert.equal((await svc.detail(token,r.personId)).loginStatus,'disable-pending');
+  assert.equal((await auth.getUser(provider.uid)).disabled,true);
+  await assert.rejects(()=>svc.myAccess(staffToken));
+  r=await svc.execute(token,suspend);assert.equal(r.provisioning,'disabled');
+  r=await svc.execute(token,cmd('restore',target(r)));
+  assert.equal((await svc.detail(token,r.personId)).loginStatus,'disabled');
+  assert.equal((await auth.getUser(provider.uid)).disabled,true);
+  await assert.rejects(()=>svc.myAccess(staffToken));
+  r=await svc.execute(token,cmd('activate',target(r)));await waitFresh();
+  const freshToken=await login(staffEmail,staffPassword);
+  assert.equal((await svc.myAccess(freshToken)).mappings.length,1);
+  await assert.rejects(()=>svc.myAccess(staffToken));
+  // Completed older activation replay is read-only; it must not re-enable anything.
+  const archive=cmd('archive',target(r));r=await svc.execute(token,archive);
+  assert.equal(r.provisioning,'archived');assert.equal((await auth.getUser(provider.uid)).disabled,true);
+  await assert.rejects(()=>svc.myAccess(freshToken));
+  await svc.execute(token,activation);assert.equal((await auth.getUser(provider.uid)).disabled,true);
+  const final=await svc.detail(token,r.personId);assert.equal(final.membershipStatus,'inactive');assert.ok(final.mappings.every(x=>x.effectiveEndAt!==null));
  }finally{await env.close();}
 });
