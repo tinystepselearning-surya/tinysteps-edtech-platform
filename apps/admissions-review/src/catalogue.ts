@@ -1,7 +1,7 @@
 // Draft inventory derived from showcase blob 3d275cb126eb93936ae2b138dcd83104b49beeb4; NOT verified institutional data.
 export type Campus={id:string;slug:string;name:string;mode:string;area:string;address:string};
 export type Partner={id:string;slug:string;name:string;campuses:readonly Campus[];status:'draft'};
-export const partners:readonly Partner[]=[{id:'partner-sri-rama',slug:'sri-rama',name:'Sri Rama Educational Institutions',status:'draft',campuses:[
+export const partners:readonly Partner[]=[{id:'partner-sri-rama',slug:'sri-rama',name:'Sri Raama Educational Institutions',status:'draft',campuses:[
   {
     "id": "campus-kukatpally",
     "slug": "kukatpally",
