@@ -1,0 +1,9 @@
+/* Proposed Academy visual system. Scope to Academy review only until brand approval. */
+:root{
+ --ac-navy:#10283f;--ac-navy-deep:#0b2034;--ac-ink:#172e43;--ac-muted:#526477;
+ --ac-teal:#006f70;--ac-teal-dark:#005a5b;--ac-teal-pale:#e7f4f1;--ac-gold:#d5a65a;
+ --ac-paper:#f7f9fb;--ac-white:#fff;--ac-line:#d9e2e9;--ac-focus:#006b9b;
+ --ac-radius:12px;--ac-space:clamp(20px,4vw,56px);--ac-max:1200px;
+ --ac-shadow:0 10px 32px rgba(16,40,63,.07);
+ --ac-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}

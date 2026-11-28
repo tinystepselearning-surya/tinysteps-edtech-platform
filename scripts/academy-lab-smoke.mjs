@@ -12,7 +12,18 @@ try{
  browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});const page=await context.newPage();const errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));
  await context.route('**/*',r=>{if(new URL(r.request().url()).origin!==origin){external.push(r.request().url());return r.abort();}return r.continue();});
- await page.goto(origin);await page.getByRole('heading',{name:'Master data management'}).waitFor();
+ await page.goto(origin);
+ const nav=page.getByRole('navigation',{name:'Main navigation'});
+ await page.getByRole('heading',{name:/Understand deeply/}).waitFor();
+ assert.equal(await page.getByRole('heading',{name:'Master data management'}).count(),0);
+ assert.equal(await page.getByRole('textbox',{name:'Draft JSON'}).count(),0);
+ await mkdir('release-evidence/browser',{recursive:true});
+ await page.screenshot({path:'release-evidence/browser/academy-home-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Home mobile overflow');
+ await page.screenshot({path:'release-evidence/browser/academy-home-mobile.png',fullPage:true});
+ await page.setViewportSize({width:1440,height:900});
+ await nav.getByRole('button',{name:'Academic workspace',exact:true}).click();
+ await page.getByRole('heading',{name:'Master data management'}).waitFor();
  const programme=page.locator('article').filter({has:page.getByRole('heading',{name:'Example STEM Programme (fictional)'})});
  await programme.getByRole('button',{name:'Submit for review'}).click();await programme.getByRole('button',{name:'Simulate approval'}).click();
  const w=page.locator('.workspace');await w.getByRole('button',{name:'Create curriculum draft'}).click();
@@ -21,6 +32,7 @@ try{
  await w.getByLabel('Approved curriculum').selectOption('curriculum-1');await w.getByRole('button',{name:'Create offering draft'}).click();await approve('offering-1');
  await w.getByLabel('Approved offering').selectOption('offering-1');await w.getByLabel('Illustrative fee (INR)').fill('5000');await w.getByRole('button',{name:'Create price draft'}).click();await approve('price-1');
  assert.equal(await w.locator('ol li').count(),9);
+ await nav.getByRole('button',{name:'Content studio',exact:true}).click();
  const content=page.getByRole('region',{name:'Academic content lab'});
  await content.getByRole('button',{name:'Save content draft'}).click();
  const lesson=content.locator('.content-queue article').filter({has:page.getByRole('heading',{name:'Set operations and counting',exact:true})});
@@ -33,12 +45,14 @@ try{
  await content.getByRole('button',{name:'Save content draft'}).click();
  assert.match(await lesson.innerText(),/Version 2/);
  assert.equal(await content.locator('ol li').count(),5);
+ await nav.getByRole('button',{name:'Learn',exact:true}).click();
  const learning=page.getByRole('region',{name:'Learning experience lab'});
  await learning.getByRole('button',{name:'Next step'}).click();
  assert.match(await learning.innerText(),/Study a worked example/);
  await learning.getByRole('button',{name:'physics',exact:true}).click();
  assert.match(await learning.innerText(),/Dimensional consistency/);
  assert.match(await learning.innerText(),/1 of 5/i);
+ await nav.getByRole('button',{name:'Practice',exact:true}).click();
  const practice=page.getByRole('region',{name:'Practice assessment lab'});
  await practice.getByRole('button',{name:'Start sample practice'}).click();
  await practice.getByRole('radio',{name:'4',exact:true}).check();
@@ -51,8 +65,8 @@ try{
  await mkdir('release-evidence/browser',{recursive:true});await page.screenshot({path:'release-evidence/browser/academy-lab-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile overflow');await page.screenshot({path:'release-evidence/browser/academy-lab-mobile.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
- await page.reload();await page.getByRole('heading',{name:'Academy course governance'}).waitFor();assert.equal(await page.locator('.workspace ol li').count(),0);
+ await page.reload();await page.getByRole('heading',{name:/Understand deeply/}).waitFor();await nav.getByRole('button',{name:'Academic workspace',exact:true}).click();await page.getByRole('heading',{name:'Academy course governance'}).waitFor();assert.equal(await page.locator('.workspace ol li').count(),0);await nav.getByRole('button',{name:'Content studio',exact:true}).click();
  assert.equal(await page.getByRole('region',{name:'Academic content lab'}).locator('ol li').count(),0);
- assert.equal(await page.getByRole('region',{name:'Practice result'}).count(),0);
+ await nav.getByRole('button',{name:'Practice',exact:true}).click();assert.equal(await page.getByRole('region',{name:'Practice result'}).count(),0);
  console.log('Academy lab: curriculum, offering, price, content and practice workflow, audit, mobile layout and reset PASS');
 }finally{if(browser)await browser.close();server.kill('SIGTERM');}
