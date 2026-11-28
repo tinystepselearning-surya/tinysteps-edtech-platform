@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {mainGroupRows,mainGroupAtom,pBlockGroup,pBlockGroups,molecules,molecularGeometry} from '../packages/academy/content/chemistry-models.ts';
+import {modelsFor} from '../packages/academy/content/science-models.ts';
+test('period-2 and period-3 atoms preserve valence occupancy and known ionisation exceptions',()=>{
+ for(const row of mainGroupRows)for(const [symbol,z,group,energy] of row.elements){const a=mainGroupAtom(symbol);assert.equal(a.z,z);assert.equal(a.group,group);assert.equal(a.ionisation,energy);assert.equal(a.sElectrons+a.pBoxes.reduce((a,b)=>a+b,0),a.valence);assert.equal(a.valence,z-(row.period===2?2:10));assert.equal(a.pBoxes.filter(n=>n===2).length,Math.max(0,a.pElectrons-3));}
+ for(const [a,b] of [['Be','B'],['N','O'],['Mg','Al'],['P','S']])assert.ok(mainGroupAtom(a).ionisation>mainGroupAtom(b).ionisation);
+ assert.equal(mainGroupAtom('Ne').ionisation,21.56);assert.throws(()=>mainGroupAtom('He'));
+});
+test('p-block outer configurations and group links',()=>{for(const g of pBlockGroups){const m=pBlockGroup(g);assert.equal(m.pElectrons,g-12);assert.equal(m.valence,g-10);assert.equal(m.period2.group,g);assert.equal(m.period3.group,g);}assert.equal(pBlockGroup(17).outer,'ns²np⁵');for(const g of [12,19,NaN,13.5])assert.throws(()=>pBlockGroup(g));});
+test('VSEPR domain/shape distinction and polarity examples',()=>{for(const m of molecules)assert.equal(molecularGeometry(m.id).domains,m.bonds+m.lonePairs);assert.equal(molecularGeometry('h2o').shape,'Bent');assert.equal(molecularGeometry('h2o').domains,4);assert.equal(molecularGeometry('nh3').shape,'Trigonal pyramidal');assert.equal(molecularGeometry('nh3').polar,true);assert.equal(molecularGeometry('co2').polar,false);assert.equal(molecularGeometry('bf3').polar,false);assert.equal(molecularGeometry('ch4').polar,false);assert.throws(()=>molecularGeometry('unknown'));});
+test('chemistry models preserve exact lesson and chapter links',()=>{for(const [unit,lesson,id] of [['jm26-chemistry-03','lesson-vsepr-polarity','vsepr'],['jm26-chemistry-09','lesson-periodic-size-ionization','periodic-trends'],['jm26-chemistry-10','lesson-pblock-configurations','p-block']]){assert.ok(modelsFor(unit).some(v=>v.id===id));assert.deepEqual(modelsFor(undefined,lesson).map(v=>v.id),[id]);}});

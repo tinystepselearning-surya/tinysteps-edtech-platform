@@ -70,7 +70,10 @@ export const additionalVisuals=[
  {id:'conics',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-conics'},
  {id:'straight-lines',unitId:'jm26-mathematics-10',lessonId:'lesson-coordinate-lines'},
  {id:'shm',unitId:'jm26-physics-10',lessonId:'lesson-shm-motion'},
- {id:'waves',unitId:'jm26-physics-10',lessonId:'lesson-waves-boundaries'}
+ {id:'waves',unitId:'jm26-physics-10',lessonId:'lesson-waves-boundaries'},
+ {id:'vsepr',unitId:'jm26-chemistry-03',lessonId:'lesson-vsepr-polarity'},
+ {id:'periodic-trends',unitId:'jm26-chemistry-09',lessonId:'lesson-periodic-size-ionization'},
+ {id:'p-block',unitId:'jm26-chemistry-10',lessonId:'lesson-pblock-configurations'}
 ] as const;
 
 // Chapter views show all associated models; a lesson view selects only its own model.
