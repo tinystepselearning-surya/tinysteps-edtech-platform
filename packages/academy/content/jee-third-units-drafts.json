@@ -1,0 +1,880 @@
+[
+  {
+    "id": "lesson-matrix-products",
+    "title": "Matrix operations and noncommutativity",
+    "conceptIds": [
+      "math-matrix-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A matrix is a rectangular array. An m by n matrix has m rows and n columns. Addition requires equal shapes; scalar multiplication acts on every entry. For A of shape m by n and B of shape n by p, AB has shape m by p and entry (i,j) is the dot product of row i of A with column j of B. The identity matrix has ones on its diagonal and zeros elsewhere. Matrix multiplication is associative and distributive, but generally not commutative. Transposition reverses the order of a product: (AB)ᵀ=BᵀAᵀ."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Let A=[[1,2],[0,3]] and B=[[2,0],[1,1]]. AB=[[4,2],[3,3]], whereas BA=[[2,4],[1,5]]. Calculate the top-left entry of AB as 1×2+2×1=4. Different orders give different results even though both products exist."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Let C=[[2,1,0],[1,0,3]] and D=[[1,2],[0,1],[2,0]]. Find CD and the shape of DC."
+        },
+        {
+          "kind": "worked-example",
+          "text": "CD=[[2,5],[7,2]]. DC has three rows and three columns. Both products exist but do not even have the same shape."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not multiply corresponding entries to calculate a matrix product. A zero product does not in general imply that one factor is the zero matrix."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain the compatibility rule and why (AB)ᵀ reverses factor order."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-determinant-properties",
+    "title": "Determinants, cofactors and geometry",
+    "conceptIds": [
+      "math-determinant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The determinant is a scalar defined for square matrices. For [[a,b],[c,d]], det=ad−bc. To expand a larger determinant along a row, multiply each entry by its signed minor, using signs alternating from positive at (1,1). Swapping two rows reverses the sign; scaling one row scales the determinant by that factor; adding a multiple of another row leaves it unchanged. Equal or dependent rows give zero. The absolute determinant of two planar vectors measures parallelogram area, and half that value gives triangle area."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For A=[[2,1,3],[0,1,4],[0,0,5]], expand along the first column: det A=2(1×5−4×0)=10. For triangle vertices (1,2), (4,2), (2,6), vectors from the first vertex are (3,0) and (1,4). Area=|3×4−0×1|/2=6 square units."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Evaluate det [[1,2,3],[2,4,6],[0,1,1]]. Find triangle area for vertices (0,0),(2,1),(1,3)."
+        },
+        {
+          "kind": "worked-example",
+          "text": "The second row is twice the first, so determinant is zero. Triangle area=|2×3−1×1|/2=2.5 square units."
+        },
+        {
+          "kind": "misconception",
+          "text": "Determinants are not additive in general. A negative determinant is an orientation sign, not a negative geometric area."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does multiplying every row of a three by three matrix by 2 multiply its determinant by 8?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-matrix-inverse-systems",
+    "title": "Inverse matrices and simultaneous equations",
+    "conceptIds": [
+      "math-linear-systems",
+      "math-determinant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a square matrix A with nonzero determinant, A⁻¹ exists and AA⁻¹=A⁻¹A=I. For A=[[a,b],[c,d]], its inverse is [[d,−b],[−c,a]] divided by ad−bc. The general inverse uses the transpose of the cofactor matrix (adjugate), divided by the determinant. In AX=B, a nonsingular A gives X=A⁻¹B. Cramer's rule uses determinants with one coefficient column replaced by B. If det A=0, use consistency or elimination: the system may have infinitely many solutions or none."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Solve 2x+y=7 and x−y=2. Coefficient determinant=2(−1)−1=−3. Replacing the first column gives determinant 7(−1)−2=−9, so x=3. Replacing the second gives 4−7=−3, so y=1. Substitute to verify both equations."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Solve x+2y=8 and 3x+y=9. Then classify x+2y=8 and 2x+4y=17."
+        },
+        {
+          "kind": "worked-example",
+          "text": "First determinant=1−6=−5. Elimination gives y=3 and x=2. Second system is inconsistent: doubling the first equation yields 16, not 17."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not divide by a zero determinant. A singular coefficient matrix does not always mean no solution."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a unique solution requires an invertible coefficient matrix for a square linear system."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-force-diagram-dynamics",
+    "title": "Free-body diagrams and Newton's laws",
+    "conceptIds": [
+      "physics-force-diagrams",
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Choose an inertial frame and isolate the body. Draw only external forces acting on it: weight, contact normal, tension and friction as appropriate. Newton's first law describes zero resultant force; the second gives net force equal to momentum change per unit time, or ma for constant mass. The third law pairs forces on different bodies. In a connected system, choose consistent acceleration directions and write separate equations if internal tension is required."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 3 kg block on a frictionless horizontal surface is pulled by a horizontal 12 N force. Vertical forces cancel; horizontal acceleration=12/3=4 m/s². Now connect a 2 kg block behind it by a light taut string on the same surface. Total acceleration=12/5=2.4 m/s²; tension on the 2 kg block=2×2.4=4.8 N."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Two blocks of masses 4 and 6 kg are connected on a smooth horizontal table. A 30 N horizontal force acts on the 6 kg block. Find acceleration and tension."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Total mass=10 kg, acceleration=3 m/s². Tension accelerates the 4 kg block, so T=12 N."
+        },
+        {
+          "kind": "misconception",
+          "text": "Action and reaction do not cancel on a single body. Normal force is not automatically mg; it depends on other vertical forces and acceleration."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Draw a separate force diagram for each block and explain why internal tension cancels for the combined system."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-friction-model",
+    "title": "Static and kinetic friction on surfaces",
+    "conceptIds": [
+      "physics-friction",
+      "physics-force-diagrams"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Static friction adjusts to oppose impending relative sliding up to μsN; it is not always at its maximum. Kinetic friction in the simple dry-friction model has magnitude μkN and opposes relative sliding. On a fixed incline at angle θ, resolve weight into mg sin θ along the plane and mg cos θ perpendicular to it. Determine whether static friction can maintain rest before assuming sliding. At limiting equilibrium on an incline with no other forces, tan θ=μs."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 5 kg block rests on a horizontal surface with μs=0.4, μk=0.3 and g=10 m/s². A 15 N horizontal force is balanced by static friction because the maximum is 20 N. If the force becomes 30 N, sliding begins; kinetic friction=15 N and acceleration=(30−15)/5=3 m/s²."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A 10 kg block rests on a level surface with μs=0.5 and μk=0.2. Find friction at applied force 35 N and acceleration at 70 N, taking g=10 m/s²."
+        },
+        {
+          "kind": "worked-example",
+          "text": "At 35 N, static friction is 35 N opposite the push; maximum is 50 N. At 70 N, kinetic friction is 20 N, net 50 N, acceleration 5 m/s²."
+        },
+        {
+          "kind": "misconception",
+          "text": "Friction opposes relative sliding or its tendency, not necessarily the body's velocity relative to the ground. Static friction can be zero."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why friction may accelerate an object in the direction of its motion on a moving belt."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-momentum-circular",
+    "title": "Impulse, momentum and circular dynamics",
+    "conceptIds": [
+      "physics-momentum-impulse",
+      "physics-centripetal-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Momentum p=mv is a vector. Impulse equals change in momentum and is the time integral of resultant force. Total momentum is conserved when external impulse on the system is negligible. Circular motion requires inward resultant force mv²/r; this is supplied by actual forces, not an extra interaction. On a level road, static friction may supply the radial force. For a frictionless banked road, the normal force components give tan θ=v²/(rg), assuming no vertical acceleration."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 2 kg object initially moving at +3 m/s receives an impulse of −10 N s. Initial momentum=6 kg m/s; final momentum=−4 kg m/s; velocity=−2 m/s. A 1000 kg car at 10 m/s on a level road of radius 50 m requires radial force 1000×100/50=2000 N. With g=10 m/s², the minimum friction coefficient is 0.2."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Two objects of mass 2 kg and 3 kg move along one line at +5 and −2 m/s and stick together with negligible external impulse. Find final velocity. On a frictionless banked road with radius 40 m and g=10 m/s², find tan θ at 10 m/s."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Momentum before=10−6=4 kg m/s; total mass 5 kg, final velocity +0.8 m/s. Banking relation gives tan θ=100/400=0.25."
+        },
+        {
+          "kind": "misconception",
+          "text": "Momentum conservation does not imply kinetic energy conservation in an inelastic collision. Centripetal force is the inward component of net force, not a separate force to add."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how to identify actual radial forces and why constant speed can still require nonzero resultant force."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-lewis-formal-charge",
+    "title": "Ionic and covalent bonding, Lewis structures and formal charge",
+    "conceptIds": [
+      "chem-lewis-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Ionic bonding models electrostatic attraction among ions; covalent bonding involves shared electron density. To construct a Lewis representation, count valence electrons including charge, connect atoms, complete terminal shells and distribute remaining electrons. Consider multiple bonds and formal charge. Formal charge equals valence electrons minus nonbonding electrons minus half the bonding electrons. Resonance forms represent alternative drawings of a delocalized structure; the molecule does not oscillate between drawings. The octet rule has exceptions."
+        },
+        {
+          "kind": "worked-example",
+          "text": "CO₂ has 16 valence electrons. O=C=O uses eight electrons in two double bonds and eight as lone pairs on oxygen. Each O has formal charge 6−4−2=0; C has 4−0−4=0. In NH₄⁺ the total valence count is 5+4−1=8; four single bonds give N formal charge +1."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Count valence electrons of NO₃⁻ and determine formal charges in one Lewis contributor with one N=O and two N−O bonds."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Total 5+18+1=24. Nitrogen has formal charge +1, double-bonded oxygen zero, each singly bonded oxygen −1. Total −1. Three equivalent contributors locate the double bond differently."
+        },
+        {
+          "kind": "misconception",
+          "text": "Formal charge is bookkeeping, not an experimentally measured partial charge. Resonance structures are not distinct molecules."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why the formal charges must sum to the species' overall charge."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-vsepr-polarity",
+    "title": "VSEPR, molecular shape and polarity",
+    "conceptIds": [
+      "chem-molecular-shape",
+      "chem-lewis-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Count electron domains around a central atom; a single, double or triple bond counts as one domain, and each lone pair counts as one. In the simple VSEPR model, domains arrange to minimize repulsions. Two domains give linear, three trigonal planar, four tetrahedral electron-domain geometry. Molecular shape describes atom positions only. Lone pairs can compress bond angles. Molecular polarity depends on the vector sum of bond dipoles, not just whether individual bonds are polar."
+        },
+        {
+          "kind": "worked-example",
+          "text": "CO₂ has two domains and is linear; equal opposing bond dipoles cancel. NH₃ has four domains, three bonding and one lone pair, so its molecular shape is trigonal pyramidal and it is polar. H₂O has four domains, two bonding and two lone pairs, so it is bent and polar."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Predict electron-domain and molecular geometry of BF₃ and CH₄. Explain whether their bond dipoles cancel in their ideal symmetric structures."
+        },
+        {
+          "kind": "worked-example",
+          "text": "BF₃ has three domains and trigonal planar shape; CH₄ has four domains and tetrahedral shape. Symmetrically arranged equal bond dipoles cancel in each ideal molecule."
+        },
+        {
+          "kind": "misconception",
+          "text": "Electron-domain geometry and molecular geometry are not identical when central lone pairs are present. VSEPR predicts approximate geometry, not exact experimental angles."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Compare the shapes of CH₄, NH₃ and H₂O and explain the role of lone pairs."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-orbital-interactions",
+    "title": "Orbital bonding, bond order and intermolecular forces",
+    "conceptIds": [
+      "chem-bond-orbitals",
+      "chem-intermolecular-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Valence-bond theory describes bonding through orbital overlap. A sigma bond has overlap along the internuclear axis; a pi bond has sideways overlap. The hybrid-orbital model uses sp, sp² and sp³ descriptions for common two-, three- and four-domain arrangements. Molecular-orbital theory combines atomic orbitals across the molecule; bond order=(bonding electron count−antibonding electron count)/2. Intermolecular forces include dispersion, dipole interactions and hydrogen bonding, typically strong when hydrogen is bound to N, O or F and interacts with an appropriate acceptor."
+        },
+        {
+          "kind": "worked-example",
+          "text": "In ethene, each carbon is described as sp² hybridized; the C=C bond contains one sigma and one pi bond. In O₂, molecular-orbital occupancy gives bond order 2 and two unpaired electrons, explaining paramagnetism. Water molecules attract through hydrogen bonds, helping explain their relatively high boiling point compared with similar small hydrides."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Calculate bond order if a diatomic species has 8 bonding and 5 antibonding electrons. Identify sigma and pi counts in a carbon-carbon triple bond."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Bond order=(8−5)/2=1.5. A triple bond has one sigma and two pi bonds."
+        },
+        {
+          "kind": "misconception",
+          "text": "Hydrogen bonds between molecules are not the same as the covalent O−H bonds within water. Bond order is model-dependent and does not by itself establish molecular geometry."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why the molecular-orbital model provides information about oxygen's magnetic behaviour that a simple Lewis drawing does not."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-matrix-entry",
+    "title": "Matrix product entry",
+    "conceptIds": [
+      "math-matrix-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For A=[[2,−1],[3,4]] and B=[[1,5],[2,−2]], find entry (2,2) of AB.",
+      "solution": "Row 2 dot column 2=3×5+4×(−2)=7.",
+      "answer": {
+        "type": "numeric",
+        "value": "7"
+      }
+    }
+  },
+  {
+    "id": "question-matrix-shape",
+    "title": "Matrix dimensions",
+    "conceptIds": [
+      "math-matrix-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A has shape 2 by 3 and B has shape 3 by 4. What is the shape of AB?",
+      "solution": "Inner dimensions match; outer dimensions give 2 by 4.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "3 by 3",
+            "rationale": "These are inner dimensions, not product shape."
+          },
+          {
+            "id": "choice-b",
+            "text": "2 by 4",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "4 by 2",
+            "rationale": "Reverses outer dimensions."
+          },
+          {
+            "id": "choice-d",
+            "text": "2 by 3",
+            "rationale": "This is A's shape."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-det-triangular",
+    "title": "Triangular determinant",
+    "conceptIds": [
+      "math-determinant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find det [[3,2,1],[0,−2,4],[0,0,5]].",
+      "solution": "For a triangular matrix, multiply diagonal entries: 3×(−2)×5=−30.",
+      "answer": {
+        "type": "numeric",
+        "value": "-30"
+      }
+    }
+  },
+  {
+    "id": "question-det-triangle",
+    "title": "Area using a determinant",
+    "conceptIds": [
+      "math-determinant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find area of a triangle with vertices (1,1),(5,2),(2,4).",
+      "solution": "Vectors (4,1),(1,3); determinant 12−1=11. Area=5.5.",
+      "answer": {
+        "type": "numeric",
+        "value": "5.5"
+      }
+    }
+  },
+  {
+    "id": "question-linear-x",
+    "title": "Solution of simultaneous equations",
+    "conceptIds": [
+      "math-linear-systems"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Given 3x+2y=16 and x−y=2, find x.",
+      "solution": "y=x−2; 3x+2x−4=16, so x=4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "question-singular-consistency",
+    "title": "Consistency of dependent equations",
+    "conceptIds": [
+      "math-linear-systems"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Classify x+2y=5 and 2x+4y=10.",
+      "solution": "Second equation is exactly twice the first; infinitely many solutions on the same line.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Unique solution",
+            "rationale": "Coefficient determinant is zero."
+          },
+          {
+            "id": "choice-b",
+            "text": "No solution",
+            "rationale": "Right-hand sides agree under scaling."
+          },
+          {
+            "id": "choice-c",
+            "text": "Infinitely many solutions",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "Exactly two solutions",
+            "rationale": "A consistent single linear constraint has infinitely many."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-connected-acceleration",
+    "title": "Acceleration of connected bodies",
+    "conceptIds": [
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A horizontal 24 N force pulls 2 kg and 4 kg blocks joined by a light string on a smooth table. Find acceleration in m/s².",
+      "solution": "Net external force 24 N; total mass 6 kg, acceleration 4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "question-connected-tension",
+    "title": "Tension of a connected system",
+    "conceptIds": [
+      "physics-force-diagrams",
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "On a frictionless table, a 20 N force pulls a 3 kg block connected to a 2 kg trailing block. Find string tension in N.",
+      "solution": "Acceleration 20/5=4; trailing block tension=2×4=8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "question-static-friction",
+    "title": "Actual static friction",
+    "conceptIds": [
+      "physics-friction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A stationary 8 kg block on a horizontal surface has μs=0.5. A horizontal 25 N force is applied. Take g=10 m/s². Find friction magnitude in N.",
+      "solution": "Maximum static friction=40 N; actual friction balances 25 N.",
+      "answer": {
+        "type": "numeric",
+        "value": "25"
+      }
+    }
+  },
+  {
+    "id": "question-kinetic-acceleration",
+    "title": "Acceleration with kinetic friction",
+    "conceptIds": [
+      "physics-friction",
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A sliding 5 kg block moves horizontally in the direction of a 35 N force. μk=0.3, g=10 m/s². Find acceleration in m/s².",
+      "solution": "Friction=15 N opposite motion; net=20 N, acceleration 4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "question-collision-velocity",
+    "title": "Perfectly inelastic collision",
+    "conceptIds": [
+      "physics-momentum-impulse"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A 3 kg body moving at 6 m/s hits a stationary 1 kg body and sticks. Neglect external impulse. Find common speed in m/s.",
+      "solution": "Momentum=18 kg m/s; combined mass 4 kg; speed 4.5.",
+      "answer": {
+        "type": "numeric",
+        "value": "4.5"
+      }
+    }
+  },
+  {
+    "id": "question-bank-angle",
+    "title": "Frictionless banking",
+    "conceptIds": [
+      "physics-centripetal-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A frictionless banked curve has radius 50 m. A car travels at 10 m/s; g=10 m/s². Find tan θ for equilibrium in the vertical direction.",
+      "solution": "tan θ=v²/(rg)=100/500=0.2.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.2"
+      }
+    }
+  },
+  {
+    "id": "question-carbonate-electrons",
+    "title": "Valence electron counting",
+    "conceptIds": [
+      "chem-lewis-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many total valence electrons are in CO₃²⁻?",
+      "solution": "C contributes 4, oxygen 18, charge adds 2: 24.",
+      "answer": {
+        "type": "numeric",
+        "value": "24"
+      }
+    }
+  },
+  {
+    "id": "question-ammonia-shape",
+    "title": "Ammonia molecular geometry",
+    "conceptIds": [
+      "chem-molecular-shape"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "What is the molecular geometry of NH₃ in VSEPR?",
+      "solution": "Four electron domains, three bonding and one lone pair, give trigonal pyramidal molecular shape.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Trigonal planar",
+            "rationale": "Ignores the lone pair."
+          },
+          {
+            "id": "choice-b",
+            "text": "Tetrahedral",
+            "rationale": "Electron-domain geometry, not atom-only geometry."
+          },
+          {
+            "id": "choice-c",
+            "text": "Trigonal pyramidal",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "Linear",
+            "rationale": "Three bonds are not collinear."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-carbon-dioxide-polarity",
+    "title": "Bond dipoles and symmetry",
+    "conceptIds": [
+      "chem-molecular-shape"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Why is ideal linear CO₂ nonpolar?",
+      "solution": "Equal opposing C=O bond dipoles cancel.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "C=O bonds are nonpolar",
+            "rationale": "Individual bonds are polar."
+          },
+          {
+            "id": "choice-b",
+            "text": "Bond dipoles cancel by symmetry",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Oxygen has no lone pairs",
+            "rationale": "Each terminal oxygen has lone pairs."
+          },
+          {
+            "id": "choice-d",
+            "text": "Carbon has an ionic bond",
+            "rationale": "CO₂ is covalent."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-bond-order-count",
+    "title": "Molecular orbital bond order",
+    "conceptIds": [
+      "chem-bond-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A diatomic species has 10 bonding and 6 antibonding electrons. Find bond order.",
+      "solution": "(10−6)/2=2.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "question-oxygen-magnetism",
+    "title": "Oxygen magnetic behaviour",
+    "conceptIds": [
+      "chem-bond-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Which observation is explained by molecular-orbital theory for ground-state O₂?",
+      "solution": "Two unpaired electrons in antibonding pi orbitals produce paramagnetism.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "All electrons are paired",
+            "rationale": "Inconsistent with ground-state paramagnetism."
+          },
+          {
+            "id": "choice-b",
+            "text": "Two unpaired electrons",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Bond order zero",
+            "rationale": "O₂ has bond order 2."
+          },
+          {
+            "id": "choice-d",
+            "text": "No antibonding occupancy",
+            "rationale": "Antibonding orbitals are occupied."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-hydrogen-bond-water",
+    "title": "Intermolecular hydrogen bonding",
+    "conceptIds": [
+      "chem-intermolecular-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which interaction helps explain why water has a higher boiling point than hydrogen sulfide?",
+      "solution": "Strong intermolecular hydrogen bonding in water increases energy required to separate molecules.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Metallic bonding",
+            "rationale": "Neither liquid is metallic."
+          },
+          {
+            "id": "choice-b",
+            "text": "Identical dispersion only",
+            "rationale": "Hydrogen bonding distinguishes water."
+          },
+          {
+            "id": "choice-c",
+            "text": "Hydrogen bonding between water molecules",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "Breaking O−H covalent bonds during boiling",
+            "rationale": "Boiling does not normally break covalent bonds."
+          }
+        ]
+      }
+    }
+  }
+]

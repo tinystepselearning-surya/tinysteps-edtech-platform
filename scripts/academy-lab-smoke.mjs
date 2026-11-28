@@ -33,7 +33,7 @@ try{
  await site.getByRole('button',{name:'JEE preparation',exact:true}).click();
  await site.getByRole('button',{name:'Explore draft study materials',exact:true}).click();
  const directory=page.getByRole('region',{name:'Study material directory'});
- assert.match(await directory.innerText(),/6 matching chapters/);
+ assert.match(await directory.innerText(),/9 matching chapters/);
  await directory.getByLabel('Search chapters or concepts').fill('projectile');
  assert.match(await directory.innerText(),/1 matching chapters/);
  await directory.getByRole('button',{name:'Projectile motion and component reasoning',exact:true}).click();

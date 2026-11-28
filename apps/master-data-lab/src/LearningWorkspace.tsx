@@ -1,10 +1,8 @@
+import {allDrafts,initialDrafts,openingDrafts,secondDrafts,thirdDrafts} from './draft-inventory';
 import {useState} from 'react';
-import samples from '../../../packages/academy/content/sample-drafts.json';
-import secondUnits from '../../../packages/academy/content/jee-second-units-drafts.json';
-import openingUnits from '../../../packages/academy/content/jee-opening-units-drafts.json';
 import historical from '../../../packages/academy/knowledge/jee-main-2026-reference.json';
 import type {DraftInput,Lesson} from '../../../packages/academy/content/library';
-const lessons=([...samples,...openingUnits,...secondUnits] as DraftInput[]).filter((x):x is DraftInput&{body:Lesson}=>x.body.kind==='lesson');
+const lessons=(allDrafts as DraftInput[]).filter((x):x is DraftInput&{body:Lesson}=>x.body.kind==='lesson');
 const subjectOf=(l:DraftInput)=>historical.concepts.find(c=>c.id===l.conceptIds[0])?.subject;
 const subjects=['mathematics','physics','chemistry'] as const;
 const headings={'explanation':'Understand the concept','worked-example':'Study a worked example','independent-practice':'Try independently','retrieval':'Recall and explain','misconception':'Check your reasoning'};
