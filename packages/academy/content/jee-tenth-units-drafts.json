@@ -98,7 +98,7 @@
       "blocks": [
         {
           "kind": "explanation",
-          "text": "For a>0, y²=4ax describes a right-opening parabola with focus (a,0) and directrix x=−a. An ellipse x²/a²+y²/b²=1 with a>b>0 has foci (±c,0), c²=a²−b². A hyperbola x²/a²−y²/b²=1 has foci (±c,0), c²=a²+b², and asymptotes y=±(b/a)x. Translate coordinates to analyse shifted forms. These are selected axis-aligned models, not an exhaustive conic treatment."
+          "text": "For positive a, y²=4ax describes a right-opening parabola with focus (a,0) and directrix x=−a. An ellipse x²/a²+y²/b²=1 with a greater than b and b positive has foci (±c,0), c²=a²−b². A hyperbola x²/a²−y²/b²=1 has foci (±c,0), c²=a²+b², and asymptotes y=±(b/a)x. Translate coordinates to analyse shifted forms. These are selected axis-aligned models, not an exhaustive conic treatment."
         },
         {
           "kind": "worked-example",
