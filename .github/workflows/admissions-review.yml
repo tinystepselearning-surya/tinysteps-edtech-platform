@@ -21,6 +21,9 @@ on:
       - 'scripts/admissions-search-candidate.mjs'
       - 'scripts/verify-admissions-search-candidate.mjs'
       - 'scripts/verify-admissions-browser.mjs'
+      - 'scripts/build-admissions-public.mjs'
+      - 'scripts/verify-admissions-public.mjs'
+      - 'firebase.admissions-public.json'
       - 'scripts/verify-admissions-academic-guidance.mjs'
       - 'docs/architecture/EDX_ADMISSIONS_W03_CONTENT_PACKET.json'
       - 'scripts/verify-admissions-local-research.mjs'
@@ -39,7 +42,7 @@ permissions:
   contents: read
 jobs:
   review:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,6 +82,8 @@ jobs:
       - run: node scripts/verify-admissions-campus-experience.mjs
       - run: node scripts/verify-admissions-academic-guidance.mjs
       - run: node scripts/verify-admissions-search-candidate.mjs
+      - run: node scripts/build-admissions-public.mjs
+      - run: node scripts/verify-admissions-public.mjs
       - name: Install isolated browser tooling
         run: |
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
@@ -88,4 +93,6 @@ jobs:
         if: always()
         with:
           name: admissions-internal-seo-plan
-          path: release-evidence/admissions-review/
+          path: |
+            release-evidence/admissions-review/
+            release-evidence/admissions-public/release-plan.json
