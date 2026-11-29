@@ -14,9 +14,10 @@ function records(read){
  assert.ok(files.length&&new Set(files).size===files.length);
  return files.flatMap(f=>JSON.parse(read(base+f))).filter(r=>r?.body?.kind==='question');
 }
-export async function reconcileNeetCohort({worktree,readHistorical,neetSha}){
+export async function reconcileNeetCohort({worktree,readHistorical,readProgramme,neetSha}){
  assert.equal(neetSha,sha,'Historical cohort must be explicitly refreshed when NEET input changes');
  const old=records(readHistorical),current=records(p=>readFileSync(join(worktree,p),'utf8'));
+ if(readProgramme)assert.deepEqual(records(readProgramme),old,'Latest NEET branch changed historical shared source; reconcile explicitly');
  const {auditSharedCandidates}=await import(pathToFileURL(join(worktree,folder+'shared-candidate-audit.mjs')).href);
  const prior=auditSharedCandidates(old),latest=auditSharedCandidates(current);
  const ids=new Set(prior.candidates.map(r=>r.id)),currentIds=new Map(latest.candidates.map(r=>[r.id,r]));
@@ -50,7 +51,8 @@ export function integratedSharedCohortReport(){return structuredClone(snapshot.r
  const patches=[
  ['mock-readiness.mjs','export function mockReadinessAudit(sharedRecords,additionalBatches=[]){','sharedRecords'],
  ['academic-review-19-8.mjs','export function academicReviewBank(shared){','shared'],
- ['final-target-19-7c.mjs','export function finalLexicalReview(sharedRecords,threshold=.72){','sharedRecords']
+ ['final-target-19-7c.mjs','export function finalLexicalReview(sharedRecords,threshold=.72){','sharedRecords'],
+ ...(readProgramme?[['shared-review-19-8f.mjs','export function sharedBankReview(shared){','shared']]:[])
  ];
  for(const [name,anchor,arg] of patches){
   const path=folder+name,s=readFileSync(join(worktree,path),'utf8');assert.ok(s.includes(anchor)&&s.indexOf(anchor)===s.lastIndexOf(anchor),path);
