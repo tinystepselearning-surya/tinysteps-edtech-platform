@@ -45,15 +45,15 @@
     "conceptId": "ap26-physics-kinematics-topic-1",
     "subject": "physics",
     "difficulty": "application",
-    "stem": "A runner completes a circular lap of circumference 400 m in 80 s. Find average velocity over the lap.",
+    "stem": "A particle moves along a straight track from x=2 m to x=18 m, then returns to x=6 m. The total time is 7 s. Find its average velocity.",
     "options": [
-      "80 m/s",
-      "400 m/s",
-      "0 m/s",
-      "5 m/s"
+      "4 m/s",
+      "−4/7 m/s",
+      "4/7 m/s",
+      "2 m/s"
     ],
     "answer": 2,
-    "solution": "The displacement is zero because the runner returns to the start.",
+    "solution": "Net displacement is 6−2=4 m. Average velocity is displacement divided by elapsed time, 4/7 m/s in the positive x-direction.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
