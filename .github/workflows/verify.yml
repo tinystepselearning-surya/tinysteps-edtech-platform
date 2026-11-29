@@ -98,3 +98,24 @@ jobs:
           name: edx-browser-evidence
           path: release-evidence/browser/
           if-no-files-found: ignore
+
+      - name: Build public Academy candidate (no deployment)
+        run: npm run build:academy-public
+      - name: Verify public-only Academy hosting
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
+          node scripts/prepare-academy-public-emulator.mjs
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-public --config .edx-emulator-academy-public.json "node scripts/academy-public-smoke.mjs"
+      - name: Capture public release evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edx-academy-public-candidate
+          path: |
+            release-evidence/academy-public-build.json
+            release-evidence/academy-public-hosting.json
+          if-no-files-found: ignore
