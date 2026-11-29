@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "status": "BLOCKED",
+  "productionAuthorized": false,
+  "target": {
+    "projectId": "tiny-steps-admissions",
+    "projectNumber": "528333125571",
+    "databaseId": "(default)",
+    "region": "asia-south1",
+    "hosting": "admissions.tinystepslearning.com"
+  },
+  "source": {
+    "candidate": "83f23fe0d1ce956c8393d99ccccfaca0c4719f6a",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "bootstrapException": "ADMISSIONS-OWNER-BOOTSTRAP-ONLY-2026-11-29",
+    "ci": {
+      "emulator": 46235438751,
+      "platform": 46235438758,
+      "browserArtifact": 15299777048
+    }
+  },
+  "ownerSession": {
+    "capability": "owner-session",
+    "staffManagementEnabled": false
+  },
+  "releaseStages": [
+    "offline-review",
+    "approved-nonproduction-integration",
+    "owner-only-production-pilot",
+    "delegated-staff-rollout"
+  ],
+  "domains": [
+    {
+      "purpose": "Staff identity and organisation membership",
+      "records": [
+        "PER",
+        "AUT",
+        "MEM",
+        "TMB"
+      ],
+      "gaps": [
+        "staff lifecycle revision",
+        "provider identity uniqueness and recovery"
+      ]
+    },
+    {
+      "purpose": "Business responsibility and scope",
+      "records": [
+        "ROL",
+        "CAM",
+        "TEN",
+        "ORG"
+      ],
+      "gaps": [
+        "admissions-specific role and funnel vocabulary",
+        "campus scope and effective history"
+      ]
+    },
+    {
+      "purpose": "Delegated administration",
+      "records": [
+        "PER",
+        "AUT",
+        "MEM",
+        "TMB",
+        "AUD"
+      ],
+      "gaps": [
+        "separate staff administration grant contract"
+      ]
+    },
+    {
+      "purpose": "Invitation and delivery",
+      "records": [
+        "NIN",
+        "NTF",
+        "NDA"
+      ],
+      "gaps": [
+        "invitation challenge and revocation",
+        "recipient proof and retention"
+      ]
+    },
+    {
+      "purpose": "Provider recovery and command receipts",
+      "records": [
+        "OUT",
+        "IJR",
+        "AUD"
+      ],
+      "gaps": [
+        "durable coordination and fencing",
+        "idempotency receipt contract",
+        "reconciliation and recovery authority"
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "central-registry",
+      "owner": "identity/platform/communication owners",
+      "requiredEvidence": "Approved schema crosswalk, field semantics and storage bindings",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "partner-delegation",
+      "owner": "institution and identity owners",
+      "requiredEvidence": "Explicit institution/campus delegation and tenant isolation",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "production-authority",
+      "owner": "platform owner and security reviewer",
+      "requiredEvidence": "Separate staff-write authority, never owner-session alone",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "least-privilege-iam",
+      "owner": "cloud operator and security reviewer",
+      "requiredEvidence": "Dedicated runtime identity, reviewed effective permissions, no broad owner credential",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "real-invitation",
+      "owner": "identity and communication owners",
+      "requiredEvidence": "Approved transport, real inbox verification, rate limiting, revocation and retention",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "durable-recovery",
+      "owner": "platform and identity owners",
+      "requiredEvidence": "Distributed concurrency, idempotent provider operations, stale lease fencing and recovery evidence",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "dependency-security",
+      "owner": "engineering reviewer",
+      "requiredEvidence": "Exact locked runtime dependencies, fresh advisory results and residual risk disposition",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "cost-and-indexes",
+      "owner": "cloud operator",
+      "requiredEvidence": "Measured reads/writes including retries, indexes, budgets and instance limits",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "privacy-retention",
+      "owner": "privacy reviewer",
+      "requiredEvidence": "Data minimisation, retention, redaction and deletion policy",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "release-parity",
+      "owner": "independent reviewer",
+      "requiredEvidence": "Exact-head integration, security, browser and staging parity evidence for future production implementation",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "rollback-recovery",
+      "owner": "platform operator",
+      "requiredEvidence": "Tested disable/rollback, reconciliation, backup and recovery procedure",
+      "status": "held",
+      "evidenceRef": null
+    },
+    {
+      "id": "explicit-release-approval",
+      "owner": "platform owner",
+      "requiredEvidence": "Approval of exact candidate and restricted pilot scope",
+      "status": "held",
+      "evidenceRef": null
+    }
+  ],
+  "physicalBindingsApproved": false,
+  "newRegistryIdsAllocated": false,
+  "productionWriteEndpoint": null,
+  "automaticPromotion": false
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "status": "APPROVED_BOOTSTRAP_ONLY",
+  "productionAuthorized": true,
+  "target": {
+    "projectId": "tiny-steps-admissions",
+    "projectNumber": "528333125571",
+    "databaseId": "(default)"
+  },
+  "scope": "Tiny Steps Admissions operating tenant / Tiny Steps company; staff-administration only",
+  "approval": {
+    "ownerScope": true,
+    "registryStorageBinding": false,
+    "iamAndExclusiveWriter": false,
+    "releaseApproval": true
+  },
+  "priorEvidence": {
+    "commit": "2751bc7c22eb0c7d6da03c08953d304bf354db65",
+    "allThreeCI": "passed",
+    "rootCollectionCount": 0,
+    "inventoryComplete": true,
+    "ownerVerified": true,
+    "rulesMatch": true,
+    "billingEnabled": true,
+    "source": "owner terminal report and exact-head GitHub CI",
+    "operatorCommit": "018e036bda5b8e968500ea2d0728905c7a189aa6",
+    "operatorAllThreeCI": "passed",
+    "previewCommit": "b1279a0fae49862be4ffc282d7148747f1fa4c99",
+    "previewAllThreeCI": "passed",
+    "preview": {
+      "state": "preview",
+      "writeCount": 0,
+      "proposedWriteCount": 9,
+      "firstInstallEmpty": true,
+      "missingPermissions": [],
+      "ownerAuthorityObserved": false,
+      "productionAuthorized": false
+    }
+  },
+  "note": "Narrow one-time owner bootstrap approved under documented owner exception. Current preflight, create-only atomic commit, local no-competing-writes confirmation and exact-head verification remain mandatory. Not a Functions, Hosting or business CRUD release.",
+  "businessApproval": {
+    "date": "2026-11-29",
+    "ownerScopeAndProposedBindingsApproved": true,
+    "initialOwnerProvisioningApproved": true,
+    "source": "explicit owner approval in project conversation",
+    "technicalReleaseStillHeld": false
+  },
+  "iamReview": {
+    "date": "2026-11-29",
+    "source": "owner-provided gcloud project IAM, ancestor and service-account listings; owner-provided user-managed key list returned zero",
+    "projectOnlyHierarchy": true,
+    "humanOwnerCount": 1,
+    "humanOwnerMatchesVerifiedAccount": true,
+    "projectBindings": 7,
+    "projectServiceAccountsListed": 1,
+    "projectServiceAccountEnabled": true,
+    "roles": [
+      "roles/firebase.managementServiceAgent",
+      "roles/firebase.sdkAdminServiceAgent",
+      "roles/firebaseauth.admin",
+      "roles/firebaserules.system",
+      "roles/firestore.serviceAgent",
+      "roles/iam.serviceAccountTokenCreator",
+      "roles/owner"
+    ],
+    "unexpectedHumanOrGroupBindingsObserved": false,
+    "serviceAccountCanWrite": true,
+    "serviceAccountKeyUsageNotVerified": false,
+    "exclusiveWriterNotEstablished": true,
+    "assessment": "No unexpected project-level grants observed; preserve managed roles. Existing SDK privileges are broad and not approved as the future Functions runtime identity. Zero user-managed keys reported; managed credential use still not proven absent.",
+    "userManagedSdkKeyCount": 0,
+    "operationalCondition": "Operator must ensure no competing database writes during bootstrap. IAM review and zero user-managed keys support narrow risk acceptance, not proof of exclusive credentials."
+  },
+  "registryReview": {
+    "manifest": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
+    "recordCount": 129,
+    "allFiveShardPinsMatched": true,
+    "uniqueExistingCandidateMatches": 8,
+    "unallocatedExtension": "admissionsAdministrationGrants",
+    "independentAcceptance": false
+  },
+  "localBootstrapException": {
+    "id": "ADMISSIONS-OWNER-BOOTSTRAP-ONLY-2026-11-29",
+    "ownerApproved": true,
+    "date": "2026-11-29",
+    "scope": "nine initial owner records, tiny-steps-admissions/(default), no shared registry allocation, no other data or applications",
+    "independentReviewWaived": true,
+    "source": "explicit owner confirmation in project conversation"
+  }
+}

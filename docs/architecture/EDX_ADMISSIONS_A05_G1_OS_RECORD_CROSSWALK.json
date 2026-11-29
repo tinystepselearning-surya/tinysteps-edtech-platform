@@ -1,0 +1,4459 @@
+{
+  "status": "source-derived reference only; no allocation, runtime dependency or approved storage binding",
+  "source": {
+    "repository": "tinystepselearning-surya/tinysteps-react-v1",
+    "commit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "manifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
+    "registryVersion": "0.6-draft",
+    "shards": [
+      {
+        "path": "domains/identity-institutional.json",
+        "blobSha": "f4f0efc8e54b749148f5b54e1b1d37ee807e5ee1"
+      },
+      {
+        "path": "domains/academic-delivery.json",
+        "blobSha": "3d661e8dd3bc09feed5b666a7ebf7fc0648f8601"
+      },
+      {
+        "path": "domains/learning-resources.json",
+        "blobSha": "c20fbafee877e47fea59a25f2033e19d9213900a"
+      },
+      {
+        "path": "domains/commerce-operations.json",
+        "blobSha": "d5a8f9bf9dae3c3f875a243522bb3c782784be32"
+      },
+      {
+        "path": "domains/platform.json",
+        "blobSha": "1f116526d1bbd9017dbcd26aaed0277766e5079d"
+      }
+    ]
+  },
+  "counts": {
+    "records": 45,
+    "items": 316
+  },
+  "records": [
+    {
+      "code": "TEN",
+      "name": "Tenant",
+      "ownerDomain": "identity",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "tenants",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "TEN-1001",
+          "semanticName": "tenantId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "TEN-1002",
+          "semanticName": "name",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "TEN-1003",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "tenantStatus",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "ORG",
+      "name": "Organisation",
+      "ownerDomain": "identity",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "organisations",
+        "sourceEvidence": "source-contract",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "ORG-1001",
+          "semanticName": "organisationId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ORG-1002",
+          "semanticName": "type",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "organisationType",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ORG-1003",
+          "semanticName": "name",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ORG-1004",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "organisationStatus",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ORG-1005",
+          "semanticName": "countryCode",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ORG-1006",
+          "semanticName": "legacySchoolCode",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ORG-1007",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "CAM",
+      "name": "Campus",
+      "ownerDomain": "school-partnerships",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "campuses",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "CAM-1001",
+          "semanticName": "campusId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAM-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAM-1003",
+          "semanticName": "organisationId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "ORG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAM-1004",
+          "semanticName": "name",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAM-1005",
+          "semanticName": "timeZone",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAM-1006",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "activeInactive",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "BPT",
+      "name": "SchoolPartnership",
+      "ownerDomain": "school-partnerships",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "schoolPartnerships",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "BPT-1001",
+          "semanticName": "schoolPartnershipId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BPT-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BPT-1003",
+          "semanticName": "customerOrganisationId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "ORG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BPT-1004",
+          "semanticName": "providerOrganisationId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "ORG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BPT-1005",
+          "semanticName": "effectiveStartAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BPT-1006",
+          "semanticName": "effectiveEndAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BPT-1007",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "PER",
+      "name": "Person",
+      "ownerDomain": "identity",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "people",
+        "sourceEvidence": "source-contract",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "PER-1001",
+          "semanticName": "personId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "PER-1002",
+          "semanticName": "kind",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "personKind",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "PER-1003",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "personStatus",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "PER-1004",
+          "semanticName": "dateOfBirth",
+          "dataType": "date-only",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PER-1005",
+          "semanticName": "displayName",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "PER-1006",
+          "semanticName": "countryCode",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        }
+      ]
+    },
+    {
+      "code": "AUT",
+      "name": "AuthIdentity",
+      "ownerDomain": "identity",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "authIdentities",
+        "sourceEvidence": "source-contract",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "AUT-1001",
+          "semanticName": "authIdentityId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "AUT-1002",
+          "semanticName": "personId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "AUT-1003",
+          "semanticName": "provider",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "authProvider",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "AUT-1004",
+          "semanticName": "providerSubject",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "AUT-1005",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "authStatus",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        }
+      ]
+    },
+    {
+      "code": "ROL",
+      "name": "RoleAssignment",
+      "ownerDomain": "identity",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "roleAssignments",
+        "sourceEvidence": "source-contract",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "ROL-1001",
+          "semanticName": "roleAssignmentId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ROL-1002",
+          "semanticName": "personId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ROL-1003",
+          "semanticName": "role",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "canonicalRole",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ROL-1004",
+          "semanticName": "scopeType",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "roleScope",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ROL-1005",
+          "semanticName": "scopeId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "polymorphic:ORG|HOU|null",
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "ROL-1006",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "activeInactive",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        }
+      ]
+    },
+    {
+      "code": "MEM",
+      "name": "OrganisationMembership",
+      "ownerDomain": "identity",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "organisationMemberships",
+        "sourceEvidence": "source-contract",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "MEM-1001",
+          "semanticName": "organisationMembershipId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "MEM-1002",
+          "semanticName": "organisationId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "ORG",
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "MEM-1003",
+          "semanticName": "personId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "MEM-1004",
+          "semanticName": "role",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "membershipRole",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "MEM-1005",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "activeInactive",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "MEM-1006",
+          "semanticName": "isPrimary",
+          "dataType": "boolean",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "MEM-1007",
+          "semanticName": "effectiveStartAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "MEM-1008",
+          "semanticName": "effectiveEndAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "TMB",
+      "name": "TenantMembership",
+      "ownerDomain": "identity",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "tenantMemberships",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "TMB-1001",
+          "semanticName": "tenantMembershipId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "TMB-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "TMB-1003",
+          "semanticName": "personId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "TMB-1004",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "activeInactive",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "TMB-1005",
+          "semanticName": "effectiveStartAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "TMB-1006",
+          "semanticName": "effectiveEndAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "CNT",
+      "name": "PersonContact",
+      "ownerDomain": "identity",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "personContacts",
+        "sourceEvidence": "historical-profile-migration-contract",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "CNT-1001",
+          "semanticName": "personContactId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        },
+        {
+          "itemId": "CNT-1002",
+          "semanticName": "personId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        },
+        {
+          "itemId": "CNT-1003",
+          "semanticName": "email",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        },
+        {
+          "itemId": "CNT-1004",
+          "semanticName": "phone",
+          "dataType": "legacy-value-unvalidated",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        },
+        {
+          "itemId": "CNT-1005",
+          "semanticName": "phoneCountryCode",
+          "dataType": "legacy-value-unvalidated",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        },
+        {
+          "itemId": "CNT-1006",
+          "semanticName": "phoneLocal",
+          "dataType": "legacy-value-unvalidated",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        },
+        {
+          "itemId": "CNT-1007",
+          "semanticName": "whatsappE164",
+          "dataType": "legacy-value-unvalidated",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        },
+        {
+          "itemId": "CNT-1008",
+          "semanticName": "timezone",
+          "dataType": "legacy-value-unvalidated",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        },
+        {
+          "itemId": "CNT-1009",
+          "semanticName": "countryCodeSource",
+          "dataType": "legacy-value-unvalidated",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        },
+        {
+          "itemId": "CNT-1010",
+          "semanticName": "countryCodeUpdatedAt",
+          "dataType": "legacy-value-unvalidated",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "historical-planner-field",
+          "requirednessBasis": "historical-planner-output-not-live-schema"
+        }
+      ]
+    },
+    {
+      "code": "LED",
+      "name": "Lead",
+      "ownerDomain": "growth-crm",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "leads",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "LED-1001",
+          "semanticName": "leadId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "LED-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "LED-1003",
+          "semanticName": "firstInquiryAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "LED-1004",
+          "semanticName": "lastInquiryAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "LED-1005",
+          "semanticName": "interestTrack",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "LED-1006",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "INQ",
+      "name": "Inquiry",
+      "ownerDomain": "growth-crm",
+      "recordClass": "evidence-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "leads/{leadId}/inquiries",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "INQ-1001",
+          "semanticName": "inquiryId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "INQ-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "INQ-1003",
+          "semanticName": "leadId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "LED",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "INQ-1004",
+          "semanticName": "receivedAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "INQ-1005",
+          "semanticName": "campaignId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "CMP",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "INQ-1006",
+          "semanticName": "source",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "CMP",
+      "name": "Campaign",
+      "ownerDomain": "growth-crm",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "campaigns",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "CMP-1001",
+          "semanticName": "campaignId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CMP-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CMP-1003",
+          "semanticName": "name",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CMP-1004",
+          "semanticName": "channel",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CMP-1005",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "ADC",
+      "name": "AdmissionCase",
+      "ownerDomain": "admissions",
+      "recordClass": "workflow-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "admissionCases",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "ADC-1001",
+          "semanticName": "admissionCaseId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ADC-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ADC-1003",
+          "semanticName": "leadId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "LED",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ADC-1004",
+          "semanticName": "learnerProfileId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "LRN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ADC-1005",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ADC-1006",
+          "semanticName": "openedAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "DEM",
+      "name": "DemoAttempt",
+      "ownerDomain": "admissions",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "demoSessions",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "DEM-1001",
+          "semanticName": "demoAttemptId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DEM-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DEM-1003",
+          "semanticName": "leadId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "LED",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DEM-1004",
+          "semanticName": "assignedTeacherPersonId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DEM-1005",
+          "semanticName": "completedByTeacherPersonId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DEM-1006",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DEM-1007",
+          "semanticName": "conversionStatus",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DEM-1008",
+          "semanticName": "rescheduledToDemoId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "DEM",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DEM-1009",
+          "semanticName": "completedAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "ARQ",
+      "name": "AdmissionRecommendation",
+      "ownerDomain": "admissions",
+      "recordClass": "evidence-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "admissionRecommendations",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "ARQ-1001",
+          "semanticName": "recommendationId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ARQ-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ARQ-1003",
+          "semanticName": "admissionCaseId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "ADC",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ARQ-1004",
+          "semanticName": "deliveryOfferingId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "DLV",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ARQ-1005",
+          "semanticName": "actorPersonId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ARQ-1006",
+          "semanticName": "recordedAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ARQ-1007",
+          "semanticName": "recommendation",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "DPR",
+      "name": "DemoPrivateContact",
+      "ownerDomain": "admissions",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "demoSessionsPrivate",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "DPR-1001",
+          "semanticName": "demoPrivateContactId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DPR-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DPR-1003",
+          "semanticName": "demoAttemptId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "DEM",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DPR-1004",
+          "semanticName": "contactReference",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "CNS",
+      "name": "ConsentRecord",
+      "ownerDomain": "safeguarding-consent",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "consentRecords",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "CNS-1001",
+          "semanticName": "consentRecordId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CNS-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CNS-1003",
+          "semanticName": "learnerProfileId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "LRN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CNS-1004",
+          "semanticName": "decisionMakerPersonId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CNS-1005",
+          "semanticName": "purposeCode",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CNS-1006",
+          "semanticName": "decision",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CNS-1007",
+          "semanticName": "noticeVersion",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CNS-1008",
+          "semanticName": "decidedAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "LRN",
+      "name": "LearnerProfile",
+      "ownerDomain": "learner-enrollment",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "learnerProfiles",
+        "sourceEvidence": "source-contract",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "LRN-1001",
+          "semanticName": "learnerProfileId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "LRN-1002",
+          "semanticName": "personId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "LRN-1003",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "personStatus",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "LRN-1004",
+          "semanticName": "ageYears",
+          "dataType": "number",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "LRN-1005",
+          "semanticName": "countryCode",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        }
+      ]
+    },
+    {
+      "code": "GUA",
+      "name": "GuardianRelationship",
+      "ownerDomain": "learner-enrollment",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "guardianRelationships",
+        "sourceEvidence": "source-contract",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "GUA-1001",
+          "semanticName": "guardianRelationshipId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "GUA-1002",
+          "semanticName": "guardianPersonId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "GUA-1003",
+          "semanticName": "learnerPersonId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "GUA-1004",
+          "semanticName": "relationshipType",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "guardianType",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "GUA-1005",
+          "semanticName": "isPrimary",
+          "dataType": "boolean",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "GUA-1006",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "guardianStatus",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        }
+      ]
+    },
+    {
+      "code": "HOU",
+      "name": "Household",
+      "ownerDomain": "learner-enrollment",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "households",
+        "sourceEvidence": "source-contract-held",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "HOU-1001",
+          "semanticName": "householdId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "HOU-1002",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "householdStatus",
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "HOU-1003",
+          "semanticName": "primaryContactPersonId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        },
+        {
+          "itemId": "HOU-1004",
+          "semanticName": "countryCode",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "source",
+          "requirednessBasis": "existing-TypeScript-contract"
+        }
+      ]
+    },
+    {
+      "code": "ENR",
+      "name": "Enrollment",
+      "ownerDomain": "learner-enrollment",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "enrollments",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "ENR-1001",
+          "semanticName": "enrollmentId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "candidate-mapping",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENR-1002",
+          "semanticName": "learnerProfileId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "LRN",
+          "valueSet": null,
+          "evidence": "candidate-mapping",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENR-1003",
+          "semanticName": "deliveryOfferingId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "DLV",
+          "valueSet": null,
+          "evidence": "candidate-mapping",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENR-1004",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "candidate-mapping",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENR-1005",
+          "semanticName": "effectiveStartAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENR-1006",
+          "semanticName": "effectiveEndAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENR-1007",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENR-1008",
+          "semanticName": "organisationId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": "ORG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "PRG",
+      "name": "Programme",
+      "ownerDomain": "academic-catalogue",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "programmes",
+        "sourceEvidence": "unresolved-probe",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "PRG-1001",
+          "semanticName": "programmeId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PRG-1002",
+          "semanticName": "name",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PRG-1003",
+          "semanticName": "description",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PRG-1004",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "programmeStatus",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PRG-1005",
+          "semanticName": "catalogueScope",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "catalogueScope",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PRG-1006",
+          "semanticName": "ownerTenantId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "CRS",
+      "name": "Course",
+      "ownerDomain": "academic-catalogue",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "courses",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "CRS-1001",
+          "semanticName": "courseId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CRS-1002",
+          "semanticName": "name",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CRS-1003",
+          "semanticName": "area",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "courseArea",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CRS-1004",
+          "semanticName": "level",
+          "dataType": "integer",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CRS-1005",
+          "semanticName": "description",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CRS-1006",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "courseStatus",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CRS-1007",
+          "semanticName": "catalogueScope",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "catalogueScope",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CRS-1008",
+          "semanticName": "ownerTenantId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "DLV",
+      "name": "DeliveryOffering",
+      "ownerDomain": "academic-catalogue",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "deliveryOfferings",
+        "sourceEvidence": "unresolved-probe",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "DLV-1001",
+          "semanticName": "deliveryOfferingId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1002",
+          "semanticName": "courseId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "CRS",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1003",
+          "semanticName": "deliveryMode",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "offeringMode",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1004",
+          "semanticName": "curriculumVersionId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": "CUR",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1005",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "offeringStatus",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1006",
+          "semanticName": "deliveryChannel",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "deliveryChannel",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1007",
+          "semanticName": "organisationId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": "ORG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1008",
+          "semanticName": "campusId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": "CAM",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1009",
+          "semanticName": "durationMinutes",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1010",
+          "semanticName": "maxStudentsPerSession",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "DLV-1011",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "AYR",
+      "name": "AcademicYear",
+      "ownerDomain": "academic-catalogue",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "schools/{schoolId}/academicYears",
+        "sourceEvidence": "source-contract",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "AYR-1001",
+          "semanticName": "academicYearId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AYR-1002",
+          "semanticName": "organisationId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": "ORG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AYR-1003",
+          "semanticName": "label",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AYR-1004",
+          "semanticName": "startYear",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AYR-1005",
+          "semanticName": "endYear",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AYR-1006",
+          "semanticName": "status",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": "academicYearStatus",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AYR-1007",
+          "semanticName": "startDate",
+          "dataType": "date-only",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AYR-1008",
+          "semanticName": "endDate",
+          "dataType": "date-only",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-internal",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "PDT",
+      "name": "Product",
+      "ownerDomain": "commerce-entitlements",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "products",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "PDT-1001",
+          "semanticName": "productId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PDT-1002",
+          "semanticName": "catalogueScope",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "catalogueScope",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PDT-1003",
+          "semanticName": "ownerTenantId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PDT-1004",
+          "semanticName": "name",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PDT-1005",
+          "semanticName": "productType",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PDT-1006",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "COF",
+      "name": "CommercialOffer",
+      "ownerDomain": "commerce-entitlements",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "commercialOffers",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "COF-1001",
+          "semanticName": "commercialOfferId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "COF-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "COF-1003",
+          "semanticName": "productId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PDT",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "COF-1004",
+          "semanticName": "deliveryOfferingId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "DLV",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "COF-1005",
+          "semanticName": "priceMinor",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "COF-1006",
+          "semanticName": "currency",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "COF-1007",
+          "semanticName": "billingPolicyCode",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "COF-1008",
+          "semanticName": "effectiveStartAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "COF-1009",
+          "semanticName": "effectiveEndAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "COF-1010",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "CAG",
+      "name": "CommercialAgreement",
+      "ownerDomain": "commerce-entitlements",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "commercialAgreements",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "CAG-1001",
+          "semanticName": "commercialAgreementId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1003",
+          "semanticName": "commercialOfferId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "COF",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1004",
+          "semanticName": "billingAccountId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "BAC",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1005",
+          "semanticName": "enrollmentId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "ENR",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1006",
+          "semanticName": "agreedAmountMinor",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1007",
+          "semanticName": "currency",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1008",
+          "semanticName": "billingPolicyCode",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1009",
+          "semanticName": "acceptedAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1010",
+          "semanticName": "effectiveStartAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1011",
+          "semanticName": "effectiveEndAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CAG-1012",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "ENT",
+      "name": "EntitlementGrant",
+      "ownerDomain": "commerce-entitlements",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "entitlementGrants",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "ENT-1001",
+          "semanticName": "entitlementGrantId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENT-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENT-1003",
+          "semanticName": "commercialAgreementId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "CAG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENT-1004",
+          "semanticName": "beneficiaryPersonId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENT-1005",
+          "semanticName": "entitlementCode",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENT-1006",
+          "semanticName": "effectiveStartAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENT-1007",
+          "semanticName": "effectiveEndAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "ENT-1008",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "BAC",
+      "name": "BillingAccount",
+      "ownerDomain": "finance",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "billingAccounts",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "BAC-1001",
+          "semanticName": "billingAccountId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BAC-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BAC-1003",
+          "semanticName": "accountablePayerPersonId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BAC-1004",
+          "semanticName": "accountablePayerOrganisationId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "ORG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BAC-1005",
+          "semanticName": "currency",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "BAC-1006",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "CHG",
+      "name": "Charge",
+      "ownerDomain": "finance",
+      "recordClass": "financial-authority-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "billingCharges",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "CHG-1001",
+          "semanticName": "chargeId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1003",
+          "semanticName": "billingAccountId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "BAC",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1004",
+          "semanticName": "enrollmentId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "ENR",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1005",
+          "semanticName": "sessionId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "SES",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1006",
+          "semanticName": "commercialAgreementId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "CAG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1007",
+          "semanticName": "amountMinor",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1008",
+          "semanticName": "currency",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1009",
+          "semanticName": "serviceDateYmd",
+          "dataType": "date-only",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1010",
+          "semanticName": "serviceMonthKey",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1011",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1012",
+          "semanticName": "attendanceFinanceCycle",
+          "dataType": "integer",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CHG-1013",
+          "semanticName": "financialTermsSnapshot",
+          "dataType": "structured",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "PAY",
+      "name": "Payment",
+      "ownerDomain": "finance",
+      "recordClass": "financial-authority-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "payments",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "PAY-1001",
+          "semanticName": "paymentId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAY-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAY-1003",
+          "semanticName": "billingAccountId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "BAC",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAY-1004",
+          "semanticName": "amountMinor",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAY-1005",
+          "semanticName": "currency",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAY-1006",
+          "semanticName": "paidAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAY-1007",
+          "semanticName": "paymentMethod",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAY-1008",
+          "semanticName": "idempotencyKey",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAY-1009",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "PAL",
+      "name": "PaymentAllocation",
+      "ownerDomain": "finance",
+      "recordClass": "financial-authority-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "paymentAllocations",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "PAL-1001",
+          "semanticName": "paymentAllocationId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAL-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAL-1003",
+          "semanticName": "paymentId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PAY",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAL-1004",
+          "semanticName": "chargeId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "CHG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAL-1005",
+          "semanticName": "allocatedMinor",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAL-1006",
+          "semanticName": "currency",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAL-1007",
+          "semanticName": "allocatedAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PAL-1008",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "CON",
+      "name": "Conversation",
+      "ownerDomain": "communication",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "messageThreads",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "CON-1001",
+          "semanticName": "conversationId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CON-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CON-1003",
+          "semanticName": "learnerProfileId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "LRN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CON-1004",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "MSG",
+      "name": "Message",
+      "ownerDomain": "communication",
+      "recordClass": "evidence-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "messageThreads/{threadId}/messages",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "MSG-1001",
+          "semanticName": "messageId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "MSG-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "MSG-1003",
+          "semanticName": "conversationId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "CON",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "MSG-1004",
+          "semanticName": "senderPersonId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "MSG-1005",
+          "semanticName": "messageText",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "MSG-1006",
+          "semanticName": "createdAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "MSG-1007",
+          "semanticName": "clientMessageId",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "NIN",
+      "name": "NotificationIntent",
+      "ownerDomain": "communication",
+      "recordClass": "workflow-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "notificationIntents",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "NIN-1001",
+          "semanticName": "notificationIntentId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NIN-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NIN-1003",
+          "semanticName": "recipientPersonId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NIN-1004",
+          "semanticName": "intentType",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NIN-1005",
+          "semanticName": "sourceEventKey",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NIN-1006",
+          "semanticName": "idempotencyKey",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NIN-1007",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "NTF",
+      "name": "NotificationRecord",
+      "ownerDomain": "communication",
+      "recordClass": "evidence-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "notifications",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "NTF-1001",
+          "semanticName": "notificationRecordId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NTF-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NTF-1003",
+          "semanticName": "recipientPersonId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NTF-1004",
+          "semanticName": "messageId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "MSG",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NTF-1005",
+          "semanticName": "notificationIntentId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "NIN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NTF-1006",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "NDA",
+      "name": "NotificationDeliveryAttempt",
+      "ownerDomain": "communication",
+      "recordClass": "evidence-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "notificationDeliveryAttempts",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "NDA-1001",
+          "semanticName": "notificationDeliveryAttemptId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NDA-1002",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NDA-1003",
+          "semanticName": "notificationIntentId",
+          "dataType": "reference",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": "NIN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NDA-1004",
+          "semanticName": "provider",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NDA-1005",
+          "semanticName": "state",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "NDA-1006",
+          "semanticName": "attemptedAt",
+          "dataType": "timestamp",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "CFG",
+      "name": "ConfigurationEntry",
+      "ownerDomain": "platform",
+      "recordClass": "configuration-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "config",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "CFG-1001",
+          "semanticName": "configurationEntryId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CFG-1002",
+          "semanticName": "scopeType",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "platformReferenceScope",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CFG-1003",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CFG-1004",
+          "semanticName": "configurationKey",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CFG-1005",
+          "semanticName": "value",
+          "dataType": "structured",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "CFG-1006",
+          "semanticName": "revision",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "AUD",
+      "name": "AuditEvent",
+      "ownerDomain": "platform",
+      "recordClass": "evidence-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "auditLogs",
+        "sourceEvidence": "source-catalogue",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "AUD-1001",
+          "semanticName": "auditEventId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AUD-1002",
+          "semanticName": "scopeType",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "platformReferenceScope",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AUD-1003",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AUD-1004",
+          "semanticName": "actorPersonId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "PER",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AUD-1005",
+          "semanticName": "action",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AUD-1006",
+          "semanticName": "entityReference",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "AUD-1007",
+          "semanticName": "occurredAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "OUT",
+      "name": "OutboxEvent",
+      "ownerDomain": "platform",
+      "recordClass": "workflow-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "outboxEvents",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "OUT-1001",
+          "semanticName": "outboxEventId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "OUT-1002",
+          "semanticName": "scopeType",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "platformReferenceScope",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "OUT-1003",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "OUT-1004",
+          "semanticName": "eventType",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "OUT-1005",
+          "semanticName": "sourceRecordKey",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "OUT-1006",
+          "semanticName": "sourceRevision",
+          "dataType": "integer",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "OUT-1007",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "OUT-1008",
+          "semanticName": "idempotencyKey",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "IJR",
+      "name": "IntegrationJobRun",
+      "ownerDomain": "platform",
+      "recordClass": "evidence-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "integrationJobRuns",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "IJR-1001",
+          "semanticName": "integrationJobRunId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "IJR-1002",
+          "semanticName": "scopeType",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "platformReferenceScope",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "IJR-1003",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "IJR-1004",
+          "semanticName": "provider",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "IJR-1005",
+          "semanticName": "operation",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "IJR-1006",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "IJR-1007",
+          "semanticName": "startedAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "IJR-1008",
+          "semanticName": "checkpoint",
+          "dataType": "string",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "EXT",
+      "name": "ExternalReference",
+      "ownerDomain": "platform",
+      "recordClass": "canonical-operational-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "externalReferences",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "EXT-1001",
+          "semanticName": "externalReferenceId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "EXT-1002",
+          "semanticName": "scopeType",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "platformReferenceScope",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "EXT-1003",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "EXT-1004",
+          "semanticName": "provider",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "EXT-1005",
+          "semanticName": "externalId",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "EXT-1006",
+          "semanticName": "subjectReference",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "EXT-1007",
+          "semanticName": "status",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    },
+    {
+      "code": "PMD",
+      "name": "ProjectionMetadata",
+      "ownerDomain": "platform",
+      "recordClass": "control-candidate",
+      "lifecycle": "proposed",
+      "storageCandidate": {
+        "collectionCandidate": "projectionMetadata",
+        "sourceEvidence": "unresolved-candidate",
+        "liveVerified": false
+      },
+      "items": [
+        {
+          "itemId": "PMD-1001",
+          "semanticName": "projectionMetadataId",
+          "dataType": "id",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PMD-1002",
+          "semanticName": "scopeType",
+          "dataType": "enum",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": "platformReferenceScope",
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PMD-1003",
+          "semanticName": "tenantId",
+          "dataType": "reference",
+          "cardinality": "0..1",
+          "nullable": true,
+          "classification": "restricted-sensitive",
+          "reference": "TEN",
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PMD-1004",
+          "semanticName": "projectionKey",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PMD-1005",
+          "semanticName": "sourceWatermark",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PMD-1006",
+          "semanticName": "algorithmVersion",
+          "dataType": "string",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        },
+        {
+          "itemId": "PMD-1007",
+          "semanticName": "rebuiltAt",
+          "dataType": "timestamp",
+          "cardinality": "1",
+          "nullable": false,
+          "classification": "restricted-sensitive",
+          "reference": null,
+          "valueSet": null,
+          "evidence": "proposed",
+          "requirednessBasis": "proposed-target-not-enforced"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "7bb4bd67a38fc338a87da5ada50446a255ee2044",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "authority": {
+    "requiresCurrentCatalogueGrant": true,
+    "physical": "academic-planning-physical-review",
+    "online": "academic-planning-online-review",
+    "grantIssuerEnabled": false
+  },
+  "canonicalFamilies": [
+    "AYR",
+    "DLV",
+    "CAM",
+    "CRS",
+    "ENR"
+  ],
+  "reviewKinds": [
+    "year",
+    "offering",
+    "intake"
+  ],
+  "yearPolicy": {
+    "consecutiveCalendarYears": true,
+    "overlapAllowed": false,
+    "archiveReleasesDates": false
+  },
+  "deliveryPolicy": {
+    "physicalCampusRequired": true,
+    "onlineCampusRequired": false,
+    "onlineCampusAllowed": false,
+    "physicalFormats": [
+      "day",
+      "semi-residential",
+      "residential-non-ac",
+      "residential-ac",
+      "residential-semi-ac"
+    ],
+    "formatAvailabilityVerified": false,
+    "sessionSizeIsIntakeCapacity": false
+  },
+  "intakePolicy": {
+    "oneDraftPerOffering": true,
+    "capacityHistoryRetained": true,
+    "proposedCapacityOnly": true,
+    "confirmedCapacity": null,
+    "availableSeats": null,
+    "admissionsOpen": false,
+    "aggregateCapacityApproved": false,
+    "seatReservationsEnabled": false
+  },
+  "canonicalWrites": false,
+  "financeWrites": false,
+  "extensionAllocation": null,
+  "productionEndpoint": null,
+  "held": [
+    "approved academic calendars and campus identity",
+    "shared site and accommodation capacity pooling",
+    "approved curriculum, delivery mode and channel semantics",
+    "academic year and intake relationship allocation",
+    "capacity approval, reservations, enrolment and reconciliation",
+    "commercial pricing and production authority"
+  ]
+}

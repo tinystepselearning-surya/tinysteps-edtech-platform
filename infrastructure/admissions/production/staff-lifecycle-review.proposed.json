@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "56b68d1fd7a3509048da7364148bf45ee443de6f",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c"
+  },
+  "records": [
+    "PER",
+    "AUT",
+    "MEM",
+    "TMB",
+    "NIN",
+    "AUD"
+  ],
+  "extensionAllocation": null,
+  "experiment": {
+    "target": "demo-tiny-steps-admissions",
+    "invitationTtlMs": 900000,
+    "proof": "synthetic-recipient-challenge-possession-only",
+    "providerMutation": false,
+    "loginEnable": false,
+    "membershipActivation": false,
+    "operations": [
+      "staff.lifecycleStatus",
+      "staff.issueCanonicalInvitation",
+      "staff.proveCanonicalInvitation",
+      "staff.reviewLifecycle"
+    ],
+    "states": [
+      "provisioned-disabled",
+      "issued",
+      "proof-recorded",
+      "activation-held",
+      "cancelled"
+    ],
+    "transitions": [
+      [
+        "provisioned-disabled",
+        "issued"
+      ],
+      [
+        "issued",
+        "issued"
+      ],
+      [
+        "issued",
+        "proof-recorded"
+      ],
+      [
+        "issued",
+        "cancelled"
+      ],
+      [
+        "proof-recorded",
+        "activation-held"
+      ],
+      [
+        "proof-recorded",
+        "cancelled"
+      ],
+      [
+        "activation-held",
+        "cancelled"
+      ],
+      [
+        "cancelled",
+        "issued"
+      ]
+    ]
+  },
+  "held": [
+    "real email transport",
+    "provider email verification and password setup",
+    "activation and membership enable",
+    "suspension and restoration of active accounts",
+    "archival and incomplete provisioning cancellation",
+    "role and campus eligibility",
+    "durable provider reconciliation and fencing",
+    "production bindings and authority"
+  ],
+  "productionEndpoint": null
+}

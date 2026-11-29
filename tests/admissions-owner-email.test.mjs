@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {verifyOwnerEmail} from '../infrastructure/admissions/production/verify-owner-email.mjs';
+const uid='sample-owner-id',email='sample-owner@example.invalid',password='fictional-password',projectId="tiny-steps-admissions",appId="1:528333125571:web:ab049091470bbdf383ef76";
+function fixture({verified=false,wrong=false,wrongProject=false}={}){
+ const calls=[];return {calls,input:{uid,email,password,env:{},getConfig:async()=>({projectId:wrongProject?'wrong':projectId,appId,apiKey:'sample-key'}),post:async(action,key,body)=>{calls.push(action);assert.equal(key,'sample-key');if(action==='signInWithPassword'){assert.deepEqual(body,{email,password,returnSecureToken:true});return {localId:wrong?'wrong':uid,email,idToken:'sample-token'};}if(action==='lookup')return {users:[{localId:uid,email,emailVerified:verified}]};assert.deepEqual(body,{requestType:'VERIFY_EMAIL',idToken:'sample-token'});return {email};}}};
+}
+test('requests one verification email for matching account only',async()=>{const f=fixture();assert.deepEqual(await verifyOwnerEmail(f.input),{state:'verification-email-requested',productionAuthorized:false});assert.deepEqual(f.calls,['signInWithPassword','lookup','sendOobCode']);});
+test('already verified does not resend',async()=>{const f=fixture({verified:true});assert.equal((await verifyOwnerEmail(f.input)).state,'already-verified');assert.deepEqual(f.calls,['signInWithPassword','lookup']);});
+test('wrong app or UID denies dispatch',async()=>{const f=fixture({wrongProject:true});await assert.rejects(()=>verifyOwnerEmail(f.input),/configuration mismatch/);assert.deepEqual(f.calls,[]);const g=fixture({wrong:true});await assert.rejects(()=>verifyOwnerEmail(g.input),/identity mismatch/);assert.deepEqual(g.calls,['signInWithPassword']);});

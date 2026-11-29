@@ -1,0 +1,14 @@
+{
+  "name": "admissions-emulator-review",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "firebase-admin": "13.7.0"
+  },
+  "devDependencies": {
+    "firebase-tools": "14.22.0"
+  }
+}

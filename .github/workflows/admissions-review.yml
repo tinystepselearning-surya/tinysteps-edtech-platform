@@ -1,0 +1,162 @@
+name: Admissions review verification
+on:
+  pull_request:
+    paths:
+      - 'apps/admissions-review/**'
+      - 'scripts/prerender-admissions-review.mjs'
+      - 'tests/admissions-review.test.mjs'
+      - 'tests/admissions-seo.test.mjs'
+      - 'tests/admissions-inquiry.test.mjs'
+      - 'tests/admissions-crm.test.mjs'
+      - 'tests/admissions-contracts.test.mjs'
+      - 'tests/admissions-typed-contracts.test.mjs'
+      - 'tests/admissions-relationships.test.mjs'
+      - 'tests/admissions-intake-experiment.test.mjs'
+      - 'tests/admissions-inquiry-boundary.test.mjs'
+      - 'tests/admissions-prospect-privacy.test.mjs'
+      - 'tests/admissions-enquiry-experience.test.mjs'
+      - 'tests/admissions-staff-administration.test.mjs'
+      - 'tests/admissions-staff-role-policy.test.mjs'
+      - 'infrastructure/admissions/firestore.rules'
+      - 'firebase.admissions-security-review.json'
+      - 'tests/admissions-case-experiment.test.mjs'
+      - 'tests/admissions-workflow-experiment.test.mjs'
+      - 'tests/admissions-campus-experience.test.mjs'
+      - 'tests/admissions-local-research.test.mjs'
+      - 'tests/admissions-academic-guidance.test.mjs'
+      - 'tests/admissions-search-candidate.test.mjs'
+      - 'scripts/admissions-search-candidate.mjs'
+      - 'scripts/verify-admissions-search-candidate.mjs'
+      - 'scripts/verify-admissions-browser.mjs'
+      - 'scripts/build-admissions-public.mjs'
+      - 'scripts/admissions-public-theme.css'
+      - 'scripts/admissions-media/**'
+      - 'scripts/verify-admissions-public-design.mjs'
+      - 'scripts/admissions-public-content.mjs'
+      - 'scripts/admissions-leadership-content.mjs'
+      - 'scripts/admissions-brochure-content.mjs'
+      - 'scripts/admissions-result-panels.mjs'
+      - 'docs/architecture/EDX_ADMISSIONS_W05_7_RESULTS_EVIDENCE.json'
+      - 'scripts/verify-admissions-public.mjs'
+      - 'firebase.admissions-public.json'
+      - 'firebase.admissions-owner-portal.json'
+      - 'infrastructure/admissions/owner-portal/**'
+      - 'infrastructure/admissions/production/staff-release-preparation.json'
+      - 'infrastructure/admissions/production/verify-staff-release-preparation.mjs'
+      - 'tests/admissions-staff-release-preparation.test.mjs'
+      - 'scripts/build-admissions-owner-portal.mjs'
+      - 'tests/admissions-owner-session.test.mjs'
+      - 'scripts/verify-admissions-academic-guidance.mjs'
+      - 'docs/architecture/EDX_ADMISSIONS_W03_CONTENT_PACKET.json'
+      - 'scripts/verify-admissions-local-research.mjs'
+      - 'docs/architecture/EDX_ADMISSIONS_W02_LOCAL_RESEARCH.json'
+      - 'scripts/verify-admissions-campus-experience.mjs'
+      - 'scripts/verify-admissions-relationships.mjs'
+      - 'scripts/admissions-review/**'
+      - 'scripts/verify-admissions-contracts.mjs'
+      - 'docs/architecture/EDX_ADMISSIONS_A05_G1*.json'
+      - 'scripts/verify-admissions-seo.mjs'
+      - '.github/workflows/admissions-review.yml'
+      - 'package-lock.json'
+      - 'package.json'
+      - 'tsconfig.json'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm run typecheck
+      - run: node_modules/.bin/tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --skipLibCheck scripts/admissions-review/typed-contracts.ts scripts/admissions-review/relationship-fixtures.ts scripts/admissions-review/intake-experiment.ts scripts/admissions-review/case-experiment.ts scripts/admissions-review/inquiry-boundary.ts scripts/admissions-review/prospect-privacy.ts --allowImportingTsExtensions
+      - run: node --test tests/admissions-review.test.mjs tests/admissions-seo.test.mjs tests/admissions-inquiry.test.mjs tests/admissions-crm.test.mjs tests/admissions-contracts.test.mjs tests/admissions-typed-contracts.test.mjs tests/admissions-relationships.test.mjs tests/admissions-intake-experiment.test.mjs tests/admissions-case-experiment.test.mjs tests/admissions-workflow-experiment.test.mjs tests/admissions-campus-experience.test.mjs tests/admissions-local-research.test.mjs tests/admissions-academic-guidance.test.mjs tests/admissions-search-candidate.test.mjs tests/admissions-inquiry-boundary.test.mjs tests/admissions-prospect-privacy.test.mjs tests/admissions-enquiry-experience.test.mjs tests/admissions-staff-administration.test.mjs tests/admissions-staff-role-policy.test.mjs
+      - run: node_modules/.bin/vite build apps/admissions-review
+      - run: node_modules/.bin/vite build apps/admissions-review --ssr src/entry-server.tsx --outDir .ssr
+      - run: node scripts/prerender-admissions-review.mjs
+      - name: Check all prerendered pages
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {pages} from './apps/admissions-review/src/catalogue.ts';
+          assert.equal(pages.length,19);
+          const titles=new Set();
+          for(const p of pages){
+            const html=readFileSync('apps/admissions-review/dist'+p.path+'index.html','utf8');
+            assert.match(html,/noindex,nofollow/);
+            assert.match(html,/<meta name="description" content="[^"]+">/);
+            assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);
+            assert.doesNotMatch(html,/<(?:form|input|textarea)(?:\s|>)/);
+            titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
+          }
+          assert.equal(titles.size,pages.length);
+          assert.match(readFileSync('apps/admissions-review/dist/robots.txt','utf8'),/Disallow: \//);
+          console.log('All 19 internal preview routes verified');
+          NODE
+
+      - run: node scripts/verify-admissions-seo.mjs
+      - run: node scripts/verify-admissions-campus-experience.mjs
+      - run: node scripts/verify-admissions-academic-guidance.mjs
+      - run: node scripts/verify-admissions-search-candidate.mjs
+      - run: node --check scripts/build-admissions-public.mjs
+      - run: node scripts/build-admissions-public.mjs
+      - run: node scripts/verify-admissions-public.mjs
+      - run: node --test tests/admissions-owner-session.test.mjs
+      - name: Verify staff production release remains held
+        run: |
+          node --test tests/admissions-staff-release-preparation.test.mjs
+          node infrastructure/admissions/production/verify-staff-release-preparation.mjs
+      - run: node scripts/build-admissions-owner-portal.mjs
+      - name: Install locked owner session dependencies
+        run: npm ci --prefix infrastructure/admissions/owner-portal/functions --ignore-scripts --no-fund --no-audit
+      - name: Verify owner session function can load
+        run: |
+          cd infrastructure/admissions/owner-portal/functions
+          GCLOUD_PROJECT=tiny-steps-admissions node --input-type=module -e "import('./index.mjs').then(m=>{if(typeof m.admissionsOwnerSession!=='function')process.exit(1)})"
+      - run: node --check infrastructure/admissions/owner-portal/functions/index.mjs
+      - run: node --check infrastructure/admissions/owner-portal/web/portal.js
+      - name: Install isolated browser tooling
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          node_modules/.bin/playwright install --with-deps chromium
+      - run: node scripts/verify-admissions-browser.mjs
+      - run: node scripts/verify-admissions-public-design.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admissions-internal-seo-plan
+          path: |
+            release-evidence/admissions-review/
+            release-evidence/admissions-public/release-plan.json
+            release-evidence/admissions-public/design/
+
+  owner-session-security-candidate:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Install exact committed owner session dependencies
+        working-directory: infrastructure/admissions/owner-portal/functions
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Require no high or critical vulnerabilities in committed lockfile
+        working-directory: infrastructure/admissions/owner-portal/functions
+        run: npm audit --omit=dev --audit-level=high
+      - name: Verify owner session function can load
+        working-directory: infrastructure/admissions/owner-portal/functions
+        run: |
+          GCLOUD_PROJECT=tiny-steps-admissions node --input-type=module -e "import('./index.mjs').then(m=>{if(typeof m.admissionsOwnerSession!=='function')process.exit(1)})"
+      - name: Ensure dependency manifests remained unchanged
+        working-directory: infrastructure/admissions/owner-portal/functions
+        run: git diff --exit-code -- package.json package-lock.json

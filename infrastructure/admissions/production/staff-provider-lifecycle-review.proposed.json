@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "8b90096424297804fb6c5b496e0df2fa7486ba11",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "activationOptIn": true,
+  "recipientVerification": "trusted-fictional-provider-fixture-only",
+  "enablePolicy": "single-reserved-attempt-observation-only-recovery",
+  "revocationPolicy": "canonical-denial-before-repeatable-provider-disable-and-token-revocation",
+  "states": [
+    "activation-held",
+    "enable-pending",
+    "active-no-role",
+    "revoke-pending",
+    "revoked"
+  ],
+  "businessAccess": false,
+  "administrativeGrant": false,
+  "restoreEnabled": false,
+  "archiveEnabled": false,
+  "productionEndpoint": null,
+  "extensionAllocation": null,
+  "held": [
+    "real recipient verification and credential setup",
+    "provider-side fencing and ambiguous enable reconciliation",
+    "role and campus authority",
+    "restoration and archival",
+    "production bindings IAM and release approval"
+  ]
+}
