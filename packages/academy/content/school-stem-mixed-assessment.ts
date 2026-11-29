@@ -2,12 +2,13 @@ import {chapters,links,prerequisites} from './school-stem-curriculum.ts';
 import {chapterBankItems} from './school-stem-chapter-bank.ts';
 import {expansionMcqs,numericItems,writtenItems,type ExtendedMcq,type NumericItem,type WrittenItem} from './school-stem-expanded-bank.ts';
 import {scenarioMcqs} from './school-stem-scenario-bank.ts';
+import {completionMcqs,completionWritten} from './school-stem-completion-bank.ts';
 export type MixedItem=ExtendedMcq|NumericItem|WrittenItem;
 export type MixedFormat='all'|MixedItem['kind'];
 export type MixedAnswer=number|string;
 export type MixedAnswers=Readonly<Record<string,MixedAnswer>>;
 export type MixedPlan={grade:6|7;chapterIds:readonly string[];format:MixedFormat;items:readonly MixedItem[]};
-export const mixedItems:readonly MixedItem[]=[...chapterBankItems.map(q=>({...q,kind:'mcq' as const})),...expansionMcqs,...scenarioMcqs,...numericItems,...writtenItems];
+export const mixedItems:readonly MixedItem[]=[...chapterBankItems.map(q=>({...q,kind:'mcq' as const})),...expansionMcqs,...scenarioMcqs,...numericItems,...writtenItems,...completionMcqs,...completionWritten];
 export const expandedBanks=chapters.map(c=>({chapterId:c.id,grade:c.grade,title:c.topic,sourceStatus:c.sourceStatus,items:mixedItems.filter(q=>q.chapterId===c.id)}));
 export function expandedBanksFor(grade:6|7){return expandedBanks.filter(b=>b.grade===grade);}
 export function prepareMixedAssessment(grade:6|7,chapterIds:readonly string[],format:MixedFormat='all'):MixedPlan{
@@ -16,7 +17,9 @@ export function prepareMixedAssessment(grade:6|7,chapterIds:readonly string[],fo
  if(chapterIds.length<1||chapterIds.length>3||new Set(chapterIds).size!==chapterIds.length)throw Error('Choose one to three unique chapters');
  const banks=expandedBanksFor(grade);
  if(chapterIds.some(id=>!banks.some(b=>b.chapterId===id)))throw Error('Chapter outside grade');
- const items=banks.filter(b=>chapterIds.includes(b.chapterId)).flatMap(b=>b.items.filter(q=>format==='all'||q.kind===format));
+ const selected=banks.filter(b=>chapterIds.includes(b.chapterId));
+ if(selected.some(b=>!b.items.some(q=>format==='all'||q.kind===format)))throw Error('Selected chapter has no items for this format');
+ const items=selected.flatMap(b=>b.items.filter(q=>format==='all'||q.kind===format));
  if(!items.length||new Set(items.map(q=>q.id)).size!==items.length)throw Error('No unique eligible items');
  return {grade,chapterIds:banks.filter(b=>items.some(q=>q.chapterId===b.chapterId)).map(b=>b.chapterId),format,items};
 }
