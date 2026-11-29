@@ -24,7 +24,9 @@
     "preview:academy-public": "vite preview apps/academy-public --host 127.0.0.1 --port 4176 --strictPort",
     "dev:ap-eapcet-review": "vite apps/ap-eapcet-review --host 127.0.0.1 --port 4177 --strictPort",
     "build:ap-eapcet-review": "vite build apps/ap-eapcet-review",
-    "preview:ap-eapcet-review": "vite preview apps/ap-eapcet-review --host 127.0.0.1 --port 4177 --strictPort"
+    "preview:ap-eapcet-review": "vite preview apps/ap-eapcet-review --host 127.0.0.1 --port 4177 --strictPort",
+    "build:ap-eapcet-search-review": "node scripts/build-ap-eapcet-search-review.mjs",
+    "preview:ap-eapcet-search-review": "node scripts/serve-ap-eapcet-search-review.mjs"
   },
   "dependencies": {
     "react": "~19.2.0",
