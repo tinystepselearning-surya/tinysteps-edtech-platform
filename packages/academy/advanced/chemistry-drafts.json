@@ -1,0 +1,3922 @@
+{
+  "schemaVersion": 1,
+  "exam": "jee-advanced",
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "subject": "chemistry",
+  "facultyApproved": false,
+  "publicationReady": false,
+  "lessons": [
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-01",
+        "ja26-chemistry-stoichiometry-02",
+        "ja26-chemistry-stoichiometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-stoichiometry",
+      "title": "Sequential mole and electron balances",
+      "sourcePages": [
+        1
+      ],
+      "explanation": "Keep chemical amounts, charge and reaction extent separate. A limiting reagent in the first reaction sets the maximum available intermediate for the next.",
+      "derivation": [
+        "Balance each reaction and convert every feed to moles.",
+        "Divide each amount by its stoichiometric coefficient to find the limiting extent.",
+        "Carry the actual intermediate yield into the next reaction; do not reset it to the theoretical yield."
+      ],
+      "workedExample": "For A+2B→C, 3 mol A and 4 mol B give at most 2 mol C; 75% yield leaves 1.5 mol C.",
+      "misconception": "Do not compare raw mole amounts when coefficients differ.",
+      "visualBrief": "Animated mole-flow ledger across successive steps.",
+      "practiceIds": [
+        "ja-c-stoichiometry-multi",
+        "ja-c-stoichiometry-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-gas-liquid",
+      "conceptIds": [
+        "ja26-chemistry-gas-liquid-01",
+        "ja26-chemistry-gas-liquid-02",
+        "ja26-chemistry-gas-liquid-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-gas-liquid",
+      "title": "Gas speeds, nonideality and interactions",
+      "sourcePages": [
+        1
+      ],
+      "explanation": "Molecular speed depends on mass and temperature; nonideal behavior arises from attractions and finite molecular volume.",
+      "derivation": [
+        "For an ideal gas, vrms=√(3RT/M); at equal T the speed scales as 1/√M.",
+        "Use Z=PV/(nRT) to compare measured pressure-volume behavior with the ideal prediction.",
+        "Attraction can lower pressure at moderate density; excluded volume becomes important at high density."
+      ],
+      "workedExample": "At the same temperature, helium (4 g/mol) has three times the rms speed of a gas of molar mass 36 g/mol.",
+      "misconception": "Equal temperature means equal mean translational kinetic energy, not equal molecular speed.",
+      "visualBrief": "Speed distributions for gases of different molar mass and a Z-versus-pressure plot.",
+      "practiceIds": [
+        "ja-c-gas-liquid-multi",
+        "ja-c-gas-liquid-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-atomic",
+      "conceptIds": [
+        "ja26-chemistry-atomic-01",
+        "ja26-chemistry-atomic-02",
+        "ja26-chemistry-atomic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-atomic",
+      "title": "Hydrogen transitions and orbital constraints",
+      "sourcePages": [
+        1
+      ],
+      "explanation": "Energy levels of a one-electron atom are discrete. Orbital labels constrain allowed quantum states without assigning a classical trajectory.",
+      "derivation": [
+        "For hydrogen-like ions En=−13.6Z²/n² eV.",
+        "A downward transition emits ΔE=13.6Z²(1/nf²−1/ni²).",
+        "For shell n, allowed l runs 0 to n−1; each subshell has 2l+1 orbitals."
+      ],
+      "workedExample": "For hydrogen 2→1, photon energy is 13.6(1−1/4)=10.2 eV.",
+      "misconception": "Orbital probability density is not a literal electron orbit.",
+      "visualBrief": "Energy ladder linked to orbital probability plots.",
+      "practiceIds": [
+        "ja-c-atomic-multi",
+        "ja-c-atomic-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-bonding",
+      "conceptIds": [
+        "ja26-chemistry-bonding-01",
+        "ja26-chemistry-bonding-02",
+        "ja26-chemistry-bonding-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-bonding",
+      "title": "Orbital filling and molecular geometry",
+      "sourcePages": [
+        1,
+        2
+      ],
+      "explanation": "Bond order and unpaired electron count come from molecular orbital occupancy, while molecular shape follows electron-domain arrangement.",
+      "derivation": [
+        "For a diatomic species, bond order=(bonding electrons−antibonding electrons)/2.",
+        "Add or remove electrons from the appropriate occupied or vacant molecular orbital.",
+        "For geometry, separate lone-pair domains from bond domains; vector dipoles may cancel in a symmetric molecule."
+      ],
+      "workedExample": "O₂ has two unpaired π* electrons and bond order 2. Removing one electron from π* raises bond order to 2.5.",
+      "misconception": "Polar bonds do not necessarily make a polar molecule.",
+      "visualBrief": "MO energy levels for O₂ species and rotatable molecular geometries.",
+      "practiceIds": [
+        "ja-c-bonding-multi",
+        "ja-c-bonding-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-thermo",
+      "conceptIds": [
+        "ja26-chemistry-thermo-01",
+        "ja26-chemistry-thermo-02",
+        "ja26-chemistry-thermo-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-thermo",
+      "title": "Enthalpy paths and spontaneity",
+      "sourcePages": [
+        2
+      ],
+      "explanation": "Enthalpy and Gibbs energy are state functions; heat and work depend on the path. Spontaneity at fixed T and P follows the sign of reaction Gibbs energy.",
+      "derivation": [
+        "Reverse a reaction by reversing its enthalpy sign; multiply coefficients and enthalpy together.",
+        "Add reactions until intermediates cancel to obtain Hess's law result.",
+        "At fixed T, ΔG=ΔH−TΔS; use consistent energy units and absolute temperature."
+      ],
+      "workedExample": "If ΔH=−30 kJ/mol and ΔS=−100 J/(mol K), then at 400 K ΔG=+10 kJ/mol.",
+      "misconception": "Exothermic does not mean spontaneous at every temperature.",
+      "visualBrief": "Energy-path diagram and temperature-dependent ΔG plot.",
+      "practiceIds": [
+        "ja-c-thermo-multi",
+        "ja-c-thermo-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01",
+        "ja26-chemistry-equilibrium-02",
+        "ja26-chemistry-equilibrium-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-equilibrium",
+      "title": "Reaction quotient and selective precipitation",
+      "sourcePages": [
+        2
+      ],
+      "explanation": "A reaction shifts according to its reaction quotient relative to K. For competing insoluble salts, compare ionic products before assuming a precipitate forms.",
+      "derivation": [
+        "Use ΔG=RT ln(Q/K) for the stated reaction.",
+        "For MX(s)⇌M⁺+X⁻, saturation occurs when the ionic product equals Ksp.",
+        "At a fixed initial metal concentration, calculate the anion threshold for each salt and compare them."
+      ],
+      "workedExample": "At [M⁺]=0.01 M and Ksp=10⁻⁸, the threshold [X⁻] is 10⁻⁶ M.",
+      "misconception": "A catalyst changes approach to equilibrium, not the equilibrium constant.",
+      "visualBrief": "Interactive quotient-versus-K and precipitation threshold plot.",
+      "practiceIds": [
+        "ja-c-equilibrium-multi",
+        "ja-c-equilibrium-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-electrochem",
+      "conceptIds": [
+        "ja26-chemistry-electrochem-01",
+        "ja26-chemistry-electrochem-02",
+        "ja26-chemistry-electrochem-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-electrochem",
+      "title": "Nernst potentials and charge bookkeeping",
+      "sourcePages": [
+        2
+      ],
+      "explanation": "Cell voltage depends on reaction composition. In electrolysis, the number of electrons per formula unit controls how much material is transformed.",
+      "derivation": [
+        "For a cell reaction at 298 K, E=E°−(0.0592/n)log₁₀Q in volts.",
+        "Electrical charge Qe=It gives electron amount Qe/F.",
+        "Divide electron moles by the electron coefficient of the relevant half reaction; account for current efficiency."
+      ],
+      "workedExample": "A two-electron deposition with 1 F charge deposits 0.5 mol at 100% efficiency.",
+      "misconception": "Do not confuse reaction quotient Q with electrical charge Qe.",
+      "visualBrief": "Cell potential and electron-flow ledger with concentration controls.",
+      "practiceIds": [
+        "ja-c-electrochem-multi",
+        "ja-c-electrochem-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-01",
+        "ja26-chemistry-kinetics-02",
+        "ja26-chemistry-kinetics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-kinetics",
+      "title": "First-order rate reasoning",
+      "sourcePages": [
+        2
+      ],
+      "explanation": "Reaction order is determined by the rate law, not automatically by balanced-equation coefficients. First-order decay has a constant fractional loss per equal time.",
+      "derivation": [
+        "For first order, ln([A]0/[A])=kt.",
+        "Half-life t½=ln2/k is independent of [A]0.",
+        "For constant activation energy, ln(k2/k1)=Ea/R(1/T1−1/T2)."
+      ],
+      "workedExample": "A first-order reactant with t½=10 min retains 1/8 after 30 min.",
+      "misconception": "A catalyst does not change the overall reaction equilibrium constant.",
+      "visualBrief": "Plot concentration and logarithmic concentration against time.",
+      "practiceIds": [
+        "ja-c-kinetics-multi",
+        "ja-c-kinetics-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solids",
+      "conceptIds": [
+        "ja26-chemistry-solids-01",
+        "ja26-chemistry-solids-02",
+        "ja26-chemistry-solids-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-solids",
+      "title": "Unit-cell geometry and point defects",
+      "sourcePages": [
+        3
+      ],
+      "explanation": "Count atoms by their fraction inside the cell. Packing fraction is geometric; vacancies change mass per cell and can affect composition or density.",
+      "derivation": [
+        "An fcc cell has 8 corners contributing 1/8 each and 6 faces contributing 1/2 each, for four atoms.",
+        "Contact along the face diagonal gives a√2=4r; packing fraction=4(4πr³/3)/a³.",
+        "Density=ZM/(NAa³); vacancies lower cell mass if cell volume is unchanged."
+      ],
+      "workedExample": "For bcc, Z=2 and 4r=√3 a; the packing fraction is √3π/8.",
+      "misconception": "Coordination number is not the number of atoms per cell.",
+      "visualBrief": "Rotatable fcc/bcc cell with corner sharing, nearest neighbors and voids.",
+      "practiceIds": [
+        "ja-c-solids-multi",
+        "ja-c-solids-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solutions",
+      "conceptIds": [
+        "ja26-chemistry-solutions-01",
+        "ja26-chemistry-solutions-02",
+        "ja26-chemistry-solutions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-solutions",
+      "title": "Colligative properties and effective particle count",
+      "sourcePages": [
+        3
+      ],
+      "explanation": "Colligative properties depend on effective solute particle concentration under ideal dilute assumptions. Dissociation increases it, and association reduces it.",
+      "derivation": [
+        "For freezing-point depression, ΔTf=iKfm.",
+        "For dissociation into ν particles with fraction α, i=1+(ν−1)α.",
+        "For ideal gas solubility at fixed temperature, dissolved mole fraction is proportional to partial pressure under Henry's law."
+      ],
+      "workedExample": "A solute dissociating into three ions with α=0.5 gives i=2.",
+      "misconception": "The van't Hoff factor is not always an integer; incomplete dissociation matters.",
+      "visualBrief": "Particle-count visual linked to freezing point and osmotic pressure.",
+      "practiceIds": [
+        "ja-c-solutions-multi",
+        "ja-c-solutions-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-surfaces",
+      "conceptIds": [
+        "ja26-chemistry-surfaces-01",
+        "ja26-chemistry-surfaces-02",
+        "ja26-chemistry-surfaces-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-surfaces",
+      "title": "Adsorption and colloidal classification",
+      "sourcePages": [
+        3
+      ],
+      "explanation": "Adsorption is accumulation at an interface, distinct from bulk absorption. A Freundlich relation models a limited pressure range empirically.",
+      "derivation": [
+        "For fixed T, write x/m=kP^(1/n), with 0<1/n<1 for the usual form.",
+        "Taking logs gives ln(x/m)=ln k+(1/n)ln P.",
+        "The slope measures pressure sensitivity; it does not specify a molecular mechanism or saturation plateau."
+      ],
+      "workedExample": "If 1/n=1/2, quadrupling pressure doubles adsorbed amount per mass in the model range.",
+      "misconception": "Do not extrapolate the empirical law to arbitrary pressure.",
+      "visualBrief": "Log–log isotherm with slope control and colloid classification tiles.",
+      "practiceIds": [
+        "ja-c-surfaces-multi",
+        "ja-c-surfaces-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-periodicity",
+      "conceptIds": [
+        "ja26-chemistry-periodicity-01",
+        "ja26-chemistry-periodicity-02",
+        "ja26-chemistry-periodicity-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-periodicity",
+      "title": "Competing periodic trends",
+      "sourcePages": [
+        3
+      ],
+      "explanation": "Atomic and ionic size, ionization energy and reactivity depend on nuclear attraction, screening, subshell occupancy and electron pairing.",
+      "derivation": [
+        "Compare electron counts first: isoelectronic ions have the same number of electrons.",
+        "For such ions, greater nuclear charge generally contracts the electron cloud.",
+        "For ionization exceptions, compare the energy and pairing of the removed electron."
+      ],
+      "workedExample": "Na⁺ and Mg²⁺ are isoelectronic; Mg²⁺ is smaller because its nuclear charge is greater.",
+      "misconception": "Do not apply a single across-period trend without checking subshell occupancy.",
+      "visualBrief": "Isoelectronic radius comparison with electron-shell diagrams.",
+      "practiceIds": [
+        "ja-c-periodicity-multi",
+        "ja-c-periodicity-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "conceptIds": [
+        "ja26-chemistry-hydrogen-01",
+        "ja26-chemistry-hydrogen-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-hydrogen",
+      "title": "Hydrides and isotopes",
+      "sourcePages": [
+        3
+      ],
+      "explanation": "Hydrogen compounds differ according to bonding: saline hydrides contain hydride ions; many nonmetal hydrides are covalent; interstitial hydrides involve hydrogen in metallic structures.",
+      "derivation": [
+        "Compare the electronegativity and structure of the partner element.",
+        "In ionic hydrides assign hydrogen oxidation number −1; in ordinary nonmetal hydrides assign +1 when the partner is more electronegative.",
+        "Isotope substitution changes mass without changing atomic number; this affects physical properties."
+      ],
+      "workedExample": "NaH is a saline hydride and CH₄ is a covalent hydride. D₂O has deuterium in place of ordinary hydrogen.",
+      "misconception": "Hydrogen does not have oxidation number +1 in every compound.",
+      "visualBrief": "Hydride bonding comparison and H₂O/D₂O mass visualization.",
+      "practiceIds": [
+        "ja-c-hydrogen-multi",
+        "ja-c-hydrogen-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-s-block",
+      "conceptIds": [
+        "ja26-chemistry-s-block-01",
+        "ja26-chemistry-s-block-02",
+        "ja26-chemistry-s-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-s-block",
+      "title": "Group trends and lithium anomalies",
+      "sourcePages": [
+        3,
+        4
+      ],
+      "explanation": "Small highly polarizing ions produce exceptions to group trends. Distinguish ionic lattice stabilization from hydration and covalent character.",
+      "derivation": [
+        "Compare ion radius and charge density.",
+        "High polarizing power promotes distortion of the anion electron cloud.",
+        "Relate thermal stability and solubility to competing lattice and hydration energies rather than size alone."
+      ],
+      "workedExample": "Li₂CO₃ decomposes on heating more readily than Na₂CO₃; Li⁺ has greater polarizing power.",
+      "misconception": "Do not assume every lithium compound follows the same trend as other alkali-metal compounds.",
+      "visualBrief": "Group comparison matrix with radius and polarizing power.",
+      "practiceIds": [
+        "ja-c-s-block-multi",
+        "ja-c-s-block-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-p-block",
+      "conceptIds": [
+        "ja26-chemistry-p-block-01",
+        "ja26-chemistry-p-block-02",
+        "ja26-chemistry-p-block-04",
+        "ja26-chemistry-p-block-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-p-block",
+      "title": "Structure, Lewis acidity and main-group anomalies",
+      "sourcePages": [
+        4
+      ],
+      "explanation": "Electron deficiency, lone pairs and symmetry explain important differences between compounds of main-group elements.",
+      "derivation": [
+        "Count central-atom valence electrons and bonding domains.",
+        "For electron-deficient BF₃, an empty orbital can accept an electron pair from a Lewis base.",
+        "For phosphorus oxoacids count O–H bonds for ordinary acid basicity; P–H bonds are not ionizable in that sense."
+      ],
+      "workedExample": "H₃PO₃ has two O–H bonds and one P–H bond; it is dibasic, not tribasic.",
+      "misconception": "Do not infer acid basicity merely from total hydrogen count.",
+      "visualBrief": "Molecular geometry and oxoacid bond map with selectable O–H and P–H sites.",
+      "practiceIds": [
+        "ja-c-p-block-multi",
+        "ja-c-p-block-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-d-block",
+      "conceptIds": [
+        "ja26-chemistry-d-block-01",
+        "ja26-chemistry-d-block-02",
+        "ja26-chemistry-d-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-d-block",
+      "title": "Transition-metal redox and d-electron counts",
+      "sourcePages": [
+        4,
+        5
+      ],
+      "explanation": "Variable oxidation states arise because valence s and d electrons can participate in bonding. Count electrons and balance half reactions rather than memorizing oxidant strength alone.",
+      "derivation": [
+        "Determine oxidation number from total ligand or oxide charge.",
+        "For common transition cations, remove ns electrons before (n−1)d electrons.",
+        "In redox balance, the oxidation-state change per atom determines electron transfer."
+      ],
+      "workedExample": "Fe²⁺ is d⁶, while Fe³⁺ is d⁵; converting Fe²⁺ to Fe³⁺ releases one electron.",
+      "misconception": "Do not assign d count from the neutral atom's total valence electrons without removing cation electrons.",
+      "visualBrief": "Oxidation-state ladder and d-orbital occupancy cards.",
+      "practiceIds": [
+        "ja-c-d-block-multi",
+        "ja-c-d-block-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-f-block",
+      "conceptIds": [
+        "ja26-chemistry-f-block-01",
+        "ja26-chemistry-f-block-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-f-block",
+      "title": "Lanthanoid contraction and oxidation states",
+      "sourcePages": [
+        5
+      ],
+      "explanation": "Poor shielding by 4f electrons leads to a gradual decrease in lanthanoid ionic radii at a fixed oxidation state. Actinoid oxidation states are often more variable.",
+      "derivation": [
+        "Compare ions of equal charge rather than neutral atoms indiscriminately.",
+        "Across the lanthanoids nuclear charge increases while added 4f electrons shield incompletely.",
+        "The contraction helps explain the similar radii of certain 4d and 5d transition elements."
+      ],
+      "workedExample": "Zr and Hf have similar radii and chemical properties, partly due to lanthanoid contraction.",
+      "misconception": "Contraction is a gradual trend, not a sudden collapse of the electron shell.",
+      "visualBrief": "Ionic-radius trend with 4f shielding illustration.",
+      "practiceIds": [
+        "ja-c-f-block-multi",
+        "ja-c-f-block-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-01",
+        "ja26-chemistry-coordination-02",
+        "ja26-chemistry-coordination-03",
+        "ja26-chemistry-coordination-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-coordination",
+      "title": "Ligand-field occupancy and isomer reasoning",
+      "sourcePages": [
+        5
+      ],
+      "explanation": "Coordination geometry and ligand field splitting determine allowed spatial arrangements and the spin-only magnetic response.",
+      "derivation": [
+        "Calculate metal oxidation state and d-electron count.",
+        "For an octahedral field, fill lower t₂g and upper eg levels according to relative splitting and pairing energy.",
+        "Count unpaired electrons n and estimate spin-only moment μ=√(n(n+2)) BM; determine cis/trans by ligand placement."
+      ],
+      "workedExample": "Low-spin octahedral d⁶ is t₂g⁶eg⁰ and diamagnetic; high-spin d⁶ has four unpaired electrons.",
+      "misconception": "The same oxidation state does not guarantee the same magnetic response with different ligands.",
+      "visualBrief": "Octahedral occupancy and cis/trans geometry controls; metal carbonyl bonding sketch.",
+      "practiceIds": [
+        "ja-c-coordination-multi",
+        "ja-c-coordination-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-metallurgy",
+      "conceptIds": [
+        "ja26-chemistry-metallurgy-01",
+        "ja26-chemistry-metallurgy-02",
+        "ja26-chemistry-metallurgy-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-metallurgy",
+      "title": "Thermodynamic selection of extraction routes",
+      "sourcePages": [
+        5
+      ],
+      "explanation": "Extraction depends on ore composition, separation properties, reduction energetics and competing reactions. Thermodynamic favorability alone does not establish industrial feasibility.",
+      "derivation": [
+        "Represent oxidation and reduction reactions with consistent amounts of oxygen.",
+        "Subtract appropriate oxide-formation Gibbs energies to find net reduction ΔG.",
+        "For electrochemical extraction, count electrons per metal ion; actual energy demand also includes losses."
+      ],
+      "workedExample": "If normalized oxidation ΔG for a reductant is −500 kJ and oxide formation for the metal is −300 kJ, net reduction is −200 kJ for those equations.",
+      "misconception": "A negative ΔG does not guarantee rapid or safe reaction.",
+      "visualBrief": "Conceptual Ellingham-style relative stability plot and extraction flow diagram.",
+      "practiceIds": [
+        "ja-c-metallurgy-multi",
+        "ja-c-metallurgy-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-qualitative",
+      "conceptIds": [
+        "ja26-chemistry-qualitative-01",
+        "ja26-chemistry-qualitative-02",
+        "ja26-chemistry-qualitative-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-qualitative",
+      "title": "Interpreting precipitation observations",
+      "sourcePages": [
+        5
+      ],
+      "explanation": "Qualitative analysis uses a sequence of observations because one precipitate color or one solubility behavior may not uniquely identify an ion.",
+      "derivation": [
+        "For each proposed ion, predict the relevant precipitate under the stated conditions.",
+        "Check whether the ionic product exceeds the solubility product.",
+        "Compare observations against all candidate ions and require confirmatory evidence when several possibilities remain."
+      ],
+      "workedExample": "In an idealized sample with possible Ag⁺ and Ba²⁺, a chloride precipitate supports Ag⁺ while a separate sulfate observation may distinguish Ba²⁺; a single observation is not a complete identification.",
+      "misconception": "Do not conclude identity from precipitate color alone.",
+      "visualBrief": "Virtual observation decision tree; no practical reagent quantities or procedures.",
+      "practiceIds": [
+        "ja-c-qualitative-multi",
+        "ja-c-qualitative-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-environment",
+      "conceptIds": [
+        "ja26-chemistry-environment-01",
+        "ja26-chemistry-environment-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-environment",
+      "title": "Pollutant pathways and prevention",
+      "sourcePages": [
+        5
+      ],
+      "explanation": "Environmental chemistry links a pollutant source to transport, transformation and effect. Preventing pollution at source is distinct from treating waste afterward.",
+      "derivation": [
+        "Identify the emission or discharge and its chemical form.",
+        "Trace atmospheric, water or soil transport and the relevant chemical transformation.",
+        "Compare source reduction, process redesign and end-of-pipe treatment for the stated goal."
+      ],
+      "workedExample": "Excess nitrogen and phosphorus inputs can drive algal growth and subsequent oxygen depletion when biomass decomposes.",
+      "misconception": "A biodegradable substance can still cause pollution at excessive loading.",
+      "visualBrief": "Source–pathway–impact diagram for nutrient pollution and mitigation.",
+      "practiceIds": [
+        "ja-c-environment-multi",
+        "ja-c-environment-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "conceptIds": [
+        "ja26-chemistry-organic-basics-01",
+        "ja26-chemistry-organic-basics-02",
+        "ja26-chemistry-organic-basics-03",
+        "ja26-chemistry-organic-basics-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-organic-basics",
+      "title": "Resonance, acidity and intermediate stability",
+      "sourcePages": [
+        5,
+        6
+      ],
+      "explanation": "Reason from electron distribution and stability of conjugate species. Resonance contributors describe one delocalized electronic structure rather than rapidly interchanging molecules.",
+      "derivation": [
+        "Draw the relevant conjugate base or reactive intermediate.",
+        "Identify resonance pathways, inductive effects and hyperconjugation where applicable.",
+        "Compare charge stabilization and equivalent contributors; distinguish structural isomers from stereoisomers."
+      ],
+      "workedExample": "Ethanoic acid is stronger than ethanol because the carboxylate distributes charge over two oxygen atoms.",
+      "misconception": "A carbocation and a carbanion need not be stabilized by the same substituents.",
+      "visualBrief": "Resonance contributor and charge-distribution overlays; meso symmetry cards.",
+      "practiceIds": [
+        "ja-c-organic-basics-multi",
+        "ja-c-organic-basics-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alkanes",
+      "conceptIds": [
+        "ja26-chemistry-alkanes-01",
+        "ja26-chemistry-alkanes-02",
+        "ja26-chemistry-alkanes-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-alkanes",
+      "title": "Conformations and carbon accounting",
+      "sourcePages": [
+        6
+      ],
+      "explanation": "Rotation about single bonds changes conformation without altering connectivity. Combustion and substitution questions also require conservation of atoms and recognition of equivalent sites.",
+      "derivation": [
+        "Use a Newman projection looking along the selected carbon-carbon bond.",
+        "Compare staggered and eclipsed positions, then anti and gauche arrangements for butane.",
+        "For substitution count chemically equivalent hydrogen environments, not all hydrogen atoms separately."
+      ],
+      "workedExample": "Butane has two constitutionally different monochlorination products: 1-chlorobutane and 2-chlorobutane, ignoring stereoisomers.",
+      "misconception": "Different conformations are not automatically different constitutional isomers.",
+      "visualBrief": "Newman rotation control with qualitative energy curve.",
+      "practiceIds": [
+        "ja-c-alkanes-multi",
+        "ja-c-alkanes-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-unsaturated",
+      "conceptIds": [
+        "ja26-chemistry-unsaturated-01",
+        "ja26-chemistry-unsaturated-02",
+        "ja26-chemistry-unsaturated-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-unsaturated",
+      "title": "Reconstructing an alkene from cleavage products",
+      "sourcePages": [
+        6
+      ],
+      "explanation": "Reaction products reveal the original double-bond substituents. In reductive ozonolysis, each alkene carbon becomes a carbonyl carbon.",
+      "derivation": [
+        "Identify whether each alkene carbon carries a hydrogen or two carbon substituents.",
+        "Map an aldehyde fragment to a carbon bearing hydrogen, and a ketone fragment to a carbon bearing two carbon substituents.",
+        "Rejoin the carbonyl carbon positions by a double bond and check carbon balance."
+      ],
+      "workedExample": "Ethanal plus propanone from reductive cleavage corresponds to CH₃CH=C(CH₃)₂.",
+      "misconception": "Do not infer oxidative cleavage products from reductive workup without checking conditions.",
+      "visualBrief": "Interactive carbon skeleton cleavage/reconstruction.",
+      "practiceIds": [
+        "ja-c-unsaturated-multi",
+        "ja-c-unsaturated-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-benzene",
+      "conceptIds": [
+        "ja26-chemistry-benzene-01",
+        "ja26-chemistry-benzene-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-benzene",
+      "title": "Aromatic directing effects",
+      "sourcePages": [
+        6
+      ],
+      "explanation": "Electrophilic aromatic substitution proceeds through an arenium-ion intermediate. Substituents alter intermediate stabilization and therefore relative substitution positions.",
+      "derivation": [
+        "Determine whether the existing group donates or withdraws electron density.",
+        "Compare resonance contributors for ortho, meta and para attack.",
+        "Separate directing effect from rate effect: halogens are deactivating yet ortho/para directing."
+      ],
+      "workedExample": "An alkyl group directs nitration mainly ortho/para; a nitro group generally directs meta.",
+      "misconception": "Deactivating does not always imply meta directing.",
+      "visualBrief": "Ring position highlights and qualitative intermediate resonance maps.",
+      "practiceIds": [
+        "ja-c-benzene-multi",
+        "ja-c-benzene-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-phenols",
+      "conceptIds": [
+        "ja26-chemistry-phenols-01",
+        "ja26-chemistry-phenols-02",
+        "ja26-chemistry-phenols-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-phenols",
+      "title": "Phenolic acidity and functional transformations",
+      "sourcePages": [
+        6,
+        7
+      ],
+      "explanation": "Phenol acidity and ring reactivity arise from conjugation of oxygen with the aromatic system. Follow changes at oxygen separately from changes on the ring.",
+      "derivation": [
+        "Compare phenoxide charge delocalization with a simple alkoxide.",
+        "Electron donation from oxygen activates aromatic substitution, especially ortho and para positions.",
+        "In a transformation map, distinguish ester formation at oxygen from substitution on ring carbon."
+      ],
+      "workedExample": "Salicylic acid contains a phenolic O–H and a carboxyl group; forming aspirin acetylates the phenolic oxygen.",
+      "misconception": "Phenol is not a carboxylic acid and does not behave identically in every acid-base test.",
+      "visualBrief": "Phenoxide resonance and phenol-to-derivatives reaction map.",
+      "practiceIds": [
+        "ja-c-phenols-multi",
+        "ja-c-phenols-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alkyl-halides",
+      "conceptIds": [
+        "ja26-chemistry-alkyl-halides-01",
+        "ja26-chemistry-alkyl-halides-02",
+        "ja26-chemistry-alkyl-halides-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-alkyl-halides",
+      "title": "Substitution and rearrangement reasoning",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "Mechanism depends on substrate, nucleophile and environment. A one-step backside substitution differs from an ionization pathway involving a carbocation.",
+      "derivation": [
+        "Identify the carbon attached to the leaving group and steric accessibility.",
+        "An ideal SN2 path has backside attack and inversion at the reacting stereocenter.",
+        "An SN1-type path can permit carbocation rearrangement; compare the plausible intermediate stabilities before predicting products."
+      ],
+      "workedExample": "A methyl halide favors SN2 with a suitable nucleophile because backside access is unobstructed and a methyl carbocation is unfavorable.",
+      "misconception": "Do not assume every substitution proceeds by one common mechanism.",
+      "visualBrief": "Backside approach versus planar carbocation mechanism diagrams.",
+      "practiceIds": [
+        "ja-c-alkyl-halides-multi",
+        "ja-c-alkyl-halides-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alcohols",
+      "conceptIds": [
+        "ja26-chemistry-alcohols-01",
+        "ja26-chemistry-alcohols-02",
+        "ja26-chemistry-alcohols-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-alcohols",
+      "title": "Oxidation by alcohol class",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "The carbon bearing OH determines primary, secondary or tertiary classification. Oxidation paths differ according to its attached hydrogen atoms.",
+      "derivation": [
+        "Classify the hydroxyl-bearing carbon by number of carbon neighbors.",
+        "Primary alcohols can give aldehydes and then carboxylic acids; secondary alcohols give ketones under suitable oxidation.",
+        "Tertiary alcohols lack a hydrogen at the hydroxyl-bearing carbon; ordinary oxidation to a carbonyl without C–C cleavage is not available."
+      ],
+      "workedExample": "Propan-2-ol oxidizes to propanone; propan-1-ol can oxidize to propanal and then propanoic acid.",
+      "misconception": "Do not assume every alcohol yields an aldehyde.",
+      "visualBrief": "Alcohol-class reaction tree highlighting the hydroxyl-bearing carbon.",
+      "practiceIds": [
+        "ja-c-alcohols-multi",
+        "ja-c-alcohols-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-ethers",
+      "conceptIds": [
+        "ja26-chemistry-ethers-01",
+        "ja26-chemistry-ethers-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-ethers",
+      "title": "Ether connectivity and retrosynthesis",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "Williamson ether formation uses a suitable alkoxide and an accessible alkyl electrophile. Choose which side is the electrophile to avoid steric limitations.",
+      "derivation": [
+        "Split the target ether into a potential alkoxide and alkyl fragment.",
+        "Prefer methyl or unhindered primary electrophilic carbon for SN2 formation.",
+        "In cleavage reasoning, compare alkyl and aryl C–O bonds and the mechanistically accessible site."
+      ],
+      "workedExample": "For anisole, the phenoxide/methyl-electrophile disconnection is appropriate; aryl carbon does not undergo ordinary backside SN2.",
+      "misconception": "Do not choose a tertiary electrophile just because it is one possible disconnection.",
+      "visualBrief": "Ether bond disconnection and accessible-carbon visual.",
+      "practiceIds": [
+        "ja-c-ethers-multi",
+        "ja-c-ethers-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "conceptIds": [
+        "ja26-chemistry-carbonyls-01",
+        "ja26-chemistry-carbonyls-02",
+        "ja26-chemistry-carbonyls-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-carbonyls",
+      "title": "Carbonyl reactivity and reaction selection",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "The polarized C=O bond makes its carbon electrophilic. Additional structural features, especially alpha hydrogens, determine which transformations are possible.",
+      "derivation": [
+        "Identify aldehyde or ketone structure and alpha carbon positions.",
+        "For aldol reasoning, check for an enolizable alpha hydrogen; for Cannizzaro, identify suitable non-enolizable aldehydes.",
+        "In haloform reasoning, identify a methyl ketone or a compound convertible to it under the stated test."
+      ],
+      "workedExample": "Benzaldehyde lacks alpha hydrogen and is a standard Cannizzaro substrate; ethanal has alpha hydrogens and can undergo self-aldol.",
+      "misconception": "Do not apply the Cannizzaro rule to every carbonyl compound without checking aldehyde structure.",
+      "visualBrief": "Carbonyl reaction decision tree with alpha-H highlighting.",
+      "practiceIds": [
+        "ja-c-carbonyls-multi",
+        "ja-c-carbonyls-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carboxylic",
+      "conceptIds": [
+        "ja26-chemistry-carboxylic-01",
+        "ja26-chemistry-carboxylic-02",
+        "ja26-chemistry-carboxylic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-carboxylic",
+      "title": "Carbon counting in acid derivatives",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "Carboxylic acids and derivatives have common acyl connectivity. Hydrolysis and reduction can change the functional group without necessarily changing the carbon count.",
+      "derivation": [
+        "Mark the carboxyl carbon as part of the parent chain.",
+        "For nitrile hydrolysis, the nitrile carbon becomes the carboxyl carbon.",
+        "For reduction of a carboxylic acid to a primary alcohol, the acyl carbon becomes the CH₂OH carbon."
+      ],
+      "workedExample": "Propanenitrile gives propanoic acid on hydrolysis; reduction of the acid can give propan-1-ol.",
+      "misconception": "Do not omit the nitrile carbon when naming the product acid.",
+      "visualBrief": "Atom-mapped nitrile, acid, ester and alcohol network.",
+      "practiceIds": [
+        "ja-c-carboxylic-multi",
+        "ja-c-carboxylic-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-amines",
+      "conceptIds": [
+        "ja26-chemistry-amines-01",
+        "ja26-chemistry-amines-02",
+        "ja26-chemistry-amines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-amines",
+      "title": "Nitrogen transformations and carbon tracking",
+      "sourcePages": [
+        7
+      ],
+      "explanation": "Amine preparation and reactions are distinguished by starting functional group, nitrogen substitution and whether carbon count changes.",
+      "derivation": [
+        "Compare a nitrile reduction with an amide degradation by following the functional carbon.",
+        "Nitrile reduction retains its carbon as a methylene group attached to nitrogen.",
+        "Hofmann bromamide degradation yields a primary amine with one fewer carbon than the starting primary amide."
+      ],
+      "workedExample": "Propanamide can yield ethanamine through Hofmann degradation, whereas propanenitrile reduction gives propan-1-amine.",
+      "misconception": "Do not assume all nitrogen-containing precursors give amines with equal carbon count.",
+      "visualBrief": "Atom-mapped nitrile and amide pathways plus conceptual diazonium reaction map.",
+      "practiceIds": [
+        "ja-c-amines-multi",
+        "ja-c-amines-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-haloarenes",
+      "conceptIds": [
+        "ja26-chemistry-haloarenes-01",
+        "ja26-chemistry-haloarenes-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-haloarenes",
+      "title": "Activated aromatic substitution",
+      "sourcePages": [
+        8
+      ],
+      "explanation": "An aryl halide differs from an alkyl halide in hybridization and conjugation. Electron-withdrawing groups at suitable ring positions can stabilize an addition–elimination intermediate.",
+      "derivation": [
+        "Identify the halogen-bearing sp² carbon.",
+        "Compare stabilization of the anionic intermediate when an electron-withdrawing group is ortho or para to the leaving group.",
+        "Keep aryl–aryl and aryl–alkyl coupling products distinct by tracking the carbon fragments."
+      ],
+      "workedExample": "A para-nitro substituent can activate an aryl halide toward nucleophilic aromatic substitution relative to unsubstituted chlorobenzene.",
+      "misconception": "Do not model conventional nucleophilic aromatic substitution as ordinary backside SN2.",
+      "visualBrief": "Ring resonance map and conceptual coupling fragment comparison.",
+      "practiceIds": [
+        "ja-c-haloarenes-multi",
+        "ja-c-haloarenes-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-biomolecules",
+      "conceptIds": [
+        "ja26-chemistry-biomolecules-01",
+        "ja26-chemistry-biomolecules-02",
+        "ja26-chemistry-biomolecules-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-biomolecules",
+      "title": "Linkages and reducing carbohydrates",
+      "sourcePages": [
+        8
+      ],
+      "explanation": "Reducing behavior depends on whether an anomeric center can access an open-chain reducing form. Peptides and nucleic acids use distinct covalent linkages.",
+      "derivation": [
+        "Identify which anomeric carbons participate in glycosidic bonding.",
+        "A free hemiacetal center can allow ring opening; locking both anomeric centers can prevent it.",
+        "For peptides count one amide linkage per joining of adjacent amino acids; nucleic acids contain phosphodiester linkages."
+      ],
+      "workedExample": "Maltose has one free anomeric center; sucrose links both anomeric centers and is nonreducing.",
+      "misconception": "Do not equate all disaccharides with reducing sugars.",
+      "visualBrief": "Carbohydrate ring linkage and peptide backbone visualization.",
+      "practiceIds": [
+        "ja-c-biomolecules-multi",
+        "ja-c-biomolecules-numeric"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-polymers",
+      "conceptIds": [
+        "ja26-chemistry-polymers-01",
+        "ja26-chemistry-polymers-02",
+        "ja26-chemistry-polymers-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-polymers",
+      "title": "Repeat units and polymer classification",
+      "sourcePages": [
+        8
+      ],
+      "explanation": "A polymer's repeat structure reveals its monomer connectivity and possible formation route. Distinguish addition chains from condensation polymers with small-molecule elimination.",
+      "derivation": [
+        "Locate the repeating backbone segment and its substituents.",
+        "For a vinyl addition polymer, reconstruct the monomer by placing a double bond between the two backbone carbons in the repeat.",
+        "For condensation polymers, identify functional-group linkages such as amide or ester bonds."
+      ],
+      "workedExample": "PVC has repeat unit –CH₂–CHCl– from vinyl chloride; nylon contains amide linkages.",
+      "misconception": "Do not assume every polymer forms by addition across a C=C bond.",
+      "visualBrief": "Monomer-to-repeat transformation and linkage classification.",
+      "practiceIds": [
+        "ja-c-polymers-multi",
+        "ja-c-polymers-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-everyday",
+      "conceptIds": [
+        "ja26-chemistry-everyday-01",
+        "ja26-chemistry-everyday-02",
+        "ja26-chemistry-everyday-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-everyday",
+      "title": "Molecular roles in everyday chemistry",
+      "sourcePages": [
+        8
+      ],
+      "explanation": "Different chemical products serve different functions. A surfactant has water-compatible and oil-compatible regions; drug classes are distinguished by their broad intended actions, not dosing or structure.",
+      "derivation": [
+        "Identify a surfactant's hydrophilic head and hydrophobic tail.",
+        "In water, aggregates can incorporate oily material in their nonpolar interior while polar groups contact water.",
+        "Distinguish an antacid's acid-neutralizing action from an analgesic's pain-relieving class; examples are descriptive, not medical advice."
+      ],
+      "workedExample": "Soap can form poorly soluble salts with hardness ions, reducing effective cleansing compared with many synthetic detergents.",
+      "misconception": "A product class is not a recommendation for an individual to use it.",
+      "visualBrief": "Micelle diagram and nonclinical classification cards.",
+      "practiceIds": [
+        "ja-c-everyday-multi",
+        "ja-c-everyday-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-practical-organic",
+      "conceptIds": [
+        "ja26-chemistry-practical-organic-01",
+        "ja26-chemistry-practical-organic-02",
+        "ja26-chemistry-practical-organic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-lesson-practical-organic",
+      "title": "Functional-group identification by evidence",
+      "sourcePages": [
+        8
+      ],
+      "explanation": "An observation supports a structural hypothesis only when alternative explanations are considered. Use paired simulated observations and known candidate structures.",
+      "derivation": [
+        "Identify the functional groups that could explain each observed result.",
+        "Eliminate candidates inconsistent with the combined observations.",
+        "If multiple structures survive, report ambiguity and select a distinguishing observation rather than overclaiming."
+      ],
+      "workedExample": "For a known candidate set of ethanal and propanone, a positive carbonyl observation is shared; a positive aldehyde-selective observation favors ethanal.",
+      "misconception": "A single positive carbonyl observation cannot distinguish aldehyde from ketone.",
+      "visualBrief": "Simulated functional-group evidence grid with candidate elimination.",
+      "practiceIds": [
+        "ja-c-practical-organic-multi",
+        "ja-c-practical-organic-single"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-01",
+        "ja26-chemistry-stoichiometry-02",
+        "ja26-chemistry-stoichiometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-stoichiometry-multi",
+      "format": "multiple-correct",
+      "stem": "For 2A+B→C with 5 mol A and 3 mol B at complete limiting-reagent conversion, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B is exhausted."
+        },
+        {
+          "id": "b",
+          "text": "A is limiting."
+        },
+        {
+          "id": "c",
+          "text": "0.5 mol B remains."
+        },
+        {
+          "id": "d",
+          "text": "2.5 mol C forms."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "A/2=2.5 and B/1=3, so extent is 2.5 mol. B consumption is 2.5 mol, leaving 0.5 mol.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-01",
+        "ja26-chemistry-stoichiometry-02",
+        "ja26-chemistry-stoichiometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-stoichiometry-numeric",
+      "format": "numeric",
+      "stem": "A reaction produces one mole of intermediate per mole of limiting reactant. Starting with 4 mol limiting reactant, the isolated intermediate yield is 75%. A second reaction gives 2 mol product per mol intermediate at 80% yield. Find final product in mol.",
+      "correct": "4.8",
+      "solution": "First intermediate=4×0.75=3 mol. Second theoretical product=6 mol; actual=6×0.80=4.8 mol.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-gas-liquid",
+      "conceptIds": [
+        "ja26-chemistry-gas-liquid-01",
+        "ja26-chemistry-gas-liquid-02",
+        "ja26-chemistry-gas-liquid-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-gas-liquid-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about ideal gases at equal temperature are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The heavier gas has higher rms speed."
+        },
+        {
+          "id": "b",
+          "text": "For an ideal gas Z=1."
+        },
+        {
+          "id": "c",
+          "text": "Mean translational kinetic energies are equal."
+        },
+        {
+          "id": "d",
+          "text": "Rms speed decreases as molar mass increases."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Mean translational energy is 3kT/2 per molecule and rms speed is proportional to M⁻¹ᐟ². The ideal equation gives Z=1.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-gas-liquid",
+      "conceptIds": [
+        "ja26-chemistry-gas-liquid-01",
+        "ja26-chemistry-gas-liquid-02",
+        "ja26-chemistry-gas-liquid-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-gas-liquid-numeric",
+      "format": "numeric",
+      "stem": "An ideal gas of molar mass 8 g/mol is at 400 K; another of molar mass 18 g/mol is at 900 K. Find the ratio of their rms speeds (first/second).",
+      "correct": "1",
+      "solution": "The squared ratio is (400/8)/(900/18)=50/50=1, so the speed ratio is 1.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-atomic",
+      "conceptIds": [
+        "ja26-chemistry-atomic-01",
+        "ja26-chemistry-atomic-02",
+        "ja26-chemistry-atomic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-atomic-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements are valid for hydrogenic orbitals?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An orbital accommodates at most two electrons."
+        },
+        {
+          "id": "b",
+          "text": "An emission transition to lower n releases energy."
+        },
+        {
+          "id": "c",
+          "text": "A p subshell has five orbitals."
+        },
+        {
+          "id": "d",
+          "text": "For n=3, l=2 is allowed."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "l=0,1,2 for n=3. p has three orbitals. Lower hydrogenic energy means photon emission; opposite spins permit two electrons per orbital.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-atomic",
+      "conceptIds": [
+        "ja26-chemistry-atomic-01",
+        "ja26-chemistry-atomic-02",
+        "ja26-chemistry-atomic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-atomic-numeric",
+      "format": "numeric",
+      "stem": "Find the energy in eV of the 2→1 transition of He⁺ using 13.6 eV for the hydrogen ground-state binding magnitude.",
+      "correct": "40.8",
+      "solution": "For Z=2, ΔE=13.6×4×(1−1/4)=40.8 eV.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-bonding",
+      "conceptIds": [
+        "ja26-chemistry-bonding-01",
+        "ja26-chemistry-bonding-02",
+        "ja26-chemistry-bonding-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-bonding-multi",
+      "format": "multiple-correct",
+      "stem": "For O₂ and O₂⁺ in the elementary MO model, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O₂ is paramagnetic."
+        },
+        {
+          "id": "b",
+          "text": "O₂⁺ has no unpaired electrons."
+        },
+        {
+          "id": "c",
+          "text": "O₂⁺ has higher bond order than O₂."
+        },
+        {
+          "id": "d",
+          "text": "Removing an antibonding electron strengthens the bond in this model."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "O₂ has two unpaired π* electrons. Removing one leaves one unpaired and raises bond order by 0.5.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-bonding",
+      "conceptIds": [
+        "ja26-chemistry-bonding-01",
+        "ja26-chemistry-bonding-02",
+        "ja26-chemistry-bonding-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-bonding-numeric",
+      "format": "numeric",
+      "stem": "What is the bond order of O₂²⁻ in the elementary molecular orbital model?",
+      "correct": "1",
+      "solution": "O₂ has bond order 2. Adding two electrons to antibonding π* orbitals decreases it by 1.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-thermo",
+      "conceptIds": [
+        "ja26-chemistry-thermo-01",
+        "ja26-chemistry-thermo-02",
+        "ja26-chemistry-thermo-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-thermo-multi",
+      "format": "multiple-correct",
+      "stem": "At fixed temperature and pressure, which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hess's law follows from enthalpy being a state function."
+        },
+        {
+          "id": "b",
+          "text": "A reaction with ΔH negative and ΔS negative can become unfavorable as T rises."
+        },
+        {
+          "id": "c",
+          "text": "ΔG negative favors the forward reaction for the specified composition."
+        },
+        {
+          "id": "d",
+          "text": "Heat is always a state function."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Heat depends on path. ΔG=ΔH−TΔS increases with T when ΔS is negative, and the sign gives the thermodynamic direction.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-thermo",
+      "conceptIds": [
+        "ja26-chemistry-thermo-01",
+        "ja26-chemistry-thermo-02",
+        "ja26-chemistry-thermo-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-thermo-numeric",
+      "format": "numeric",
+      "stem": "A process has ΔH=+24 kJ/mol and ΔS=+80 J/(mol K), assumed constant. Find the temperature in kelvin at which ΔG=0.",
+      "correct": "300",
+      "solution": "Convert 24 kJ to 24000 J. T=ΔH/ΔS=24000/80=300 K.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01",
+        "ja26-chemistry-equilibrium-02",
+        "ja26-chemistry-equilibrium-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-equilibrium-multi",
+      "format": "multiple-correct",
+      "stem": "Two hypothetical monovalent salts MX and NX have Ksp 10⁻⁸ and 10⁻⁶ respectively. Initially [M⁺]=[N⁺]=0.01 M. Which statements hold in an ideal solution before precipitation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NX saturation starts at [X⁻]=10⁻⁴ M."
+        },
+        {
+          "id": "b",
+          "text": "MX reaches saturation first as X⁻ rises."
+        },
+        {
+          "id": "c",
+          "text": "At Q<K, the forward dissolution reaction is thermodynamically favored."
+        },
+        {
+          "id": "d",
+          "text": "Both salts have identical saturation thresholds."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Thresholds are 10⁻⁶ and 10⁻⁴ M. For the dissolution reaction, ΔG=RT ln(Q/K), negative when Q<K.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01",
+        "ja26-chemistry-equilibrium-02",
+        "ja26-chemistry-equilibrium-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-equilibrium-numeric",
+      "format": "numeric",
+      "stem": "For an ideal solution with two hypothetical salts MCl and NCl, Ksp values are 2×10⁻⁸ and 6×10⁻⁸. Initially [M⁺]=0.02 M and [N⁺]=0.01 M. Find the ratio of initial chloride saturation thresholds for NCl to MCl.",
+      "correct": "6",
+      "solution": "MCl threshold=2×10⁻⁸/0.02=10⁻⁶ M. NCl threshold=6×10⁻⁸/0.01=6×10⁻⁶ M. Ratio=6.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-electrochem",
+      "conceptIds": [
+        "ja26-chemistry-electrochem-01",
+        "ja26-chemistry-electrochem-02",
+        "ja26-chemistry-electrochem-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-electrochem-multi",
+      "format": "multiple-correct",
+      "stem": "For an ideal galvanic cell at 298 K with fixed E° and n, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A positive E corresponds to negative reaction Gibbs energy."
+        },
+        {
+          "id": "b",
+          "text": "At equilibrium E=0."
+        },
+        {
+          "id": "c",
+          "text": "At equilibrium the standard cell potential must be zero."
+        },
+        {
+          "id": "d",
+          "text": "E decreases as the reaction quotient increases."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "The Nernst equation decreases with log Q. ΔG=−nFE, so E=0 at equilibrium and E>0 implies ΔG<0. E° need not vanish.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-electrochem",
+      "conceptIds": [
+        "ja26-chemistry-electrochem-01",
+        "ja26-chemistry-electrochem-02",
+        "ja26-chemistry-electrochem-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-electrochem-numeric",
+      "format": "numeric",
+      "stem": "A current passes 0.30 mol electrons through a cell depositing a divalent metal. If current efficiency for deposition is 80%, find millimoles of deposited metal.",
+      "correct": "120",
+      "solution": "Useful electron amount=0.30×0.8=0.24 mol. Two electrons per metal atom give 0.12 mol=120 mmol.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-01",
+        "ja26-chemistry-kinetics-02",
+        "ja26-chemistry-kinetics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-kinetics-multi",
+      "format": "multiple-correct",
+      "stem": "For a first-order reaction at fixed temperature, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Half-life is independent of initial concentration."
+        },
+        {
+          "id": "b",
+          "text": "Rate constant has units of inverse time."
+        },
+        {
+          "id": "c",
+          "text": "Rate is constant throughout the reaction."
+        },
+        {
+          "id": "d",
+          "text": "A plot of ln[A] against time is linear."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Rate=k[A] decreases as [A] falls. Integration gives linear ln[A] and constant half-life; k has units time⁻¹.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-01",
+        "ja26-chemistry-kinetics-02",
+        "ja26-chemistry-kinetics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-kinetics-numeric",
+      "format": "numeric",
+      "stem": "A first-order reaction consumes 87.5% of its reactant in 18 min. Find the half-life in minutes.",
+      "correct": "6",
+      "solution": "Remaining fraction is 12.5%=1/8=(1/2)³. Three half-lives take 18 min, so each is 6 min.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solids",
+      "conceptIds": [
+        "ja26-chemistry-solids-01",
+        "ja26-chemistry-solids-02",
+        "ja26-chemistry-solids-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-solids-multi",
+      "format": "multiple-correct",
+      "stem": "For an ideal fcc monatomic lattice, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Atoms touch along the body diagonal."
+        },
+        {
+          "id": "b",
+          "text": "There are four atoms per conventional cubic cell."
+        },
+        {
+          "id": "c",
+          "text": "Removing atoms while fixing cell size reduces density."
+        },
+        {
+          "id": "d",
+          "text": "Nearest-neighbor coordination is 12."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "The fcc atoms touch along face diagonals, with 12 nearest neighbors. Four effective atoms occupy a full conventional cell.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solids",
+      "conceptIds": [
+        "ja26-chemistry-solids-01",
+        "ja26-chemistry-solids-02",
+        "ja26-chemistry-solids-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-solids-numeric",
+      "format": "numeric",
+      "stem": "An fcc crystal has nominal density 8 g/cm³ with fully occupied sites. If 2% of sites are vacant uniformly and cell dimensions remain unchanged, find the density in g/cm³.",
+      "correct": "7.84",
+      "solution": "Mass per cell becomes 0.98 times the original at unchanged volume. Density=8×0.98=7.84 g/cm³.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solutions",
+      "conceptIds": [
+        "ja26-chemistry-solutions-01",
+        "ja26-chemistry-solutions-02",
+        "ja26-chemistry-solutions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-solutions-multi",
+      "format": "multiple-correct",
+      "stem": "For ideal dilute solutions at fixed solvent, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dimer formation can reduce i below one."
+        },
+        {
+          "id": "b",
+          "text": "At equal molality, larger i gives greater freezing-point depression."
+        },
+        {
+          "id": "c",
+          "text": "Freezing-point depression is proportional to effective particle molality."
+        },
+        {
+          "id": "d",
+          "text": "Complete dissociation of a 1:2 electrolyte gives i=2."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "ΔTf=iKfm. Dimerization reduces particle count. A fully dissociated 1:2 electrolyte produces three ions, i=3.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solutions",
+      "conceptIds": [
+        "ja26-chemistry-solutions-01",
+        "ja26-chemistry-solutions-02",
+        "ja26-chemistry-solutions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-solutions-numeric",
+      "format": "numeric",
+      "stem": "A 0.10 molal ideal solute dissociates into three ions with 60% dissociation. For Kf=2 K kg/mol, find the freezing-point depression in K.",
+      "correct": "0.44",
+      "solution": "i=1+2×0.6=2.2. ΔTf=2.2×2×0.10=0.44 K.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-surfaces",
+      "conceptIds": [
+        "ja26-chemistry-surfaces-01",
+        "ja26-chemistry-surfaces-02",
+        "ja26-chemistry-surfaces-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-surfaces-multi",
+      "format": "multiple-correct",
+      "stem": "For the usual Freundlich adsorption model over its valid range, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Adsorption occurs at an interface."
+        },
+        {
+          "id": "b",
+          "text": "The relation predicts a fixed saturation plateau at all high pressures."
+        },
+        {
+          "id": "c",
+          "text": "The log–log slope is 1/n."
+        },
+        {
+          "id": "d",
+          "text": "A log–log plot is linear."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "The logarithmic form gives slope 1/n. A positive power law does not itself approach a plateau. Adsorption is a surface phenomenon.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-surfaces",
+      "conceptIds": [
+        "ja26-chemistry-surfaces-01",
+        "ja26-chemistry-surfaces-02",
+        "ja26-chemistry-surfaces-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-surfaces-numeric",
+      "format": "numeric",
+      "stem": "At fixed temperature an adsorbent follows x/m=kP^(1/2). Pressure increases by a factor of 9 within the model range. Find the ratio of final to initial adsorbed amount per unit mass.",
+      "correct": "3",
+      "solution": "The ratio is (P2/P1)^(1/2)=√9=3.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-periodicity",
+      "conceptIds": [
+        "ja26-chemistry-periodicity-01",
+        "ja26-chemistry-periodicity-02",
+        "ja26-chemistry-periodicity-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-periodicity-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements are true for the indicated ground-state species?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na⁺ and Mg²⁺ are isoelectronic."
+        },
+        {
+          "id": "b",
+          "text": "The first ionization energy of B is lower than Be because a 2p electron is removed."
+        },
+        {
+          "id": "c",
+          "text": "Mg²⁺ is larger than Na⁺."
+        },
+        {
+          "id": "d",
+          "text": "The first ionization energy of O is lower than N because paired 2p electrons repel."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Both ions have ten electrons, and Mg²⁺ has greater nuclear charge, so it is smaller. The Be/B and N/O deviations follow subshell energy and pairing.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-periodicity",
+      "conceptIds": [
+        "ja26-chemistry-periodicity-01",
+        "ja26-chemistry-periodicity-02",
+        "ja26-chemistry-periodicity-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-periodicity-single",
+      "format": "single-choice",
+      "stem": "Which is smallest among these isoelectronic species?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mg²⁺"
+        },
+        {
+          "id": "b",
+          "text": "F⁻"
+        },
+        {
+          "id": "c",
+          "text": "Na⁺"
+        },
+        {
+          "id": "d",
+          "text": "O²⁻"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "All have ten electrons. Mg²⁺ has nuclear charge +12, the highest, and pulls the electron cloud most strongly inward.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "conceptIds": [
+        "ja26-chemistry-hydrogen-01",
+        "ja26-chemistry-hydrogen-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-hydrogen-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about hydrogen chemistry are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Deuterium has two protons."
+        },
+        {
+          "id": "b",
+          "text": "Heavy water contains the hydrogen isotope deuterium."
+        },
+        {
+          "id": "c",
+          "text": "In NaH hydrogen has oxidation number −1."
+        },
+        {
+          "id": "d",
+          "text": "CH₄ is a covalent hydride."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Deuterium has one proton and one neutron. NaH contains hydride; methane is covalent; D₂O contains deuterium.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "conceptIds": [
+        "ja26-chemistry-hydrogen-01",
+        "ja26-chemistry-hydrogen-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-hydrogen-single",
+      "format": "single-choice",
+      "stem": "Which species is classified as an ionic hydride?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CH₄"
+        },
+        {
+          "id": "b",
+          "text": "H₂O"
+        },
+        {
+          "id": "c",
+          "text": "NaH"
+        },
+        {
+          "id": "d",
+          "text": "NH₃"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "NaH is a saline hydride with Na⁺ and H⁻. The others contain covalent bonds.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-s-block",
+      "conceptIds": [
+        "ja26-chemistry-s-block-01",
+        "ja26-chemistry-s-block-02",
+        "ja26-chemistry-s-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-s-block-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about s-block trends are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Beryllium compounds often show appreciable covalent character."
+        },
+        {
+          "id": "b",
+          "text": "Lithium has unusually high polarizing power among alkali-metal cations."
+        },
+        {
+          "id": "c",
+          "text": "Mg(OH)₂ is generally less soluble in water than Ba(OH)₂."
+        },
+        {
+          "id": "d",
+          "text": "Li₂CO₃ is thermally more stable than Na₂CO₃."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Small Li⁺ and Be²⁺ polarize anions. Lithium carbonate is less thermally stable than sodium carbonate; hydroxide solubility generally increases down group 2.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-s-block",
+      "conceptIds": [
+        "ja26-chemistry-s-block-01",
+        "ja26-chemistry-s-block-02",
+        "ja26-chemistry-s-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-s-block-single",
+      "format": "single-choice",
+      "stem": "Which carbonate is most prone to thermal decomposition among these alkali-metal carbonates?",
+      "options": [
+        {
+          "id": "a",
+          "text": "K₂CO₃"
+        },
+        {
+          "id": "b",
+          "text": "Li₂CO₃"
+        },
+        {
+          "id": "c",
+          "text": "Rb₂CO₃"
+        },
+        {
+          "id": "d",
+          "text": "Na₂CO₃"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Li⁺ is smallest and most polarizing. Lithium carbonate decomposes more readily than the other listed alkali-metal carbonates.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-p-block",
+      "conceptIds": [
+        "ja26-chemistry-p-block-01",
+        "ja26-chemistry-p-block-02",
+        "ja26-chemistry-p-block-04",
+        "ja26-chemistry-p-block-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-p-block-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about main-group compounds are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "H₃PO₂ is monobasic."
+        },
+        {
+          "id": "b",
+          "text": "H₃PO₃ is tribasic."
+        },
+        {
+          "id": "c",
+          "text": "XeF₂ has a linear molecular geometry."
+        },
+        {
+          "id": "d",
+          "text": "BF₃ acts as a Lewis acid."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "BF₃ accepts an electron pair. H₃PO₃ has two O–H groups; H₃PO₂ has one. XeF₂ is AX₂E₃ with linear bonding arrangement.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-p-block",
+      "conceptIds": [
+        "ja26-chemistry-p-block-01",
+        "ja26-chemistry-p-block-02",
+        "ja26-chemistry-p-block-04",
+        "ja26-chemistry-p-block-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-p-block-numeric",
+      "format": "numeric",
+      "stem": "How many ionizable O–H protons in total occur in one molecule each of H₃PO₂, H₃PO₃ and H₃PO₄?",
+      "correct": "6",
+      "solution": "Their structures contain respectively one, two and three O–H groups. Total=1+2+3=6.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-d-block",
+      "conceptIds": [
+        "ja26-chemistry-d-block-01",
+        "ja26-chemistry-d-block-02",
+        "ja26-chemistry-d-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-d-block-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about transition elements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mn in MnO₄⁻ is +7."
+        },
+        {
+          "id": "b",
+          "text": "Transition metals frequently exhibit multiple oxidation states."
+        },
+        {
+          "id": "c",
+          "text": "Fe³⁺ is d⁶."
+        },
+        {
+          "id": "d",
+          "text": "Cr in Cr₂O₇²⁻ is +6."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Charge balance gives Mn+7 and Cr+6. Fe³⁺ is d⁵, after removing 4s electrons and one 3d electron.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-d-block",
+      "conceptIds": [
+        "ja26-chemistry-d-block-01",
+        "ja26-chemistry-d-block-02",
+        "ja26-chemistry-d-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-d-block-numeric",
+      "format": "numeric",
+      "stem": "A hypothetical redox mixture contains 0.2 mol Fe²⁺ and 0.1 mol Sn²⁺, completely oxidized to Fe³⁺ and Sn⁴⁺ respectively. Find total moles of electrons released.",
+      "correct": "0.4",
+      "solution": "Fe releases 0.2×1=0.2 mol electrons; Sn releases 0.1×2=0.2 mol. Total=0.4 mol.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-f-block",
+      "conceptIds": [
+        "ja26-chemistry-f-block-01",
+        "ja26-chemistry-f-block-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-f-block-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about f-block chemistry are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All lanthanoids occur exclusively in oxidation state +3."
+        },
+        {
+          "id": "b",
+          "text": "Lanthanoid contraction involves generally decreasing Ln³⁺ radii across the series."
+        },
+        {
+          "id": "c",
+          "text": "Actinoids can display a range of oxidation states."
+        },
+        {
+          "id": "d",
+          "text": "Poor 4f shielding contributes to the contraction."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Ln³⁺ radii generally decrease. +3 is common but not exclusive; actinoid oxidation-state variability is substantial.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-f-block",
+      "conceptIds": [
+        "ja26-chemistry-f-block-01",
+        "ja26-chemistry-f-block-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-f-block-single",
+      "format": "single-choice",
+      "stem": "Which pair is especially similar in radius due in part to lanthanoid contraction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na and K"
+        },
+        {
+          "id": "b",
+          "text": "F and Cl"
+        },
+        {
+          "id": "c",
+          "text": "Zr and Hf"
+        },
+        {
+          "id": "d",
+          "text": "Mg and Ca"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Hf follows the lanthanoids, whose contraction offsets much of the expected increase in size relative to Zr.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-01",
+        "ja26-chemistry-coordination-02",
+        "ja26-chemistry-coordination-03",
+        "ja26-chemistry-coordination-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-coordination-multi",
+      "format": "multiple-correct",
+      "stem": "For octahedral d⁶ complexes, which statements hold in the elementary ligand-field model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A high-spin d⁶ complex has four unpaired electrons."
+        },
+        {
+          "id": "b",
+          "text": "The ligand field affects electron occupancy."
+        },
+        {
+          "id": "c",
+          "text": "A strong-field low-spin complex may be diamagnetic."
+        },
+        {
+          "id": "d",
+          "text": "A low-spin d⁶ complex has six unpaired electrons."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Low spin fills t₂g with six paired electrons; high spin fills all five d orbitals before pairing the sixth, leaving four unpaired. Ligand field strength matters.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-01",
+        "ja26-chemistry-coordination-02",
+        "ja26-chemistry-coordination-03",
+        "ja26-chemistry-coordination-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-coordination-numeric",
+      "format": "numeric",
+      "stem": "A high-spin octahedral d⁵ ion is described by the spin-only model. Find μ² in BM².",
+      "correct": "35",
+      "solution": "Five unpaired electrons give μ²=n(n+2)=5×7=35 BM².",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-metallurgy",
+      "conceptIds": [
+        "ja26-chemistry-metallurgy-01",
+        "ja26-chemistry-metallurgy-02",
+        "ja26-chemistry-metallurgy-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-metallurgy-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements are valid in theoretical metallurgy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Electrolytic metal production requires electron-transfer bookkeeping."
+        },
+        {
+          "id": "b",
+          "text": "A more stable oxide is always easier to reduce."
+        },
+        {
+          "id": "c",
+          "text": "An energetically favorable reduction need not proceed rapidly."
+        },
+        {
+          "id": "d",
+          "text": "Ore concentration can remove gangue before extraction."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Concentration enriches ore. Thermodynamics does not set reaction rate. More stable oxides generally demand stronger reducing conditions; electrolysis obeys charge conservation.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-metallurgy",
+      "conceptIds": [
+        "ja26-chemistry-metallurgy-01",
+        "ja26-chemistry-metallurgy-02",
+        "ja26-chemistry-metallurgy-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-metallurgy-numeric",
+      "format": "numeric",
+      "stem": "For an idealized electrochemical process M³⁺+3e⁻→M, 0.90 mol electrons are available and metal production is 100% current-efficient. Find moles of M formed.",
+      "correct": "0.3",
+      "solution": "Three electrons are required per atom, so 0.90/3=0.30 mol M.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-qualitative",
+      "conceptIds": [
+        "ja26-chemistry-qualitative-01",
+        "ja26-chemistry-qualitative-02",
+        "ja26-chemistry-qualitative-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-qualitative-multi",
+      "format": "multiple-correct",
+      "stem": "Which conclusions are justified for qualitative ionic analysis?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A single precipitate color may be insufficient for identification."
+        },
+        {
+          "id": "b",
+          "text": "Every white precipitate proves Ag⁺ is present."
+        },
+        {
+          "id": "c",
+          "text": "Ionic products can predict whether precipitation is favored."
+        },
+        {
+          "id": "d",
+          "text": "A confirmatory observation can distinguish competing hypotheses."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Many compounds form white precipitates. Solubility equilibria and multiple independent observations improve identification.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-qualitative",
+      "conceptIds": [
+        "ja26-chemistry-qualitative-01",
+        "ja26-chemistry-qualitative-02",
+        "ja26-chemistry-qualitative-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-qualitative-single",
+      "format": "single-choice",
+      "stem": "A simulated sample is known to contain exactly one of Na⁺, Ag⁺, K⁺ or NH₄⁺. A white chloride precipitate is observed under ordinary aqueous conditions. Which candidate best explains it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NH₄⁺"
+        },
+        {
+          "id": "b",
+          "text": "Ag⁺"
+        },
+        {
+          "id": "c",
+          "text": "K⁺"
+        },
+        {
+          "id": "d",
+          "text": "Na⁺"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "AgCl is sparingly soluble; the chloride salts of the other stated candidates are ordinarily soluble.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-environment",
+      "conceptIds": [
+        "ja26-chemistry-environment-01",
+        "ja26-chemistry-environment-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-environment-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about pollution control are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All biodegradable waste is harmless at any concentration."
+        },
+        {
+          "id": "b",
+          "text": "Reducing pollutant generation can reduce downstream treatment burden."
+        },
+        {
+          "id": "c",
+          "text": "Nutrient enrichment can contribute to oxygen depletion in water."
+        },
+        {
+          "id": "d",
+          "text": "Green chemistry can aim to prevent waste formation."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Biological decomposition consumes oxygen. Green chemistry prioritizes prevention. Biodegradability does not guarantee harmlessness at high load.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-environment",
+      "conceptIds": [
+        "ja26-chemistry-environment-01",
+        "ja26-chemistry-environment-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-environment-single",
+      "format": "single-choice",
+      "stem": "Which strategy most directly prevents waste at source?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Treating an effluent only after it forms"
+        },
+        {
+          "id": "b",
+          "text": "Moving waste from water to soil without treatment"
+        },
+        {
+          "id": "c",
+          "text": "Diluting the same pollutant mass into more water"
+        },
+        {
+          "id": "d",
+          "text": "Redesigning a process to generate less unwanted by-product"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Process redesign prevents formation of the by-product; dilution and transfer do not remove pollutant mass.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "conceptIds": [
+        "ja26-chemistry-organic-basics-01",
+        "ja26-chemistry-organic-basics-02",
+        "ja26-chemistry-organic-basics-03",
+        "ja26-chemistry-organic-basics-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-organic-basics-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about organic structure are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resonance contributors are separate rapidly equilibrating molecules."
+        },
+        {
+          "id": "b",
+          "text": "A carboxylate anion has resonance-delocalized charge."
+        },
+        {
+          "id": "c",
+          "text": "Enantiomers are nonsuperposable mirror images."
+        },
+        {
+          "id": "d",
+          "text": "An electron-withdrawing substituent can stabilize a nearby anion by induction."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Contributors are representations of one structure. Inductive withdrawal can stabilize negative charge; enantiomers are nonsuperposable mirror images.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "conceptIds": [
+        "ja26-chemistry-organic-basics-01",
+        "ja26-chemistry-organic-basics-02",
+        "ja26-chemistry-organic-basics-03",
+        "ja26-chemistry-organic-basics-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-organic-basics-single",
+      "format": "single-choice",
+      "stem": "Which conjugate base has the greatest resonance stabilization among these?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Acetate"
+        },
+        {
+          "id": "b",
+          "text": "Ethoxide"
+        },
+        {
+          "id": "c",
+          "text": "Ethyl carbanion"
+        },
+        {
+          "id": "d",
+          "text": "Methoxide"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Acetate delocalizes its negative charge over two oxygen atoms through equivalent contributors; the other listed species lack that specific delocalization.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alkanes",
+      "conceptIds": [
+        "ja26-chemistry-alkanes-01",
+        "ja26-chemistry-alkanes-02",
+        "ja26-chemistry-alkanes-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-alkanes-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about ethane and butane conformations are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gauche butane is generally higher in energy than anti butane."
+        },
+        {
+          "id": "b",
+          "text": "Anti butane places the methyl groups 180° apart in the central-bond Newman projection."
+        },
+        {
+          "id": "c",
+          "text": "Conformational change requires breaking the central C–C bond."
+        },
+        {
+          "id": "d",
+          "text": "Staggered ethane is lower in energy than eclipsed ethane."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Rotation changes torsional and steric interactions without bond breaking. Anti minimizes methyl–methyl repulsion relative to gauche.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alkanes",
+      "conceptIds": [
+        "ja26-chemistry-alkanes-01",
+        "ja26-chemistry-alkanes-02",
+        "ja26-chemistry-alkanes-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-alkanes-numeric",
+      "format": "numeric",
+      "stem": "How many distinct constitutional monochlorination products are possible for 2-methylpropane, ignoring stereochemistry?",
+      "correct": "2",
+      "solution": "The nine methyl hydrogens are equivalent, and the central methine hydrogen is a second type. Substitution gives two constitutional products.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-unsaturated",
+      "conceptIds": [
+        "ja26-chemistry-unsaturated-01",
+        "ja26-chemistry-unsaturated-02",
+        "ja26-chemistry-unsaturated-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-unsaturated-multi",
+      "format": "multiple-correct",
+      "stem": "For reductive ozonolysis of an acyclic alkene, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each original alkene carbon becomes a carbonyl carbon."
+        },
+        {
+          "id": "b",
+          "text": "Carbon skeleton reconstruction can use the carbonyl fragments."
+        },
+        {
+          "id": "c",
+          "text": "A fully substituted alkene carbon gives formaldehyde."
+        },
+        {
+          "id": "d",
+          "text": "An alkene carbon bearing one hydrogen gives an aldehyde fragment."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "A carbon bearing two carbon substituents gives a ketone; formaldehyde comes from terminal CH₂. Rejoin the carbonyl carbons to reconstruct the original double bond.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-unsaturated",
+      "conceptIds": [
+        "ja26-chemistry-unsaturated-01",
+        "ja26-chemistry-unsaturated-02",
+        "ja26-chemistry-unsaturated-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-unsaturated-single",
+      "format": "single-choice",
+      "stem": "Reductive ozonolysis of an acyclic alkene gives only propanone, two molecules per alkene molecule. Which alkene fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pent-1-ene"
+        },
+        {
+          "id": "b",
+          "text": "2,3-dimethylbut-2-ene"
+        },
+        {
+          "id": "c",
+          "text": "2-methylpropene"
+        },
+        {
+          "id": "d",
+          "text": "But-2-ene"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Each double-bond carbon must bear two methyl groups, giving (CH₃)₂C=C(CH₃)₂. Cleavage produces two propanone molecules.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-benzene",
+      "conceptIds": [
+        "ja26-chemistry-benzene-01",
+        "ja26-chemistry-benzene-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-benzene-multi",
+      "format": "multiple-correct",
+      "stem": "For ordinary electrophilic aromatic substitution, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chlorine is activating and meta directing."
+        },
+        {
+          "id": "b",
+          "text": "A methyl group generally directs ortho and para."
+        },
+        {
+          "id": "c",
+          "text": "A halogen is generally deactivating but ortho/para directing."
+        },
+        {
+          "id": "d",
+          "text": "A nitro group generally directs meta."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Methyl stabilizes ortho/para intermediates. Nitro withdraws by resonance and favors meta. Halogens withdraw inductively but donate lone-pair density for ortho/para direction.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-benzene",
+      "conceptIds": [
+        "ja26-chemistry-benzene-01",
+        "ja26-chemistry-benzene-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-benzene-single",
+      "format": "single-choice",
+      "stem": "Which monosubstituted benzene most strongly favors meta over ortho/para substitution in ordinary nitration?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Toluene"
+        },
+        {
+          "id": "b",
+          "text": "Nitrobenzene"
+        },
+        {
+          "id": "c",
+          "text": "Chlorobenzene"
+        },
+        {
+          "id": "d",
+          "text": "Anisole"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "The nitro group withdraws electron density strongly by resonance and inductive effects, favoring the meta substitution pathway.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-phenols",
+      "conceptIds": [
+        "ja26-chemistry-phenols-01",
+        "ja26-chemistry-phenols-02",
+        "ja26-chemistry-phenols-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-phenols-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about phenol and its derivatives are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phenoxide charge can delocalize into the ring."
+        },
+        {
+          "id": "b",
+          "text": "Phenolic oxygen can form an ester."
+        },
+        {
+          "id": "c",
+          "text": "Phenol is more acidic than ethanol."
+        },
+        {
+          "id": "d",
+          "text": "Aspirin contains no carboxyl group."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Phenoxide is resonance-stabilized. Aspirin retains a carboxyl group while phenolic oxygen is acetylated.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-phenols",
+      "conceptIds": [
+        "ja26-chemistry-phenols-01",
+        "ja26-chemistry-phenols-02",
+        "ja26-chemistry-phenols-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-phenols-single",
+      "format": "single-choice",
+      "stem": "Which structure represents the phenolic oxygen after acetylation of salicylic acid to aspirin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ar–CH₂OH"
+        },
+        {
+          "id": "b",
+          "text": "Ar–NH₂"
+        },
+        {
+          "id": "c",
+          "text": "Ar–OH"
+        },
+        {
+          "id": "d",
+          "text": "Ar–O–C(=O)CH₃"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Acetylation replaces the hydrogen of phenolic O–H with an acetyl group, forming Ar–O–C(=O)CH₃.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alkyl-halides",
+      "conceptIds": [
+        "ja26-chemistry-alkyl-halides-01",
+        "ja26-chemistry-alkyl-halides-02",
+        "ja26-chemistry-alkyl-halides-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-alkyl-halides-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements concerning elementary substitution models are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carbocation rearrangement can occur along an SN1 pathway."
+        },
+        {
+          "id": "b",
+          "text": "SN2 requires a freely formed carbocation intermediate."
+        },
+        {
+          "id": "c",
+          "text": "An ideal SN2 reaction at a stereocenter gives inversion at that center."
+        },
+        {
+          "id": "d",
+          "text": "SN2 attack is concerted."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "SN2 is concerted, without a free carbocation, and attacks from the back. SN1 ionization may permit rearrangement.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alkyl-halides",
+      "conceptIds": [
+        "ja26-chemistry-alkyl-halides-01",
+        "ja26-chemistry-alkyl-halides-02",
+        "ja26-chemistry-alkyl-halides-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-alkyl-halides-single",
+      "format": "single-choice",
+      "stem": "Which substrate is most sterically accessible for an SN2 reaction when leaving group and other conditions are identical?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2-bromopropane"
+        },
+        {
+          "id": "b",
+          "text": "Methyl bromide"
+        },
+        {
+          "id": "c",
+          "text": "Neopentyl bromide"
+        },
+        {
+          "id": "d",
+          "text": "2-bromo-2-methylpropane"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Methyl bromide has the least steric hindrance at and near the electrophilic carbon. Neopentyl and tertiary substrates are particularly hindered.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alcohols",
+      "conceptIds": [
+        "ja26-chemistry-alcohols-01",
+        "ja26-chemistry-alcohols-02",
+        "ja26-chemistry-alcohols-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-alcohols-multi",
+      "format": "multiple-correct",
+      "stem": "Which alcohol oxidation statements are true under suitable conventional conditions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ethanol can be oxidized to ethanal."
+        },
+        {
+          "id": "b",
+          "text": "A tertiary alcohol normally gives a ketone without carbon skeleton change."
+        },
+        {
+          "id": "c",
+          "text": "Propan-2-ol can be oxidized to propanone."
+        },
+        {
+          "id": "d",
+          "text": "Primary alcohol oxidation may proceed to carboxylic acid."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Primary and secondary paths differ. Tertiary alcohols cannot give a simple carbonyl at the same carbon without C–C bond cleavage.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alcohols",
+      "conceptIds": [
+        "ja26-chemistry-alcohols-01",
+        "ja26-chemistry-alcohols-02",
+        "ja26-chemistry-alcohols-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-alcohols-single",
+      "format": "single-choice",
+      "stem": "Which alcohol gives butan-2-one by oxidation without carbon skeleton change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2-methylpropan-2-ol"
+        },
+        {
+          "id": "b",
+          "text": "Butan-2-ol"
+        },
+        {
+          "id": "c",
+          "text": "2-methylpropan-1-ol"
+        },
+        {
+          "id": "d",
+          "text": "Butan-1-ol"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "A secondary alcohol oxidizes at its hydroxyl-bearing carbon. Butan-2-ol has the correct four-carbon chain and OH position.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-ethers",
+      "conceptIds": [
+        "ja26-chemistry-ethers-01",
+        "ja26-chemistry-ethers-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-ethers-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements are true for ordinary Williamson ether synthesis?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tertiary alkyl electrophiles generally favor clean SN2 over elimination."
+        },
+        {
+          "id": "b",
+          "text": "An aryl carbon is not an ordinary SN2 electrophilic center."
+        },
+        {
+          "id": "c",
+          "text": "An alkoxide can act as a nucleophile."
+        },
+        {
+          "id": "d",
+          "text": "Methyl electrophiles are often suitable for SN2."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Williamson synthesis generally relies on SN2. Tertiary substrates are hindered and tend toward elimination; aryl sp² carbon resists conventional backside attack.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-ethers",
+      "conceptIds": [
+        "ja26-chemistry-ethers-01",
+        "ja26-chemistry-ethers-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-ethers-single",
+      "format": "single-choice",
+      "stem": "Which abstract pair is the most suitable Williamson disconnection for anisole?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phenoxide plus a methyl electrophile"
+        },
+        {
+          "id": "b",
+          "text": "Two molecules of benzene"
+        },
+        {
+          "id": "c",
+          "text": "Phenoxide plus phenoxide"
+        },
+        {
+          "id": "d",
+          "text": "Methoxide plus an unactivated aryl electrophile"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "The phenoxide oxygen attacks the accessible methyl carbon in an SN2 pathway; ordinary SN2 at unactivated aryl carbon is not suitable.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "conceptIds": [
+        "ja26-chemistry-carbonyls-01",
+        "ja26-chemistry-carbonyls-02",
+        "ja26-chemistry-carbonyls-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-carbonyls-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about carbonyl reactions are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Benzaldehyde lacks an enolizable alpha hydrogen."
+        },
+        {
+          "id": "b",
+          "text": "Ethanal can undergo self-aldol reaction."
+        },
+        {
+          "id": "c",
+          "text": "Methyl ketones satisfy the structural requirement for the haloform reaction."
+        },
+        {
+          "id": "d",
+          "text": "Propanone lacks alpha hydrogens."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Ethanal and propanone both have alpha hydrogens. Benzaldehyde is non-enolizable; propanone is a methyl ketone.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "conceptIds": [
+        "ja26-chemistry-carbonyls-01",
+        "ja26-chemistry-carbonyls-02",
+        "ja26-chemistry-carbonyls-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-carbonyls-single",
+      "format": "single-choice",
+      "stem": "Which compound is a standard substrate for self-Cannizzaro reaction rather than self-aldol reaction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Propanone"
+        },
+        {
+          "id": "b",
+          "text": "Ethanal"
+        },
+        {
+          "id": "c",
+          "text": "Benzaldehyde"
+        },
+        {
+          "id": "d",
+          "text": "Propanal"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Benzaldehyde is an aldehyde without alpha hydrogens. Ethanal and propanal are enolizable, and propanone is a ketone.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carboxylic",
+      "conceptIds": [
+        "ja26-chemistry-carboxylic-01",
+        "ja26-chemistry-carboxylic-02",
+        "ja26-chemistry-carboxylic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-carboxylic-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about ordinary carboxylic-acid conversions are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carboxylic acid esterification changes acyl connectivity at oxygen."
+        },
+        {
+          "id": "b",
+          "text": "Hydrolysis of ethyl ethanoate can give ethanoic acid and ethanol."
+        },
+        {
+          "id": "c",
+          "text": "Reduction of propanoic acid to propan-1-ol removes one carbon atom."
+        },
+        {
+          "id": "d",
+          "text": "Nitrile hydrolysis retains the nitrile carbon in the carboxyl group."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Hydrolysis maps nitrile carbon to acid carbon and ester hydrolysis yields acid/alcohol. Acid reduction to primary alcohol retains the carbon skeleton.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carboxylic",
+      "conceptIds": [
+        "ja26-chemistry-carboxylic-01",
+        "ja26-chemistry-carboxylic-02",
+        "ja26-chemistry-carboxylic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-carboxylic-single",
+      "format": "single-choice",
+      "stem": "Which acid results from hydrolysis of CH₃CH₂CH₂CN?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Butanoic acid"
+        },
+        {
+          "id": "b",
+          "text": "2-methylpropanoic acid"
+        },
+        {
+          "id": "c",
+          "text": "Propanoic acid"
+        },
+        {
+          "id": "d",
+          "text": "Ethanoic acid"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Three carbons in the alkyl fragment plus the nitrile carbon give a straight four-carbon acid, butanoic acid.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-amines",
+      "conceptIds": [
+        "ja26-chemistry-amines-01",
+        "ja26-chemistry-amines-02",
+        "ja26-chemistry-amines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-amines-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about amine chemistry are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduction of a nitrile can give a primary amine with the same number of carbons."
+        },
+        {
+          "id": "b",
+          "text": "Acylation of a primary amine can yield an amide."
+        },
+        {
+          "id": "c",
+          "text": "Gabriel synthesis is normally used for preparing tertiary amines."
+        },
+        {
+          "id": "d",
+          "text": "Hofmann degradation of a primary amide gives a primary amine with one fewer carbon."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Nitrile carbon is retained while amide carbonyl carbon is lost in Hofmann degradation. Gabriel synthesis is primarily a route to primary amines; acylation can form amides.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-amines",
+      "conceptIds": [
+        "ja26-chemistry-amines-01",
+        "ja26-chemistry-amines-02",
+        "ja26-chemistry-amines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-amines-single",
+      "format": "single-choice",
+      "stem": "Which amine is expected from Hofmann degradation of butanamide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Butan-2-amine"
+        },
+        {
+          "id": "b",
+          "text": "Ethanamine"
+        },
+        {
+          "id": "c",
+          "text": "Propan-1-amine"
+        },
+        {
+          "id": "d",
+          "text": "Butan-1-amine"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "The carbonyl carbon of butanamide is lost from the organic amine product, leaving a three-carbon straight chain attached to NH₂.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-haloarenes",
+      "conceptIds": [
+        "ja26-chemistry-haloarenes-01",
+        "ja26-chemistry-haloarenes-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-haloarenes-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about activated nucleophilic aromatic substitution are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unactivated aryl halides normally undergo the same SN2 mechanism as methyl halides."
+        },
+        {
+          "id": "b",
+          "text": "A suitably placed nitro group may stabilize the anionic intermediate."
+        },
+        {
+          "id": "c",
+          "text": "Aryl and alkyl carbon–halogen bonds have different electronic environments."
+        },
+        {
+          "id": "d",
+          "text": "An ortho or para nitro group can activate substitution at the halogen-bearing carbon."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Nitro groups at ortho or para positions stabilize negative charge through resonance. The ordinary alkyl SN2 model does not apply to aryl sp² carbon.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-haloarenes",
+      "conceptIds": [
+        "ja26-chemistry-haloarenes-01",
+        "ja26-chemistry-haloarenes-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-haloarenes-single",
+      "format": "single-choice",
+      "stem": "Which compound is most activated toward the addition–elimination nucleophilic aromatic substitution model among these?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chlorobenzene"
+        },
+        {
+          "id": "b",
+          "text": "4-methylchlorobenzene"
+        },
+        {
+          "id": "c",
+          "text": "4-nitrochlorobenzene"
+        },
+        {
+          "id": "d",
+          "text": "4-methoxychlorobenzene"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "The para nitro group provides resonance stabilization of the anionic intermediate. Methyl and methoxy are not equivalent electron-withdrawing activators.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-biomolecules",
+      "conceptIds": [
+        "ja26-chemistry-biomolecules-01",
+        "ja26-chemistry-biomolecules-02",
+        "ja26-chemistry-biomolecules-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-biomolecules-multi",
+      "format": "multiple-correct",
+      "stem": "Which biomolecular statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sucrose is a nonreducing sugar before hydrolysis."
+        },
+        {
+          "id": "b",
+          "text": "DNA contains a sugar-phosphate backbone."
+        },
+        {
+          "id": "c",
+          "text": "Maltose is a reducing sugar."
+        },
+        {
+          "id": "d",
+          "text": "A peptide bond is a glycosidic bond."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Maltose retains a free anomeric center, whereas sucrose links both. Peptide bonds are amide linkages; DNA uses phosphodiester-linked backbone.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-biomolecules",
+      "conceptIds": [
+        "ja26-chemistry-biomolecules-01",
+        "ja26-chemistry-biomolecules-02",
+        "ja26-chemistry-biomolecules-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-biomolecules-numeric",
+      "format": "numeric",
+      "stem": "A linear peptide is formed from 7 amino acid residues with no cyclic or side-chain cross-links. How many peptide bonds are present?",
+      "correct": "6",
+      "solution": "Each connection joins adjacent residues. A linear chain of n residues has n−1 peptide bonds, so 7−1=6.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-polymers",
+      "conceptIds": [
+        "ja26-chemistry-polymers-01",
+        "ja26-chemistry-polymers-02",
+        "ja26-chemistry-polymers-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-polymers-multi",
+      "format": "multiple-correct",
+      "stem": "Which polymer statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Natural rubber is based on isoprene units."
+        },
+        {
+          "id": "b",
+          "text": "Teflon repeat units contain chlorine substituents."
+        },
+        {
+          "id": "c",
+          "text": "Nylon contains amide linkages."
+        },
+        {
+          "id": "d",
+          "text": "PVC is an addition polymer of vinyl chloride."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "PVC is vinyl-derived; nylon is a polyamide. Teflon is polytetrafluoroethylene and contains fluorine, not chlorine. Natural rubber is polyisoprene.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-polymers",
+      "conceptIds": [
+        "ja26-chemistry-polymers-01",
+        "ja26-chemistry-polymers-02",
+        "ja26-chemistry-polymers-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-polymers-single",
+      "format": "single-choice",
+      "stem": "Which monomer corresponds to the repeat unit –CF₂–CF₂–?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CF₂=CF₂"
+        },
+        {
+          "id": "b",
+          "text": "CH₂=CHCl"
+        },
+        {
+          "id": "c",
+          "text": "CH₂=CHCH₃"
+        },
+        {
+          "id": "d",
+          "text": "CH₂=CH₂"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Reconstruct the double bond between the two backbone carbon atoms; each carries two fluorines, giving tetrafluoroethylene.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-everyday",
+      "conceptIds": [
+        "ja26-chemistry-everyday-01",
+        "ja26-chemistry-everyday-02",
+        "ja26-chemistry-everyday-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-everyday-multi",
+      "format": "multiple-correct",
+      "stem": "Which general chemistry statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Surfactants can have hydrophilic and hydrophobic portions."
+        },
+        {
+          "id": "b",
+          "text": "Analgesics are defined as agents that neutralize stomach acid."
+        },
+        {
+          "id": "c",
+          "text": "Hard water can reduce the cleansing action of ordinary soaps."
+        },
+        {
+          "id": "d",
+          "text": "An antacid can neutralize excess acid chemically."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Soap forms poorly soluble calcium/magnesium salts. Analgesics belong to a pain-relieving class, not an acid-neutralizing class.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-everyday",
+      "conceptIds": [
+        "ja26-chemistry-everyday-01",
+        "ja26-chemistry-everyday-02",
+        "ja26-chemistry-everyday-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-everyday-single",
+      "format": "single-choice",
+      "stem": "Which structural feature best explains the ability of an ordinary surfactant to interact with both oil and water?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Absence of any polar bonds"
+        },
+        {
+          "id": "b",
+          "text": "Only an ionic head"
+        },
+        {
+          "id": "c",
+          "text": "A hydrophobic region and a hydrophilic region"
+        },
+        {
+          "id": "d",
+          "text": "Only a nonpolar tail"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Amphiphilic structure permits interaction with water and nonpolar material; both regions are needed for the characteristic behavior.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-practical-organic",
+      "conceptIds": [
+        "ja26-chemistry-practical-organic-01",
+        "ja26-chemistry-practical-organic-02",
+        "ja26-chemistry-practical-organic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-practical-organic-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about interpretation of qualitative organic observations are justified?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Any positive carbonyl observation proves a carboxylic acid."
+        },
+        {
+          "id": "b",
+          "text": "The known candidate set affects how strongly a test identifies a compound."
+        },
+        {
+          "id": "c",
+          "text": "An observation shared by aldehydes and ketones cannot alone distinguish them."
+        },
+        {
+          "id": "d",
+          "text": "An independent aldehyde-selective observation may narrow the candidate set."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Shared observations establish only the shared property. Independent observations and a bounded candidate set support stronger inference.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-practical-organic",
+      "conceptIds": [
+        "ja26-chemistry-practical-organic-01",
+        "ja26-chemistry-practical-organic-02",
+        "ja26-chemistry-practical-organic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-c-practical-organic-single",
+      "format": "single-choice",
+      "stem": "In a virtual identification exercise, the only candidates are ethanol, ethanal, propanone and ethanoic acid. A carbonyl-selective observation for aldehydes/ketones is positive, as is an aldehyde-selective observation. Which candidate is supported?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ethanol"
+        },
+        {
+          "id": "b",
+          "text": "Ethanoic acid"
+        },
+        {
+          "id": "c",
+          "text": "Propanone"
+        },
+        {
+          "id": "d",
+          "text": "Ethanal"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "The first observation narrows to ethanal or propanone; the aldehyde-selective result supports ethanal.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "id": "ja-c-stoichiometry-challenge",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-01",
+        "ja26-chemistry-stoichiometry-02",
+        "ja26-chemistry-stoichiometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "A 0.50 mol sample of A reacts by A+2B→C using 0.80 mol B. The isolated C yield is 90%. Each mole of isolated C then gives 3 mol D at 75% yield. Find millimoles of D.",
+      "correct": "810",
+      "solution": "B limits the first extent to 0.80/2=0.40 mol. Isolated C=0.36 mol. D theoretical=1.08 mol and actual=0.81 mol=810 mmol.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-c-thermo-challenge",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-thermo",
+      "conceptIds": [
+        "ja26-chemistry-thermo-01",
+        "ja26-chemistry-thermo-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "A reaction A→B has ΔH=−40 kJ/mol; B→C has ΔH=+10 kJ/mol. For A→C the entropy change is −60 J/(mol K). Assuming constant ΔH and ΔS, find the equilibrium-crossing temperature in kelvin at which standard ΔG is zero.",
+      "correct": "500",
+      "solution": "Hess addition gives ΔH=−30 kJ/mol. Convert to −30000 J/mol. Setting ΔG°=0 gives T=−30000/(−60)=500 K.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-c-equilibrium-challenge",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01",
+        "ja26-chemistry-equilibrium-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "A buffer initially has 0.030 mol HA and 0.010 mol A⁻ with pKa=5. A strong base consumes 0.010 mol HA to form an equal amount of A⁻. Using Henderson–Hasselbalch and assuming volume effects cancel in the ratio, find final pH.",
+      "correct": "5",
+      "solution": "Stoichiometry leaves HA=0.020 mol and A⁻=0.020 mol. Their ratio is 1, so pH=pKa+log₁₀1=5.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-c-electrochem-challenge",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-electrochem",
+      "conceptIds": [
+        "ja26-chemistry-electrochem-01",
+        "ja26-chemistry-electrochem-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "At 298 K a galvanic reaction involves 2 electrons and has E°=0.800 V. Its reaction quotient is 10⁴. Using 0.0592 V in the base-10 Nernst equation, find E in millivolts to one decimal place.",
+      "correct": "681.6",
+      "solution": "E=0.800−(0.0592/2)×4=0.6816 V=681.6 mV.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-c-kinetics-challenge",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-01",
+        "ja26-chemistry-kinetics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "A first-order reaction is observed for two successive 12-minute intervals at fixed temperature. The reactant fraction falls from 1 to 1/4 during the first interval. Find the percentage of the original reactant consumed in the second interval alone.",
+      "correct": "18.75",
+      "solution": "A factor of 1/4 per 12 min leaves 1/16 after 24 min. The second interval consumes 1/4−1/16=3/16 of the original=18.75%.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-c-solids-challenge",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solids",
+      "conceptIds": [
+        "ja26-chemistry-solids-01",
+        "ja26-chemistry-solids-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "An fcc metal has four atoms per fully occupied cell. A model defect population leaves one in eight sites vacant and the lattice parameter increases by a factor 1.05. Find the density ratio defective/ideal rounded to three decimals.",
+      "correct": "0.756",
+      "solution": "Mass per cell factor=7/8. Volume factor=1.05³. Density ratio=(7/8)/1.05³≈0.755857…, rounded 0.756.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-c-solutions-challenge",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solutions",
+      "conceptIds": [
+        "ja26-chemistry-solutions-01",
+        "ja26-chemistry-solutions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "An ideal dilute solution contains 0.10 molal non-electrolyte and 0.20 molal solute that dissociates into two ions with fraction 0.5. Assume additive effective molalities and Kf=2 K kg/mol. Find freezing-point depression in kelvin.",
+      "correct": "0.8",
+      "solution": "For the electrolyte i=1+0.5=1.5. Effective total molality=0.10+1.5×0.20=0.40 mol/kg. ΔTf=2×0.40=0.80 K.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-c-coordination-challenge",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-01",
+        "ja26-chemistry-coordination-02",
+        "ja26-chemistry-coordination-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "Two ideal octahedral d⁶ complexes differ only in spin state: one high spin and one low spin. Under the spin-only model find the difference in μ² (high minus low) in BM².",
+      "correct": "24",
+      "solution": "High-spin d⁶ has four unpaired electrons, μ²=4(4+2)=24. Low-spin d⁶ has none, μ²=0. Difference=24.",
+      "difficulty": "advanced-candidate"
+    }
+  ]
+}
