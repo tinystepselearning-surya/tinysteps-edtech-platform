@@ -1,0 +1,802 @@
+[
+  {
+    "id": "ap26-bank-zoo-001",
+    "chapterId": "ap26-zoology-diversity",
+    "conceptId": "ap26-zoology-diversity-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which taxonomic rank lies immediately above genus in the standard hierarchy?",
+    "options": [
+      "Family",
+      "Species",
+      "Order",
+      "Class"
+    ],
+    "answer": 0,
+    "solution": "Related genera are grouped into a family; related families into an order.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-002",
+    "chapterId": "ap26-zoology-diversity",
+    "conceptId": "ap26-zoology-diversity-topic-2",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "Different alleles of a gene within one tiger population illustrate which level of biodiversity?",
+    "options": [
+      "Biome diversity",
+      "Genetic diversity",
+      "Species diversity",
+      "Ecosystem diversity"
+    ],
+    "answer": 1,
+    "solution": "Variation among individuals of the same species is genetic diversity.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-003",
+    "chapterId": "ap26-zoology-structure",
+    "conceptId": "ap26-zoology-structure-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which symmetry is typical of an adult cnidarian such as a sea anemone?",
+    "options": [
+      "Asymmetry",
+      "Spherical only",
+      "Radial",
+      "Bilateral only"
+    ],
+    "answer": 2,
+    "solution": "Body parts are arranged around a central axis, allowing multiple longitudinal planes of symmetry.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-004",
+    "chapterId": "ap26-zoology-structure",
+    "conceptId": "ap26-zoology-structure-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "What is a true coelom?",
+    "options": [
+      "The digestive tract lumen",
+      "A cavity lacking a mesodermal lining",
+      "A space inside a cell nucleus",
+      "A fluid-filled body cavity completely lined by mesoderm"
+    ],
+    "answer": 3,
+    "solution": "A true coelom is a body cavity surrounded by mesoderm-derived tissue.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-005",
+    "chapterId": "ap26-zoology-structure",
+    "conceptId": "ap26-zoology-structure-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which junction type forms a seal that limits passage between adjacent epithelial cells?",
+    "options": [
+      "Tight junction",
+      "Gap junction",
+      "Synapse",
+      "Neuromuscular junction"
+    ],
+    "answer": 0,
+    "solution": "Tight junctions seal intercellular spaces and regulate paracellular permeability.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-006",
+    "chapterId": "ap26-zoology-invertebrates",
+    "conceptId": "ap26-zoology-invertebrates-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which feature distinguishes echinoderms from the other major invertebrate groups?",
+    "options": [
+      "Radula",
+      "Water vascular system",
+      "Jointed legs",
+      "Nematocysts"
+    ],
+    "answer": 1,
+    "solution": "The water vascular system powers tube feet and supports locomotion and other functions.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-007",
+    "chapterId": "ap26-zoology-invertebrates",
+    "conceptId": "ap26-zoology-invertebrates-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which organs perform excretion and osmoregulation in earthworms?",
+    "options": [
+      "Flame cells only",
+      "Green glands",
+      "Nephridia",
+      "Malpighian tubules"
+    ],
+    "answer": 2,
+    "solution": "Segmentally arranged nephridia process body fluids and excrete wastes.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-008",
+    "chapterId": "ap26-zoology-chordates",
+    "conceptId": "ap26-zoology-chordates-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which structure is present at some developmental stage in all chordates?",
+    "options": [
+      "Jointed appendages",
+      "Exoskeleton of chitin",
+      "Water vascular system",
+      "Notochord"
+    ],
+    "answer": 3,
+    "solution": "A notochord is a defining chordate feature, even when replaced by vertebral structures later.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-009",
+    "chapterId": "ap26-zoology-chordates",
+    "conceptId": "ap26-zoology-chordates-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which class possesses feathers as a characteristic feature?",
+    "options": [
+      "Aves",
+      "Reptilia",
+      "Amphibia",
+      "Chondrichthyes"
+    ],
+    "answer": 0,
+    "solution": "Feathers are characteristic integumentary structures of birds.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-010",
+    "chapterId": "ap26-zoology-chordates",
+    "conceptId": "ap26-zoology-chordates-topic-3",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "How many chambers are present in the typical adult frog heart?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "solution": "Two atria receive blood and one ventricle pumps it to the arterial system.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-011",
+    "chapterId": "ap26-zoology-protozoa",
+    "conceptId": "ap26-zoology-protozoa-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which temporary cytoplasmic projections enable Amoeba to crawl and engulf food?",
+    "options": [
+      "Tube feet",
+      "Setae",
+      "Pseudopodia",
+      "Cilia"
+    ],
+    "answer": 2,
+    "solution": "Cytoplasmic extensions called pseudopodia assist amoeboid movement and phagocytosis.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-012",
+    "chapterId": "ap26-zoology-protozoa",
+    "conceptId": "ap26-zoology-protozoa-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which process forms many daughter cells following repeated nuclear divisions in certain unicellular parasites?",
+    "options": [
+      "Binary fission only",
+      "Conjugation only",
+      "Budding only",
+      "Multiple fission"
+    ],
+    "answer": 3,
+    "solution": "Multiple fission partitions cytoplasm around numerous nuclei after repeated nuclear division.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-013",
+    "chapterId": "ap26-zoology-health",
+    "conceptId": "ap26-zoology-health-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which mosquito transmits human malaria parasites during a blood meal?",
+    "options": [
+      "Infected female Anopheles",
+      "Male Anopheles",
+      "Female housefly",
+      "Male Aedes"
+    ],
+    "answer": 0,
+    "solution": "Female Anopheles mosquitoes can transmit Plasmodium sporozoites while feeding.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-014",
+    "chapterId": "ap26-zoology-health",
+    "conceptId": "ap26-zoology-health-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which simple measure interrupts the fecal–oral transmission of many enteric infections?",
+    "options": [
+      "Avoiding all sunlight",
+      "Handwashing with soap after toilet use",
+      "Sharing unwashed utensils",
+      "Drinking untreated sewage water"
+    ],
+    "answer": 1,
+    "solution": "Handwashing reduces transfer of infectious material from hands to food or the mouth.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-015",
+    "chapterId": "ap26-zoology-health",
+    "conceptId": "ap26-zoology-health-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Nicotine primarily activates which receptor family?",
+    "options": [
+      "Thyroid hormone receptors",
+      "Glucocorticoid receptors",
+      "Nicotinic acetylcholine receptors",
+      "Insulin receptors"
+    ],
+    "answer": 2,
+    "solution": "Nicotine acts as an agonist at nicotinic acetylcholine receptors.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-016",
+    "chapterId": "ap26-zoology-cockroach",
+    "conceptId": "ap26-zoology-cockroach-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "How many pairs of walking legs are present in an adult cockroach?",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 3,
+    "solution": "The insect thorax has three segments, each bearing one pair of legs.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-017",
+    "chapterId": "ap26-zoology-cockroach",
+    "conceptId": "ap26-zoology-cockroach-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "The compound eye of a cockroach consists of many visual units called what?",
+    "options": [
+      "Ommatidia",
+      "Alveoli",
+      "Nephrons",
+      "Sarcomeres"
+    ],
+    "answer": 0,
+    "solution": "Each ommatidium is a structural and optical unit of a compound eye.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-018",
+    "chapterId": "ap26-zoology-ecology",
+    "conceptId": "ap26-zoology-ecology-topic-1",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "A tapeworm obtains nutrients from a human host while harming the host. What type of interaction is this?",
+    "options": [
+      "Neutralism",
+      "Parasitism",
+      "Mutualism",
+      "Commensalism"
+    ],
+    "answer": 1,
+    "solution": "The parasite benefits while its host experiences harm.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-019",
+    "chapterId": "ap26-zoology-ecology",
+    "conceptId": "ap26-zoology-ecology-topic-2",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "If producers store 1000 kJ and transfer efficiency to primary consumers is 10%, how much energy is transferred?",
+    "options": [
+      "900 kJ",
+      "10000 kJ",
+      "100 kJ",
+      "10 kJ"
+    ],
+    "answer": 2,
+    "solution": "Multiply producer energy by the given efficiency: 1000×0.10=100 kJ.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-020",
+    "chapterId": "ap26-zoology-ecology",
+    "conceptId": "ap26-zoology-ecology-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Why can persistent pollutants such as certain organochlorines reach high concentrations in top predators?",
+    "options": [
+      "Photosynthesis by predators",
+      "Dilution in each trophic level",
+      "Complete biodegradation after ingestion",
+      "Biomagnification through food chains"
+    ],
+    "answer": 3,
+    "solution": "Persistent substances can accumulate in tissues and become more concentrated at higher trophic levels.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-021",
+    "chapterId": "ap26-zoology-physiology-1",
+    "conceptId": "ap26-zoology-physiology-1-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which substance emulsifies dietary fats in the small intestine?",
+    "options": [
+      "Bile salts",
+      "Pepsin",
+      "Salivary amylase",
+      "Hydrochloric acid"
+    ],
+    "answer": 0,
+    "solution": "Bile salts disperse large fat droplets into smaller droplets, increasing lipase-accessible surface.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-022",
+    "chapterId": "ap26-zoology-physiology-1",
+    "conceptId": "ap26-zoology-physiology-1-topic-1",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "Which structures primarily increase the absorptive surface of the human small intestine?",
+    "options": [
+      "Bronchioles",
+      "Villi and microvilli",
+      "Alveoli",
+      "Glomeruli"
+    ],
+    "answer": 1,
+    "solution": "Villi and epithelial microvilli greatly enlarge the surface available for nutrient absorption.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-023",
+    "chapterId": "ap26-zoology-physiology-1",
+    "conceptId": "ap26-zoology-physiology-1-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which molecule carries most oxygen in human blood?",
+    "options": [
+      "Fibrinogen",
+      "Insulin",
+      "Haemoglobin",
+      "Albumin"
+    ],
+    "answer": 2,
+    "solution": "Haemoglobin in red blood cells binds oxygen reversibly; only a small fraction is dissolved in plasma.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-024",
+    "chapterId": "ap26-zoology-physiology-2",
+    "conceptId": "ap26-zoology-physiology-2-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which valve separates the left atrium from the left ventricle?",
+    "options": [
+      "Tricuspid valve",
+      "Pulmonary semilunar valve",
+      "Aortic semilunar valve",
+      "Mitral valve"
+    ],
+    "answer": 3,
+    "solution": "The bicuspid or mitral valve prevents backflow from left ventricle into left atrium.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-025",
+    "chapterId": "ap26-zoology-physiology-2",
+    "conceptId": "ap26-zoology-physiology-2-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which nephron region is the main site of bulk reabsorption of filtered glucose in healthy humans?",
+    "options": [
+      "Proximal convoluted tubule",
+      "Bowman's capsule",
+      "Glomerulus",
+      "Distal convoluted tubule only"
+    ],
+    "answer": 0,
+    "solution": "Transporters in the proximal tubule normally reclaim nearly all filtered glucose below their transport maximum.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-026",
+    "chapterId": "ap26-zoology-physiology-2",
+    "conceptId": "ap26-zoology-physiology-2-topic-3",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "How does increased ADH normally affect the collecting duct?",
+    "options": [
+      "Stops blood flow to glomeruli",
+      "Increases water permeability",
+      "Eliminates water reabsorption",
+      "Increases glucose filtration"
+    ],
+    "answer": 1,
+    "solution": "ADH promotes aquaporin insertion, allowing more water reabsorption and concentrating urine.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-027",
+    "chapterId": "ap26-zoology-physiology-3",
+    "conceptId": "ap26-zoology-physiology-3-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which protein forms the main thin filaments in skeletal muscle sarcomeres?",
+    "options": [
+      "Keratin",
+      "Collagen",
+      "Actin",
+      "Myosin"
+    ],
+    "answer": 2,
+    "solution": "Thin filaments are principally actin with regulatory proteins; myosin forms thick filaments.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-028",
+    "chapterId": "ap26-zoology-physiology-3",
+    "conceptId": "ap26-zoology-physiology-3-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "The human elbow is primarily which type of synovial joint?",
+    "options": [
+      "Ball and socket",
+      "Saddle",
+      "Pivot only",
+      "Hinge"
+    ],
+    "answer": 3,
+    "solution": "The humeroulnar articulation mainly allows flexion and extension like a hinge.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-029",
+    "chapterId": "ap26-zoology-physiology-3",
+    "conceptId": "ap26-zoology-physiology-3-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "At a typical chemical synapse, which event triggers neurotransmitter release from the presynaptic terminal?",
+    "options": [
+      "Entry of Ca²⁺ through voltage-gated channels",
+      "Exit of all sodium ions from the neuron",
+      "DNA replication",
+      "Breakdown of the postsynaptic nucleus"
+    ],
+    "answer": 0,
+    "solution": "Depolarisation opens calcium channels; calcium promotes synaptic vesicle fusion.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-030",
+    "chapterId": "ap26-zoology-physiology-4",
+    "conceptId": "ap26-zoology-physiology-4-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which pancreatic cells secrete insulin?",
+    "options": [
+      "Delta cells",
+      "Beta cells",
+      "Alpha cells",
+      "Acinar cells"
+    ],
+    "answer": 1,
+    "solution": "Islet beta cells secrete insulin in response to increased blood glucose.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-031",
+    "chapterId": "ap26-zoology-physiology-4",
+    "conceptId": "ap26-zoology-physiology-4-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which cells differentiate into antibody-secreting plasma cells?",
+    "options": [
+      "Platelets",
+      "Neutrophils",
+      "B lymphocytes",
+      "Erythrocytes"
+    ],
+    "answer": 2,
+    "solution": "Activated B cells can become plasma cells that secrete specific antibodies.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-032",
+    "chapterId": "ap26-zoology-physiology-4",
+    "conceptId": "ap26-zoology-physiology-4-topic-3",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "Why does a booster vaccine often produce a faster immune response than the first dose?",
+    "options": [
+      "All pathogens are permanently absent",
+      "Red blood cells produce antibodies",
+      "Vaccines suppress antigen recognition",
+      "Memory lymphocytes respond to the antigen"
+    ],
+    "answer": 3,
+    "solution": "Immunological memory enables a more rapid and often stronger secondary adaptive response.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-033",
+    "chapterId": "ap26-zoology-reproduction",
+    "conceptId": "ap26-zoology-reproduction-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Where does fertilisation normally occur in the human female reproductive tract?",
+    "options": [
+      "Ampulla of the uterine tube, commonly near the isthmus",
+      "Cervix",
+      "Vagina",
+      "Uterine fundus"
+    ],
+    "answer": 0,
+    "solution": "Fertilisation typically occurs in the ampullary region of the oviduct.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-034",
+    "chapterId": "ap26-zoology-reproduction",
+    "conceptId": "ap26-zoology-reproduction-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "What does IVF mean in assisted reproduction?",
+    "options": [
+      "Artificial induction of menopause",
+      "Fertilisation of an oocyte outside the body",
+      "Fertilisation exclusively in the uterus",
+      "Removal of all ovarian follicles"
+    ],
+    "answer": 1,
+    "solution": "In vitro fertilisation combines gametes outside the body before possible embryo transfer.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-035",
+    "chapterId": "ap26-zoology-genetics",
+    "conceptId": "ap26-zoology-genetics-topic-1",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "An unaffected carrier mother for an X-linked recessive condition has an unaffected father of her children. What proportion of sons is expected to inherit the condition?",
+    "options": [
+      "0",
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "answer": 2,
+    "solution": "Sons receive Y from their father and one maternal X; half are expected to receive the affected allele.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-036",
+    "chapterId": "ap26-zoology-genetics",
+    "conceptId": "ap26-zoology-genetics-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which chromosomal change usually causes Down syndrome?",
+    "options": [
+      "Monosomy X",
+      "Trisomy 18",
+      "Deletion of every autosome",
+      "Trisomy 21"
+    ],
+    "answer": 3,
+    "solution": "Most cases result from an extra copy of chromosome 21.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-037",
+    "chapterId": "ap26-zoology-evolution",
+    "conceptId": "ap26-zoology-evolution-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Homologous forelimb structures of a whale and a bat primarily indicate what?",
+    "options": [
+      "Common ancestry",
+      "Identical current function",
+      "No evolutionary relationship",
+      "Absence of natural selection"
+    ],
+    "answer": 0,
+    "solution": "Shared underlying anatomy reflects inheritance from a common ancestor despite different functions.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-038",
+    "chapterId": "ap26-zoology-evolution",
+    "conceptId": "ap26-zoology-evolution-topic-2",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "In a Hardy–Weinberg population, recessive phenotype frequency is .09. Find the recessive allele frequency.",
+    "options": [
+      "0.7",
+      "0.3",
+      "0.09",
+      "0.91"
+    ],
+    "answer": 1,
+    "solution": "For a recessive phenotype, q²=.09; q=√.09=.3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-039",
+    "chapterId": "ap26-zoology-applied",
+    "conceptId": "ap26-zoology-applied-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "What is the main purpose of artificial insemination in animal breeding?",
+    "options": [
+      "Eliminate inheritance",
+      "Replace animal nutrition",
+      "Introduce selected semen into a female reproductive tract",
+      "Produce embryos without gametes"
+    ],
+    "answer": 2,
+    "solution": "It permits controlled breeding using semen from selected males.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-zoo-040",
+    "chapterId": "ap26-zoology-applied",
+    "conceptId": "ap26-zoology-applied-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which molecular technique amplifies a selected DNA sequence through repeated temperature cycles?",
+    "options": [
+      "ELISA",
+      "Centrifugation alone",
+      "Simple staining",
+      "PCR"
+    ],
+    "answer": 3,
+    "solution": "PCR uses primers, DNA polymerase and thermal cycling to amplify a target sequence.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]
