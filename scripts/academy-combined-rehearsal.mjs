@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process';
 import {reconcileNeetCohort} from './reconcile-academy-neet-cohort.mjs';
 import {provisionalApInputs,verifyProvisionalScope} from '../packages/academy/site/provisional-release-scope.mjs';
 const root=process.cwd(),out=resolve(root,'release-evidence/academy-combined-rehearsal.json');
-const baseManifest=JSON.parse(readFileSync(new URL('../docs/architecture/evidence/EDX_24_1_INTEGRATION_INPUTS.json',import.meta.url),'utf8'));
+const baseManifest=JSON.parse(readFileSync(new URL('../docs/architecture/evidence/EDX_24_4_REFRESHED_INTEGRATION_INPUTS.json',import.meta.url),'utf8'));
 const args=process.argv.slice(2),provisional=args[0]==='--provisional-ap';
 assert.ok(args.length===0||(provisional&&args.length===2),'Usage: node scripts/academy-combined-rehearsal.mjs [--provisional-ap NEW_OUTPUT_DIRECTORY]');
 const overlay=provisional?JSON.parse(readFileSync(new URL('../docs/architecture/evidence/EDX_24_2_PROVISIONAL_RELEASE_INPUTS.json',import.meta.url),'utf8')):null;
@@ -82,7 +82,10 @@ try{
  report.sourcePreservation={distinctChangedPaths:changed.size,verifiedUnchangedProgrammePaths:verified,explicitResolutionPaths:[...exceptions],mismatches};save();assert.deepEqual(mismatches,[]);
  git(['worktree','add','--detach',worktree,current]);worktreeCreated=true;
  const neet=m.programmes.find(p=>p.id==='neet');
- const reconciled=await reconcileNeetCohort({worktree,readHistorical:path=>read(neet.sha,path),neetSha:neet.sha});
+ git(['merge-base','--is-ancestor',m.historicalNeetCohort,neet.sha]);
+ git(['merge-base','--is-ancestor',m.mainBaseline,current]);
+ report.mainBaseline=m.mainBaseline;report.mainAncestryVerified=true;
+ const reconciled=await reconcileNeetCohort({worktree,readHistorical:path=>read(neet.sha,path),readPriorHistorical:path=>read(m.historicalNeetCohort,path),neetSha:neet.sha});
  // Prevent the public React metadata effect from re-enabling indexing on a separate owner artifact.
  const metaPath='apps/academy-public/src/PublicAcademy.tsx',metaSource=readFileSync(join(worktree,metaPath),'utf8');
  const metaAnchor='useEffect(()=>{const m=publicMetadata(view);document.title=m.title;';
@@ -99,6 +102,18 @@ try{
  for(const [label,args] of [['dependency install',['ci','--ignore-scripts','--no-fund','--no-audit']],['unit tests',['test']],['platform build',['run','build']],['review build',['run','build:academy-review']],['public build',['run','build:academy-public']]]){
   const step={label,status:'started'};report.steps.push(step);save();const result=spawnSync('npm',args,{cwd:worktree,stdio:'inherit',env:{...env,CI:'true'}});step.exitCode=result.status;step.status=result.status===0?'passed':'failed';save();if(result.error)throw result.error;assert.equal(result.status,0,label+' failed');
  }
+ // TG editorial preview is independently verified inside the combined worktree, never the public output.
+ const tgStep={label:'TG EAPCET isolated search preview acceptance',status:'started'};report.steps.push(tgStep);save();
+ const tgBuild=spawnSync(process.execPath,['scripts/build-tg-eapcet-search-preview.mjs'],{cwd:worktree,stdio:'inherit',env:{...env,CI:'true'}});
+ if(tgBuild.error)throw tgBuild.error;assert.equal(tgBuild.status,0,'TG search preview build failed');
+ const tgEvidence=JSON.parse(readFileSync(join(worktree,'release-evidence/tg-eapcet-search-preview.json'),'utf8'));
+ assert.equal(tgEvidence.authored,135);assert.equal(tgEvidence.planned,731);
+ assert.equal(tgEvidence.publiclyIndexable,0);assert.equal(tgEvidence.deployAuthorized,false);
+ assert.equal(tgEvidence.depthAudit.chaptersWithDepth,123);assert.equal(tgEvidence.depthAudit.blocks,132);
+ assert.equal(tgEvidence.depthAudit.historicalTopicExplanationCandidates,88);assert.equal(tgEvidence.depthAudit.publicationReady,false);
+ assert.ok(!tgEvidence.files.some(f=>f.path==='sitemap.xml'||f.path.endsWith('.js')||f.path.endsWith('.json')));
+ report.tgSearchAcceptance={sourceSha:m.programmes.find(p=>p.id==='tg-eapcet').sha,authored:tgEvidence.authored,planned:tgEvidence.planned,chapters:tgEvidence.depthAudit.chaptersWithDepth,blocks:tgEvidence.depthAudit.blocks,indexable:0,deployAuthorized:false,publicationReady:false};
+ tgStep.status='passed';save();
  report.combinedBuildVerified=true;save();
  if(provisional){
   const step={label:'unified AP provisional artifact rehearsal',status:'started'};report.steps.push(step);save();
