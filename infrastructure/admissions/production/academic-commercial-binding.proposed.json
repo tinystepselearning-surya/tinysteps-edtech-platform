@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "973e61d6c8dae9656129733c87bb5e5e2a3bdfeb",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "registryManifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
+    "catalogueBlob": "204e85c5fc857b70124cfe094f554fbf5a85cf67"
+  },
+  "canonicalFamilies": [
+    {
+      "code": "PRG",
+      "collectionCandidate": "programmes",
+      "itemRefs": [
+        "PRG-1001",
+        "PRG-1002",
+        "PRG-1003",
+        "PRG-1004",
+        "PRG-1005",
+        "PRG-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CRS",
+      "collectionCandidate": "courses",
+      "itemRefs": [
+        "CRS-1001",
+        "CRS-1002",
+        "CRS-1003",
+        "CRS-1004",
+        "CRS-1005",
+        "CRS-1006",
+        "CRS-1007",
+        "CRS-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "DLV",
+      "collectionCandidate": "deliveryOfferings",
+      "itemRefs": [
+        "DLV-1001",
+        "DLV-1002",
+        "DLV-1003",
+        "DLV-1004",
+        "DLV-1005",
+        "DLV-1006",
+        "DLV-1007",
+        "DLV-1008",
+        "DLV-1009",
+        "DLV-1010",
+        "DLV-1011"
+      ],
+      "approved": false
+    },
+    {
+      "code": "AYR",
+      "collectionCandidate": "schools/{schoolId}/academicYears",
+      "itemRefs": [
+        "AYR-1001",
+        "AYR-1002",
+        "AYR-1003",
+        "AYR-1004",
+        "AYR-1005",
+        "AYR-1006",
+        "AYR-1007",
+        "AYR-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "PDT",
+      "collectionCandidate": "products",
+      "itemRefs": [
+        "PDT-1001",
+        "PDT-1002",
+        "PDT-1003",
+        "PDT-1004",
+        "PDT-1005",
+        "PDT-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "COF",
+      "collectionCandidate": "commercialOffers",
+      "itemRefs": [
+        "COF-1001",
+        "COF-1002",
+        "COF-1003",
+        "COF-1004",
+        "COF-1005",
+        "COF-1006",
+        "COF-1007",
+        "COF-1008",
+        "COF-1009",
+        "COF-1010"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CAG",
+      "collectionCandidate": "commercialAgreements",
+      "itemRefs": [
+        "CAG-1001",
+        "CAG-1002",
+        "CAG-1003",
+        "CAG-1004",
+        "CAG-1005",
+        "CAG-1006",
+        "CAG-1007",
+        "CAG-1008",
+        "CAG-1009",
+        "CAG-1010",
+        "CAG-1011",
+        "CAG-1012"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CHG",
+      "collectionCandidate": "billingCharges",
+      "itemRefs": [
+        "CHG-1001",
+        "CHG-1002",
+        "CHG-1003",
+        "CHG-1004",
+        "CHG-1005",
+        "CHG-1006",
+        "CHG-1007",
+        "CHG-1008",
+        "CHG-1009",
+        "CHG-1010",
+        "CHG-1011",
+        "CHG-1012",
+        "CHG-1013"
+      ],
+      "approved": false
+    },
+    {
+      "code": "PAY",
+      "collectionCandidate": "payments",
+      "itemRefs": [
+        "PAY-1001",
+        "PAY-1002",
+        "PAY-1003",
+        "PAY-1004",
+        "PAY-1005",
+        "PAY-1006",
+        "PAY-1007",
+        "PAY-1008",
+        "PAY-1009"
+      ],
+      "approved": false
+    },
+    {
+      "code": "PAL",
+      "collectionCandidate": "paymentAllocations",
+      "itemRefs": [
+        "PAL-1001",
+        "PAL-1002",
+        "PAL-1003",
+        "PAL-1004",
+        "PAL-1005",
+        "PAL-1006",
+        "PAL-1007",
+        "PAL-1008"
+      ],
+      "approved": false
+    }
+  ],
+  "pathways": [
+    {
+      "sourceKey": "mpc",
+      "name": "MPC",
+      "description": "Mathematics, Physics and Chemistry: explore engineering and science pathways.",
+      "programmeId": null,
+      "courseId": null,
+      "availabilityVerified": false
+    },
+    {
+      "sourceKey": "bipc",
+      "name": "BiPC",
+      "description": "Biology, Physics and Chemistry: explore life science and medical pathways.",
+      "programmeId": null,
+      "courseId": null,
+      "availabilityVerified": false
+    },
+    {
+      "sourceKey": "jee",
+      "name": "IIT-JEE",
+      "description": "Explore preparation for engineering entrance examinations.",
+      "programmeId": null,
+      "courseId": null,
+      "availabilityVerified": false
+    },
+    {
+      "sourceKey": "neet",
+      "name": "NEET-UG",
+      "description": "Explore preparation for undergraduate medical entrance examinations.",
+      "programmeId": null,
+      "courseId": null,
+      "availabilityVerified": false
+    },
+    {
+      "sourceKey": "tg-eapcet",
+      "name": "TG EAPCET",
+      "description": "Explore Telangana entrance examination pathways.",
+      "programmeId": null,
+      "courseId": null,
+      "availabilityVerified": false
+    }
+  ],
+  "classification": {
+    "intermediate": [
+      "mpc",
+      "bipc"
+    ],
+    "entrancePreparation": [
+      "jee",
+      "neet",
+      "tg-eapcet"
+    ],
+    "classificationStatus": "proposed",
+    "additionalScopeStatus": "unverified-not-imported"
+  },
+  "authority": {
+    "physical": "academic-catalogue-physical-review",
+    "online": "academic-catalogue-online-review",
+    "grantIssuerEnabled": false
+  },
+  "programmeCourseRelationship": {
+    "canonicalFieldAllocated": false,
+    "reviewStorageOnly": true
+  },
+  "commercialPolicy": {
+    "physicalBillingBasis": "annual-obligation",
+    "collectionReporting": "monthwise-payment-receipts",
+    "monthlyRecurringBilling": false,
+    "feeAmountsApproved": false,
+    "financeWrites": false,
+    "onlinePricing": "separate-unapproved"
+  },
+  "held": [
+    "approved programme and course taxonomy",
+    "programme-course relationship",
+    "curriculum mapping",
+    "academic years and delivery offering",
+    "campus availability and intake",
+    "accommodation and physical site mapping",
+    "annual fee and concession approval",
+    "canonical status and scope vocabulary",
+    "production storage and authority"
+  ],
+  "extensionAllocation": null,
+  "productionEndpoint": null
+}

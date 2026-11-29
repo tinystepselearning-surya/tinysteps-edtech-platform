@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "3c3d9842b33b7a46adb808e566019dbcaaf22b30",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "registryManifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3"
+  },
+  "extensions": [
+    {
+      "purpose": "Staff aggregate link and revision",
+      "owner": "identity",
+      "relatedRecords": [
+        "PER",
+        "AUT",
+        "MEM",
+        "TMB"
+      ],
+      "requiredSemantics": [
+        "independent identity references",
+        "revision",
+        "exclusive target ownership"
+      ],
+      "recordCode": null,
+      "itemIds": [],
+      "collectionCandidate": null,
+      "approval": "held"
+    },
+    {
+      "purpose": "Separate staff command authority",
+      "owner": "identity/platform",
+      "relatedRecords": [
+        "PER",
+        "AUT",
+        "MEM",
+        "TMB",
+        "AUD"
+      ],
+      "requiredSemantics": [
+        "actor scope",
+        "permission",
+        "grant revision",
+        "effective membership"
+      ],
+      "recordCode": null,
+      "itemIds": [],
+      "collectionCandidate": null,
+      "approval": "held"
+    },
+    {
+      "purpose": "Role funnel and campus scope",
+      "owner": "identity/school-partnerships",
+      "relatedRecords": [
+        "ROL",
+        "CAM"
+      ],
+      "requiredSemantics": [
+        "approved role vocabulary",
+        "campus scope",
+        "funnel",
+        "effective history"
+      ],
+      "recordCode": null,
+      "itemIds": [],
+      "collectionCandidate": null,
+      "approval": "held"
+    },
+    {
+      "purpose": "Command receipt and uniqueness",
+      "owner": "platform/identity",
+      "relatedRecords": [
+        "AUD",
+        "OUT"
+      ],
+      "requiredSemantics": [
+        "scoped request identity",
+        "fingerprint",
+        "reserved provider subject",
+        "email uniqueness"
+      ],
+      "recordCode": null,
+      "itemIds": [],
+      "collectionCandidate": null,
+      "approval": "held"
+    },
+    {
+      "purpose": "Invitation challenge and proof",
+      "owner": "identity/communication",
+      "relatedRecords": [
+        "NIN",
+        "NTF",
+        "NDA"
+      ],
+      "requiredSemantics": [
+        "recipient proof",
+        "expiry",
+        "revocation",
+        "delivery evidence"
+      ],
+      "recordCode": null,
+      "itemIds": [],
+      "collectionCandidate": null,
+      "approval": "held"
+    },
+    {
+      "purpose": "Provider reconciliation and fencing",
+      "owner": "platform/identity",
+      "relatedRecords": [
+        "OUT",
+        "IJR"
+      ],
+      "requiredSemantics": [
+        "durable intent",
+        "lease expiration",
+        "monotonic fence",
+        "reconciliation state"
+      ],
+      "recordCode": null,
+      "itemIds": [],
+      "collectionCandidate": null,
+      "approval": "held"
+    }
+  ],
+  "experiment": {
+    "target": "demo-tiny-steps-admissions",
+    "operations": [
+      "staff.reserve",
+      "staff.recoverDisabled"
+    ],
+    "leaseMs": 30000,
+    "providerMutation": "create-disabled-only",
+    "automaticActivation": false,
+    "automaticWorker": false,
+    "productionEndpoint": null
+  }
+}

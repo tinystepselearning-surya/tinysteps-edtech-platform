@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "52977850d9ef1f93ca41e1bdb8fa0d26cba783f3",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "commandReferences": [
+    {
+      "name": "recordRecommendation",
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor",
+        "academy-counsellor"
+      ],
+      "gapRefs": [],
+      "availability": "held"
+    },
+    {
+      "name": "requestVisit",
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor"
+      ],
+      "gapRefs": [
+        "visit"
+      ],
+      "availability": "held"
+    },
+    {
+      "name": "submitApplication",
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor"
+      ],
+      "gapRefs": [
+        "application"
+      ],
+      "availability": "held"
+    }
+  ],
+  "authority": {
+    "physical": "crm-guidance-physical-review",
+    "online": "crm-guidance-online-review",
+    "requiresCurrentPipelineAndCommercialGrants": true,
+    "grantIssuerEnabled": false,
+    "actualDelegation": false
+  },
+  "recommendation": {
+    "sameScope": true,
+    "assignedCampusRequiredForPhysical": true,
+    "onlineCampusAllowed": false,
+    "exactOfferingIntakeFeeRevision": true,
+    "immutableSnapshot": true,
+    "explicitReferenceDay": true,
+    "approved": false,
+    "actualEligibilityVerified": false,
+    "availableSeats": null
+  },
+  "visit": {
+    "physicalOnly": true,
+    "bookingConfirmed": false,
+    "onePendingPerCase": true,
+    "closureBlockedWhilePending": true,
+    "outcomes": [
+      "sample-completed",
+      "sample-no-show",
+      "sample-cancelled"
+    ],
+    "outboundMessages": false
+  },
+  "readiness": {
+    "requiresCurrentRecommendationSnapshot": true,
+    "checklist": [
+      "academicPathReviewed",
+      "feeTermsReviewed",
+      "informationRequirementsReviewed"
+    ],
+    "physicalVisitCompletedOrExplicitNoVisit": true,
+    "onlineVisitNotApplicable": true,
+    "state": "review-held",
+    "actualApplication": false,
+    "actualAdmission": false,
+    "readinessCurrentVerified": false,
+    "seatReservation": false,
+    "financialObligation": false
+  },
+  "heldGaps": [
+    "visit",
+    "application",
+    "referral",
+    "prospect-contact",
+    "prospect-consent"
+  ],
+  "canonicalCrmWrites": false,
+  "financialWrites": false,
+  "productionEndpoint": null,
+  "extensionAllocation": null
+}

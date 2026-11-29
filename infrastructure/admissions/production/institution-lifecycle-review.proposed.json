@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "89b0a5dfd230c9be650abfbc619ef1fe92344ed0",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "authority": {
+    "staffGrantSufficient": false,
+    "onboarding": "institution-onboarding-review",
+    "campus": "campus-master-review",
+    "partnership": "partnership-review",
+    "grantIssuerEnabled": false
+  },
+  "institution": {
+    "canonicalStates": [
+      "paused",
+      "archived"
+    ],
+    "reviewStates": [
+      "draft",
+      "activation-held",
+      "archived"
+    ],
+    "legalIdentityVerified": false,
+    "activationEnabled": false
+  },
+  "campus": {
+    "canonicalState": "inactive",
+    "reviewStates": [
+      "draft",
+      "activation-held",
+      "archived"
+    ],
+    "nameReservationRetained": true,
+    "activationEnabled": false
+  },
+  "partnership": {
+    "storage": "reviewInstitutionPartnershipDrafts",
+    "canonicalWrite": false,
+    "approval": false,
+    "physicalScopeApproved": false,
+    "onlineScopeApproved": false,
+    "pairPolicy": "one-held-proposal-per-unordered-pair",
+    "dateSemantics": "review-calendar-days-only"
+  },
+  "held": [
+    "legal identity evidence",
+    "site versus accommodation identity",
+    "active campus pause and restoration",
+    "institution activation and new campus delegation",
+    "partnership acceptance, cancellation and effective-dated operational scope",
+    "canonical registry allocation and production storage"
+  ],
+  "productionEndpoint": null,
+  "extensionAllocation": null
+}

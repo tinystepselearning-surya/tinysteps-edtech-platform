@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "e62a1e137f1da5a5b1cae9e0a65164307148b653",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "contractManifestBlob": "f306f2a83d516d483fd04ebdd4774cd65c508915"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "commandReferences": [
+    {
+      "name": "assignCase",
+      "roleIds": [
+        "central-admissions",
+        "branch-manager",
+        "institution-manager"
+      ],
+      "gapRefs": [
+        "assignment"
+      ],
+      "availability": "held"
+    },
+    {
+      "name": "transitionCase",
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor",
+        "academy-counsellor"
+      ],
+      "gapRefs": [
+        "closure-evidence"
+      ],
+      "availability": "held"
+    },
+    {
+      "name": "scheduleTask",
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor",
+        "academy-counsellor"
+      ],
+      "gapRefs": [
+        "admissions-task"
+      ],
+      "availability": "held"
+    },
+    {
+      "name": "completeTask",
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor",
+        "academy-counsellor"
+      ],
+      "gapRefs": [
+        "admissions-task"
+      ],
+      "availability": "held"
+    }
+  ],
+  "authority": {
+    "physical": "crm-pipeline-physical-review",
+    "online": "crm-pipeline-online-review",
+    "requiresCurrentCaseGrant": true,
+    "grantIssuerEnabled": false,
+    "actualDelegation": false
+  },
+  "assignment": {
+    "roster": "fictional-only",
+    "personBinding": false,
+    "physicalCampusRequired": true,
+    "onlineCampusAllowed": false,
+    "historyRetained": true,
+    "endsOnClosure": true,
+    "reassignWithPendingTasks": false,
+    "businessAccess": false
+  },
+  "tasks": {
+    "types": [
+      "contact-review",
+      "counselling-review",
+      "follow-up-review"
+    ],
+    "outcomes": [
+      "sample-completed",
+      "sample-no-response",
+      "sample-reschedule-needed"
+    ],
+    "maxPerCase": 100,
+    "maxDueDays": 366,
+    "dueDateRevisionHistory": true,
+    "communicationSent": false,
+    "automaticReminders": false
+  },
+  "pipeline": {
+    "stages": [
+      "unassigned",
+      "assigned",
+      "counselling-review",
+      "follow-up-review",
+      "recommendation-review",
+      "closed-review"
+    ],
+    "caseRecordRemainsHeld": true,
+    "recommendationRequiresCounsellingAndNoPendingTasks": true,
+    "closureRequiresNoPendingTasks": true,
+    "actualAdmission": false,
+    "applicationReady": false
+  },
+  "heldGaps": [
+    "assignment",
+    "admissions-task",
+    "closure-evidence"
+  ],
+  "canonicalCrmWrites": false,
+  "financialWrites": false,
+  "productionEndpoint": null,
+  "extensionAllocation": null
+}
