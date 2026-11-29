@@ -18,27 +18,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "h/p",
             "rationale": "The de Broglie relation associates a wavelength with a material particle. Its wavelength equals Planck's constant divided by momentum magnitude, which has the required units of length."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "hp",
             "rationale": "Multiplying Planck's constant and momentum does not give length."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "p/h",
             "rationale": "This has inverse-length units and is the reciprocal of wavelength."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "h/p²",
             "rationale": "The relation involves the first power of momentum, not its square."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -82,27 +82,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "8",
             "rationale": "This reverses the balanced reactant mole ratio."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "1",
             "rationale": "One mole of oxygen would react with only two moles of CO."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "2",
             "rationale": "The balanced equation gives an oxygen-to-carbon monoxide mole ratio of one to two. Four moles of CO therefore consume two moles of O₂ if oxygen is available."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "4",
             "rationale": "Equal amounts would ignore the two-to-one coefficient ratio."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -146,27 +146,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Glucose and galactose",
             "rationale": "Lactose is a disaccharide made of glucose and galactose joined by a glycosidic linkage. Complete hydrolysis breaks the linkage and releases those two monosaccharides."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Glucose and fructose",
             "rationale": "This is the constituent pair released by sucrose hydrolysis."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Two glucose molecules",
             "rationale": "This pair is characteristic of maltose rather than lactose."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Two fructose molecules",
             "rationale": "Lactose contains glucose and galactose residues, not fructose."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -189,27 +189,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Sucrose and trehalose",
             "rationale": "Both have linked anomeric centres and are nonreducing."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Maltose and lactose",
             "rationale": "Maltose and lactose each retain a free anomeric carbon capable of opening to a carbonyl form. In sucrose both anomeric centres participate in the glycosidic linkage, so it is nonreducing."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Sucrose and maltose",
             "rationale": "Sucrose has both anomeric centres tied into its linkage."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Sucrose and lactose",
             "rationale": "Although lactose is reducing, sucrose is nonreducing."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -232,27 +232,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "CH₃CH₂OH",
             "rationale": "This has a hydroxyl group rather than a carbonyl group."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "CH₃COOH",
             "rationale": "This is a carboxylic acid with carbonyl and hydroxyl on the same carbon."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "CH₃CHO",
             "rationale": "An aldehyde has a carbonyl carbon bonded to at least one hydrogen. In CH₃CHO the terminal CHO group meets that condition; this compound is ethanal."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "CH₃COCH₃",
             "rationale": "This has an internal carbonyl bonded to two carbons, a ketone."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -275,27 +275,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "CH₃CH₂CN",
             "rationale": "This omits the oxygen that becomes the hydroxyl group."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "CH₃COCN",
             "rationale": "This retains the carbonyl double bond rather than giving the addition product."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "CH₃CH₂OH",
             "rationale": "This is a reduction product without incorporation of cyanide."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "CH₃CH(OH)CN",
             "rationale": "The cyanide nucleophile attacks the electrophilic carbonyl carbon. The carbonyl oxygen becomes an alkoxide and is protonated, yielding a cyanohydrin with OH and CN on the former carbonyl carbon."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   },
@@ -339,27 +339,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "1:1",
             "rationale": "The two oxygen masses differ for the fixed element mass."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "1:3",
             "rationale": "The element mass is already fixed at ten grams in both samples. The masses of oxygen combined are eight and twenty-four grams, whose simplest ratio is one to three, illustrating multiple proportions."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "3:1",
             "rationale": "This reverses the stated first-to-second oxide order."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "4:5",
             "rationale": "This does not compare the supplied oxygen masses."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -382,27 +382,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "CH₃CH(OH)CH₃",
             "rationale": "This is a secondary alcohol with an O–H group."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "CH₃CH₂CHO",
             "rationale": "This contains a terminal carbonyl group, characteristic of an aldehyde."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "CH₃OCH₂CH₃",
             "rationale": "An ether contains oxygen singly bonded to two carbon groups, R–O–R′. In the displayed compound the oxygen joins methyl and ethyl groups and has no O–H bond."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "CH₃CH₂CH₂OH",
             "rationale": "This is an alcohol because oxygen is bonded to hydrogen."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -446,27 +446,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "4f",
             "rationale": "The characteristic progressive filling of the lanthanoid series occurs in the 4f subshell. Individual atomic configurations can show exceptions due to closely spaced energy levels."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "3d",
             "rationale": "This is associated primarily with the first transition series."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "5p",
             "rationale": "This is a filled inner p subshell in the xenon core."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "6p",
             "rationale": "This is filled in later p-block elements, not the lanthanoid sequence."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -483,7 +483,7 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "The neutral lanthanoid ion precursor has configuration [Xe]4f⁷6s². How many 4f electrons remain in its common divalent ion after losing both 6s electrons?",
+      "stem": "A neutral lanthanoid atom has configuration [Xe]4f⁷6s². How many 4f electrons remain in the divalent ion formed by losing both 6s electrons?",
       "solution": "Removing the two outer 6s electrons leaves the 4f occupation unchanged. The divalent ion has configuration [Xe]4f⁷, so seven 4f electrons remain.",
       "answer": {
         "type": "numeric",
@@ -510,27 +510,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Dimethyl ether",
             "rationale": "It has oxygen lone pairs but lacks an O–H donor in pure ether."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Carbon dioxide",
             "rationale": "It has no O–H group or hydrogen atoms to donate."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Methanol",
             "rationale": "Methanol has a polar O–H bond and lone pairs on oxygen. Its hydrogen can interact with a lone pair of another methanol molecule, forming intermolecular hydrogen bonds."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Methane",
             "rationale": "Its C–H bonds do not provide a conventional strong hydrogen-bond donor."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -553,27 +553,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Ethanol has greater molar mass",
             "rationale": "The two constitutional isomers share the same molecular formula and mass."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Dimethyl ether has ionic bonds",
             "rationale": "Both are covalent molecular compounds, not ionic lattices."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Boiling ethanol breaks all C–H bonds",
             "rationale": "Boiling mainly separates intact molecules rather than breaking covalent bonds."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Ethanol can form intermolecular O–H hydrogen bonds in the pure liquid",
             "rationale": "Both molecules have dispersion and polar interactions, but ethanol also has an O–H donor and an oxygen acceptor. Its intermolecular hydrogen bonding raises the energy needed to vaporise it."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   },
@@ -596,27 +596,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "–Cl",
             "rationale": "Chlorine is more electronegative than carbon and attracts bonding electron density through sigma bonds. This is conventionally described as a negative inductive effect."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "–CH₃",
             "rationale": "An alkyl group conventionally exhibits a positive inductive effect."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "–C₂H₅",
             "rationale": "An ethyl group generally donates electron density inductively."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "–CH(CH₃)₂",
             "rationale": "This alkyl substituent is generally electron-releasing inductively."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -639,27 +639,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "(CH₃)₂CH⁺",
             "rationale": "The secondary carbocation has two alkyl substituents rather than three."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "(CH₃)₃C⁺",
             "rationale": "The tertiary carbocation has three adjacent methyl groups that can donate electron density through hyperconjugation and inductive effects. Under comparable simple alkyl conditions it is more stabilized than primary, secondary or methyl carbocations."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "CH₃⁺",
             "rationale": "The methyl carbocation lacks adjacent alkyl groups for this stabilization."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "CH₃CH₂⁺",
             "rationale": "A primary carbocation has fewer adjacent alkyl groups."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -682,27 +682,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Substitution",
             "rationale": "Hydrogen adds without replacing an existing substituent."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Polymerisation",
             "rationale": "The transformation does not join repeating monomer units."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Addition",
             "rationale": "Hydrogen adds across the carbon-carbon double bond, reducing its bond order and increasing the number of carbon-hydrogen bonds. This is a hydrogenation addition reaction."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Elimination",
             "rationale": "Elimination removes groups and often produces a multiple bond."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -725,27 +725,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Electrophilic addition",
             "rationale": "The reaction does not add across a carbon-carbon multiple bond."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Elimination",
             "rationale": "No new multiple bond forms by removal of neighbouring groups."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Condensation polymerisation",
             "rationale": "No repeating polymer chain is formed in this substitution."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Nucleophilic substitution",
             "rationale": "Hydroxide replaces bromide at the same carbon atom, changing the C–Br bond to a C–O bond while retaining the carbon skeleton. It is nucleophilic substitution."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   },
@@ -768,27 +768,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "300/7%",
             "rationale": "The molar mass of CO is 12+16=28 g/mol, of which carbon contributes twelve grams. The carbon mass percentage is 100×12/28=300/7 percent."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "25%",
             "rationale": "This does not follow from the supplied carbon and oxygen masses."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "400/7%",
             "rationale": "This is the oxygen percentage rather than carbon percentage."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "50%",
             "rationale": "Equal atom counts do not imply equal elemental masses."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -832,27 +832,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Zero",
             "rationale": "A nonzero temperature rise with positive heat capacity implies nonzero transferred heat."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Cannot ever infer a sign",
             "rationale": "The stated ideal calorimetry assumptions allow the heat-flow sign to be inferred."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Negative",
             "rationale": "The warmer solution gains heat, so the reaction releases heat to it. At constant pressure, with the stated negligible losses and calorimeter heat capacity, reaction enthalpy is negative."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Positive",
             "rationale": "Positive reaction enthalpy would correspond to heat absorption by the reaction."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -896,27 +896,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "The observation supports a carboxylic acid among the stated candidates",
             "rationale": "Ordinary carboxylic acids protonate carbonate, producing carbon dioxide. Neutral ketones generally do not show this response. Within the stated candidate classes the observation supports an acid, but does not establish exact identity."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "It identifies the exact acid molecular formula",
             "rationale": "Carbonate effervescence does not determine a molecular formula."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "It establishes a ketone carbonyl",
             "rationale": "Ordinary ketones do not give this characteristic acid-carbonate response."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "It proves a pure single compound",
             "rationale": "A qualitative observation cannot establish purity of the sample."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -939,27 +939,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Neither candidate",
             "rationale": "Ethanal is consistent with both reported observations."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Ethanal",
             "rationale": "Both candidates contain a carbonyl group and may give the 2,4-DNP response. Ethanal is an aldehyde that reduces Tollens' reagent under the stated conditions; ordinary propanone does not, so the combined evidence supports ethanal."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Propanone only",
             "rationale": "The ordinary ketone does not give the stated positive Tollens' result."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Both necessarily present",
             "rationale": "The two observations are consistent with one candidate alone."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -982,27 +982,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Supersaturated",
             "rationale": "Supersaturation requires ionic activity product above Ksp."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Necessarily free of dissolved ions",
             "rationale": "Saturation can include dissolved ions at finite concentrations."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Saturated",
             "rationale": "Equality of ionic activity product and solubility product defines saturation with respect to the solid phase at that temperature. There is no net thermodynamic driving force for precipitation or dissolution."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Unsaturated",
             "rationale": "An unsaturated solution has ionic activity product below Ksp."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -1025,27 +1025,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "The solution is unsaturated",
             "rationale": "The calculated ionic product exceeds the supplied solubility product."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "The solution is exactly saturated",
             "rationale": "The ionic product is four times Ksp, not equal to it."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "No conclusion can be drawn from the supplied values",
             "rationale": "The specified ideal dilute model provides the concentrations needed for comparison."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Precipitation is thermodynamically favoured",
             "rationale": "The ionic product is [M²⁺][X⁻]²=0.01×0.02²=4×10⁻⁶, greater than Ksp. Supersaturation favours precipitation, though kinetics can delay formation."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   },
@@ -1068,27 +1068,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "The acid and base have reacted in the balanced stoichiometric ratio",
             "rationale": "Equivalence refers to the amount of titrant chemically required by the balanced equation. A visual indicator endpoint is an observed signal intended to approximate equivalence, but it need not coincide exactly."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "The solution always has pH seven",
             "rationale": "Equivalence pH depends on the acid and base strengths and conditions."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "The first drop of titrant is added",
             "rationale": "Equivalence is reached after the required stoichiometric amount has reacted."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "The indicator changes at exactly the same pH in every titration",
             "rationale": "Indicators have their own transition intervals and endpoints may differ."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -1111,27 +1111,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "0.125 M",
             "rationale": "This does not apply the balanced mole ratio and stated acid volume."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "0.08 M",
             "rationale": "The hydroxide amount is 0.040×0.10=0.004 mol. A diprotic acid consumes two hydroxide ions per molecule, giving 0.002 mol acid. Divide by 0.025 L to get 0.08 M."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "0.16 M",
             "rationale": "This assumes a one-to-one mole ratio instead of two hydroxides per acid."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "0.04 M",
             "rationale": "This halves the correctly calculated acid concentration again."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -1154,27 +1154,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Vitamin B₁",
             "rationale": "Thiamine belongs to the water-soluble B-complex group."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Vitamin B₁₂",
             "rationale": "Cobalamin is conventionally a water-soluble B vitamin."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Vitamin D",
             "rationale": "Vitamins A, D, E and K are conventionally fat-soluble. Vitamin D belongs to this group, unlike the water-soluble B vitamins and vitamin C."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Vitamin C",
             "rationale": "Vitamin C is conventionally classified as water-soluble."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -1197,27 +1197,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Insulin is a fat-soluble vitamin",
             "rationale": "Insulin is a peptide signalling molecule, not a vitamin."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Vitamin C is a peptide hormone",
             "rationale": "Vitamin C is ascorbic acid, a water-soluble nutrient."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "All hormones are vitamins",
             "rationale": "Hormones are endogenous chemical messengers and are not generally vitamins."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Insulin is a peptide hormone that acts as a chemical messenger",
             "rationale": "Insulin is produced by pancreatic beta cells and signals to regulate glucose metabolism. It is a peptide hormone; vitamins are organic nutrients required in small amounts for normal physiological functions."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   }
