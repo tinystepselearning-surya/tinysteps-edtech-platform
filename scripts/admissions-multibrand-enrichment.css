@@ -235,3 +235,40 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 @keyframes sr-eapcet-orbit{from{transform:rotate(180deg)}to{transform:rotate(540deg)}}
 @media(prefers-reduced-motion:reduce){.sr-hero-orbits .sr-orbit-traveller{animation:none!important}.sr-orbit-motion{display:none!important}}
 @media print{.sr-orbit-motion{display:none!important}.sr-hero-orbits .sr-orbit-traveller{animation:none!important}}
+
+/* Sri Raama overview only: top-aligned, compact first fold. No fixed viewport clipping. */
+.page-institution .sr-hero{padding-block:clamp(22px,2.2vw,36px) clamp(24px,3vw,42px)!important}
+.page-institution .sr-hero .hero-grid{align-items:start;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,3.5vw,54px)}
+.sr-hero .hero-copy{padding-top:0}
+.sr-hero .eyebrow{margin:0 0 12px}
+.sr-hero .w77-institution-title{margin:0 0 15px;line-height:1.04}
+.sr-hero .w77-title-main{font-size:clamp(2.9rem,5.7vw,5.2rem)}
+.sr-hero .w77-title-sub{font-size:clamp(1.2rem,2.65vw,2.4rem);margin-top:8px;white-space:normal}
+.sr-hero .sr-hero-promise{font-size:clamp(1.15rem,1.8vw,1.5rem)!important;margin:0 0 10px}
+.sr-hero .hero-copy>p:not(.eyebrow):not(.sr-hero-promise):not(.partnership){font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.55;margin:0 0 14px}
+.sr-hero .hero-actions{margin-top:14px;gap:10px}
+.sr-hero .hero-actions .action{min-height:44px}
+.sr-hero .partnership{margin:12px 0 0}
+.sr-hero-graphic{padding:clamp(16px,2vw,26px);border-radius:20px}
+.sr-hero-orbits{height:clamp(120px,11vw,160px);margin:-5px 0 0}
+.sr-orbit-motion{margin-bottom:8px}
+.sr-hero-paths{gap:6px}
+.sr-hero-paths a{display:flex;align-items:center;min-height:44px;padding:9px 12px}
+.sr-hero-stats{gap:12px;margin-top:12px;padding-top:12px}
+.sr-hero-stats strong{font-size:1.7rem}
+@media(min-width:901px) and (max-height:800px){
+ .page-institution .sr-hero{padding-block:22px 26px!important}
+ .sr-hero-orbits{height:120px}
+ .sr-hero .w77-title-main{font-size:clamp(2.9rem,5.4vw,4.6rem)}
+ .sr-hero-graphic{padding:16px 20px}
+}
+@media(max-width:900px){
+ .page-institution .sr-hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .page-institution .sr-hero{padding-block:24px 26px!important}
+ .sr-hero .w77-title-main{font-size:clamp(2.6rem,8vw,4.6rem)}
+ .sr-hero .w77-title-sub{font-size:clamp(1.1rem,4.1vw,2rem)}
+ .sr-hero-graphic{padding:16px}
+ .sr-hero-orbits{height:135px}
+}
+@media(max-width:360px){.sr-hero .w77-title-main{font-size:clamp(2.2rem,10.5vw,2.6rem)}.sr-hero .w77-title-sub{font-size:clamp(1rem,5vw,1.12rem)}}
+@media print{.sr-hero-orbits{height:100px}}

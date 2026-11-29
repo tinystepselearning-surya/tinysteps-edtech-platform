@@ -187,8 +187,13 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  await motionTab.waitForFunction(before=>getComputedStyle(document.querySelector('.sr-orbit-traveller')).transform!==before,before);
  const controls=motionTab.locator('.sr-orbit-motion summary');await controls.click();
  assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationPlayState)),['paused','paused','paused']);
- const paused=await firstOrbit.evaluate(n=>getComputedStyle(n).transform);await motionTab.waitForTimeout(120);
- assert.equal(await firstOrbit.evaluate(n=>getComputedStyle(n).transform),paused);
+ // CSS pause may settle on the next animation frame. Wait for the actual
+ // Web Animations pause transition, then compare the stable timeline.
+ await travellers.evaluateAll(async nodes=>{await Promise.all(nodes.flatMap(n=>n.getAnimations()).map(a=>a.ready));});
+ await firstOrbit.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ const paused=await firstOrbit.evaluate(n=>({matrix:getComputedStyle(n).transform,time:n.getAnimations()[0].currentTime,state:n.getAnimations()[0].playState}));assert.equal(paused.state,'paused');
+ await motionTab.waitForTimeout(120);
+ assert.deepEqual(await firstOrbit.evaluate(n=>({matrix:getComputedStyle(n).transform,time:n.getAnimations()[0].currentTime,state:n.getAnimations()[0].playState})),paused);
  await controls.click();assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationPlayState)),['running','running','running']);
  const links=motionTab.locator('.sr-hero-paths a');const tracks=motionTab.locator('.sr-orbit-track');
  for(let i=0;i<3;i++){await links.nth(i).hover();await motionTab.waitForFunction(i=>getComputedStyle(document.querySelectorAll('.sr-orbit-track')[i]).color==='rgb(247, 215, 154)',i);assert.match(await links.nth(i).getAttribute('href'),/\/sri-rama\/programmes\//);}
@@ -199,6 +204,16 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),['none','none','none']);assert.equal(await controls.isVisible(),false);
  assert.equal(await motionTab.locator('.sr-hero-paths a').count(),3);
  await motionContext.close();
+ // Compact overview only. Measure real layout with motion disabled, no screenshots.
+ for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[1440,900]]){
+  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});const tab=await ctx.newPage();await tab.goto(origin+'/sri-rama/');
+  const layout=await tab.evaluate(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();const hero=box('.sr-hero'),copy=box('.sr-hero .hero-copy'),eyebrow=box('.sr-hero .eyebrow'),panel=box('.sr-hero-graphic'),cta=box('.sr-hero .hero-actions'),stats=box('.sr-hero-stats');return {headingGap:eyebrow.top-hero.top,copyTop:copy.top,panelTop:panel.top,ctaBottom:cta.bottom,panelBottom:panel.bottom,statsBottom:stats.bottom,heroBottom:hero.bottom,scrollWidth:document.documentElement.scrollWidth};});
+  assert.ok(layout.headingGap>=0&&layout.headingGap<=42,'Hero starts too far below breadcrumb '+width+' '+JSON.stringify(layout));
+  assert.ok(layout.scrollWidth<=width+1,'Compact overview overflow '+width);
+  if(width>900){assert.ok(Math.abs(layout.copyTop-layout.panelTop)<=2,'Desktop columns not top-aligned '+width);assert.ok(layout.statsBottom<=height,'Desktop stats below first fold '+width+' '+JSON.stringify(layout));assert.ok(layout.ctaBottom<=height,'Desktop CTA below first fold '+width);}
+  else{assert.ok(layout.ctaBottom<=layout.panelTop,'Mobile CTA must precede graphic '+width);assert.ok(layout.panelBottom<=layout.heroBottom,'Graphic clipped '+width);}
+  await ctx.close();
+ }
  assert.equal(labRows.length,87);
  writeFileSync(new URL('../browser-lab.json',out),JSON.stringify({mode:'LOCAL_CHROMIUM_LAB',limitations:['Loopback timings, unthrottled browser, repeated navigation; not field Core Web Vitals or production network speed','No LCP, INP or CLS acceptance claim'],rows:labRows},null,2)+'\n');
  console.log('Multi-brand candidate: all 29 route responses and 87 viewport checks plus brand motion checks passed.');
