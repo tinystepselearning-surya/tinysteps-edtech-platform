@@ -83,6 +83,12 @@ try{
  git(['worktree','add','--detach',worktree,current]);worktreeCreated=true;
  const neet=m.programmes.find(p=>p.id==='neet');
  const reconciled=await reconcileNeetCohort({worktree,readHistorical:path=>read(neet.sha,path),neetSha:neet.sha});
+ // Prevent the public React metadata effect from re-enabling indexing on a separate owner artifact.
+ const metaPath='apps/academy-public/src/PublicAcademy.tsx',metaSource=readFileSync(join(worktree,metaPath),'utf8');
+ const metaAnchor='useEffect(()=>{const m=publicMetadata(view);document.title=m.title;';
+ const reviewMeta="useEffect(()=>{const m=publicMetadata(view);document.title=m.title;if(document.head.querySelector('meta[name=\\\"academy-owner-preview\\\"][content=\\\"true\\\"]')){const robots=document.head.querySelector<HTMLMetaElement>('meta[name=\\\"robots\\\"]');if(robots)robots.content='noindex,nofollow,noarchive';document.head.querySelector('link[rel=\\\"canonical\\\"]')?.remove();document.head.querySelector('script[data-academy-schema]')?.remove();return;}";
+ writeFileSync(join(worktree,metaPath),replaceOnce(metaSource,metaAnchor,reviewMeta));
+ reconciled.paths.push(metaPath);
  report.neetSharedCohort=reconciled.report;report.explicitIntegrationPatches=reconciled.paths;save();
  const stepCommit=(args)=>{const r=run(args,{cwd:worktree});assert.equal(r.status,0,r.stderr||r.stdout);return r.stdout.trim();};
  stepCommit(['add','--',...reconciled.paths]);
