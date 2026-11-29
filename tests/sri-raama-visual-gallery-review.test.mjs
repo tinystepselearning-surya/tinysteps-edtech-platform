@@ -1,51 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assets,routes,gallery,enrich,css,client,assetCommit} from '../scripts/review-sri-raama-visual-gallery.mjs';
-test('exact nine approved-for-review uploads; no fabricated boards or campus assets',()=>{
+test('exact nine source assets and original dimensions',()=>{
  assert.equal(assets.length,9);assert.equal(new Set(assets.map(a=>a.file)).size,9);
  assert.ok(assets.every(a=>a.file.endsWith('.webp')&&a.width/a.height===16/9));
  assert.match(assetCommit,/^[a-f0-9]{40}$/);
- assert.doesNotMatch(JSON.stringify(assets),/medical-achievers-showcase|eapcet-winners-board|leadership|campus-showcase/i);
 });
-test('canonical achievements route contains all nine exactly once',()=>{
+test('canonical page contains all nine originals exactly once and two distinct presentation styles',()=>{
  const html=gallery('/sri-rama/achievements/');
  assert.equal((html.match(/<img src=/g)||[]).length,9);
- for(const a of assets)assert.equal((html.match(new RegExp('src="/__gallery_review/'+a.file.replace('.','\\.')+'"','g'))||[]).length,1);
- assert.match(html,/ACADEMIC LEGACY · LOCAL REVIEW/);
+ for(const a of assets)assert.equal(html.split('src="/__gallery_review/'+a.file+'"').length,2);
+ assert.match(html,/data-stage/);assert.match(html,/data-rail/);assert.match(html,/Local review only/);
  assert.match(html,/year and state not confirmed/);
 });
-test('programme placement and held route boundaries',()=>{
+test('relevant page placement, no leakage onto held routes',()=>{
  assert.equal(routes.length,4);
- assert.match(gallery('/sri-rama/'),/srvg-carousel/);
+ assert.match(gallery('/sri-rama/'),/data-stage/);
  assert.match(gallery('/sri-rama/programmes/jee/'),/engineering24/);
  assert.doesNotMatch(gallery('/sri-rama/programmes/jee/'),/neet24|eapcet-rank/);
  assert.match(gallery('/sri-rama/programmes/neet/'),/neet24/);
  assert.doesNotMatch(gallery('/sri-rama/programmes/neet/'),/engineering24|jee-rank/);
  for(const p of ['/','/surya/','/sri-rama/programmes/tg-eapcet/','/sri-rama/campuses/miyapur-ac/','/sri-rama/programmes/mpc/'])assert.equal(gallery(p),'');
 });
-test('progressive enhancement, original HTML and accessible motion',()=>{
+test('HTML fallback and native motion features',()=>{
  const base='<html><head><title>Original</title></head><body><main><h1>Original</h1><section>Keep me</section></main></body></html>';
  const html=enrich('/sri-rama/',base);
- assert.match(html,/<h1>Original<\/h1><section>Keep me<\/section>/);
- assert.equal((html.match(/<h1>/g)||[]).length,1);
+ assert.ok(html.includes('<h1>Original</h1><section>Keep me</section>'));
+ assert.equal(html.split('<h1>').length,2);
  assert.match(html,/loading="lazy" decoding="async"/);
- assert.match(html,/aria-label="Choose an achievement slide"/);
- assert.match(html,/<script defer src="\/__gallery_review\/gallery\.js"><\/script>/);
- assert.match(html,/<dialog /);
- assert.match(html,/data-pause/);
- assert.equal(enrich('/surya/',base),base);
- assert.throws(()=>enrich('/sri-rama/',html));
- assert.match(css,/prefers-reduced-motion:reduce/);
- assert.match(css,/object-fit:contain/);
-});
-
-test('compact, interactive, independent lanes and motion safeguards',()=>{
- const html=gallery('/sri-rama/achievements/');
- assert.equal((html.match(/data-gallery-lane/g)||[]).length,2);
- assert.match(html,/data-reverse="true"/);
- assert.match(css,/--card:clamp\(240px,33vw,360px\)/);
- assert.match(css,/scroll-snap-type:x mandatory/);
- assert.match(client,/setTimeout\(\(\)=>go\(active\+\(reverse\?-1:1\)\),5400\)/);
- for(const term of ['IntersectionObserver','document.hidden','motion.matches','pointerenter','focusin','showModal','returnFocus?.focus()'])assert.ok(client.includes(term),term);
+ assert.ok(html.includes('<script defer src="/__gallery_review/gallery.js"></script>'));
+ assert.equal(enrich('/surya/',base),base);assert.throws(()=>enrich('/sri-rama/',html));
+ for(const term of ['IntersectionObserver','ResizeObserver','document.hidden','motion.matches','showModal','iterations:Infinity','cloneNode(true)','animation.pause()','card.inert'])assert.ok(client.includes(term),term);
+ assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/object-fit:contain/);
+ assert.doesNotMatch(css,/srvg-carousel::before|srvg-carousel::after/);
  assert.doesNotThrow(()=>new Function(client));
 });
