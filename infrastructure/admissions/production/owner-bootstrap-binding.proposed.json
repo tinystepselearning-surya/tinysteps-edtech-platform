@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "status": "PROPOSED_NOT_ALLOCATED",
   "productionAuthorized": false,
   "projectId": "tiny-steps-admissions",
@@ -67,5 +67,30 @@
     "No public bootstrap endpoint",
     "No permanent deletion",
     "No production write until approved storage mapping, authority, IAM and exact-head acceptance"
-  ]
+  ],
+  "storageCandidates": {
+    "TEN": "tenants",
+    "ORG": "organisations",
+    "PER": "people",
+    "AUT": "authIdentities",
+    "MEM": "organisationMemberships",
+    "TMB": "tenantMemberships",
+    "CFG": "config",
+    "AUD": "auditLogs",
+    "ownerGrant": "admissionsAdministrationGrants"
+  },
+  "scopeLabels": {
+    "tenant": "Tiny Steps Admissions",
+    "organisation": "Tiny Steps",
+    "organisationType": "company"
+  },
+  "ownerPermission": "staff-administration",
+  "bootstrapMarker": "admissions-owner-bootstrap-v1",
+  "firstInstallPolicy": "empty database inventory, no competing writers; otherwise hold for reconciliation",
+  "approval": {
+    "ownerScope": false,
+    "registryStorageBinding": false,
+    "productionWrite": false
+  },
+  "note": "Candidate only. Existing source-contract names reused; separate owner grant is an unallocated extension. No cross-project physical binding. No approved item codes created."
 }
