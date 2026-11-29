@@ -34,7 +34,7 @@
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
-      "stem": "Mix 100 mL of 0.30 M BaCl₂ and 150 mL of 0.12 M Na₂SO₄. In the ideal complete precipitation limit, find the remaining analytical Ba²⁺ concentration in mol/L.",
+      "stem": "Mix 100 mL of 0.30 M BaCl₂ and 150 mL of 0.12 M Na₂SO₄. In the ideal complete precipitation limit, find the remaining analytical Ba²⁺ concentration, assuming additive solution volumes, in mol/L.",
       "correct": "0.048",
       "solution": "Ba amount=.030 mol, sulfate=.018 mol; 1:1 precipitation leaves .012 mol Ba²⁺ in .250 L, giving .048 M. Sulfate is limiting.",
       "calibrationStatus": "pending-independent-review"

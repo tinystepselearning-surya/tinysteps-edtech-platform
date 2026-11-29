@@ -79,10 +79,10 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "numeric",
-      "stem": "A uniform rod of mass 2 kg and length 3 m pivots without friction at one end in a vertical plane. Initially hanging vertically, it is struck at its lower tip by a 1 kg particle moving horizontally at 12 m/s that sticks. With g=10 m/s², find squared angular speed immediately after impact.",
-      "correct": "5.76",
-      "solution": "Rod inertia=2×9/3=6; particle=9; total=15. Angular momentum about pivot=1×12×3=36; ω=36/15=2.4. Squared 5.76. Linear momentum is not conserved because of pivot impulse.",
-      "alternativeSolution": "Use angular impulse balance about pivot, eliminating unknown pivot reaction torque.",
+      "stem": "A uniform rod of mass 2 kg and length 3 m pivots frictionlessly at one end in a vertical plane. Initially stationary and hanging vertically, it is struck at its lower tip by a 1 kg particle moving horizontally at 12 m/s that sticks. With g=10 m/s², find the cosine of the maximum angular displacement from the downward vertical on its first swing.",
+      "correct": "0.28",
+      "solution": "Total inertia=2×9/3+1×9=15 kg m². Angular momentum about pivot=36, so ω=2.4 and rotational energy just after impact=43.2 J. During the subsequent swing mechanical energy is conserved. At turning point potential gain=(2g×1.5+1g×3)(1−cosθ)=60(1−cosθ)=43.2 J, hence cosθ=0.28.",
+      "alternativeSolution": "After the inelastic impact, use K=L²/(2I)=1296/30=43.2 J, then equate to the increase in gravitational energy of both masses. Energy is not conserved across the impact itself.",
       "calibrationStatus": "pending-independent-review"
     },
     {

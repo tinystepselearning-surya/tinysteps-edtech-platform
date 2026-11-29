@@ -165,7 +165,7 @@
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
-      "stem": "An ideal movable pulley supports a 6 kg load. One end of a massless rope is fixed to the ceiling; it runs under the movable pulley and over a fixed pulley to a hanging 4 kg mass. Both loads start at rest. With g=10 m/s², find magnitude of the 6 kg load's acceleration. Round to six decimals.",
+      "stem": "A massless ideal movable pulley supports a 6 kg load. One end of a massless rope is fixed to the ceiling; it runs under the movable pulley and over a fixed pulley to a hanging 4 kg mass. Both loads start at rest. With g=10 m/s², find magnitude of the 6 kg load's acceleration. Round to six decimals.",
       "correct": "0.909091",
       "solution": "Let load rise with a, free mass descend with 2a. Equations 2T−60=6a, 40−T=8a. Eliminate T: 80−16a−60=6a, so a=10/11=0.909091 m/s².",
       "calibrationStatus": "pending-independent-review"
