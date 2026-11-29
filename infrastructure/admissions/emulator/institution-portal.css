@@ -1,1 +1,10 @@
 .institution-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.record-list{display:grid;gap:8px;margin:12px 0}.record-list button{width:100%;text-align:left;margin:0}.record-list button[aria-pressed=true]{background:var(--accent-light);border-color:var(--accent)}.record-list small{display:block;font-size:12px;color:var(--muted);font-weight:400}.metrics .capability{font-size:clamp(14px,2vw,21px);overflow-wrap:anywhere}.institution-grid .mapping{margin:8px 0}.institution-grid p{overflow-wrap:anywhere}.institution-grid .mapping p{margin:4px 0 0}.login-card a{color:var(--ink)}@media(max-width:1000px){.institution-grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:680px){.sidebar nav .workspace-link{font-size:12px;padding:8px}.metrics .capability{font-size:13px}}
+/* P06D: actual screenshot findings: preserve contrast on hover, top-align main content,
+   keep notices in document flow instead of covering controls. */
+.sidebar nav button:hover:not(:disabled),.sidebar #logout:hover:not(:disabled){background:#32445c;color:#fff;border-color:#50617b}
+.sidebar nav button.nav-active,.sidebar nav button.nav-active:hover:not(:disabled){background:#32445c;color:#fff;border-color:#8294ad}
+.content{margin:0 auto;align-self:start}
+#status{position:static;min-height:0;border-top:0;border-bottom:1px solid var(--line);background:#fff;padding:10px 28px}
+#status:empty{display:none}
+@media(min-width:1001px){#campusRows{max-height:400px;overflow-y:auto;padding:3px;scrollbar-gutter:stable}}
+@media(max-width:680px){#status{padding:10px 16px}}
