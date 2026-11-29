@@ -1,0 +1,2195 @@
+{
+  "schemaVersion": 1,
+  "exam": "JEE Main",
+  "paper": 1,
+  "cycle": 2027,
+  "status": "official-source-reviewed-candidate-crosswalk",
+  "historicalCycle": 2026,
+  "historicalCommit": "1796aff182b81aba997dccd005c0a1902ace4daf",
+  "historicalRegistryBlob": "79a95f66305aca51bce8500151cb5a72c0666b26",
+  "source": {
+    "listing": "https://jeemain.nta.nic.in/document/syllabus-2027/",
+    "pdf": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf",
+    "previousPdf": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/10/202510311323551056.pdf",
+    "reviewedOn": "2026-11-29",
+    "paperPages": [
+      1,
+      11
+    ],
+    "verification": "official PDF extracted text compared; selected pages visually checked including mathematical formulas; binary checksum unavailable",
+    "binarySha256": null
+  },
+  "summary": {
+    "units": 54,
+    "conceptCrosswalkRows": 205,
+    "confirmedNewUnits": 0,
+    "confirmedRemovedUnits": 0,
+    "confirmedMaterialTextChanges": 0
+  },
+  "units": [
+    {
+      "unitId": "jm26-mathematics-01",
+      "officialUnitKey": "jm27-mathematics-01",
+      "subject": "mathematics",
+      "ordinal": 1,
+      "label": "Set theory and functions",
+      "sourcePages": [
+        1
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check relation types and into functions separately from equivalence and injectivity/surjectivity.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-02",
+      "officialUnitKey": "jm27-mathematics-02",
+      "subject": "mathematics",
+      "ordinal": 2,
+      "label": "Complex numbers and quadratics",
+      "sourcePages": [
+        1
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check root nature and constructing equations from prescribed roots.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-03",
+      "officialUnitKey": "jm27-mathematics-03",
+      "subject": "mathematics",
+      "ordinal": 3,
+      "label": "Matrices and determinants",
+      "sourcePages": [
+        1
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check matrix types, adjugate/inverse, and inconsistent systems.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-04",
+      "officialUnitKey": "jm27-mathematics-04",
+      "subject": "mathematics",
+      "ordinal": 4,
+      "label": "Combinatorics",
+      "sourcePages": [
+        1
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check basic counting, ordered and unordered selection; no evident objective omission.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-05",
+      "officialUnitKey": "jm27-mathematics-05",
+      "subject": "mathematics",
+      "ordinal": 5,
+      "label": "Binomial expansion",
+      "sourcePages": [
+        1
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check general and middle terms plus simple applications; no evident objective omission.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-06",
+      "officialUnitKey": "jm27-mathematics-06",
+      "subject": "mathematics",
+      "ordinal": 6,
+      "label": "Progressions",
+      "sourcePages": [
+        1
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check insertion of means and AM–GM relation; no evident objective omission.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-07",
+      "officialUnitKey": "jm27-mathematics-07",
+      "subject": "mathematics",
+      "ordinal": 7,
+      "label": "Limits and derivatives",
+      "sourcePages": [
+        1
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check function algebra, trigonometric and inverse-function graphs, differentiability at boundaries, and explicit second derivatives.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-08",
+      "officialUnitKey": "jm27-mathematics-08",
+      "subject": "mathematics",
+      "ordinal": 8,
+      "label": "Integration",
+      "sourcePages": [
+        1,
+        2
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check each prescribed rational/radical integral family, fundamental theorem and definite integral properties.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-09",
+      "officialUnitKey": "jm27-mathematics-09",
+      "subject": "mathematics",
+      "ordinal": 9,
+      "label": "Differential equations",
+      "sourcePages": [
+        2
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check homogeneous equations independently of linear equations.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-10",
+      "officialUnitKey": "jm27-mathematics-10",
+      "subject": "mathematics",
+      "ordinal": 10,
+      "label": "Plane geometry",
+      "sourcePages": [
+        2
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check loci, external division if applicable, line concurrence, diameter-endpoint circle construction and standard conics.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-11",
+      "officialUnitKey": "jm27-mathematics-11",
+      "subject": "mathematics",
+      "ordinal": 11,
+      "label": "Space geometry",
+      "sourcePages": [
+        2
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check direction cosines and equation of common perpendicular for skew lines.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-12",
+      "officialUnitKey": "jm27-mathematics-12",
+      "subject": "mathematics",
+      "ordinal": 12,
+      "label": "Vector algebra",
+      "sourcePages": [
+        2
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check vector versus scalar distinction; other objectives broadly correspond.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-13",
+      "officialUnitKey": "jm27-mathematics-13",
+      "subject": "mathematics",
+      "ordinal": 13,
+      "label": "Probability and statistics",
+      "sourcePages": [
+        2
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check explicit Bayes and multiplication rules, grouped dispersion and distributions.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-mathematics-14",
+      "officialUnitKey": "jm27-mathematics-14",
+      "subject": "mathematics",
+      "ordinal": 14,
+      "label": "Trigonometry",
+      "sourcePages": [
+        2
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check inverse-function properties beyond principal values.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-01",
+      "officialUnitKey": "jm27-physics-01",
+      "subject": "physics",
+      "ordinal": 1,
+      "label": "Measurement",
+      "sourcePages": [
+        3
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check SI base/derived units assessment and significant figure/error cases.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-02",
+      "officialUnitKey": "jm27-physics-02",
+      "subject": "physics",
+      "ordinal": 2,
+      "label": "Motion",
+      "sourcePages": [
+        3
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check average versus instantaneous speed/velocity and nonuniform motion.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-03",
+      "officialUnitKey": "jm27-physics-03",
+      "subject": "physics",
+      "ordinal": 3,
+      "label": "Force and momentum",
+      "sourcePages": [
+        3
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check all three Newton laws, concurrent equilibrium and rolling friction.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-04",
+      "officialUnitKey": "jm27-physics-04",
+      "subject": "physics",
+      "ordinal": 4,
+      "label": "Energy and work",
+      "sourcePages": [
+        3
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check explicit two-dimensional collisions and vertical motion constraints.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-05",
+      "officialUnitKey": "jm27-physics-05",
+      "subject": "physics",
+      "ordinal": 5,
+      "label": "Rotation",
+      "sourcePages": [
+        3
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check radius of gyration, standard inertias, axis theorems and translation-rotation analogy.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-06",
+      "officialUnitKey": "jm27-physics-06",
+      "subject": "physics",
+      "ordinal": 6,
+      "label": "Gravity",
+      "sourcePages": [
+        3
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check potential, altitude/depth cases and orbital energy.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-07",
+      "officialUnitKey": "jm27-physics-07",
+      "subject": "physics",
+      "ordinal": 7,
+      "label": "Material and thermal behavior",
+      "sourcePages": [
+        3,
+        4
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check flow transition, critical speed, wetting angle, curved interface pressure and calorimetry.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-08",
+      "officialUnitKey": "jm27-physics-08",
+      "subject": "physics",
+      "ordinal": 8,
+      "label": "Thermal physics",
+      "sourcePages": [
+        4
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check zeroth and second laws explicitly and reversible processes.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-09",
+      "officialUnitKey": "jm27-physics-09",
+      "subject": "physics",
+      "ordinal": 9,
+      "label": "Gas theory",
+      "sourcePages": [
+        4
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check gas compression work, kinetic pressure, molecular mean free path and Avogadro number.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-10",
+      "officialUnitKey": "jm27-physics-10",
+      "subject": "physics",
+      "ordinal": 10,
+      "label": "Waves and oscillators",
+      "sourcePages": [
+        4
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check pendulum period derivation, progressive wave equation, superposition and reflection.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-11",
+      "officialUnitKey": "jm27-physics-11",
+      "subject": "physics",
+      "ordinal": 11,
+      "label": "Electrostatics",
+      "sourcePages": [
+        4
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check dipole field/torque/energy, equipotential surfaces and specified Gauss geometries.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-12",
+      "officialUnitKey": "jm27-physics-12",
+      "subject": "physics",
+      "ordinal": 12,
+      "label": "Electric circuits",
+      "sourcePages": [
+        5
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check mobility, resistivity temperature dependence, bridge circuits and non-ohmic characteristics.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-13",
+      "officialUnitKey": "jm27-physics-13",
+      "subject": "physics",
+      "ordinal": 13,
+      "label": "Magnetism",
+      "sourcePages": [
+        5
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check parallel currents, ampere definition, dipole fields, solenoid equivalence and galvanometer sensitivity.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-14",
+      "officialUnitKey": "jm27-physics-14",
+      "subject": "physics",
+      "ordinal": 14,
+      "label": "Induction and AC",
+      "sourcePages": [
+        5
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check eddy currents, self/mutual inductance, generator and reactive power.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-15",
+      "officialUnitKey": "jm27-physics-15",
+      "subject": "physics",
+      "ordinal": 15,
+      "label": "EM waves",
+      "sourcePages": [
+        5
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check spectral applications and displacement current; no evident objective omission.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-16",
+      "officialUnitKey": "jm27-physics-16",
+      "subject": "physics",
+      "ordinal": 16,
+      "label": "Optics",
+      "sourcePages": [
+        5
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check prism, lensmaker relation, total internal reflection, Huygens construction, coherent sources and optical instruments.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-17",
+      "officialUnitKey": "jm27-physics-17",
+      "subject": "physics",
+      "ordinal": 17,
+      "label": "Matter and radiation",
+      "sourcePages": [
+        6
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check historical photoelectric observations and wave/particle interpretation.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-18",
+      "officialUnitKey": "jm27-physics-18",
+      "subject": "physics",
+      "ordinal": 18,
+      "label": "Atomic/nuclear physics",
+      "sourcePages": [
+        6
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check Bohr model, nuclear size and binding-energy curve.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-19",
+      "officialUnitKey": "jm27-physics-19",
+      "subject": "physics",
+      "ordinal": 19,
+      "label": "Electronics",
+      "sourcePages": [
+        6
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check Zener breakdown and named gates independently.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-physics-20",
+      "officialUnitKey": "jm27-physics-20",
+      "subject": "physics",
+      "ordinal": 20,
+      "label": "Experimental physics",
+      "sourcePages": [
+        6
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Review all 18 numbered experiment requirements individually, including detergent effect, half-deflection and specific optical methods.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-01",
+      "officialUnitKey": "jm27-chemistry-01",
+      "subject": "chemistry",
+      "ordinal": 1,
+      "label": "Chemical quantities",
+      "sourcePages": [
+        7
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check Dalton theory explicitly; close three existing zero-question concepts.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-02",
+      "officialUnitKey": "jm27-chemistry-02",
+      "subject": "chemistry",
+      "ordinal": 2,
+      "label": "Atomic structure",
+      "sourcePages": [
+        7
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check orbital radial plots, Bohr radius/energy derivations and half/full subshell stability.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-03",
+      "officialUnitKey": "jm27-chemistry-03",
+      "subject": "chemistry",
+      "ordinal": 3,
+      "label": "Bonding",
+      "sourcePages": [
+        7
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check lattice enthalpy, Fajans rule, metallic bonding and homonuclear MO configurations.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-04",
+      "officialUnitKey": "jm27-chemistry-04",
+      "subject": "chemistry",
+      "ordinal": 4,
+      "label": "Thermodynamics",
+      "sourcePages": [
+        7
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check first-law accounting, heat capacities, entropy criterion and Gibbs/equilibrium link.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-05",
+      "officialUnitKey": "jm27-chemistry-05",
+      "subject": "chemistry",
+      "ordinal": 5,
+      "label": "Solutions",
+      "sourcePages": [
+        7
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check volume percentage and every colligative effect including abnormal molar mass.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-06",
+      "officialUnitKey": "jm27-chemistry-06",
+      "subject": "chemistry",
+      "ordinal": 6,
+      "label": "Equilibrium",
+      "sourcePages": [
+        8
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check Henry law, Le Chatelier response, multiple dissociation stages and ionic hydrolysis.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-07",
+      "officialUnitKey": "jm27-chemistry-07",
+      "subject": "chemistry",
+      "ordinal": 7,
+      "label": "Electrochemistry",
+      "sourcePages": [
+        8
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check Kohlrausch relation, electrodes, Gibbs link and battery/fuel-cell types.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-08",
+      "officialUnitKey": "jm27-chemistry-08",
+      "subject": "chemistry",
+      "ordinal": 8,
+      "label": "Kinetics",
+      "sourcePages": [
+        8
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check order versus molecularity, collision model and rate-factor scope.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-09",
+      "officialUnitKey": "jm27-chemistry-09",
+      "subject": "chemistry",
+      "ordinal": 9,
+      "label": "Periodicity",
+      "sourcePages": [
+        8
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check valence, oxidation state and reactivity trends.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-10",
+      "officialUnitKey": "jm27-chemistry-10",
+      "subject": "chemistry",
+      "ordinal": 10,
+      "label": "p-block",
+      "sourcePages": [
+        8
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Keep current scope to general group trends and first-member anomalies; detailed compound chemistry needs separate justification.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-11",
+      "officialUnitKey": "jm27-chemistry-11",
+      "subject": "chemistry",
+      "ordinal": 11,
+      "label": "Transition metals",
+      "sourcePages": [
+        8,
+        9
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check colour, catalysts, alloys, interstitial compounds and preparation/properties/uses of specified oxidants.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-12",
+      "officialUnitKey": "jm27-chemistry-12",
+      "subject": "chemistry",
+      "ordinal": 12,
+      "label": "Coordination compounds",
+      "sourcePages": [
+        9
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check Werner model, naming, chelation, valence-bond approach and applications.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-13",
+      "officialUnitKey": "jm27-chemistry-13",
+      "subject": "chemistry",
+      "ordinal": 13,
+      "label": "Organic analysis",
+      "sourcePages": [
+        9
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check each purification method and element detection/estimation requirements.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-14",
+      "officialUnitKey": "jm27-chemistry-14",
+      "subject": "chemistry",
+      "ordinal": 14,
+      "label": "Organic foundations",
+      "sourcePages": [
+        9
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check homologous series, bond fission, intermediates, electromeric effect and hyperconjugation.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-15",
+      "officialUnitKey": "jm27-chemistry-15",
+      "subject": "chemistry",
+      "ordinal": 15,
+      "label": "Hydrocarbons",
+      "sourcePages": [
+        9
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check ozonolysis, polymerization, alkyne acidity, ethane projections and aromatic reaction scope.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-16",
+      "officialUnitKey": "jm27-chemistry-16",
+      "subject": "chemistry",
+      "ordinal": 16,
+      "label": "Organic halogens",
+      "sourcePages": [
+        9
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check specified compounds' uses/environmental impact and general preparations.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-17",
+      "officialUnitKey": "jm27-chemistry-17",
+      "subject": "chemistry",
+      "ordinal": 17,
+      "label": "Organic oxygen",
+      "sourcePages": [
+        10
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check alcohol identification/dehydration, phenol reactions, carbonyl reductions and named reactions/tests.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-18",
+      "officialUnitKey": "jm27-chemistry-18",
+      "subject": "chemistry",
+      "ordinal": 18,
+      "label": "Organic nitrogen",
+      "sourcePages": [
+        10
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check primary/secondary/tertiary amine identification and preparation/reaction scope.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-19",
+      "officialUnitKey": "jm27-chemistry-19",
+      "subject": "chemistry",
+      "ordinal": 19,
+      "label": "Biomolecules",
+      "sourcePages": [
+        10
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Check individual carbohydrates, enzymes, vitamin classification and hormone overview.",
+      "coverageStatus": "objective-screen-only"
+    },
+    {
+      "unitId": "jm26-chemistry-20",
+      "officialUnitKey": "jm27-chemistry-20",
+      "subject": "chemistry",
+      "ordinal": 20,
+      "label": "Practical chemistry",
+      "sourcePages": [
+        10,
+        11
+      ],
+      "yearComparison": "no-material-change-detected-in-reviewed-text",
+      "reviewNote": "Review prescribed preparation, functional-group tests, salt ions, titration pairs and four final experiment requirements individually.",
+      "coverageStatus": "objective-screen-only"
+    }
+  ],
+  "concepts": [
+    {
+      "conceptId": "math-set-membership",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-set-operations",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-measurement-units",
+      "historicalUnitId": "jm26-physics-01",
+      "currentUnitKey": "jm27-physics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-dimensional-check",
+      "historicalUnitId": "jm26-physics-01",
+      "currentUnitKey": "jm27-physics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-amount-substance",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-stoichiometry",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-set-representation",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-set-complement",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-set-laws",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-power-set",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-relations",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-equivalence",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-functions",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-function-types",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-function-composition",
+      "historicalUnitId": "jm26-mathematics-01",
+      "currentUnitKey": "jm27-mathematics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-si-units",
+      "historicalUnitId": "jm26-physics-01",
+      "currentUnitKey": "jm27-physics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-least-count",
+      "historicalUnitId": "jm26-physics-01",
+      "currentUnitKey": "jm27-physics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-significant-figures",
+      "historicalUnitId": "jm26-physics-01",
+      "currentUnitKey": "jm27-physics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-measurement-error",
+      "historicalUnitId": "jm26-physics-01",
+      "currentUnitKey": "jm27-physics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-dimensional-formula",
+      "historicalUnitId": "jm26-physics-01",
+      "currentUnitKey": "jm27-physics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-dimensional-scaling",
+      "historicalUnitId": "jm26-physics-01",
+      "currentUnitKey": "jm27-physics-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-matter-classification",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-particle-model",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-combination-laws",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-relative-mass",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-percent-composition",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-empirical-formula",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-molecular-formula",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-balanced-equation",
+      "historicalUnitId": "jm26-chemistry-01",
+      "currentUnitKey": "jm27-chemistry-01",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-complex-plane",
+      "historicalUnitId": "jm26-mathematics-02",
+      "currentUnitKey": "jm27-mathematics-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-complex-arithmetic",
+      "historicalUnitId": "jm26-mathematics-02",
+      "currentUnitKey": "jm27-mathematics-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-quadratic-roots",
+      "historicalUnitId": "jm26-mathematics-02",
+      "currentUnitKey": "jm27-mathematics-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-matrix-operations",
+      "historicalUnitId": "jm26-mathematics-03",
+      "currentUnitKey": "jm27-mathematics-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-determinant",
+      "historicalUnitId": "jm26-mathematics-03",
+      "currentUnitKey": "jm27-mathematics-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-linear-systems",
+      "historicalUnitId": "jm26-mathematics-03",
+      "currentUnitKey": "jm27-mathematics-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-counting-rule",
+      "historicalUnitId": "jm26-mathematics-04",
+      "currentUnitKey": "jm27-mathematics-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-permutations",
+      "historicalUnitId": "jm26-mathematics-04",
+      "currentUnitKey": "jm27-mathematics-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-combinations",
+      "historicalUnitId": "jm26-mathematics-04",
+      "currentUnitKey": "jm27-mathematics-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-binomial-terms",
+      "historicalUnitId": "jm26-mathematics-05",
+      "currentUnitKey": "jm27-mathematics-05",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-binomial-applications",
+      "historicalUnitId": "jm26-mathematics-05",
+      "currentUnitKey": "jm27-mathematics-05",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-arithmetic-sequences",
+      "historicalUnitId": "jm26-mathematics-06",
+      "currentUnitKey": "jm27-mathematics-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-geometric-sequences",
+      "historicalUnitId": "jm26-mathematics-06",
+      "currentUnitKey": "jm27-mathematics-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-sequence-means",
+      "historicalUnitId": "jm26-mathematics-06",
+      "currentUnitKey": "jm27-mathematics-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-function-graphs",
+      "historicalUnitId": "jm26-mathematics-07",
+      "currentUnitKey": "jm27-mathematics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-limits",
+      "historicalUnitId": "jm26-mathematics-07",
+      "currentUnitKey": "jm27-mathematics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-continuity",
+      "historicalUnitId": "jm26-mathematics-07",
+      "currentUnitKey": "jm27-mathematics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-derivative-rules",
+      "historicalUnitId": "jm26-mathematics-07",
+      "currentUnitKey": "jm27-mathematics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-derivative-applications",
+      "historicalUnitId": "jm26-mathematics-07",
+      "currentUnitKey": "jm27-mathematics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-antiderivatives",
+      "historicalUnitId": "jm26-mathematics-08",
+      "currentUnitKey": "jm27-mathematics-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-integration-methods",
+      "historicalUnitId": "jm26-mathematics-08",
+      "currentUnitKey": "jm27-mathematics-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-definite-integrals",
+      "historicalUnitId": "jm26-mathematics-08",
+      "currentUnitKey": "jm27-mathematics-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-curve-area",
+      "historicalUnitId": "jm26-mathematics-08",
+      "currentUnitKey": "jm27-mathematics-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-ode-classification",
+      "historicalUnitId": "jm26-mathematics-09",
+      "currentUnitKey": "jm27-mathematics-09",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-separable-ode",
+      "historicalUnitId": "jm26-mathematics-09",
+      "currentUnitKey": "jm27-mathematics-09",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-linear-ode",
+      "historicalUnitId": "jm26-mathematics-09",
+      "currentUnitKey": "jm27-mathematics-09",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-plane-distance",
+      "historicalUnitId": "jm26-mathematics-10",
+      "currentUnitKey": "jm27-mathematics-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-straight-lines",
+      "historicalUnitId": "jm26-mathematics-10",
+      "currentUnitKey": "jm27-mathematics-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-triangle-centres",
+      "historicalUnitId": "jm26-mathematics-10",
+      "currentUnitKey": "jm27-mathematics-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-circle-geometry",
+      "historicalUnitId": "jm26-mathematics-10",
+      "currentUnitKey": "jm27-mathematics-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-conic-forms",
+      "historicalUnitId": "jm26-mathematics-10",
+      "currentUnitKey": "jm27-mathematics-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-space-coordinates",
+      "historicalUnitId": "jm26-mathematics-11",
+      "currentUnitKey": "jm27-mathematics-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-space-lines",
+      "historicalUnitId": "jm26-mathematics-11",
+      "currentUnitKey": "jm27-mathematics-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-skew-distance",
+      "historicalUnitId": "jm26-mathematics-11",
+      "currentUnitKey": "jm27-mathematics-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-vector-components",
+      "historicalUnitId": "jm26-mathematics-12",
+      "currentUnitKey": "jm27-mathematics-12",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-dot-product",
+      "historicalUnitId": "jm26-mathematics-12",
+      "currentUnitKey": "jm27-mathematics-12",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-cross-product",
+      "historicalUnitId": "jm26-mathematics-12",
+      "currentUnitKey": "jm27-mathematics-12",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-data-centre",
+      "historicalUnitId": "jm26-mathematics-13",
+      "currentUnitKey": "jm27-mathematics-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-data-dispersion",
+      "historicalUnitId": "jm26-mathematics-13",
+      "currentUnitKey": "jm27-mathematics-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-probability-events",
+      "historicalUnitId": "jm26-mathematics-13",
+      "currentUnitKey": "jm27-mathematics-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-conditional-probability",
+      "historicalUnitId": "jm26-mathematics-13",
+      "currentUnitKey": "jm27-mathematics-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-random-variable",
+      "historicalUnitId": "jm26-mathematics-13",
+      "currentUnitKey": "jm27-mathematics-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-trig-functions",
+      "historicalUnitId": "jm26-mathematics-14",
+      "currentUnitKey": "jm27-mathematics-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-trig-identities",
+      "historicalUnitId": "jm26-mathematics-14",
+      "currentUnitKey": "jm27-mathematics-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "math-inverse-trig",
+      "historicalUnitId": "jm26-mathematics-14",
+      "currentUnitKey": "jm27-mathematics-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-motion-reference",
+      "historicalUnitId": "jm26-physics-02",
+      "currentUnitKey": "jm27-physics-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-motion-graphs",
+      "historicalUnitId": "jm26-physics-02",
+      "currentUnitKey": "jm27-physics-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-constant-acceleration",
+      "historicalUnitId": "jm26-physics-02",
+      "currentUnitKey": "jm27-physics-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-projectile",
+      "historicalUnitId": "jm26-physics-02",
+      "currentUnitKey": "jm27-physics-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-relative-circular-motion",
+      "historicalUnitId": "jm26-physics-02",
+      "currentUnitKey": "jm27-physics-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-force-diagrams",
+      "historicalUnitId": "jm26-physics-03",
+      "currentUnitKey": "jm27-physics-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-newton-dynamics",
+      "historicalUnitId": "jm26-physics-03",
+      "currentUnitKey": "jm27-physics-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-momentum-impulse",
+      "historicalUnitId": "jm26-physics-03",
+      "currentUnitKey": "jm27-physics-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-friction",
+      "historicalUnitId": "jm26-physics-03",
+      "currentUnitKey": "jm27-physics-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-centripetal-dynamics",
+      "historicalUnitId": "jm26-physics-03",
+      "currentUnitKey": "jm27-physics-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-work-power",
+      "historicalUnitId": "jm26-physics-04",
+      "currentUnitKey": "jm27-physics-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-energy-balance",
+      "historicalUnitId": "jm26-physics-04",
+      "currentUnitKey": "jm27-physics-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-spring-vertical-energy",
+      "historicalUnitId": "jm26-physics-04",
+      "currentUnitKey": "jm27-physics-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-collisions",
+      "historicalUnitId": "jm26-physics-04",
+      "currentUnitKey": "jm27-physics-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-centre-mass",
+      "historicalUnitId": "jm26-physics-05",
+      "currentUnitKey": "jm27-physics-05",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-torque",
+      "historicalUnitId": "jm26-physics-05",
+      "currentUnitKey": "jm27-physics-05",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-rotational-inertia",
+      "historicalUnitId": "jm26-physics-05",
+      "currentUnitKey": "jm27-physics-05",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-angular-motion",
+      "historicalUnitId": "jm26-physics-05",
+      "currentUnitKey": "jm27-physics-05",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-gravity-field",
+      "historicalUnitId": "jm26-physics-06",
+      "currentUnitKey": "jm27-physics-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-gravity-potential",
+      "historicalUnitId": "jm26-physics-06",
+      "currentUnitKey": "jm27-physics-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-orbits",
+      "historicalUnitId": "jm26-physics-06",
+      "currentUnitKey": "jm27-physics-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-elasticity",
+      "historicalUnitId": "jm26-physics-07",
+      "currentUnitKey": "jm27-physics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-fluid-pressure",
+      "historicalUnitId": "jm26-physics-07",
+      "currentUnitKey": "jm27-physics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-fluid-flow",
+      "historicalUnitId": "jm26-physics-07",
+      "currentUnitKey": "jm27-physics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-surface-tension",
+      "historicalUnitId": "jm26-physics-07",
+      "currentUnitKey": "jm27-physics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-thermal-transfer",
+      "historicalUnitId": "jm26-physics-07",
+      "currentUnitKey": "jm27-physics-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-thermal-equilibrium",
+      "historicalUnitId": "jm26-physics-08",
+      "currentUnitKey": "jm27-physics-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-first-law",
+      "historicalUnitId": "jm26-physics-08",
+      "currentUnitKey": "jm27-physics-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-thermo-processes",
+      "historicalUnitId": "jm26-physics-08",
+      "currentUnitKey": "jm27-physics-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-ideal-gas",
+      "historicalUnitId": "jm26-physics-09",
+      "currentUnitKey": "jm27-physics-09",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-molecular-motion",
+      "historicalUnitId": "jm26-physics-09",
+      "currentUnitKey": "jm27-physics-09",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-equipartition",
+      "historicalUnitId": "jm26-physics-09",
+      "currentUnitKey": "jm27-physics-09",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-shm",
+      "historicalUnitId": "jm26-physics-10",
+      "currentUnitKey": "jm27-physics-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-shm-energy",
+      "historicalUnitId": "jm26-physics-10",
+      "currentUnitKey": "jm27-physics-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-traveling-waves",
+      "historicalUnitId": "jm26-physics-10",
+      "currentUnitKey": "jm27-physics-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-standing-waves",
+      "historicalUnitId": "jm26-physics-10",
+      "currentUnitKey": "jm27-physics-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-electric-force",
+      "historicalUnitId": "jm26-physics-11",
+      "currentUnitKey": "jm27-physics-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-electric-field",
+      "historicalUnitId": "jm26-physics-11",
+      "currentUnitKey": "jm27-physics-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-electric-potential",
+      "historicalUnitId": "jm26-physics-11",
+      "currentUnitKey": "jm27-physics-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-capacitance",
+      "historicalUnitId": "jm26-physics-11",
+      "currentUnitKey": "jm27-physics-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-current-resistance",
+      "historicalUnitId": "jm26-physics-12",
+      "currentUnitKey": "jm27-physics-12",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-dc-networks",
+      "historicalUnitId": "jm26-physics-12",
+      "currentUnitKey": "jm27-physics-12",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-electrical-power",
+      "historicalUnitId": "jm26-physics-12",
+      "currentUnitKey": "jm27-physics-12",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-magnetic-fields",
+      "historicalUnitId": "jm26-physics-13",
+      "currentUnitKey": "jm27-physics-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-magnetic-force",
+      "historicalUnitId": "jm26-physics-13",
+      "currentUnitKey": "jm27-physics-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-magnetic-materials",
+      "historicalUnitId": "jm26-physics-13",
+      "currentUnitKey": "jm27-physics-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-meter-conversion",
+      "historicalUnitId": "jm26-physics-13",
+      "currentUnitKey": "jm27-physics-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-induction",
+      "historicalUnitId": "jm26-physics-14",
+      "currentUnitKey": "jm27-physics-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-ac-circuit",
+      "historicalUnitId": "jm26-physics-14",
+      "currentUnitKey": "jm27-physics-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-transformer",
+      "historicalUnitId": "jm26-physics-14",
+      "currentUnitKey": "jm27-physics-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-em-spectrum",
+      "historicalUnitId": "jm26-physics-15",
+      "currentUnitKey": "jm27-physics-15",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-em-propagation",
+      "historicalUnitId": "jm26-physics-15",
+      "currentUnitKey": "jm27-physics-15",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-ray-optics",
+      "historicalUnitId": "jm26-physics-16",
+      "currentUnitKey": "jm27-physics-16",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-optical-instruments",
+      "historicalUnitId": "jm26-physics-16",
+      "currentUnitKey": "jm27-physics-16",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-wave-optics",
+      "historicalUnitId": "jm26-physics-16",
+      "currentUnitKey": "jm27-physics-16",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-polarization",
+      "historicalUnitId": "jm26-physics-16",
+      "currentUnitKey": "jm27-physics-16",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-photoelectric",
+      "historicalUnitId": "jm26-physics-17",
+      "currentUnitKey": "jm27-physics-17",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-matter-waves",
+      "historicalUnitId": "jm26-physics-17",
+      "currentUnitKey": "jm27-physics-17",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-atomic-model",
+      "historicalUnitId": "jm26-physics-18",
+      "currentUnitKey": "jm27-physics-18",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-nuclear-binding",
+      "historicalUnitId": "jm26-physics-18",
+      "currentUnitKey": "jm27-physics-18",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-semiconductor-diode",
+      "historicalUnitId": "jm26-physics-19",
+      "currentUnitKey": "jm27-physics-19",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-semiconductor-devices",
+      "historicalUnitId": "jm26-physics-19",
+      "currentUnitKey": "jm27-physics-19",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-logic-gates",
+      "historicalUnitId": "jm26-physics-19",
+      "currentUnitKey": "jm27-physics-19",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-experiment-dimensions",
+      "historicalUnitId": "jm26-physics-20",
+      "currentUnitKey": "jm27-physics-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-experiment-mechanics",
+      "historicalUnitId": "jm26-physics-20",
+      "currentUnitKey": "jm27-physics-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-experiment-fluids",
+      "historicalUnitId": "jm26-physics-20",
+      "currentUnitKey": "jm27-physics-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-experiment-thermal-sound",
+      "historicalUnitId": "jm26-physics-20",
+      "currentUnitKey": "jm27-physics-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-experiment-electric",
+      "historicalUnitId": "jm26-physics-20",
+      "currentUnitKey": "jm27-physics-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-experiment-optics",
+      "historicalUnitId": "jm26-physics-20",
+      "currentUnitKey": "jm27-physics-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "physics-experiment-electronics",
+      "historicalUnitId": "jm26-physics-20",
+      "currentUnitKey": "jm27-physics-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-atomic-spectra",
+      "historicalUnitId": "jm26-chemistry-02",
+      "currentUnitKey": "jm27-chemistry-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-quantum-orbitals",
+      "historicalUnitId": "jm26-chemistry-02",
+      "currentUnitKey": "jm27-chemistry-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-electron-configuration",
+      "historicalUnitId": "jm26-chemistry-02",
+      "currentUnitKey": "jm27-chemistry-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-atomic-wave-model",
+      "historicalUnitId": "jm26-chemistry-02",
+      "currentUnitKey": "jm27-chemistry-02",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-lewis-bonding",
+      "historicalUnitId": "jm26-chemistry-03",
+      "currentUnitKey": "jm27-chemistry-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-molecular-shape",
+      "historicalUnitId": "jm26-chemistry-03",
+      "currentUnitKey": "jm27-chemistry-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-bond-orbitals",
+      "historicalUnitId": "jm26-chemistry-03",
+      "currentUnitKey": "jm27-chemistry-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-intermolecular-bonding",
+      "historicalUnitId": "jm26-chemistry-03",
+      "currentUnitKey": "jm27-chemistry-03",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-thermo-state",
+      "historicalUnitId": "jm26-chemistry-04",
+      "currentUnitKey": "jm27-chemistry-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-enthalpy",
+      "historicalUnitId": "jm26-chemistry-04",
+      "currentUnitKey": "jm27-chemistry-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-gibbs-energy",
+      "historicalUnitId": "jm26-chemistry-04",
+      "currentUnitKey": "jm27-chemistry-04",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-concentration",
+      "historicalUnitId": "jm26-chemistry-05",
+      "currentUnitKey": "jm27-chemistry-05",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-vapour-pressure",
+      "historicalUnitId": "jm26-chemistry-05",
+      "currentUnitKey": "jm27-chemistry-05",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-colligative-properties",
+      "historicalUnitId": "jm26-chemistry-05",
+      "currentUnitKey": "jm27-chemistry-05",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-dynamic-equilibrium",
+      "historicalUnitId": "jm26-chemistry-06",
+      "currentUnitKey": "jm27-chemistry-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-equilibrium-constant",
+      "historicalUnitId": "jm26-chemistry-06",
+      "currentUnitKey": "jm27-chemistry-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-acid-base",
+      "historicalUnitId": "jm26-chemistry-06",
+      "currentUnitKey": "jm27-chemistry-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-buffers-solubility",
+      "historicalUnitId": "jm26-chemistry-06",
+      "currentUnitKey": "jm27-chemistry-06",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-redox",
+      "historicalUnitId": "jm26-chemistry-07",
+      "currentUnitKey": "jm27-chemistry-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-electrochemical-cell",
+      "historicalUnitId": "jm26-chemistry-07",
+      "currentUnitKey": "jm27-chemistry-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-electrolyte-conduction",
+      "historicalUnitId": "jm26-chemistry-07",
+      "currentUnitKey": "jm27-chemistry-07",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-rate-law",
+      "historicalUnitId": "jm26-chemistry-08",
+      "currentUnitKey": "jm27-chemistry-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-integrated-rate",
+      "historicalUnitId": "jm26-chemistry-08",
+      "currentUnitKey": "jm27-chemistry-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-activation-energy",
+      "historicalUnitId": "jm26-chemistry-08",
+      "currentUnitKey": "jm27-chemistry-08",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-periodic-table",
+      "historicalUnitId": "jm26-chemistry-09",
+      "currentUnitKey": "jm27-chemistry-09",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-periodic-trends",
+      "historicalUnitId": "jm26-chemistry-09",
+      "currentUnitKey": "jm27-chemistry-09",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-p-block",
+      "historicalUnitId": "jm26-chemistry-10",
+      "currentUnitKey": "jm27-chemistry-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-p-block-anomalies",
+      "historicalUnitId": "jm26-chemistry-10",
+      "currentUnitKey": "jm27-chemistry-10",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-transition-metals",
+      "historicalUnitId": "jm26-chemistry-11",
+      "currentUnitKey": "jm27-chemistry-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-transition-oxidants",
+      "historicalUnitId": "jm26-chemistry-11",
+      "currentUnitKey": "jm27-chemistry-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-inner-transition",
+      "historicalUnitId": "jm26-chemistry-11",
+      "currentUnitKey": "jm27-chemistry-11",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-coordination-names",
+      "historicalUnitId": "jm26-chemistry-12",
+      "currentUnitKey": "jm27-chemistry-12",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-coordination-isomers",
+      "historicalUnitId": "jm26-chemistry-12",
+      "currentUnitKey": "jm27-chemistry-12",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-crystal-field",
+      "historicalUnitId": "jm26-chemistry-12",
+      "currentUnitKey": "jm27-chemistry-12",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-organic-purification",
+      "historicalUnitId": "jm26-chemistry-13",
+      "currentUnitKey": "jm27-chemistry-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-organic-analysis",
+      "historicalUnitId": "jm26-chemistry-13",
+      "currentUnitKey": "jm27-chemistry-13",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-organic-names",
+      "historicalUnitId": "jm26-chemistry-14",
+      "currentUnitKey": "jm27-chemistry-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-organic-isomerism",
+      "historicalUnitId": "jm26-chemistry-14",
+      "currentUnitKey": "jm27-chemistry-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-organic-electron-effects",
+      "historicalUnitId": "jm26-chemistry-14",
+      "currentUnitKey": "jm27-chemistry-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-organic-reaction-types",
+      "historicalUnitId": "jm26-chemistry-14",
+      "currentUnitKey": "jm27-chemistry-14",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-alkane-conformations",
+      "historicalUnitId": "jm26-chemistry-15",
+      "currentUnitKey": "jm27-chemistry-15",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-alkene-alkyne",
+      "historicalUnitId": "jm26-chemistry-15",
+      "currentUnitKey": "jm27-chemistry-15",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-aromaticity",
+      "historicalUnitId": "jm26-chemistry-15",
+      "currentUnitKey": "jm27-chemistry-15",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-halogen-bond",
+      "historicalUnitId": "jm26-chemistry-16",
+      "currentUnitKey": "jm27-chemistry-16",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-substitution-mechanisms",
+      "historicalUnitId": "jm26-chemistry-16",
+      "currentUnitKey": "jm27-chemistry-16",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-alcohol-phenol",
+      "historicalUnitId": "jm26-chemistry-17",
+      "currentUnitKey": "jm27-chemistry-17",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-ether-structure",
+      "historicalUnitId": "jm26-chemistry-17",
+      "currentUnitKey": "jm27-chemistry-17",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-carbonyl-reactivity",
+      "historicalUnitId": "jm26-chemistry-17",
+      "currentUnitKey": "jm27-chemistry-17",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-carboxylic-acidity",
+      "historicalUnitId": "jm26-chemistry-17",
+      "currentUnitKey": "jm27-chemistry-17",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-amine-basicity",
+      "historicalUnitId": "jm26-chemistry-18",
+      "currentUnitKey": "jm27-chemistry-18",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-diazonium",
+      "historicalUnitId": "jm26-chemistry-18",
+      "currentUnitKey": "jm27-chemistry-18",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-carbohydrates",
+      "historicalUnitId": "jm26-chemistry-19",
+      "currentUnitKey": "jm27-chemistry-19",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-proteins",
+      "historicalUnitId": "jm26-chemistry-19",
+      "currentUnitKey": "jm27-chemistry-19",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-nucleic-acids",
+      "historicalUnitId": "jm26-chemistry-19",
+      "currentUnitKey": "jm27-chemistry-19",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-vitamins-hormones",
+      "historicalUnitId": "jm26-chemistry-19",
+      "currentUnitKey": "jm27-chemistry-19",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-practical-organic",
+      "historicalUnitId": "jm26-chemistry-20",
+      "currentUnitKey": "jm27-chemistry-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-practical-preparation",
+      "historicalUnitId": "jm26-chemistry-20",
+      "currentUnitKey": "jm27-chemistry-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-practical-titration",
+      "historicalUnitId": "jm26-chemistry-20",
+      "currentUnitKey": "jm27-chemistry-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-practical-salts",
+      "historicalUnitId": "jm26-chemistry-20",
+      "currentUnitKey": "jm27-chemistry-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-practical-energetics",
+      "historicalUnitId": "jm26-chemistry-20",
+      "currentUnitKey": "jm27-chemistry-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    },
+    {
+      "conceptId": "chem-practical-colloids-kinetics",
+      "historicalUnitId": "jm26-chemistry-20",
+      "currentUnitKey": "jm27-chemistry-20",
+      "scopeStatus": "candidate-in-unit-scope",
+      "coverageStatus": "requires-content-and-faculty-review"
+    }
+  ],
+  "knownZeroQuestionConcepts": [
+    "physics-si-units",
+    "chem-matter-classification",
+    "chem-particle-model",
+    "chem-relative-mass"
+  ],
+  "limitations": [
+    "Unit-level continuity and objective-level triage, not a clause-complete curriculum audit.",
+    "Review notes are checks, not proven lesson or question omissions. Existing content may already address them.",
+    "Concept crosswalk is a candidate inherited unit mapping, not a determination that every concept is wholly examinable or every official clause is covered.",
+    "No binary source checksum; remaining formula and typography checks and notices review pending.",
+    "Faculty approval and publication remain separate gates."
+  ],
+  "process": {
+    "sourceUpdate": "Create a new immutable cycle manifest from the official NTA document; record retrieval, document URL and byte SHA-256 when available. Compare source clauses and keep historical IDs unchanged.",
+    "review": "Map each official requirement to existing concept IDs and actual lesson/question evidence; record covered, partial, missing, out-of-scope or unresolved, with page and reviewer. Do not auto-delete old material. Prioritize confirmed required gaps.",
+    "gate": "All unit and concept links valid; no unclassified official requirements; source provenance complete; independent faculty approval and integrated CI required before promotion. Preserve historical routes and noindex until publication approval."
+  },
+  "currentCycleVerified": false,
+  "facultyApproved": false,
+  "publicationReady": false
+}
