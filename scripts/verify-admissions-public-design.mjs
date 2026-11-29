@@ -25,6 +25,12 @@ try{
    assert.equal(await tab.locator('h1').count(),1);
    assert.ok(await tab.getByRole('navigation',{name:'Main navigation'}).isVisible());
    assert.ok(await tab.locator('.hero-visual').isVisible());
+   const family=page.campus?'campus':page.programme?'programme':page.kind==='leadership'?'leadership':page.kind==='achievements'?'achievements':['digital-learning','methodology'].includes(page.kind)?'learning':['directory','campus-life'].includes(page.kind)?'directory':page.kind==='guidance'?'guidance':'pathways';
+   assert.equal(await tab.locator('.hero-visual.visual-'+family).count(),1,page.path);
+   if(['home','institution'].includes(page.kind))assert.equal(await tab.getByRole('navigation',{name:'Explore admissions'}).locator('a').count(),4);
+   else assert.equal(await tab.getByRole('navigation',{name:'Explore admissions'}).count(),0);
+   for(const link of await tab.locator('.hero-visual a').all()){const href=await link.getAttribute('href');assert.ok(pages.some(x=>x.path===href),page.path+' '+href);}
+
    assert.equal(await tab.locator('link[rel=stylesheet]').getAttribute('href'),'/assets/site.css');
    assert.equal(await tab.locator('meta[name=robots]').getAttribute('content'),heldLocations.includes(page.campus?.slug)?'noindex,follow':'index,follow');
    const dimensions=await tab.evaluate(()=>({overflow:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)-innerWidth,hero:getComputedStyle(document.querySelector('.hero')).backgroundImage,ink:getComputedStyle(document.body).color}));

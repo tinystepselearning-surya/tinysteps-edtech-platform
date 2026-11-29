@@ -81,3 +81,44 @@ footer nav,.footer-contact{display:flex;flex-wrap:wrap;align-content:flex-start;
 @media(max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}.visual-orbit{height:112px}.hero-visual{padding:18px}.visual-data{grid-template-columns:repeat(2,minmax(0,1fr))}.leadership-grid,.milestones{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr;gap:22px}}
 @media(max-width:420px){.nav-shell{gap:8px}.brand-mark{width:36px;height:36px}.brand-text{font-size:.92rem}.nav-cta{padding:10px;font-size:.76rem}.top nav{gap:3px 12px}.top nav a{font-size:.78rem}.hero-actions .action{flex:1 1 100%}.visual-data{grid-template-columns:1fr}.content-section>ul,.content-section>ol{padding:20px 20px 20px 34px}.section-heading{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* W07.2 — route-specific editorial compositions within the same design language. */
+.hero-visual{padding:22px;display:grid;gap:16px}
+.visual-top{margin-bottom:2px;text-transform:uppercase;letter-spacing:.075em;font-size:.73rem}
+.pathway-feature{padding:6px 2px 3px}
+.pathway-feature strong{display:block;font-size:clamp(1.55rem,2.5vw,2.2rem);line-height:1.12;letter-spacing:-.045em}
+.pathway-kicker{display:block;font-size:.68rem;color:#a8d5ff;font-weight:740;letter-spacing:.09em;margin-bottom:8px}
+.pathway-tiles{display:grid;gap:10px}
+.pathway-tile{display:flex;gap:12px;align-items:center;justify-content:space-between;min-width:0;color:white;background:#0c204c85;border:1px solid #aac8ff40;padding:13px 15px;border-radius:12px;text-decoration:none}
+.pathway-tile>span:first-child{min-width:0}.pathway-tile strong,.pathway-tile small{display:block;overflow-wrap:anywhere}
+.pathway-tile strong{font-size:.98rem;line-height:1.3}.pathway-tile small{color:#bcd4f4;font-size:.75rem;margin-top:4px;line-height:1.4}
+.pathway-tile:hover{color:white;border-color:#65dcff;background:#214781}
+.tile-arrow{font-size:1.1rem;color:#97ddff;flex:none}
+.visual-data{grid-template-columns:1fr}
+.course-display,.campus-emblem,.year-display{min-height:112px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:radial-gradient(ellipse at 90% 10%,#3868ac80,transparent 70%),#152e5b;border:1px solid #9cc5ff33;overflow:hidden}
+.course-display{flex-direction:column;gap:4px;padding:12px}.course-code{font-size:clamp(2.2rem,4vw,3.8rem);font-weight:850;line-height:1;letter-spacing:-.05em;text-align:center;overflow-wrap:anywhere}.course-display small{color:#b7d5ff;font-size:.7rem;font-weight:700;letter-spacing:.13em}
+.campus-emblem{gap:20px;font-size:2rem;font-weight:800;letter-spacing:.12em}
+.location-pin{width:37px;height:37px;border:3px solid #65dcff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);position:relative;flex:none}
+.location-pin::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#65dcff}
+.year-display{gap:14px;padding:15px}.year-display strong{font-size:clamp(1.7rem,3vw,2.6rem);letter-spacing:-.05em}.year-display span{width:38px;height:2px;background:#65dcff;flex:none}
+.leader-hero-list{display:grid;gap:10px}
+.leader-hero-list>div{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #aac8ff40;background:#0c204c85;border-radius:12px;min-width:0}
+.leader-monogram{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;background:#355d9e;flex:none;font-weight:750}
+.leader-hero-list strong,.leader-hero-list small{display:block;overflow-wrap:anywhere;line-height:1.4}.leader-hero-list small{font-size:.75rem;color:#bcd4f4;margin-top:4px}
+.learning-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.learning-flow>div{background:#0c204c85;border:1px solid #aac8ff40;border-radius:12px;padding:14px;min-width:0}
+.learning-flow span,.learning-flow strong{display:block}.learning-flow span{color:#97ddff;font-size:.72rem;font-weight:750}.learning-flow strong{font-size:.96rem;overflow-wrap:anywhere}
+.quick-explore{position:relative;z-index:2;margin-top:-18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quick-explore>a{display:flex;align-items:center;gap:10px;min-width:0;background:white;border:1px solid var(--line);border-radius:14px;padding:15px;color:var(--ink);box-shadow:var(--shadow);text-decoration:none}
+.quick-explore>a:hover{border-color:var(--blue);color:var(--blue)}
+.quick-mark{width:38px;height:38px;display:grid;place-items:center;flex:none;background:#eaf1ff;color:#215aca;border-radius:10px;font-weight:800;font-size:.85rem}
+.quick-explore>a>span:nth-child(2){flex:1;min-width:0}.quick-explore strong,.quick-explore small{display:block;overflow-wrap:anywhere;line-height:1.35}.quick-explore strong{font-size:.88rem}.quick-explore small{font-size:.72rem;color:var(--muted);margin-top:3px}
+.page-home .content,.page-institution .content{padding-top:36px}
+.page-home .hero,.page-institution .hero{padding-bottom:clamp(55px,7vw,100px)}
+.page-campus .hero,.page-programme .hero,.page-leadership .hero,.page-achievements .hero{padding-block:clamp(36px,4vw,60px)}
+.page-campus h1,.page-programme h1,.page-leadership h1,.page-achievements h1{font-size:clamp(2rem,4.4vw,3.75rem)}
+.page-home .content-section:nth-child(2) .cards,.page-institution .content-section:first-child .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.page-home .content-section:nth-child(2) .cards article,.page-institution .content-section:first-child .cards article{border-top:0;border-left:3px solid #c7d9f7}
+.page-home .content-section:nth-child(2) .cards article:nth-child(3n+1),.page-institution .content-section:first-child .cards article:nth-child(3n+1){border-left-color:var(--red)}
+@media(max-width:1050px){.quick-explore{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero-visual{padding:16px;gap:12px}.course-display,.campus-emblem,.year-display{min-height:92px}.quick-explore{margin-top:-12px}.quick-explore>a{padding:11px}.quick-explore>a>span:last-child{display:none}.quick-mark{width:32px;height:32px}}
+@media(max-width:420px){.quick-explore{gap:7px}.quick-explore>a{gap:6px;padding:9px}.quick-mark{width:26px;height:26px;font-size:.68rem}.quick-explore strong{font-size:.78rem}.quick-explore small{font-size:.67rem}}
