@@ -908,6 +908,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const v={...d,draftId,tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey,kind:input.kind,state:'draft',revision:1};
    const result=planResult(v);
    tx.create(ref(planning,draftId),v);tx.create(ref(planningKeys,nameKey),{draftId,scopeKey,kind:input.kind});
+   if(v.kind==='intake')tx.create(ref('reviewAcademicCapacityHistory',hash(JSON.stringify([v.draftId,1]))),{intakeDraftId:v.draftId,scopeKey,revision:1,previousCapacity:null,proposedCapacity:v.proposedCapacity,actorPersonId:a.personId,occurredAt:new Date()});
    tx.create(ref(planningReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint,result});
    audit(tx,a,draftId,'academic-planning-'+input.kind+'-created',auditId);return result;
   });
@@ -945,6 +946,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    if(input.action==='revise-capacity')changes.proposedCapacity=input.proposedCapacity;
    const result=planResult({...v,...changes});
    tx.update(ref(planning,v.draftId),changes);
+   if(input.action==='revise-capacity')tx.create(ref('reviewAcademicCapacityHistory',hash(JSON.stringify([v.draftId,changes.revision]))),{intakeDraftId:v.draftId,scopeKey,revision:changes.revision,previousCapacity:v.proposedCapacity,proposedCapacity:changes.proposedCapacity,actorPersonId:a.personId,occurredAt:new Date()});
    tx.create(ref(planningReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint,result});
    audit(tx,a,v.draftId,'academic-planning-'+input.action,auditId);return result;
   });
