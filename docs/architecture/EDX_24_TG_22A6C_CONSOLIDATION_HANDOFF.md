@@ -15,3 +15,6 @@ Refresh the TG input only within Phase 24 rehearsal; add an isolated combined-tr
  
 ## Acceptance and release decision
 New rehearsal PR must pass exact-head CI, combined tree preservation, TG isolated output checks and existing public artifact checks. Current main must be included in final consolidated ancestry (not merely a pinned older Advanced head). Coordinate refresh of all other programme inputs with Phase 24 lead; W07/P08 integration independently. Before production: read-only live Hosting inventory and release IDs, route/index coverage and promotions, public/private boundary, scoped security and revocation, approved deployment identity and rollback, final owner approval. This branch is a TG handoff, not a replacement for the central integration branch or a main-target release candidate.
+
+## Upstream refresh during preparation
+Phase 24.3 advanced to faf2bef57a7962a00a4679047cbd41675f486ecf (eight additional commits) while the handoff was opened. Merge-parent refresh retains owner preview builder, browser navigation checks, noindex metadata guard, updated workflow and shell runner. TG isolated search check is inserted before combinedBuildVerified without replacing upstream changes. Fresh exact-head CI required. Older Phase 24.3 green evidence applies only to 6f1d1beb, not the refreshed head.

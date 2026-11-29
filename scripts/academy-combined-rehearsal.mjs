@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {reconcileNeetCohort} from './reconcile-academy-neet-cohort.mjs';
 import {provisionalApInputs,verifyProvisionalScope} from '../packages/academy/site/provisional-release-scope.mjs';
@@ -82,6 +83,12 @@ try{
  git(['worktree','add','--detach',worktree,current]);worktreeCreated=true;
  const neet=m.programmes.find(p=>p.id==='neet');
  const reconciled=await reconcileNeetCohort({worktree,readHistorical:path=>read(neet.sha,path),neetSha:neet.sha});
+ // Prevent the public React metadata effect from re-enabling indexing on a separate owner artifact.
+ const metaPath='apps/academy-public/src/PublicAcademy.tsx',metaSource=readFileSync(join(worktree,metaPath),'utf8');
+ const metaAnchor='useEffect(()=>{const m=publicMetadata(view);document.title=m.title;';
+ const reviewMeta="useEffect(()=>{const m=publicMetadata(view);document.title=m.title;if(document.head.querySelector('meta[name=\\\"academy-owner-preview\\\"][content=\\\"true\\\"]')){const robots=document.head.querySelector<HTMLMetaElement>('meta[name=\\\"robots\\\"]');if(robots)robots.content='noindex,nofollow,noarchive';document.head.querySelector('link[rel=\\\"canonical\\\"]')?.remove();document.head.querySelector('script[data-academy-schema]')?.remove();return;}";
+ writeFileSync(join(worktree,metaPath),replaceOnce(metaSource,metaAnchor,reviewMeta));
+ reconciled.paths.push(metaPath);
  report.neetSharedCohort=reconciled.report;report.explicitIntegrationPatches=reconciled.paths;save();
  const stepCommit=(args)=>{const r=run(args,{cwd:worktree});assert.equal(r.status,0,r.stderr||r.stdout);return r.stdout.trim();};
  stepCommit(['add','--',...reconciled.paths]);
@@ -119,6 +126,11 @@ try{
   result.syntheticSourceHead=current;result.unifiedFoundationHead=report.foundationCheckout;result.reconciledTree=report.reconciledTree;
   writeFileSync(join(releaseDir,'release.json'),JSON.stringify(result,null,2)+'\n');
   step.status='passed';save();
+  const ownerStep={label:'six-programme owner-review package',status:'started'};report.steps.push(ownerStep);save();
+  const ownerScript=join(worktree,'scripts/build-academy-owner-preview.mjs');
+  const {buildOwnerPreview}=await import(pathToFileURL(ownerScript).href);
+  const owner=await buildOwnerPreview({root:worktree,releaseDir,candidate:result});
+  report.ownerPreview={routes:owner.routes,programmes:owner.programmes,deployAuthorized:false};ownerStep.status='passed';save();
  }
 }catch(error){report.error=String(error);save();throw error;}
 finally{if(worktreeCreated)git(['worktree','remove','--force',worktree]);rmSync(temporary,{recursive:true,force:true});console.log(JSON.stringify(report,null,2));}
