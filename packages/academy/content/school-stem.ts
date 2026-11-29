@@ -1,4 +1,5 @@
-// EDX 23A. Academy-authored scope; not an official chapter mapping or faculty approval.
+// EDX 23A–B. Academy-authored scope; chapter references are partial, not faculty approval.
+import {expansionLessons} from './school-stem-expansion.ts';
 export const grades=[6,7,8,9,10] as const;
 export type Grade=typeof grades[number];
 export const subjects=['Mathematics','Physics','Chemistry','Biology','Scientific Reasoning','Logical Thinking'] as const;
@@ -11,15 +12,15 @@ export const curriculumSources=[
  {id:'cbse-2026-27',url:'https://cbseacademic.nic.in/curriculum_2027.html',scope:'Separate Class IX and X mathematics and science curricula for 2026–27'}
 ] as const;
 const themes:Record<Grade,readonly string[]>={
- 6:['Number sense, fractions, patterns and measurement','Measuring motion, light and magnets','Materials, mixtures and changes','Living things, habitats and food','Observation, prediction and fair comparisons','Patterns, classification and explaining rules'],
- 7:['Signed numbers, ratios, expressions and geometry','Motion, heat and simple circuits','Physical and chemical changes, mixtures','Plant nutrition, respiration and ecosystems','Variables, repeat measurements and evidence','Sequences, constraints and multiple strategies'],
+ 6:['Number sense, fractions, patterns and measurement','Measuring motion, temperature and magnets','Materials, mixtures and changes','Living things, habitats and food','Observation, prediction and fair comparisons','Patterns, classification and explaining rules'],
+ 7:['Decimals, fractions, expressions and geometry','Motion, heat and simple circuits','Acids, bases, materials and chemical changes','Plant nutrition, respiration and ecosystems','Variables, repeat measurements and evidence','Sequences, constraints and multiple strategies'],
  8:['Rational numbers, proportional reasoning, algebra and data','Force, pressure, sound and electricity','Particles, solutions and material properties','Cells, microbes and interdependence','Graph interpretation and model limitations','Deduction, counterexamples and systematic search'],
  9:['Number systems, algebra, geometry and statistics','Motion, forces, energy and waves','Matter, atoms and chemical representations','Cells, tissues and diversity','Measurement uncertainty, graphs and causal claims','Proof, estimation and multi-step reasoning'],
  10:['Algebra, coordinate geometry, trigonometry and probability','Light, electricity and magnetism','Chemical reactions, acids and bases, materials','Life processes, inheritance and ecosystems','Experimental design and evaluating claims','Transfer, proof and comparing solution paths']
 };
 export const pathways=grades.flatMap(grade=>subjects.map((subject,i)=>({id:'stem-g'+grade+'-'+(i+1),grade,subject,theme:themes[grade][i],mappingStatus:'proposed' as const,sourceId:grade>=9?'cbse-2026-27':'ncert',role:i>=4?'academy-enrichment':'school-concept'})));
 export type Question={id:string;prompt:string;choices:readonly string[];correct:number;explanation:string;level:'understand'|'apply'|'reason'};
-export type Lesson={id:string;pathwayId:string;title:string;explanation:string;example:string;investigate:string;misconception:string;questions:readonly Question[];model?:'fraction-strip'};
+export type Lesson={id:string;pathwayId:string;title:string;explanation:string;example:string;investigate:string;misconception:string;questions:readonly Question[];model?:'fraction-strip'|'simple-circuit'};
 const q=(id:string,prompt:string,choices:readonly string[],correct:number,explanation:string,level:Question['level']):Question=>({id,prompt,choices,correct,explanation,level});
 export const lessons:readonly Lesson[]=[
  {id:'stem-fractions',pathwayId:'stem-g6-1',title:'Fractions of the same whole',explanation:'A fraction describes equal parts of a whole. The denominator tells how many equal parts make the whole; the numerator tells how many are selected.',example:'If a strip has 8 equal sections and 3 are coloured, the coloured fraction is 3/8. Each section is 1/8 of the same strip.',investigate:'Make two equal paper strips. Fold one into halves and the other into quarters. Compare one half with two quarters.',misconception:'A larger denominator does not always mean a larger fraction. For the same whole, one eighth is smaller than one fourth.',model:'fraction-strip',questions:[
@@ -46,6 +47,7 @@ export const lessons:readonly Lesson[]=[
  q('stem-patterns-1','Using the rule add 4, what follows 4, 8, 12?',['13','14','15','16'],3,'12 plus 4 gives 16.','understand'),
  q('stem-patterns-2','A pattern starts at 20 and subtracts 3 each time. What is its third term?',['14','17','11','23'],0,'20, 17, 14: subtract 3 twice.','apply'),
  q('stem-patterns-3','Why explain the rule rather than only state the next term?',['Because a term has no value','Because the rule shows your reasoning and can be checked','Because all patterns have one rule','Because checking is unnecessary'],1,'A proposed rule can be tested against the given terms and used for predictions.','reason')]}
+ ,...expansionLessons
 ];
 export function fractionStrip(parts:number,selected:number){
  if(!Number.isInteger(parts)||parts<2||parts>12||!Number.isInteger(selected)||selected<0||selected>parts)throw Error('Invalid equal-part model input');
