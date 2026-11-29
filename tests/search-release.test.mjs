@@ -1,0 +1,52 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
+import {origins,sitemapUrls,checkHtml,checkRobots,validateArtifact,delta} from '../scripts/search-release.mjs';
+const origin=origins.academy,home=origin+'/',other=origin+'/jee-main/';
+const xml=urls=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>\n';
+const html=url=>'<html><head><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"></head><body>Public</body></html>';
+const robots='User-agent: *\nAllow: /\nDisallow: /review/\nSitemap: '+origin+'/sitemap.xml\n';
+test('sitemap rejects duplicates, foreign hosts, private routes and query strings',()=>{
+ assert.deepEqual(sitemapUrls(xml([home,other]),origin),[home,other]);
+ for(const bad of [home,origins.admissions+'/',origin+'/surya/',origin+'/jee-main/review/',home+'?q=1',origin+'/jee-main'])assert.throws(()=>sitemapUrls(xml([home,bad]),origin));
+ assert.throws(()=>sitemapUrls(xml([other]),origin));
+});
+test('canonical must match exactly and all supported robots directives must allow indexing',()=>{
+ checkHtml(html(home),home);
+ assert.throws(()=>checkHtml(html(other),home));
+ assert.throws(()=>checkHtml(html(home).replace('index,follow','noindex,follow'),home));
+ assert.throws(()=>checkHtml(html(home).replace('</head>','<meta name="bingbot" content="noindex"></head>'),home));
+});
+test('robots evaluates wildcard rules, explicit crawler groups, specificity and sitemap',()=>{
+ checkRobots(robots,origin,[home,other]);
+ assert.throws(()=>checkRobots(robots.replace('Allow: /','Disallow: /'),origin,[home]));
+ assert.throws(()=>checkRobots(robots+'User-agent: OAI-SearchBot\nDisallow: /jee-*/\n',origin,[other]));
+ checkRobots(robots+'User-agent: Bingbot\nDisallow: /\nAllow: /jee-main/\n',origin,[other]);
+ assert.throws(()=>checkRobots('User-agent: *\nAllow: /',origin,[home]));
+});
+test('actual artifact checks hashes, site targeting, and noindex header',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'search-release-'));
+ try{
+  const files={'index.html':html(home),'sitemap.xml':xml([home]),'robots.txt':robots};
+  for(const [p,b] of Object.entries(files))writeFileSync(join(dir,p),b);
+  const manifest={indexable:1,sourceHead:'a'.repeat(40),files:Object.entries(files).map(([path,b])=>({path,sha256:createHash('sha256').update(b).digest('hex')}))};
+  const config={hosting:{site:'tiny-steps-academy-7a886',headers:[]}};
+  assert.equal(Object.keys(validateArtifact('academy',dir,manifest,config).urls).length,1);
+  assert.throws(()=>validateArtifact('academy',dir,{...manifest,indexable:2},config));
+  assert.throws(()=>validateArtifact('academy',dir,manifest,{hosting:{...config.hosting,site:'wrong'}}));
+  assert.throws(()=>validateArtifact('academy',dir,manifest,{hosting:{...config.hosting,headers:[{source:'**',headers:[{key:'X-Robots-Tag',value:'noindex'}]}]}}));
+  writeFileSync(join(dir,'index.html'),html(home)+'tampered');
+  assert.throws(()=>validateArtifact('academy',dir,manifest,config));
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('IndexNow delta only changes and removals, rejects cross-host baseline',()=>{
+ const old={site:'academy',origin,urls:{[home]:'a'.repeat(64),[other]:'b'.repeat(64)}};
+ const newer={site:'academy',origin,urls:{[home]:'c'.repeat(64)}};
+ assert.deepEqual(delta(newer,old),{changed:[home],removed:[other]});
+ assert.deepEqual(delta(old,old),{changed:[],removed:[]});
+ assert.throws(()=>delta(newer,{...old,origin:origins.admissions}));
+ assert.throws(()=>delta(newer,{...old,urls:{[origin+'/surya/']:'a'.repeat(64)}}));
+});
