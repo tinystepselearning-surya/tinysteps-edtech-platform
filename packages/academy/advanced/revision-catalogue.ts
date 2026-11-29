@@ -1,6 +1,7 @@
 import physics from './physics-drafts.json' with {type:'json'};
 import chemistry from './chemistry-drafts.json' with {type:'json'};
 import mathematics from './mathematics-drafts.json' with {type:'json'};
+import gaps from './gap-remediation-drafts.json' with {type:'json'};
 import registry from './syllabus-registry-2026.json' with {type:'json'};
 import rawCards from './revision-flashcards.json' with {type:'json'};
 import {models} from './lab-models.ts';
@@ -10,3 +11,4 @@ export const chapters=registry.chapters;
 export const concepts=chapters.flatMap(c=>[...c.objectives.map(o=>({id:o.id,title:o.objective,chapterId:c.id,subject:c.subject as Subject})),...c.pilotConceptIds.map(id=>({id,title:'Pilot concept: '+id.replace(/^ja-/,'').replaceAll('-',' '),chapterId:c.id,subject:c.subject as Subject}))]);
 export const cards=rawCards.map(c=>({...c,subject:c.subject as Subject}));
 export const references=lessons.map(l=>({id:l.id,chapterId:l.chapterId,subject:l.subject as Subject,title:l.title,derivation:l.derivation,explanation:l.explanation,misconception:l.misconception,workedExample:l.workedExample,practiceIds:l.practiceIds,model:models.find(m=>m.chapterId===l.chapterId)?.title,review:l.review}));
+export const gapReferences=gaps.lessons;

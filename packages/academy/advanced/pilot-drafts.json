@@ -6,7 +6,7 @@
       "ja-impulsive-rotation"
     ],
     "format": "multiple-correct",
-    "stem": "A uniform rod of mass M and length L is hinged frictionlessly at one end on a horizontal plane. A particle of mass M travelling perpendicular to the rod at speed v strikes its free end and sticks. Immediately after impact, which statements hold?",
+    "stem": "An initially stationary uniform rod of mass M and length L is hinged frictionlessly at one end on a horizontal plane. A particle of mass M travelling perpendicular to the rod at speed v strikes its free end and sticks. Immediately after impact, which statements hold?",
     "options": [
       {
         "id": "a",
@@ -32,7 +32,8 @@
     ],
     "solution": "Initial angular momentum is MvL. Final inertia is ML²/3 + ML² = 4ML²/3. Equating angular momenta gives ω = 3v/(4L). Final kinetic energy is (1/2)(4ML²/3)(3v/(4L))² = 3Mv²/8, below the initial Mv²/2. The hinge impulse has zero moment about the hinge. Energy loss is Mv²/8.",
     "provenance": "original-draft",
-    "review": "pending"
+    "review": "pending",
+    "contentVersion": 2
   },
   {
     "id": "ja-p-002",

@@ -760,10 +760,11 @@
       "review": "pending",
       "id": "ja-p-kinematics-numeric",
       "format": "numeric",
-      "stem": "A projectile is launched with components 18 and 10 m/s. A target at the same height moves away horizontally at 3 m/s. If g=10 m/s², find the initial separation in metres for interception on landing.",
+      "stem": "A projectile is launched with horizontal component 18 m/s toward the target and vertically upward component 10 m/s. A target at the same height moves away horizontally at 3 m/s. If g=10 m/s², find the initial separation in metres for interception on landing.",
       "correct": "30",
       "solution": "Vertical flight time is 2(10)/10=2 s. Relative horizontal speed is 18−3=15 m/s. Initial separation must be 15×2=30 m.",
-      "difficulty": "advanced-candidate"
+      "difficulty": "advanced-candidate",
+      "contentVersion": 2
     },
     {
       "subject": "physics",

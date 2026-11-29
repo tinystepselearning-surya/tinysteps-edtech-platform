@@ -6,7 +6,7 @@ import './premium.css';
 import './advanced-programme.css';
 import {candidateMetadata,children,breadcrumbs,routeById,resolveCandidate,programmePath,type CandidateRoute} from '../../../packages/academy/advanced/programme-routes';
 import {draftBank} from '../../../packages/academy/advanced/assessment-bank';
-import {references,cards} from '../../../packages/academy/advanced/revision-catalogue';
+import {references,cards,gapReferences} from '../../../packages/academy/advanced/revision-catalogue';
 import {models} from '../../../packages/academy/advanced/lab-models';
 const Lab=lazy(()=>import('./AdvancedLab').then(m=>({default:m.AdvancedLab})));
 const Assessment=lazy(()=>import('./AdvancedAssessment').then(m=>({default:m.AdvancedAssessment})));
@@ -27,10 +27,12 @@ function Landing(){
  <section className="ja-section"><p className="ja-eyebrow">03 / EXAM REFERENCE</p><h2>What is the scope of this programme?</h2><p>This is an independent academic development preview based on the historical 2026 JEE Advanced syllabus. The 2027 syllabus and marking rules must be reconciled with official publications before release. No claim of complete coverage, rank prediction or faculty approval is made.</p><p><a href="https://jeeadv.ac.in/syllabus.html">Official JEE Advanced syllabus</a> · <a href="https://jeeadv.ac.in/">Official examination website</a></p><h2>How should I use these materials?</h2><p>Read the underlying principle, derive relationships, explore a model where available, attempt questions independently and revise using the evidence from your responses.</p></section></>;
 }
 function Topic({r}:{r:CandidateRoute}){
+ const direct=gapReferences.filter(n=>r.kind==='concept'?n.conceptIds.includes(r.conceptId!):n.chapterId===r.chapterId);
  const lesson=references.find(n=>n.chapterId===r.chapterId),model=models.find(n=>n.chapterId===r.chapterId),card=cards.find(c=>c.chapterId===r.chapterId),pool=draftBank.filter(q=>r.kind==='concept'?q.conceptIds.includes(r.conceptId!):q.chapterId===r.chapterId);
  return <><header className="ja-topic"><p className="ja-eyebrow">JEE ADVANCED / {r.subject?.toUpperCase()}</p><h1>{r.title}</h1><p>{r.kind==='concept'?'Registered historical learning objective. The candidate links below are not proof of complete concept coverage.':lesson?.explanation??r.description}</p><div className="ja-actions"><a className="ja-primary" href={href('advanced-practice')+'?chapter='+encodeURIComponent(r.chapterId!)}>Chapter practice</a>{model&&<a className="ja-secondary" href={href('advanced-lab')+'?model='+encodeURIComponent(model.id)}>Explore related model</a>}</div></header>
  {r.kind==='concept'&&<section className="ja-section"><h2>Evidence and related resources</h2><p>{pool.length} draft question{pool.length===1?'':'s'} carry this exact objective tag. No independent concept-specific lesson has been approved.</p><p><a href={href(r.chapterId!)}>Read the parent chapter</a> for related explanations. The chapter material may address a different or broader objective.</p></section>}
  {lesson&&r.kind==='chapter'&&<section className="ja-section"><h2>{lesson.title}</h2><p>{lesson.explanation}</p><h3>Reasoning and derivation</h3><ol>{lesson.derivation.map((d,i)=><li key={i}>{d}</li>)}</ol><h3>Worked example</h3><p>{lesson.workedExample}</p><h3>Common misconception</h3><p>{lesson.misconception}</p>{card&&<details><summary>Active recall: {card.prompt}</summary><p>{card.answer}</p></details>}</section>}
+ {direct.map(n=><section key={n.id} className="ja-section"><p className="ja-eyebrow">OBJECTIVE-SPECIFIC DRAFT</p><h2>{n.title}</h2><p>{n.explanation}</p><ol>{n.derivation.map((d,i)=><li key={i}>{d}</li>)}</ol><p><strong>Worked example:</strong> {n.workedExample}</p><p><strong>Common misconception:</strong> {n.misconception}</p></section>)}
  <section className="ja-section"><h2>{r.kind==='concept'?'Exact-tag candidate questions':'Chapter question inventory'}</h2><p>{pool.length} questions pending academic review. Use the practice workspace to attempt questions before checking their worked solutions.</p>{!pool.length&&<p>No exact-tag question available; this objective needs additional academic authoring.</p>}{pool.map(q=><article className="ja-question" key={q.id}><span>{q.format.replaceAll('-',' ')}</span><p>{q.stem}</p></article>)}</section>
  {r.kind==='chapter'&&<Explorer r={r}/>}</>;
 }
