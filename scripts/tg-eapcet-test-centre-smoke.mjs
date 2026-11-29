@@ -37,5 +37,44 @@ try{
  // Advance the browser clock, not stored question data or marks.
  await page.clock.install({time:new Date()});await page.clock.fastForward(61000);
  await page.getByRole('heading',{name:'Your practice results'}).waitFor();await page.getByText(/Time expired/).waitFor();
- assert.deepEqual(errors,[]);console.log('TG EAPCET test centre mobile smoke passed');
+ // Verify completed history survives a new page in the same browser context.
+ await page.getByRole('button',{name:'Create another test'}).click();
+ await page.getByRole('combobox',{name:'History stream'}).selectOption('agriculture-pharmacy');
+ await page.getByRole('heading',{name:'Attempt history & trends'}).waitFor();
+ assert.equal(await page.locator('.trend-row').count(),2);
+ await page.getByRole('button',{name:/Mistakes \(/}).click();
+ await page.getByRole('button',{name:'Practise missed questions'}).click();
+ await page.getByText(/selected revision questions/).waitFor();
+ await page.getByRole('button',{name:'Clear revision selection'}).click();
+ const second=await page.context().newPage();second.on('pageerror',e=>errors.push(String(e)));
+ await second.goto(url);await second.getByRole('heading',{name:'Learning progress'}).waitFor();
+ await second.getByRole('combobox',{name:'History stream'}).selectOption('agriculture-pharmacy');
+ assert.equal(await second.locator('.trend-row').count(),2);
+ await second.getByRole('button',{name:/Mistakes \(/}).click();
+ await second.locator('.notebook summary').first().click();
+ await second.getByRole('button',{name:'Bookmark question',exact:true}).first().click();
+ await second.getByRole('button',{name:/Bookmarks \(/}).click();
+ await second.getByRole('button',{name:'Practise bookmarks'}).click();
+ await second.getByText('1 selected revision questions',{exact:false}).waitFor();
+ await second.getByRole('button',{name:'Clear revision selection'}).click();
+ await second.getByRole('combobox',{name:'Examination stream'}).selectOption('engineering');
+ await second.getByRole('spinbutton',{name:'Question count'}).fill('12');
+ await second.getByRole('combobox',{name:'Difficulty',exact:true}).selectOption('foundation');
+ await second.getByRole('combobox',{name:'Subject distribution'}).selectOption('exam-proportional');
+ await second.getByText('Mathematics: 6',{exact:true}).waitFor();
+ for(const viewport of [{width:390,height:844},{width:820,height:1180},{width:1440,height:900}]){
+  await second.setViewportSize(viewport);assert.ok(await second.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Builder overflow '+viewport.width);
+ }
+ await second.getByRole('button',{name:'Start test'}).click();
+ for(const viewport of [{width:390,height:844},{width:820,height:1180},{width:1440,height:900}]){
+  await second.setViewportSize(viewport);assert.ok(await second.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Exam overflow '+viewport.width);
+ }
+ await second.getByRole('button',{name:'Submit test',exact:true}).click();await second.getByRole('button',{name:'Confirm submission'}).click();await second.getByRole('heading',{name:'Your practice results'}).waitFor();
+ for(const viewport of [{width:390,height:844},{width:820,height:1180},{width:1440,height:900}]){
+  await second.setViewportSize(viewport);assert.ok(await second.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Results overflow '+viewport.width);
+ }
+ await second.getByRole('button',{name:'Clear local history'}).click();await second.getByRole('button',{name:'Confirm clear history'}).click();
+ await second.getByRole('heading',{name:'Build your free test'}).waitFor();
+ await second.reload();await second.getByText('No completed attempts in this stream.').waitFor();
+ assert.deepEqual(errors,[]);console.log('TG EAPCET advanced test centre mobile, tablet and desktop smoke passed');
 }finally{if(browser)await browser.close();server.kill();}

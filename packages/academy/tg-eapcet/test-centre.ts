@@ -5,10 +5,13 @@ import {practiceFormats,type PracticeFormat} from './reconciled-bank.ts';
 import {subjects,examProfile,type Subject,type Stream,type Question} from './programme.ts';
 export const TEST_REVISION='tg-preview-22A.4.1';
 export type Mode='mock'|'mixed'|'subject'|'chapter'|'topic'|'format';
-export type TestConfig={stream:Stream;mode:Mode;count?:number;minutes?:number;subject?:Subject;chapterId?:string;clauseId?:string;format?:PracticeFormat;paper?:number;seed?:number};
+export const difficulties=['foundation','application','multi-step'] as const;
+export type Difficulty=typeof difficulties[number];
+export type Distribution='chapter-balanced'|'exam-proportional';
+export type TestConfig={stream:Stream;mode:Mode;count?:number;minutes?:number;subject?:Subject;chapterId?:string;clauseId?:string;format?:PracticeFormat;paper?:number;seed?:number;difficulty?:Difficulty;distribution?:Distribution;excludeIds?:string[];includeIds?:string[]};
 type Item=Question & {optionRationales?:readonly string[];difficulty?:string;format?:string};
 type Diagram={kind:string;nodes:(string|number)[][];edges:number[][];alt:string};
-export type DisplayQuestion={id:string;subject:Subject;chapterId:string;clauseId:string;stem:string;choices:Question['choices'];format:string;targetSeconds:number;diagram?:Diagram;stimulus?:typeof stimuli[number]};
+export type DisplayQuestion={id:string;subject:Subject;chapterId:string;clauseId:string;stem:string;choices:Question['choices'];format:string;difficulty:string;targetSeconds:number;diagram?:Diagram;stimulus?:typeof stimuli[number]};
 export type TestPlan={revision:string;config:TestConfig;questions:DisplayQuestion[];durationMs:number;requested:number;available:number;missing:number;complete:boolean;publicationReady:false;fee:0};
 let cached:ReturnType<typeof historicalBank>|undefined;
 const bank=()=>cached??=historicalBank();
@@ -16,6 +19,7 @@ const byId=()=>new Map(bank().items.map(q=>[q.id,q]));
 const validInt=(n:unknown,min:number,max:number):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=min&&n<=max;
 const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};
 const formatOf=(q:Item)=>q.format??'conventional';
+const difficultyOf=(q:Item)=>q.difficulty??'unclassified';
 export function testCatalogue(stream:Stream){
  const p=examProfile(stream),b=bank();
  return {subjects:subjects.filter(s=>p.quotas[s]>0),chapters:registry.chapters.filter(c=>subjects.some(s=>s===c.subject&&p.quotas[s]>0)).map(c=>({id:c.id,subject:c.subject,title:c.title,count:b.items.filter(q=>q.chapterId===c.id).length})),topics:b.catalogue.filter(c=>p.quotas[c.subject]>0).map(c=>({id:c.id,subject:c.subject,chapterId:c.chapterId,title:c.title,count:c.questionIds.length})),formats:practiceFormats.map(format=>({format,count:b.formatItems.filter(q=>q.format===format&&p.quotas[q.subject]>0).length})),papers:[1,2,3],publicationReady:false as const};
@@ -28,13 +32,22 @@ function balance(pool:Item[],limit:number,seed:number){
  for(let i=0;selected.length<limit;i++){let any=false;for(const group of sorted){if(group[i]){selected.push(group[i]);any=true;if(selected.length===limit)break;}}if(!any)break;}
  return selected;
 }
+// Largest-remainder allocation; ties follow the historical subject ordering.
+export function proportionalQuotas(stream:Stream,count:number){
+ if(!validInt(count,1,40))throw Error('Invalid practice count');
+ const p=examProfile(stream),rows=subjects.filter(s=>p.quotas[s]>0).map((subject,i)=>({subject,i,raw:count*p.quotas[subject]/p.questions,required:Math.floor(count*p.quotas[subject]/p.questions)}));
+ let left=count-rows.reduce((n,r)=>n+r.required,0);
+ for(const r of [...rows].sort((a,b)=>(b.raw-b.required)-(a.raw-a.required)||a.i-b.i)){if(left<=0)break;r.required++;left--;}
+ return rows.map(({subject,required})=>({subject,required}));
+}
 export function buildTest(config:TestConfig):TestPlan{
  const p=examProfile(config.stream),b=bank(),scope=testCatalogue(config.stream),map=byId(),clauseByQuestion=new Map(b.catalogue.flatMap(c=>c.questionIds.map(id=>[id,c.id])));
  if(!['mock','mixed','subject','chapter','topic','format'].includes(config.mode))throw Error('Invalid test mode');
  const seed=config.seed??0;if(!validInt(seed,0,1000000))throw Error('Invalid selection seed');
  let items:Item[],requested:number,available:number,durationMs:number;
+ const constraints=[config.difficulty,config.distribution,config.excludeIds,config.includeIds];
  if(config.mode==='mock'){
-  if(!validInt(config.paper,1,3)||config.count!==undefined||config.minutes!==undefined||config.subject!==undefined||config.chapterId!==undefined||config.clauseId!==undefined||config.format!==undefined)throw Error('Invalid full mock configuration');
+  if(constraints.some(v=>v!==undefined)||!validInt(config.paper,1,3)||config.count!==undefined||config.minutes!==undefined||config.subject!==undefined||config.chapterId!==undefined||config.clauseId!==undefined||config.format!==undefined)throw Error('Invalid full mock configuration');
   const paper=historicalSeries(config.stream).find(p=>p.index===config.paper);if(!paper)throw Error('Missing paper');
   items=paper.cells.flatMap(c=>c.selected.map(q=>{const found=map.get(q.id);if(!found)throw Error('Missing historical item');return found;}));
   requested=p.questions;available=items.length;durationMs=p.durationSeconds*1000;
@@ -47,13 +60,20 @@ export function buildTest(config:TestConfig):TestPlan{
   if(config.mode==='chapter'){if(!scope.chapters.some(c=>c.id===config.chapterId))throw Error('Invalid chapter');pool=pool.filter(q=>q.chapterId===config.chapterId);}
   if(config.mode==='topic'){const c=scope.topics.find(c=>c.id===config.clauseId);if(!c)throw Error('Invalid topic');pool=pool.filter(q=>clauseByQuestion.get(q.id)===c.id);}
   if(config.mode==='format'){if(!practiceFormats.includes(config.format!))throw Error('Invalid format');pool=pool.filter(q=>formatOf(q)===config.format);}
-  requested=config.count;available=pool.length;items=balance(pool,requested,seed);durationMs=(config.minutes!==undefined?config.minutes*60:items.reduce((n,q)=>n+q.targetSeconds,0))*1000;
+  if(config.difficulty!==undefined&&!difficulties.includes(config.difficulty))throw Error('Invalid difficulty');
+  if(config.distribution!==undefined&&(!['chapter-balanced','exam-proportional'].includes(config.distribution)||config.mode!=='mixed'))throw Error('Invalid distribution');
+  for(const list of [config.excludeIds,config.includeIds])if(list!==undefined&&(!Array.isArray(list)||list.length>944||new Set(list).size!==list.length||list.some(id=>!map.has(id))))throw Error('Invalid question filter');
+  const exclude=new Set(config.excludeIds??[]),include=config.includeIds===undefined?null:new Set(config.includeIds);
+  pool=pool.filter(q=>(!config.difficulty||difficultyOf(q)===config.difficulty)&&!exclude.has(q.id)&&(!include||include.has(q.id)));
+  requested=config.count;available=pool.length;
+  items=config.distribution==='exam-proportional'?proportionalQuotas(config.stream,requested).flatMap(({subject,required})=>balance(pool.filter(q=>q.subject===subject),required,seed)):balance(pool,requested,seed);
+  durationMs=(config.minutes!==undefined?config.minutes*60:items.reduce((n,q)=>n+q.targetSeconds,0))*1000;
  }
  const questions=items.map(q=>{
   const source=map.get(q.id)!,clauseId=clauseByQuestion.get(q.id);if(!clauseId)throw Error('Missing primary topic');
   const diagram='diagram' in source?source.diagram as Diagram:undefined;
   const stimulus=stimuli.find(s=>s.questionId===q.id);
-  return {id:q.id,subject:q.subject,chapterId:q.chapterId,clauseId,stem:q.stem,choices:q.choices,format:formatOf(q),targetSeconds:q.targetSeconds,...(diagram?{diagram}:{}),...(stimulus?{stimulus}: {})};
+  return {id:q.id,subject:q.subject,chapterId:q.chapterId,clauseId,stem:q.stem,choices:q.choices,format:formatOf(q),difficulty:difficultyOf(q),targetSeconds:q.targetSeconds,...(diagram?{diagram}:{}),...(stimulus?{stimulus}: {})};
  });
  return structuredClone({revision:TEST_REVISION,config,questions,durationMs,requested,available,missing:requested-questions.length,complete:questions.length===requested,publicationReady:false as const,fee:0 as const});
 }
