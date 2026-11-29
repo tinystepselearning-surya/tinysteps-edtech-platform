@@ -1418,7 +1418,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   const cm=await commercialContext(tx,t,input);need(cm.a.personId===a.personId&&cm.scopeKey===scopeKey&&g.commercialGrantRevision===cm.g.revision);
   return {a,g,scopeKey};
  }
- const guidanceResult=w=>({...workflowResult(w),recommendationId:w.recommendationId??null,openVisitId:w.openVisitId??null,latestVisitId:w.latestVisitId??null,readinessId:w.readinessId??null,applicationSubmitted:false,seatsReserved:false});
+ const guidanceResult=w=>({...workflowResult(w),recommendationId:w.recommendationId??null,openVisitId:w.openVisitId??null,latestVisitId:w.latestVisitId??null,readinessId:w.readinessId??null,readinessCurrentVerified:false,applicationSubmitted:false,seatsReserved:false});
  // Firestore map key ordering is not a semantic change.
  const stableGuidance=x=>Array.isArray(x)?x.map(stableGuidance):x!==null&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stableGuidance(x[k])])):x;
  const sameGuidance=(a,b)=>JSON.stringify(stableGuidance(a))===JSON.stringify(stableGuidance(b));
