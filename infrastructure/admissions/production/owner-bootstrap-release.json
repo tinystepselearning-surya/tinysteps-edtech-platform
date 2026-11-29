@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "status": "HOLD",
+  "productionAuthorized": false,
+  "target": {
+    "projectId": "tiny-steps-admissions",
+    "projectNumber": "528333125571",
+    "databaseId": "(default)"
+  },
+  "scope": "Tiny Steps Admissions operating tenant / Tiny Steps company; staff-administration only",
+  "approval": {
+    "ownerScope": false,
+    "registryStorageBinding": false,
+    "iamAndExclusiveWriter": false,
+    "releaseApproval": false
+  },
+  "priorEvidence": {
+    "commit": "2751bc7c22eb0c7d6da03c08953d304bf354db65",
+    "allThreeCI": "passed",
+    "rootCollectionCount": 0,
+    "inventoryComplete": true,
+    "ownerVerified": true,
+    "rulesMatch": true,
+    "billingEnabled": true,
+    "source": "owner terminal report and exact-head GitHub CI"
+  },
+  "note": "The local apply entry point checks both this release and the approved storage binding; no environment variable alone can authorize a write. Independent architecture acceptance and operator approval required. Do not deploy portal or Functions from this package."
+}
