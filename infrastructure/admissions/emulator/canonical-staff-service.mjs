@@ -736,6 +736,27 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    audit(tx,a,proposalId,'institution-review-partnership-proposed',auditId);return {proposalId,status:'held',delegationApproved:false,productionAuthorized:false};
   });
  }
+ // P06C: bounded capability discovery; not a grant issuer or operational authority.
+ async function institutionWorkspaceContext(token,input){
+  const t=await tokenClaims(token);need(exact(input,[]));
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t),permissions={};
+   for(const permission of ['institution-onboarding-review','partnership-review']){
+    const key=hash(JSON.stringify([a.personId,a.tenantId,permission])),g=await get(tx,'reviewInstitutionDomainGrants',key);
+    permissions[permission]=g?.kind==='institution-domain-review'&&g.permission===permission&&g.status==='active'&&g.actorPersonId===a.personId&&g.tenantId===a.tenantId&&g.staffGrantRevision===a.revision&&revision(g.revision)?g.revision:null;
+   }
+   const rows=await tx.get(db.collection(institutionGrants).where('actorPersonId','==',a.personId).orderBy('__name__').limit(11)),campusScopes=[];
+   for(const row of rows.docs.slice(0,10)){
+    const g=row.data();
+    if(g.kind!=='institution-review-pilot'||g.permission!=='campus-master-review'||g.status!=='active'||g.tenantId!==a.tenantId||g.staffGrantRevision!==a.revision||!uuid(g.organisationId)||!revision(g.revision)||row.id!==hash(JSON.stringify([a.personId,a.tenantId,g.organisationId])))continue;
+    const org=await get(tx,'organisations',g.organisationId);
+    if(org?.organisationId!==g.organisationId||org.tenantId!==a.tenantId||org.type!=='school'||org.status!=='active')continue;
+    campusScopes.push({organisationId:org.organisationId,name:org.name,grantRevision:g.revision});
+   }
+   const company=await get(tx,'organisations',a.organisationId);
+   return {permissions,campusScopes,scopeListTruncated:rows.size>10,operatingCompany:permissions['partnership-review']!==null&&company?.type==='company'?{organisationId:a.organisationId,name:company.name}:null,productionAuthorized:false};
+  },{readOnly:true});
+ }
  async function partnershipOverview(token,input){
   const t=await tokenClaims(token);need(exact(input,['limit','after'])&&Number.isInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
   return db.runTransaction(async tx=>{
@@ -752,5 +773,5 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {proposals,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
   },{readOnly:true});
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview});
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext});
 }
