@@ -65,6 +65,32 @@ try{
  await page.getByRole('heading',{name:/Prepare for your next academic milestone/}).waitFor();
  const webnav=page.getByRole('navigation',{name:'Academy website navigation'});
  for(const [path,title] of [['/jee/','JEE preparation'],['/neet/','NEET preparation'],['/classes-6-10/','School STEM foundations'],['/online-courses/live-programmes/','Structured online preparation'],['/blog/','Study smarter, one concept at a time'],['/about-us/','An Academy built around understanding'],['/results/','Results with transparent attribution'],['/counselling/','Find your preparation pathway']]){if(process.env.EDX_REVIEW_BUILT){const response=await page.goto(origin+path);assert.equal(response.status(),200);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();}}
+ if(process.env.EDX_REVIEW_BUILT){
+  await page.goto(origin+'/classes-6-10/');
+  await page.getByRole('heading',{name:'School STEM foundations',exact:true,level:1}).waitFor();
+  const lab=page.getByRole('region',{name:'Interactive fraction model'});
+  await lab.getByRole('slider',{name:'Equal parts',exact:true}).fill('8');
+  await lab.getByRole('slider',{name:'Selected parts',exact:true}).fill('4');
+  await lab.getByRole('img',{name:'4 of 8 equal parts shaded'}).waitFor();
+  await lab.getByRole('slider',{name:'Equal parts',exact:true}).fill('2');
+  await lab.getByRole('img',{name:'2 of 2 equal parts shaded'}).waitFor();
+  const lesson=page.locator('article').filter({has:page.getByRole('heading',{name:'Fractions of the same whole',exact:true})});
+  await lesson.getByRole('radio',{name:'6/4',exact:true}).check();
+  assert.match(await lesson.getByRole('status').innerText(),/Try another approach/);
+  await lesson.getByRole('radio',{name:'4/6',exact:true}).check();
+  assert.match(await lesson.getByRole('status').innerText(),/^Correct/);
+  await lesson.getByRole('button',{name:'Try again',exact:true}).click();
+  assert.equal(await lesson.getByRole('radio',{name:'4/6',exact:true}).isChecked(),false);
+  await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('10');
+  await page.getByText('Lessons and assessments for this class are not yet available.',{exact:true}).waitFor();
+  assert.equal(await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).count(),0);
+  await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('6');
+  await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).waitFor();
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'School STEM mobile overflow');
+  await page.screenshot({path:'release-evidence/browser/academy-school-stem-mobile.png',fullPage:true});
+  await page.setViewportSize({width:1440,height:900});
+ }
  if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/mathematics/matrices-determinants/');await page.getByRole('heading',{name:'Matrices and determinants',level:1,exact:true}).waitFor();await page.getByRole('button',{name:'Practise this chapter'}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/7 available questions/);await page.goto(origin+'/jee-main/physics/');await page.getByRole('heading',{name:'JEE Main Physics',level:1,exact:true}).waitFor();await page.goto(origin+'/jee-main/exam/');await page.getByRole('heading',{name:'JEE Main examination guide',level:1,exact:true}).waitFor();}
  if(process.env.EDX_REVIEW_BUILT){
  await page.goto(origin+'/jee-main/question-bank/');const bank=page.getByRole('region',{name:'Question bank'});await bank.getByRole('heading',{name:'JEE Main question bank',level:1}).waitFor();assert.match(await bank.innerText(),new RegExp(allDrafts.filter(d=>d.body.kind==='question').length+' matching questions'));
