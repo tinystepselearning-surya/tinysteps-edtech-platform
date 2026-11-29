@@ -870,7 +870,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const campus=await get(tx,'campuses',data.campusId),master=await get(tx,campusMasters,data.campusId);
    need(campus?.campusId===data.campusId&&campus.tenantId===a.tenantId&&campus.organisationId===input.organisationId&&campus.status==='inactive'&&master?.campusId===data.campusId&&sameScope(master,campus)&&['draft','activation-held'].includes(master.state));
   }else need(data.campusId===null&&data.studyFormat==='online');
-  return {year,course};
+  return {year,course,programme};
  }
  async function intakeDependencies(tx,a,input,data){
   const offering=await planningRecord(tx,a,input,data.offeringDraftId,'offering');need(offering.state!=='archived');
@@ -1278,8 +1278,8 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   need(p?.kind==='crm-pipeline-review'&&p.permission===permission&&p.status==='active'&&p.actorPersonId===a.personId&&p.tenantId===a.tenantId&&p.organisationId===input.organisationId&&p.staffGrantRevision===a.revision&&p.caseGrantRevision===g.revision&&revision(p.revision));
   return {a,p,scopeKey};
  }
- async function pipelineCase(tx,a,input,id){
-  const v=await get(tx,crmCases,id);
+ async function pipelineCase(tx,a,input,id,existing=null){
+  const v=existing??await get(tx,crmCases,id);
   need(v?.admissionCaseId===id&&crmScope(v,a,input)&&v.state==='review-held'&&v.actualAdmission===false&&v.learnerProfileId===null&&v.assignedPersonId===null&&v.campusId===null&&v.revision===1);
   const l=await crmLead(tx,a,input,v.leadId);
   need(l.state==='review-ready'&&l.revision===v.leadRevision&&l.decisionId===v.decisionId);
@@ -1287,11 +1287,11 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   need(key?.scopeKey===v.scopeKey&&key.leadId===l.leadId&&key.admissionCaseId===id);
   return v;
  }
- async function pipelineWorkflow(tx,a,input,id){
-  await pipelineCase(tx,a,input,id);
+ async function pipelineWorkflow(tx,a,input,id,existing=null){
+  await pipelineCase(tx,a,input,id,existing);
   const v=await get(tx,crmWorkflows,id);
   if(!v)return {admissionCaseId:id,revision:0,stage:'unassigned',counsellorId:null,campusId:null,assignmentId:null,openTaskCount:0,taskCount:0,completedTaskCount:0,counsellingCompleted:false};
-  need(v.admissionCaseId===id&&crmScope(v,a,input)&&revision(v.revision)&&pipelineStages.includes(v.stage)&&v.stage!=='unassigned'&&uuid(v.counsellorId)&&uuid(v.assignmentId)&&safeInt(v.openTaskCount,0,100)&&safeInt(v.taskCount,0,100)&&safeInt(v.completedTaskCount,0,v.taskCount)&&v.openTaskCount+v.completedTaskCount===v.taskCount&&typeof v.counsellingCompleted==='boolean');
+  need(v.admissionCaseId===id&&crmScope(v,a,input)&&revision(v.revision)&&pipelineStages.includes(v.stage)&&v.stage!=='unassigned'&&uuid(v.counsellorId)&&uuid(v.assignmentId)&&(input.channel==='physical'?uuid(v.campusId):v.campusId===null)&&safeInt(v.openTaskCount,0,100)&&safeInt(v.taskCount,0,100)&&safeInt(v.completedTaskCount,0,v.taskCount)&&v.openTaskCount+v.completedTaskCount===v.taskCount&&typeof v.counsellingCompleted==='boolean');
   return v;
  }
  async function rosterRecord(tx,a,input,id){
@@ -1426,12 +1426,11 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
  async function guidanceRecords(tx,a,input,w,d){
   const o=await planningRecord(tx,a,input,d.offeringDraftId,'offering'),i=await planningRecord(tx,a,input,d.intakeDraftId,'intake'),f=await commercialRecord(tx,a,input,d.feeDraftId,'offer');
   need(o.state!=='archived'&&i.state!=='archived'&&f.state!=='archived'&&i.offeringDraftId===o.draftId&&f.offeringDraftId===o.draftId&&o.campusId===w.campusId&&o.revision===d.offeringRevision&&i.revision===d.intakeRevision&&f.revision===d.feeRevision);
-  const {year,course}=await offeringDependencies(tx,a,input,o),product=await commercialRecord(tx,a,input,f.productDraftId,'product');
+  const {year,course,programme}=await offeringDependencies(tx,a,input,o),product=await commercialRecord(tx,a,input,f.productDraftId,'product');
   need(product.state!=='archived'&&product.offeringDraftId===o.draftId&&validDay(d.referenceDay)&&d.referenceDay>=f.startDay&&d.referenceDay<=f.endDay&&d.referenceDay>=i.admissionStartDay&&d.referenceDay<=i.admissionEndDay);
-  await intakeDependencies(tx,a,input,i);
+  need(validDay(i.admissionStartDay)&&validDay(i.admissionEndDay)&&i.admissionStartDay<=i.admissionEndDay&&i.admissionStartDay>=String(year.startYear-1)+'-01-01'&&i.admissionEndDay<=year.endDay);
   const terms=Object.fromEntries(['productDraftId','startDay','endDay','currency','tuitionMinor','accommodationMinor','additionalMinor','concessionMinor','concessionReason','installments'].map(k=>[k,f[k]])),totals=validateTerms(terms,input.channel);
   need(f.grossMinor===totals.grossMinor&&f.netMinor===totals.netMinor&&f.billingBasis===(input.channel==='physical'?'annual-obligation':'programme-obligation')&&(o.studyFormat!=='day'||f.accommodationMinor===0)&&f.installments.every(x=>x.dueDay>=f.startDay&&x.dueDay<=year.endDay));
-  const programme=await get(tx,academicDrafts,course.programmeDraftId);
   need(programme?.draftId===course.programmeDraftId&&draftScope(programme,a,input)&&revision(programme.revision)&&revision(course.revision)&&revision(product.revision));
   return {offeringDraftId:o.draftId,offeringRevision:o.revision,intakeDraftId:i.draftId,intakeRevision:i.revision,feeDraftId:f.draftId,feeRevision:f.revision,yearDraftId:year.draftId,yearRevision:year.revision,courseDraftId:course.draftId,courseRevision:course.revision,programmeDraftId:programme.draftId,programmeRevision:programme.revision,productDraftId:product.draftId,productRevision:product.revision,campusId:o.campusId,studyFormat:o.studyFormat,referenceDay:d.referenceDay,proposedCapacity:i.proposedCapacity,programmeName:programme.name,courseName:course.name,productName:product.name,fee:{...terms,...totals,billingBasis:f.billingBasis},approved:false,availableSeats:null};
  }
@@ -1553,7 +1552,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const {a,p,scopeKey}=await pipelineContext(tx,t,input);let q=db.collection(crmCases).where('scopeKey','==',scopeKey).orderBy('__name__');
    if(input.after){await pipelineCase(tx,a,input,input.after);q=q.startAfter(ref(crmCases,input.after));}
    const page=await tx.get(q.limit(input.limit+1)),records=[];
-   for(const row of page.docs.slice(0,input.limit)){const v=row.data();need(v.admissionCaseId===row.id&&crmScope(v,a,input));const w=await pipelineWorkflow(tx,a,input,row.id);records.push({...workflowResult(w),leadId:v.leadId});}
+   for(const row of page.docs.slice(0,input.limit)){const v=row.data();need(v.admissionCaseId===row.id&&crmScope(v,a,input));const w=await pipelineWorkflow(tx,a,input,row.id,v);records.push({...workflowResult(w),leadId:v.leadId,openVisitPending:!!w.openVisitId});}
    return {records,grantRevision:p.revision,nextCursor:page.size>input.limit?page.docs[input.limit-1].id:null,countsArePageOnly:true,productionAuthorized:false};
   },{readOnly:true});
  }
