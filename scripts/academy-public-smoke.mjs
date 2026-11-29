@@ -36,6 +36,10 @@ try{
  await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'My learning'}).click();await page.getByRole('heading',{name:'My learning and revision',level:1}).waitFor();
  assert.match(await page.getByRole('region',{name:'Student performance workspace'}).innerText(),/1\s*Completed sessions/);
  await page.goto(origin+'/jee-main/physics/electrostatics/');await page.getByRole('heading',{name:'Electrostatics',level:1,exact:true}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());
+ const pathway=page.getByRole('region',{name:'Chapter learning pathway'});await pathway.getByRole('heading',{name:'Learn and apply each concept'}).waitFor();await pathway.getByRole('heading',{name:'Consolidate the chapter'}).waitFor();
+ const foundation=pathway.getByRole('button',{name:/^Practise foundation \(\d+\)$/});const label=await foundation.innerText(),count=Number(label.match(/\d+/)[0]);await foundation.click();
+ await practice.getByRole('button',{name:'Start sample practice'}).waitFor();assert.match(await practice.innerText(),new RegExp(count+' available questions'));
+ await page.goBack();await pathway.getByRole('heading',{name:'Consolidate the chapter'}).waitFor();
  await page.getByRole('link',{name:'Capacitors',exact:true}).click();await page.getByRole('heading',{name:'Capacitors',exact:true,level:1}).waitFor();assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
  assert.equal(await page.getByText('Development review tools',{exact:true}).count(),0);assert.equal(await page.getByRole('heading',{name:'Master data management',exact:true}).count(),0);
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile overflow');
