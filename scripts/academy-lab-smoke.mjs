@@ -234,6 +234,9 @@ try{
   await motionGraph.getByText('Total: 60 m in 40 s · Average speed: 1.50 m/s.',{exact:true}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'New Grade 7 lab overflow');
   const qa7=page.getByRole('region',{name:'STEM curriculum quality review',exact:true});
+  await qa7.getByText('Inspect faculty acceptance handoff',{exact:true}).click();
+  await qa7.getByText(/27 chapter review packages · 536 assessment items/).waitFor();
+  await qa7.getByText('Inspect faculty acceptance handoff',{exact:true}).click();
   assert.match(await qa7.getByRole('status').innerText(),/16 of 27 chapter references.*18 of 18 numerical answers/);
   await qa7.getByText('Inspect science starter MCQ re-solve',{exact:true}).click();
   await qa7.getByText(/36 of 36 starter science MCQs match/).waitFor();
@@ -338,6 +341,9 @@ try{
   assert.equal(await page.locator('.stem-lesson').count(),70);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'STEM search workspace overflow');
   const qa6=page.getByRole('region',{name:'STEM curriculum quality review',exact:true});
+  await qa6.getByText('Inspect faculty acceptance handoff',{exact:true}).click();
+  await qa6.getByText(/22 chapter review packages · 450 assessment items/).waitFor();
+  await qa6.getByText('Inspect faculty acceptance handoff',{exact:true}).click();
   assert.match(await qa6.getByRole('status').innerText(),/19 of 22 chapter references.*12 of 12 numerical answers/);
   await qa6.getByText('Inspect supplementary curriculum reconciliation',{exact:true}).click();
   await qa6.getByText(/3 of 3 provisional chapter titles corroborated/).waitFor();
