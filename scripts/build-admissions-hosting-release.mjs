@@ -1,5 +1,6 @@
 // R02: assemble informational Hosting candidate only. Never calls Firebase or enables enterprise authority.
 import assert from 'node:assert/strict';
+import {writeIndexNowKey} from './indexnow-key.mjs';
 import {readFileSync,writeFileSync,mkdirSync,rmSync,cpSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {resolve,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -74,12 +75,13 @@ const admin=['index.html','portal.js','portal.css'];mkdirSync(resolve(out,'surya
 for(const name of admin)cpSync(resolve(root,'infrastructure/admissions/owner-portal/web',name),resolve(out,'surya',name),{errorOnExist:true,force:false});
 assert.match(readFileSync(resolve(out,'surya/index.html'),'utf8'),/noindex,nofollow,noarchive/);
 assert.match(readFileSync(resolve(out,'404.html'),'utf8'),/noindex/);
+const indexNowKeyFile=writeIndexNowKey('admissions',out);
 const all=walk(out);
-assert.deepEqual(all,[...files,'sitemap.xml',...admin.map(n=>'surya/'+n)].sort());
+assert.deepEqual(all,[...files,'sitemap.xml',...admin.map(n=>'surya/'+n),...(indexNowKeyFile?[indexNowKeyFile.path]:[])].sort());
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const entries=all.map(path=>({path,sha256:hash(resolve(out,path))}));
 for(const name of admin)assert.equal(hash(resolve(out,'surya',name)),hash(resolve(root,'infrastructure/admissions/owner-portal/web',name)));
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
-const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:audit.routes.map(r=>({path:r.path,indexable:!r.hold,hold:r.hold})),indexable:23,held:6,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,files:entries,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
+const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:audit.routes.map(r=>({path:r.path,indexable:!r.hold,hold:r.hold})),indexable:23,held:6,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,files:entries ,indexNowKeyFile,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
 writeFileSync(resolve(out,'../manifest.json'),JSON.stringify(result,null,2)+'\n');
 console.log('Hosting candidate: '+all.length+' files, 29 public pages, 23 eligible, six held, existing admin files and rewrite preserved. No deployment.');
