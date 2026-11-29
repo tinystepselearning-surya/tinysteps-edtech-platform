@@ -1,0 +1,63 @@
+// Offline QA register. Review evidence is revision-sensitive, never publication authority.
+import {createHash} from 'node:crypto';
+import cross from '../knowledge/ap-eapcet-2026-crosswalk.json' with {type:'json'};
+import candidates from '../content/ap-eapcet-quality-gap-drafts.json' with {type:'json'};
+import samples from '../content/ap-eapcet-quality-review-samples.json' with {type:'json'};
+import {inventory} from '../../../apps/ap-eapcet-review/src/data.mjs';
+const need=(ok,msg)=>{if(!ok)throw Error(msg);};
+const norm=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase();
+const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+export const baselineCommit='485c90270326d3c72fb46b5da3be2b4586972f25';
+export const qualityGapCandidates=candidates;
+export const assistantReviewSamples=samples;
+const exactAnchors={
+ 'ap26-bank-math-019':{clause:'repeated linear factors',sourcePages:{engineering:[1]}},
+ 'ap26-mock-math-014':{clause:'irreducible quadratic factors',sourcePages:{engineering:[1]}},
+ 'ap26-bank-bot-021':{clause:'carbon fixation as ecological service',sourcePages:{'agriculture-pharmacy':[2]}},
+ 'ap26-revision-q-065':{clause:'biological role of calcium',sourcePages:{engineering:[10],'agriculture-pharmacy':[15]}},
+ 'ap26-bank-phys-003':{clause:'one-dimensional displacement and average velocity',sourcePages:{engineering:[4],'agriculture-pharmacy':[9]}},
+ 'ap26-revision-q-081':{clause:'number-average polymer molar mass',sourcePages:{engineering:[13],'agriculture-pharmacy':[18]}}
+};
+const revisedIds=['ap26-bank-math-019','ap26-mock-math-014','ap26-bank-bot-021','ap26-revision-q-065','ap26-bank-phys-003'];
+export function questionFingerprint(q){return hash([q.id,q.chapterId,q.conceptId??null,q.subject??null,q.difficulty??null,q.type,q.stem,q.options,q.answer,q.solution,q.distractorRationales??null,q.clause??null,q.sourcePages??null]);}
+function checkAnchor(q,a,u){
+ need(typeof a.clause==='string'&&a.clause.trim()&&Object.keys(a.sourcePages).sort().join()===Object.keys(u.sourceSections).sort().join(),'Invalid clause anchor '+q.id);
+ for(const [stream,pages] of Object.entries(a.sourcePages)){
+  const [min,max]=u.sourceSections[stream];
+  need(Array.isArray(pages)&&pages.length>0&&pages.every(p=>Number.isInteger(p)&&p>=min&&p<=max&&p<=cross.sources[stream].pageCount),'Invalid source page '+q.id);
+ }
+}
+export function buildApQualityRegister({existing=inventory.config.questions,additional=candidates,reviewSamples=samples}={}){
+ const units=new Map(cross.units.map(u=>[u.id,u]));
+ need(existing.length===495&&additional.length===10,'Unexpected candidate inventory');
+ const all=[...existing,...additional];
+ need(new Set(all.map(q=>q.id)).size===all.length&&new Set(all.map(q=>norm(q.stem))).size===all.length,'Duplicate question');
+ const byId=new Map(all.map(q=>[q.id,q]));
+ const reviews=new Map();
+ for(const r of reviewSamples){
+  const q=byId.get(r.id);need(q&&!reviews.has(r.id),'Unknown or duplicate review');
+  need(r.reviewMethod==='assistant-rederivation-not-independent-faculty'&&r.expectedStem===q.stem&&JSON.stringify(r.expectedOptions)===JSON.stringify(q.options)&&r.expectedAnswer===q.answer&&r.expectedSolution===q.solution,'Stale assistant review '+r.id);
+  need(r.reason.trim()&&r.optionRationales.length===4&&r.optionRationales.every(x=>x.trim()),'Incomplete rationale '+r.id);
+  if(r.proposedConceptId)need(units.get(q.chapterId).conceptClusters.some(c=>c.id===r.proposedConceptId),'Invalid proposed mapping');
+  reviews.set(r.id,r);
+ }
+ const rows=all.map(q=>{
+  const u=units.get(q.chapterId);
+  need(u&&q.type==='single-correct-mcq'&&q.review==='pending'&&q.origin==='original-academy-draft'&&(!q.subject||q.subject===u.subject)&&(!q.conceptId||u.conceptClusters.some(c=>c.id===q.conceptId)),'Invalid question linkage '+q.id);
+  need(q.options.length===4&&q.options.every(o=>o.trim())&&new Set(q.options.map(norm)).size===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4&&q.stem.trim()&&q.solution.trim(),'Malformed item '+q.id);
+  const fresh=q.id.startsWith('ap26-quality-q-'),r=reviews.get(q.id),a=fresh?{clause:q.clause,sourcePages:q.sourcePages}:exactAnchors[q.id]??null;
+  if(fresh)need(q.sourceStatus==='historical-clause-candidate'&&q.distractorRationales.length===4&&q.distractorRationales.every(x=>x.trim())&&q.solution===q.distractorRationales[q.answer],'Incomplete new candidate');
+  if(a)checkAnchor(q,a,u);
+  return {id:q.id,subject:u.subject,chapterId:q.chapterId,conceptId:q.conceptId??null,proposedConceptId:r?.proposedConceptId??null,fingerprint:questionFingerprint(q),structural:'pass',assistantAnswerCheck:r?'rederived':fresh?'author-checked':'pending',optionRationale:r?.optionRationales??q.distractorRationales??null,answerReason:r?.reason??(fresh?q.solution:null),historicalClause:a,faculty:'pending',semanticReview:'pending',currentCycle:'unverified',eligible:false,revision:revisedIds.includes(q.id)?'remediated-existing':fresh?'new-clause-draft':'unchanged-existing'};
+ });
+ const byChapter=cross.units.map(u=>({unitId:u.id,subject:u.subject,sourceSections:u.sourceSections,review:'pending',clusters:u.conceptClusters.map(c=>({conceptId:c.id,title:c.title,questionIds:rows.filter(r=>r.conceptId===c.id).map(r=>r.id),exactAnchorQuestionIds:rows.filter(r=>r.conceptId===c.id&&r.historicalClause).map(r=>r.id),exhaustiveClauseReview:false}))}));
+ return {rows,byChapter,summary:{baseline:existing.length,newDrafts:additional.length,total:rows.length,structuralPass:rows.length,assistantRederived:rows.filter(r=>r.assistantAnswerCheck==='rederived').length,newAuthorChecked:rows.filter(r=>r.assistantAnswerCheck==='author-checked').length,existingAwaitingAnswerReview:existing.length-reviews.size,withAllOptionRationales:rows.filter(r=>r.optionRationale).length,exactHistoricalAnchors:rows.filter(r=>r.historicalClause).length,remediated:rows.filter(r=>r.revision==='remediated-existing').length,untaggedExisting:existing.filter(q=>!q.conceptId).length,proposedStarterMappings:rows.filter(r=>r.proposedConceptId).length,facultyApproved:0,publicationEligible:0},publicationReady:false};
+}
+// A batch is a review work packet, not a public release. Per-item gate is intentionally
+// closed until separately authenticated faculty and release evidence is implemented.
+export function apQualityBatch(register,{subject,ids}={}){
+ need(typeof subject==='string'&&register.byChapter.some(u=>u.subject===subject),'Unknown subject');
+ need(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length,'Unique item IDs required');
+ const rows=ids.map(id=>{const r=register.rows.find(r=>r.id===id);need(r?.subject===subject,'Unknown or cross-subject item');return r;});
+ return {subject,items:rows.map(r=>({id:r.id,fingerprint:r.fingerprint,assistantAnswerCheck:r.assistantAnswerCheck,hasOptionRationale:!!r.optionRationale,hasExactHistoricalAnchor:!!r.historicalClause,faculty:r.faculty,eligible:false})),batchFingerprint:hash(rows.map(r=>[r.id,r.fingerprint])),approvedCount:0,releaseEligible:false,deployAuthorized:false};
+}
