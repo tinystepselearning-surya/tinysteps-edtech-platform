@@ -273,7 +273,13 @@
     "actualAdmission": false,
     "canonicalWrites": false,
     "financialWrites": false,
-    "publicIntake": false
+    "publicIntake": false,
+    "canonicalAuditEvidence": true,
+    "canonicalWritesMeaning": "no canonical CRM, identity, consent, enrolment or finance writes; existing emulator auditLogs only",
+    "syntheticSubmissionSource": "synthetic-review",
+    "maxInquiriesPerLead": 1000,
+    "appendAfterQualification": false,
+    "conversionMetricEnabled": false
   },
   "metrics": [
     {
