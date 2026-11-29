@@ -100,3 +100,12 @@ body.academy-public{--ac-navy:#142b50;--ac-navy-deep:#081629;--ac-ink:#162b43;--
 @media(max-width:600px){.academy-public .premium-header .inst-header-top{padding:12px 16px;gap:8px}.academy-public .premium-header .brand-mark{width:36px;height:36px}.academy-public .premium-header .inst-brand strong{font-size:1rem}.academy-public .premium-header .inst-brand small{font-size:.57rem}.academy-public .premium-header .inst-primary{padding:8px 12px;font-size:.8rem;min-height:44px}.academy-public .premium-header .inst-nav{gap:0 13px;flex-wrap:wrap;padding:0 16px}.academy-public .premium-header .inst-nav a{font-size:.8rem;padding:8px 0;min-height:44px}.premium-hero{padding:23px 18px;border-radius:18px;gap:24px}.premium-hero h1{font-size:clamp(2.05rem,9vw,2.8rem);letter-spacing:-.05em}.premium-actions{align-items:stretch;flex-direction:column}.premium-actions a{justify-content:center}.premium-disclosure{font-size:.75rem}.academy-public .premium-metrics{padding:8px}.academy-public .premium-metrics .metric-index{font-size:.58rem;letter-spacing:0}.academy-public .premium-metrics span{font-size:.72rem}.subject-deck,.premium-tool-grid{grid-template-columns:1fr}.premium-study-strip{padding:18px}.premium-study-strip .inst-primary{width:100%}.academy-public .inst-page-heading,.academy-public .workspace-heading{padding:22px 18px;border-radius:15px}}
 @media(prefers-reduced-motion:reduce){.academy-public *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 }
+
+@media screen{
+.premium-scroll{display:block;width:100%;height:3px;border:0;border-radius:0;background:#29415d;color:#73e5f4;appearance:none}
+.premium-scroll::-webkit-progress-bar{background:#29415d}
+.premium-scroll::-webkit-progress-value{background:#73e5f4}
+.premium-scroll::-moz-progress-bar{background:#73e5f4}
+@media(min-width:921px){.academy-public .premium-header{position:sticky;top:0;z-index:10}.academy-public main :is(h1,h2,h3,[id]){scroll-margin-top:145px}.academy-public .skip-link{z-index:20}}
+@media(prefers-reduced-motion:no-preference){html:has(body.academy-public){scroll-behavior:smooth}.academy-public .stem-preview{animation:stem-enter .4s ease-out both}@keyframes stem-enter{from{transform:translateY(6px)}to{transform:translateY(0)}}}
+}
