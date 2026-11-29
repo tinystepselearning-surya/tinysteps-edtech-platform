@@ -738,5 +738,21 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    audit(tx,a,proposalId,'institution-review-partnership-proposed',auditId);return {proposalId,status:'held',delegationApproved:false,productionAuthorized:false};
   });
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership});
+ async function partnershipOverview(token,input){
+  const t=await tokenClaims(token);need(exact(input,['limit','after'])&&Number.isInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a,g}=await domainGrant(tx,t,'partnership-review');
+   let q=db.collection(partnershipDrafts).where('tenantId','==',a.tenantId).orderBy('__name__');
+   if(input.after){const row=await get(tx,partnershipDrafts,input.after);need(row?.proposalId===input.after&&row.tenantId===a.tenantId);q=q.startAfter(ref(partnershipDrafts,input.after));}
+   const rows=await tx.get(q.limit(input.limit+1)),proposals=[];
+   for(const row of rows.docs.slice(0,input.limit)){
+    const v=row.data();need(v.proposalId===row.id&&v.tenantId===a.tenantId&&v.status==='held'&&v.delegationApproved===false&&v.physicalScopeApproved===false&&v.onlineScopeApproved===false&&validDay(v.startDay)&&validDay(v.endDay)&&v.startDay<v.endDay&&[v.customerOrganisationId,v.providerOrganisationId].includes(a.organisationId));
+    const parties=await Promise.all([get(tx,'organisations',v.customerOrganisationId),get(tx,'organisations',v.providerOrganisationId)]);
+    need(parties.every((p,n)=>p?.organisationId===[v.customerOrganisationId,v.providerOrganisationId][n]&&p.tenantId===a.tenantId&&typeof p.name==='string'));
+    proposals.push({proposalId:v.proposalId,customerOrganisationId:v.customerOrganisationId,customerName:parties[0].name,providerOrganisationId:v.providerOrganisationId,providerName:parties[1].name,startDay:v.startDay,endDay:v.endDay,status:'held',delegationApproved:false});
+   }
+   return {proposals,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview});
 }
