@@ -168,6 +168,108 @@ export const guidedExperiments:readonly GuidedExperiment[]=[
     "questionIds": [
       "q-pblock-group"
     ]
+  },
+  {
+    "modelId": "vector-projection",
+    "conceptId": "math-dot-product",
+    "prompt": "What happens to the signed projection of b on a at 90°?",
+    "experiment": "Set Vector angle to 0°, then 90°, then 180°. Compare the signed projections.",
+    "options": [
+      "It becomes zero",
+      "It remains positive",
+      "It becomes −2"
+    ],
+    "answer": 0,
+    "explanation": "The signed projection is 2 cos θ. At 90° it is zero; it is negative beyond 90°.",
+    "questionIds": [
+      "q-vector-dot-angle",
+      "q-vector-projection"
+    ]
+  },
+  {
+    "modelId": "projectile",
+    "conceptId": "physics-projectile",
+    "prompt": "At the same launch speed, how do the horizontal ranges at 30° and 60° compare?",
+    "experiment": "Keep Launch speed at 20 m/s. Compare Launch angle 30° and 60°.",
+    "options": [
+      "The 60° range is twice as large",
+      "The ranges are equal",
+      "The 30° range is twice as large"
+    ],
+    "answer": 1,
+    "explanation": "For equal launch and landing heights, range is u² sin(2θ)/g. The complementary angles give the same sine, though flight times and heights differ.",
+    "questionIds": [
+      "question-projectile-flight",
+      "question-projectile-height"
+    ]
+  },
+  {
+    "modelId": "friction",
+    "conceptId": "physics-friction",
+    "prompt": "What acceleration occurs just after the applied force increases to 21 N?",
+    "experiment": "Set Applied horizontal force to 20 N, then 21 N. Compare friction and acceleration.",
+    "options": [
+      "0 m/s²",
+      "0.25 m/s²",
+      "2.25 m/s²"
+    ],
+    "answer": 2,
+    "explanation": "At 21 N the block slides, so friction is 12 N. Net force is 9 N, and acceleration is 9/4 = 2.25 m/s².",
+    "questionIds": [
+      "question-static-friction",
+      "question-kinetic-acceleration"
+    ]
+  },
+  {
+    "modelId": "parallel-circuit",
+    "conceptId": "physics-dc-networks",
+    "prompt": "When the second resistor changes from 6 Ω to 3 Ω, what happens to current through the fixed 6 Ω resistor?",
+    "experiment": "Set Second branch resistance to 6 Ω, then 3 Ω. Compare both branch currents.",
+    "options": [
+      "It stays 2 A",
+      "It doubles to 4 A",
+      "It halves to 1 A"
+    ],
+    "answer": 0,
+    "explanation": "An ideal voltage source maintains 12 V across each branch. The fixed branch stays at 12/6 = 2 A; the variable branch current doubles.",
+    "questionIds": [
+      "q-dc-parallel",
+      "q-dc-junction"
+    ]
+  },
+  {
+    "modelId": "dilution",
+    "conceptId": "chem-concentration",
+    "prompt": "If 0.20 mol of solute occupies 0.40 L and is diluted to 0.80 L, what is its final molarity?",
+    "experiment": "Set Final solution volume to 0.4 L and then 0.8 L.",
+    "options": [
+      "0.50 mol/L",
+      "0.25 mol/L",
+      "1.00 mol/L"
+    ],
+    "answer": 1,
+    "explanation": "Molarity is moles divided by final volume. With 0.20 mol conserved, 0.20/0.80 = 0.25 mol/L.",
+    "questionIds": [
+      "question-solution-dilution",
+      "question-solution-molality"
+    ]
+  },
+  {
+    "modelId": "gibbs",
+    "conceptId": "chem-gibbs-energy",
+    "prompt": "At what temperature does the displayed Gibbs energy become zero?",
+    "experiment": "Move Reaction temperature from 200 K to 300 K to 400 K and compare ΔG.",
+    "options": [
+      "200 K",
+      "400 K",
+      "300 K"
+    ],
+    "answer": 2,
+    "explanation": "ΔG = 30 − 0.100T kJ/mol, so zero occurs at T = 300 K under the constant enthalpy and entropy assumptions.",
+    "questionIds": [
+      "question-gibbs-temperature",
+      "question-gibbs-threshold"
+    ]
   }
 ];
 export function experimentsFor(unitId?:string,lessonId?:string){const ids=new Set(modelsFor(unitId,lessonId).map(v=>v.id));return guidedExperiments.filter(x=>ids.has(x.modelId));}
