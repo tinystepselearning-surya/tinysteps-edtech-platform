@@ -4,6 +4,7 @@ import c from './depth-chemistry-19-7b.json' with {type:'json'};
 import b1 from './depth-biology-19-7b-a.json' with {type:'json'};
 import b2 from './depth-biology-19-7b-b.json' with {type:'json'};
 import visual from './depth-diagrams-19-7b.json' with {type:'json'};
+import revision from './unit-revision-19-7b.json' with {type:'json'};
 import {newDepthInventory,validateNewDepth,mockReadinessAudit,allocateOfflineBlueprints} from './mock-readiness.mjs';
 const batches=[p,c,b1,b2,visual],prior=newDepthInventory();
 const all=validateNewDepth([{schemaVersion:1,referenceCycle:2026,questions:prior},...batches]);
@@ -26,6 +27,8 @@ export function validateDiagrams(diagrams,questions){
  }return structuredClone(diagrams)
 }
 const diagrams=validateDiagrams(visual.diagrams,visual.questions);
+require(revision.schemaVersion===1&&revision.referenceCycle===2026&&revision.cards.length===units.size&&new Set(revision.cards.map(c=>c.unitId)).size===units.size&&revision.cards.every(c=>units.has(c.unitId)&&['title','rule','example','trap'].every(k=>typeof c[k]==='string'&&c[k].trim())&&c.status==='draft'&&c.publicationReady===false),'Invalid unit revision catalogue');
+export function unitRevision(unitId){require(units.has(unitId),'Unknown unit');return structuredClone(revision.cards.find(c=>c.unitId===unitId))}
 export function gapInventory(){return structuredClone(added)}
 export function expandedDepthQuestions(subject,unitId,chapterId){
  require(['physics','chemistry','biology'].includes(subject),'Unknown subject');
@@ -40,6 +43,6 @@ export function depthDiagram(id){const d=diagrams.find(x=>x.questionId===id);ret
 export function gapReadinessAudit(sharedRecords){
  const a=mockReadinessAudit(sharedRecords,batches);
  const originalConcepts=new Set(all.map(q=>q.conceptId));
- return {...a,increment:{newQuestions:added.length,diagramQuestions:diagrams.length,optionRationales:added.length*4},unitCoverage:registry.units.map(u=>{const rows=all.filter(q=>q.unitId===u.id),concepts=u.reuse?.conceptIds??registry.chapters.filter(c=>c.unitId===u.id).flatMap(c=>c.concepts.map(k=>k.id));return {unitId:u.id,subject:u.subject,originalDepthQuestions:rows.length,representedConcepts:concepts.filter(k=>originalConcepts.has(k)).length,totalConcepts:concepts.length,missingOriginalDepthConceptIds:concepts.filter(k=>!originalConcepts.has(k))}})}
+ return {...a,increment:{newQuestions:added.length,diagramQuestions:diagrams.length,optionRationales:added.length*4,revisionCards:revision.cards.length},unitCoverage:registry.units.map(u=>{const rows=all.filter(q=>q.unitId===u.id),concepts=u.reuse?.conceptIds??registry.chapters.filter(c=>c.unitId===u.id).flatMap(c=>c.concepts.map(k=>k.id));return {unitId:u.id,subject:u.subject,originalDepthQuestions:rows.length,representedConcepts:concepts.filter(k=>originalConcepts.has(k)).length,totalConcepts:concepts.length,missingOriginalDepthConceptIds:concepts.filter(k=>!originalConcepts.has(k))}})}
 }
 export function allocateGapBlueprints(records,count){return allocateOfflineBlueprints(records,count,batches)}
