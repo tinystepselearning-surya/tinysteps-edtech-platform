@@ -27,6 +27,13 @@ try{
  await slider.press('Home');await page.getByRole('img',{name:'Sine wave with amplitude 0.5',exact:true}).waitFor();
  await slider.press('ArrowRight');await wave.waitFor();
  mkdirSync('release-evidence/academy-public-visuals',{recursive:true});
+ const lab=page.getByRole('region',{name:'What happens if you change one thing?'});
+ await lab.getByRole('heading',{name:'Shape a parabola'}).waitFor();
+ const coefficient=lab.getByRole('slider',{name:/Coefficient a/});await coefficient.focus();await coefficient.press('Home');await lab.getByRole('img',{name:'Graph of y = -2 x squared'}).waitFor();assert.match(await lab.innerText(),/-8\.0/);
+ await lab.getByRole('button',{name:/Physics/}).click();await lab.getByRole('heading',{name:'Launch a projectile'}).waitFor();const angle=lab.getByRole('slider',{name:/Launch angle/});await angle.focus();await angle.press('Home');await lab.getByRole('img',{name:'Projectile trajectory at 15 degrees and 20 metres per second'}).waitFor();
+ await lab.getByRole('button',{name:/Chemistry/}).click();const water=lab.getByRole('slider',{name:/Added pure water/});await water.focus();await water.press('End');assert.match(await lab.innerText(),/0\.333 mol\/L/);await lab.getByRole('button',{name:'Reset models'}).click();assert.match(await lab.innerText(),/0\.500 mol\/L/);
+ await page.screenshot({path:'release-evidence/academy-public-visuals/stem-lab-desktop.png',fullPage:true,animations:'disabled'});
+ await lab.getByRole('button',{name:/Mathematics/}).click();
  await page.screenshot({path:'release-evidence/academy-public-visuals/home-desktop.png',fullPage:true,animations:'disabled'});
  await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Home mobile overflow');
