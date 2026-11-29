@@ -67,9 +67,32 @@ try{
   await tab.goto(origin+'/sri-rama/achievements/');await tab.keyboard.press('Tab');
   const skip=await tab.locator('.skip').evaluate(e=>e===document.activeElement);
   await tab.keyboard.press('Enter');const focus=await tab.locator('#content').evaluate(e=>e===document.activeElement);
-  const table=tab.locator('.table-scroll').first();await table.focus();const tableFocus=await table.evaluate(e=>e===document.activeElement);
-  if(!skip||!focus||!tableFocus)saveFinding('/sri-rama/achievements/',width,'INSTITUTION_KEYBOARD',{skip,focus,tableFocus});
-  result.keyboard.push({width,rootSkip,rootFocus,menuKeyboard,institutionSkip:skip,institutionFocus:focus,tableFocus});
+  // AR13: the detailed score tables are now inside native disclosure widgets.
+  // Exercise the actual keyboard path, rather than focusing hidden descendants.
+  const tableJourneys=[];
+  for(const id of ['section-2','section-4']){
+   const disclosure=tab.locator('#'+id+' details');
+   const summary=disclosure.locator('summary');
+   const table=disclosure.locator('.table-scroll');
+   const initiallyClosed=!(await disclosure.evaluate(e=>e.open))&&!(await table.isVisible());
+   await summary.focus();
+   const summaryFocus=await summary.evaluate(e=>e===document.activeElement);
+   await tab.keyboard.press('Enter');
+   const opened=await disclosure.evaluate(e=>e.open);
+   const visible=await table.isVisible();
+   await tab.keyboard.press('Tab');
+   const tableFocus=await table.evaluate(e=>e===document.activeElement);
+   const labelled=await table.evaluate(e=>e.tabIndex===0&&!!document.getElementById(e.getAttribute('aria-labelledby')));
+   await summary.focus();
+   await tab.keyboard.press('Space');
+   const closed=!(await disclosure.evaluate(e=>e.open))&&!(await table.isVisible());
+   const returnedFocus=await summary.evaluate(e=>e===document.activeElement);
+   tableJourneys.push({id,initiallyClosed,summaryFocus,opened,visible,tableFocus,labelled,closed,returnedFocus});
+  }
+  const tableFocus=tableJourneys.every(t=>t.tableFocus);
+  const disclosuresAccessible=tableJourneys.every(({id,...checks})=>Object.values(checks).every(Boolean));
+  if(!skip||!focus||!disclosuresAccessible)saveFinding('/sri-rama/achievements/',width,'INSTITUTION_KEYBOARD',{skip,focus,tableFocus,tableJourneys});
+  result.keyboard.push({width,rootSkip,rootFocus,menuKeyboard,institutionSkip:skip,institutionFocus:focus,tableFocus,tableJourneys});
   await context.close();write();
  }
  assert.equal(result.rows.length,116);
