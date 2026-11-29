@@ -1,0 +1,20 @@
+# EDX 18.7 — JEE Main academic accuracy and assessment quality audit
+
+Audit-only milestone, 2026-11-29. Pinned baseline: Phase 18.6 b1c808af41de342c3953edf309a2078a39edad95. Integrated CI 46237148750 passed all gates (215 automated tests). Inventory SHA256 1d320aa7c22ced8e2525473f4185b30de851d7420b1f59aff8a37cca82f70f30. [Raw CI inventory artifact](https://github.com/tinystepselearning-surya/tinysteps-edtech-platform/actions/runs/46237148750/artifacts/15300721133). The [machine-readable findings register](evidence/EDX_18_7_JEE_ACADEMIC_AUDIT.json) records measurements, review boundaries and specific remediation IDs.
+
+## Evidence and scope
+All 24 active content files were read from the pinned commit. A catalogue-wide stem/stored-key screen and independent aggregate recount included 459 scored questions (230 single choice, 229 numerical), and all 243 formula entries and 18 original concept cards were inspected. The existing inventory audit evaluates all 180 lessons for required block kinds and linkage. The 63-question worked-solutions test, Phase 18.1 24-question test and Phase 18.3 24-question test have 111 nonoverlapping explicit expected-answer checks; this is a documented lower bound, not an exhaustive inventory of every academic assertion. Fresh independent full solutions and all distractors, all lesson blocks, full lab assumptions and all rendered visuals have not been independently reviewed. Passing CI does not establish academic certification.
+
+Official 2027 syllabus listing reconfirmed; the direct PDF could not be retrieved again in this audit. Retain the earlier documented 2027 crosswalk and nine targeted subtopic evidence rows (18 scored items). No full atomic syllabus reconciliation or faculty approval is claimed.
+
+## Findings and priorities
+- P0 release gates: complete official subtopic mapping and independent item-level scientific review. Do not claim syllabus-complete or exam-calibrated mocks.
+- P1 depth: 119/205 concepts have fewer than three questions, including 46 with one; 95 have no dedicated lesson. 33/54 units have fewer than ten questions, 51 fewer than fifteen. Targets are internal authoring heuristics.
+- P1 worked reasoning: 255/459 solutions shorter than 80 characters; 175/230 MCQs have at least one rationale shorter than 30 characters (534/920 rationales); 143 correct-choice rationales only say Correct with optional punctuation. These are overlapping screening flags, not counts of wrong answers.
+- P1 semantic repetition: question-matter-wave-ratio and q-matter-wave-momentum test the same change in wavelength across subject boundaries. Current near-stem screen only compares within subject; do not interpret zero flags as zero semantic duplicates.
+- P1 stem clarity: metre-bridge assumptions, parallel-axis centre-of-mass reference, and total-internal-reflection selected-angle wording should be explicit.
+- P1 full-paper capacity: 197 exact integer eligible numerical keys, 32 noninteger numerical keys excluded. The quota-only upper bound is three disjoint 75-question forms, constrained by 71 Maths and 72 Physics MCQs; representative syllabus coverage and semantic uniqueness are not guaranteed.
+- P2 formula/recall: strengthen Q versus K rule, nonobtuse line-angle condition, and qualitative bond-dipole approximation. Correct the signed-zero Argand branch-cut case in a future authorised repair. Expand concept cards beyond six chapters.
+
+## Acceptance recommendation
+Technically verified original self-study candidate; needs academic revision before completeness or calibration claims. Preserve all original IDs and scoring contracts; do not fix content in this audit-only branch. Phase 18.7 does not override the existing owner review policy or constitute faculty signoff. For remediation, first verify all items by independent solutions, all choices, assumptions and source mappings; record reviewer, version, evidence, disposition and timestamp. Re-run tests and release checks after authorised changes. No application code, curriculum data, routes, grading or hosting changes; no merge or deployment.
