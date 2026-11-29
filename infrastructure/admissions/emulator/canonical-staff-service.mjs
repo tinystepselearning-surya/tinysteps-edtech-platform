@@ -1141,6 +1141,10 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
     need(typeof l.familyKey==='string'&&typeof l.prospectKey==='string'&&uuid(l.latestEvidenceId));
     const evidence=await get(tx,crmEvidence,l.latestEvidenceId);
     need(evidence?.evidenceId===l.latestEvidenceId&&crmScope(evidence,a,input)&&evidence.leadId===l.leadId&&evidence.familyKey===l.familyKey&&evidence.prospectKey===l.prospectKey&&evidence.consentVerified===false&&evidence.contactVerified===false&&evidence.marketingAuthorized===false);
+    if(l.latestReopeningId!==undefined){
+     need(uuid(l.latestReopeningId));const reopening=await get(tx,crmReopen,l.latestReopeningId);
+     need(reopening?.evidenceId===l.latestReopeningId&&crmScope(reopening,a,input)&&reopening.leadId===l.leadId&&uuid(reopening.previousEvidenceId)&&reopening.previousEvidenceId!==l.latestEvidenceId&&evidence.recordedAt.toMillis()>=reopening.recordedAt.toMillis());
+    }
    }
    const state=input.decision==='close-review'?'review-closed':'review-ready',result={leadId:l.leadId,decisionId,state,revision:l.revision+1,productionAuthorized:false};
    tx.create(ref(crmDecisions,decisionId),{decisionId,leadId:l.leadId,tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey,decision:input.decision,sourceRevision:l.revision,resultRevision:result.revision,actorPersonId:a.personId,recordedAt:new Date(),actualQualification:false});
@@ -1243,13 +1247,13 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const {a,g,scopeKey}=await crmContext(tx,t,input,'acquisition');need(g.revision===input.expectedGrantRevision);
    const l=await crmLead(tx,a,input,input.leadId),key=crmKey(a,scopeKey,'reopen',input.requestId),f=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.leadId,input.expectedRevision,input.interestTrack,input.reason])),prior=await get(tx,crmReceipts,key);
    if(prior){need(crmReceipt(prior,a,scopeKey,f)&&prior.result?.leadId===l.leadId);return prior.result;}
-   need(typeof l.familyKey==='string'&&typeof l.prospectKey==='string'&&l.revision===input.expectedRevision&&['review-ready','review-closed'].includes(l.state)&&uuid(l.decisionId)&&(input.reason==='repeat-enquiry'?input.interestTrack===l.interestTrack:input.interestTrack!==l.interestTrack));
+   need(typeof l.familyKey==='string'&&typeof l.prospectKey==='string'&&uuid(l.latestEvidenceId)&&l.revision===input.expectedRevision&&['review-ready','review-closed'].includes(l.state)&&uuid(l.decisionId)&&(input.reason==='repeat-enquiry'?input.interestTrack===l.interestTrack:input.interestTrack!==l.interestTrack));
    const d=await get(tx,crmDecisions,l.decisionId);
    need(d?.decisionId===l.decisionId&&crmScope(d,a,input)&&d.leadId===l.leadId&&d.resultRevision===l.revision&&d.actualQualification===false);
    need(!await get(tx,crmCaseKeys,hash(JSON.stringify([scopeKey,l.leadId]))));
    need((await tx.get(db.collection(crmCases).where('leadId','==',l.leadId).limit(1))).empty);
    const result={leadId:l.leadId,state:'received',revision:l.revision+1,productionAuthorized:false};
-   tx.create(ref(crmReopen,evidenceId),{evidenceId,tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey,leadId:l.leadId,previousDecisionId:l.decisionId,previousInterest:l.interestTrack,interestTrack:input.interestTrack,reason:input.reason,sourceRevision:l.revision,resultRevision:result.revision,actorPersonId:a.personId,recordedAt:new Date()});
+   tx.create(ref(crmReopen,evidenceId),{evidenceId,tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey,leadId:l.leadId,previousDecisionId:l.decisionId,previousEvidenceId:l.latestEvidenceId,previousInterest:l.interestTrack,interestTrack:input.interestTrack,reason:input.reason,sourceRevision:l.revision,resultRevision:result.revision,actorPersonId:a.personId,recordedAt:new Date()});
    tx.update(ref(crmLeads,l.leadId),{state:'received',revision:result.revision,interestTrack:input.interestTrack,decisionId:null,latestReopeningId:evidenceId});
    tx.create(ref(crmReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint:f,result});audit(tx,a,l.leadId,'crm-review-lead-reopened',auditId);return result;
   });
