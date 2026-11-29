@@ -185,7 +185,10 @@ test('canonical staff demo adapter: separate authority, scope, revisions, atomic
   assert.equal(login.status,200);const staffToken=(await login.json()).idToken;
   await assert.rejects(()=>svc.detail(staffToken,{personId:b.personId}),/unavailable/);
   assert.equal((await db.collection('roleAssignments').where('personId','==',activationPerson).get()).size,0);
-  await assert.rejects(()=>activationSvc.revokeCanonicalAccess(a.token,{personId:activationPerson,expectedRevision:active.revision}),/synthetic disable interruption/);
+  const renamedActive=await svc.rename(a.token,{version:1,requestId:randomUUID(),personId:activationPerson,expectedRevision:active.revision,displayName:'Sample Staff Activated'});
+  assert.equal((await activationSvc.providerLifecycleStatus(a.token,{personId:activationPerson})).revision,renamedActive.revision);
+  await assert.rejects(()=>activationSvc.revokeCanonicalAccess(a.token,{personId:activationPerson,expectedRevision:active.revision}),/unavailable/);
+  await assert.rejects(()=>activationSvc.revokeCanonicalAccess(a.token,{personId:activationPerson,expectedRevision:renamedActive.revision}),/synthetic disable interruption/);
   const revokePending=await activationSvc.providerLifecycleStatus(a.token,{personId:activationPerson});assert.equal(revokePending.state,'revoke-pending');
   await assert.rejects(()=>svc.detail(a.token,{personId:activationPerson}),/unavailable/);
   const revoked=await activationSvc.recoverRevocation(a.token,{personId:activationPerson,expectedRevision:revokePending.revision,operationId:revokePending.operationId});
