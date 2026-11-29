@@ -420,7 +420,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find |−5+12i|.",
-      "solution": "Square components: 25+144=169, square root 13.",
+      "solution": "For z=a+bi the modulus is the distance from the origin, √(a²+b²). With a=−5 and b=12, the squared distance is 25+144=169. Taking the nonnegative square root gives |z|=13.",
       "answer": {
         "type": "numeric",
         "value": "13"
@@ -441,7 +441,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For z=−1−i, choose principal argument in (−π,π].",
-      "solution": "Quadrant III gives angle 5π/4 modulo 2π; principal value −3π/4.",
+      "solution": "The point (−1,−1) lies in the third quadrant with reference angle π/4. Its positive angle from the real axis is 5π/4, outside the specified principal interval. Subtract 2π to obtain the equivalent principal argument −3π/4.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -484,7 +484,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find the real part of (3−4i)(2+5i).",
-      "solution": "Expansion gives 6+15i−8i−20i²=26+7i; real part 26.",
+      "solution": "Expand using distributivity: (3−4i)(2+5i)=6+15i−8i−20i². Since i²=−1, the last term becomes +20. Combining gives 26+7i, whose real part is 26.",
       "answer": {
         "type": "numeric",
         "value": "26"
@@ -505,7 +505,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find the imaginary coefficient of (7+i)/(2−i).",
-      "solution": "Multiply by 2+i: (13+9i)/5, so 9/5=1.8.",
+      "solution": "Multiply numerator and denominator by the conjugate 2+i. The denominator becomes 2²+1²=5, while (7+i)(2+i)=14+9i+i²=13+9i. Therefore the quotient is 13/5+(9/5)i, and its imaginary coefficient is 1.8.",
       "answer": {
         "type": "numeric",
         "value": "1.8"
@@ -526,7 +526,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "What is the centre of |z−3+2i|=4?",
-      "solution": "Rewrite as |z−(3−2i)|=4. Centre (3,−2).",
+      "solution": "Rewrite the expression as |z−(3−2i)|=4. The modulus represents the distance from the fixed complex number 3−2i to z. All points at distance 4 form a circle of radius 4 centred at (3,−2), not at (−3,2).",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -569,7 +569,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "If α and β are roots of x²−5x+3=0, find α³+β³.",
-      "solution": "Sum 5, product 3; α³+β³=(α+β)³−3αβ(α+β)=125−45=80.",
+      "solution": "Vieta's relations give α+β=5 and αβ=3. Expand (α+β)³ and rearrange to get α³+β³=(α+β)³−3αβ(α+β). Substitute to obtain 125−3×3×5=80 without finding either root explicitly.",
       "answer": {
         "type": "numeric",
         "value": "80"
@@ -590,7 +590,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For x²−kx+16=0, when are both roots real, distinct and positive?",
-      "solution": "D=k²−64 must be positive, sum positive k and product positive 16. Thus k greater than 8.",
+      "solution": "Distinct real roots require discriminant k²−64 to be strictly positive. Their product is 16, so real roots have the same sign; their sum k must be positive to make both positive. Together these conditions require k greater than 8. At k=8 the roots coincide.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-d",
@@ -633,7 +633,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A monic real quadratic has root 2+3i. Find its constant term.",
-      "solution": "Other root 2−3i; product 4+9=13.",
+      "solution": "Nonreal roots of a polynomial with real coefficients occur in conjugate pairs, so the second root is 2−3i. For a monic quadratic the constant term is the product of its roots: (2+3i)(2−3i)=4+9=13.",
       "answer": {
         "type": "numeric",
         "value": "13"
@@ -655,7 +655,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A particle moves 18 m east then 11 m west. Find total distance in metres.",
-      "solution": "Distance 18+11=29 m; displacement is 7 m east.",
+      "solution": "Distance is total path length, so both movements contribute positively: 18 m+11 m=29 m. Displacement instead is the signed change in position, equal to 7 m east. The question asks for distance, not displacement.",
       "answer": {
         "type": "numeric",
         "value": "29"
@@ -676,7 +676,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Position x=2t³−3t²+4 in metres. Find velocity in m/s at t=2 s.",
-      "solution": "v=6t²−6t; at 2, 24−12=12.",
+      "solution": "Instantaneous velocity is the derivative of position with respect to time. Differentiating x=2t³−3t²+4 gives v=6t²−6t. At t=2 s, v=6(4)−6(2)=24−12=12 m/s. The constant position term contributes no velocity.",
       "answer": {
         "type": "numeric",
         "value": "12"
@@ -697,7 +697,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Starting from rest, a particle accelerates at 3 m/s² for 4 s, then brakes at 6 m/s² until rest. Find total distance in m.",
-      "solution": "First distance 0.5×3×16=24. Final speed 12. Braking distance 12²/(2×6)=12. Total 36.",
+      "solution": "During the first 4 s, distance is ut+at²/2=0+3×16/2=24 m and final speed is 3×4=12 m/s. During braking, use v²=u²+2as with v=0 and a=−6 m/s²: braking distance is 144/12=12 m. Add the two distances to obtain 36 m.",
       "answer": {
         "type": "numeric",
         "value": "36"
@@ -719,7 +719,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Initial velocity +8 m/s, acceleration −4 m/s². Find distance over 5 s in m.",
-      "solution": "Turns at 2 s; travels 8 m forward, then 0.5×4×3²=18 m backward. Total 26.",
+      "solution": "Velocity becomes zero after 8/4=2 s, so the particle reverses direction. Forward distance in 2 s is 8×2−4×4/2=8 m. It then accelerates from rest in the opposite direction for 3 s, covering 4×9/2=18 m. Total distance is 8+18=26 m, not the magnitude of net displacement.",
       "answer": {
         "type": "numeric",
         "value": "26"
@@ -740,7 +740,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Initial horizontal and vertical components are 9 and 15 m/s. With g=10 m/s² and equal launch/landing levels, find range in m.",
-      "solution": "Flight time=2×15/10=3 s. Range=9×3=27.",
+      "solution": "For ideal projectile motion returning to its launch height, the vertical equation is 0=uᵧt−gt²/2. The nonzero root is t=2uᵧ/g=30/10=3 s. Horizontal velocity remains 9 m/s, so the range is 9×3=27 m.",
       "answer": {
         "type": "numeric",
         "value": "27"
@@ -761,7 +761,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A body launches horizontally at 6 m/s from a height of 20 m, with g=10 m/s². Find horizontal distance at impact in m.",
-      "solution": "20=5t², t=2 s; range=12 m.",
+      "solution": "The initial vertical velocity is zero, so the falling height satisfies h=gt²/2. Substituting 20=5t² gives the positive time t=2 s. The horizontal speed stays 6 m/s in the ideal no-drag model; horizontal distance is 6×2=12 m.",
       "answer": {
         "type": "numeric",
         "value": "12"
@@ -782,7 +782,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A moves east at 8 m/s and B north at 15 m/s. Find relative speed in m/s.",
-      "solution": "Relative vector (8,−15). Magnitude √(64+225)=17.",
+      "solution": "Taking east and north as positive perpendicular axes, the relative velocity of A with respect to B is vA−vB=(8,−15) m/s. Its magnitude is √(8²+15²)=√289=17 m/s. Subtract vectors before taking their magnitude.",
       "answer": {
         "type": "numeric",
         "value": "17"
@@ -803,7 +803,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A particle moves with constant nonzero speed on a circle. What is true?",
-      "solution": "Velocity direction changes and acceleration points inward.",
+      "solution": "Although speed is constant, the velocity vector changes direction continuously. For uniform circular motion the acceleration has magnitude v²/r and points toward the centre of the circle. Tangential acceleration is zero, but the centripetal acceleration is nonzero.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -846,7 +846,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Using Eₙ=−13.6Z²/n² eV, find energy in eV of He⁺ at n=1.",
-      "solution": "Z=2, n=1, E=−13.6×4=−54.4.",
+      "solution": "He⁺ is hydrogen-like with one electron and nuclear charge Z=2. Substitute Z=2 and n=1 into the stated energy formula Eₙ=−13.6Z²/n² eV to get −13.6×4=−54.4 eV. The negative sign indicates a bound state relative to the ionization limit.",
       "answer": {
         "type": "numeric",
         "value": "-54.4"
@@ -867,7 +867,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find the hydrogen ionization energy from n=2 in eV, using ground energy −13.6 eV.",
-      "solution": "E₂=−13.6/4=−3.4; energy to reach zero is 3.4.",
+      "solution": "For hydrogen the n=2 energy is E₂=−13.6/2²=−3.4 eV. Ionization takes the electron from this bound level to the zero-energy continuum. The required energy is 0−(−3.4)=+3.4 eV.",
       "answer": {
         "type": "numeric",
         "value": "3.4"
@@ -888,7 +888,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which hydrogen transition emits the highest energy photon?",
-      "solution": "Emission requires decreasing n; 4→1 has greater energy gap than 3→2 or 2→1.",
+      "solution": "Emission requires a transition to lower energy, so 1→4 is absorption. Hydrogen photon energies for the remaining choices are 13.6(1/2²−1/3²), 13.6(1−1/4²) and 13.6(1−1/2²) eV. The second expression is largest, so 4→1 emits the highest-energy photon.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -931,7 +931,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A particle's momentum magnitude triples. What happens to its de Broglie wavelength?",
-      "solution": "λ=h/p. Tripling p divides λ by three.",
+      "solution": "The de Broglie wavelength is λ=h/p, where p is the momentum magnitude and h is constant. Replacing p with 3p gives λ′=h/(3p)=λ/3. Wavelength is inversely proportional to momentum, rather than proportional to its square.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -974,7 +974,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "How many spatial orbitals belong to the n=4 shell?",
-      "solution": "Sum 1+3+5+7=16, or n².",
+      "solution": "For n=4, the allowed subshell angular momentum quantum numbers are l=0,1,2,3. Each has 2l+1 spatial orbitals, giving 1+3+5+7=16. Equivalently the shell contains n²=16 spatial orbitals, with room for 32 electrons.",
       "answer": {
         "type": "numeric",
         "value": "16"
@@ -995,7 +995,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which tuple (n,l,mₗ,mₛ) is permitted?",
-      "solution": "For n=3, l=2 allowed; mₗ=−2 is in −2 to 2; spin +1/2.",
+      "solution": "The rules are n a positive integer, l from 0 through n−1, mₗ from −l through +l, and mₛ=±1/2. For (3,2,−2,+1/2), every rule is satisfied. The other options violate the l, mₗ or spin restriction.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-d",
@@ -1038,7 +1038,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "How many unpaired electrons does an isolated ground-state nitrogen atom have? Z=7.",
-      "solution": "1s²2s²2p³; three singly occupied p orbitals.",
+      "solution": "Nitrogen has seven electrons, with ground-state configuration 1s²2s²2p³. The 1s and 2s electrons are paired. By Hund's rule, the three 2p electrons occupy separate degenerate p orbitals before pairing, leaving three unpaired electrons.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -1059,7 +1059,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "How many unpaired electrons are in isolated ground-state Cr³⁺ under the degenerate d-orbital model? Z=24.",
-      "solution": "Cr is [Ar]3d⁵4s¹. Remove 4s then two d electrons: [Ar]3d³. Three unpaired.",
+      "solution": "Neutral Cr has ground-state configuration [Ar]3d⁵4s¹. On forming Cr³⁺, remove the 4s electron first and then two 3d electrons, giving [Ar]3d³. Under the specified degenerate-orbital model, Hund's rule puts the three d electrons into separate orbitals, so three are unpaired.",
       "answer": {
         "type": "numeric",
         "value": "3"
