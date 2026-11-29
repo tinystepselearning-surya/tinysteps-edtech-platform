@@ -558,5 +558,52 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {events,nextCursor:rows.size>10?rows.docs[9].id:null,productionAuthorized:false};
   },{readOnly:true});
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit});
+ // P06A: separately authorized institution/campus review. No partner delegation or public route.
+ const institutionGrants='reviewInstitutionAdministrationGrants',institutionReceipts='reviewInstitutionCommandReceipts',campusNames='reviewInstitutionCampusNames';
+ async function institutionContext(tx,t,organisationId){
+  need(uuid(organisationId));
+  const a=await actor(tx,t),key=hash(JSON.stringify([a.personId,a.tenantId,organisationId]));
+  const grant=await get(tx,institutionGrants,key),org=await get(tx,'organisations',organisationId);
+  need(grant?.kind==='institution-review-pilot'&&grant.permission==='campus-master-review'&&grant.status==='active'&&grant.actorPersonId===a.personId&&grant.staffGrantRevision===a.revision&&grant.tenantId===a.tenantId&&grant.organisationId===organisationId&&revision(grant.revision));
+  need(org?.organisationId===organisationId&&org.tenantId===a.tenantId&&org.type==='school'&&org.status==='active'&&typeof org.name==='string');
+  return {a,grant,org};
+ }
+ async function institutionOverview(token,input){
+  const t=await tokenClaims(token);need(exact(input,['organisationId','limit','after'])&&uuid(input.organisationId)&&Number.isInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a,grant,org}=await institutionContext(tx,t,input.organisationId);
+   let q=db.collection('campuses').where('organisationId','==',org.organisationId).orderBy('__name__');
+   if(input.after){const previous=await get(tx,'campuses',input.after);need(previous?.campusId===input.after&&previous.tenantId===a.tenantId&&previous.organisationId===org.organisationId);q=q.startAfter(ref('campuses',input.after));}
+   const rows=await tx.get(q.limit(input.limit+1));
+   const campuses=rows.docs.slice(0,input.limit).map(row=>{const v=row.data();need(v.campusId===row.id&&v.tenantId===a.tenantId&&v.organisationId===org.organisationId&&typeof v.name==='string'&&v.timeZone==='Asia/Kolkata'&&['active','inactive'].includes(v.status));return {campusId:v.campusId,name:v.name,timeZone:v.timeZone,status:v.status};});
+   return {organisationId:org.organisationId,name:org.name,grantRevision:grant.revision,campuses,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,partnershipDelegation:false,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function createReviewCampus(token,input){
+  const t=await tokenClaims(token);
+  need(exact(input,['version','requestId','organisationId','expectedGrantRevision','name'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&revision(input.expectedGrantRevision)&&typeof input.name==='string'&&/^Sample Campus [A-Za-z][A-Za-z0-9 -]{0,39}$/.test(input.name)&&input.name===input.name.trim());
+  const campusId=randomUUID(),auditId=randomUUID(),normalized=input.name.toLowerCase().replace(/ +/g,' ');
+  return db.runTransaction(async tx=>{
+   const {a,grant,org}=await institutionContext(tx,t,input.organisationId);
+   need(grant.revision===input.expectedGrantRevision);
+   const key=hash(JSON.stringify([a.personId,a.tenantId,org.organisationId,input.requestId])),fingerprint=hash(JSON.stringify([input.version,input.organisationId,input.expectedGrantRevision,input.name]));
+   const prior=await get(tx,institutionReceipts,key);
+   if(prior){
+    need(prior.fingerprint===fingerprint&&prior.actorPersonId===a.personId&&prior.tenantId===a.tenantId&&prior.organisationId===org.organisationId&&uuid(prior.campusId));
+    const existing=await get(tx,'campuses',prior.campusId);
+    need(existing?.campusId===prior.campusId&&existing.tenantId===a.tenantId&&existing.organisationId===org.organisationId&&existing.name===input.name&&existing.status==='inactive');
+    return {campusId:prior.campusId,status:'inactive',productionAuthorized:false};
+   }
+   const nameKey=hash(JSON.stringify([a.tenantId,org.organisationId,normalized]));
+   need(!await get(tx,campusNames,nameKey));
+   // This reservation protects candidate writes only. No claim of uniqueness over imported legacy data.
+   const exactNames=await tx.get(db.collection('campuses').where('organisationId','==',org.organisationId).where('name','==',input.name).limit(1));need(exactNames.empty);
+   tx.create(ref('campuses',campusId),{campusId,tenantId:a.tenantId,organisationId:org.organisationId,name:input.name,timeZone:'Asia/Kolkata',status:'inactive'});
+   tx.create(ref(campusNames,nameKey),{tenantId:a.tenantId,organisationId:org.organisationId,campusId});
+   tx.create(ref(institutionReceipts,key),{fingerprint,actorPersonId:a.personId,tenantId:a.tenantId,organisationId:org.organisationId,campusId});
+   audit(tx,a,campusId,'institution-review-campus-created',auditId);
+   return {campusId,status:'inactive',productionAuthorized:false};
+  });
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus});
 }
