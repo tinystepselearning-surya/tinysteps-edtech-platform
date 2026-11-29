@@ -2055,7 +2055,7 @@
       "provenance": "original-draft",
       "review": "pending",
       "format": "numeric",
-      "stem": "A small solid sphere of radius r falls at terminal speed v in a viscous liquid in the Stokes regime. Eight identical spheres are melted and formed into one spherical drop of the same density, which also moves within the Stokes regime. Find the ratio of the new terminal speed to v. Neglect wall effects.",
+      "stem": "A small solid sphere of radius r falls at terminal speed v in a viscous liquid in the Stokes regime. Eight identical spheres are melted, combined and solidified into one rigid sphere of the same density, which also moves within the Stokes regime. Find the ratio of the new terminal speed to v. Neglect wall effects.",
       "correct": "4",
       "solution": "At terminal motion, net weight 4πr³(ρs−ρl)g/3 equals Stokes drag 6πηrv. Hence v=2r²(ρs−ρl)g/(9η). Conserving volume gives new radius 2r; terminal speed scales as r², giving ratio 4.",
       "difficulty": "advanced-candidate"
