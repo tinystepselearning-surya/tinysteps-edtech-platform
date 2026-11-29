@@ -11,7 +11,7 @@ const currentStart=x=>{const ms=x instanceof Date?x.getTime():typeof x?.toMillis
 // The three review-only extensions are deliberately NOT allocated canonical record families.
 export const reviewCollections=Object.freeze({grant:'reviewCanonicalStaffGrants',link:'reviewCanonicalStaffLinks',receipt:'reviewCanonicalStaffReceipts',provisioning:'reviewCanonicalProvisioning',emailReservation:'reviewCanonicalEmailReservations',lifecycle:'reviewCanonicalLifecycle'});
 export const reviewGrantKey=uid=>hash(uid);
-export function createCanonicalStaffService({auth,db,afterProviderCreated=async()=>{},deliverInvitation=null}){
+export function createCanonicalStaffService({auth,db,afterProviderCreated=async()=>{},deliverInvitation=null,enableActivationReview=false,afterProviderEnabled=async()=>{},afterProviderDisabled=async()=>{}}){
  function guard(){assertEmulatorEnvironment();need(auth.app.options.projectId===projectId&&db.projectId===projectId);}
  guard();
  const ref=(collection,id)=>db.collection(collection).doc(id);
@@ -272,5 +272,141 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return safeLifecycle({...rest,state,revision:next});
   });
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle});
+ // P05.10: opt-in emulator activation. No real recipient proof or role authority.
+ // Only one enable attempt per target. Recovery observes, never retries enable.
+ async function activationContext(tx,t,personId){
+  need(enableActivationReview===true&&uuid(personId));
+  const a=await actor(tx,t),v=await get(tx,reviewCollections.lifecycle,personId);
+  need(v&&v.personId===personId&&sameScope(v,a)&&revision(v.revision));
+  return {a,v};
+ }
+ async function startActivation(token,input){
+  const t=await tokenClaims(token);
+  need(enableActivationReview===true&&exact(input,['personId','expectedRevision'])&&uuid(input.personId)&&revision(input.expectedRevision));
+  const check=async tx=>{
+   const {a,v}=await activationContext(tx,t,input.personId),x=await disabledTarget(tx,a,input.personId);
+   need(v.state==='activation-held'&&v.revision===x.l.revision&&v.revision===input.expectedRevision&&v.issuer===a.personId&&v.issuerRevision===a.revision);
+   return {a,v,x};
+  };
+  const {x}=await db.runTransaction(check,{readOnly:true});
+  // Verification and password setup must already be established by the isolated test fixture.
+  const u=await auth.getUser(x.i.providerSubject);
+  need(u.uid===x.i.providerSubject&&u.disabled===true&&u.emailVerified===true&&typeof u.email==='string'&&hash(u.email)===x.v.emailKey);
+  const operationId=randomUUID(),auditId=randomUUID();
+  const reserved=await db.runTransaction(async tx=>{
+   const {a,v,x}=await check(tx);
+   need(x.i.providerSubject===u.uid&&x.v.emailKey===hash(u.email));
+   const next=v.revision+1;
+   tx.update(ref(reviewCollections.lifecycle,input.personId),{state:'enable-pending',revision:next,operationId,activationActor:a.personId,activationGrantRevision:a.revision});
+   tx.update(ref(reviewCollections.link,input.personId),{revision:next});
+   audit(tx,a,input.personId,'staff-review-enable-reserved',auditId);
+   return {personId:input.personId,expectedRevision:next,operationId};
+  });
+  // No other entry point may attempt enable; an uncertain enable is never automatically replayed.
+  need((await tokenClaims(token)).uid===t.uid);
+  await db.runTransaction(async tx=>{
+   const {a,v}=await activationContext(tx,t,input.personId),x=await disabledTarget(tx,a,input.personId);
+   need(v.state==='enable-pending'&&v.operationId===operationId&&v.revision===reserved.expectedRevision&&v.revision===x.l.revision&&v.activationActor===a.personId&&v.activationGrantRevision===a.revision&&x.i.providerSubject===u.uid);
+  },{readOnly:true});
+  const current=await auth.getUser(u.uid);
+  need(current.disabled===true&&current.emailVerified===true&&current.email===u.email);
+  await auth.updateUser(u.uid,{disabled:false});
+  await afterProviderEnabled();
+  return recoverActivation(token,reserved);
+ }
+ async function recoverActivation(token,input){
+  const t=await tokenClaims(token);
+  need(enableActivationReview===true&&exact(input,['personId','expectedRevision','operationId'])&&uuid(input.personId)&&revision(input.expectedRevision)&&uuid(input.operationId));
+  const check=async tx=>{
+   const {a,v}=await activationContext(tx,t,input.personId),x=await disabledTarget(tx,a,input.personId);
+   need(v.state==='enable-pending'&&v.operationId===input.operationId&&v.revision===input.expectedRevision&&v.revision===x.l.revision&&v.activationActor===a.personId&&v.activationGrantRevision===a.revision);
+   return {a,v,x};
+  };
+  const {x}=await db.runTransaction(check,{readOnly:true});
+  const u=await auth.getUser(x.i.providerSubject);
+  need(u.uid===x.i.providerSubject&&u.disabled===false&&u.emailVerified===true&&typeof u.email==='string'&&hash(u.email)===x.v.emailKey);
+  need((await tokenClaims(token)).uid===t.uid);
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,v,x}=await check(tx);need(x.i.providerSubject===u.uid&&x.v.emailKey===hash(u.email));
+   const next=v.revision+1,at=new Date(),meta={updatedAt:at,updatedBy:a.personId};
+   tx.update(ref('authIdentities',x.l.authIdentityId),{status:'active',...meta});
+   tx.update(ref('organisationMemberships',x.l.organisationMembershipId),{status:'active',effectiveStartAt:at,...meta});
+   tx.update(ref('tenantMemberships',x.l.tenantMembershipId),{status:'active',effectiveStartAt:at});
+   tx.update(ref(reviewCollections.link,input.personId),{revision:next});
+   tx.update(ref(reviewCollections.lifecycle,input.personId),{state:'active-no-role',revision:next});
+   audit(tx,a,input.personId,'staff-review-activation-completed',auditId);
+   return {personId:input.personId,state:'active-no-role',revision:next,loginEnabled:true,businessAccess:false,productionAuthorized:false};
+  });
+ }
+ // Dedicated status for opt-in provider operations, not a recipient access grant.
+ async function providerLifecycleStatus(token,input){
+  const t=await tokenClaims(token);need(exact(input,['personId'])&&uuid(input.personId));
+  return db.runTransaction(async tx=>{
+   const {a,v}=await activationContext(tx,t,input.personId);
+   need(['enable-pending','active-no-role','revoke-pending','revoked'].includes(v.state));
+   const l=await get(tx,reviewCollections.link,input.personId);
+   need(l?.personId===input.personId&&sameScope(l,a)&&l.revision===v.revision);
+   return {personId:input.personId,state:v.state,revision:v.revision,operationId:v.operationId,businessAccess:false,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function revokeCanonicalAccess(token,input){
+  const t=await tokenClaims(token);need(enableActivationReview===true&&exact(input,['personId','expectedRevision'])&&uuid(input.personId)&&revision(input.expectedRevision));
+  const operationId=randomUUID(),auditId=randomUUID();
+  const pending=await db.runTransaction(async tx=>{
+   const {a,v}=await activationContext(tx,t,input.personId),x=await target(tx,a,input.personId);
+   need(v.state==='active-no-role'&&v.revision===x.link.revision&&v.revision===input.expectedRevision);
+   const roles=await tx.get(db.collection('roleAssignments').where('personId','==',input.personId).limit(1));need(roles.empty);
+   const i=await get(tx,'authIdentities',x.link.authIdentityId);
+   need(i?.status==='active'&&i.providerSubject.startsWith('staff-'));
+   const next=v.revision+1,at=new Date(),meta={updatedAt:at,updatedBy:a.personId};
+   // Deny canonical access BEFORE provider calls; no restore path in this experiment.
+   tx.update(ref('people',input.personId),{status:'suspended',...meta});
+   tx.update(ref('authIdentities',x.link.authIdentityId),{status:'disabled',...meta});
+   tx.update(ref('organisationMemberships',x.link.organisationMembershipId),{status:'inactive',effectiveEndAt:at,...meta});
+   tx.update(ref('tenantMemberships',x.link.tenantMembershipId),{status:'inactive',effectiveEndAt:at});
+   tx.update(ref(reviewCollections.link,input.personId),{revision:next});
+   tx.update(ref(reviewCollections.lifecycle,input.personId),{state:'revoke-pending',revision:next,operationId,revokeProviderSubject:i.providerSubject});
+   audit(tx,a,input.personId,'staff-review-access-denied',auditId);
+   return {personId:input.personId,expectedRevision:next,operationId};
+  });
+  return recoverRevocation(token,pending);
+ }
+ async function recoverRevocation(token,input){
+  const t=await tokenClaims(token);
+  need(enableActivationReview===true&&exact(input,['personId','expectedRevision','operationId'])&&uuid(input.personId)&&revision(input.expectedRevision)&&uuid(input.operationId));
+  const check=async tx=>{
+   const {a,v}=await activationContext(tx,t,input.personId);
+   need(v.state==='revoke-pending'&&v.revision===input.expectedRevision&&v.operationId===input.operationId);
+   const l=await get(tx,reviewCollections.link,input.personId);
+   need(l?.personId===input.personId&&sameScope(l,a)&&l.revision===v.revision);
+   const [p,i,m,tm]=await Promise.all([get(tx,'people',input.personId),get(tx,'authIdentities',l.authIdentityId),get(tx,'organisationMemberships',l.organisationMembershipId),get(tx,'tenantMemberships',l.tenantMembershipId)]);
+   need(p?.personId===input.personId&&p.status==='suspended'&&i?.authIdentityId===l.authIdentityId&&i.personId===input.personId&&i.status==='disabled'&&i.provider==='firebase'&&i.providerSubject===v.revokeProviderSubject&&i.providerSubject.startsWith('staff-')&&m?.organisationMembershipId===l.organisationMembershipId&&m.personId===input.personId&&m.organisationId===a.organisationId&&m.status==='inactive'&&tm?.tenantMembershipId===l.tenantMembershipId&&tm.personId===input.personId&&tm.tenantId===a.tenantId&&tm.status==='inactive');
+   const aliases=await tx.get(db.collection('authIdentities').where('providerSubject','==',i.providerSubject).limit(2));need(aliases.size===1&&aliases.docs[0].id===l.authIdentityId);
+   need(!await get(tx,reviewCollections.grant,reviewGrantKey(i.providerSubject)));
+   for(const collection of ['admissionsAdministrationGrants','roleAssignments'])need((await tx.get(db.collection(collection).where('personId','==',input.personId).limit(1))).empty);
+   const intents=await tx.get(db.collection(reviewCollections.provisioning).where('personId','==',input.personId).limit(2));
+   need(intents.size===1);const provision=intents.docs[0].data();need(provision.state==='completed'&&sameScope(provision,a)&&provision.providerSubject===i.providerSubject);
+   return {a,v,l,i,provision};
+  };
+  const x=await db.runTransaction(check,{readOnly:true});
+  const u=await auth.getUser(x.i.providerSubject);
+  need(u.uid===x.i.providerSubject&&typeof u.email==='string'&&hash(u.email)===x.provision.emailKey);
+  // Repeating a disable/revoke is monotonic because restoration is not implemented.
+  if(!u.disabled)await auth.updateUser(u.uid,{disabled:true});
+  await auth.revokeRefreshTokens(u.uid);
+  await afterProviderDisabled();
+  const observed=await auth.getUser(u.uid);need(observed.disabled===true&&observed.email===u.email);
+  need((await tokenClaims(token)).uid===t.uid);
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,v,l,i}=await check(tx);need(i.providerSubject===observed.uid);
+   const next=v.revision+1;
+   tx.update(ref(reviewCollections.link,input.personId),{revision:next});
+   tx.update(ref(reviewCollections.lifecycle,input.personId),{state:'revoked',revision:next,revokeProviderSubject:null});
+   audit(tx,a,input.personId,'staff-review-provider-revoked',auditId);
+   return {personId:input.personId,state:'revoked',revision:next,loginEnabled:false,businessAccess:false,productionAuthorized:false};
+  });
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation});
 }
