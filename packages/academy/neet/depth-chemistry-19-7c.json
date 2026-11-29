@@ -503,8 +503,8 @@
       "stem": "An element has ground-state configuration [Ne]3s²3p¹. Which group and period does it occupy?",
       "choices": [
         {
-          "text": "Group 3, period 13",
-          "rationale": "Periods do not extend to 13."
+          "text": "Group 3, period 3",
+          "rationale": "The three valence electrons are in a main-group ns²np¹ configuration, which belongs to group 13 rather than group 3."
         },
         {
           "text": "Group 13, period 3",
@@ -1138,19 +1138,19 @@
       "subject": "chemistry",
       "unitId": "neet26-chemistry-20",
       "conceptId": "chem-practical-salts",
-      "stem": "In qualitative analysis, what is the characteristic colour of the precipitate AgCl?",
+      "stem": "In qualitative analysis, what is the characteristic colour of freshly precipitated AgCl before significant light exposure?",
       "choices": [
         {
-          "text": "Bright blue",
-          "rationale": "This is not characteristic AgCl colour."
+          "text": "Pale yellow",
+          "rationale": "Silver bromide is typically cream to pale yellow, unlike freshly precipitated AgCl."
         },
         {
-          "text": "Black in freshly formed ordinary test conditions",
-          "rationale": "Fresh AgCl is white, although light can darken it."
+          "text": "Yellow",
+          "rationale": "Silver iodide is characteristically yellow; fresh silver chloride is white."
         },
         {
-          "text": "Deep red",
-          "rationale": "This is not the ordinary observation."
+          "text": "Black",
+          "rationale": "Fresh AgCl is white; prolonged light exposure can darken it."
         },
         {
           "text": "White",
