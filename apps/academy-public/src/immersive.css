@@ -1,0 +1,35 @@
+/* Phase 17.3: public study controls; no changes to assessment engine or print. */
+@media screen {
+.academy-public .study-mode-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 16px;margin:0 0 18px;border:1px solid #c6d8e8;background:#f8fbff;border-radius:14px}
+.study-mode-bar strong,.study-mode-bar small{display:block}
+.study-mode-bar small{color:var(--ac-muted);margin-top:4px;font-size:.8rem}
+.academy-public .study-mode-bar button{min-height:44px;padding:10px 15px;border:1px solid #a8c0d6;background:#fff;color:#163d65;font-weight:700}
+.academy-public .study-mode-bar button[aria-pressed=true]{background:#142b50;color:#fff;border-color:#142b50}
+.academy-public:has(.academy-focus-mode) .premium-header{position:static}
+.academy-public:has(.academy-focus-mode) .premium-header .inst-nav,.academy-public:has(.academy-focus-mode) .premium-header-actions,.academy-public:has(.academy-focus-mode) .premium-footer{display:none}
+.academy-public .academy-focus-mode{max-width:1000px}
+.academy-public .academy-focus-mode :is(h1,h2,h3,[id]){scroll-margin-top:18px}
+.academy-public .chapter-jump,.academy-public .lesson-stage-strip{display:flex;flex-wrap:wrap;gap:8px;padding:12px;margin:16px 0;border:1px solid #c6d8e8;background:#eaf2fb;border-radius:14px}
+.academy-public .chapter-jump button,.academy-public .lesson-stage-strip button{display:flex;align-items:center;gap:8px;min-height:44px;padding:9px 12px;border:1px solid #b6cde0;background:#fff;color:#173959;font-weight:650;text-align:left;white-space:normal}
+.chapter-jump button span,.lesson-stage-strip button span{font-family:ui-monospace,monospace;color:#0767a5;font-size:.8rem}
+.academy-public .lesson-stage-strip button[aria-current=step]{background:#183e63;color:#fff;border-color:#183e63}
+.academy-public .lesson-stage-strip button[aria-current=step] span{color:#a9efff}
+.academy-public .chapter-resource [tabindex="-1"]:focus-visible{outline:2px solid #076cba;outline-offset:4px}
+.academy-public .learning-workspace>article{padding:clamp(16px,3vw,30px);background:#fff;border:1px solid #c6d8e8;min-width:0}
+.academy-public .learning-workspace progress,.academy-public .test-completion progress{display:block;width:100%;height:12px;accent-color:#0767a5}
+.academy-public .test-summary{background:#142b50;color:#eff7ff;padding:16px 20px;border-radius:14px}
+.academy-public .test-summary>strong{font-variant-numeric:tabular-nums;font-size:1.15rem;color:#a9efff}
+.academy-public .test-completion{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;align-items:center;gap:10px;flex:1 0 100%;font-size:.85rem}
+.academy-public .test-question,.academy-public .test-palette{padding:clamp(16px,3vw,24px)}
+.academy-public :is(.test-choice,.practice-choice){display:flex;align-items:center;gap:10px;border:1px solid #c6d8e8;background:#fff;border-radius:10px;padding:10px 12px;min-height:44px;overflow-wrap:anywhere;cursor:pointer}
+.academy-public :is(.test-choice,.practice-choice):has(input:checked){border-color:#0767a5;background:#e8f4ff;box-shadow:inset 3px 0 #0767a5}
+.academy-public :is(.test-choice,.practice-choice):has(input:focus-visible){outline:2px solid #076cba;outline-offset:2px}
+.academy-public .test-numbers button[data-answered=true]{background:#dff4e7;border-color:#28704a;color:#124c31}
+.academy-public .test-numbers button[data-marked=true]{box-shadow:inset 0 -3px #9560c5}
+.academy-public .solution-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px;background:#eaf2fb;border-radius:12px;margin:16px 0}
+.academy-public .solution-controls button{min-height:44px;background:white;border:1px solid #9cb7ce;color:#163d65;padding:8px 14px}
+.academy-public .solution-controls button[aria-pressed=true]{background:#142b50;color:#fff}
+.academy-public .solution-controls p{flex-basis:100%;margin:0}
+.academy-public .worked-problem [hidden]{display:none!important}
+@media(max-width:480px){.academy-public .study-mode-bar button{width:100%}.academy-public .chapter-jump button,.academy-public .lesson-stage-strip button{flex:1 1 42%;min-width:0}.academy-public .test-completion{grid-template-columns:1fr auto}.academy-public .test-completion progress{grid-row:2;grid-column:1/-1}.academy-public .test-summary{padding:14px}}
+}

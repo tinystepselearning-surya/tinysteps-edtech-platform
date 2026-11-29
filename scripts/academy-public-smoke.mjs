@@ -44,6 +44,7 @@ try{
  await bank.getByLabel('Maximum questions').selectOption('5');await bank.getByRole('button',{name:'Prepare selected practice'}).click();
  const practice=page.getByRole('region',{name:'Practice assessment lab'});await practice.getByRole('button',{name:'Start sample practice'}).click();
  await practice.getByText(/Saved 0 responses/).waitFor();
+ const focus=page.getByRole('button',{name:'Focus mode',exact:true});await focus.click();assert.equal(await focus.getAttribute('aria-pressed'),'true');await practice.getByText(/Saved 0 responses/).waitFor();await focus.click();assert.equal(await focus.getAttribute('aria-pressed'),'false');
  // Navigate away during a live attempt; the practice component must not be remounted.
  await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'JEE Main',exact:true}).click();
  await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();
@@ -55,6 +56,8 @@ try{
  assert.match(await page.getByRole('region',{name:'Student performance workspace'}).innerText(),/1\s*Completed sessions/);
  await page.goto(origin+'/jee-main/physics/electrostatics/');await page.getByRole('heading',{name:'Electrostatics',level:1,exact:true}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());
  await page.screenshot({path:'release-evidence/academy-public-visuals/chapter-desktop.png',fullPage:true,animations:'disabled'});
+ const jump=page.getByRole('navigation',{name:'Chapter sections'});await jump.getByRole('button',{name:'Formulas'}).click();assert.equal(await page.evaluate(()=>document.activeElement.id),'chapter-formulas');
+ await page.getByRole('button',{name:'Focus mode',exact:true}).click();assert.ok(await page.locator('main').evaluate(e=>e.classList.contains('academy-focus-mode')));await page.getByRole('button',{name:'Focus mode',exact:true}).click();
  const pathway=page.getByRole('region',{name:'Chapter learning pathway'});await pathway.getByRole('heading',{name:'Learn and apply each concept'}).waitFor();await pathway.getByRole('heading',{name:'Consolidate the chapter'}).waitFor();
  const foundation=pathway.getByRole('button',{name:/^Practise foundation \(\d+\)$/});const label=await foundation.innerText(),count=Number(label.match(/\d+/)[0]);await foundation.click();
  await practice.getByRole('button',{name:'Start sample practice'}).waitFor();assert.match(await practice.innerText(),new RegExp(count+' available questions'));
@@ -62,6 +65,8 @@ try{
  await page.getByRole('link',{name:'Capacitors',exact:true}).click();await page.getByRole('heading',{name:'Capacitors',exact:true,level:1}).waitFor();assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'index,follow');
  assert.equal(await page.getByText('Development review tools',{exact:true}).count(),0);assert.equal(await page.getByRole('heading',{name:'Master data management',exact:true}).count(),0);
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile overflow');
+ await page.goto(origin+'/jee-main/physics/electrostatics/solved-problems/capacitor-series-energy/');await page.getByRole('heading',{name:'Worked solution',exact:true}).waitFor();await page.getByRole('button',{name:'Try independently'}).click();assert.equal(await page.getByRole('heading',{name:'Worked solution',exact:true}).count(),0);await page.getByRole('button',{name:'Reveal answer and solution'}).click();await page.getByRole('heading',{name:'Worked solution',exact:true}).waitFor();
+ await page.screenshot({path:'release-evidence/academy-public-visuals/solution-mobile.png',fullPage:true,animations:'disabled'});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  await context.close();
 }finally{await browser.close();}
