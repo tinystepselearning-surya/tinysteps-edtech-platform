@@ -2,6 +2,7 @@ name: Admissions multi-brand preview verification
 on:
   pull_request:
     paths:
+      - 'docs/architecture/EDX_ADMISSIONS_W07_P08_P09_INTEGRATION_HANDOFF.md'
       - 'apps/admissions-homepage/**'
       - 'scripts/*admissions-multibrand*'
       - 'scripts/admissions-search-readiness.mjs'

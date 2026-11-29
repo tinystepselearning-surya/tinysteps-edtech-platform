@@ -16,8 +16,8 @@ test('opaque local sessions expire, rotate and are bounded',()=>{
 
 test('custom status is bounded, rejects malformed bodies, and cannot revive a logged-out handle',async()=>{
  const root=mkdtempSync(join(tmpdir(),'admissions-session-test-')),dir=join(root,'infrastructure/admissions/emulator');mkdirSync(dir,{recursive:true});
- const scripts=[['canonical-portal.js','await list();'],['institution-portal.js',"await loadContext();await show('institutions');"],['academic-portal.js',"await context();await show('catalogue');"]];
- for(const [file,load] of scripts)writeFileSync(join(dir,file),"async function api(path,input){return null;}\non('signin',async()=>{const r=await api('login',{email:'sample-test@example.invalid',password:'fictional-only'});token=r.token;"+load+"});\non('logout',()=>{token=null;});");
+ const scripts=[['canonical-portal.js','await list();'],['institution-portal.js',"await loadContext();await show('institutions');"],['academic-portal.js',"await context();await show('catalogue');"],['crm-portal.js',"await refreshContext();await show('leads');"]];
+ for(const [file,load] of scripts)writeFileSync(join(dir,file),(file==='crm-portal.js'?"async function api(path,input){const r=await fetch('/surya/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(input),cache:'no-store'});const v=await r.json();if(!r.ok){\n clear();throw Error('Denied');}return v;}":"async function api(path,input){return null;}")+"\non('signin',async()=>{const r=await api('login',{email:'sample-test@example.invalid',password:'fictional-only'});token=r.token;"+load+"});\non('logout',()=>{token=null;});");
  let release;const pending=new Promise(ok=>{release=ok;});let entered=0;
  const sessions=createReviewSessions(),h=sessions.issue('fictional-provider-token');
  const g=createReviewSessionGateway({admin:root,sessions,server:null,assertEmulatorEnvironment(){},canonical(){throw Error('Unexpected delegation');},service:{async workspaceSession(){entered++;await pending;}}});

@@ -34,12 +34,13 @@ export function verifyReleasePolicy(p,review,owner,readiness){
  equal(p.credentials.prCiCloudAccess,false);equal(p.credentials.identityProvisioningAuthorized,false);equal(p.credentials.keylessPreferred,true);equal(p.credentials.githubActionsEnvironmentApprovalRequired,true);equal(p.credentials.runtimeAndDeployerSeparate,true);
  assert.ok(p.gates.length>=9);
 }
-export function verifyIntegrationEvidence({manifest,integration,security,configuration,proposal,pin,head}){
- for(const x of [manifest,integration,security,configuration,proposal])equal(x.productionAuthorized,false);
+export function verifyIntegrationEvidence({manifest,integration,security,configuration,proposal,crm,pin,head}){
+ for(const x of [manifest,integration,security,configuration,proposal,crm])equal(x.productionAuthorized,false);
  equal(manifest.commit,head);equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');equal(manifest.project,'tiny-steps-admissions');equal(manifest.site,'tiny-steps-admissions-preview');equal(manifest.adminIncluded,false);equal(manifest.searchIndexing,false);equal(manifest.routes.length,29);equal(manifest.entries.length,47);
  for(const x of [integration,security]){equal(x.publicCommit,head);equal(x.adminCommit,pin.adminRef);equal(x.mode,'EMULATOR_ONLY');equal(x.publicationEnabled,false);}
+ equal(crm.mode,'EMULATOR_ONLY');equal(crm.publicCommit,head);equal(crm.adminCommit,pin.adminRef);equal(crm.protectedOperations,21);equal(crm.publicIntakeEnabled,false);equal(crm.realContactData,false);equal(crm.communicationsEnabled,false);equal(crm.lifecycle.map(x=>x.channel).sort(),['online','physical']);for(const c of crm.lifecycle){equal(c.readiness,'review-held');equal(c.applicationSubmitted,false);equal(c.seatsReserved,false);equal(c.crossScopeDenied,true);}
  equal(integration.publicRoutes,29);equal(integration.adminPages,pin.adminPages);
- for(const k of ['actualDemoAuthentication','unifiedLocalSession','canonicalRevocationDenied','scopedRevocationVerified','configurationConnectivity','intakeConnectivity','crossChannelDependenciesDenied','unauthenticatedAndCrossOriginDenied','publicPostDenied','crmAndProductionSessionAbsent'])equal(integration[k],true,k);
+ for(const k of ['actualDemoAuthentication','unifiedLocalSession','canonicalRevocationDenied','scopedRevocationVerified','configurationConnectivity','intakeConnectivity','crossChannelDependenciesDenied','unauthenticatedAndCrossOriginDenied','publicPostDenied','protectedCrmIntegrated','publicCrmIntakeAbsent','productionSessionAbsent'])equal(integration[k],true,k);
  equal(security.publicFilesVerified,manifest.entries.length);equal(security.probes.length,integration.routeSecurityProbes);assert.ok(security.probes.length>=39);equal(security.scopedRevocationVerified,true);
  assert.equal(new Set(security.probes.map(x=>x.name)).size,security.probes.length);
  equal(configuration.publicationEnabled,false);equal(configuration.financialWrites,false);
@@ -85,9 +86,9 @@ export function runPreflight(){
  const review=read(policy.publicReview.config),owner=read('firebase.admissions-owner-portal.json'),readiness=read('infrastructure/admissions/production-readiness.json');
  verifyReleasePolicy(policy,review,owner,readiness);
  const evidence=new URL('release-evidence/admissions-multibrand/',root),e=p=>json(new URL(p,evidence));
- const manifest=e('permanent-review-manifest.json'),integration=e('enterprise-integration.json'),security=e('enterprise-security-acceptance.json'),configuration=e('configuration-reconciliation.json'),proposal=e('publication-review-proposal.json'),pin=read('infrastructure/admissions/w079c-integration-pin.json');
+ const manifest=e('permanent-review-manifest.json'),integration=e('enterprise-integration.json'),security=e('enterprise-security-acceptance.json'),configuration=e('configuration-reconciliation.json'),proposal=e('publication-review-proposal.json'),crm=e('crm-integration.json'),pin=read('infrastructure/admissions/w079c-integration-pin.json');
  const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
- verifyIntegrationEvidence({manifest,integration,security,configuration,proposal,pin,head});
+ verifyIntegrationEvidence({manifest,integration,security,configuration,proposal,crm,pin,head});
  const packageResult=inspectPublicPackage(new URL('review-site/',evidence),manifest);
  const sourcePaths=['firebase.admissions.json','firebase.admissions-public.json','firebase.admissions-multibrand-preview.json','firebase.admissions-permanent-review.json','firebase.admissions-owner-portal.json','firebase.admissions-security-review.json','firebase.admissions-emulator-review.json','infrastructure/admissions/production-readiness.json','infrastructure/admissions/firestore.rules','infrastructure/admissions/w079c-release-policy.json',...['index.mjs','owner-session.mjs','package.json','package-lock.json'].map(x=>'infrastructure/admissions/owner-portal/functions/'+x),...['index.html','portal.css','portal.js'].map(x=>'infrastructure/admissions/owner-portal/web/'+x)];
  const sources=sourcePaths.map(path=>{const b=readFileSync(new URL(path,root));assertNoCredentialMaterial(path,b);return {path,sha256:digest(b)};});
