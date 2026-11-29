@@ -31,7 +31,7 @@ export async function reconcileNeetCohort({worktree,readHistorical,neetSha}){
  assert.equal(additional.length,77);
  // Historical review APIs use exact pinned question snapshots, never an implicitly expanded
  // pool. Current revisions and additions remain visible in the generic candidate audit.
- const snapshot={sourceSha:sha,records:old,report};
+ const snapshot={sourceSha:sha,requiredIds:[...ids],records:old,report};
  const paths=[];
  function put(path,content){writeFileSync(join(worktree,path),content);paths.push(path);}
  put(folder+'integration-shared-cohort.json',JSON.stringify(snapshot,null,2)+'\n');
@@ -39,10 +39,10 @@ export async function reconcileNeetCohort({worktree,readHistorical,neetSha}){
 export function historicalNeetSharedRecords(records){
  if(!Array.isArray(records))throw Error('Expected shared draft records');
  const ids=new Set(records.filter(r=>r?.body?.kind==='question').map(r=>r.id));
- const required=snapshot.records.filter(r=>r.body.answer?.type==='single-choice'&&snapshot.report.additional.every(a=>a.id!==r.id));
+ const required=snapshot.requiredIds;
  // Validate caller supplied a catalogue containing the original cohort. Historical
  // question bodies come from the pinned source, not the potentially revised JEE data.
- if(required.some(r=>!ids.has(r.id)))throw Error('Incomplete historical shared catalogue');
+ if(required.some(id=>!ids.has(id)))throw Error('Incomplete historical shared catalogue');
  return structuredClone(snapshot.records);
 }
 export function integratedSharedCohortReport(){return structuredClone(snapshot.report);}
