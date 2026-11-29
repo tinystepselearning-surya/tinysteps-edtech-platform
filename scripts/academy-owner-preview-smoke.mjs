@@ -31,7 +31,7 @@ try{
    assert.ok((await page.locator('body').innerText()).length>200,p.name+' body');
    assert.doesNotMatch(await page.locator('body').innerText(),/Unable to load interactive features|Master data management|Inspect expanded academic review|Faculty authoring · simulation|Inspect structural capacity/);
    assert.match(await page.locator('meta[name="robots"]').first().getAttribute('content'),/noindex/);
-   if(p.name==='JEE Advanced'){await page.getByRole('link',{name:'Explore physics',exact:true}).click();await page.getByRole('heading',{level:1}).first().waitFor();assert.match(await page.locator('h1').innerText(),/Physics/i);}
+   if(p.name==='JEE Advanced'){await page.getByRole('link',{name:/^Explore physics/}).click();await page.getByRole('heading',{level:1}).first().waitFor();assert.match(await page.locator('h1').innerText(),/Physics/i);}
    if(p.name==='NEET UG')await page.getByRole('heading',{name:'NEET Test Centre'}).waitFor();
    if(p.name==='School STEM')await page.getByRole('heading',{name:'School STEM foundations'}).waitFor();
    journeys.push({width,programme:p.name,path:p.path});
