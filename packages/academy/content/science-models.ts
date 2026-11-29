@@ -73,7 +73,13 @@ export const additionalVisuals=[
  {id:'waves',unitId:'jm26-physics-10',lessonId:'lesson-waves-boundaries'},
  {id:'vsepr',unitId:'jm26-chemistry-03',lessonId:'lesson-vsepr-polarity'},
  {id:'periodic-trends',unitId:'jm26-chemistry-09',lessonId:'lesson-periodic-size-ionization'},
- {id:'p-block',unitId:'jm26-chemistry-10',lessonId:'lesson-pblock-configurations'}
+ {id:'p-block',unitId:'jm26-chemistry-10',lessonId:'lesson-pblock-configurations'},
+ {id:'vector-projection',unitId:'jm26-mathematics-12',lessonId:'lesson-vector-dot'},
+ {id:'projectile',unitId:'jm26-physics-02',lessonId:'lesson-projectile-components'},
+ {id:'friction',unitId:'jm26-physics-03',lessonId:'lesson-friction-model'},
+ {id:'parallel-circuit',unitId:'jm26-physics-12',lessonId:'lesson-dc-networks'},
+ {id:'dilution',unitId:'jm26-chemistry-05',lessonId:'lesson-solution-concentration'},
+ {id:'gibbs',unitId:'jm26-chemistry-04',lessonId:'lesson-entropy-gibbs'}
 ] as const;
 
 // Chapter views show all associated models; a lesson view selects only its own model.
