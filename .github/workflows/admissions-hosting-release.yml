@@ -2,6 +2,9 @@ name: Admissions informational Hosting release verification (no deployment)
 on:
   pull_request:
     paths:
+      - 'scripts/admissions-institutional-experience.mjs'
+      - 'scripts/admissions-multibrand-enrichment.css'
+      - 'scripts/verify-admissions-multibrand.mjs'
       - 'scripts/build-admissions-hosting-release.mjs'
       - 'firebase.admissions-multibrand-public.json'
       - '.github/workflows/admissions-hosting-release.yml'

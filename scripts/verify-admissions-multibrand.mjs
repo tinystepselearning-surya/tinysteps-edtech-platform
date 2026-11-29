@@ -180,7 +180,54 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  await motionTab.goto(origin+'/sri-rama/');
  assert.equal(await motionTab.locator('.ts-mark-orbit').count(),0);
  assert.equal(await motionTab.locator('.institution-logo').evaluate(el=>getComputedStyle(el).animationName),'none');
+ const travellers=motionTab.locator('.sr-orbit-traveller');assert.equal(await travellers.count(),3);
+ assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),['sr-jee-orbit','sr-neet-orbit','sr-eapcet-orbit']);
+ const firstOrbit=travellers.first();
+ const before=await firstOrbit.evaluate(n=>getComputedStyle(n).transform);
+ await motionTab.waitForFunction(before=>getComputedStyle(document.querySelector('.sr-orbit-traveller')).transform!==before,before);
+ assert.equal(await motionTab.locator('.sr-orbit-motion').count(),0);
+ const links=motionTab.locator('.sr-hero-paths a'),tracks=motionTab.locator('.sr-orbit-track'),particles=motionTab.locator('.sr-orbit-particle'),sparks=motionTab.locator('.sr-orbit-spark');
+ assert.equal(await particles.count(),3);assert.equal(await sparks.count(),2);
+ assert.equal(await motionTab.locator('.sr-hero-orbits .sr-orbit-axis').count(),0);
+ assert.equal(await motionTab.locator('.sr-hero-orbits svg > path').count(),0);
+ const nucleus=motionTab.locator('.sr-orbit-core');assert.equal(await nucleus.count(),1);assert.equal(await nucleus.getAttribute('r'),'7');assert.equal(await nucleus.evaluate(n=>getComputedStyle(n).fill),'rgb(255, 255, 255)');
+ assert.deepEqual(await particles.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).fill)),Array(3).fill('rgb(255, 255, 255)'));
+ assert.ok(await particles.evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).filter.includes('drop-shadow'))));
+ assert.deepEqual(await tracks.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).color)),Array(3).fill('rgb(255, 255, 255)'));
+ for(let i=0;i<3;i++){await links.nth(i).hover();await motionTab.waitForFunction(i=>getComputedStyle(document.querySelectorAll('.sr-orbit-line')[i]).strokeOpacity==='1',i);assert.match(await links.nth(i).getAttribute('href'),/\/sri-rama\/programmes\//);}
+ await motionTab.mouse.move(0,0);await links.first().focus();await motionTab.keyboard.press('Tab');
+ assert.equal(await links.nth(1).evaluate(el=>el.matches(':focus-visible')),true);
+ await motionTab.waitForFunction(()=>getComputedStyle(document.querySelector('.sr-orbit-neet .sr-orbit-line')).strokeOpacity==='1');
+ // Deterministically seek all local CSS animations at the two scheduled
+ // meeting times and check actual rendered particle/spark geometry.
+ const meetings=await motionTab.locator('.sr-hero-orbits svg').evaluate(async svg=>{
+  const nodes=[...svg.querySelectorAll('.sr-orbit-traveller,.sr-orbit-round,.sr-orbit-spark')];
+  const animations=nodes.flatMap(n=>n.getAnimations());for(const a of animations)a.pause();await Promise.all(animations.map(a=>a.ready));
+  const seek=async time=>{for(const a of animations)a.currentTime=time;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));};
+  const point=(node,x=0,y=0)=>new DOMPoint(x,y).matrixTransform(node.getScreenCTM());
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const p1=svg.querySelector('.sr-orbit-jee .sr-orbit-particle'),p2=svg.querySelector('.sr-orbit-neet .sr-orbit-particle'),right=svg.querySelector('.sr-orbit-spark-right'),left=svg.querySelector('.sr-orbit-spark-left');
+  const result=[];for(const [time,spark,other] of [[4000,right,left],[10000,left,right]]){await seek(time);result.push({time,particleDistance:distance(point(p1),point(p2)),sparkDistance:distance(point(p1),point(spark)),opacity:Number(getComputedStyle(spark).opacity),otherOpacity:Number(getComputedStyle(other).opacity)});}
+  await seek(6000);const quiet=[right,left].every(n=>Number(getComputedStyle(n).opacity)===0);for(const a of animations)a.play();
+  return {result,quiet};
+ });
+ for(const x of meetings.result){assert.ok(x.particleDistance<1&&x.sparkDistance<1,'Orbit meeting geometry '+JSON.stringify(x));assert.ok(x.opacity>.85&&x.otherOpacity===0,'Spark timing '+JSON.stringify(x));}
+ assert.equal(meetings.quiet,true);
+ await motionTab.emulateMedia({reducedMotion:'reduce'});
+ assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),['none','none','none']);
+ assert.ok(await sparks.evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).animationName==='none'&&Number(getComputedStyle(n).opacity)===0)));
+ assert.equal(await motionTab.locator('.sr-hero-paths a').count(),3);
  await motionContext.close();
+ // Compact overview only. Measure real layout with motion disabled, no screenshots.
+ for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[1440,900]]){
+  const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});const tab=await ctx.newPage();await tab.goto(origin+'/sri-rama/');
+  const layout=await tab.evaluate(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();const hero=box('.sr-hero'),copy=box('.sr-hero .hero-copy'),eyebrow=box('.sr-hero .eyebrow'),panel=box('.sr-hero-graphic'),cta=box('.sr-hero .hero-actions'),stats=box('.sr-hero-stats');return {headingGap:eyebrow.top-hero.top,copyTop:copy.top,panelTop:panel.top,ctaBottom:cta.bottom,panelBottom:panel.bottom,statsBottom:stats.bottom,heroBottom:hero.bottom,scrollWidth:document.documentElement.scrollWidth};});
+  assert.ok(layout.headingGap>=0&&layout.headingGap<=42,'Hero starts too far below breadcrumb '+width+' '+JSON.stringify(layout));
+  assert.ok(layout.scrollWidth<=width+1,'Compact overview overflow '+width);
+  if(width>900){assert.ok(Math.abs(layout.copyTop-layout.panelTop)<=2,'Desktop columns not top-aligned '+width);assert.ok(layout.statsBottom<=height,'Desktop stats below first fold '+width+' '+JSON.stringify(layout));assert.ok(layout.ctaBottom<=height,'Desktop CTA below first fold '+width);}
+  else{assert.ok(layout.ctaBottom<=layout.panelTop,'Mobile CTA must precede graphic '+width);assert.ok(layout.panelBottom<=layout.heroBottom,'Graphic clipped '+width);}
+  await ctx.close();
+ }
  assert.equal(labRows.length,87);
  writeFileSync(new URL('../browser-lab.json',out),JSON.stringify({mode:'LOCAL_CHROMIUM_LAB',limitations:['Loopback timings, unthrottled browser, repeated navigation; not field Core Web Vitals or production network speed','No LCP, INP or CLS acceptance claim'],rows:labRows},null,2)+'\n');
  console.log('Multi-brand candidate: all 29 route responses and 87 viewport checks plus brand motion checks passed.');
