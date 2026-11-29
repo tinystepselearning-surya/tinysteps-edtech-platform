@@ -67,7 +67,7 @@
       "id": "ap26-bonding",
       "subject": "chemistry",
       "title": "Chemical bonding and molecular geometry",
-      "anchor": "Agriculture and Pharmacy Chemistry 3; engineering mapping pending",
+      "anchor": "Engineering Annexure I and Agriculture and Pharmacy Chemistry 3",
       "sharedConceptIds": [
         "chem-lewis-bonding",
         "chem-molecular-shape"
@@ -75,6 +75,7 @@
       "revision": "Count electron domains around the central atom; distinguish electron-domain geometry from molecular shape. Lone pairs affect bond angles.",
       "mappingStatus": "draft",
       "streams": [
+        "engineering",
         "agriculture-pharmacy"
       ]
     },
@@ -118,11 +119,12 @@
       "id": "ap26-solid-state",
       "subject": "chemistry",
       "title": "Crystalline solids",
-      "anchor": "Agriculture and Pharmacy Chemistry 14; engineering mapping pending",
+      "anchor": "Engineering Annexure I and Agriculture and Pharmacy Chemistry 14",
       "sharedConceptIds": [],
       "revision": "A conventional cubic unit cell contains 1 atom for simple cubic, 2 for body-centred cubic and 4 for face-centred cubic when all sites are occupied.",
       "mappingStatus": "draft",
       "streams": [
+        "engineering",
         "agriculture-pharmacy"
       ]
     },
