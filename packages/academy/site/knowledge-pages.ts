@@ -225,8 +225,8 @@ export const chapterPages=[
       },
       {
         "title": "Molecular polarity",
-        "expression": "Vector sum of bond dipoles",
-        "condition": "Use molecular geometry."
+        "expression": "Approximate vector sum of bond dipoles",
+        "condition": "Qualitative model using molecular geometry; other electron-density contributions can affect the actual molecular dipole."
       }
     ]
   },
@@ -460,7 +460,7 @@ export const chapterPages=[
     "formulas": [
       {
         "title": "Reaction direction",
-        "expression": "Compare Q with K",
+        "expression": "Q below K: forward; Q above K: reverse; Q = K: equilibrium",
         "condition": "Same expression and temperature."
       },
       {
@@ -867,7 +867,7 @@ export const chapterPages=[
       {
         "title": "Angle between lines",
         "expression": "cos θ=|b·d|/(|b||d|)",
-        "condition": "Acute angle between unoriented lines."
+        "condition": "Smaller (nonobtuse) angle between unoriented lines, including perpendicular lines."
       },
       {
         "title": "Skew line distance",
