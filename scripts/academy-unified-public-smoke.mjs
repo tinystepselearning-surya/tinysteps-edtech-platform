@@ -16,17 +16,88 @@ for(const f of manifest.files){
 }
 for(const p of ['/owner-review/','/review/academic/','/ap-eapcet/faculty/','/bitsat/','/unknown-academy-route/'])assert.equal((await fetch(origin+p,{redirect:'manual'})).status,404,p);
 const {chromium,webkit}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
-const rows=[],journeys=[];mkdirSync(join(dir,'screenshots'),{recursive:true});
+const rows=[],journeys=[],cspControls=[],visualEvidence=[];
+mkdirSync(join(dir,'screenshots'),{recursive:true});
+const policy=(await fetch(origin+'/')).headers.get('content-security-policy');
+assert.ok(policy&&/(?:^|;\s*)style-src 'self'(?:;|$)/.test(policy),'Expected exact strict stylesheet CSP');
+assert.doesNotMatch(policy,/'unsafe-inline'|'unsafe-eval'/);
+const saveDiagnostics=()=>writeFileSync(join(dir,'csp-diagnostics.json'),JSON.stringify({cspControls,visualEvidence,policy},null,2)+'\n');
+const settings={viewport:{width:1440,height:900},reducedMotion:'reduce',serviceWorkers:'block',bypassCSP:false};
+// Drain browser-side event delivery before collecting evidence. No injected stylesheet.
+const settle=async page=>{await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));await page.waitForTimeout(120);};
+async function observe(context){
+ const violations=[],faults=[],outside=[];
+ await context.exposeBinding('reportAcademyCsp',(_source,detail)=>violations.push(detail));
+ await context.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>{
+  void window.reportAcademyCsp({path:e.documentURI||location.href,directive:e.effectiveDirective,blocked:e.blockedURI,source:e.sourceFile,line:e.lineNumber,column:e.columnNumber});
+ }));
+ const page=await context.newPage();
+ page.on('pageerror',e=>faults.push({path:page.url(),message:e.message}));
+ page.on('console',m=>{if(m.type()==='error'&&/hydrat|Minified React error|Content Security Policy|Refused to apply|Refused to load|Refused to execute|violates the following/i.test(m.text()))faults.push({path:page.url(),message:m.text()});});
+ await context.route('**/*',r=>{if(new URL(r.request().url()).origin!==origin){outside.push(r.request().url());return r.abort();}return r.continue();});
+ return {page,violations,faults,outside};
+}
+const fingerprint=events=>events.map(e=>({directive:e.directive,blocked:e.blocked}));
+const screenshotViolation={directive:'style-src-elem',blocked:'inline'};
+// Playwright 1.65.1 WebKit calls inPagePrepareForScreenshots with syncAnimations=true.
+// Its temporary body {} style triggers CSP even in a document with no application code.
+// Prove that in CI rather than filtering a generic console error from real student journeys.
+async function probeScreenshot(browser,engine){
+ const context=await browser.newContext(settings);
+ try{
+  const {page,violations,faults,outside}=await observe(context);
+  const fixture=origin+'/__ci_csp_control__/';
+  await context.route(fixture,r=>r.fulfill({status:200,contentType:'text/html',headers:{'Content-Security-Policy':policy},body:'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CSP control</title></head><body><h1>Static control</h1></body></html>'}));
+  await page.goto(fixture);await page.getByRole('heading',{name:'Static control'}).waitFor();await settle(page);
+  assert.equal(await page.locator('style,[style],script').count(),0,'Fixture must have no application styling or scripts');
+  assert.deepEqual(violations,[],engine+' clean control CSP');assert.deepEqual(faults,[],engine+' clean control console');
+  await page.screenshot({caret:'initial',animations:'allow'});await settle(page);
+  const capture={events:fingerprint(violations),console:[...faults]};
+  const expected=engine==='webkit'?[screenshotViolation]:[];
+  cspControls.push({engine,browserVersion:browser.version(),cleanControl:true,screenshot:capture,expected,positiveControl:null});saveDiagnostics();
+  assert.deepEqual(capture.events,expected,engine+' screenshot-only CSP reproduction');
+  assert.equal(capture.console.length,expected.length,engine+' screenshot-only console count');
+  assert.ok(capture.console.every(e=>/Refused to apply a stylesheet/i.test(e.message)),engine+' unexpected screenshot console error');
+  // Positive control: an actual unauthorized stylesheet still MUST be detected and blocked.
+  violations.length=0;faults.length=0;
+  const prior=await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor);
+  await page.evaluate(()=>{const style=document.createElement('style');style.textContent='body { background-color: rgb(1, 2, 3) !important; }';document.head.appendChild(style);});
+  await settle(page);
+  const after=await page.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor);
+  cspControls.at(-1).positiveControl={events:fingerprint(violations),blocked:after===prior,console:[...faults]};saveDiagnostics();
+  assert.deepEqual(fingerprint(violations),[screenshotViolation],engine+' real CSP violation must be detected');
+  assert.equal(after,prior,engine+' unauthorized stylesheet must remain blocked');
+  assert.deepEqual(outside,[],engine+' control unexpected network');
+  return expected;
+ }finally{await context.close();}
+}
+// Capture visual evidence only after the independent screenshot-free functional gate.
+// Keep the same CSP and check the precise control fingerprint, not a blanket suppression.
+async function captureVisuals(browser,engine,expected){
+ const context=await browser.newContext({...settings,viewport:{width:390,height:844}});
+ try{
+  const {page,violations,faults,outside}=await observe(context);
+  for(const p of manifest.programmes){
+   await page.goto(origin+p.path);await page.getByRole('heading',{level:1}).first().waitFor();await page.waitForLoadState('networkidle');await settle(page);
+   assert.deepEqual(violations,[],engine+' visual pre-capture CSP '+p.path);assert.deepEqual(faults,[],engine+' visual pre-capture errors '+p.path);
+   await page.screenshot({path:join(dir,'screenshots',engine+'-'+p.id+'.png'),caret:'initial',animations:'allow'});
+   await settle(page);
+   const capture={engine,path:p.path,events:fingerprint(violations),console:[...faults],expected};
+   visualEvidence.push(capture);saveDiagnostics();
+   assert.deepEqual(capture.events,expected,engine+' unexpected visual capture CSP '+p.path);
+   assert.equal(capture.console.length,expected.length,engine+' unexpected visual capture console count '+p.path);
+   assert.ok(capture.console.every(e=>/Refused to apply a stylesheet/i.test(e.message)),engine+' unexpected visual capture error '+p.path);
+   assert.deepEqual(outside,[],engine+' visual capture external requests');
+   violations.length=0;faults.length=0;
+  }
+ }finally{await context.close();}
+}
 for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
  const browser=await type.launch({headless:true});
  try{
-  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
-  const page=await context.newPage(),faults=[],outside=[],styleViolations=[];
-  await context.exposeBinding('reportAcademyStyleViolation',({page},detail)=>styleViolations.push({path:page.url(),...detail}));
-  await context.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>{if(e.effectiveDirective.startsWith('style-src'))void window.reportAcademyStyleViolation({directive:e.effectiveDirective,blocked:e.blockedURI});}));
-  page.on('pageerror',e=>faults.push(e.message));
-  page.on('console',m=>{if(m.type()==='error'&&/hydrat|Minified React error|Content Security Policy|Refused to apply|Refused to load/i.test(m.text()))faults.push(page.url()+' '+m.text());});
-  await context.route('**/*',r=>{if(new URL(r.request().url()).origin!==origin){outside.push(r.request().url());return r.abort();}return r.continue();});
+  const expected=await probeScreenshot(browser,engine);
+  const context=await browser.newContext(settings);
+  const {page,violations,faults,outside}=await observe(context);
   const overflow=async(label)=>{for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1440,900],[1920,1080]]){await page.setViewportSize({width,height});await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),engine+' '+label+' '+width+' overflow');rows.push({engine,label,width,height});}};
   await page.goto(origin+'/');await page.locator('#academy-programmes [data-availability="available"]').first().waitFor();
   assert.equal(await page.locator('#academy-programmes [data-availability="available"]').count(),6);
@@ -36,7 +107,7 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await tile.getAttribute('href'),p.path);await tile.click();await page.waitForURL(origin+p.path);
    await page.getByRole('heading',{level:1}).first().waitFor();await page.waitForLoadState('networkidle');
    assert.doesNotMatch(await page.locator('body').innerText(),/Unable to load interactive features|Master data management|Inspect structural capacity|Faculty authoring · simulation|Not for public release|Not a public student release/);
-   await overflow(p.name);await page.setViewportSize({width:390,height:844});await page.screenshot({path:join(dir,'screenshots',engine+'-'+p.id+'.png')});
+   await overflow(p.name);await page.setViewportSize({width:390,height:844});
    if(p.id==='jee-main'){await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();await page.getByRole('heading',{name:'Learn, apply and revise',exact:true}).waitFor();}
    if(p.id==='jee-advanced'){await page.getByRole('link',{name:/^Explore physics/}).click();await page.getByRole('heading',{level:1}).first().waitFor();assert.match(await page.locator('h1').innerText(),/Physics/i);}
    if(p.id==='neet'){await page.getByRole('heading',{name:'NEET Test Centre'}).waitFor();await page.locator('button[data-subject="physics"]').click();await page.getByRole('heading',{name:'Physics practice',exact:true}).waitFor();await page.locator('#shared-unit').waitFor();}
@@ -47,8 +118,10 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
   }
   await page.goto(origin+'/tg-eapcet/test-centre/');await page.getByRole('heading',{name:'Free test centre',exact:true}).waitFor();await page.getByRole('spinbutton',{name:'Question count'}).fill('2');await page.getByRole('spinbutton',{name:'Time limit (minutes)'}).fill('5');await page.getByRole('button',{name:'Start test',exact:true}).click();await page.getByRole('radio').first().check();await page.getByRole('button',{name:'Submit test',exact:true}).click();await page.getByRole('button',{name:'Confirm submission',exact:true}).click();await page.getByRole('heading',{name:'Your practice results',exact:true}).waitFor();await page.locator('.track svg:visible').first().waitFor({state:'visible'});const scoreRects=page.locator('.track svg:visible rect');await scoreRects.first().waitFor({state:'attached'});assert.ok(await scoreRects.evaluateAll(nodes=>nodes.length>0&&nodes.every(e=>e.hasAttribute('width')&&Number.isFinite(Number(e.getAttribute('width')))&&Number(e.getAttribute('width'))>=0&&Number(e.getAttribute('width'))<=100)),engine+' invalid score geometry');
   await page.goto(origin+'/tg-eapcet/study-guides/');await page.getByRole('heading',{level:1}).waitFor();
-  assert.deepEqual(styleViolations,[],engine+' stylesheet CSP violations');assert.deepEqual(faults,[],engine+' browser errors');assert.deepEqual(outside,[],engine+' unexpected network requests');await context.close();
+  await settle(page);
+  assert.deepEqual(violations,[],engine+' application CSP violations (no screenshots)');assert.deepEqual(faults,[],engine+' browser errors');assert.deepEqual(outside,[],engine+' unexpected network requests');
+  await context.close();await captureVisuals(browser,engine,expected);
  }finally{await browser.close();}
 }
-writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
+writeFileSync(join(dir,'hosting-verification.json'),JSON.stringify({mode:'ISOLATED_EMULATOR_ONLY',routes:manifest.routes,fileHashesVerified:manifest.files.length,rows,journeys,applicationCspViolations:0,screenshotFreeApplicationAcceptance:true,cspControls,visualEvidence,physicalDeviceVerified:false,deployAuthorized:false},null,2)+'\n');
 console.log('Unified public Hosting candidate: '+manifest.files.length+' hashes, '+rows.length+' viewport checks and '+journeys.length+' programme journeys passed.');

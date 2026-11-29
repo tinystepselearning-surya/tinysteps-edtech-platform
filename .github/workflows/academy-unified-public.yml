@@ -42,6 +42,7 @@ jobs:
           path: |
             release-evidence/academy-unified-public/manifest.json
             release-evidence/academy-unified-public/hosting-verification.json
+            release-evidence/academy-unified-public/csp-diagnostics.json
             release-evidence/academy-unified-public/screenshots/
           if-no-files-found: ignore
       - name: Package verified student candidate
