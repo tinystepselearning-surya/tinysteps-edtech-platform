@@ -81,7 +81,7 @@ try{
   h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+nav);
   writeFileSync(p,h);
  }
- writeFileSync(join(site,'sitemap.xml'),read(join(base,'sitemap.xml')).replace('</urlset>',ap.indexable.map(u=>'  <url><loc>'+u+'</loc>').join('\n')+'\n</urlset>'));
+ writeFileSync(join(site,'sitemap.xml'),read(join(base,'sitemap.xml')).replace('</urlset>',ap.indexable.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>'));
  const files=scan(site),paths=new Set(files.map(f=>f.path)),routes=files.filter(f=>f.path.endsWith('index.html')).map(f=>route(f.path));
  const routeSet=new Set(routes);assert.equal(routes.length,786);assert.equal(routeSet.size,routes.length);
  for(const p of programmeRegistry)assert.ok(routeSet.has(p.entry),p.id+' missing programme');
