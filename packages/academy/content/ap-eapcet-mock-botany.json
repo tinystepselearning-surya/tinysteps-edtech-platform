@@ -1,0 +1,642 @@
+[
+  {
+    "id": "ap26-mock-bot-001",
+    "chapterId": "ap26-botany-diversity",
+    "conceptId": "ap26-botany-diversity-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which feature distinguishes fungi from most green plants nutritionally?",
+    "options": [
+      "Absorptive heterotrophy",
+      "Oxygenic photosynthesis",
+      "Carbon fixation by chloroplasts",
+      "Autotrophy in every species"
+    ],
+    "answer": 0,
+    "solution": "Fungi obtain organic nutrients by absorption and lack chlorophyll-based photosynthesis.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-002",
+    "chapterId": "ap26-botany-diversity",
+    "conceptId": "ap26-botany-diversity-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "In bryophytes, which generation is the conspicuous independent plant?",
+    "options": [
+      "Zygote",
+      "Gametophyte",
+      "Sporophyte",
+      "Endosperm"
+    ],
+    "answer": 1,
+    "solution": "The haploid gametophyte is dominant; the sporophyte remains attached and nutritionally dependent.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-003",
+    "chapterId": "ap26-botany-morphology",
+    "conceptId": "ap26-botany-morphology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which root modification provides mechanical support in banyan?",
+    "options": [
+      "Storage taproots",
+      "Haustoria",
+      "Prop roots",
+      "Pneumatophores"
+    ],
+    "answer": 2,
+    "solution": "Adventitious roots descend from branches and support them after reaching the soil.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-004",
+    "chapterId": "ap26-botany-morphology",
+    "conceptId": "ap26-botany-morphology-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "A flower can be divided into equal halves in multiple radial planes. What is its symmetry?",
+    "options": [
+      "Zygomorphic",
+      "Asymmetric",
+      "Bilateral only",
+      "Actinomorphic"
+    ],
+    "answer": 3,
+    "solution": "Radial symmetry permits several planes through the centre to divide the flower symmetrically.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-005",
+    "chapterId": "ap26-botany-morphology",
+    "conceptId": "ap26-botany-morphology-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "In a typical mature maize grain, the pericarp is fused to which structure?",
+    "options": [
+      "Seed coat",
+      "Cotyledon only",
+      "Embryonic root",
+      "Stigma"
+    ],
+    "answer": 0,
+    "solution": "A caryopsis is a dry single-seeded fruit with pericarp adherent to the seed coat.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-006",
+    "chapterId": "ap26-botany-plant-reproduction",
+    "conceptId": "ap26-botany-plant-reproduction-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Which tissue provides a route for pollen-tube growth from stigma toward ovary in a typical flower?",
+    "options": [
+      "Sepal mesophyll",
+      "Style transmitting tissue",
+      "Anther tapetum",
+      "Petal epidermis"
+    ],
+    "answer": 1,
+    "solution": "The pollen tube grows through the stigma and style toward an ovule.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-007",
+    "chapterId": "ap26-botany-plant-reproduction",
+    "conceptId": "ap26-botany-plant-reproduction-topic-3",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "A typical angiosperm has diploid chromosome number 24. What is the chromosome number of its triploid primary endosperm nucleus?",
+    "options": [
+      "12",
+      "48",
+      "36",
+      "24"
+    ],
+    "answer": 2,
+    "solution": "Haploid gametes have 12 chromosomes. Fusion of three haploid nuclei yields 36.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-008",
+    "chapterId": "ap26-botany-systematics",
+    "conceptId": "ap26-botany-systematics-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which floral character is commonly associated with Solanaceae?",
+    "options": [
+      "Six separate tepals in all species",
+      "Four free carpels",
+      "Absence of stamens",
+      "Five fused petals"
+    ],
+    "answer": 3,
+    "solution": "The traditional family description includes a pentamerous gamopetalous corolla.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-009",
+    "chapterId": "ap26-botany-systematics",
+    "conceptId": "ap26-botany-systematics-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Why can molecular sequence data help construct a phylogeny?",
+    "options": [
+      "They provide inherited characters for comparison",
+      "They make all organisms identical",
+      "They replace every morphological observation",
+      "They directly measure habitat size"
+    ],
+    "answer": 0,
+    "solution": "Comparing homologous inherited sequences can help infer evolutionary relationships.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-010",
+    "chapterId": "ap26-botany-cell",
+    "conceptId": "ap26-botany-cell-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which organelle modifies and sorts many proteins received from the endoplasmic reticulum?",
+    "options": [
+      "Vacuole only",
+      "Golgi apparatus",
+      "Nucleolus",
+      "Centrosome"
+    ],
+    "answer": 1,
+    "solution": "The Golgi processes and sorts cargo for secretion or intracellular destinations.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-011",
+    "chapterId": "ap26-botany-cell",
+    "conceptId": "ap26-botany-cell-topic-3",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "A cell has replicated its DNA in S phase. Before mitosis, what has happened to chromosome number counted by centromeres?",
+    "options": [
+      "It halves",
+      "It becomes zero",
+      "It remains unchanged",
+      "It doubles"
+    ],
+    "answer": 2,
+    "solution": "Each chromosome consists of two sister chromatids joined at the centromere; DNA content doubles but chromosome number does not.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-012",
+    "chapterId": "ap26-botany-cell",
+    "conceptId": "ap26-botany-cell-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which molecules are the building blocks of nucleic acids?",
+    "options": [
+      "Amino acids",
+      "Fatty acids",
+      "Monosaccharides alone",
+      "Nucleotides"
+    ],
+    "answer": 3,
+    "solution": "Each nucleotide contains a sugar, phosphate and nitrogenous base.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-013",
+    "chapterId": "ap26-botany-anatomy",
+    "conceptId": "ap26-botany-anatomy-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which feature is typical of vascular bundles in a monocot stem such as maize?",
+    "options": [
+      "Scattered closed vascular bundles",
+      "A single ring of open bundles",
+      "Radial bundles alternating in a root",
+      "No vascular tissue"
+    ],
+    "answer": 0,
+    "solution": "Monocot stem bundles are generally scattered and lack vascular cambium.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-014",
+    "chapterId": "ap26-botany-anatomy",
+    "conceptId": "ap26-botany-anatomy-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which lateral meristem produces cork toward the outside?",
+    "options": [
+      "Root cap",
+      "Phellogen",
+      "Vascular cambium",
+      "Shoot apical meristem"
+    ],
+    "answer": 1,
+    "solution": "Cork cambium or phellogen produces phellem outward.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-015",
+    "chapterId": "ap26-botany-ecology",
+    "conceptId": "ap26-botany-ecology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which structures help mangrove roots obtain oxygen in waterlogged soil?",
+    "options": [
+      "Tendrils",
+      "Storage tubers",
+      "Pneumatophores",
+      "Thorns"
+    ],
+    "answer": 2,
+    "solution": "Air-exposed respiratory roots facilitate gas exchange in oxygen-poor sediments.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-016",
+    "chapterId": "ap26-botany-ecology",
+    "conceptId": "ap26-botany-ecology-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Which ecosystem service directly supports reproduction of many flowering crops?",
+    "options": [
+      "Rock melting",
+      "Atmospheric nitrogen removal by combustion",
+      "Soil sterilization",
+      "Animal pollination"
+    ],
+    "answer": 3,
+    "solution": "Pollinators transfer pollen between flowers and can improve fruit and seed formation.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-017",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-1",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "What generates the pressure gradient in the phloem pressure-flow model?",
+    "options": [
+      "Osmotic water movement following solute loading and unloading",
+      "Active pumping of every water molecule along sieve tubes",
+      "Gravity alone",
+      "Xylem embolism alone"
+    ],
+    "answer": 0,
+    "solution": "Sucrose loading lowers water potential at sources; water entry raises turgor relative to sinks.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-018",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which mineral is required for normal nitrogenase function in the common Mo–Fe nitrogenase?",
+    "options": [
+      "Calcium only",
+      "Molybdenum",
+      "Sodium",
+      "Chlorine only"
+    ],
+    "answer": 1,
+    "solution": "The conventional nitrogenase has an iron-molybdenum cofactor involved in nitrogen reduction.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-019",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-3",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Where do light-dependent reactions of photosynthesis occur in chloroplasts?",
+    "options": [
+      "Outer nuclear membrane",
+      "Cell wall",
+      "Thylakoid membranes",
+      "Stroma only"
+    ],
+    "answer": 2,
+    "solution": "Photosystems and electron-transfer complexes are located in thylakoid membranes.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-020",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-4",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which plant hormone class commonly promotes stem elongation and bolting?",
+    "options": [
+      "Abscisic acid only",
+      "Ethylene only",
+      "Jasmonates only",
+      "Gibberellins"
+    ],
+    "answer": 3,
+    "solution": "Gibberellins stimulate elongation and can induce bolting in responsive plants.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-021",
+    "chapterId": "ap26-botany-microbiology",
+    "conceptId": "ap26-botany-microbiology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "What is bacterial transformation?",
+    "options": [
+      "Uptake of extracellular DNA",
+      "Transfer exclusively via a bacteriophage",
+      "Protein synthesis",
+      "Binary fission"
+    ],
+    "answer": 0,
+    "solution": "Competent bacteria may take up DNA from their surroundings.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-022",
+    "chapterId": "ap26-botany-microbiology",
+    "conceptId": "ap26-botany-microbiology-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Why is a bacteriophage obligately dependent on a host for replication?",
+    "options": [
+      "It reproduces by mitosis outside cells",
+      "It relies on host cellular machinery",
+      "It performs independent photosynthesis",
+      "It contains complete ribosomes and metabolism"
+    ],
+    "answer": 1,
+    "solution": "Viruses lack independent cellular reproduction machinery.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-023",
+    "chapterId": "ap26-botany-inheritance",
+    "conceptId": "ap26-botany-inheritance-topic-1",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "In Aa×Aa, what fraction of offspring is homozygous under Mendelian segregation?",
+    "options": [
+      "3/4",
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "answer": 2,
+    "solution": "The genotype ratio is 1 AA:2 Aa:1 aa. Two of four are homozygous.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-024",
+    "chapterId": "ap26-botany-inheritance",
+    "conceptId": "ap26-botany-inheritance-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "In codominance, an individual with IᴬIᴮ blood-group genotype expresses what phenotype?",
+    "options": [
+      "A only",
+      "B only",
+      "O",
+      "AB"
+    ],
+    "answer": 3,
+    "solution": "Both alleles produce their corresponding antigen; neither masks the other.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-025",
+    "chapterId": "ap26-botany-inheritance",
+    "conceptId": "ap26-botany-inheritance-topic-3",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Two linked loci show 12% recombination in a testcross. Approximately how far apart are they on a genetic map at this short distance?",
+    "options": [
+      "12 cM",
+      "6 cM",
+      "88 cM",
+      "50 cM"
+    ],
+    "answer": 0,
+    "solution": "For short intervals, one percent recombination approximates one map unit or centimorgan.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-026",
+    "chapterId": "ap26-botany-molecular",
+    "conceptId": "ap26-botany-molecular-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which enzyme extends a newly synthesized DNA strand by adding deoxyribonucleotides?",
+    "options": [
+      "Cellulase",
+      "DNA polymerase",
+      "RNA polymerase",
+      "Peptidase"
+    ],
+    "answer": 1,
+    "solution": "DNA polymerase catalyses phosphodiester bond formation at the growing DNA strand.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-027",
+    "chapterId": "ap26-botany-molecular",
+    "conceptId": "ap26-botany-molecular-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Given mRNA codon 5′-GCU-3′, which perfectly complementary anticodon orientation is correct?",
+    "options": [
+      "3′-CGT-5′",
+      "3′-AGC-5′",
+      "3′-CGA-5′",
+      "3′-GCU-5′"
+    ],
+    "answer": 2,
+    "solution": "Antiparallel base pairing matches G with C, C with G, and U with A.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-028",
+    "chapterId": "ap26-botany-molecular",
+    "conceptId": "ap26-botany-molecular-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "What is the function of an operator in the classical lac operon model?",
+    "options": [
+      "It is the enzyme that digests lactose",
+      "It is a ribosomal RNA",
+      "It is a membrane transporter",
+      "It is a regulatory DNA site bound by the repressor"
+    ],
+    "answer": 3,
+    "solution": "Repressor binding at the operator influences transcription initiation.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-029",
+    "chapterId": "ap26-botany-biotech",
+    "conceptId": "ap26-botany-biotech-topic-1",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Why are selectable markers used in plasmid cloning vectors?",
+    "options": [
+      "To identify cells carrying the vector",
+      "To guarantee every insert is correct",
+      "To remove all chromosomal DNA",
+      "To eliminate the need for verification"
+    ],
+    "answer": 0,
+    "solution": "Markers permit selection of transformed cells, but insert identity requires further checks.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-030",
+    "chapterId": "ap26-botany-biotech",
+    "conceptId": "ap26-botany-biotech-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which approach is used to produce recombinant human insulin in microbes?",
+    "options": [
+      "Convert plant starch to insulin by boiling",
+      "Express human insulin coding sequences in engineered host cells",
+      "Extract insulin directly from bacterial cell walls without modification",
+      "Use only inorganic catalysts to create proteins"
+    ],
+    "answer": 1,
+    "solution": "Engineered hosts express introduced genetic information to produce insulin components or precursors.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-031",
+    "chapterId": "ap26-botany-welfare",
+    "conceptId": "ap26-botany-welfare-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "What is micropropagation primarily used for?",
+    "options": [
+      "Soil erosion",
+      "Producing only sexually variable offspring",
+      "Rapid multiplication of plants in tissue culture",
+      "Long-distance pollen dispersal"
+    ],
+    "answer": 2,
+    "solution": "Tissue culture can rapidly multiply selected plants, often clonally.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-bot-032",
+    "chapterId": "ap26-botany-welfare",
+    "conceptId": "ap26-botany-welfare-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "What is the role of methanogenic microbes in anaerobic digestion?",
+    "options": [
+      "They create oxygen by photosynthesis",
+      "They convert every molecule into glucose",
+      "They sterilize the digestate completely",
+      "They produce methane from suitable substrates"
+    ],
+    "answer": 3,
+    "solution": "Methanogenic archaea produce methane during the final stages of anaerobic decomposition.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]
