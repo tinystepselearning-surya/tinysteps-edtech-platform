@@ -1,0 +1,50 @@
+// Preview only: preserve the certified institutional generator and assemble an isolated combined site.
+import assert from 'node:assert/strict';
+import {cpSync,existsSync,mkdirSync,readFileSync,writeFileSync,rmSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {pages,heldLocations} from './admissions-public-content.mjs';
+const root=new URL('../',import.meta.url);
+const run=(script,args=[])=>execFileSync(process.execPath,[fileURLToPath(new URL(script,root)),...args],{cwd:fileURLToPath(root),stdio:'inherit'});
+run('scripts/build-admissions-public.mjs');
+run('scripts/verify-admissions-public.mjs');
+const original=new URL('release-evidence/admissions-public/site/',root),out=new URL('release-evidence/admissions-multibrand/site/',root),app=new URL('apps/admissions-homepage/',root);
+run('node_modules/vite/bin/vite.js',['build','apps/admissions-homepage']);
+run('node_modules/vite/bin/vite.js',['build','apps/admissions-homepage','--ssr','src/entry-server.tsx','--outDir','.ssr']);
+const {render}=await import(new URL('.ssr/entry-server.js',app).href);
+const html=readFileSync(new URL('dist/index.html',app),'utf8');
+assert.equal(html.split('<div id="root"></div>').length,2);
+const markup=render();
+assert.equal((markup.match(/<h1(?:\s|>)/g)||[]).length,1);
+rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});cpSync(original,out,{recursive:true});
+// No publication from this output: remove sitemap and disable indexing for every route.
+rmSync(new URL('sitemap.xml',out));
+writeFileSync(new URL('robots.txt',out),'User-agent: *\nDisallow: /\n');
+const brand='<a href="/" class="brand ts-return"><span class="brand-text">← Tiny Steps<span>Back to learning ecosystem</span></span></a>';
+const existingBrand='<a href="/" class="brand"><span class="brand-mark" aria-hidden="true">T<span>↗</span></span><span class="brand-text">tiny steps<span>ADMISSIONS</span></span></a>';
+const institutionalBrand='<a class="partner-logo sr-primary-brand" href="/sri-rama/"><img class="institution-logo" src="/assets/sri-raama-logo.jpg" alt="Sri Raama Educational Institutions"><span class="sr-brand-label">Sri Raama<small>In partnership with Tiny Steps</small></span></a>';
+const existingLogo='<a class="partner-logo" href="/sri-rama/"><img class="institution-logo" src="/assets/sri-raama-logo.jpg" alt="Sri Raama Educational Institutions"></a>';
+const expected=[];
+for(const page of pages.filter(p=>p.path!=='/')){
+ const target=new URL(page.path.slice(1)+'index.html',out);
+ const source=readFileSync(target,'utf8');
+ assert.ok(source.includes(existingBrand)&&source.includes(existingLogo),'Unexpected institutional shell at '+page.path);
+ const transformed=source.replace(existingBrand,institutionalBrand).replace(existingLogo,brand).replace('aria-label="Main navigation"','aria-label="Sri Raama navigation"').replace('<strong class="footer-brand">Sri Raama <span>×</span> Tiny Steps</strong>','<strong class="footer-brand">Sri Raama Educational Institutions</strong>').replace('<nav aria-label="Footer navigation">','<nav aria-label="Footer navigation"><a href="/">Back to Tiny Steps</a>').replace(/<meta name="robots" content="[^"]+">/,'<meta name="robots" content="noindex,nofollow">');
+ assert.ok(transformed.includes('noindex,nofollow'));
+ // Keep canonical/schema/claims/content on institutional pages unchanged for review.
+ const before=source.match(/<main id="content">[\s\S]*?<\/main>/)?.[0];
+ assert.ok(before&&transformed.includes(before),'Institutional body changed '+page.path);
+ writeFileSync(target,transformed);
+ expected.push({path:page.path,productionIndexEligible:!heldLocations.includes(page.campus?.slug)});
+}
+const siteCss=new URL('assets/site.css',out);
+writeFileSync(siteCss,readFileSync(siteCss,'utf8')+'\n/* Multi-brand candidate */\n.sr-primary-brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}.sr-brand-label{font-size:16px;font-weight:800;line-height:1.1;color:inherit}.sr-brand-label small{display:block;font-size:9px;font-weight:600;margin-top:4px}.ts-return .brand-text{font-size:12px;letter-spacing:0;white-space:nowrap}.ts-return .brand-text span{font-size:9px;letter-spacing:0}.ts-return{flex-shrink:0}@media(max-width:1150px){.sr-brand-label{display:none}.ts-return .brand-text span{display:none}}@media(max-width:480px){.ts-return .brand-text{font-size:10px}.sr-primary-brand .institution-logo{max-width:68px}.ts-return{gap:0}}\n');
+for(const folder of ['assets','images']){
+ const src=new URL('dist/'+folder+'/',app),dest=new URL(folder+'/',out);
+ if(!existsSync(src))continue;
+ mkdirSync(dest,{recursive:true});
+ for(const name of readdirSync(src)){assert.ok(!existsSync(new URL(name,dest)),'Asset collision '+name);cpSync(new URL(name,src),new URL(name,dest),{recursive:true});}
+}
+writeFileSync(new URL('index.html',out),html.replace('<div id="root"></div>',()=>'<div id="root">'+markup+'</div>'));
+writeFileSync(new URL('release-evidence/admissions-multibrand/preview-manifest.json',root),JSON.stringify({mode:'LOCAL_PREVIEW_ONLY',sourceInstitution:'e633869cd7dd217980135127c8155c55a47b508c',sourceHomepage:'2f3d247a041972a4b436a8324eeed8b96d360949',root:'/',institutionalRoutes:expected,originalEligible:1+expected.filter(x=>x.productionIndexEligible).length,held:heldLocations},null,2)+'\n');
+console.log('Combined local candidate: 28 pages, 9 campus profiles, 7 programmes. All noindex; no deployment.');
