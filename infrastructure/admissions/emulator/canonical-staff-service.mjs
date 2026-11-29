@@ -1052,5 +1052,43 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    audit(tx,a,v.draftId,'commercial-review-'+input.action,auditId);return result;
   });
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft});
+ // P07D: bounded capability discovery and planning campus references, never a grant issuer.
+ async function academicWorkspaceContext(token,input){
+  const t=await tokenClaims(token);need(exact(input,[]));
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t),rows=await tx.get(db.collection('reviewAcademicCatalogueGrants').where('actorPersonId','==',a.personId).orderBy('__name__').limit(11)),scopes=[];
+   for(const row of rows.docs.slice(0,10)){
+    const g=row.data(),parts=g.permission?.match(/^academic-catalogue-(physical|online)-review$/);
+    if(!parts||g.kind!=='academic-catalogue-review'||g.status!=='active'||g.actorPersonId!==a.personId||g.tenantId!==a.tenantId||g.staffGrantRevision!==a.revision||!uuid(g.organisationId)||!revision(g.revision)||row.id!==hash(JSON.stringify([a.personId,a.tenantId,g.organisationId,g.permission])))continue;
+    const channel=parts[1],org=await get(tx,'organisations',g.organisationId);
+    if(org?.organisationId!==g.organisationId||org.tenantId!==a.tenantId||org.status!=='active'||!(channel==='physical'?org.type==='school':org.type==='company'&&org.organisationId===a.organisationId)||typeof org.name!=='string')continue;
+    const permission='academic-planning-'+channel+'-review',p=await get(tx,'reviewAcademicPlanningGrants',hash(JSON.stringify([a.personId,a.tenantId,g.organisationId,permission])));
+    const matches=(x,kind,perm)=>x?.kind===kind&&x.permission===perm&&x.status==='active'&&x.actorPersonId===a.personId&&x.tenantId===a.tenantId&&x.organisationId===g.organisationId&&x.staffGrantRevision===a.revision&&revision(x.revision);
+    const planningRevision=matches(p,'academic-planning-review',permission)&&p.catalogueGrantRevision===g.revision?p.revision:null;
+    let commercialRevision=null;
+    if(planningRevision!==null){
+     const cp='commercial-configuration-'+channel+'-review',v=await get(tx,'reviewCommercialConfigurationGrants',hash(JSON.stringify([a.personId,a.tenantId,g.organisationId,cp])));
+     if(matches(v,'commercial-configuration-review',cp)&&v.planningGrantRevision===planningRevision)commercialRevision=v.revision;
+    }
+    scopes.push({organisationId:g.organisationId,name:org.name,channel,catalogueRevision:g.revision,planningRevision,commercialRevision});
+   }
+   return {scopes,scopeListTruncated:rows.size>10,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function planningCampusReferences(token,input){
+  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','limit','after'])&&uuid(input.organisationId)&&input.channel==='physical'&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a}=await planningContext(tx,t,input);
+   let q=db.collection('campuses').where('organisationId','==',input.organisationId).orderBy('__name__');
+   if(input.after){const v=await get(tx,'campuses',input.after);need(v?.campusId===input.after&&v.tenantId===a.tenantId&&v.organisationId===input.organisationId);q=q.startAfter(ref('campuses',input.after));}
+   const rows=await tx.get(q.limit(input.limit+1)),campuses=[];
+   for(const row of rows.docs.slice(0,input.limit)){
+    const v=row.data();need(v.campusId===row.id&&v.tenantId===a.tenantId&&v.organisationId===input.organisationId);
+    const m=await get(tx,campusMasters,row.id);
+    if(v.status==='inactive'&&m?.campusId===row.id&&sameScope(m,v)&&['draft','activation-held'].includes(m.state)&&typeof v.name==='string')campuses.push({campusId:row.id,name:v.name});
+   }
+   return {campuses,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft,academicWorkspaceContext,planningCampusReferences});
 }
