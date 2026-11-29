@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {AdvancedSession,defaultConfig,eligible,formats,subjects,type Config} from '../../../packages/academy/advanced/assessment-engine';
 import {draftBank,chapterChoices} from '../../../packages/academy/advanced/assessment-bank';
-import type {Format,Response,Rule} from '../../../packages/academy/advanced/assessment-types';
+import type {Format,Response,Rule,Subject} from '../../../packages/academy/advanced/assessment-types';
 import './advanced-assessment.css';
 import {AdvancedRevision} from './AdvancedRevision';
 import {cards} from '../../../packages/academy/advanced/revision-catalogue';
@@ -9,8 +9,8 @@ import {emptyHistory,readHistory,recordAttempt,STORAGE_KEY,type History} from '.
 const label=(s:string)=>s.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase());
 const clock=(s:number)=>[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
 type View=ReturnType<AdvancedSession['view']>;
-function Designer({onStart}:{onStart:(c:Config)=>void}){
- const [c,setC]=useState<Config>(()=>structuredClone(defaultConfig)),[error,setError]=useState('');
+function Designer({onStart,initialChapterId,initialSubject}:{onStart:(c:Config)=>void;initialChapterId?:string;initialSubject?:Subject}){
+ const [c,setC]=useState<Config>(()=>{const chapter=chapterChoices.find(c=>c.id===initialChapterId);const subject=(chapter?.subject??initialSubject??'all') as Config['subject'];const config={...structuredClone(defaultConfig),chapterId:chapter?.id??'',subject};return {...config,count:Math.min(config.count,Math.max(1,eligible(draftBank,config).length))};}),[error,setError]=useState('');
  const update=(patch:Partial<Config>)=>setC(old=>({...old,...patch}));
  const rule=(f:Format,k:'full'|'wrong'|'partialPerCorrect',v:number)=>setC(old=>({...old,rules:{...old.rules,[f]:{...old.rules[f],[k]:v}}}));
  const pool=eligible(draftBank,c);
@@ -53,7 +53,7 @@ function Review({session,view,onView,onReset}:{session:AdvancedSession;view:View
  <h4>Subject breakdown</h4><div className="adv-metrics">{r.subjects.filter(s=>s.maximum>0).map(s=><div key={s.subject}><span>{label(s.subject)}</span><strong>{s.score} / {s.maximum}</strong><small>{s.correct} correct · {s.seconds}s on questions</small></div>)}</div>
  {view.hasNext?<><p>Paper 2 starts a fresh timer. Its questions do not repeat Paper 1.</p><button type="button" className="inst-primary" onClick={()=>onView(session.startNext())}>Start Paper 2</button><p>Solutions are withheld in this workspace until both papers finish.</p></>:<><h4>{summary.results.length>1?'Combined score':'Practice summary'}: {summary.score} / {summary.maximum}</h4>{summary.results.map(p=><section key={p.paperId}><h4>{label(p.paperId)} · worked solutions</h4>{p.rows.map((q,i)=><details key={q.id}><summary>{i+1}. {label(q.outcome)} · {q.points}/{q.maximum}</summary><p>{q.stem}</p><p>Your response: {q.response===null?'Blank':Array.isArray(q.response)?q.response.map(x=>x.toUpperCase()).join(', '):q.response}</p><p>Correct: {Array.isArray(q.correct)?q.correct.map(x=>q.options?.find(o=>o.id===x)?.text??x).join(' · '):q.correct}</p><p>{q.solution}</p>{q.alternativeSolution&&<p>Alternative: {q.alternativeSolution}</p>}<small>Concept references: {q.conceptIds.join(', ')}</small></details>)}</section>)}<h4>Review priorities</h4><p>{[...new Set(summary.results.flatMap(p=>p.conceptEvidence.filter(e=>e.incorrect+e.blank+e.partial>0).map(e=>e.conceptId)))].join(' · ')||'No missed concept tags in this set.'}</p><p>These tags are practice evidence, not a mastery judgment or predicted rank.</p><button type="button" onClick={onReset}>Build another test</button></>}</div>;
 }
-export function AdvancedAssessment(){
+export function AdvancedAssessment({initialChapterId,initialSubject}:{initialChapterId?:string;initialSubject?:Subject}={}){
  const session=useRef<AdvancedSession|null>(null),attemptId=useRef(''),[view,setView]=useState<View|null>(null);
  const [history,setHistory]=useState<History>(emptyHistory),[persist,setPersist]=useState(false),[ready,setReady]=useState(false),[storageNotice,setStorageNotice]=useState('');
  useEffect(()=>{try{const raw=window.localStorage.getItem(STORAGE_KEY);if(raw!==null){setHistory(readHistory(raw,draftBank,cards.map(c=>c.id)));setPersist(true);}}catch{setStorageNotice('Device storage unavailable; progress stays in this session.');}setReady(true);},[]);
@@ -66,5 +66,5 @@ export function AdvancedAssessment(){
  useEffect(()=>{if(view?.status!=='active')return;const timer=window.setInterval(()=>{if(session.current)setView(session.current.view());},250);return ()=>window.clearInterval(timer);},[view?.status,view?.paperId]);
  useEffect(()=>{if(view?.status!=='active'&&!(view?.status==='submitted'&&view.hasNext))return;const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',warn);return ()=>window.removeEventListener('beforeunload',warn);},[view?.status,view?.hasNext]);
  const revisionAvailable=!view||view.status==='submitted'&&!view.hasNext;
- return <section className="inst-section premium-section adv-assessment" aria-labelledby="advanced-assessment-title"><p className="eyebrow">DEVELOPMENT PREVIEW / ADVANCED PRACTICE</p><h2 id="advanced-assessment-title">Advanced test centre</h2><p>Free local practice with original pending-review drafts. Historical 2026 reference, not official 2027 papers. No login or server-side exam enforcement. Leaving or reloading loses an unfinished attempt; optional local revision summaries are separate.</p>{!view?<Designer onStart={c=>begin(c)}/>:view.status==='active'?<Exam key={view.paperId} session={session.current!} view={view} onView={setView}/>:<Review session={session.current!} view={view} onView={setView} onReset={()=>{session.current=null;setView(null);}}/>}{storageNotice&&<p role="status">{storageNotice}</p>}{ready&&revisionAvailable&&<AdvancedRevision history={history} setHistory={setHistory} persist={persist} onPersist={toggle} onClear={clear} onTarget={target}/>}</section>;
+ return <section className="inst-section premium-section adv-assessment" aria-labelledby="advanced-assessment-title"><p className="eyebrow">DEVELOPMENT PREVIEW / ADVANCED PRACTICE</p><h2 id="advanced-assessment-title">Advanced test centre</h2><p>Free local practice with original pending-review drafts. Historical 2026 reference, not official 2027 papers. No login or server-side exam enforcement. Leaving or reloading loses an unfinished attempt; optional local revision summaries are separate.</p>{!view?<Designer onStart={c=>begin(c)} initialChapterId={initialChapterId} initialSubject={initialSubject}/>:view.status==='active'?<Exam key={view.paperId} session={session.current!} view={view} onView={setView}/>:<Review session={session.current!} view={view} onView={setView} onReset={()=>{session.current=null;setView(null);}}/>}{storageNotice&&<p role="status">{storageNotice}</p>}{ready&&revisionAvailable&&<AdvancedRevision history={history} setHistory={setHistory} persist={persist} onPersist={toggle} onClear={clear} onTarget={target}/>}</section>;
 }
