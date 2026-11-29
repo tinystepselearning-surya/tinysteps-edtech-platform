@@ -11,7 +11,7 @@ export function gapContent(){
  }
  const mapped=raw.questions.map(q=>{
   const l=raw.lessons.find(l=>l.chapterId===q.chapterId);
-  if(!l||q.subject!==l.subject||q.conceptIds.length!==l.conceptIds.length||q.conceptIds.some(id=>!l.conceptIds.includes(id))||q.review!=='draft'||q.choices.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3)throw Error('Invalid gap question');
+  if(!l||q.subject!==l.subject||!q.conceptIds.length||new Set(q.conceptIds).size!==q.conceptIds.length||q.conceptIds.some(id=>!l.conceptIds.includes(id))||q.review!=='draft'||q.choices.length!==4||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3)throw Error('Invalid gap question');
   const {conceptIds,...rest}=q;return {...rest,subject:q.subject as Question['subject'],review:'draft' as const,choices:q.choices as unknown as Question['choices'],correctIndex:q.correctIndex as Question['correctIndex']};
  });
  const items=[...pilot,...mapped];validateInventory(items);
