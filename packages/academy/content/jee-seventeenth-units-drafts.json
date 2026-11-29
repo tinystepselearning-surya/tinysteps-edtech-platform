@@ -536,30 +536,30 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "A particle's momentum magnitude triples. How does its de Broglie wavelength change?",
-      "solution": "λ=h/p, hence new wavelength is one-third the original.",
+      "stem": "A nonrelativistic particle of fixed mass increases its kinetic energy to nine times its initial positive kinetic energy. How does its de Broglie wavelength change?",
+      "solution": "For a nonrelativistic particle of fixed mass, K=p²/(2m), so multiplying kinetic energy by 9 multiplies momentum magnitude by √9=3. Since λ=h/p, the final wavelength is one third of the initial value. This combines the kinetic-energy and matter-wave relations.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Triples",
-            "rationale": "Inverse relation."
+            "rationale": "Wavelength is inversely proportional to momentum; a threefold momentum increase reduces wavelength."
           },
           {
             "id": "choice-2",
             "text": "Unchanged",
-            "rationale": "Momentum changed."
+            "rationale": "The energy change implies a momentum change, so the wavelength cannot stay unchanged."
           },
           {
             "id": "choice-3",
             "text": "Becomes one-third",
-            "rationale": "Correct."
+            "rationale": "Momentum grows by the square root of 9, and its inverse gives a wavelength factor of one third."
           },
           {
             "id": "choice-4",
             "text": "Becomes one-ninth",
-            "rationale": "Not inverse square."
+            "rationale": "This incorrectly assumes wavelength is inversely proportional to kinetic energy rather than its square root."
           }
         ],
         "correctId": "choice-3"
