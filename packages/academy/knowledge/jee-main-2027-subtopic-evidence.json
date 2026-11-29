@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "exam": "JEE Main",
+  "paper": 1,
+  "cycle": 2027,
+  "source": {
+    "listing": "https://jeemain.nta.nic.in/document/syllabus-2027/",
+    "pdf": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf",
+    "reviewedOn": "2026-11-29",
+    "pageNumbering": "one-based PDF pages"
+  },
+  "scope": "selected subtopics only; not a complete syllabus decomposition",
+  "rows": [
+    {
+      "id": "math-relation-classification",
+      "historicalUnitId": "jm26-mathematics-01",
+      "sourcePage": 1,
+      "conceptId": "math-relations",
+      "lessonId": "lesson-relations-functions",
+      "title": "Relation types",
+      "blockIndexes": [
+        6,
+        7,
+        8
+      ],
+      "evidenceStatus": "targeted-lesson-and-practice",
+      "questionBankCoverage": "not-reviewed"
+    },
+    {
+      "id": "math-into-functions",
+      "historicalUnitId": "jm26-mathematics-01",
+      "sourcePage": 1,
+      "conceptId": "math-function-types",
+      "lessonId": "lesson-relations-functions",
+      "title": "Into and onto functions",
+      "blockIndexes": [
+        9,
+        10,
+        11
+      ],
+      "evidenceStatus": "targeted-lesson-and-practice",
+      "questionBankCoverage": "not-reviewed"
+    },
+    {
+      "id": "math-matrix-classification",
+      "historicalUnitId": "jm26-mathematics-03",
+      "sourcePage": 1,
+      "conceptId": "math-matrix-operations",
+      "lessonId": "lesson-matrix-products",
+      "title": "Matrix types",
+      "blockIndexes": [
+        6,
+        7,
+        8
+      ],
+      "evidenceStatus": "targeted-lesson-and-practice",
+      "questionBankCoverage": "not-reviewed"
+    },
+    {
+      "id": "physics-concurrent-equilibrium",
+      "historicalUnitId": "jm26-physics-03",
+      "sourcePage": 3,
+      "conceptId": "physics-force-diagrams",
+      "lessonId": "lesson-force-diagram-dynamics",
+      "title": "Concurrent-force equilibrium",
+      "blockIndexes": [
+        6,
+        7,
+        8
+      ],
+      "evidenceStatus": "targeted-lesson-and-practice",
+      "questionBankCoverage": "not-reviewed"
+    },
+    {
+      "id": "physics-rolling-friction",
+      "historicalUnitId": "jm26-physics-03",
+      "sourcePage": 3,
+      "conceptId": "physics-friction",
+      "lessonId": "lesson-friction-model",
+      "title": "Rolling resistance",
+      "blockIndexes": [
+        6,
+        7,
+        8
+      ],
+      "evidenceStatus": "targeted-lesson-and-practice",
+      "questionBankCoverage": "not-reviewed"
+    },
+    {
+      "id": "chem-lattice-enthalpy",
+      "historicalUnitId": "jm26-chemistry-03",
+      "sourcePage": 7,
+      "conceptId": "chem-lewis-bonding",
+      "lessonId": "lesson-lewis-formal-charge",
+      "title": "Lattice enthalpy and ionic bonding",
+      "blockIndexes": [
+        6,
+        7,
+        8
+      ],
+      "evidenceStatus": "targeted-lesson-and-practice",
+      "questionBankCoverage": "not-reviewed"
+    },
+    {
+      "id": "chem-fajans-rule",
+      "historicalUnitId": "jm26-chemistry-03",
+      "sourcePage": 7,
+      "conceptId": "chem-lewis-bonding",
+      "lessonId": "lesson-lewis-formal-charge",
+      "title": "Fajans' rule",
+      "blockIndexes": [
+        9,
+        10,
+        11
+      ],
+      "evidenceStatus": "targeted-lesson-and-practice",
+      "questionBankCoverage": "not-reviewed"
+    },
+    {
+      "id": "chem-metallic-bonding",
+      "historicalUnitId": "jm26-chemistry-03",
+      "sourcePage": 7,
+      "conceptId": "chem-bond-orbitals",
+      "lessonId": "lesson-orbital-interactions",
+      "title": "Metallic bonding",
+      "blockIndexes": [
+        6,
+        7,
+        8
+      ],
+      "evidenceStatus": "targeted-lesson-and-practice",
+      "questionBankCoverage": "not-reviewed"
+    },
+    {
+      "id": "chem-homonuclear-mo",
+      "historicalUnitId": "jm26-chemistry-03",
+      "sourcePage": 7,
+      "conceptId": "chem-bond-orbitals",
+      "lessonId": "lesson-orbital-interactions",
+      "title": "Homonuclear molecular orbital occupancy",
+      "blockIndexes": [
+        9,
+        10,
+        11
+      ],
+      "evidenceStatus": "targeted-lesson-and-practice",
+      "questionBankCoverage": "not-reviewed"
+    }
+  ],
+  "currentCycleVerified": false,
+  "publicationReady": false
+}
