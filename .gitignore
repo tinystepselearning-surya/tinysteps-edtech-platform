@@ -9,3 +9,4 @@ coverage/
 .ssr/
 release-evidence/
 .edx-emulator-*.json
+apps/academy-public/src/generated-public-catalogue.json
