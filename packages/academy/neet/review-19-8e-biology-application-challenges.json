@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "neet-bio-19-3-challenge-01",
+      "snapshot": {
+        "stem": "A pulse-labelled secretory protein has entered the rough ER lumen. Which ordered route best explains its appearance outside the cell?",
+        "choices": [
+          {
+            "text": "Golgi → nucleus → lysosome → plasma membrane",
+            "rationale": null
+          },
+          {
+            "text": "ER → mitochondrion → nucleus → plasma membrane",
+            "rationale": null
+          },
+          {
+            "text": "ER → peroxisome → centriole → plasma membrane",
+            "rationale": null
+          },
+          {
+            "text": "ER → Golgi → secretory vesicle → plasma membrane",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Secretory proteins enter the ER lumen, then are transported to the Golgi for processing and sorting. Secretory vesicles fuse with the plasma membrane to release cargo.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-cell-05"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "ER cargo moves through Golgi and secretory vesicles to the membrane for exocytosis",
+      "optionRationales": [
+        "The nucleus is not a normal secretory-protein transit compartment",
+        "Mitochondria do not route ER-lumen secretory proteins",
+        "Peroxisomes and centrioles are not the conventional secretion route",
+        "ER cargo moves through Golgi and secretory vesicles to the membrane for exocytosis"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-02",
+      "snapshot": {
+        "stem": "A reversible competitive inhibitor is added to an enzyme reaction. Raising substrate concentration substantially restores the reaction rate. Which interpretation best fits?",
+        "choices": [
+          {
+            "text": "Substrate competes with inhibitor for the active site",
+            "rationale": null
+          },
+          {
+            "text": "The inhibitor permanently destroys the enzyme",
+            "rationale": null
+          },
+          {
+            "text": "The inhibitor changes the reaction equilibrium",
+            "rationale": null
+          },
+          {
+            "text": "Substrate converts the inhibitor into a product in every reaction",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "In the simple competitive model, substrate and inhibitor compete for access to the active site. High substrate concentration makes substrate binding more likely; the ideal maximum rate is unchanged.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-biomolecules-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Excess substrate competes for active-site occupancy, overcoming reversible inhibition",
+      "optionRationales": [
+        "Excess substrate competes for active-site occupancy, overcoming reversible inhibition",
+        "Permanent destruction would not be reversed by substrate",
+        "Catalysts and inhibitors do not change thermodynamic equilibrium",
+        "Substrate need not chemically transform the inhibitor"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-03",
+      "snapshot": {
+        "stem": "A diploid cell with 2n = 12 undergoes normal meiosis. Immediately after meiosis I, what is the chromosome and chromatid count per daughter cell?",
+        "choices": [
+          {
+            "text": "12 chromosomes and 12 chromatids",
+            "rationale": null
+          },
+          {
+            "text": "6 chromosomes and 12 chromatids",
+            "rationale": null
+          },
+          {
+            "text": "6 chromosomes and 6 chromatids",
+            "rationale": null
+          },
+          {
+            "text": "12 chromosomes and 24 chromatids",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Homologous chromosomes separate in meiosis I, halving chromosome number from 12 to 6. Sister chromatids remain joined, so six replicated chromosomes contain twelve chromatids.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-cell-division-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Homologues separate in meiosis I: 6 chromosomes with 2 chromatids each, hence 12 chromatids",
+      "optionRationales": [
+        "Each daughter has half the homologous chromosome count",
+        "Homologues separate in meiosis I: 6 chromosomes with 2 chromatids each, hence 12 chromatids",
+        "Six chromatids would follow meiosis II",
+        "Twelve chromosomes and 24 chromatids describe the original replicated diploid cell"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-04",
+      "snapshot": {
+        "stem": "A C4 plant and C3 plant are exposed to hot bright conditions with reduced internal CO2. Which mechanism can give the C4 plant an advantage?",
+        "choices": [
+          {
+            "text": "Elimination of the Calvin cycle saves all ATP",
+            "rationale": null
+          },
+          {
+            "text": "Water oxidation occurs only in C3 plants",
+            "rationale": null
+          },
+          {
+            "text": "CO2 concentration near Rubisco reduces oxygenation",
+            "rationale": null
+          },
+          {
+            "text": "C4 leaves use no ATP for carbon fixation",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "C4 plants use an additional carbon-concentrating pathway that raises CO2 near bundle-sheath Rubisco. This suppresses photorespiration, although the pathway consumes extra ATP.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-photosynthesis-06"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "C4 carbon concentration raises CO2 near Rubisco, suppressing its oxygenase reaction",
+      "optionRationales": [
+        "C4 plants retain the Calvin cycle",
+        "Both types perform oxygenic photosynthesis",
+        "C4 carbon concentration raises CO2 near Rubisco, suppressing its oxygenase reaction",
+        "C4 fixation has additional ATP costs"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-05",
+      "snapshot": {
+        "stem": "During a respiratory measurement, a tissue consumes 24 micromoles of O2 and releases 18 micromoles of CO2. What is its respiratory quotient?",
+        "choices": [
+          {
+            "text": "1.33",
+            "rationale": null
+          },
+          {
+            "text": "0.25",
+            "rationale": null
+          },
+          {
+            "text": "6",
+            "rationale": null
+          },
+          {
+            "text": "0.75",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "RQ equals CO2 released divided by O2 consumed. The ratio is 18/24 = 0.75; the common units cancel. This does not by itself identify a unique substrate in mixed metabolism.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-plant-respiration-07"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "RQ=18/24=0.75",
+      "optionRationales": [
+        "1.33 reverses the quotient",
+        "0.25 is the difference divided by oxygen consumed, not RQ",
+        "6 is the absolute difference in micromoles",
+        "RQ=18/24=0.75"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-06",
+      "snapshot": {
+        "stem": "A shoot’s apical bud is removed and lateral buds begin growing more strongly. Which interpretation best explains this observation?",
+        "choices": [
+          {
+            "text": "Removal reduces apical dominance, allowing lateral bud growth",
+            "rationale": null
+          },
+          {
+            "text": "Removal prevents all cytokinin production in roots",
+            "rationale": null
+          },
+          {
+            "text": "Removal forces every lateral bud into dormancy",
+            "rationale": null
+          },
+          {
+            "text": "Removal permanently stops all cell division",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Auxin produced near the shoot apex participates in apical dominance. Removing the apex alters hormonal signalling and may release lateral buds from growth inhibition.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-plant-development-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Removing the apex reduces auxin-associated apical dominance and allows lateral buds to develop",
+      "optionRationales": [
+        "Removing the apex reduces auxin-associated apical dominance and allows lateral buds to develop",
+        "Root cytokinin synthesis does not necessarily cease",
+        "Lateral buds become more active, not dormant",
+        "Observed growth requires continued cell division"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-07",
+      "snapshot": {
+        "stem": "A person’s tidal volume is 450 mL, inspiratory reserve 2500 mL, expiratory reserve 1100 mL and residual volume 1200 mL. What is total lung capacity?",
+        "choices": [
+          {
+            "text": "4050 mL",
+            "rationale": null
+          },
+          {
+            "text": "5250 mL",
+            "rationale": null
+          },
+          {
+            "text": "4800 mL",
+            "rationale": null
+          },
+          {
+            "text": "3600 mL",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Vital capacity is 450 + 2500 + 1100 = 4050 mL. Total lung capacity also includes residual volume, giving 4050 + 1200 = 5250 mL.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-breathing-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "TLC=450+2500+1100+1200=5250 mL",
+      "optionRationales": [
+        "4050 mL is vital capacity, excluding residual volume",
+        "TLC=450+2500+1100+1200=5250 mL",
+        "4800 mL omits tidal volume",
+        "3600 mL includes only the two reserve volumes"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-08",
+      "snapshot": {
+        "stem": "Heart rate rises from 70 to 84 beats/min while stroke volume falls from 84 to 70 mL/beat. What happens to calculated cardiac output?",
+        "choices": [
+          {
+            "text": "It rises to 7.056 L/min",
+            "rationale": null
+          },
+          {
+            "text": "It falls to 4.9 L/min",
+            "rationale": null
+          },
+          {
+            "text": "It remains 5.88 L/min",
+            "rationale": null
+          },
+          {
+            "text": "It falls to 0.588 L/min",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Initial output is 70 × 84 = 5880 mL/min. Final output is 84 × 70 = 5880 mL/min. Both are 5.88 L/min; this is an idealised steady-state calculation.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-circulation-04"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "70×84=84×70=5880 mL/min=5.88 L/min",
+      "optionRationales": [
+        "7.056 L/min assumes unchanged 84 mL stroke volume",
+        "4.9 L/min uses the initial heart rate with final stroke volume",
+        "70×84=84×70=5880 mL/min=5.88 L/min",
+        "0.588 L/min is tenfold too low"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-09",
+      "snapshot": {
+        "stem": "A model nephron has an intact medullary osmotic gradient but collecting ducts become less permeable to water. What is the direct consequence, all else equal?",
+        "choices": [
+          {
+            "text": "Glomerular filtration necessarily stops",
+            "rationale": null
+          },
+          {
+            "text": "All plasma proteins enter Bowman’s capsule",
+            "rationale": null
+          },
+          {
+            "text": "Urea can no longer be filtered",
+            "rationale": null
+          },
+          {
+            "text": "Less water is reabsorbed from collecting ducts",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Collecting-duct water reabsorption depends on permeability and the osmotic gradient. Lower permeability reduces water movement into the surrounding interstitium, tending to increase dilute urine output.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-excretion-05"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Lower water permeability reduces osmotic reabsorption despite the intact gradient",
+      "optionRationales": [
+        "Collecting-duct permeability does not directly stop glomerular filtration",
+        "The filtration barrier is not directly disrupted",
+        "Urea filtration continues independently",
+        "Lower water permeability reduces osmotic reabsorption despite the intact gradient"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-10",
+      "snapshot": {
+        "stem": "A skeletal sarcomere shortens from 2.4 to 2.0 micrometres without changing thick-filament length. Which structural change is expected?",
+        "choices": [
+          {
+            "text": "The Z lines approach each other while A-band length remains constant",
+            "rationale": null
+          },
+          {
+            "text": "The A band shortens by 0.4 micrometres",
+            "rationale": null
+          },
+          {
+            "text": "The Z lines move farther apart",
+            "rationale": null
+          },
+          {
+            "text": "All actin filaments become shorter",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Sliding increases actin-myosin overlap and reduces distance between Z lines. The A band reflects thick filament length and remains essentially unchanged; the I band and H zone narrow.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-movement-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Z lines move closer as thin filaments slide; A-band width reflects constant thick-filament length",
+      "optionRationales": [
+        "Z lines move closer as thin filaments slide; A-band width reflects constant thick-filament length",
+        "A band does not shorten with sliding",
+        "Z-line distance decreases",
+        "Actin filament length does not change"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-11",
+      "snapshot": {
+        "stem": "An experimental blocker prevents voltage-gated sodium channels from opening in an axon. Which phase is most directly impaired?",
+        "choices": [
+          {
+            "text": "Passive resting potassium leak alone",
+            "rationale": null
+          },
+          {
+            "text": "Rapid depolarisation during the action potential",
+            "rationale": null
+          },
+          {
+            "text": "Neurotransmitter synthesis in the cell body",
+            "rationale": null
+          },
+          {
+            "text": "DNA replication in the nucleus",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Rapid depolarisation depends on inward sodium current through voltage-gated channels. Blocking that current directly impairs the rising phase and may prevent impulse propagation.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-neural-control-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Rapid sodium influx produces the action-potential upstroke",
+      "optionRationales": [
+        "Resting potassium leak is not directly blocked",
+        "Rapid sodium influx produces the action-potential upstroke",
+        "Neurotransmitter synthesis is not directly controlled by axonal sodium-channel opening",
+        "Nuclear DNA replication is a different process"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-12",
+      "snapshot": {
+        "stem": "A target tissue loses functional receptors for a peptide hormone while the hormone concentration in blood is unchanged. What follows most directly?",
+        "choices": [
+          {
+            "text": "Every tissue stops responding to all hormones",
+            "rationale": null
+          },
+          {
+            "text": "The peptide hormone becomes a steroid",
+            "rationale": null
+          },
+          {
+            "text": "The tissue’s response to that hormone decreases",
+            "rationale": null
+          },
+          {
+            "text": "The hormone automatically enters the nucleus",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Peptide hormones generally act through membrane receptors and intracellular signalling. Loss of suitable receptors reduces the target tissue’s ability to detect the signal even if blood concentration is unchanged.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-endocrine-control-04"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Fewer functional receptors reduce target-tissue responsiveness at the same hormone concentration",
+      "optionRationales": [
+        "Loss of one receptor type in one tissue does not affect every hormonal pathway",
+        "Receptor loss does not change the hormone's chemical class",
+        "Fewer functional receptors reduce target-tissue responsiveness at the same hormone concentration",
+        "Peptide hormones do not automatically cross the membrane"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    }
+  ]
+}
