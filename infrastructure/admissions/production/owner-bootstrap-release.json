@@ -9,7 +9,7 @@
   },
   "scope": "Tiny Steps Admissions operating tenant / Tiny Steps company; staff-administration only",
   "approval": {
-    "ownerScope": false,
+    "ownerScope": true,
     "registryStorageBinding": false,
     "iamAndExclusiveWriter": false,
     "releaseApproval": false
@@ -22,7 +22,16 @@
     "ownerVerified": true,
     "rulesMatch": true,
     "billingEnabled": true,
-    "source": "owner terminal report and exact-head GitHub CI"
+    "source": "owner terminal report and exact-head GitHub CI",
+    "operatorCommit": "018e036bda5b8e968500ea2d0728905c7a189aa6",
+    "operatorAllThreeCI": "passed"
   },
-  "note": "The local apply entry point checks both this release and the approved storage binding; no environment variable alone can authorize a write. Independent architecture acceptance and operator approval required. Do not deploy portal or Functions from this package."
+  "note": "The local apply entry point checks both this release and the approved storage binding; no environment variable alone can authorize a write. Independent architecture acceptance and operator approval required. Do not deploy portal or Functions from this package.",
+  "businessApproval": {
+    "date": "2026-11-29",
+    "ownerScopeAndProposedBindingsApproved": true,
+    "initialOwnerProvisioningApproved": true,
+    "source": "explicit owner approval in project conversation",
+    "technicalReleaseStillHeld": true
+  }
 }

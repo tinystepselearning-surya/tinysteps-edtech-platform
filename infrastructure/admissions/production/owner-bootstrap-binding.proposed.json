@@ -88,9 +88,19 @@
   "bootstrapMarker": "admissions-owner-bootstrap-v1",
   "firstInstallPolicy": "empty database inventory, no competing writers; otherwise hold for reconciliation",
   "approval": {
-    "ownerScope": false,
+    "ownerScope": true,
     "registryStorageBinding": false,
     "productionWrite": false
   },
-  "note": "Candidate only. Existing source-contract names reused; separate owner grant is an unallocated extension. No cross-project physical binding. No approved item codes created."
+  "note": "Candidate only. Existing source-contract names reused; separate owner grant is an unallocated extension. No cross-project physical binding. No approved item codes created.",
+  "businessApproval": {
+    "date": "2026-11-29",
+    "approved": true,
+    "scope": "Tiny Steps Admissions operating tenant, Tiny Steps EdTech company, nine proposed collection bindings, initial owner and delegated administration through /surya/",
+    "initialPermission": "staff-administration",
+    "futureModules": "full Admissions administration as each separate authorized capability is implemented",
+    "hostname": "admissions.tinystepslearning.com",
+    "source": "explicit owner approval in project conversation",
+    "notRegistryAllocation": true
+  }
 }
