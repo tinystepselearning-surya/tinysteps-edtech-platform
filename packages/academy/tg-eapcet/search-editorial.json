@@ -499,5 +499,1078 @@
     ],
     "editorialStatus": "draft",
     "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-02",
+    "heading": "Mathematical induction for TG EAPCET",
+    "title": "TG EAPCET Mathematical induction | Concepts and Worked Example",
+    "description": "Study mathematical induction for TG EAPCET Mathematics: Can induction start at n=0? Explore a worked example and avoid common errors.",
+    "answer": "Induction proves a statement P(n) for every integer n from a starting value by proving the starting case and the implication P(k) ⇒ P(k+1).",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For a divisibility proof, express the next quantity as the assumed multiple plus another multiple of the divisor. The induction hypothesis is only used at k."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Prove 1+2+…+n=n(n+1)/2. At n=1 both sides are 1. Adding k+1 to k(k+1)/2 gives (k+1)(k+2)/2, establishing the next case."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Checking several numbers is not a proof for all integers; the implication and base case are both necessary."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can induction start at n=0?",
+        "answer": "Yes, if the proposition is defined there and the base case and implication hold from zero."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-03",
+    "heading": "Matrices for TG EAPCET",
+    "title": "TG EAPCET Matrices | Concepts and Worked Example",
+    "description": "Study matrices for TG EAPCET Mathematics: When does a square system have a unique solution? Explore a worked example and avoid common errors.",
+    "answer": "A matrix represents an ordered rectangular array; multiplication combines rows and columns and can represent successive linear transformations.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For a 2×2 matrix with entries a,b,c,d, det A=ad−bc and A⁻¹=(1/det A)[d,−b;−c,a] when det A≠0. A consistent system satisfies rank(A)=rank([A|b])."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For A=[2,1;1,1], det A=1 and A⁻¹=[1,−1;−1,2]. Solving Ax=[5;3] gives x=[2;1]; substitution verifies both equations."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "AB need not equal BA; compatible dimensions do not imply commutativity."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When does a square system have a unique solution?",
+        "answer": "A square coefficient matrix has a unique solution for every right-hand side exactly when its determinant is nonzero."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-04",
+    "heading": "Complex numbers for TG EAPCET",
+    "title": "TG EAPCET Complex numbers | Concepts and Worked Example",
+    "description": "Study complex numbers for TG EAPCET Mathematics: What does multiplying a complex number by i do geometrically? Explore a worked example and avoid common errors.",
+    "answer": "Complex numbers extend real numbers using i²=−1. The pair (a,b) represents a+bi in the Argand plane.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For z=a+bi, conjugate z̄=a−bi, |z|=√(a²+b²), and z=z̄ only if b=0. Polar form is r(cos θ+i sin θ) with quadrant-aware θ."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For z=3+4i, |z|=5. Dividing 1 by z using the conjugate gives (3−4i)/25. The point lies in the first quadrant."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Using arctan(b/a) without checking the quadrant can return the wrong argument."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does multiplying a complex number by i do geometrically?",
+        "answer": "It rotates the Argand-plane point counterclockwise by π/2 without changing its modulus."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-05",
+    "heading": "De Moivre theorem for TG EAPCET",
+    "title": "TG EAPCET De Moivre theorem | Concepts and Worked Example",
+    "description": "Study de moivre theorem for TG EAPCET Mathematics: Why are the roots of unity equally spaced? Explore a worked example and avoid common errors.",
+    "answer": "De Moivre’s theorem converts integer powers of complex numbers into multiplication of the polar angle.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "[r(cos θ+i sin θ)]ⁿ=rⁿ(cos nθ+i sin nθ). For roots with n positive, use angles (θ+2πk)/n for k=0,…,n−1."
+      },
+      {
+        "heading": "Worked example",
+        "text": "The cube roots of 8 are 2, −1+i√3 and −1−i√3: their arguments are 0, 2π/3 and 4π/3, and all have modulus 2."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Taking only the principal argument loses other roots when solving zⁿ=w."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why are the roots of unity equally spaced?",
+        "answer": "Their arguments differ by 2π/n, so their points form a regular polygon on the unit circle."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-06",
+    "heading": "Quadratic expressions for TG EAPCET",
+    "title": "TG EAPCET Quadratic expressions | Concepts and Worked Example",
+    "description": "Study quadratic expressions for TG EAPCET Mathematics: What happens when D=0? Explore a worked example and avoid common errors.",
+    "answer": "A quadratic expression ax²+bx+c with a≠0 has a parabolic graph. Roots determine sign changes and the vertex determines its extremum.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "The discriminant D=b²−4ac controls the number of real roots. The vertex is at x=−b/(2a), and the extreme value is −D/(4a)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For x²−5x+6=(x−2)(x−3), the expression is negative only for 2<x<3. Its minimum at x=5/2 is −1/4."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not include the endpoints in a strict inequality; reverse the sign pattern when the leading coefficient is negative."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What happens when D=0?",
+        "answer": "The parabola touches the horizontal axis at its repeated real root; the sign does not change there."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-07",
+    "heading": "Theory of equations for TG EAPCET",
+    "title": "TG EAPCET Theory of equations | Concepts and Worked Example",
+    "description": "Study theory of equations for TG EAPCET Mathematics: How do you obtain an equation whose roots are twice the original roots? Explore a worked example and avoid common errors.",
+    "answer": "Polynomial coefficients encode symmetric relationships between roots, so new equations can often be constructed without calculating every root.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For ax²+bx+c=0, α+β=−b/a and αβ=c/a. For real coefficients, nonreal roots occur in conjugate pairs. To shift roots by h, substitute x=y−h."
+      },
+      {
+        "heading": "Worked example",
+        "text": "The roots of x²−5x+6=0 sum to 5 and multiply to 6. Their reciprocals sum to 5/6 and multiply to 1/6, giving 6y²−5y+1=0."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Reciprocal-root transformations require nonzero original roots; otherwise a reciprocal is undefined."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do you obtain an equation whose roots are twice the original roots?",
+        "answer": "Substitute x=y/2 in the original polynomial and clear denominators."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-08",
+    "heading": "Permutations and combinations for TG EAPCET",
+    "title": "TG EAPCET Permutations and combinations | Concepts and Worked Example",
+    "description": "Study permutations and combinations for TG EAPCET Mathematics: How many committees of three can be chosen from eight people? Explore a worked example and avoid common errors.",
+    "answer": "Counting problems distinguish ordered arrangements from unordered selections, with restrictions handled before applying a counting formula.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For distinct objects, P(n,r)=n!/(n−r)! and C(n,r)=n!/[r!(n−r)!]. Circular arrangements with rotations equivalent number (n−1)!; repeated objects divide by multiplicity factorials."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Arrange the letters in LEVEL: there are 5!/(2!2!)=30 distinct arrangements, since L and E each occur twice."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not count rotations as different circular seating arrangements unless a fixed position distinguishes them."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How many committees of three can be chosen from eight people?",
+        "answer": "C(8,3)=56, because the order of committee members is irrelevant."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-09",
+    "heading": "Binomial theorem for TG EAPCET",
+    "title": "TG EAPCET Binomial theorem | Concepts and Worked Example",
+    "description": "Study binomial theorem for TG EAPCET Mathematics: How do you locate the constant term in an expansion? Explore a worked example and avoid common errors.",
+    "answer": "The binomial theorem expands a power of a sum and identifies coefficients without multiplying every factor.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For n a nonnegative integer, the term indexed by r is C(n,r)aⁿ⁻ʳbʳ. For a noninteger exponent p, the generalized series for (1+x)ᵖ converges for |x|<1."
+      },
+      {
+        "heading": "Worked example",
+        "text": "The coefficient of x³ in (2+x)⁵ is C(5,3)2²=40. For small x, √(1+x)≈1+x/2 gives √1.04≈1.02."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The generalized binomial series is not generally finite; check convergence before using it."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do you locate the constant term in an expansion?",
+        "answer": "Write the general term, set the resulting exponent of x to zero and check that the index is permitted."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-10",
+    "heading": "Partial fractions for TG EAPCET",
+    "title": "TG EAPCET Partial fractions | Concepts and Worked Example",
+    "description": "Study partial fractions for TG EAPCET Mathematics: Why use partial fractions before integration? Explore a worked example and avoid common errors.",
+    "answer": "Partial fractions decompose a rational function into simpler terms based on the factors of its denominator.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "First divide if the numerator degree is not smaller. A repeated linear factor (x−a)ᵐ needs terms for every power 1 through m; an irreducible quadratic uses a linear numerator."
+      },
+      {
+        "heading": "Worked example",
+        "text": "1/[(x−1)(x+2)]=A/(x−1)+B/(x+2). Setting x=1 gives A=1/3; x=−2 gives B=−1/3."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not omit intermediate powers of repeated denominator factors or use a constant numerator for a general irreducible quadratic."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why use partial fractions before integration?",
+        "answer": "Each simpler term may match a logarithmic, rational or inverse-trigonometric antiderivative."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-11",
+    "heading": "Trigonometric ratios and transformations for TG EAPCET",
+    "title": "TG EAPCET Trigonometric ratios and transformations | Concepts and Worked Example",
+    "description": "Study trigonometric ratios and transformations for TG EAPCET Mathematics: How can a product of two cosines be simplified? Explore a worked example and avoid common errors.",
+    "answer": "Trigonometric ratios relate coordinates on the unit circle and obey identities that transform sums, products and multiple angles.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "sin(A+B)=sin A cos B+cos A sin B; cos 2A=1−2sin²A. Sine and cosine have period 2π, while tangent has period π."
+      },
+      {
+        "heading": "Worked example",
+        "text": "sin 75°=sin(45°+30°)=(√6+√2)/4 by the addition identity."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The formula sin(A+B)=sin A+sin B is not valid; use the full angle-sum identity."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How can a product of two cosines be simplified?",
+        "answer": "Use 2cos A cos B=cos(A+B)+cos(A−B)."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-12",
+    "heading": "Trigonometric equations for TG EAPCET",
+    "title": "TG EAPCET Trigonometric equations | Concepts and Worked Example",
+    "description": "Study trigonometric equations for TG EAPCET Mathematics: When is it safe to divide a trigonometric equation by sin x? Explore a worked example and avoid common errors.",
+    "answer": "A trigonometric equation generally has infinitely many solutions because the functions repeat periodically.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For sin x=sin α, x=nπ+(−1)ⁿα. For cos x=cos α, x=2nπ±α; for tan x=tan α, x=nπ+α, with n an integer."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Solve sin x=1/2 on [0,2π): the reference angle is π/6 and sine is positive in quadrants I and II, giving π/6 and 5π/6."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A principal inverse-trigonometric value alone is not the full solution of a periodic equation."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When is it safe to divide a trigonometric equation by sin x?",
+        "answer": "Only after separately checking all solutions where sin x=0."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-13",
+    "heading": "Inverse trigonometry for TG EAPCET",
+    "title": "TG EAPCET Inverse trigonometry | Concepts and Worked Example",
+    "description": "Study inverse trigonometry for TG EAPCET Mathematics: What is arcsin x+arccos x for real |x|≤1? Explore a worked example and avoid common errors.",
+    "answer": "Inverse trigonometric functions become single-valued by restricting the original functions to principal intervals.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "The principal ranges are arcsin: [−π/2,π/2], arccos: [0,π], and arctan: (−π/2,π/2). The first two accept inputs in [−1,1]."
+      },
+      {
+        "heading": "Worked example",
+        "text": "arcsin(sin 5π/6)=π/6 because sin 5π/6=1/2 and π/6 lies in the principal arcsine range."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "arcsin(sin x) is not x outside the principal interval."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is arcsin x+arccos x for real |x|≤1?",
+        "answer": "It is π/2, as the complementary principal angles have the same sine/cosine relationship."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-14",
+    "heading": "Hyperbolic functions for TG EAPCET",
+    "title": "TG EAPCET Hyperbolic functions | Concepts and Worked Example",
+    "description": "Study hyperbolic functions for TG EAPCET Mathematics: Is tanh x ever equal to 1 for finite real x? Explore a worked example and avoid common errors.",
+    "answer": "Hyperbolic functions are constructed from exponentials and satisfy identities analogous to, but distinct from, circular trigonometry.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "sinh x=(eˣ−e⁻ˣ)/2, cosh x=(eˣ+e⁻ˣ)/2, and cosh²x−sinh²x=1. The inverse of cosh is taken on x≥0."
+      },
+      {
+        "heading": "Worked example",
+        "text": "At x=ln 2, sinh x=(2−1/2)/2=3/4 and cosh x=5/4; their squares differ by 1."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The hyperbolic identity uses subtraction, not the circular identity’s addition."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is tanh x ever equal to 1 for finite real x?",
+        "answer": "No. It approaches 1 as x tends to positive infinity but never attains it."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-15",
+    "heading": "Triangle properties for TG EAPCET",
+    "title": "TG EAPCET Triangle properties | Concepts and Worked Example",
+    "description": "Study triangle properties for TG EAPCET Mathematics: What is the area using two sides and their included angle? Explore a worked example and avoid common errors.",
+    "answer": "Triangle identities connect sides, opposite angles, area and circle radii without requiring a right triangle.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "a/sin A=b/sin B=c/sin C=2R; c²=a²+b²−2ab cos C; area Δ=rs with semiperimeter s and inradius r."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For sides 3,4,5, cos C=(9+16−25)/24=0 for the angle opposite 5. Area=6, s=6, so the inradius is 1."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The side and angle paired in the sine rule must be opposite one another."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the area using two sides and their included angle?",
+        "answer": "Δ=ab sin C/2, where C is the angle between sides a and b."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-16",
+    "heading": "Vector addition for TG EAPCET",
+    "title": "TG EAPCET Vector addition | Concepts and Worked Example",
+    "description": "Study vector addition for TG EAPCET Mathematics: What does a negative scalar do to a nonzero vector? Explore a worked example and avoid common errors.",
+    "answer": "Vectors encode magnitude and direction; componentwise addition represents combined displacement.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For u=(u₁,u₂,u₃), |u|=√(u₁²+u₂²+u₃²). A line through position vector a with direction d≠0 is r=a+td."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Displacements (3,−1,2) and (−1,4,0) add to (2,3,2), with magnitude √17. This resultant is independent of the order of addition."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The magnitude of a sum is generally not the sum of magnitudes."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does a negative scalar do to a nonzero vector?",
+        "answer": "It reverses the direction and scales the magnitude by the absolute value of the scalar."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-17",
+    "heading": "Vector products for TG EAPCET",
+    "title": "TG EAPCET Vector products | Concepts and Worked Example",
+    "description": "Study vector products for TG EAPCET Mathematics: How do you find the distance between two skew lines? Explore a worked example and avoid common errors.",
+    "answer": "Dot, cross and triple products extract geometric information from vectors: angles, oriented areas and volumes.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "u·v=|u||v|cos θ, |u×v|=|u||v|sin θ, and |u·(v×w)| is parallelepiped volume. A zero scalar triple product indicates coplanarity."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For u=(1,2,0) and v=(2,−1,0), u·v=0, so they are perpendicular; u×v=(0,0,−5), giving parallelogram area 5."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Cross product is order-sensitive: v×u=−u×v. The dot product is symmetric."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do you find the distance between two skew lines?",
+        "answer": "For nonparallel directions u,v and points a,b, the distance is |(b−a)·(u×v)|/|u×v|."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-18",
+    "heading": "Dispersion for TG EAPCET",
+    "title": "TG EAPCET Dispersion | Concepts and Worked Example",
+    "description": "Study dispersion for TG EAPCET Mathematics: What does a smaller coefficient of variation indicate? Explore a worked example and avoid common errors.",
+    "answer": "Dispersion measures the spread of data around a central value rather than the location of that centre.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Population variance is Σf(x−μ)²/Σf, and standard deviation is its square root. The coefficient of variation is 100σ/μ percent for a meaningful positive mean."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For 2,4,6, mean=4 and population variance=(4+0+4)/3=8/3. The standard deviation is √(8/3)."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Variance has squared units; standard deviation has the same units as observations."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does a smaller coefficient of variation indicate?",
+        "answer": "For comparable positive-scale data, it indicates less spread relative to the mean."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-19",
+    "heading": "Probability for TG EAPCET",
+    "title": "TG EAPCET Probability | Concepts and Worked Example",
+    "description": "Study probability for TG EAPCET Mathematics: How does Bayes’ theorem reverse a conditional probability? Explore a worked example and avoid common errors.",
+    "answer": "Probability quantifies uncertainty using events, conditional information and rules for combining outcomes.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "P(A∪B)=P(A)+P(B)−P(A∩B); P(A|B)=P(A∩B)/P(B) when P(B)>0. Independence means P(A∩B)=P(A)P(B)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Roll a fair die. Given that the result is even, the sample space is {2,4,6}; the conditional probability of a result greater than 3 is 2/3."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Mutually exclusive events with positive probabilities cannot be independent."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How does Bayes’ theorem reverse a conditional probability?",
+        "answer": "P(A|B)=P(B|A)P(A)/P(B), with the denominator found from the full probability of B."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-20",
+    "heading": "Random variables and distributions for TG EAPCET",
+    "title": "TG EAPCET Random variables and distributions | Concepts and Worked Example",
+    "description": "Study random variables and distributions for TG EAPCET Mathematics: When is the Poisson distribution a useful approximation? Explore a worked example and avoid common errors.",
+    "answer": "A discrete random variable assigns numerical outcomes a probability distribution; expectation and variance summarize the distribution.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For X∼Bin(n,p), P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ, mean=np and variance=np(1−p). A Poisson(λ) variable has mean and variance λ."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For three independent fair coin tosses, P(exactly two heads)=C(3,2)(1/2)³=3/8, and the expected number of heads is 3/2."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The binomial model requires a fixed number of independent trials with the same success probability."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When is the Poisson distribution a useful approximation?",
+        "answer": "It can approximate a binomial with large n, small p and moderate np=λ."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-21",
+    "heading": "Locus for TG EAPCET",
+    "title": "TG EAPCET Locus | Concepts and Worked Example",
+    "description": "Study locus for TG EAPCET Mathematics: How do you describe a fixed distance r from a fixed point (a,b)? Explore a worked example and avoid common errors.",
+    "answer": "A locus is the set of all points satisfying a specified geometric condition; coordinates turn that condition into an equation.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Represent a moving point P=(x,y), express distances or slopes algebraically, simplify, and check for extraneous points introduced by squaring."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Points equidistant from (2,0) and (−2,0) satisfy (x−2)²+y²=(x+2)²+y². Simplifying gives x=0, the perpendicular bisector."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "An algebraic equation obtained by squaring may include points that violate the original restrictions."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do you describe a fixed distance r from a fixed point (a,b)?",
+        "answer": "The locus is the circle (x−a)²+(y−b)²=r² for r>0."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-22",
+    "heading": "Axis transformations for TG EAPCET",
+    "title": "TG EAPCET Axis transformations | Concepts and Worked Example",
+    "description": "Study axis transformations for TG EAPCET Mathematics: Does a change of origin change distances? Explore a worked example and avoid common errors.",
+    "answer": "Coordinate transformations describe the same geometric point relative to a shifted or rotated coordinate frame.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For origin shift to (h,k), x=X+h and y=Y+k. For counterclockwise axis rotation θ, x=Xcos θ−Ysin θ and y=Xsin θ+Ycos θ."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Translate x²+y²−4x+6y−3=0 to origin (2,−3). Completing squares gives X²+Y²=16, revealing the radius 4."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Rotating the axes and actively rotating the point are different transformations with opposite angle conventions."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does a change of origin change distances?",
+        "answer": "No. Translation preserves distances and angles."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-23",
+    "heading": "Straight lines for TG EAPCET",
+    "title": "TG EAPCET Straight lines | Concepts and Worked Example",
+    "description": "Study straight lines for TG EAPCET Mathematics: What is the condition for two nonvertical lines to be perpendicular? Explore a worked example and avoid common errors.",
+    "answer": "A straight line can be represented by slope-intercept, point-slope, normal or general form; choose the form matching the available data.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For Ax+By+C=0 with nonzero normal, distance from (x₀,y₀) is |Ax₀+By₀+C|/√(A²+B²). Parallel lines have proportional normals."
+      },
+      {
+        "heading": "Worked example",
+        "text": "The line through (1,2) with slope 3 is y−2=3(x−1), or 3x−y−1=0. Its distance from the origin is 1/√10."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Vertical lines have undefined slope; use x=constant or general form instead."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the condition for two nonvertical lines to be perpendicular?",
+        "answer": "Their slopes multiply to −1; a vertical and a horizontal line are also perpendicular."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-24",
+    "heading": "Pairs of straight lines for TG EAPCET",
+    "title": "TG EAPCET Pairs of straight lines | Concepts and Worked Example",
+    "description": "Study pairs of straight lines for TG EAPCET Mathematics: What does h²=ab mean for a nonzero homogeneous pair equation? Explore a worked example and avoid common errors.",
+    "answer": "A second-degree homogeneous equation can represent two straight lines through the origin when it factors into real linear forms.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For ax²+2hxy+by²=0, real distinct lines occur when h²>ab. They are perpendicular when a+b=0, provided the equation represents two real lines."
+      },
+      {
+        "heading": "Worked example",
+        "text": "x²−3xy+2y²=(x−y)(x−2y)=0 gives y=x and y=x/2. Their acute angle has tangent |(1−1/2)/(1+1/2)|=1/3."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A general quadratic is not automatically a pair of lines; verify factorization or degeneracy."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does h²=ab mean for a nonzero homogeneous pair equation?",
+        "answer": "It represents a repeated real line, with the usual nondegenerate coefficient assumptions."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-25",
+    "heading": "Circle for TG EAPCET",
+    "title": "TG EAPCET Circle | Concepts and Worked Example",
+    "description": "Study circle for TG EAPCET Mathematics: What is the tangent to x²+y²=r² at (x₁,y₁) on the circle? Explore a worked example and avoid common errors.",
+    "answer": "A circle is the set of points at fixed distance r from its centre; line intersection depends on the perpendicular distance to the centre.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For x²+y²+2gx+2fy+c=0, centre=(−g,−f) and r²=g²+f²−c. A tangent line lies at distance r from the centre."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For x²+y²−6x+4y−3=0, completing squares gives (x−3)²+(y+2)²=16; centre=(3,−2) and radius=4."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The radius is the square root of r²; a negative r² does not define a real circle."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the tangent to x²+y²=r² at (x₁,y₁) on the circle?",
+        "answer": "It is xx₁+yy₁=r²."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-26",
+    "heading": "Systems of circles for TG EAPCET",
+    "title": "TG EAPCET Systems of circles | Concepts and Worked Example",
+    "description": "Study systems of circles for TG EAPCET Mathematics: Does the radical axis exist for disjoint circles? Explore a worked example and avoid common errors.",
+    "answer": "A system of circles is studied by comparing their equations and powers of points; the radical axis consists of points of equal power.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For normalized circle equations S₁=0 and S₂=0, the radical axis is S₁−S₂=0 when centres are distinct. It is perpendicular to the line joining centres."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Subtract x²+y²−4=0 from x²+y²−4x=0 to obtain −4x+4=0, hence x=1. Both intersection points satisfy this line."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Subtract normalized equations; unequal coefficients of x²+y² must be made equal first."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does the radical axis exist for disjoint circles?",
+        "answer": "For circles with different centres it does, even if there is no real common chord."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-27",
+    "heading": "Parabola for TG EAPCET",
+    "title": "TG EAPCET Parabola | Concepts and Worked Example",
+    "description": "Study parabola for TG EAPCET Mathematics: What is the length of the latus rectum for y²=4ax? Explore a worked example and avoid common errors.",
+    "answer": "A parabola consists of points equidistant from a fixed focus and directrix; its eccentricity is 1.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For y²=4ax with a>0, focus=(a,0), directrix x=−a, parametric point=(at²,2at), tangent ty=x+at²."
+      },
+      {
+        "heading": "Worked example",
+        "text": "On y²=8x, a=2. At t=1 the point is (2,4), and its tangent is y=x+2; substitution verifies the contact point."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The focus is at distance a from the vertex, not 4a."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the length of the latus rectum for y²=4ax?",
+        "answer": "It is 4a for a>0."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-28",
+    "heading": "Ellipse for TG EAPCET",
+    "title": "TG EAPCET Ellipse | Concepts and Worked Example",
+    "description": "Study ellipse for TG EAPCET Mathematics: What is the sum of focal distances on an ellipse? Explore a worked example and avoid common errors.",
+    "answer": "An ellipse consists of points whose sum of distances from two foci is constant; eccentricity is less than 1.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For x²/a²+y²/b²=1 with a>b>0, c²=a²−b², eccentricity e=c/a, and tangent at (x₁,y₁) is xx₁/a²+yy₁/b²=1."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For x²/25+y²/9=1, c=4 and e=4/5; foci are (±4,0). At (5,0), the tangent is x=5."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The larger denominator determines the major axis, not automatically the x-axis."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the sum of focal distances on an ellipse?",
+        "answer": "It equals the major-axis length 2a."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-29",
+    "heading": "Hyperbola for TG EAPCET",
+    "title": "TG EAPCET Hyperbola | Concepts and Worked Example",
+    "description": "Study hyperbola for TG EAPCET Mathematics: What does the asymptote describe? Explore a worked example and avoid common errors.",
+    "answer": "A hyperbola consists of points for which the absolute difference of distances from two foci is constant.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For x²/a²−y²/b²=1, c²=a²+b², eccentricity c/a>1, and asymptotes y=±(b/a)x. The tangent at a point uses xx₁/a²−yy₁/b²=1."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For x²/9−y²/16=1, c=5, foci=(±5,0), and asymptotes y=±4x/3."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Unlike an ellipse, the focal-distance parameter satisfies c²=a²+b²."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does the asymptote describe?",
+        "answer": "It is a line approached by a branch as the coordinates grow without bound."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-30",
+    "heading": "Three-dimensional coordinates for TG EAPCET",
+    "title": "TG EAPCET Three-dimensional coordinates | Concepts and Worked Example",
+    "description": "Study three-dimensional coordinates for TG EAPCET Mathematics: How do you obtain a midpoint? Explore a worked example and avoid common errors.",
+    "answer": "Three-dimensional coordinate geometry extends points and distances to ordered triples and supports section formulas along segments.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Distance between A and B is √[(x₂−x₁)²+(y₂−y₁)²+(z₂−z₁)²]. A point dividing AB internally in ratio m:n is (nA+mB)/(m+n)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For A=(1,2,3), B=(5,6,7), the point with AP:PB=1:3 is (3A+B)/4=(2,3,4)."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "External division uses a difference of weighted coordinates and is undefined at equal positive weights."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do you obtain a midpoint?",
+        "answer": "Average the corresponding coordinates of the two endpoints."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-31",
+    "heading": "Direction cosines and ratios for TG EAPCET",
+    "title": "TG EAPCET Direction cosines and ratios | Concepts and Worked Example",
+    "description": "Study direction cosines and ratios for TG EAPCET Mathematics: How do you find the angle between directed lines? Explore a worked example and avoid common errors.",
+    "answer": "Direction cosines describe the angles a directed line makes with the coordinate axes; direction ratios are proportional components.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For direction ratios (a,b,c)≠(0,0,0), normalize by √(a²+b²+c²) to get l,m,n with l²+m²+n²=1."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Direction ratios (2,−3,6) have length 7, so direction cosines are (2/7,−3/7,6/7). The negative second value indicates an obtuse angle with positive y."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Direction ratios need not have unit length; direction cosines do."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do you find the angle between directed lines?",
+        "answer": "Take the dot product of their normalized direction vectors to get the cosine of the angle."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-32",
+    "heading": "Plane for TG EAPCET",
+    "title": "TG EAPCET Plane | Concepts and Worked Example",
+    "description": "Study plane for TG EAPCET Mathematics: When are two planes perpendicular? Explore a worked example and avoid common errors.",
+    "answer": "A plane in three-dimensional space is specified by a point and a nonzero normal vector; its Cartesian equation is linear.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For Ax+By+Cz+D=0, normal is (A,B,C), and point-plane distance is |Ax₀+By₀+Cz₀+D|/√(A²+B²+C²)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "The plane through (1,0,2) normal to (2,−1,3) is 2(x−1)−y+3(z−2)=0, or 2x−y+3z−8=0."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The coefficients of x,y,z give the normal, not a direction lying in the plane."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When are two planes perpendicular?",
+        "answer": "Their nonzero normal vectors have zero dot product."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-33",
+    "heading": "Limits and continuity for TG EAPCET",
+    "title": "TG EAPCET Limits and continuity | Concepts and Worked Example",
+    "description": "Study limits and continuity for TG EAPCET Mathematics: Can a function have a limit at a point where it is undefined? Explore a worked example and avoid common errors.",
+    "answer": "A limit describes the value approached near a point; continuity additionally requires the actual function value to match that limit.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Continuity at a requires f(a) defined and limₓ→ₐf(x)=f(a). Standard limit sin x/x→1 as x→0 uses radians."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For (x²−9)/(x−3), factor (x−3)(x+3) for x≠3. The limit at 3 is 6 even though the original expression is undefined there."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Direct substitution giving 0/0 is indeterminate, not a final answer."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can a function have a limit at a point where it is undefined?",
+        "answer": "Yes. Limits depend on nearby values; defining the point appropriately may remove the discontinuity."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-34",
+    "heading": "Differentiation for TG EAPCET",
+    "title": "TG EAPCET Differentiation | Concepts and Worked Example",
+    "description": "Study differentiation for TG EAPCET Mathematics: What is the derivative of arcsin x? Explore a worked example and avoid common errors.",
+    "answer": "Differentiation measures instantaneous rate of change and tangent slope using a limiting difference quotient.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Use the product rule (uv)'=u'v+uv', quotient rule (u/v)'=(u'v−uv')/v², and chain rule (f(g(x)))'=f'(g(x))g'(x)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For y=sin(x²), the chain rule gives y'=2x cos(x²). At x=0 the derivative is zero."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not differentiate a composite function only at the outer layer; include the inner derivative."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the derivative of arcsin x?",
+        "answer": "1/√(1−x²) for −1<x<1."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-35",
+    "heading": "Applications of derivatives for TG EAPCET",
+    "title": "TG EAPCET Applications of derivatives | Concepts and Worked Example",
+    "description": "Study applications of derivatives for TG EAPCET Mathematics: What does the mean value theorem guarantee? Explore a worked example and avoid common errors.",
+    "answer": "Derivatives support approximation, tangents, related rates and extrema by revealing local changes in a function.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "A differentiable interior extremum has f'(x)=0, but classify using sign changes or a nonzero second derivative. For small Δx, Δy≈f'(x)Δx."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For f(x)=x³−3x, f'=3x²−3 vanishes at ±1. f''=6x gives local maximum at −1 (value 2) and local minimum at 1 (value −2)."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A stationary point is not necessarily an extremum; x³ has a stationary inflection at zero."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does the mean value theorem guarantee?",
+        "answer": "If f is continuous on [a,b] and differentiable on (a,b), some c satisfies f'(c)=[f(b)−f(a)]/(b−a)."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-36",
+    "heading": "Integration for TG EAPCET",
+    "title": "TG EAPCET Integration | Concepts and Worked Example",
+    "description": "Study integration for TG EAPCET Mathematics: When should integration by parts be considered? Explore a worked example and avoid common errors.",
+    "answer": "Indefinite integration finds a family of antiderivatives, using algebraic transformations to match known derivative patterns.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Substitution reverses the chain rule; ∫u dv=uv−∫v du reverses the product rule. Rational integrands may require partial fractions."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For ∫2x cos(x²) dx, let t=x², dt=2x dx. Integrating cos t gives sin(x²)+C; differentiation verifies it."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Include the constant of integration and check domain restrictions, such as ln|x| for 1/x."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When should integration by parts be considered?",
+        "answer": "When the integrand is a product where differentiating one factor simplifies it and integrating the other is feasible."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-37",
+    "heading": "Definite integrals for TG EAPCET",
+    "title": "TG EAPCET Definite integrals | Concepts and Worked Example",
+    "description": "Study definite integrals for TG EAPCET Mathematics: What happens when the integration limits are swapped? Explore a worked example and avoid common errors.",
+    "answer": "A definite integral measures signed accumulation on an interval and is related to antiderivatives by the fundamental theorem of calculus.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For continuous f with antiderivative F, ∫ₐᵇ f(x)dx=F(b)−F(a). On symmetric intervals, odd functions integrate to zero and even functions give twice the half-interval integral."
+      },
+      {
+        "heading": "Worked example",
+        "text": "∫₀²(3x²+1)dx=[x³+x]₀²=10. For area between a curve and the axis, split at sign changes and use absolute contributions."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A definite integral may be negative; geometric area cannot."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What happens when the integration limits are swapped?",
+        "answer": "The integral changes sign: ∫ᵦₐf=−∫ₐᵦf."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-mathematics-38",
+    "heading": "Differential equations for TG EAPCET",
+    "title": "TG EAPCET Differential equations | Concepts and Worked Example",
+    "description": "Study differential equations for TG EAPCET Mathematics: How do order and degree differ? Explore a worked example and avoid common errors.",
+    "answer": "A differential equation relates an unknown function and its derivatives; its order is the highest derivative present.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For a first-order linear equation y'+P(x)y=Q(x), the integrating factor is e^(∫P dx). Separable equations can be written g(y)dy=f(x)dx where division is valid."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Solve y'=2xy. For y≠0, dy/y=2x dx, giving ln|y|=x²+C and y=Ce^(x²). The zero solution is included by C=0."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Dividing by a function of y can lose equilibrium solutions; check them separately."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do order and degree differ?",
+        "answer": "Order is the highest derivative; degree is its power when the equation is polynomial in derivatives."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
   }
 ]
