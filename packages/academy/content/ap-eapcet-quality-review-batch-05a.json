@@ -1,0 +1,2636 @@
+[
+  {
+    "id": "ap26-gap-q-001",
+    "expectedStem": "Which expression rewrites 5ᵏ⁺¹−1 using 5ᵏ−1?",
+    "expectedOptions": [
+      "5(5ᵏ−1)+4",
+      "5(5ᵏ−1)−4",
+      "5ᵏ−1+5",
+      "4(5ᵏ−1)"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Expand 5(5ᵏ−1)+4 to obtain 5ᵏ⁺¹−1.",
+    "expectedChapterId": "ap26-mathematics-induction",
+    "expectedConceptId": "ap26-mathematics-induction-topic-1",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "5(5ᵏ−1)+4=5ᵏ⁺¹−1.",
+    "optionRationales": [
+      "Correct expansion.",
+      "Expands to 5ᵏ⁺¹−9.",
+      "Only adds five.",
+      "Wrong multiplier."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Divisibility induction identity",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-002",
+    "expectedStem": "To prove 1+3+…+(2n−1)=n² by induction, what must be added to k² in the induction step?",
+    "expectedOptions": [
+      "2k−1",
+      "2k+1",
+      "k+1",
+      "2k"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The next odd term is 2(k+1)−1=2k+1; k²+2k+1=(k+1)².",
+    "expectedChapterId": "ap26-mathematics-induction",
+    "expectedConceptId": "ap26-mathematics-induction-topic-1",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Next term at n=k+1 is 2k+1; adding gives (k+1)².",
+    "optionRationales": [
+      "Previous odd term.",
+      "Correct next odd term.",
+      "Not the next odd term generally.",
+      "Even term."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Induction with consecutive odd numbers",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-003",
+    "expectedStem": "What is the angular spacing of consecutive fifth roots of unity?",
+    "expectedOptions": [
+      "π/5",
+      "π/2",
+      "2π/5",
+      "2π"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Five equally spaced points span 2π radians, so the spacing is 2π/5.",
+    "expectedChapterId": "ap26-mathematics-demoivre",
+    "expectedConceptId": "ap26-mathematics-demoivre-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Five equally spaced roots span 2π, hence separation 2π/5.",
+    "optionRationales": [
+      "Half the spacing.",
+      "Spacing for fourth roots.",
+      "Correct spacing.",
+      "Full revolution."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Angular spacing of roots of unity",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-004",
+    "expectedStem": "Which number is a fourth root of unity but not a square root of unity?",
+    "expectedOptions": [
+      "1",
+      "−1",
+      "0",
+      "i"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "i⁴=1, whereas i²=−1, so i is not a square root of 1.",
+    "expectedChapterId": "ap26-mathematics-demoivre",
+    "expectedConceptId": "ap26-mathematics-demoivre-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "i⁴=1 whereas i²=−1.",
+    "optionRationales": [
+      "Both fourth and square root.",
+      "Both fourth and square root.",
+      "Zero is neither.",
+      "Correct fourth root only."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Fourth and square roots of unity",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-005",
+    "expectedStem": "A 1 MHz carrier is amplitude-modulated by a 4 kHz tone. What is the ideal occupied bandwidth?",
+    "expectedOptions": [
+      "8 kHz",
+      "4 kHz",
+      "1 MHz",
+      "1004 kHz"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The lower and upper sidebands are 996 and 1004 kHz, separated by 8 kHz.",
+    "expectedChapterId": "ap26-physics-communications",
+    "expectedConceptId": "ap26-physics-communications-topic-3",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Sidebands at fc±4 kHz span 8 kHz.",
+    "optionRationales": [
+      "Correct double message frequency.",
+      "One sideband offset only.",
+      "Carrier frequency, not width.",
+      "Upper sideband frequency."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Amplitude-modulated signal bandwidth",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-006",
+    "expectedStem": "An AM envelope has maximum amplitude 9 V and minimum amplitude 3 V. What is the modulation index?",
+    "expectedOptions": [
+      "1/3",
+      "1/2",
+      "2",
+      "3/4"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "m=(Amax−Amin)/(Amax+Amin)=(9−3)/(9+3)=0.5.",
+    "expectedChapterId": "ap26-physics-communications",
+    "expectedConceptId": "ap26-physics-communications-topic-3",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "(9−3)/(9+3)=6/12=.5.",
+    "optionRationales": [
+      "Not envelope difference over sum.",
+      "Correct ratio.",
+      "Would indicate overmodulation and does not match envelope.",
+      "Not the ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "AM modulation depth",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-007",
+    "expectedStem": "Which mode can enable an HF radio signal to return to Earth far beyond the transmitter's horizon?",
+    "expectedOptions": [
+      "Ground wave only",
+      "Optical fibre",
+      "Sky wave",
+      "Direct space wave only"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Ionospheric refraction can return suitable HF waves to Earth beyond the geometric horizon.",
+    "expectedChapterId": "ap26-physics-communications",
+    "expectedConceptId": "ap26-physics-communications-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "HF sky waves can return through ionospheric refraction.",
+    "optionRationales": [
+      "Ground waves follow surface.",
+      "Guided optical link is not radio propagation here.",
+      "Correct ionospheric mode.",
+      "Direct space wave is limited by horizon."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Sky-wave propagation",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-008",
+    "expectedStem": "For a line-of-sight radio link over level terrain, what generally increases its radio horizon?",
+    "expectedOptions": [
+      "Lowering both antennas",
+      "Reducing antenna height to zero",
+      "Using a shorter cable only",
+      "Raising the transmitting antenna"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "A higher antenna extends the distance to the horizon, assuming comparable propagation conditions.",
+    "expectedChapterId": "ap26-physics-communications",
+    "expectedConceptId": "ap26-physics-communications-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Horizon distance increases approximately with square root of antenna height.",
+    "optionRationales": [
+      "Reduces horizon.",
+      "Reduces rather than increases horizon.",
+      "Cable length alone does not increase geometric horizon.",
+      "Correct height change."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Line-of-sight radio horizon",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-009",
+    "expectedStem": "A close-packed crystal contains 18 host spheres. How many tetrahedral voids correspond to this number?",
+    "expectedOptions": [
+      "36",
+      "18",
+      "9",
+      "72"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "There are two tetrahedral voids per close-packed host sphere, giving 2×18=36.",
+    "expectedChapterId": "ap26-chemistry-solid-state",
+    "expectedConceptId": "ap26-chemistry-solid-state-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "There are two tetrahedral sites per host sphere: 2×18=36.",
+    "optionRationales": [
+      "Correct count.",
+      "Octahedral site count.",
+      "Half host count, not tetrahedral.",
+      "Four per host is incorrect."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Tetrahedral voids in close packing",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-010",
+    "expectedStem": "An elemental cubic crystal has Z=2, M=60 g/mol and cell volume 5×10⁻²³ cm³. Using NA=6×10²³ mol⁻¹, what is its density?",
+    "expectedOptions": [
+      "2 g/cm³",
+      "4 g/cm³",
+      "8 g/cm³",
+      "12 g/cm³"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Density =2×60/(6×10²³×5×10⁻²³)=120/30=4 g/cm³.",
+    "expectedChapterId": "ap26-chemistry-solid-state",
+    "expectedConceptId": "ap26-chemistry-solid-state-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "ρ=ZM/(NA V)=120/(6×10²³×5×10⁻²³)=4 g/cm³.",
+    "optionRationales": [
+      "Omits Z.",
+      "Correct mass per volume.",
+      "Doubles Z.",
+      "Not the quotient."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Unit-cell density",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-011",
+    "expectedStem": "Which process describes concentration of a dissolved dye on activated charcoal?",
+    "expectedOptions": [
+      "Absorption into a uniform bulk",
+      "Sublimation",
+      "Adsorption",
+      "Distillation"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Dye accumulates at the charcoal surface; the process is adsorption.",
+    "expectedChapterId": "ap26-chemistry-surface",
+    "expectedConceptId": "ap26-chemistry-surface-topic-1",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Dye accumulates on charcoal's surface, including internal pore surfaces.",
+    "optionRationales": [
+      "Bulk uptake is absorption.",
+      "Solid-to-gas phase change.",
+      "Correct surface accumulation.",
+      "Separation by volatility."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Adsorption on a solid surface",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-012",
+    "expectedStem": "At constant temperature, adding a catalyst to a reversible reaction changes which quantity?",
+    "expectedOptions": [
+      "Equilibrium constant",
+      "Standard reaction Gibbs energy",
+      "Equilibrium composition",
+      "Rate of approach to equilibrium"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "A catalyst lowers kinetic barriers for both directions and accelerates equilibration without changing the equilibrium constant.",
+    "expectedChapterId": "ap26-chemistry-surface",
+    "expectedConceptId": "ap26-chemistry-surface-topic-1",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Catalysis changes reaction kinetics, not equilibrium thermodynamics at fixed temperature.",
+    "optionRationales": [
+      "K unchanged.",
+      "Standard Gibbs energy unchanged.",
+      "Equilibrium composition unchanged.",
+      "Correct kinetic effect."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Catalyst and equilibrium",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-013",
+    "expectedStem": "A cell has solute potential −0.8 MPa and pressure potential +0.2 MPa. What is its water potential in the simple model?",
+    "expectedOptions": [
+      "−0.6 MPa",
+      "−1.0 MPa",
+      "+0.6 MPa",
+      "+1.0 MPa"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Add the two potentials: −0.8+0.2=−0.6 MPa.",
+    "expectedChapterId": "ap26-botany-physiology",
+    "expectedConceptId": "ap26-botany-physiology-topic-1",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Ψw=Ψs+Ψp=−.8+.2=−.6 MPa.",
+    "optionRationales": [
+      "Correct algebraic sum.",
+      "Subtracts positive pressure.",
+      "Wrong sign.",
+      "Adds magnitudes."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Plant-cell water potential",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-014",
+    "expectedStem": "Two cells have water potentials −0.2 MPa and −0.5 MPa. Which net water movement is favoured?",
+    "expectedOptions": [
+      "From −0.5 to −0.2",
+      "From −0.2 to −0.5",
+      "No net movement",
+      "Direction depends only on cell size"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Water tends toward lower water potential, from −0.2 to −0.5 MPa.",
+    "expectedChapterId": "ap26-botany-physiology",
+    "expectedConceptId": "ap26-botany-physiology-topic-1",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Net water transfer across a permeable pathway is from higher Ψw −.2 to lower −.5.",
+    "optionRationales": [
+      "Against gradient.",
+      "Correct direction.",
+      "Potentials unequal.",
+      "Size alone does not determine direction."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Water-potential gradient",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-015",
+    "expectedStem": "Which enzyme complex performs biological reduction of atmospheric nitrogen?",
+    "expectedOptions": [
+      "Amylase",
+      "Rubisco",
+      "Nitrogenase",
+      "Nitrate reductase"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Nitrogenase converts N₂ to ammonia using energy and reducing equivalents.",
+    "expectedChapterId": "ap26-botany-physiology",
+    "expectedConceptId": "ap26-botany-physiology-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Nitrogenase catalyses reduction of N₂ to ammonia.",
+    "optionRationales": [
+      "Starch hydrolysis.",
+      "Carbon fixation enzyme.",
+      "Correct nitrogen-fixing enzyme.",
+      "Reduces nitrate, not atmospheric N₂."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Biological nitrogen fixation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-016",
+    "expectedStem": "Why is leghemoglobin important in an effective legume root nodule?",
+    "expectedOptions": [
+      "It fixes nitrogen directly",
+      "It converts nitrate to nitrite",
+      "It replaces nitrogenase",
+      "It regulates free oxygen availability"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Leghemoglobin binds oxygen, helping maintain low free oxygen while supporting bacterial respiration.",
+    "expectedChapterId": "ap26-botany-physiology",
+    "expectedConceptId": "ap26-botany-physiology-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Leghemoglobin buffers free oxygen, protecting oxygen-sensitive nitrogenase while supporting respiration.",
+    "optionRationales": [
+      "Nitrogenase fixes nitrogen.",
+      "Not nitrate reductase.",
+      "Does not replace nitrogenase.",
+      "Correct oxygen regulation."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Leghemoglobin in root nodules",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-017",
+    "expectedStem": "What is the typical direction of binary fission in Euglena?",
+    "expectedOptions": [
+      "Longitudinal",
+      "Transverse",
+      "Only oblique",
+      "No cell division"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Euglena normally divides along its longitudinal axis.",
+    "expectedChapterId": "ap26-zoology-protozoa",
+    "expectedConceptId": "ap26-zoology-protozoa-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Euglena typically divides along its longitudinal axis.",
+    "optionRationales": [
+      "Correct orientation.",
+      "Typical of Paramecium.",
+      "Not normal orientation.",
+      "Asexual division does occur."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Euglena binary fission",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-018",
+    "expectedStem": "Which process in Paramecium exchanges genetic material without immediately increasing the number of individuals?",
+    "expectedOptions": [
+      "Transverse fission",
+      "Conjugation",
+      "Multiple fission",
+      "Budding"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Conjugation involves genetic exchange and nuclear reorganisation, not immediate multiplication.",
+    "expectedChapterId": "ap26-zoology-protozoa",
+    "expectedConceptId": "ap26-zoology-protozoa-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Conjugation exchanges micronuclear genetic material without an immediate net increase in cells.",
+    "optionRationales": [
+      "Increases cell count.",
+      "Correct process.",
+      "Produces multiple offspring.",
+      "Asexual offspring production."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Paramecium sexual exchange",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-019",
+    "expectedStem": "Which structures deliver air directly to tissues in cockroach?",
+    "expectedOptions": [
+      "Pulmonary veins",
+      "Blood capillaries",
+      "Tracheae and tracheoles",
+      "Nephridia"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The insect tracheal system carries air from spiracles through branching tubes toward tissues.",
+    "expectedChapterId": "ap26-zoology-cockroach",
+    "expectedConceptId": "ap26-zoology-cockroach-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Air flows through spiracles, tracheae and tracheoles to tissues.",
+    "optionRationales": [
+      "Vertebrate pulmonary vessels.",
+      "Not principal insect oxygen delivery.",
+      "Correct direct air system.",
+      "Annelid excretion."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cockroach respiratory delivery",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-gap-q-020",
+    "expectedStem": "Which organs take nitrogenous wastes from haemolymph into the gut of a cockroach?",
+    "expectedOptions": [
+      "Gills",
+      "Flame cells",
+      "Nephridia",
+      "Malpighian tubules"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Malpighian tubules collect wastes and discharge them into the alimentary canal, facilitating water conservation.",
+    "expectedChapterId": "ap26-zoology-cockroach",
+    "expectedConceptId": "ap26-zoology-cockroach-topic-2",
+    "expectedDifficulty": null,
+    "expectedSubject": null,
+    "reason": "Malpighian tubules transfer wastes from haemolymph into gut.",
+    "optionRationales": [
+      "Respiration in aquatic animals.",
+      "Flatworm excretory cells.",
+      "Annelid excretory organs.",
+      "Correct insect tubules."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cockroach excretory tubules",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-001",
+    "expectedStem": "Simplify sin 70°+sin 10°.",
+    "expectedOptions": [
+      "2 sin 40° cos 30°",
+      "2 sin 30° cos 40°",
+      "sin 80°",
+      "2 cos 40° cos 30°"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The sum-to-product identity uses the half-sum 40° and half-difference 30°.",
+    "expectedChapterId": "ap26-mathematics-trig-ratios",
+    "expectedConceptId": "ap26-mathematics-trig-ratios-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "sin70+sin10=2sin40 cos30.",
+    "optionRationales": [
+      "Correct mean and half-difference.",
+      "Interchanges mean and half-difference.",
+      "Sine is not additive.",
+      "Wrong sine-to-cosine form."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Sum-to-product identity",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-002",
+    "expectedStem": "On x≥0, solve cosh x=5/4.",
+    "expectedOptions": [
+      "−ln 2",
+      "ln 2",
+      "ln 5",
+      "ln 4"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Set t=eˣ≥1. Then t+1/t=5/2, so 2t²−5t+2=0. The admissible root is t=2.",
+    "expectedChapterId": "ap26-mathematics-hyperbolic-functions",
+    "expectedConceptId": "ap26-mathematics-hyperbolic-functions-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Set t=eˣ≥1: t+1/t=2.5, roots 2 and .5; t=2.",
+    "optionRationales": [
+      "Negative x excluded.",
+      "Correct nonnegative solution.",
+      "cosh ln5=2.6.",
+      "cosh ln4=2.125."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Inverse hyperbolic cosine",
+      "sourcePages": {
+        "engineering": [
+          1,
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-003",
+    "expectedStem": "A triangle has sides 5, 12 and 13. Find its inradius.",
+    "expectedOptions": [
+      "5",
+      "6",
+      "2",
+      "3"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The right triangle has area 30 and semiperimeter 15. Since Δ=rs, r=2.",
+    "expectedChapterId": "ap26-mathematics-triangles",
+    "expectedConceptId": "ap26-mathematics-triangles-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Right triangle area=30; semiperimeter=15; r=30/15=2.",
+    "optionRationales": [
+      "Leg length, not inradius.",
+      "Half longer leg.",
+      "Correct area over semiperimeter.",
+      "Not area divided by semiperimeter."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Triangle inradius",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-004",
+    "expectedStem": "Which vector equation describes the line through (1,2,0) parallel to (3,−1,2)?",
+    "expectedOptions": [
+      "r=(3,−1,2)+t(1,2,0)",
+      "r=t(1,2,0)",
+      "r=(1,2,0)+t(1,1,1)",
+      "r=(1,2,0)+t(3,−1,2)"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "A line is its fixed point plus an arbitrary scalar multiple of its direction vector.",
+    "expectedChapterId": "ap26-mathematics-vector-addition",
+    "expectedConceptId": "ap26-mathematics-vector-addition-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Use fixed point (1,2,0) plus scalar times direction (3,−1,2).",
+    "optionRationales": [
+      "Interchanges point and direction.",
+      "Through origin with wrong direction.",
+      "Wrong direction vector.",
+      "Correct point and direction."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Vector equation of line",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-005",
+    "expectedStem": "For a=(1,2,0), b=(0,1,1), c=(2,5,k), find k for coplanarity.",
+    "expectedOptions": [
+      "1",
+      "2",
+      "−1",
+      "5"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "If c=2a+b then its first two coordinates are (2,5), and its third is 1. Equivalently the scalar triple product is zero only for k=1.",
+    "expectedChapterId": "ap26-mathematics-vector-products",
+    "expectedConceptId": "ap26-mathematics-vector-products-topic-3",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "mathematics",
+    "reason": "a·(b×c)=k−5+4=k−1=0, hence k=1.",
+    "optionRationales": [
+      "Correct determinant zero.",
+      "Triple product 1.",
+      "Triple product −2.",
+      "Triple product 4."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Scalar triple product coplanarity",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-006",
+    "expectedStem": "Which line passes through the intersection of x+y=4 and x−y=2?",
+    "expectedOptions": [
+      "x+y=2",
+      "2x=6",
+      "2x=4",
+      "2y=6"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Add the given equations to obtain 2x=6, a member of their concurrent family.",
+    "expectedChapterId": "ap26-mathematics-straight-lines",
+    "expectedConceptId": "ap26-mathematics-straight-lines-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Adding the given equations yields 2x=6; intersection (3,1).",
+    "optionRationales": [
+      "Sum at intersection is 4.",
+      "Correct line.",
+      "2x=6 not 4.",
+      "2y=2 not 6."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Family of lines through intersection",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-007",
+    "expectedStem": "Two circles of radii 4 and 7 have centres 11 units apart. How many distinct common tangents do they have?",
+    "expectedOptions": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The separation equals the sum of radii, so they touch externally. Two direct tangents and one common tangent at contact remain.",
+    "expectedChapterId": "ap26-mathematics-circles",
+    "expectedConceptId": "ap26-mathematics-circles-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Distance equals sum of radii, so two direct tangents and one common tangent at contact.",
+    "optionRationales": [
+      "Omits tangent at contact.",
+      "Internal tangency count.",
+      "Correct three.",
+      "Four requires separated nonintersecting circles."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "External tangency and common tangents",
+      "sourcePages": {
+        "engineering": [
+          2,
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-008",
+    "expectedStem": "Find the tangent to x²/9+y²/4=1 at (0,2).",
+    "expectedOptions": [
+      "x=2",
+      "y=0",
+      "x=0",
+      "y=2"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Substitute (0,2) into xx₁/9+yy₁/4=1, giving y/2=1.",
+    "expectedChapterId": "ap26-mathematics-ellipse",
+    "expectedConceptId": "ap26-mathematics-ellipse-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "xx₀/9+yy₀/4=1 with (0,2) gives y=2.",
+    "optionRationales": [
+      "Does not contain contact point.",
+      "Not through contact point.",
+      "Normal rather than tangent.",
+      "Correct tangent."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ellipse tangent",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-009",
+    "expectedStem": "Find the z-coordinate of the centroid of (1,0,2), (4,2,5), (0,3,8).",
+    "expectedOptions": [
+      "5",
+      "4",
+      "8",
+      "15"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The centroid averages each coordinate, so z=(2+5+8)/3=5.",
+    "expectedChapterId": "ap26-mathematics-space-coordinates",
+    "expectedConceptId": "ap26-mathematics-space-coordinates-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Average z=(2+5+8)/3=5.",
+    "optionRationales": [
+      "Correct mean.",
+      "Not sum divided by three.",
+      "One vertex coordinate.",
+      "Sum not mean."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Triangle centroid coordinate",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-010",
+    "expectedStem": "Find the tangent slope to y=x³−x at x=2.",
+    "expectedOptions": [
+      "12",
+      "11",
+      "5",
+      "7"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Differentiate to obtain 3x²−1. At x=2, the slope is 12−1=11.",
+    "expectedChapterId": "ap26-mathematics-derivative-applications",
+    "expectedConceptId": "ap26-mathematics-derivative-applications-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "y′=3x²−1; at 2 gives 11.",
+    "optionRationales": [
+      "Omits −1.",
+      "Correct derivative value.",
+      "Incorrect power rule.",
+      "Not derivative at 2."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Derivative as tangent slope",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-011",
+    "expectedStem": "If Iₙ=∫₀^(π/2) sinⁿx dx, find I₄ given I₀=π/2 and Iₙ=(n−1)Iₙ₋₂/n.",
+    "expectedOptions": [
+      "π/8",
+      "3π/8",
+      "3π/16",
+      "π/4"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Apply the recurrence twice: I₂=I₀/2=π/4; I₄=3I₂/4=3π/16.",
+    "expectedChapterId": "ap26-mathematics-integration",
+    "expectedConceptId": "ap26-mathematics-integration-topic-3",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "mathematics",
+    "reason": "I₂=(1/2)(π/2)=π/4; I₄=(3/4)(π/4)=3π/16.",
+    "optionRationales": [
+      "Incorrect recurrence factor.",
+      "Twice correct result.",
+      "Correct two recurrence steps.",
+      "I₂, not I₄."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Reduction formula for trigonometric integral",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-012",
+    "expectedStem": "Why is a physical model tested against measurements?",
+    "expectedOptions": [
+      "To make its assumptions universally true",
+      "To avoid experimental uncertainty",
+      "To prove all future measurements exact",
+      "To check its predictions within a stated domain"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Agreement supports a model in the tested regime; discrepancies can expose limitations.",
+    "expectedChapterId": "ap26-physics-physical-world",
+    "expectedConceptId": "ap26-physics-physical-world-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "Models are assessed by comparing predictions to evidence within assumptions and uncertainties.",
+    "optionRationales": [
+      "Assumptions not universally guaranteed.",
+      "Testing does not eliminate uncertainty.",
+      "Future measurements remain uncertain.",
+      "Correct empirical purpose."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Empirical testing of physical laws",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-013",
+    "expectedStem": "A car slows uniformly from 18 m/s to 6 m/s in 4 s. What distance does it travel?",
+    "expectedOptions": [
+      "48 m",
+      "24 m",
+      "72 m",
+      "36 m"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Average velocity under constant acceleration is (18+6)/2=12 m/s, so displacement=48 m.",
+    "expectedChapterId": "ap26-physics-kinematics",
+    "expectedConceptId": "ap26-physics-kinematics-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Average speed=(18+6)/2=12 m/s; time 4 gives 48 m.",
+    "optionRationales": [
+      "Correct trapezoid area under velocity curve.",
+      "Final speed times time.",
+      "Initial speed times time.",
+      "Not mean speed times time."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Distance with uniform deceleration",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-014",
+    "expectedStem": "Two trains move east at 25 and 17 m/s. What is the velocity of the first relative to the second?",
+    "expectedOptions": [
+      "17 m/s east",
+      "8 m/s east",
+      "42 m/s east",
+      "8 m/s west"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Subtract the second velocity from the first, retaining the sign and direction.",
+    "expectedChapterId": "ap26-physics-kinematics",
+    "expectedConceptId": "ap26-physics-kinematics-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "v₁−v₂=25−17=8 east.",
+    "optionRationales": [
+      "Second train speed.",
+      "Correct difference.",
+      "Sum rather than difference.",
+      "Reverses frame subtraction."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Relative velocity in one dimension",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-015",
+    "expectedStem": "A swimmer moves north at 3 m/s relative to water flowing east at 4 m/s. What is ground speed?",
+    "expectedOptions": [
+      "1 m/s",
+      "12 m/s",
+      "5 m/s",
+      "7 m/s"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The perpendicular velocities add as vectors; magnitude=√(3²+4²)=5 m/s.",
+    "expectedChapterId": "ap26-physics-plane-motion",
+    "expectedConceptId": "ap26-physics-plane-motion-topic-3",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "physics",
+    "reason": "Ground velocity components (4 east,3 north) give √(16+9)=5.",
+    "optionRationales": [
+      "Scalar difference invalid.",
+      "Product, not vector magnitude.",
+      "Correct Pythagorean result.",
+      "Scalar sum invalid."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Perpendicular relative velocities",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-016",
+    "expectedStem": "A car turns on a level circular road of radius 40 m at 10 m/s. Take g=10 m/s². Minimum static friction coefficient?",
+    "expectedOptions": [
+      "0.4",
+      "0.1",
+      "2.5",
+      "0.25"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The required radial force is mv²/r; available friction ≤μmg. Thus μ≥100/400=0.25.",
+    "expectedChapterId": "ap26-physics-laws-motion",
+    "expectedConceptId": "ap26-physics-laws-motion-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "μmg≥mv²/r gives μmin=100/(40×10)=.25.",
+    "optionRationales": [
+      "Inverse of neither correct expression.",
+      "Too small.",
+      "Tenfold too large.",
+      "Correct centripetal condition."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Friction on a level circular road",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-017",
+    "expectedStem": "A force along x is F=4x N with x in metres. Find work from x=0 to 3 m.",
+    "expectedOptions": [
+      "18 J",
+      "36 J",
+      "12 J",
+      "9 J"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Integrate force over displacement: ∫₀³4x dx=2×9=18 J.",
+    "expectedChapterId": "ap26-physics-work-energy",
+    "expectedConceptId": "ap26-physics-work-energy-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Integrate 4x from 0 to 3: 2x² evaluated=18 J.",
+    "optionRationales": [
+      "Correct integral.",
+      "Final force times distance.",
+      "Final force magnitude only.",
+      "Omits factor two."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Work by variable force",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-018",
+    "expectedStem": "Masses 2 kg and 3 kg lie at x=0 and x=5 m. Find their centre of mass.",
+    "expectedOptions": [
+      "5 m",
+      "3 m",
+      "2 m",
+      "2.5 m"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The mass-weighted position is (2×0+3×5)/(2+3)=3 m.",
+    "expectedChapterId": "ap26-physics-rotation",
+    "expectedConceptId": "ap26-physics-rotation-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "xcm=(2×0+3×5)/(2+3)=3 m.",
+    "optionRationales": [
+      "Position of heavier mass.",
+      "Correct weighted mean.",
+      "Uses opposite weight assignment.",
+      "Correct only for equal masses."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Centre of mass",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-019",
+    "expectedStem": "A wheel of radius 0.4 m rolls without slipping at 5 rad/s. Find centre speed.",
+    "expectedOptions": [
+      "0.08 m/s",
+      "5.4 m/s",
+      "2 m/s",
+      "12.5 m/s"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The no-slip constraint is v=Rω=0.4×5=2 m/s.",
+    "expectedChapterId": "ap26-physics-rotation",
+    "expectedConceptId": "ap26-physics-rotation-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "vcm=rω=.4×5=2 m/s.",
+    "optionRationales": [
+      "Divides radius by angular speed.",
+      "Adds quantities with unlike units.",
+      "Correct rolling constraint.",
+      "Angular speed divided by radius."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Rolling without slipping",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-020",
+    "expectedStem": "An oscillator has angular frequency 4 rad/s and displacement 0.2 m. Find acceleration.",
+    "expectedOptions": [
+      "+3.2 m/s²",
+      "−0.8 m/s²",
+      "+0.8 m/s²",
+      "−3.2 m/s²"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "SHM acceleration is −ω²x=−16×0.2=−3.2 m/s².",
+    "expectedChapterId": "ap26-physics-oscillations",
+    "expectedConceptId": "ap26-physics-oscillations-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "a=−ω²x=−16×.2=−3.2 m/s².",
+    "optionRationales": [
+      "Wrong direction.",
+      "Uses ω rather than ω².",
+      "Wrong direction and magnitude.",
+      "Correct restoring acceleration."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "SHM acceleration",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-021",
+    "expectedStem": "What happens to the free oscillation amplitude in a damped oscillator?",
+    "expectedOptions": [
+      "It decreases over time",
+      "It increases indefinitely",
+      "It remains exactly constant",
+      "It changes only with mass"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Dissipative forces remove mechanical energy, reducing amplitude.",
+    "expectedChapterId": "ap26-physics-oscillations",
+    "expectedConceptId": "ap26-physics-oscillations-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "Damping dissipates mechanical energy and reduces the amplitude envelope.",
+    "optionRationales": [
+      "Correct decay.",
+      "No continuous energy supply.",
+      "Only undamped ideal motion.",
+      "Damping also controls amplitude."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Damped free oscillations",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-022",
+    "expectedStem": "Two satellites orbit the same mass in circles of radii R and 4R. What is T₂/T₁?",
+    "expectedOptions": [
+      "16",
+      "8",
+      "4",
+      "2"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Kepler's third law gives T² proportional to r³. The ratio is 4^(3/2)=8.",
+    "expectedChapterId": "ap26-physics-gravitation",
+    "expectedConceptId": "ap26-physics-gravitation-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "T∝r^(3/2), ratio 4^(3/2)=8.",
+    "optionRationales": [
+      "Uses square law.",
+      "Correct Kepler scaling.",
+      "Linear ratio.",
+      "Square-root ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Kepler period ratio",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-023",
+    "expectedStem": "At height equal to Earth's radius, neglect rotation. What fraction of surface gravity acts?",
+    "expectedOptions": [
+      "1/8",
+      "2",
+      "1/4",
+      "1/2"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Distance from Earth's centre doubles, so inverse-square gravity becomes one quarter.",
+    "expectedChapterId": "ap26-physics-gravitation",
+    "expectedConceptId": "ap26-physics-gravitation-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Distance from centre is 2R, so g′/g=(R/2R)²=1/4.",
+    "optionRationales": [
+      "Would require different radius ratio.",
+      "Gravity decreases.",
+      "Correct inverse-square scaling.",
+      "Inverse-linear rather than square."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Gravity at altitude",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-024",
+    "expectedStem": "A Hookean material is under stress 4×10⁶ Pa and strain 0.002. Find stored elastic energy per volume.",
+    "expectedOptions": [
+      "8000 J/m³",
+      "2000 J/m³",
+      "200 J/m³",
+      "4000 J/m³"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Elastic energy density equals half stress times strain: 0.5×4×10⁶×0.002=4000.",
+    "expectedChapterId": "ap26-physics-solids",
+    "expectedConceptId": "ap26-physics-solids-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "u=.5 stress×strain=.5×4×10⁶×.002=4000 J/m³.",
+    "optionRationales": [
+      "Omits half factor.",
+      "Halves twice.",
+      "Incorrect scale.",
+      "Correct area under linear stress-strain curve."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Elastic energy density",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-025",
+    "expectedStem": "A liquid rises 6 cm in a capillary tube. If radius doubles while all other conditions stay fixed, what is the rise?",
+    "expectedOptions": [
+      "3 cm",
+      "12 cm",
+      "6 cm",
+      "1.5 cm"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Capillary rise varies inversely with tube radius for fixed contact angle and liquid.",
+    "expectedChapterId": "ap26-physics-fluids",
+    "expectedConceptId": "ap26-physics-fluids-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "h=2γcosθ/(ρgr), so doubling radius halves height.",
+    "optionRationales": [
+      "Correct inverse proportionality.",
+      "Direct proportionality instead.",
+      "Ignores radius change.",
+      "Inverse-square assumption."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Capillary rise radius dependence",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-026",
+    "expectedStem": "Why can radiation transfer heat through a vacuum?",
+    "expectedOptions": [
+      "It depends on direct solid contact",
+      "It is carried by electromagnetic waves",
+      "It requires colliding air molecules",
+      "It requires fluid circulation"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Thermal radiation propagates electromagnetically without a material medium.",
+    "expectedChapterId": "ap26-physics-thermal",
+    "expectedConceptId": "ap26-physics-thermal-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "Thermal radiation is electromagnetic and requires no material medium.",
+    "optionRationales": [
+      "Conduction requires contact.",
+      "Correct mechanism.",
+      "Convection or conduction needs matter.",
+      "Convection needs fluid."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Radiative heat transfer",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-027",
+    "expectedStem": "For an isolated system undergoing an irreversible process, what happens to its entropy?",
+    "expectedOptions": [
+      "It must remain zero",
+      "It always oscillates",
+      "It increases",
+      "It decreases"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The second law requires positive entropy production in an irreversible isolated-system process.",
+    "expectedChapterId": "ap26-physics-thermodynamics",
+    "expectedConceptId": "ap26-physics-thermodynamics-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "An irreversible process produces positive entropy in isolated system.",
+    "optionRationales": [
+      "Entropy need not be zero.",
+      "Not required by second law.",
+      "Correct strict increase.",
+      "Violates second law."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Second law for isolated system",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-028",
+    "expectedStem": "A reversible heat engine operates between 600 K and 300 K. What is its efficiency?",
+    "expectedOptions": [
+      "25%",
+      "100%",
+      "75%",
+      "50%"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Carnot efficiency is 1−Tc/Th=1−300/600=0.5.",
+    "expectedChapterId": "ap26-physics-thermodynamics",
+    "expectedConceptId": "ap26-physics-thermodynamics-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "η=1−Tc/Th=1−300/600=.5.",
+    "optionRationales": [
+      "Wrong ratio.",
+      "Would require Tc=0 K.",
+      "Incorrect subtraction.",
+      "Correct Carnot efficiency."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Reversible heat-engine efficiency",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-029",
+    "expectedStem": "At fixed absolute temperature, gas A has four times the molar mass of gas B. Find v_rms(A)/v_rms(B).",
+    "expectedOptions": [
+      "1/2",
+      "1/4",
+      "2",
+      "4"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "RMS speed varies inversely as the square root of molar mass at fixed temperature.",
+    "expectedChapterId": "ap26-physics-kinetic-theory",
+    "expectedConceptId": "ap26-physics-kinetic-theory-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "v_rms=√(3RT/M), ratio √(1/4)=1/2.",
+    "optionRationales": [
+      "Correct inverse square root.",
+      "Uses inverse-linear dependence.",
+      "Reverses ratio.",
+      "Reversed and squared ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "RMS molecular speed",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-030",
+    "expectedStem": "For an idealized gas of hard spheres, what happens to mean free path as number density doubles at fixed collision cross-section?",
+    "expectedOptions": [
+      "It quadruples",
+      "It halves",
+      "It doubles",
+      "It is unchanged"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Mean free path is inversely proportional to number density for fixed collision cross-section.",
+    "expectedChapterId": "ap26-physics-kinetic-theory",
+    "expectedConceptId": "ap26-physics-kinetic-theory-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "λ=1/(√2 nσ), doubling density halves λ.",
+    "optionRationales": [
+      "Wrong scaling.",
+      "Correct inverse density dependence.",
+      "Direct rather than inverse dependence.",
+      "Density is relevant."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Mean free path",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-031",
+    "expectedStem": "Two equal coherent waves meet with phase difference π at a point. What is the resultant amplitude?",
+    "expectedOptions": [
+      "2A",
+      "√2 A",
+      "0",
+      "A"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The oscillations are opposite in phase and equal in magnitude, so their displacements cancel.",
+    "expectedChapterId": "ap26-physics-waves",
+    "expectedConceptId": "ap26-physics-waves-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Equal amplitudes with phase difference π cancel, resultant zero.",
+    "optionRationales": [
+      "In-phase sum.",
+      "Quadrature resultant.",
+      "Correct cancellation.",
+      "Single-wave amplitude."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Destructive superposition",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-032",
+    "expectedStem": "A sound source of 600 Hz approaches a stationary observer at 20 m/s. Sound speed is 340 m/s. Find observed frequency.",
+    "expectedOptions": [
+      "566.7 Hz",
+      "600 Hz",
+      "620 Hz",
+      "637.5 Hz"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "For an approaching source, f′=fv/(v−vs)=600×340/320=637.5 Hz.",
+    "expectedChapterId": "ap26-physics-waves",
+    "expectedConceptId": "ap26-physics-waves-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "f′=600×340/(340−20)=637.5 Hz.",
+    "optionRationales": [
+      "Uses receding-source denominator.",
+      "No relative motion result.",
+      "Incorrect approximation.",
+      "Correct approaching-source shift."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Doppler shift moving source",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-033",
+    "expectedStem": "Light travels from air into glass of refractive index 1.5. If sin i=0.6, find sin r.",
+    "expectedOptions": [
+      "0.4",
+      "0.9",
+      "0.6",
+      "0.75"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Snell's law gives 1×0.6=1.5 sin r, hence sin r=0.4.",
+    "expectedChapterId": "ap26-physics-ray-optics",
+    "expectedConceptId": "ap26-physics-ray-optics-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Taking air index 1, sin r=.6/1.5=.4.",
+    "optionRationales": [
+      "Correct refraction.",
+      "Multiplies rather than divides.",
+      "Ignores refractive-index difference.",
+      "Incorrect ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Snell law",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-034",
+    "expectedStem": "An astronomical telescope in normal adjustment has objective focal length 100 cm and eyepiece focal length 5 cm. Find magnification magnitude.",
+    "expectedOptions": [
+      "0.05",
+      "20",
+      "5",
+      "100"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Angular magnification magnitude is fo/fe=100/5=20.",
+    "expectedChapterId": "ap26-physics-ray-optics",
+    "expectedConceptId": "ap26-physics-ray-optics-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Magnitude fo/fe=100/5=20.",
+    "optionRationales": [
+      "Reciprocal.",
+      "Correct focal length ratio.",
+      "Eyepiece focal length, not ratio.",
+      "Objective focal length, not ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Telescope angular magnification",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-035",
+    "expectedStem": "In Huygens' construction, what forms the later wavefront?",
+    "expectedOptions": [
+      "Only the highest-frequency ray",
+      "The line joining all wavelet centres",
+      "The envelope of secondary wavelets",
+      "The individual source at rest"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Each point on an existing wavefront emits secondary wavelets; their forward envelope forms the next wavefront.",
+    "expectedChapterId": "ap26-physics-wave-optics",
+    "expectedConceptId": "ap26-physics-wave-optics-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "Later wavefront is the forward envelope tangent to secondary wavelets.",
+    "optionRationales": [
+      "Not selected by frequency alone.",
+      "Centres lie on previous wavefront.",
+      "Correct envelope.",
+      "Individual source is not later wavefront."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Huygens wavefront",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-036",
+    "expectedStem": "Plane-polarized light of intensity I₀ passes an ideal analyzer at 60° to its polarization. Find transmitted intensity.",
+    "expectedOptions": [
+      "I₀/2",
+      "3I₀/4",
+      "I₀",
+      "I₀/4"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Malus's law gives I=I₀cos²60°=I₀/4.",
+    "expectedChapterId": "ap26-physics-wave-optics",
+    "expectedConceptId": "ap26-physics-wave-optics-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "I=I₀ cos²60=I₀/4.",
+    "optionRationales": [
+      "Uses cos instead of cos².",
+      "Uses sin²60.",
+      "Parallel axes result.",
+      "Correct projection squared."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Malus law",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-037",
+    "expectedStem": "A closed surface encloses charge 2q; another charge q is outside. Find net electric flux.",
+    "expectedOptions": [
+      "2q/ε₀",
+      "3q/ε₀",
+      "q/ε₀",
+      "0"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Gauss's law uses only enclosed charge. External charges contribute zero net flux through the closed surface.",
+    "expectedChapterId": "ap26-physics-charges",
+    "expectedConceptId": "ap26-physics-charges-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Net flux equals enclosed charge/ε₀=2q/ε₀.",
+    "optionRationales": [
+      "Correct enclosed charge.",
+      "Includes external charge.",
+      "Uses wrong enclosed charge.",
+      "Enclosed charge nonzero."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Gauss law",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-038",
+    "expectedStem": "An isolated charged capacitor is completely filled with dielectric of relative permittivity 3. How does voltage change?",
+    "expectedOptions": [
+      "It becomes nine times larger",
+      "It becomes one third",
+      "It triples",
+      "It stays fixed"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Charge remains fixed and capacitance triples, so V=Q/C becomes one third.",
+    "expectedChapterId": "ap26-physics-capacitors",
+    "expectedConceptId": "ap26-physics-capacitors-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Q fixed; capacitance triples, voltage Q/C becomes one third.",
+    "optionRationales": [
+      "Wrong scaling.",
+      "Correct inverse relation.",
+      "Would correspond to reducing capacitance.",
+      "Voltage fixed only if maintained by source."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Dielectric in isolated capacitor",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-039",
+    "expectedStem": "A balanced Wheatstone bridge has P=2 Ω, Q=6 Ω, R=5 Ω. Find S if P/Q=R/S.",
+    "expectedOptions": [
+      "3 Ω",
+      "30 Ω",
+      "15 Ω",
+      "5/3 Ω"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Rearrange the balance relation to S=QR/P=6×5/2=15 Ω.",
+    "expectedChapterId": "ap26-physics-current",
+    "expectedConceptId": "ap26-physics-current-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "2/6=5/S gives S=15 Ω.",
+    "optionRationales": [
+      "Not satisfying ratio.",
+      "Double correct value.",
+      "Correct balanced resistance.",
+      "Inverts ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Wheatstone bridge",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-040",
+    "expectedStem": "At fixed current, what happens to the field of a very long straight wire when radial distance triples?",
+    "expectedOptions": [
+      "It becomes one ninth",
+      "It triples",
+      "It stays fixed",
+      "It becomes one third"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The field B=μ₀I/(2πr) scales as 1/r.",
+    "expectedChapterId": "ap26-physics-moving-charges",
+    "expectedConceptId": "ap26-physics-moving-charges-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "B=μ₀I/(2πr), so at 3r it is B/3.",
+    "optionRationales": [
+      "Inverse-square assumption.",
+      "Direct proportionality.",
+      "Ignores distance.",
+      "Correct inverse radius."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Magnetic field of long wire",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-041",
+    "expectedStem": "A galvanometer of resistance 50 Ω reaches full scale at 2 mA. What series resistance converts it to a 10 V voltmeter?",
+    "expectedOptions": [
+      "4950 Ω",
+      "5000 Ω",
+      "50 Ω",
+      "450 Ω"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Required total resistance=10/0.002=5000 Ω. Subtract the coil resistance of 50 Ω.",
+    "expectedChapterId": "ap26-physics-moving-charges",
+    "expectedConceptId": "ap26-physics-moving-charges-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Total R=V/I=10/.002=5000 Ω, subtract 50 gives 4950.",
+    "optionRationales": [
+      "Correct added series resistance.",
+      "Includes galvanometer resistance.",
+      "Existing coil resistance only.",
+      "Not required total minus coil."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Voltmeter series resistance",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-042",
+    "expectedStem": "A magnetic dipole of moment 2 A m² makes 30° with a uniform 0.5 T field. Find torque magnitude.",
+    "expectedOptions": [
+      "2 N m",
+      "0.5 N m",
+      "1 N m",
+      "0.25 N m"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Torque magnitude=mB sinθ=2×0.5×0.5=0.5 N m.",
+    "expectedChapterId": "ap26-physics-magnetism",
+    "expectedConceptId": "ap26-physics-magnetism-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "τ=mB sin30=2×.5×.5=.5 N m.",
+    "optionRationales": [
+      "Wrong product.",
+      "Correct torque.",
+      "Omits sine.",
+      "Extra sine factor."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Torque on magnetic dipole",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-043",
+    "expectedStem": "A 2 H inductor carries current increasing at 3 A/s. Find magnitude of self-induced emf.",
+    "expectedOptions": [
+      "2 V",
+      "3 V",
+      "6 V",
+      "1.5 V"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Magnitude is L times the current rate of change: 2×3=6 V.",
+    "expectedChapterId": "ap26-physics-induction",
+    "expectedConceptId": "ap26-physics-induction-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Magnitude L dI/dt=2×3=6 V.",
+    "optionRationales": [
+      "Inductance alone.",
+      "Current rate alone.",
+      "Correct product.",
+      "Divides rate by inductance."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Self-induced emf magnitude",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-044",
+    "expectedStem": "A coil of 100 turns and area 0.01 m² rotates at 20 rad/s in a 0.5 T field. Find peak generated emf.",
+    "expectedOptions": [
+      "5 V",
+      "20 V",
+      "100 V",
+      "10 V"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The ideal rotating-coil peak emf is NBAω=100×0.5×0.01×20=10 V.",
+    "expectedChapterId": "ap26-physics-induction",
+    "expectedConceptId": "ap26-physics-induction-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Assume rotation axis perpendicular to field: Emax=NBAω=100×.01×.5×20=10 V.",
+    "optionRationales": [
+      "Half peak value.",
+      "Omits .5 field factor.",
+      "Not product of given quantities.",
+      "Correct peak emf."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Peak AC-generator emf",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-045",
+    "expectedStem": "At resonance in an ideal series RLC circuit, supply is 120 V RMS and R=30 Ω. Find average power.",
+    "expectedOptions": [
+      "480 W",
+      "120 W",
+      "360 W",
+      "0 W"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "At resonance reactive impedances cancel, current=120/30=4 A and power=120×4=480 W.",
+    "expectedChapterId": "ap26-physics-ac",
+    "expectedConceptId": "ap26-physics-ac-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Reactances cancel; P=Vrms²/R=14400/30=480 W.",
+    "optionRationales": [
+      "Correct power.",
+      "Voltage alone.",
+      "Not voltage squared over resistance.",
+      "Current nonzero at resonance."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Resistive power at series resonance",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-046",
+    "expectedStem": "What produces displacement current between charging capacitor plates in Maxwell's description?",
+    "expectedOptions": [
+      "Constant electric flux",
+      "Changing electric flux",
+      "Steady conduction of electrons through ideal dielectric",
+      "A stationary permanent magnet"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Displacement current is proportional to the time derivative of electric flux.",
+    "expectedChapterId": "ap26-physics-em-waves",
+    "expectedConceptId": "ap26-physics-em-waves-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "Id=ε₀ dΦE/dt in vacuum, so changing electric flux produces it.",
+    "optionRationales": [
+      "Constant flux derivative zero.",
+      "Correct changing flux.",
+      "No conduction through ideal dielectric.",
+      "Stationary magnet alone does not create changing electric flux."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Displacement current",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-047",
+    "expectedStem": "Which relation holds for a plane electromagnetic wave in vacuum?",
+    "expectedOptions": [
+      "E is longitudinal and B is transverse",
+      "Only a magnetic field propagates",
+      "E and B are perpendicular and in phase",
+      "E and B are parallel"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "In a vacuum plane wave, both fields are transverse and mutually perpendicular, with simultaneous oscillations.",
+    "expectedChapterId": "ap26-physics-em-waves",
+    "expectedConceptId": "ap26-physics-em-waves-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "In vacuum E and B transverse, mutually perpendicular and in phase.",
+    "optionRationales": [
+      "E is transverse too.",
+      "Both fields present.",
+      "Correct field geometry.",
+      "Fields not parallel."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Plane electromagnetic wave",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-048",
+    "expectedStem": "A nonrelativistic electron's momentum doubles. How does its de Broglie wavelength change?",
+    "expectedOptions": [
+      "It doubles",
+      "It quarters",
+      "It stays constant",
+      "It halves"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The wavelength λ=h/p is inversely proportional to momentum.",
+    "expectedChapterId": "ap26-physics-dual-nature",
+    "expectedConceptId": "ap26-physics-dual-nature-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "λ=h/p; doubling p halves λ.",
+    "optionRationales": [
+      "Direct proportionality wrong.",
+      "Inverse-square assumption.",
+      "Momentum affects wavelength.",
+      "Correct inverse relation."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "de Broglie wavelength",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-049",
+    "expectedStem": "What did large-angle alpha scattering in Rutherford's experiment imply?",
+    "expectedOptions": [
+      "Positive charge is concentrated in a small nucleus",
+      "Positive charge fills the atom uniformly",
+      "Atoms contain no empty space",
+      "Electrons have nuclear mass"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Rare strong deflections indicate a compact massive positively charged region.",
+    "expectedChapterId": "ap26-physics-atoms",
+    "expectedConceptId": "ap26-physics-atoms-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "Rare large deflections imply concentrated positive charge in small nucleus.",
+    "optionRationales": [
+      "Correct nuclear model.",
+      "Diffuse charge cannot account for rare large deflections.",
+      "Atom largely empty space.",
+      "Electron mass much smaller."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Rutherford scattering inference",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-050",
+    "expectedStem": "A Franck–Hertz experiment shows current drops separated by about 4.9 V. What excitation energy does this indicate?",
+    "expectedOptions": [
+      "4.9 J",
+      "4.9 eV",
+      "9.8 eV",
+      "2.45 eV"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "An electron accelerated through 4.9 V gains 4.9 eV, transferred to the atom in an excitation collision.",
+    "expectedChapterId": "ap26-physics-atoms",
+    "expectedConceptId": "ap26-physics-atoms-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "An electron accelerated through 4.9 V gains 4.9 eV.",
+    "optionRationales": [
+      "Joule unit wrong by huge factor.",
+      "Correct one-electron energy.",
+      "Doubles spacing.",
+      "Halves spacing."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Franck-Hertz excitation energy",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-051",
+    "expectedStem": "A nucleus has mass defect 0.02 u. Use 1 u c²≈931.5 MeV. Find binding energy.",
+    "expectedOptions": [
+      "0.02 MeV",
+      "931.5 MeV",
+      "18.63 MeV",
+      "46.58 MeV"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Mass defect times c² gives 0.02×931.5=18.63 MeV.",
+    "expectedChapterId": "ap26-physics-nuclei",
+    "expectedConceptId": "ap26-physics-nuclei-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "BE=.02×931.5=18.63 MeV.",
+    "optionRationales": [
+      "Mass defect numeric value not converted.",
+      "Energy for 1 u.",
+      "Correct conversion.",
+      "Not product for .02 u."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Nuclear binding energy",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-052",
+    "expectedStem": "Why can fusion of light nuclei release energy?",
+    "expectedOptions": [
+      "Products always contain more nucleons",
+      "Electric charge is destroyed",
+      "Nuclear mass always increases",
+      "Products can have greater binding energy per nucleon"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "A more tightly bound final state has lower mass-energy, releasing the difference.",
+    "expectedChapterId": "ap26-physics-nuclei",
+    "expectedConceptId": "ap26-physics-nuclei-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "If products have greater total binding, mass-energy difference can be released; nucleon count conserved in ordinary fusion.",
+    "optionRationales": [
+      "Nucleon number conserved.",
+      "Charge conserved.",
+      "Mass can decrease.",
+      "Correct increase in binding per nucleon for suitable light nuclei."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Fusion energy and binding",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-revision-q-053",
+    "expectedStem": "A transistor in active mode has collector current 3 mA and base current 30 μA. Find current gain β.",
+    "expectedOptions": [
+      "100",
+      "10",
+      "0.01",
+      "90"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Convert 3 mA to 3000 μA. Then β=IC/IB=3000/30=100.",
+    "expectedChapterId": "ap26-physics-semiconductors",
+    "expectedConceptId": "ap26-physics-semiconductors-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "β=Ic/Ib=3 mA/.03 mA=100.",
+    "optionRationales": [
+      "Correct unit conversion and ratio.",
+      "Ten times too small.",
+      "Inverse ratio.",
+      "Not current ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Transistor current gain",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  }
+]
