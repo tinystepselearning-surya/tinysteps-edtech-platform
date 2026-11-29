@@ -54,29 +54,50 @@ export async function preflight(candidate,token){
  const missingSitemap=urls.filter(u=>!candidateUrls.has(u));
  return {mode:'LIVE_READ_ONLY_PREFLIGHT',site,domain:origin,rollbackVersion:before.version,releaseName:before.releaseName,retainedReleaseCount:before.retainedReleaseCount,...comparison,missingSitemap,blocked:comparison.missingNonAssetFiles.length>0||missingSitemap.length>0||!(before.retainedReleaseCount>=2),deployAuthorized:false};
 }
-export async function validateLive(candidate){
- assert.equal(candidate.mode,'INTEGRATED_CANDIDATE_NO_DEPLOYMENT');assert.equal(candidate.routes,321);
+export function previewOrigin(value){
+ const u=new URL(value);
+ assert.ok(u.protocol==='https:'&&u.port===''&&!u.username&&!u.password&&u.pathname==='/'&&!u.search&&!u.hash,'Use an HTTPS preview origin, not a path or credentialed URL');
+ assert.match(u.hostname,/^tiny-steps-academy-7a886--[a-z0-9-]+\.web\.app$/,'Preview site mismatch');
+ return u.origin;
+}
+export async function validateHosted(candidate,target=origin,{preview=false,fetcher=fetch}={}){
+ assert.equal(candidate.mode,'INTEGRATED_CANDIDATE_NO_DEPLOYMENT');
+ assert.equal(candidate.hosting.hosting.site,site);assert.equal(candidate.routes,321);
+ assert.equal(candidate.indexable,185);assert.ok(candidate.files.length>321);
+ assert.equal(new Set(candidate.files.map(f=>normal(f.path))).size,candidate.files.length);
+ const host=preview?previewOrigin(target):origin;
+ if(!preview)assert.equal(target,origin);
  const rows=[];
- // Verify exact route bodies, canonical policy and hosting headers against candidate manifest.
- for(const f of candidate.files.filter(f=>f.path.endsWith('index.html')||['robots.txt','sitemap.xml'].includes(f.path))){
+ for(const f of candidate.files){
+  assert.match(f.sha256,/^[a-f0-9]{64}$/);
   const path=f.path==='index.html'?'/':f.path.endsWith('/index.html')?'/'+f.path.slice(0,-10):'/'+f.path;
   try{
-   const r=await get(origin+path),b=Buffer.from(await r.arrayBuffer());
+   const r=await fetcher(host+path,{redirect:'error',signal:AbortSignal.timeout(20000)});
+   assert.equal(r.status,200,path+' status');
+   const b=Buffer.from(await r.arrayBuffer());
    const isPage=f.path.endsWith('index.html');
    const expectedRobots=candidate.rows.find(x=>x.path===path);
-   const headersOk=!isPage||((r.headers.get('content-security-policy')??'').includes("connect-src 'none'")&&!/noindex/i.test(r.headers.get('x-robots-tag')??''));
+   // Preview channels may have an additional noindex response header.
+   const headersOk=!isPage||((r.headers.get('content-security-policy')??'').includes("connect-src 'none'")&&r.headers.get('x-content-type-options')==='nosniff'&&(preview||!/noindex/i.test(r.headers.get('x-robots-tag')??'')));
    const h=isPage?b.toString('utf8'):'';
    const metaOk=!expectedRobots||(h.includes('rel="canonical" href="'+expectedRobots.canonical+'"')&&h.includes('name="robots" content="'+(expectedRobots.indexable?'index,follow':'noindex,follow')+'"'));
-   rows.push({path,bytesMatch:digest(b)===f.sha256,headersOk,metaOk,ok:digest(b)===f.sha256&&headersOk&&metaOk});
+   const bytesMatch=digest(b)===f.sha256;
+   rows.push({path,bytesMatch,headersOk,metaOk,ok:bytesMatch&&headersOk&&metaOk});
   }catch(e){rows.push({path,ok:false,error:e.message});}
  }
- const notFound=await fetch(origin+'/ap-eapcet/faculty/',{redirect:'manual',signal:AbortSignal.timeout(20000)});
- return {mode:'LIVE_READ_ONLY_VALIDATION',checked:rows.length,passed:rows.filter(r=>r.ok).length,facultyRouteStatus:notFound.status,rows,success:rows.every(r=>r.ok)&&notFound.status===404,indexingVerified:false};
+ const excluded=['/ap-eapcet/faculty/','/review/academic/','/unknown-edx-page/'];
+ const excludedStatus=[];
+ for(const path of excluded){
+  try{const r=await fetcher(host+path,{redirect:'manual',signal:AbortSignal.timeout(20000)});excludedStatus.push({path,status:r.status});}
+  catch(e){excludedStatus.push({path,error:e.message});}
+ }
+ return {mode:preview?'PREVIEW_READ_ONLY_VALIDATION':'LIVE_READ_ONLY_VALIDATION',origin:host,checked:rows.length,passed:rows.filter(r=>r.ok).length,excludedStatus,rows,success:rows.every(r=>r.ok)&&excludedStatus.every(r=>r.status===404),indexingVerified:false,deployAuthorized:false};
 }
+export async function validateLive(candidate){return validateHosted(candidate);}
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
- const [mode,manifest,out]=process.argv.slice(2);assert.ok(['--before','--after'].includes(mode)&&manifest&&out,'Usage: --before|--after MANIFEST OUTPUT_JSON');
+ const [mode,manifest,out,previewUrl]=process.argv.slice(2);assert.ok(['--before','--after','--preview'].includes(mode)&&manifest&&out&&(mode!=='--preview'||previewUrl),'Usage: --before|--after MANIFEST OUTPUT_JSON or --preview MANIFEST OUTPUT_JSON PREVIEW_URL');
  const m=JSON.parse(readFileSync(manifest,'utf8'));
- const r=mode==='--before'?await preflight(m,process.env.EDX_HOSTING_ACCESS_TOKEN):await validateLive(m);
+ const r=mode==='--before'?await preflight(m,process.env.EDX_HOSTING_ACCESS_TOKEN):mode==='--preview'?await validateHosted(m,previewUrl,{preview:true}):await validateLive(m);
  writeFileSync(out,JSON.stringify(r,null,2)+'\n');console.log(JSON.stringify({mode:r.mode,blocked:r.blocked,success:r.success,rollbackVersion:r.rollbackVersion,missingNonAssetFiles:r.missingNonAssetFiles,missingSitemap:r.missingSitemap,checked:r.checked,passed:r.passed},null,2));
  if(r.blocked||r.success===false)process.exitCode=1;
 }
