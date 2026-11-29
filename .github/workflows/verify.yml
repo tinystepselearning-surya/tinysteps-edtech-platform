@@ -112,12 +112,15 @@ jobs:
           export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
           node scripts/prepare-academy-public-emulator.mjs
           "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-public --config .edx-emulator-academy-public.json "node scripts/academy-public-smoke.mjs"
+      - name: Reconcile JEE Main technical acceptance evidence (no deployment)
+        run: node scripts/academy-release-acceptance.mjs
       - name: Capture public release evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: edx-academy-public-candidate
           path: |
+            release-evidence/academy-release-acceptance.json
             release-evidence/academy-public-build.json
             release-evidence/academy-public-hosting.json
             release-evidence/academy-public-seo-audit.json
