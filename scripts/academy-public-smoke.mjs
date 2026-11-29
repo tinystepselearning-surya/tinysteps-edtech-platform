@@ -9,7 +9,7 @@ const origin='http://127.0.0.1:5094';
 const {chromium}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
 const rows=[];let homepageAssets=[],routePerformance=[];
 for(const r of publicRoutes){const response=await fetch(origin+r.path,{redirect:'manual'}),m=publicMetadata(r.id);assert.equal(response.status,200,r.path);assert.ok(!/noindex/i.test(response.headers.get('x-robots-tag')||''),r.path);assert.match(response.headers.get('content-security-policy')||'',/connect-src 'none'/);const html=await response.text();assert.equal(html,readFileSync(resolve('apps/academy-public/dist',reviewRouteFile(r.path)),'utf8'));assert.ok(html.includes('name="robots" content="'+m.robots+'"'));assert.ok(html.includes('rel="canonical" href="'+m.canonical+'"'));rows.push({path:r.path,status:response.status,indexable:m.indexable});}
-for(const path of ['/review/academic/','/review/content/','/review/site-plan/','/review/academic-coverage/','/results/','/neet/','/unknown-edx-page/']){const response=await fetch(origin+path,{redirect:'manual'});assert.equal(response.status,404,path);}
+for(const path of ['/review/academic/','/review/content/','/review/site-plan/','/review/academic-coverage/','/results/','/neet/','/jee-advanced/','/tg-eapcet/','/ap-eapcet/','/classes-6-10/','/unknown-edx-page/']){const response=await fetch(origin+path,{redirect:'manual'});assert.equal(response.status,404,path);}
 assert.equal(await (await fetch(origin+'/sitemap.xml')).text(),publicSitemap());assert.equal(await (await fetch(origin+'/robots.txt')).text(),publicRobots);
 // Verify static HTML does not advertise working controls before hydration.
 const capacitorHtml=await (await fetch(origin+'/jee-main/physics/electrostatics/')).text();
@@ -25,6 +25,18 @@ try{
  assert.ok(homepageAssets.length,'No initial JS assets captured');assert.ok(homepageAssets.reduce((n,a)=>n+a.gzipBytes,0)<=150000,'Homepage initial JS gzip budget exceeded');
  for(const label of ['Learning experience lab','Practice assessment lab','Timed test centre','Study material directory'])assert.equal(await page.getByRole('region',{name:label,exact:true,includeHidden:true}).count(),0,'Unvisited workspace mounted: '+label);
  await page.getByRole('heading',{name:'Build understanding. Practise with purpose.',exact:true}).waitFor();
+ const directory=page.locator('#academy-programmes');
+ assert.equal(await directory.locator('[data-programme]').count(),6);
+ assert.equal(await directory.locator('[data-availability="under-review"]').count(),5);
+ assert.equal(await directory.locator('[data-availability="under-review"] a').count(),0);
+ for(const name of ['JEE Main','JEE Advanced','NEET UG','TG EAPCET','AP EAPCET','School STEM · Classes 6–10'])await directory.getByRole('heading',{name,exact:true}).waitFor();
+ assert.equal(await directory.locator('[data-programme="jee-main"] a').getAttribute('href'),'/jee/');
+ await directory.locator('[data-programme="jee-main"] a').click();
+ await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'Learn, apply and revise',exact:true}).waitFor();
+ await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'Academy home',exact:true}).click();
+ await page.getByRole('heading',{name:'Build understanding. Practise with purpose.',exact:true}).waitFor();
+ assert.equal(new URL(page.url()).pathname,'/');
  const slider=page.getByRole('slider',{name:/Amplitude/});const wave=page.getByRole('img',{name:'Sine wave with amplitude 1',exact:true});
  await wave.waitFor();await page.locator('input[aria-label="Amplitude"]:enabled').waitFor();await slider.focus();await slider.press('End');await page.getByRole('img',{name:'Sine wave with amplitude 2',exact:true}).waitFor();assert.match(await page.locator('.stem-equation').innerText(),/Peak \|y\| = 2\.0/);
  await slider.press('Home');await page.getByRole('img',{name:'Sine wave with amplitude 0.5',exact:true}).waitFor();

@@ -24,16 +24,48 @@ const safeMarkup=h=>{
  s=s.replace('</head>','<meta name="robots" content="noindex,nofollow,noarchive"><meta name="academy-owner-preview" content="true"><link rel="stylesheet" href="/owner-review/review.css"></head>').replace('</body>',hubNav+'</body>');
  return s;
 };
-export async function buildOwnerPreview({root,releaseDir,candidate}){
- const base=join(releaseDir,'combined'),out=join(releaseDir,'owner-review');
- assert.equal(candidate.mode,'INTEGRATED_CANDIDATE_NO_DEPLOYMENT');
- assert.equal(candidate.deployAuthorized,false);assert.equal(candidate.routes,321);
- assert.deepEqual(scan(base),candidate.files);
- assert.ok(!existsSync(out));cpSync(base,out,{recursive:true,errorOnExist:true,force:false});
+// Student release changes only presentation labels, never questions, marking rules or academic status.
+function studentCopyPlugin(){
+ const edits={
+ 'apps/academy-public/src/AdvancedProgramme.tsx':[
+ ['ACADEMIC DEVELOPMENT PREVIEW','INDEPENDENT SELF-STUDY'],
+ ['Development only · no indexing · draft academic content · no production release','Provisional self-study · Historical 2026 reference · Faculty review pending'],
+ ['This is an independent academic development preview based on','These are independent self-study resources based on'],
+ ['must be reconciled with official publications before release','remain subject to reconciliation with official publications'],
+ ['Preview page not found','Page not found'],
+ ['Advanced preview not found','Advanced page not found']],
+ 'apps/tg-eapcet-academy/src/main.tsx':[
+ ['>Internal review<','>Self-study<'],
+ ['Draft academic resources · Not for public release · No payment or account required','Original provisional learning resources · Faculty review pending · No payment or account required'],
+ ['Internal development preview','Independent self-study']],
+ 'apps/tg-eapcet-test-centre/src/Workspace.tsx':[
+ ['TG EAPCET · Internal review','TG EAPCET · Free practice'],
+ [' · Not for public release',''],
+ ['No payment, login or public release.','No payment or login required.'],
+ ['Single-tab draft review.','Single-tab independent practice.']],
+ 'apps/tg-eapcet-lab/src/Workspace.tsx':[
+ ['TG EAPCET · Phase 22A.3C · Local review','TG EAPCET · Visual learning'],
+ [' · Not for public release.','.'],
+ ['Independent academic review preview','Independent academic practice']],
+ 'apps/master-data-lab/src/SchoolStemReview.tsx':[
+ ['SCHOOL STEM · DEVELOPMENT REVIEW','SCHOOL STEM · INDEPENDENT LEARNING'],
+ ['Curriculum & review','Curriculum & sources'],
+ ['Full review catalogue — for inspecting all resources.','Full learning catalogue — explore all available resources.'],
+ ['Open full review catalogue','Open full learning catalogue']],
+ 'apps/neet-lab/programme.mjs':[
+ ['inspect shared Physics and Chemistry candidates','practise shared Physics and Chemistry questions'],
+ ['Physics resource review','Physics practice'],
+ ['Chemistry resource review','Chemistry practice'],
+ ["e('p','Review queue: '+u.reviewQueue)","e('p','Historical scope; independent review pending')"]]
+ };
+ return {name:'student-release-copy',enforce:'pre',transform(s,id){const key=Object.keys(edits).find(k=>id.endsWith('/'+k));if(!key)return;for(const [from,to] of edits[key]){if(!s.includes(from))throw Error('Student copy drift: '+key+' '+from);s=s.replaceAll(from,to);}return s;},transformIndexHtml(h){return h.replaceAll('NEET UG · LOCAL REVIEW','NEET UG · SELF-STUDY').replaceAll('Local review · historical','Independent self-study · historical').replaceAll('Educational review only.','Educational self-study.').replaceAll('This local interactive review requires JavaScript.','This interactive learning workspace requires JavaScript.').replaceAll('NEET UG review experience','NEET UG self-study experience').replaceAll(' · Internal review','').replaceAll(' — review</title>','</title>').replaceAll(' · Draft Test Centre',' · Free Test Centre');}};
+}
+
+export async function buildProgrammeSubtrees({root,out,student=false}){
  const apps=join(root,'apps'),temp=mkdtempSync(join(apps,'owner-preview-generated-'));
  const buildApp=async(app,namespace,plugins=[])=>{
   const dest=join(out,namespace);assert.ok(!existsSync(dest),'Review namespace collision: '+namespace);
-  await build({root:app,configFile:false,publicDir:false,base:'/'+namespace+'/',mode:'production',esbuild:{jsx:'automatic'},logLevel:'warn',plugins,build:{outDir:dest,emptyOutDir:true,sourcemap:false}});
+  await build({root:app,configFile:false,publicDir:false,base:'/'+namespace+'/',mode:'production',esbuild:{jsx:'automatic'},logLevel:'warn',plugins:student?[studentCopyPlugin(),...plugins]:plugins,build:{outDir:dest,emptyOutDir:true,sourcemap:false}});
   assert.ok(existsSync(join(dest,'index.html')));
  };
  const makeEntry=(name,source,title)=>{
@@ -42,7 +74,7 @@ export async function buildOwnerPreview({root,releaseDir,candidate}){
   writeFileSync(join(dir,'main.tsx'),source);return dir;
  };
  try{
-  const advanced=makeEntry('advanced',"import {createRoot} from 'react-dom/client';\nimport {AdvancedProgramme} from '../../academy-public/src/AdvancedProgramme';\ncreateRoot(document.getElementById('root')!).render(<AdvancedProgramme path={location.pathname}/>);",'JEE Advanced — owner review');
+  const advanced=makeEntry('advanced',"import {createRoot} from 'react-dom/client';\nimport {AdvancedProgramme} from '../../academy-public/src/AdvancedProgramme';\ncreateRoot(document.getElementById('root')!).render(<AdvancedProgramme path={location.pathname}/>);",student?'JEE Advanced | Tiny Steps Academy':'JEE Advanced — owner review');
   await buildApp(advanced,'jee-advanced');
   const {candidateRoutes}=await import(pathToFileURL(join(root,'packages/academy/advanced/programme-routes.ts')).href);
   assert.equal(candidateRoutes.length,326);
@@ -55,14 +87,24 @@ export async function buildOwnerPreview({root,releaseDir,candidate}){
    const marker="const auditBox=e('section'";assert.ok(s.includes(marker));neetStripped=true;
    return s.slice(0,s.indexOf(marker)).replace('finalTargetAudit,','');
   }}]);assert.ok(neetStripped);
-  await buildApp(join(apps,'tg-eapcet-lab'),'tg-eapcet');
+  await buildApp(join(apps,student?'tg-eapcet-academy':'tg-eapcet-lab'),'tg-eapcet');
   await buildApp(join(apps,'tg-eapcet-test-centre'),'tg-eapcet/test-centre');
-  const stem=makeEntry('stem',"import {createRoot} from 'react-dom/client';\nimport '../../../packages/design-system/academy-tokens.css';\nimport '../../master-data-lab/src/lab.css';\nimport '../../master-data-lab/src/institutional.css';\nimport {SchoolStemReview} from '../../master-data-lab/src/SchoolStemReview';\ncreateRoot(document.getElementById('root')!).render(<main><SchoolStemReview/></main>);",'School STEM — owner review');
+  const stem=makeEntry('stem',"import {createRoot} from 'react-dom/client';\nimport '../../../packages/design-system/academy-tokens.css';\nimport '../../master-data-lab/src/lab.css';\nimport '../../master-data-lab/src/institutional.css';\nimport {SchoolStemReview} from '../../master-data-lab/src/SchoolStemReview';\ncreateRoot(document.getElementById('root')!).render(<main><SchoolStemReview/></main>);",student?'School STEM foundations | Tiny Steps Academy':'School STEM — owner review');
   let stemStripped=false;const virtual='\0owner-review-stem-no-faculty';
   await buildApp(stem,'classes-6-10',[{name:'stem-owner-student-only',enforce:'pre',resolveId(id,importer){
    if(id==='./SchoolStemQualityReview'&&importer?.endsWith('/SchoolStemReview.tsx')){stemStripped=true;return virtual;}
   },load(id){if(id===virtual)return 'export function SchoolStemQualityReview(){return null}';}}]);assert.ok(stemStripped);
  }finally{rmSync(temp,{recursive:true,force:true});}
+
+}
+
+export async function buildOwnerPreview({root,releaseDir,candidate}){
+ const base=join(releaseDir,'combined'),out=join(releaseDir,'owner-review');
+ assert.equal(candidate.mode,'INTEGRATED_CANDIDATE_NO_DEPLOYMENT');
+ assert.equal(candidate.deployAuthorized,false);assert.equal(candidate.routes,321);
+ assert.deepEqual(scan(base),candidate.files);
+ assert.ok(!existsSync(out));cpSync(base,out,{recursive:true,errorOnExist:true,force:false});
+ await buildProgrammeSubtrees({root,out});
  const hub=join(out,'owner-review');mkdirSync(hub);
  const style=css+'body.owner-hub{margin:0;background:#edf3f7;color:#132d43;font:16px/1.5 system-ui}main.owner-main{max-width:1100px;padding:32px 20px;margin:auto}.owner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.owner-grid article{background:white;border:1px solid #d2dce5;border-radius:12px;padding:18px}.owner-grid a{color:#006f70}h1{line-height:1.2}';
  writeFileSync(join(hub,'review.css'),style);

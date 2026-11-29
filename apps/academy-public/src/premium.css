@@ -143,3 +143,22 @@ body.academy-public{--ac-navy:#142b50;--ac-navy-deep:#081629;--ac-ink:#162b43;--
  .academy-public .academy-public-home .premium-actions{margin:18px 0}
 }
 }
+
+/* R04 — Academy-wide directory, existing JEE workspace remains a distinct page. */
+@media screen{
+.academy-public .academy-programme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.7vw,22px)}
+.academy-public .academy-programme-card{display:flex;flex-direction:column;min-width:0;padding:clamp(16px,2.2vw,28px);border-top:3px solid #3972a5;background:#fff}
+.academy-public .academy-programme-card[data-availability="available"]{border-top-color:#087b85}
+.academy-public .academy-programme-top{display:flex;align-items:center;gap:12px;justify-content:space-between;min-width:0}
+.academy-public .academy-programme-symbol{display:grid;place-items:center;min-width:48px;height:48px;padding:0 6px;border-radius:12px;background:#eaf3fe;color:#1e4e83;font-size:1.02rem;font-weight:750;flex-shrink:0}
+.academy-public .academy-programme-category{font-size:.67rem;letter-spacing:.06em;text-align:right;color:#41617f;font-weight:750;overflow-wrap:anywhere}
+.academy-public .academy-programme-card h3{font-size:clamp(1.2rem,1.8vw,1.55rem);margin:20px 0 8px;color:#142b50}
+.academy-public .academy-programme-card p{margin:0 0 14px;color:var(--ac-muted);line-height:1.6}
+.academy-public .academy-programme-topics{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 20px}
+.academy-public .academy-programme-topics li{border:1px solid #d4e2f0;background:#f1f6fc;padding:5px 9px;border-radius:7px;font-size:.77rem;color:#2d506d;max-width:100%;overflow-wrap:anywhere}
+.academy-public .academy-programme-bottom{margin-top:auto;padding-top:12px;border-top:1px solid var(--ac-line)}
+.academy-public .academy-programme-status{display:block;color:#526981;font-size:.83rem;font-weight:650;padding:8px 0}
+.academy-public .jee-hero-tagline{color:#e9f6ff;line-height:1.18;font-size:clamp(1.25rem,2.5vw,2.2rem);font-weight:720;letter-spacing:-.04em;margin:0 0 12px}
+@media(max-width:920px){.academy-public .academy-programme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.academy-public .academy-programme-grid{grid-template-columns:minmax(0,1fr)}.academy-public .academy-programme-bottom .inst-primary{width:100%;justify-content:center}}
+}
