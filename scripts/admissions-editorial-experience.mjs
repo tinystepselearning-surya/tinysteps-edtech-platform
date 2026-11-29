@@ -1,8 +1,8 @@
 // W07.8D: public editorial pages. Preserve historical source distinctions and original body evidence.
 import assert from 'node:assert/strict';
-import {resultPanels,panelNote} from './admissions-result-panels.mjs';
+import {resultPanels,panelNote,iitDestinations,nitDestinations} from './admissions-result-panels.mjs';
 import {authoritySources} from './admissions-leadership-content.mjs';
-import {ipeResults,brochureCoverage} from './admissions-brochure-content.mjs';
+import {ipeResults,brochureCoverage,displayedScores,destinationExamples} from './admissions-brochure-content.mjs';
 const base='/sri-rama/';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const a=(url,label,cls='')=>'<a href="'+esc(url)+'"'+(cls?' class="'+cls+'"':'')+'>'+esc(label)+'</a>';
@@ -35,13 +35,50 @@ function sectionBody(html,title,fn){
  return html.slice(0,start)+fn(html.slice(start,end))+html.slice(end);
 }
 const brochureUrl=e=>authoritySources[e===2023?'brochure2023':'brochure2025'];
-function resultChart(){
- const max=Math.max(...resultPanels.flatMap(r=>[r.engineering,r.medicalRelated,r.ipe]));
- const keys=[['Engineering','engineering'],['Medical and related','medicalRelated'],['Intermediate marks','ipe']];
- return '<div class="sr-evidence-chart" aria-label="Historical displayed result entries by brochure edition">'+resultPanels.map(r=>'<article><span class="sr-kicker">'+r.edition+' BROCHURE</span><h3>Displayed result entries</h3><div class="sr-chart-rows">'+keys.map(([label,key])=>'<div class="sr-chart-row"><div><span>'+label+'</span><strong>'+r[key]+'</strong></div><svg viewBox="0 0 '+max+' 5" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="'+max+'" height="5" rx="1" fill="#e4edf6"/><rect width="'+r[key]+'" height="5" rx="1" class="sr-bar sr-bar-'+key+'"/></svg></div>').join('')+'</div>'+a(brochureUrl(r.edition),'Read original '+r.edition+' brochure (PDF)','sr-text-link')+'</article>').join('')+'</div>';
+// Calculate from the existing public score groups, cross-checked against
+// the private JSON offline. Never import raw student records into a public build.
+function scoreGroups(){
+ return displayedScores.map(g=>{
+  const source=ipeResults.find(x=>x.edition===g.edition);
+  const rows=g.rows.map(([stream,values])=>{
+   const reference=source.rows.find(x=>x[0]===stream);assert.ok(reference);
+   const scores=values.split('; ').flatMap(v=>{const m=v.match(/^(\d+)(?: × (\d+))?$/);assert.ok(m);return Array(Number(m[2]||1)).fill(Number(m[1]));});
+   const max=reference[2];assert.ok(scores.every(x=>x>=0&&x<=max));assert.equal(Math.max(...scores),reference[1]);
+   return {stream,scores,max,high:Math.max(...scores),low:Math.min(...scores),above95:scores.filter(x=>100*x>=95*max).length,above98:scores.filter(x=>100*x>=98*max).length};
+  });
+  const count=rows.reduce((n,r)=>n+r.scores.length,0);assert.equal(count,resultPanels.find(p=>p.edition===g.edition).ipe);
+  return {year:g.year,edition:g.edition,rows,count,above95:rows.reduce((n,r)=>n+r.above95,0),above98:rows.reduce((n,r)=>n+r.above98,0)};
+ });
 }
-function markShowcase(){
- return '<div class="sr-marks-grid">'+ipeResults.map(r=>'<article><p class="sr-kicker">'+esc(r.year)+'</p><h3>Selected highest displayed marks</h3><div class="sr-mark-list">'+r.rows.map(([stream,marks,maximum])=>'<div><span>'+esc(stream)+'</span><strong>'+marks+'<small> / '+maximum+'</small></strong></div>').join('')+'</div>'+a(brochureUrl(r.edition),'Source brochure (PDF)','sr-text-link')+'</article>').join('')+'</div>';
+const resultSection=(id,title,body)=>'<section class="content-section sr-results-section" id="'+id+'"><div class="section-heading"><span class="section-marker" aria-hidden="true"></span><h2>'+esc(title)+'</h2></div>'+body+'</section>';
+const percent=(score,max)=>(100*score/max).toFixed(2).replace(/\.?0+$/,'')+'%';
+const metric=(value,label,detail)=>'<article><strong>'+esc(value)+'</strong><h3>'+esc(label)+'</h3>'+p(detail)+'</article>';
+const list=items=>'<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+function resultHero(){
+ const g=scoreGroups().find(x=>x.edition===2025),senior=g.rows.find(r=>r.stream==='Senior MPC'),junior=g.rows.find(r=>r.stream==='Junior MPC');
+ return '<aside class="sr-editorial-panel sr-results-hero" data-editorial="achievements" aria-label="2024 intermediate examination highlights"><p class="sr-kicker">2024 IPE · SELECTED TOP SCORES</p><div class="sr-results-hero-number"><strong>'+senior.high+'<small> / '+senior.max+'</small></strong><span>Senior MPC · '+percent(senior.high,senior.max)+'</span></div><div class="sr-results-hero-number"><strong>'+junior.high+'<small> / '+junior.max+'</small></strong><span>Junior MPC · '+percent(junior.high,junior.max)+'</span></div><div class="sr-editorial-panel-links">'+a('#section-1','Explore academic results ↓')+a('#section-3','College destinations ↓')+'</div></aside>';
+}
+function resultsFirst(html){
+ const groups=scoreGroups(),g=groups.find(x=>x.edition===2025);
+ const mpc=g.rows.find(r=>r.stream==='Junior MPC'),bipc=g.rows.find(r=>r.stream==='Junior BiPC');
+ const destinations=[...new Set(destinationExamples.flatMap(x=>x.engineering))].filter(x=>!/^IIT |^NIT /.test(x));
+ const medical=[...new Set(destinationExamples.flatMap(x=>x.medical))];
+ const table=(group)=>'<div class="table-scroll"><table><caption>'+esc(group.year)+' · selected score entries</caption><thead><tr><th scope="col">Stream</th><th scope="col">Highest shown</th><th scope="col">Score range</th><th scope="col">Entries</th><th scope="col">95% or above</th></tr></thead><tbody>'+group.rows.map(r=>'<tr><th scope="row">'+esc(r.stream)+'</th><td>'+r.high+'/'+r.max+'</td><td>'+r.low+'–'+r.high+'</td><td>'+r.scores.length+'</td><td>'+r.above95+'</td></tr>').join('')+'</tbody></table></div>';
+ const sections=[
+ ['section-1','Academic excellence in numbers','<p>2024 Intermediate Public Examination · selected results showcased by Sri Raama.</p><div class="sr-result-metrics">'+metric(g.above95+' / '+g.count,'Scores of 95% or above','Across the showcased IPE results')+metric(g.above98+' / '+g.count,'Scores of 98% or above','Across the same selected results')+metric(mpc.scores.length,'Junior MPC score entries',mpc.low+'–'+mpc.high+' out of '+mpc.max)+metric(bipc.scores.length,'Junior BiPC score entries',bipc.low+'–'+bipc.high+' out of '+bipc.max)+'</div><p class="source-note">These counts describe selected displayed score entries only, not all enrolled students or a college-wide success rate.</p>'],
+ ['section-2','Top marks across intermediate streams','<div class="sr-result-metrics sr-result-streams">'+g.rows.map(r=>metric(r.high+'/'+r.max,r.stream,percent(r.high,r.max)+' · 2024 IPE')).join('')+'</div>'+table(g)],
+ ['section-3','From Sri Raama to leading colleges','<p>Reported student destinations in engineering and medicine, including IITs, NIT and government medical colleges.</p><div class="cards sr-result-destinations"><article><h3>IITs &amp; NIT</h3>'+list([...iitDestinations,...nitDestinations])+'</article><article><h3>Engineering &amp; university destinations</h3>'+list(destinations)+'</article><article><h3>Medical college destinations</h3>'+list(medical)+'</article></div><p class="source-note">Selected reported destinations from the 2023 and 2025 institutional publications; not verified unique admission totals or an exhaustive list.</p>'],
+ ['section-4','Explore earlier academic results',table(groups.find(x=>x.edition===2023))+'<p>Earlier score examples from the 2023 edition. Its IPE examination year has not been established for every entry.</p>'],
+ ['section-5','Sources and result definitions','<details><summary>View original sources and how the results are counted</summary>'+p(panelNote)+'<p>'+a(brochureUrl(2023),'2023 academic prospectus (PDF)')+' · '+a(brochureUrl(2025),'2025 academic prospectus (PDF)')+'</p><p>Historical results do not guarantee future performance. These are Sri Raama institutional outcomes, not Tiny Steps Academy online course results.</p></details>'],
+ ['section-6','Plan your academic journey','<p>Explore the preparation pathways that match your goals.</p><div class="w77-actions">'+a(base+'programmes/jee/','JEE preparation','action')+a(base+'programmes/neet/','NEET preparation','action secondary')+a(base+'programmes/','All programmes')+a(base+'apply/','Admission guidance')+'</div>']
+ ];
+ // Replace exact original numbered sections; preserve other enrichment.
+ const blocks=[...html.matchAll(/<section class="content-section" id="section-\d+">[\s\S]*?<\/section>/g)];assert.equal(blocks.length,10,'Expected ten original achievement sections');
+ const first=blocks[0].index,last=blocks.at(-1).index+blocks.at(-1)[0].length;
+ assert.ok(blocks.every((b,i)=>i===0||html.slice(blocks[i-1].index+blocks[i-1][0].length,b.index).trim()===''),'Unexpected content between achievement sections');
+ html=html.slice(0,first)+sections.map(([id,title,body])=>resultSection(id,title,body)).join('')+html.slice(last);
+ const nav=/<div class="section-links">[\s\S]*?<\/div>/;assert.match(html,nav);
+ return html.replace(nav,()=>'<div class="section-links">'+sections.map(([id,title])=>a('#'+id,title)).join('')+'</div>');
 }
 function cardClass(body,cls){assert.ok(body.includes('<div class="cards">'));return body.replace('<div class="cards">','<div class="cards '+cls+'">');}
 function journey(items,cls='sr-editorial-journey'){return '<ol class="'+cls+'">'+items.map((x,i)=>'<li><span aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+esc(x.title)+'</h3>'+p(x.text)+'</div></li>').join('')+'</ol>';}
@@ -49,16 +86,9 @@ export function refineEditorialPage(html,page,{campusDirectory,programmes}){
  const kind=page.kind;if(!Object.hasOwn(narratives,kind))return html;
  const panel=/<aside class="hero-visual[^"]*"[^>]*>[\s\S]*?<\/aside>/;
  assert.match(html,panel,'Missing original editorial panel '+page.path);
- html=html.replace(panel,()=>hero(kind)).replace('sr-inner-'+kind+'"','sr-inner-'+kind+' sr-editorial-page"');
+ html=html.replace(panel,()=>kind==='achievements'?resultHero():hero(kind)).replace('sr-inner-'+kind+'"','sr-inner-'+kind+' sr-editorial-page"');
  if(kind==='achievements'){
-  html=sectionBody(html,'Academic results documented in our brochures',body=>{
-   const re=/<div class="result-evidence">[\s\S]*?<\/article><\/div>/;assert.match(body,re);
-   return body.replace(re,()=>resultChart());
-  });
-  html=sectionBody(html,'Intermediate examination marks',body=>markShowcase()+body);
-  html=sectionBody(html,'Historical student outcomes',body=>body.replace('class="milestones"','class="milestones sr-milestone-timeline"'));
-  // Original data tables and the complete panel note remain present.
-  assert.ok(html.includes(esc(panelNote)));
+  html=resultsFirst(html);
  }else if(kind==='methodology'){
   html=sectionBody(html,'Our academic approach',b=>cardClass(b,'sr-practice-grid'));
   html=sectionBody(html,'A structured learning routine',b=>cardClass(b,'sr-rhythm-grid'));

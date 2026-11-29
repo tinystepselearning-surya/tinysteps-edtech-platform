@@ -49,6 +49,7 @@ export function evaluatePage({path,html,header,indexed}){
  if(m.invalidSchema)issue('INVALID_JSON_LD','high');
  return {...m,findings};
 }
+export function assertExactInventory(actual,expected){assert.equal(new Set(actual).size,actual.length,'duplicate actual path');assert.equal(new Set(expected).size,expected.length,'duplicate manifest path');assert.deepEqual([...actual].sort(),[...expected].sort(),'artifact inventory mismatch');}
 function scan(root){const names=[];function visit(d){for(const n of readdirSync(d).sort()){const p=join(d,n),s=lstatSync(p);assert.ok(!s.isSymbolicLink(),p);if(s.isDirectory())visit(p);else{assert.ok(s.isFile());names.push(relative(root,p).split(sep).join('/'));}}}visit(root);return names;}
 async function readLive(path){
  // Never follow redirects or contact linked external sites.
@@ -63,7 +64,7 @@ export async function audit(release,out){
  assert.equal(manifest.sourceHead,accepted);assert.equal(manifest.routes,786);assert.equal(manifest.indexable,185);assert.equal(manifest.files.length,831);assert.equal(manifest.programmes.length,6);
  assert.equal(verification.applicationCspViolations,0);assert.equal(verification.screenshotFreeApplicationAcceptance,true);assert.equal(verification.fileHashesVerified,831);
  assert.equal(config.hosting.site,'tiny-steps-academy-7a886');
- assert.deepEqual(scan(root),manifest.files.map(f=>f.path).sort());
+ assertExactInventory(scan(root),manifest.files.map(f=>f.path));
  const policy=config.hosting.headers.find(h=>h.source==='**').headers.find(h=>h.key==='Content-Security-Policy').value;
  const indexed=new Set(sitemap(readFileSync(join(root,'sitemap.xml'),'utf8')));
  assert.equal(indexed.size,185);
