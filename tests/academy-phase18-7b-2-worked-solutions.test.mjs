@@ -150,3 +150,21 @@ test('Phase 18.7B.2: exact quality screens improve without changing scored inven
  assert.equal(a.summary.conceptsWithQuestions,205);assert.equal(a.summary.conceptsWithOneQuestion,46);
  assert.equal(a.currentCycleVerified,false);assert.equal(a.facultyApproved,false);assert.equal(a.publicationReady,false);
 });
+
+test('cross-subject lexical advisory and single-question queue reconcile the entire catalogue',()=>{
+ const a=auditAcademic(),bySubject=a.subjects.map(s=>s.total);
+ const expectedPairs=bySubject[0]*bySubject[1]+bySubject[0]*bySubject[2]+bySubject[1]*bySubject[2];
+ assert.equal(a.duplicateScreen.crossSubjectPairs,expectedPairs);
+ assert.ok(a.duplicateScreen.crossSubjectEligiblePairs<=expectedPairs);
+ assert.equal(a.priority.singleQuestionConcepts.length,46);
+ for(const c of a.priority.singleQuestionConcepts){assert.equal(c.questionIds.length,1);assert.ok(c.lessonIds.length);assert.ok(c.unitIds.length);assert.ok(allDrafts.find(d=>d.id===c.questionIds[0]).conceptIds.includes(c.id));}
+ const math=allDrafts.find(d=>d.body.kind==='question'&&academicReference.concepts.find(c=>c.id===d.conceptIds[0]).subject==='mathematics');
+ const physics=allDrafts.find(d=>d.body.kind==='question'&&academicReference.concepts.find(c=>c.id===d.conceptIds[0]).subject==='physics');
+ const stem='A hypothetical synthetic comparison item describes a quantity under fixed conditions and asks for its measured value';
+ const synthetic=[{...structuredClone(math),id:'cross-screen-math',body:{...math.body,stem}},{...structuredClone(physics),id:'cross-screen-physics',body:{...physics.body,stem:stem+' today'}}];
+ const s=auditAcademic({drafts:synthetic,models:[],experiments:[]});
+ assert.equal(s.duplicateScreen.crossSubjectPairs,1);
+ assert.equal(s.duplicateScreen.crossSubjectNearStems.length,1);
+ assert.deepEqual(s.duplicateScreen.crossSubjectNearStems[0].ids,['cross-screen-math','cross-screen-physics']);
+ assert.equal(s.duplicateScreen.nearStems.length,0);
+});
