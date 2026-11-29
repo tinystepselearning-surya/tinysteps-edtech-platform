@@ -1572,5 +1572,56 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {records,nextCursor:page.size>input.limit?page.docs[input.limit-1].id:null,productionAuthorized:false};
   },{readOnly:true});
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft,academicWorkspaceContext,planningCampusReferences,receiveReviewInquiry,reviewLeadQualification,openReviewAdmissionCase,crmOverview,findReviewDuplicateCandidates,receiveChannelReviewInquiry,reopenReviewLead,prospectReviewProfile,assignReviewCase,scheduleReviewTask,rescheduleReviewTask,completeReviewTask,transitionReviewCase,pipelineOverview,recordReviewRecommendation,requestReviewVisit,resolveReviewVisit,markReviewApplicationReadiness,guidanceOverview,crmWorkspaceContext,crmBoardPage,crmCampusPreferences});
+ // P09A: application draft is separate from admission, enrolment, identity and financial obligations.
+ const applicationDrafts='reviewAdmissionApplicationDrafts',applicationKeys='reviewAdmissionApplicationKeys';
+ async function applicationContext(tx,t,input){
+  const {a,g,scopeKey}=await guidanceContext(tx,t,input),permission='application-'+input.channel+'-review';
+  const p=await get(tx,'reviewApplicationGrants',hash(JSON.stringify([a.personId,a.tenantId,input.organisationId,permission])));
+  need(p?.kind==='application-review'&&p.permission===permission&&p.status==='active'&&p.actorPersonId===a.personId&&p.tenantId===a.tenantId&&p.organisationId===input.organisationId&&p.staffGrantRevision===a.revision&&p.guidanceGrantRevision===g.revision&&revision(p.revision));
+  return {a,p,scopeKey};
+ }
+ async function applicationHandover(tx,a,input,w){
+  need(w.stage==='recommendation-review'&&w.counsellingCompleted&&w.openTaskCount===0&&!w.openVisitId&&uuid(w.readinessId)&&uuid(w.recommendationId));
+  await currentAssignment(tx,a,input,w);
+  const rec=await currentRecommendation(tx,a,input,w),e=await get(tx,crmReadiness,w.readinessId);
+  need(e?.readinessId===w.readinessId&&crmScope(e,a,input)&&e.admissionCaseId===w.admissionCaseId&&e.recommendationId===rec.recommendationId&&e.assignmentId===w.assignmentId&&e.state==='review-held'&&e.actualApplication===false&&e.actualAdmission===false&&exact(e.checklist,['academicPathReviewed','feeTermsReviewed','informationRequirementsReviewed'])&&Object.values(e.checklist).every(x=>x===true));
+  need(e.visitId===(w.latestVisitId??null));
+  if(input.channel==='online')need(e.visitDisposition==='online-not-applicable'&&e.visitId===null);
+  else if(e.visitDisposition==='sample-visit-completed'){
+   need(uuid(e.visitId));const v=await get(tx,crmVisits,e.visitId);
+   need(v?.visitId===e.visitId&&crmScope(v,a,input)&&v.admissionCaseId===w.admissionCaseId&&v.recommendationId===rec.recommendationId&&v.assignmentId===w.assignmentId&&v.campusId===w.campusId&&v.state==='resolved-review'&&v.outcome==='sample-completed'&&v.bookingConfirmed===false);
+  }else need(e.visitDisposition==='sample-visit-not-required'&&e.visitId===null);
+  const fresh=await guidanceRecords(tx,a,input,w,rec.snapshot);need(sameGuidance(fresh,rec.snapshot));
+  return {recommendationId:rec.recommendationId,readinessId:e.readinessId,assignmentId:w.assignmentId,workflowRevision:w.revision,visitDisposition:e.visitDisposition,visitId:e.visitId,snapshot:fresh};
+ }
+ const applicationResult=v=>({applicationDraftId:v.applicationDraftId,admissionCaseId:v.admissionCaseId,readinessId:v.readinessId,recommendationId:v.recommendationId,workflowRevision:v.workflowRevision,revision:v.revision,state:'draft-held',actualApplication:false,actualAdmission:false,seatReserved:false,identityCreated:false,enrollmentCreated:false,financialObligation:false,productionAuthorized:false});
+ async function createReviewApplicationDraft(token,input){
+  const t=await tokenClaims(token);need(pipelineEnvelope(input,['readinessId','recommendationId'])&&uuid(input.readinessId)&&uuid(input.recommendationId));
+  const applicationDraftId=randomUUID(),auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,p,scopeKey}=await applicationContext(tx,t,input);need(p.revision===input.expectedGrantRevision);
+   const w=await pipelineWorkflow(tx,a,input,input.admissionCaseId),key=crmKey(a,scopeKey,'application-draft',input.requestId),f=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.admissionCaseId,input.expectedRevision,input.readinessId,input.recommendationId])),old=await get(tx,crmReceipts,key);
+   if(old){need(crmReceipt(old,a,scopeKey,f)&&old.result?.admissionCaseId===w.admissionCaseId&&uuid(old.result.applicationDraftId));return old.result;}
+   need(w.revision===input.expectedRevision&&w.readinessId===input.readinessId&&w.recommendationId===input.recommendationId);
+   const handover=await applicationHandover(tx,a,input,w),caseKey=hash(JSON.stringify([scopeKey,w.admissionCaseId]));
+   need(!await get(tx,applicationKeys,caseKey));
+   const v={...guidanceScope(a,input,scopeKey),...handover,applicationDraftId,admissionCaseId:w.admissionCaseId,revision:1,state:'draft-held',actualApplication:false,actualAdmission:false,actorPersonId:a.personId,createdAt:new Date()},result=applicationResult(v);
+   tx.create(ref(applicationDrafts,applicationDraftId),v);tx.create(ref(applicationKeys,caseKey),{scopeKey,admissionCaseId:w.admissionCaseId,applicationDraftId});
+   tx.create(ref(crmReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint:f,result});
+   audit(tx,a,applicationDraftId,'admissions-review-application-draft-created',auditId);return result;
+  });
+ }
+ async function applicationDraftOverview(token,input){
+  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','admissionCaseId'])&&uuid(input.organisationId)&&channelOk(input.channel)&&uuid(input.admissionCaseId));
+  return db.runTransaction(async tx=>{
+   const {a,p,scopeKey}=await applicationContext(tx,t,input),w=await pipelineWorkflow(tx,a,input,input.admissionCaseId);
+   const key=await get(tx,applicationKeys,hash(JSON.stringify([scopeKey,w.admissionCaseId])));
+   if(!key)return {draft:null,grantRevision:p.revision,productionAuthorized:false};
+   need(key.scopeKey===scopeKey&&key.admissionCaseId===w.admissionCaseId&&uuid(key.applicationDraftId));
+   const v=await get(tx,applicationDrafts,key.applicationDraftId);
+   need(v?.applicationDraftId===key.applicationDraftId&&crmScope(v,a,input)&&v.admissionCaseId===w.admissionCaseId&&v.state==='draft-held'&&v.actualApplication===false&&v.actualAdmission===false&&revision(v.revision)&&v.snapshot?.approved===false);
+   return {draft:{...applicationResult(v),snapshot:v.snapshot,visitDisposition:v.visitDisposition,createdAt:v.createdAt.toDate().toISOString(),sourceWorkflowChanged:w.revision!==v.workflowRevision||w.readinessId!==v.readinessId||w.recommendationId!==v.recommendationId,currentEligibilityVerified:false},grantRevision:p.revision,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft,academicWorkspaceContext,planningCampusReferences,receiveReviewInquiry,reviewLeadQualification,openReviewAdmissionCase,crmOverview,findReviewDuplicateCandidates,receiveChannelReviewInquiry,reopenReviewLead,prospectReviewProfile,assignReviewCase,scheduleReviewTask,rescheduleReviewTask,completeReviewTask,transitionReviewCase,pipelineOverview,recordReviewRecommendation,requestReviewVisit,resolveReviewVisit,markReviewApplicationReadiness,guidanceOverview,crmWorkspaceContext,crmBoardPage,crmCampusPreferences,createReviewApplicationDraft,applicationDraftOverview});
 }
