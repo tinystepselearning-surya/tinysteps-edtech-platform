@@ -117,14 +117,14 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
    await tab.goto(origin+p.path);assert.equal(await tab.locator('.sr-editorial-panel').count(),1);if(p.kind==='achievements')assert.ok(await tab.locator('.sr-results-hero').isVisible());else assert.ok(await tab.locator('.sr-editorial-art').isVisible());
    for(const href of await tab.locator('.sr-editorial-panel a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))))assert.equal(await tab.locator(href).count(),1,p.path+' missing '+href);
    if(p.kind==='achievements'){
-    assert.deepEqual(await tab.locator('#section-1 .sr-result-metrics strong').allTextContents(),['42 / 43','34 / 43','19','13']);
+    assert.deepEqual(await tab.locator('#section-1 .sr-result-metrics strong').allTextContents(),['43','42','34','13']);
     assert.deepEqual(await tab.locator('#section-2 .sr-result-metrics strong').allTextContents(),ipeResults.find(r=>r.edition===2025).rows.map(([,score,max])=>score+'/'+max));
     assert.equal(await tab.locator('main table').count(),2);
     assert.equal(await tab.locator('main a[href$=".pdf"]').count(),2);
     assert.equal(await tab.locator('#section-4 .sr-compare-card').count(),4);
     assert.deepEqual(await tab.locator('#section-4 .sr-compare-card h4').allTextContents(),['Junior MPC','Junior BiPC','Senior MPC','Senior BiPC']);
-    assert.match(await tab.locator('#section-4').innerText(),/not matched cohorts, annual trends, pass rates/);
-    for(const card of await tab.locator('#section-4 .sr-compare-card').all()){assert.equal(await card.locator('dt').count(),2);assert.deepEqual(await card.locator('dt').allTextContents(),['2023 brochure','2024 IPE']);assert.ok(await card.evaluate(e=>e.scrollWidth<=e.clientWidth+1));}
+    assert.match(await tab.locator('#section-4').innerText(),/not a year-on-year comparison/);
+    for(const card of await tab.locator('#section-4 .sr-compare-card').all()){assert.equal(await card.locator('dt').count(),2);assert.deepEqual(await card.locator('dt').allTextContents(),['Highest shown','Percentage marks']);assert.ok(await card.evaluate(e=>e.scrollWidth<=e.clientWidth+1));}
     assert.equal(await tab.locator('#section-5 details').count(),1);
     assert.equal(await tab.locator('#section-5 details').getAttribute('open'),null);
     await tab.locator('#section-5 summary').click();assert.ok(await tab.locator('#section-5 a').first().isVisible());

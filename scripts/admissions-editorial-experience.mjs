@@ -1,6 +1,6 @@
 // W07.8D: public editorial pages. Preserve historical source distinctions and original body evidence.
 import assert from 'node:assert/strict';
-import {publishedMarksComparison} from './admissions-academic-comparison.mjs';
+import {historicalMarksHighlights,published2024Highlights} from './admissions-academic-comparison.mjs';
 import {resultPanels,panelNote,iitDestinations,nitDestinations} from './admissions-result-panels.mjs';
 import {authoritySources} from './admissions-leadership-content.mjs';
 import {ipeResults,brochureCoverage,displayedScores,destinationExamples} from './admissions-brochure-content.mjs';
@@ -61,15 +61,16 @@ function resultHero(){
 }
 function resultsFirst(html){
  const groups=scoreGroups(),g=groups.find(x=>x.edition===2025);
- const mpc=g.rows.find(r=>r.stream==='Junior MPC'),bipc=g.rows.find(r=>r.stream==='Junior BiPC');
+ const highlights=published2024Highlights();
+ assert.equal(highlights.count,g.count);assert.equal(highlights.above95,g.above95);assert.equal(highlights.above98,g.above98);
  const destinations=[...new Set(destinationExamples.flatMap(x=>x.engineering))].filter(x=>!/^IIT |^NIT /.test(x));
  const medical=[...new Set(destinationExamples.flatMap(x=>x.medical))];
  const table=(group)=>'<div class="table-scroll"><table><caption>'+esc(group.year)+' · selected score entries</caption><thead><tr><th scope="col">Stream</th><th scope="col">Highest shown</th><th scope="col">Score range</th><th scope="col">Entries</th><th scope="col">95% or above</th></tr></thead><tbody>'+group.rows.map(r=>'<tr><th scope="row">'+esc(r.stream)+'</th><td>'+r.high+'/'+r.max+'</td><td>'+r.low+'–'+r.high+'</td><td>'+r.scores.length+'</td><td>'+r.above95+'</td></tr>').join('')+'</tbody></table></div>';
  const sections=[
- ['section-1','Academic excellence in numbers','<p>2024 Intermediate Public Examination · selected results showcased by Sri Raama.</p><div class="sr-result-metrics">'+metric(g.above95+' / '+g.count,'Scores of 95% or above','Across the showcased IPE results')+metric(g.above98+' / '+g.count,'Scores of 98% or above','Across the same selected results')+metric(mpc.scores.length,'Junior MPC score entries',mpc.low+'–'+mpc.high+' out of '+mpc.max)+metric(bipc.scores.length,'Junior BiPC score entries',bipc.low+'–'+bipc.high+' out of '+bipc.max)+'</div><p class="source-note">These counts describe selected displayed score entries only, not all enrolled students or a college-wide success rate.</p>'],
- ['section-2','Top marks across intermediate streams','<div class="sr-result-metrics sr-result-streams">'+g.rows.map(r=>metric(r.high+'/'+r.max,r.stream,percent(r.high,r.max)+' · 2024 IPE')).join('')+'</div>'+table(g)],
+ ['section-1','Academic excellence in numbers','<p>2024 Intermediate Public Examination · selected results showcased by Sri Raama.</p><div class="sr-result-metrics">'+metric(highlights.count,'Published score entries','Selected 2024 IPE results')+metric(highlights.above95,'Scores of 95% or above','Of '+highlights.count+' showcased entries')+metric(highlights.above98,'Scores of 98% or above','Of '+highlights.count+' showcased entries')+metric(highlights.above99,'Scores of 99% or above','Of '+highlights.count+' showcased entries')+'</div><p class="source-note">Source: 2024 IPE panel in the 2025 institutional prospectus. These counts cover selected published score entries, not all enrolled students or a college-wide success rate. Thresholds overlap.</p>'],
+ ['section-2','Top marks across intermediate streams','<div class="sr-result-metrics sr-result-streams">'+g.rows.map(r=>metric(r.high+'/'+r.max,r.stream,percent(r.high,r.max)+' · 2024 IPE')).join('')+'</div>'+ '<details><summary>Explore the published score distribution</summary>'+table(g)+'</details>'],
  ['section-3','From Sri Raama to leading colleges','<p>Reported student destinations in engineering and medicine, including IITs, NIT and government medical colleges.</p><div class="cards sr-result-destinations"><article><h3>IITs &amp; NIT</h3>'+list([...iitDestinations,...nitDestinations])+'</article><article><h3>Engineering &amp; university destinations</h3>'+list(destinations)+'</article><article><h3>Medical college destinations</h3>'+list(medical)+'</article></div><p class="source-note">Selected reported destinations from the 2023 and 2025 institutional publications; not verified unique admission totals or an exhaustive list.</p>'],
- ['section-4','Compare published academic results',publishedMarksComparison()+table(groups.find(x=>x.edition===2023))+'<p>Earlier score examples from the 2023 edition. Its IPE examination year has not been established for every entry.</p>'],
+ ['section-4','Earlier academic achievements',historicalMarksHighlights()+'<details><summary>Explore earlier published score entries</summary>'+table(groups.find(x=>x.edition===2023))+'</details>'],
  ['section-5','Sources and result definitions','<details><summary>View original sources and how the results are counted</summary>'+p(panelNote)+'<p>'+a(brochureUrl(2023),'2023 academic prospectus (PDF)')+' · '+a(brochureUrl(2025),'2025 academic prospectus (PDF)')+'</p><p>Historical results do not guarantee future performance. These are Sri Raama institutional outcomes, not Tiny Steps Academy online course results.</p></details>'],
  ['section-6','Plan your academic journey','<p>Explore the preparation pathways that match your goals.</p><div class="w77-actions">'+a(base+'programmes/jee/','JEE preparation','action')+a(base+'programmes/neet/','NEET preparation','action secondary')+a(base+'programmes/','All programmes')+a(base+'apply/','Admission guidance')+'</div>']
  ];
