@@ -201,11 +201,11 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "An oxide contains 56 g of iron and 24 g of oxygen. Using Fe=56 and O=16, find the oxygen subscript in the simplest integer empirical formula.",
-      "solution": "The amounts are 56/56=1 mol Fe atoms and 24/16=1.5 mol O atoms. The ratio 1:1.5 becomes 2:3 after multiplication by two, giving Fe₂O₃. The oxygen subscript is three.",
+      "stem": "An oxide contains 16.8 g of iron and 6.4 g of oxygen. Using Fe=56 and O=16, find the oxygen subscript in the simplest integer empirical formula.",
+      "solution": "Convert masses to amounts: Fe=16.8/56=0.30 mol and O=6.4/16=0.40 mol. Divide both by 0.10 to obtain the smallest integer ratio 3:4. The empirical formula is Fe₃O₄, so the oxygen subscript is four.",
       "answer": {
         "type": "numeric",
-        "value": "3"
+        "value": "4"
       }
     }
   },
