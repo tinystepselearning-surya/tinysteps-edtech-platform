@@ -56,3 +56,15 @@ test('P05.10 provider experiment holds production and all business authority',()
  assert.equal(m.recipientVerification,'trusted-fictional-provider-fixture-only');assert.equal(m.enablePolicy,'single-reserved-attempt-observation-only-recovery');
  assert.deepEqual(m.states,['activation-held','enable-pending','active-no-role','revoke-pending','revoked']);
 });
+
+test('P05.11 retained lifecycle does not reactivate provider or allocate permission',()=>{
+ const m=json('../infrastructure/admissions/production/staff-reconciliation-review.proposed.json');
+ const b=json('../infrastructure/admissions/production/staff-canonical-binding.proposed.json');
+ assert.equal(m.source.osCommit,b.osCommit);assert.equal(m.source.registryManifestBlob,b.registryManifestBlob);assert.equal(m.status,'review-only');assert.equal(m.productionAuthorized,false);
+ assert.equal(m.productionEndpoint,null);assert.equal(m.extensionAllocation,null);
+ for(const key of ['providerMutation','providerReenable','emailReservationRelease','businessAccess','roleWrite','administrativeGrant'])assert.equal(m[key],false);
+ assert.equal(m.recordsRetained,true);assert.equal(m.endedMembershipsRetained,true);
+ assert.deepEqual(m.transitions,[['revoked','restored-disabled'],['revoked','archived'],['restored-disabled','archived']]);
+ assert.equal(m.operations.find(x=>x.name==='staff.responsibilityPreview').assignmentStatus,'held');
+ assert.equal(m.operations.find(x=>x.name==='staff.cancelUnclaimedProvisioning').condition,'reserved-and-never-claimed');
+});
