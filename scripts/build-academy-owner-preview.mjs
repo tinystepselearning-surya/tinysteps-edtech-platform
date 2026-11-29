@@ -21,7 +21,7 @@ const head=(title)=>'<!doctype html><html lang="en-IN"><head><meta charset="utf-
 const safeMarkup=h=>{
  let s=h.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi,'').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,'').replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi,'');
  assert.ok(s.includes('</head>')&&s.includes('</body>'));
- s=s.replace('</head>','<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="/owner-review/review.css"></head>').replace('</body>',hubNav+'</body>');
+ s=s.replace('</head>','<meta name="robots" content="noindex,nofollow,noarchive"><meta name="academy-owner-preview" content="true"><link rel="stylesheet" href="/owner-review/review.css"></head>').replace('</body>',hubNav+'</body>');
  return s;
 };
 export async function buildOwnerPreview({root,releaseDir,candidate}){
