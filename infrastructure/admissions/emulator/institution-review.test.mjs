@@ -62,6 +62,7 @@ test('institution pilot: independent grant, scoped inactive campuses, replay and
   const proposal=await svc.proposePartnership(idToken,partner);
   assert.equal(proposal.status,'held');assert.equal(proposal.delegationApproved,false);
   assert.deepEqual(await svc.proposePartnership(idToken,partner),proposal);
+  const partnershipPage=await svc.partnershipOverview(idToken,{limit:10,after:null});assert.equal(partnershipPage.proposals.length,1);assert.equal(partnershipPage.proposals[0].proposalId,proposal.proposalId);assert.equal(partnershipPage.proposals[0].delegationApproved,false);
   await assert.rejects(()=>svc.proposePartnership(idToken,{...partner,requestId:randomUUID(),customerOrganisationId:school.organisationId,providerOrganisationId:a.organisationId}),/unavailable/);
   await assert.rejects(()=>svc.reviewInstitutionLifecycle(idToken,{...lifecycle,requestId:randomUUID(),expectedRevision:2,action:'archive'}),/unavailable/);
   const empty=await svc.onboardReviewInstitution(idToken,{...onboarding,requestId:randomUUID(),name:'Sample School Empty'});
