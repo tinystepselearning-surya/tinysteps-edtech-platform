@@ -493,30 +493,30 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "Light travels from glass of refractive index 1.5 toward air of index 1.0. At what incidence angle measured from the normal is total internal reflection possible?",
-      "solution": "Critical angle is arcsin(2/3), approximately 41.8°. Incidence must exceed it.",
+      "stem": "Light travels from glass of refractive index 1.5 toward air of index 1.0. At which listed incidence angle, measured from the normal, is total internal reflection possible?",
+      "solution": "Total internal reflection requires propagation from higher to lower refractive index and an incidence angle greater than the critical angle. Here sin ic=1/1.5=2/3, giving ic≈41.8°. Of the listed angles only 60° exceeds this threshold.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "30°",
-            "rationale": "Below critical."
+            "rationale": "30° is below the critical angle, so a refracted ray can exist."
           },
           {
             "id": "choice-2",
             "text": "60°",
-            "rationale": "Correct."
+            "rationale": "60° exceeds the critical angle of about 41.8°, allowing total internal reflection."
           },
           {
             "id": "choice-3",
             "text": "0°",
-            "rationale": "Normal incidence."
+            "rationale": "Normal incidence is below the critical angle and permits transmission."
           },
           {
             "id": "choice-4",
             "text": "20°",
-            "rationale": "Below critical."
+            "rationale": "20° is below the critical angle for the given glass–air boundary."
           }
         ],
         "correctId": "choice-2"
