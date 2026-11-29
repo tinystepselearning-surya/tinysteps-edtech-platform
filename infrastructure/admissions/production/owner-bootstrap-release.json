@@ -24,7 +24,18 @@
     "billingEnabled": true,
     "source": "owner terminal report and exact-head GitHub CI",
     "operatorCommit": "018e036bda5b8e968500ea2d0728905c7a189aa6",
-    "operatorAllThreeCI": "passed"
+    "operatorAllThreeCI": "passed",
+    "previewCommit": "b1279a0fae49862be4ffc282d7148747f1fa4c99",
+    "previewAllThreeCI": "passed",
+    "preview": {
+      "state": "preview",
+      "writeCount": 0,
+      "proposedWriteCount": 9,
+      "firstInstallEmpty": true,
+      "missingPermissions": [],
+      "ownerAuthorityObserved": false,
+      "productionAuthorized": false
+    }
   },
   "note": "The local apply entry point checks both this release and the approved storage binding; no environment variable alone can authorize a write. Independent architecture acceptance and operator approval required. Do not deploy portal or Functions from this package.",
   "businessApproval": {
@@ -33,5 +44,37 @@
     "initialOwnerProvisioningApproved": true,
     "source": "explicit owner approval in project conversation",
     "technicalReleaseStillHeld": true
+  },
+  "iamReview": {
+    "date": "2026-11-29",
+    "source": "owner-provided gcloud project IAM, ancestor and service-account listings",
+    "projectOnlyHierarchy": true,
+    "humanOwnerCount": 1,
+    "humanOwnerMatchesVerifiedAccount": true,
+    "projectBindings": 7,
+    "projectServiceAccountsListed": 1,
+    "projectServiceAccountEnabled": true,
+    "roles": [
+      "roles/firebase.managementServiceAgent",
+      "roles/firebase.sdkAdminServiceAgent",
+      "roles/firebaseauth.admin",
+      "roles/firebaserules.system",
+      "roles/firestore.serviceAgent",
+      "roles/iam.serviceAccountTokenCreator",
+      "roles/owner"
+    ],
+    "unexpectedHumanOrGroupBindingsObserved": false,
+    "serviceAccountCanWrite": true,
+    "serviceAccountKeyUsageNotVerified": true,
+    "exclusiveWriterNotEstablished": true,
+    "assessment": "No unexpected project-level grants observed; preserve managed roles. Existing SDK privileges are broad and not approved as the future Functions runtime identity."
+  },
+  "registryReview": {
+    "manifest": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
+    "recordCount": 129,
+    "allFiveShardPinsMatched": true,
+    "uniqueExistingCandidateMatches": 8,
+    "unallocatedExtension": "admissionsAdministrationGrants",
+    "independentAcceptance": false
   }
 }

@@ -34,6 +34,11 @@
     "liveRulesExactAfterWhitespaceAlignment": true,
     "liveRulesHash": "ecf30f940747dcc3c5ba4993093e9a11ac9fc5df7e14b2a1512d2446923d84eb",
     "previousCI": "7a4aa17a57b25c92162889a4b483252ff5edfdcb",
-    "source": "owner-executed CLI evidence and source comparison; not direct assistant cloud access"
+    "source": "owner-executed CLI evidence and source comparison; not direct assistant cloud access",
+    "ownerBootstrapPreviewPassed": true,
+    "ownerBootstrapWireTestsPassed": true,
+    "projectIamReviewed": true,
+    "oneHumanOwner": true,
+    "projectOnlyHierarchy": true
   }
 }
