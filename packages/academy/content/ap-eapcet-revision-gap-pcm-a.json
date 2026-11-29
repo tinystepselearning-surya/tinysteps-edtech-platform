@@ -865,7 +865,7 @@
     "conceptId": "ap26-physics-induction-topic-3",
     "subject": "physics",
     "difficulty": "application",
-    "stem": "A coil of 100 turns and area 0.01 m² rotates at 20 rad/s in a 0.5 T field. Find peak generated emf.",
+    "stem": "A coil of 100 turns and area 0.01 m² rotates at 20 rad/s about an axis in its plane perpendicular to a uniform 0.5 T field. Find the peak generated emf.",
     "options": [
       "5 V",
       "20 V",
@@ -873,7 +873,7 @@
       "10 V"
     ],
     "answer": 3,
-    "solution": "The ideal rotating-coil peak emf is NBAω=100×0.5×0.01×20=10 V.",
+    "solution": "For rotation about an in-plane axis perpendicular to B, flux linkage is NBA cos(ωt+φ), so peak emf is NBAω=100×0.5×0.01×20=10 V.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
