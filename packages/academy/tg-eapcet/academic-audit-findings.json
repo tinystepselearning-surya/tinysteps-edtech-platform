@@ -1,0 +1,234 @@
+{
+  "baseline": "0b00a049400b987cec2c49dc89c010e3b4c9a3a5",
+  "findings": [
+    {
+      "id": "TG-A01",
+      "category": "ambiguous-assumption",
+      "severity": "blocker",
+      "questionIds": [
+        "tg-phys-007",
+        "tg-phys-008"
+      ],
+      "evidence": "Stems specify radius/angle or speed/radius/g without saying a frictionless banked road. Relations require the design-speed constraint, not arbitrary motion.",
+      "recommendation": "State frictionless banking and fixed banking angle explicitly."
+    },
+    {
+      "id": "TG-A02",
+      "category": "ambiguous-assumption",
+      "severity": "blocker",
+      "questionIds": [
+        "tg-phys-112"
+      ],
+      "evidence": "A kinetic-friction coefficient is supplied but the block's direction of sliding is absent. Friction may oppose or align with the pull depending on motion.",
+      "recommendation": "Specify the block is already sliding in the direction of the horizontal pull."
+    },
+    {
+      "id": "TG-A03",
+      "category": "ambiguous-assumption",
+      "severity": "blocker",
+      "questionIds": [
+        "tg-zoo-014"
+      ],
+      "evidence": "Carrier female × normal male does not state the inheritance mechanism. The answer 1/2 of sons follows an X-linked recessive model, not a general carrier cross.",
+      "recommendation": "Specify X-linked recessive inheritance with heterozygous female and unaffected male."
+    },
+    {
+      "id": "TG-A04",
+      "category": "ambiguous-assumption",
+      "severity": "major",
+      "questionIds": [
+        "tg-phys-009",
+        "tg-phys-010",
+        "tg-phys-011"
+      ],
+      "evidence": "Rolling equations require no slip; equal cooling-excess ratios require fixed ambient and a constant cooling coefficient.",
+      "recommendation": "Include model assumptions in stems, not only chapter context."
+    },
+    {
+      "id": "TG-A05",
+      "category": "scientific-notation",
+      "severity": "major",
+      "questionIds": [
+        "tg-chem-023"
+      ],
+      "evidence": "Two silicate tetrahedra sharing one oxygen give the disilicate anion Si₂O₇⁶⁻. Key option is Si₂O₇ without charge, and stem does not explicitly name silicate tetrahedra.",
+      "recommendation": "Ask for the disilicate ion formula and include ionic charge."
+    },
+    {
+      "id": "TG-A06",
+      "category": "concept-mapping",
+      "severity": "major",
+      "questionIds": [
+        "tg-phys-034"
+      ],
+      "evidence": "Resistor power I²R question tagged to Kirchhoff rules (tg-physics-20-c3) rather than power (c4).",
+      "recommendation": "Retag to c4; regenerate coverage baseline and regression expectations."
+    },
+    {
+      "id": "TG-A07",
+      "category": "concept-mapping",
+      "severity": "major",
+      "questionIds": [
+        "tg-chem-027"
+      ],
+      "evidence": "Aqueous KOH substitution is tagged to elimination (tg-chemistry-24-c3).",
+      "recommendation": "Retag to substitution c2, and audit coverage of elimination separately."
+    },
+    {
+      "id": "TG-A08",
+      "category": "concept-mapping",
+      "severity": "major",
+      "questionIds": [
+        "tg-chem-035",
+        "tg-chem-056"
+      ],
+      "evidence": "Strong-acid pH and excess strong-acid neutralisation questions are tagged to buffers (tg-chemistry-07-c3), not pH (c2). Neither stem is a buffer question.",
+      "recommendation": "Retag both to c2; retain genuine buffer question tg-chem-109."
+    },
+    {
+      "id": "TG-A09",
+      "category": "concept-mapping",
+      "severity": "major",
+      "questionIds": [
+        "tg-math-228"
+      ],
+      "evidence": "Solving cosh x=1 is a direct hyperbolic function question tagged to inverse hyperbolic functions (tg-mathematics-14-c2).",
+      "recommendation": "Retag to direct hyperbolic function c1."
+    },
+    {
+      "id": "TG-A10",
+      "category": "near-duplicate",
+      "severity": "major",
+      "questionIds": [
+        "tg-math-007",
+        "tg-math-225"
+      ],
+      "evidence": "Same partial-fraction coefficient method, same numerator 7, same denominator-root separation 7, same answer and distractor set.",
+      "recommendation": "Replace one with a structurally distinct partial-fractions task."
+    },
+    {
+      "id": "TG-A11",
+      "category": "near-duplicate",
+      "severity": "major",
+      "questionIds": [
+        "tg-zoo-019",
+        "tg-zoo-074"
+      ],
+      "evidence": "Both ask for Paramecium locomotory structures and key cilia.",
+      "recommendation": "Keep one, replace other with interpretation of coordinated ciliary beating or comparison with flagellar movement."
+    },
+    {
+      "id": "TG-A12",
+      "category": "near-duplicate",
+      "severity": "major",
+      "questionIds": [
+        "tg-bot-035",
+        "tg-bot-071"
+      ],
+      "evidence": "Both test definition of phylogenetic classification, in opposite question direction.",
+      "recommendation": "Replace one with classification reasoning from a small tree or character table."
+    },
+    {
+      "id": "TG-A13",
+      "category": "near-duplicate",
+      "severity": "major",
+      "questionIds": [
+        "tg-math-054",
+        "tg-math-173"
+      ],
+      "evidence": "Angle bisectors of axes and locus equidistant from both axes produce the same y=±x with identical key objective.",
+      "recommendation": "Differentiate geometric reasoning task or replace one."
+    },
+    {
+      "id": "TG-A14",
+      "category": "near-duplicate",
+      "severity": "major",
+      "questionIds": [
+        "tg-bot-006",
+        "tg-bot-083"
+      ],
+      "evidence": "Both identify cork cambium/phellogen from cork formation.",
+      "recommendation": "Replace one with secondary-growth sequence or radial tissue interpretation."
+    },
+    {
+      "id": "TG-A15",
+      "category": "near-duplicate",
+      "severity": "major",
+      "questionIds": [
+        "tg-zoo-005",
+        "tg-zoo-081"
+      ],
+      "evidence": "Both directly test cockroach tracheal oxygen delivery, one via contrast with haemolymph.",
+      "recommendation": "Review whether distinct enough for different mock papers; prefer a physiological application."
+    }
+  ],
+  "sources": {
+    "checkedOn": "2026-11-29",
+    "portal": "https://eapcet.tgche.ac.in/",
+    "syllabusIndex": "https://eapcet.tgche.ac.in/TGEAPCET/Syllabus.aspx",
+    "referenceCycle": 2026,
+    "targetCycle": 2027,
+    "currentCycleVerified": false,
+    "officialEngineering": "https://eapcet.tgche.ac.in/TGEAPCET/Doc2026/Syllabus-E.pdf",
+    "officialAgriculturePharmacy": "https://eapcet.tgche.ac.in/TGEAPCET/Doc2026/Syllabus-AP.pdf",
+    "scope": "Targeted page-level comparison; not exhaustive reconciliation.",
+    "gaps": [
+      {
+        "stream": "engineering",
+        "page": 1,
+        "chapterId": "tg-functions",
+        "clause": "Ordered pairs and function theorems",
+        "status": "requires-granular-mapping"
+      },
+      {
+        "stream": "engineering",
+        "page": 1,
+        "chapterId": "tg-mathematics-03",
+        "clause": "Transpose, adjoint, consistency of simultaneous equations",
+        "status": "requires-granular-mapping"
+      },
+      {
+        "stream": "engineering",
+        "page": 2,
+        "chapterId": "tg-mathematics-11",
+        "clause": "Multiple and submultiple angle identities",
+        "status": "requires-granular-mapping"
+      },
+      {
+        "stream": "engineering",
+        "page": 2,
+        "chapterId": "tg-mathematics-14",
+        "clause": "Hyperbolic addition formulas",
+        "status": "requires-granular-mapping"
+      },
+      {
+        "stream": "engineering",
+        "page": 2,
+        "chapterId": "tg-mathematics-18",
+        "clause": "Range, mean deviation and grouped-data dispersion",
+        "status": "requires-granular-mapping"
+      },
+      {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "chapterId": "tg-botany-01",
+        "clause": "Taxonomic aids, three-domain classification and viroids",
+        "status": "requires-granular-mapping"
+      },
+      {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "chapterId": "tg-botany-02",
+        "clause": "Venation, phyllotaxy, aestivation and special inflorescences",
+        "status": "requires-granular-mapping"
+      },
+      {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "chapterId": "tg-plant-reproduction",
+        "clause": "Outbreeding mechanisms, pollen-pistil interactions, apomixis, parthenocarpy and polyembryony",
+        "status": "requires-granular-mapping"
+      }
+    ]
+  }
+}
