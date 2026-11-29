@@ -1,5 +1,5 @@
 import {chapters,links,prerequisites} from './school-stem-curriculum.ts';
-import {lessons,pathways,type Lesson} from './school-stem.ts';
+import {lessons,pathways} from './school-stem.ts';
 import type {MixedPlan,MixedAnswers} from './school-stem-mixed-assessment.ts';
 import {evaluateMixedAssessment} from './school-stem-mixed-assessment.ts';
 export type RevisionGrade=6|7;
