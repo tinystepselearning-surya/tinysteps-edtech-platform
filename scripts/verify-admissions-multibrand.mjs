@@ -9,6 +9,10 @@ assert.equal(manifest.mode,'LOCAL_PREVIEW_ONLY');assert.equal(manifest.originalE
 const search=JSON.parse(readFileSync(new URL('../release-evidence/admissions-multibrand/search-candidate.json',import.meta.url),'utf8'));
 assert.equal(search.routes.length,29);assert.equal(search.priorEligible,23);assert.equal(search.combinations.length,63);assert.ok(search.combinations.every(x=>x.publication==='BLOCKED'));
 const previewPages=[...pages,{path:'/sri-rama/fees/',kind:'fees'}];
+const newPortraits=search.leadershipPortraits==='OWNER_WEBP_PAIR';
+assert.ok(newPortraits||search.leadershipPortraits==='ORIGINAL_FALLBACK_AWAITING_UPLOAD');
+for(const name of ['founder-vijay-vardhan.webp','academic-director-hari-prasad.webp'])assert.equal(existsSync(new URL('assets/'+name,out)),newPortraits);
+assert.equal(existsSync(new URL('assets/founder-vijay-vardhan.jpeg',out)),!newPortraits);
 assert.equal(pages.length,28);assert.equal(pages.filter(p=>p.campus).length,9);assert.equal(pages.filter(p=>p.programme).length,7);
 assert.ok(!existsSync(new URL('sitemap.xml',out)));assert.match(readFileSync(new URL('robots.txt',out),'utf8'),/Disallow: \//);
 const server=await startPreview(0),origin='http://127.0.0.1:'+server.address().port;
@@ -25,6 +29,21 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
   await tab.goto(origin+'/');assert.match(await tab.locator('h1').innerText(),/Big ambitions/);assert.ok(await tab.locator('.ts-scene img').evaluate(el=>el.complete&&el.naturalWidth>0));assert.equal(await tab.locator('.ts-brand .ts-mark').textContent(),'◈');assert.match(await tab.locator('.ts-brand').innerText(),/Tiny Steps Learning/);assert.equal(await tab.locator('.ts-brand img').count(),0);assert.equal(await tab.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-core').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-orbit').isVisible(),false);
   await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.match(await tab.locator('main').innerText(),/In partnership with Tiny Steps Learning/i);
   for(const p of previewPages){await tab.goto(origin+p.path);assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.path+' overflow at '+width);if(p.path!=='/'){assert.equal(await tab.locator('.institution-logo').evaluate(el=>el.complete&&el.naturalWidth>0),true);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.doesNotMatch(await tab.locator('header.top').innerText(),/In partnership with Tiny Steps/i);}}
+  for(const path of ['/sri-rama/','/sri-rama/about-us/']){
+   await tab.goto(origin+path);
+   const founder=tab.locator('[data-leader="founder"]'),director=tab.locator('[data-leader="academic-director"]');
+   assert.equal(await founder.count(),1);assert.equal(await director.count(),1);
+   const f=await founder.boundingBox(),d=await director.boundingBox();assert.ok(f&&d&&d.y>=f.y+f.height,'Leader profiles must stack at '+width);
+   assert.match(await founder.innerText(),/A vision that puts students first/);
+   assert.match(await director.innerText(),/academic mission is to cultivate/i);
+   if(newPortraits){
+    for(const [profile,name] of [[founder,'founder-vijay-vardhan.webp'],[director,'academic-director-hari-prasad.webp']]){
+     const image=profile.locator('img');assert.equal(await image.getAttribute('src'),'/assets/'+name);
+     await image.scrollIntoViewIfNeeded();assert.ok(await image.evaluate(async img=>{await img.decode();return img.naturalWidth>0;}));
+    }
+    assert.equal(await tab.locator('img[src="/assets/founder-vijay-vardhan.jpeg"], [data-photo-slot="academic-director-hari-prasad"].photo-placeholder').count(),0);
+   }
+  }
   await tab.goto(origin+'/sri-rama/fees/');const faq=tab.locator('.w77-faq details').first();await faq.locator('summary').click();assert.ok(await faq.locator('p').isVisible());
   await tab.goto(origin+'/sri-rama/');await tab.locator('.ts-return').click();await tab.waitForURL(origin+'/');assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await context.close();
  }

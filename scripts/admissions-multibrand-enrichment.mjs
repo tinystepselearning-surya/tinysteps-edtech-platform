@@ -1,6 +1,7 @@
 // W07.7: additive commercial content and search candidate; no publication.
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,rmSync} from 'node:fs';
+import {leaders,authoritySources} from './admissions-leadership-content.mjs';
 import {pages,heldLocations,pathways,campusContacts,sources,admissionsEmail} from './admissions-public-content.mjs';
 const origin='https://admissions.tinystepslearning.com',base='/sri-rama/',fees=base+'fees/';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -25,7 +26,47 @@ function applyMeta(html,title,description){
  html=html.replace(/<meta property="og:title" content="[^"]*">/,'<meta property="og:title" content="'+esc(title)+'">').replace(/<meta property="og:description" content="[^"]*">/,'<meta property="og:description" content="'+esc(description)+'">');
  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(_,raw)=>{const g=JSON.parse(raw);g['@graph'][0].name=title;g['@graph'][0].description=description;return '<script type="application/ld+json">'+json(g['@graph'])+'</script>';});
 }
+// Owner-supplied portrait pair is optional until the Mac upload; partial pairs fail closed.
+const portraitNames=['founder-vijay-vardhan.webp','academic-director-hari-prasad.webp'];
+const portraitSources=portraitNames.map(name=>new URL('admissions-media/leadership-overrides/'+name,import.meta.url));
+function preparePortraits(out){
+ const present=portraitSources.map(existsSync);
+ assert.ok(present.every(Boolean)||present.every(x=>!x),'Upload both leadership WebP portraits together');
+ if(!present[0])return false;
+ for(let i=0;i<portraitSources.length;i++){
+  const bytes=readFileSync(portraitSources[i]);
+  assert.ok(bytes.length>16&&bytes.length<=2*1024*1024&&bytes.subarray(0,4).toString()==='RIFF'&&bytes.subarray(8,12).toString()==='WEBP','Invalid portrait WebP: '+portraitNames[i]);
+  writeFileSync(new URL('assets/'+portraitNames[i],out),bytes);
+ }
+ return true;
+}
+function leadershipLayout(html,hasPortraits){
+ const pattern=/<div class="leadership-grid">([\s\S]*?)<\/div>(?=<p>|<\/section>)/g;
+ let replaced=0;
+ html=html.replace(pattern,(_,content)=>{
+  replaced++;
+  const articles=[...content.matchAll(/<article class="leader">([\s\S]*?)<\/article>/g)];
+  assert.equal(articles.length,2,'Unexpected leadership layout');
+  return '<div class="leadership-grid w77-leadership-stack">'+leaders.map((l,i)=>{
+   const slot=i===0?'founder-vijay-vardhan':'academic-director-hari-prasad';
+   const oldFigure=articles[i][1].match(/<figure\b[\s\S]*?<\/figure>/)?.[0];
+   assert.ok(oldFigure,'Missing original portrait slot '+slot);
+   const figure=hasPortraits?'<figure class="portrait-photo" data-photo-slot="'+slot+'"><img src="/assets/'+portraitNames[i]+'" alt="'+esc(l.name+', '+l.role)+'" loading="lazy" decoding="async"><figcaption>'+esc(l.name)+'</figcaption></figure>':oldFigure;
+   return '<article class="leader w77-leader-profile" data-leader="'+(i===0?'founder':'academic-director')+'">'+figure+'<div class="w77-leader-copy"><p class="eyebrow">'+esc(l.role)+'</p><h3>'+esc(l.name)+'</h3><h4>'+esc(l.heading)+'</h4>'+p(l.summary)+p(l.detail)+a(authoritySources.about,'Read the institutional leadership profile','w77-link')+'</div></article>';
+  }).join('')+'</div>';
+ });
+ assert.equal(replaced,1,'Expected one leadership grid');
+ // Existing leadership page already includes the same detailed paragraphs in separate sections.
+ // Move the paragraphs into the corresponding profiles and remove only those redundant sections and their jump links.
+ for(const l of leaders){
+  const blocks=[...html.matchAll(/<section class="content-section" id="(section-\d+)">[\s\S]*?<\/section>/g)];
+  const duplicate=blocks.find(m=>m[0].includes('<h2>'+esc(l.heading)+'</h2>')&&m[0].includes('<p class="leader-role">'));
+  if(duplicate){html=html.replace(duplicate[0],'');html=html.replace(new RegExp('<a href="#'+duplicate[1]+'">[^<]*<\\/a>'),'');}
+ }
+ return html;
+}
 export function enrichMultibrand(out){
+ const hasPortraits=preparePortraits(out);
  const home=new URL('index.html',out);
  let root=readFileSync(home,'utf8').replace('lang="en"','lang="en-IN"');
  const title='Tiny Steps Learning | English, STEM Academy & Institutional Admissions',description='Discover Tiny Steps English learning, STEM and entrance examination foundations, and academic partnerships including Sri Raama Educational Institutions.';
@@ -36,6 +77,7 @@ export function enrichMultibrand(out){
  for(const page of pages.filter(x=>x.path!=='/')){
   const target=new URL(page.path.slice(1)+'index.html',out);
   let html=enrichNav(readFileSync(target,'utf8'));
+  if(page.kind==='institution'||page.kind==='leadership')html=leadershipLayout(html,hasPortraits);
   if(page.kind==='institution'){
    const fragment=section('admission-start','Plan your next chapter',cards([
     ['Choose your programme','Compare intermediate streams and entrance preparation pathways.',base+'programmes/','Explore programmes'],
@@ -75,6 +117,10 @@ export function enrichMultibrand(out){
  let feeHtml=guide.replace(/<head>[\s\S]*?<\/head>/,'<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(feeTitle)+'</title><meta name="description" content="'+esc(feeDescription)+'"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/assets/site.css"></head>').replace(/<main id="content">[\s\S]*?<\/main>/,()=>feeMain).replace(/<nav class="breadcrumbs"[\s\S]*?<\/nav>/,'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li>'+a('/','Tiny Steps')+'</li><li>'+a(base,'Sri Raama')+'</li><li><span aria-current="page">Fees</span></li></ol></nav>');
  assert.equal((feeHtml.match(/<h1(?:\s|>)/g)||[]).length,1);
  const feeDir=new URL('sri-rama/fees/',out);mkdirSync(feeDir,{recursive:true});writeFileSync(new URL('index.html',feeDir),feeHtml);
+ if(hasPortraits){
+  for(const page of pages){const h=readFileSync(new URL(page.path.slice(1)+'index.html',out),'utf8');assert.ok(!h.includes('/assets/founder-vijay-vardhan.jpeg'),'Old portrait still referenced '+page.path);}
+  rmSync(new URL('assets/founder-vijay-vardhan.jpeg',out));
+ }
  const all=[...pages.map(x=>x.path),fees],known=new Set(all),titles=new Set(),descs=new Set(),routes=[];
  for(const path of all){
   const html=readFileSync(new URL(path.slice(1)+'index.html',out),'utf8'),title=html.match(/<title>([^<]+)<\/title>/)?.[1],description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
@@ -87,5 +133,5 @@ export function enrichMultibrand(out){
  }
  const combinations=pages.filter(x=>x.campus).flatMap(x=>pathways.map(y=>({campus:x.campus.slug,programme:y.slug,publication:'BLOCKED',reason:heldLocations.includes(x.campus.slug)?'Campus identity and programme availability require confirmation':'Campus-specific programme availability and differentiated content require confirmation'})));
  assert.equal(combinations.length,63);
- return {routes,combinations,feesPath:fees,priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
+ return {routes,combinations,feesPath:fees,leadershipPortraits:hasPortraits?'OWNER_WEBP_PAIR':'ORIGINAL_FALLBACK_AWAITING_UPLOAD',priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
 }
