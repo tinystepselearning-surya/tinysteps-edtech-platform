@@ -68,3 +68,16 @@ export function simpleCircuit(switchClosed:boolean,connected:boolean){
  if(typeof switchClosed!=='boolean'||typeof connected!=='boolean')throw Error('Boolean circuit inputs required');
  return {lampOn:switchClosed&&connected,complete:switchClosed&&connected};
 }
+
+export const chapterChecks=[
+ {id:'stem-check-g6-fractions',grade:6,lessonId:'stem-fractions',title:'Fractions: concept checkpoint',questions:[
+ q('stem-check-frac-1','Which fraction shows five of eight equal parts?',['8/5','5/8','3/8','5/3'],1,'Five selected parts out of eight gives 5/8.','understand'),
+ q('stem-check-frac-2','Which fraction equals 3/6?',['1/3','3/12','1/2','2/3'],2,'Dividing numerator and denominator by 3 gives 1/2.','apply'),
+ q('stem-check-frac-3','Which is larger for equal-sized wholes: 3/4 or 3/8?',['3/4','3/8','Equal','Cannot tell'],0,'Three quarters cover more than three eighths because each quarter is larger.','apply'),
+ q('stem-check-frac-4','A rectangle has four unequal regions, one shaded. Can we call its shaded area 1/4 just by counting regions?',['Yes, always','Yes, if the rectangle is large','Yes, if the regions touch','No, the regions need equal area for that reasoning'],3,'Fractions of area require equal-area parts when using a part count.','reason')]},
+ {id:'stem-check-g7-circuit',grade:7,lessonId:'stem-circuit',title:'Electric circuits: concept checkpoint',questions:[
+ q('stem-check-circuit-1','Which component can intentionally open a simple electric circuit?',['Cell','Switch','Lamp glass','Insulation'],1,'A switch opens or closes the conducting path.','understand'),
+ q('stem-check-circuit-2','A working lamp is connected to both cell terminals through wires and a closed switch. What does the ideal model predict?',['Lamp off','Cell disappears','Lamp on','No possible path'],2,'The source and complete conducting path allow current through the lamp.','apply'),
+ q('stem-check-circuit-3','A wire breaks in the only path while the switch stays closed. What changes?',['The path is interrupted and the lamp goes off','The lamp gets brighter','The cell gains energy','The current doubles'],0,'A single break opens the simple series loop.','apply'),
+ q('stem-check-circuit-4','A lamp does not glow despite a closed switch. Which is a reasonable next explanation to check?',['All electric cells are broken','Switches never work','Current cannot travel in wires','The cell, lamp or another connection may be faulty'],3,'A closed switch is not sufficient if another component or connection fails.','reason')]}
+] as const;
