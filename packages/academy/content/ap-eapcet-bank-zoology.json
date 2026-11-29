@@ -785,15 +785,15 @@
     "conceptId": "ap26-zoology-applied-topic-2",
     "subject": "zoology",
     "difficulty": "foundation",
-    "stem": "Which molecular technique amplifies a selected DNA sequence through repeated temperature cycles?",
+    "stem": "Which diagnostic technique records electrical activity of the brain from electrodes placed on the scalp?",
     "options": [
+      "ECG",
+      "MRI",
       "ELISA",
-      "Centrifugation alone",
-      "Simple staining",
-      "PCR"
+      "EEG"
     ],
     "answer": 3,
-    "solution": "PCR uses primers, DNA polymerase and thermal cycling to amplify a target sequence.",
+    "solution": "Electroencephalography (EEG) records electrical activity of the brain via scalp electrodes. ECG records cardiac electrical activity, MRI produces images, and ELISA detects specific antigens or antibodies.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
