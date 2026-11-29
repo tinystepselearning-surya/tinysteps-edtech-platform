@@ -143,11 +143,11 @@ test('Phase 18.7B.2: clarify assumptions and preserve selected-answer rationale 
  assert.match(shm.choices.find(c=>c.id===shm.correctId).rationale,/positive turning point/);
 });
 test('Phase 18.7B.2: exact quality screens improve without changing scored inventory',()=>{
- const a=auditAcademic();assert.equal(a.summary.questions,459);assert.equal(a.summary.lessons,180);
- assert.equal(a.summary.shortSolutionScreen,105);assert.equal(a.questions.filter(q=>q.shortRationaleCount>0).length,105);
- assert.equal(a.questions.reduce((n,q)=>n+q.shortRationaleCount,0),312);
+ const a=auditAcademic();assert.equal(a.summary.questions,471);assert.equal(a.summary.lessons,180);
+ assert.equal(a.summary.shortSolutionScreen,0);assert.equal(a.questions.filter(q=>q.shortRationaleCount>0).length,0);
+ assert.equal(a.questions.reduce((n,q)=>n+q.shortRationaleCount,0),0);
  assert.equal(a.summary.exactStemGroups,0);assert.equal(a.summary.exactSolutionGroups,0);assert.equal(a.summary.duplicateChoiceQuestions,0);
- assert.equal(a.summary.conceptsWithQuestions,205);assert.equal(a.summary.conceptsWithOneQuestion,46);
+ assert.equal(a.summary.conceptsWithQuestions,205);assert.equal(a.summary.conceptsWithOneQuestion,34);
  assert.equal(a.currentCycleVerified,false);assert.equal(a.facultyApproved,false);assert.equal(a.publicationReady,false);
 });
 
@@ -156,7 +156,7 @@ test('cross-subject lexical advisory and single-question queue reconcile the ent
  const expectedPairs=bySubject[0]*bySubject[1]+bySubject[0]*bySubject[2]+bySubject[1]*bySubject[2];
  assert.equal(a.duplicateScreen.crossSubjectPairs,expectedPairs);
  assert.ok(a.duplicateScreen.crossSubjectEligiblePairs<=expectedPairs);
- assert.equal(a.priority.singleQuestionConcepts.length,46);
+ assert.equal(a.priority.singleQuestionConcepts.length,34);
  for(const c of a.priority.singleQuestionConcepts){assert.equal(c.questionIds.length,1);assert.ok(c.lessonIds.length);assert.ok(c.unitIds.length);assert.ok(allDrafts.find(d=>d.id===c.questionIds[0]).conceptIds.includes(c.id));}
  const math=allDrafts.find(d=>d.body.kind==='question'&&academicReference.concepts.find(c=>c.id===d.conceptIds[0]).subject==='mathematics');
  const physics=allDrafts.find(d=>d.body.kind==='question'&&academicReference.concepts.find(c=>c.id===d.conceptIds[0]).subject==='physics');
