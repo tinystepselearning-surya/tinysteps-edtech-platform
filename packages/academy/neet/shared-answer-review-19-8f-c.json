@@ -2178,7 +2178,7 @@
         ]
       },
       "independentAnswer": 0,
-      "reasoning": "Compression initially increases Q for the reverse stoichiometry comparison: Qp scales as pressure factor⁻², so Qp<Kp and forward formation of NH₃ is favoured.",
+      "reasoning": "Starting at equilibrium, compression multiplies each ideal gas partial pressure by the same factor f>1. Qp=pNH3²/(pN2 pH2³) becomes Kp/f², which is below Kp, so forward ammonia formation is favoured.",
       "reviewer": "AI-assisted reasoned answer check; not faculty validation"
     },
     {
