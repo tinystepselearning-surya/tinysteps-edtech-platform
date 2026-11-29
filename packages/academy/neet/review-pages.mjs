@@ -48,7 +48,7 @@ for(const c of chapters){
  ],c.concepts.map(k=>link(conceptPath(c,k),k.title)).concat(qs.map(q=>link(solvedPath(q),q.stem)),ds.map(q=>link(solvedPath(q),q.stem))));
  for(const k of c.concepts){
   const relevant=ls.filter(l=>l.concepts.includes(k.id)),examples=qs.filter(q=>q.concept===k.id),supplement=ds.filter(q=>q.conceptId===k.id);
-  add(k.id,conceptPath(c,k),'NEET Biology: '+k.title,'Explore the registered concept group '+k.title+' within '+c.title+'.',[
+  add(k.id,conceptPath(c,k),'NEET Biology: '+k.title+' — '+c.title,'Explore the registered concept group '+k.title+' within '+c.title+'.',[
    block('Concept context',c.title+' — '+k.title+'. The material below is linked chapter-lesson context, not a separately certified concept lesson.'),
    ...relevant.map(l=>block(l.title,l.explanation)),
    ...examples.slice(0,2).map(q=>block('Worked question: '+q.stem,q.solution)),
