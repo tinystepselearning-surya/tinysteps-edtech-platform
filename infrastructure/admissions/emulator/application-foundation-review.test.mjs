@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID,createHash} from 'node:crypto';
+import {openStaffEmulator} from './staff-service.mjs';
+import {createCanonicalStaffService,reviewCollections,reviewGrantKey} from './canonical-staff-service.mjs';
+import {seedAcademicPilot} from './seed-academic-pilot.mjs';
+test('P09A separate held application draft, current handover and historical evidence',async()=>{
+ const env=openStaffEmulator(),{db,auth}=env;
+ try{
+  const fixture=await seedAcademicPilot(env,{password:randomUUID()}),svc=createCanonicalStaffService(env),token=fixture.idToken;
+  const a=(await db.collection(reviewCollections.grant).doc(reviewGrantKey((await auth.getUserByEmail('sample-canonical-owner@example.invalid')).uid)).get()).data();
+  const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+  const scope=channel=>({organisationId:fixture.scopes.find(s=>s.channel===channel).organisationId,channel});
+  const physical=scope('physical'),online=scope('online');
+  const grant=async(s,domain)=>{
+   const permission='crm-'+domain+'-'+s.channel+'-review',r=db.collection('reviewCrmGrants').doc(hash([a.personId,a.tenantId,s.organisationId,permission]));
+   await r.create({kind:'crm-'+domain+'-review',permission,status:'active',actorPersonId:a.personId,staffGrantRevision:a.revision,tenantId:a.tenantId,organisationId:s.organisationId,revision:1,...(domain==='pipeline'?{caseGrantRevision:1}:domain==='guidance'?{pipelineGrantRevision:1,commercialGrantRevision:1}:{})});return r;
+  };
+  const cmd=(s,extra)=>({...s,version:1,requestId:randomUUID(),expectedGrantRevision:1,...extra});
+  const plan=(s,kind,data)=>svc.createPlanningDraft(token,cmd(s,{kind,data}));
+  const commercial=(s,kind,data)=>svc.createCommercialDraft(token,cmd(s,{kind,data}));
+  const dueAt=new Date(Math.floor(Date.now()/1000)*1000+86400000).toISOString();
+  const campus=(await svc.institutionOverview(token,{organisationId:physical.organisationId,limit:10,after:null})).campuses[0];
+  async function setup(s){
+   for(const domain of ['acquisition','case','pipeline'])await grant(s,domain);
+   const l=await svc.receiveReviewInquiry(token,cmd(s,{submissionReference:randomUUID(),leadId:null,expectedRevision:null,interestTrack:'mpc'}));
+   const q=await svc.reviewLeadQualification(token,cmd(s,{leadId:l.leadId,expectedRevision:1,decision:'ready-for-case-review'}));
+   const ac=await svc.openReviewAdmissionCase(token,cmd(s,{leadId:l.leadId,expectedRevision:q.revision}));
+   const counsellorId=randomUUID(),campusId=s.channel==='physical'?campus.campusId:null;
+   await db.collection('reviewCrmCounsellorRoster').doc(counsellorId).create({...s,tenantId:a.tenantId,scopeKey:hash([a.tenantId,s.organisationId,s.channel]),counsellorId,name:'Sample Counsellor Guidance',campusId,status:'active',syntheticOnly:true,personId:null});
+   const op=(expectedRevision,extra)=>cmd(s,{admissionCaseId:ac.admissionCaseId,expectedRevision,...extra});
+   await svc.assignReviewCase(token,op(0,{counsellorId}));
+   await svc.transitionReviewCase(token,op(1,{destination:'counselling-review',reason:'begin-review'}));
+   const t=await svc.scheduleReviewTask(token,op(2,{taskType:'counselling-review',dueAt}));
+   await svc.completeReviewTask(token,op(3,{taskId:t.taskId,expectedTaskRevision:1,outcome:'sample-completed'}));
+   await svc.transitionReviewCase(token,op(4,{destination:'recommendation-review',reason:'counselling-reviewed'}));
+   const p=await svc.createAcademicDraft(token,cmd(s,{kind:'programme',name:'Sample Programme Guidance',programmeDraftId:null}));
+   const c=await svc.createAcademicDraft(token,cmd(s,{kind:'course',name:'Sample Course Mathematics',programmeDraftId:p.draftId}));
+   const y=await plan(s,'year',{startYear:2027,endYear:2028,startDay:'2027-06-01',endDay:'2028-05-31'});
+   const o=await plan(s,'offering',{yearDraftId:y.draftId,courseDraftId:c.draftId,campusId,studyFormat:s.channel==='physical'?'day':'online',durationMinutes:60,maxStudentsPerSession:40});
+   const i=await plan(s,'intake',{offeringDraftId:o.draftId,admissionStartDay:'2027-01-01',admissionEndDay:'2027-05-31',proposedCapacity:200});
+   const product=await commercial(s,'product',{offeringDraftId:o.draftId,name:'Sample Product Guidance',productType:s.channel==='physical'?'annual-education':'online-crash'});
+   const fee=await commercial(s,'offer',{productDraftId:product.draftId,startDay:'2027-01-01',endDay:'2027-05-31',currency:'INR',tuitionMinor:1000000,accommodationMinor:0,additionalMinor:0,concessionMinor:100000,concessionReason:'discount',installments:[{dueDay:'2027-06-01',amountMinor:900000}]});
+   const selection={offeringDraftId:o.draftId,offeringRevision:1,intakeDraftId:i.draftId,intakeRevision:1,feeDraftId:fee.draftId,feeRevision:1,referenceDay:'2027-02-01',reason:'sample-interest-aligned'};
+   return {ac,op,selection,i,fee};
+  }
+  const p=await setup(physical),o=await setup(online);
+  const checklist={academicPathReviewed:true,feeTermsReviewed:true,informationRequirementsReviewed:true};
+  await grant(physical,'guidance');await grant(online,'guidance');
+  const applicationGrant=async(s)=>{
+   const permission='application-'+s.channel+'-review',r=db.collection('reviewApplicationGrants').doc(hash([a.personId,a.tenantId,s.organisationId,permission]));
+   await r.create({kind:'application-review',permission,status:'active',actorPersonId:a.personId,tenantId:a.tenantId,organisationId:s.organisationId,staffGrantRevision:a.revision,guidanceGrantRevision:1,revision:1});return r;
+  };
+  const overview=(s,ac)=>svc.applicationDraftOverview(token,{...s,admissionCaseId:ac.admissionCaseId});
+  await assert.rejects(()=>overview(physical,p.ac),/unavailable/);
+  const pg=await applicationGrant(physical);await applicationGrant(online);
+  assert.equal((await overview(physical,p.ac)).draft,null);
+  const pr=await svc.recordReviewRecommendation(token,p.op(5,p.selection));
+  await assert.rejects(()=>svc.createReviewApplicationDraft(token,p.op(6,{recommendationId:pr.recommendationId,readinessId:randomUUID()})),/unavailable/);
+  const ready=await svc.markReviewApplicationReadiness(token,p.op(6,{recommendationId:pr.recommendationId,visitDisposition:'sample-visit-not-required',checklist}));
+  const request=p.op(7,{recommendationId:pr.recommendationId,readinessId:ready.readinessId});
+  await assert.rejects(()=>svc.createReviewApplicationDraft(token,{...request,expectedRevision:6}),/unavailable/);
+  await assert.rejects(()=>svc.createReviewApplicationDraft(token,{...request,realName:'Not permitted'}),/unavailable/);
+  const created=await svc.createReviewApplicationDraft(token,request);
+  assert.equal(created.state,'draft-held');assert.deepEqual(await svc.createReviewApplicationDraft(token,request),created);
+  await assert.rejects(()=>svc.createReviewApplicationDraft(token,{...request,requestId:randomUUID()}),/unavailable/);
+  const view=(await overview(physical,p.ac)).draft;
+  assert.equal(view.snapshot.fee.netMinor,900000);assert.equal(view.currentEligibilityVerified,false);assert.equal(view.sourceWorkflowChanged,false);
+  for(const k of ['actualApplication','actualAdmission','seatReserved','identityCreated','enrollmentCreated','financialObligation'])assert.equal(view[k],false);
+  await assert.rejects(()=>overview(online,p.ac),/unavailable/);
+  await svc.transitionReviewCase(token,p.op(7,{destination:'closed-review',reason:'sample-withdrawn'}));
+  assert.equal((await overview(physical,p.ac)).draft.sourceWorkflowChanged,true);
+  const or=await svc.recordReviewRecommendation(token,o.op(5,o.selection));
+  const ot=await svc.markReviewApplicationReadiness(token,o.op(6,{recommendationId:or.recommendationId,visitDisposition:'online-not-applicable',checklist}));
+  const oc=o.op(7,{recommendationId:or.recommendationId,readinessId:ot.readinessId});
+  await svc.reviewPlanningDraft(token,cmd(online,{kind:'intake',draftId:o.i.draftId,expectedRevision:1,action:'revise-capacity',proposedCapacity:180}));
+  await assert.rejects(()=>svc.createReviewApplicationDraft(token,oc),/unavailable/);
+  const nr=await svc.recordReviewRecommendation(token,o.op(7,{...o.selection,intakeRevision:2}));
+  const nt=await svc.markReviewApplicationReadiness(token,o.op(8,{recommendationId:nr.recommendationId,visitDisposition:'online-not-applicable',checklist}));
+  const onlineCommand=o.op(9,{recommendationId:nr.recommendationId,readinessId:nt.readinessId});
+  const race=await Promise.allSettled([svc.createReviewApplicationDraft(token,onlineCommand),svc.createReviewApplicationDraft(token,{...onlineCommand,requestId:randomUUID()})]);
+  assert.equal(race.filter(x=>x.status==='fulfilled').length,1);assert.equal((await overview(online,o.ac)).draft.snapshot.proposedCapacity,180);
+  await pg.update({status:'inactive',revision:2});await assert.rejects(()=>overview(physical,p.ac),/unavailable/);await assert.rejects(()=>svc.createReviewApplicationDraft(token,request),/unavailable/);
+  assert.equal((await db.collection('reviewAdmissionApplicationDrafts').get()).size,2);
+  for(const collection of ['admissionCases','applications','learnerProfiles','guardianRelationships','households','enrollments','commercialAgreements','billingAccounts','billingCharges','payments','roleAssignments','outboxEvents'])assert.equal((await db.collection(collection).get()).size,0);
+ }finally{await env.close();}
+});
