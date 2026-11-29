@@ -81,7 +81,7 @@
         "c"
       ],
       "solution": "Initial speed J/M, spin zero. During slipping, friction impulse j reduces speed by j/M and produces clockwise angular speed jR/I=2j/(MR). Rolling requires (J−j)/M=2j/M, hence j=J/3. Final translational speed 2J/(3M); total rolling energy=(3/4)M v²=J²/(3M). Initial J²/(2M), ratio 2/3.",
-      "alternativeSolution": "Angular momentum about a fixed point in the floor plane is conserved during slipping since the contact friction has zero moment about the floor plane point, and normal/weight moments cancel. L=JR, final effective inertia I+MR²=3MR²/2; K=L²/[2(I+MR²)].",
+      "alternativeSolution": "Angular momentum about the centre of mass changes by jR during slipping. Combine Iω=jR with Mv=J−j and the rolling condition v=Rω to eliminate the unknown friction impulse.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -251,8 +251,7 @@
       "subject": "physics",
       "chapterId": "ja26-physics-induction",
       "conceptIds": [
-        "ja26-physics-induction-01",
-        "ja26-physics-induction-02"
+        "ja26-physics-induction-03"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -415,7 +414,6 @@
       "subject": "physics",
       "chapterId": "ja26-physics-rotation",
       "conceptIds": [
-        "ja26-physics-rotation-01",
         "ja26-physics-rotation-02"
       ],
       "referenceCycle": 2026,
@@ -424,32 +422,32 @@
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
       "format": "multiple-correct",
-      "stem": "A hoop and a solid sphere of equal mass and radius roll down identical fixed inclines from rest, without slipping. They travel through the same vertical height. Which statements hold?",
+      "stem": "A solid cylinder rolls without slipping on a horizontal surface at speed v. It then climbs a fixed rough incline, still rolling without slipping until its first turning point. Compare its motion with a point mass launched at speed v up a frictionless incline of the same slope.",
       "options": [
         {
           "id": "a",
-          "text": "Their total kinetic energies at the bottom are equal"
+          "text": "The cylinder reaches height 3v²/(4g)"
         },
         {
           "id": "b",
-          "text": "The sphere's translational kinetic energy is larger"
+          "text": "The cylinder's angular speed remains constant throughout the climb"
         },
         {
           "id": "c",
-          "text": "The hoop reaches the bottom sooner"
+          "text": "The cylinder reaches 1.5 times the point mass's maximum height"
         },
         {
           "id": "d",
-          "text": "The hoop has the larger rotational-energy fraction"
+          "text": "Ideal static friction does no work on the rolling cylinder on the fixed incline"
         }
       ],
       "correct": [
         "a",
-        "b",
+        "c",
         "d"
       ],
-      "solution": "For rolling κ=I/(mR²), v²=2gh/(1+κ). Hoop κ=1, sphere κ=2/5; sphere faster and has more translational KE. Total mgh equal; rotational fraction κ/(1+κ) greater for hoop. Acceleration gsinθ/(1+κ), so sphere arrives sooner.",
-      "alternativeSolution": "Compare the two kinetic-energy partitions mgh/(1+κ) and κmgh/(1+κ).",
+      "solution": "Initial cylinder energy=½Mv²+½(½MR²)(v/R)²=¾Mv². At the turning point v=ω=0, so gain Mgh gives 3v²/(4g). The point mass reaches v²/(2g). Static contact point is instantaneously at rest; angular speed falls with v.",
+      "alternativeSolution": "Using acceleration a=−g sinθ/(1+I/MR²), apply v_f²=v²+2as along the incline, then h=s sinθ.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -788,8 +786,7 @@
       "subject": "physics",
       "chapterId": "ja26-physics-magnetism",
       "conceptIds": [
-        "ja26-physics-magnetism-02",
-        "ja26-physics-magnetism-03"
+        "ja26-physics-magnetism-02"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -797,10 +794,10 @@
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
-      "stem": "A nonrelativistic singly charged ion accelerated through potential V passes into a perpendicular uniform magnetic field B. Its circular orbit radius is r. A second ion has twice the charge and three times the mass, and is accelerated through V/2 in the same B. Find 4 times the ratio of squared orbital periods (second to first).",
-      "correct": "9",
-      "solution": "Cyclotron period T=2πm/(qB), independent of speed. Ratio T₂/T₁=3/2, so 4×(3/2)²=9.",
-      "alternativeSolution": "Combine r=mv/(qB) and period=2πr/v; accelerating potential cancels.",
+      "stem": "A particle of charge q and mass m initially has perpendicular velocity components v_x=v and v_y=0 in a uniform magnetic field B along z. A short electric impulse adds velocity component 2v along z without changing the perpendicular component. Find the squared ratio of the helix pitch to its radius, divided by π².",
+      "correct": "16",
+      "solution": "The perpendicular radius remains r=mv/(|q|B). The parallel speed becomes 2v; period T=2πm/(|q|B). Pitch=2vT=4πr. Squared ratio divided by π²=16.",
+      "alternativeSolution": "During one full turn, the parallel displacement is 2v times the time needed to traverse circumference 2πr at perpendicular speed v.",
       "calibrationStatus": "pending-independent-review"
     },
     {

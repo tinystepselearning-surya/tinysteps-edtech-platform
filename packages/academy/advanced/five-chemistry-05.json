@@ -38,10 +38,10 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "numeric",
-      "stem": "An ideal buffer at pH 5 contains 0.12 M total HA plus A⁻, with pKa=5. A metal M²⁺ forms solid MA₂ with Ksp=3.6×10⁻¹¹. Free M²⁺ also forms ML²⁺ with neutral L, β=400 M⁻¹, and free ligand concentration 0.025 M. Assume free A⁻ stays fixed at onset. Find total dissolved metal in units of 10⁻⁸ M when precipitation first becomes possible.",
-      "correct": "11",
-      "solution": "Equal pH and pKa gives [A⁻]=.06 M. Free M²⁺=3.6e−11/.0036=1e−8 M. Complex ratio β[L]=10; total=11e−8 M.",
-      "alternativeSolution": "Total metal = Ksp(1+β[L])/[A⁻]², after applying the acid mass balance.",
+      "stem": "Two hypothetical monovalent ions M⁺ and N⁺ each have total dissolved concentration 0.010 M before any precipitation. Only M⁺ complexes with a neutral ligand L, with formation constant β=900 M⁻¹ and fixed free [L]=0.010 M. The salts MX and NX have Ksp 2×10⁻⁸ and 1×10⁻⁷, respectively. At the onset of the first precipitate, find 10⁶ times the free [X⁻] in M.",
+      "correct": "10",
+      "solution": "Before precipitation free [M⁺]=.010/(1+900×.010)=.001 M; free [N⁺]=.010 M. Threshold [X⁻] for MX is 2e−8/.001=2e−5; for NX it is 1e−7/.010=1e−5 M. NX precipitates first; scaled threshold 10.",
+      "alternativeSolution": "Compare saturation thresholds Ksp/[free cation], not Ksp alone; ligand complexation raises the threshold of MX.",
       "calibrationStatus": "pending-independent-review"
     },
     {
