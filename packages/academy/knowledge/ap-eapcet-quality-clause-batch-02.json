@@ -1,0 +1,478 @@
+[
+  {
+    "id": "ap26-clause-qa02-001",
+    "unitId": "ap26-mathematics-matrices",
+    "clause": "Transpose of a matrix product",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-012"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-002",
+    "unitId": "ap26-mathematics-matrices",
+    "clause": "Scalar multiplication of a matrix",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-003",
+    "unitId": "ap26-mathematics-matrices",
+    "clause": "Constructing an adjugate using cofactors",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-004",
+    "unitId": "ap26-mathematics-equations",
+    "clause": "Conjugate roots of real-coefficient polynomials",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-011"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-005",
+    "unitId": "ap26-mathematics-equations",
+    "clause": "Solving reciprocal polynomial equations",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-006",
+    "unitId": "ap26-mathematics-equations",
+    "clause": "Using a specified relation between roots to solve a polynomial",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-007",
+    "unitId": "ap26-physics-measurements",
+    "clause": "Testing dimensional consistency",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-013"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-008",
+    "unitId": "ap26-physics-measurements",
+    "clause": "Combining uncertainties in measured quantities",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-009",
+    "unitId": "ap26-physics-measurements",
+    "clause": "Significant-digit rules for arithmetic",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-010",
+    "unitId": "ap26-physics-work-energy",
+    "clause": "Momentum in two-dimensional perfectly inelastic collisions",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-014"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-011",
+    "unitId": "ap26-physics-work-energy",
+    "clause": "Elastic two-dimensional scattering",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-012",
+    "unitId": "ap26-physics-work-energy",
+    "clause": "Instantaneous and average mechanical power",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-013",
+    "unitId": "ap26-chemistry-bonding",
+    "clause": "Formal charge assignment",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-015"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-014",
+    "unitId": "ap26-chemistry-bonding",
+    "clause": "Comparing resonance contributors",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-015",
+    "unitId": "ap26-chemistry-bonding",
+    "clause": "Predicting bond polarity and molecular dipole cancellation",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-016",
+    "unitId": "ap26-chemistry-gases-liquids",
+    "clause": "Partial pressures in ideal mixtures",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-016"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-017",
+    "unitId": "ap26-chemistry-gases-liquids",
+    "clause": "Comparing molecular speed distributions at different temperatures",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-018",
+    "unitId": "ap26-chemistry-gases-liquids",
+    "clause": "Qualitative temperature dependence of liquid viscosity",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-019",
+    "unitId": "ap26-botany-morphology",
+    "clause": "Ovule attachment in a partitioned ovary",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-017"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-020",
+    "unitId": "ap26-botany-morphology",
+    "clause": "Leaf arrangement on a stem",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-021",
+    "unitId": "ap26-botany-morphology",
+    "clause": "Arrangement of floral parts in a bud",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-022",
+    "unitId": "ap26-botany-plant-reproduction",
+    "clause": "Seed formation without fertilisation",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-018"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-023",
+    "unitId": "ap26-botany-plant-reproduction",
+    "clause": "Mechanisms preventing self-fertilisation",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-024",
+    "unitId": "ap26-botany-plant-reproduction",
+    "clause": "Multiple embryos within one seed",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-025",
+    "unitId": "ap26-zoology-protozoa",
+    "clause": "Phase-shifted coordination of ciliary beats",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-019"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-026",
+    "unitId": "ap26-zoology-protozoa",
+    "clause": "Effective and recovery strokes in flagellar movement",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-027",
+    "unitId": "ap26-zoology-protozoa",
+    "clause": "Orientation of binary fission in Paramecium",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-028",
+    "unitId": "ap26-zoology-structure",
+    "clause": "Body cavity with incomplete mesodermal lining",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-020"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-029",
+    "unitId": "ap26-zoology-structure",
+    "clause": "Schizocoelous versus enterocoelous formation",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa02-030",
+    "unitId": "ap26-zoology-structure",
+    "clause": "Comparing epithelial and connective tissue functions",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "questionIds": [],
+    "status": "targeted-gap-in-reviewed-unit-inventory",
+    "faculty": "pending",
+    "publicationEligible": false
+  }
+]
