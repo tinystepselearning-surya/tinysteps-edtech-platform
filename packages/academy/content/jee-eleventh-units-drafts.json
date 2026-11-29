@@ -375,7 +375,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find the distance between (1,−1,2) and (3,2,8).",
-      "solution": "Differences are 2,3,6. Distance=√(4+9+36)=7.",
+      "solution": "The displacement between the two points has components (2,3,6). The three-dimensional distance is √(2²+3²+6²)=√49=7. All three coordinate differences must be included.",
       "answer": {
         "type": "numeric",
         "value": "7"
@@ -396,29 +396,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "R divides P=(0,3,6) and Q=(9,6,0) internally in ratio PR:RQ=2:1. Find R.",
-      "solution": "R=(P+2Q)/3=(6,5,2).",
+      "solution": "The ratio PR:RQ=2:1 makes R=P+(2/3)(Q−P). Here Q−P=(9,3,−6), so R=(0,3,6)+(6,2,−4)=(6,5,2). This point is two thirds of the way from P to Q.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "(3,4,4)",
-            "rationale": "This reverses the ratio."
+            "rationale": "This is one third of the way from P, reversing the given ratio."
           },
           {
             "id": "choice-2",
             "text": "(6,5,2)",
-            "rationale": "Correct: Q gets weight 2."
+            "rationale": "Two thirds of the displacement from P gives the required point."
           },
           {
             "id": "choice-3",
             "text": "(9,9,6)",
-            "rationale": "Adding endpoints does not produce the weighted mean."
+            "rationale": "This is not on the segment and does not satisfy the division ratio."
           },
           {
             "id": "choice-4",
             "text": "(4.5,4.5,3)",
-            "rationale": "This is the midpoint."
+            "rationale": "This is the midpoint and represents a ratio of 1:1."
           }
         ],
         "correctId": "choice-2"
@@ -439,29 +439,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find the acute angle between lines with directions (1,1,0) and (1,0,1).",
-      "solution": "Dot product=1, each magnitude=√2, so cosine=1/2 and angle=60°.",
+      "solution": "Direction vectors have dot product 1 and both magnitudes equal √2. For the smaller angle between unoriented lines, cos θ=|1|/(√2×√2)=1/2. Hence θ=60°.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "30°",
-            "rationale": "The cosine would be √3/2."
+            "rationale": "The cosine of 30° is √3/2, not the calculated 1/2."
           },
           {
             "id": "choice-2",
             "text": "90°",
-            "rationale": "The dot product is not zero."
+            "rationale": "Perpendicular directions would have zero dot product."
           },
           {
             "id": "choice-3",
             "text": "60°",
-            "rationale": "Correct: cos θ=1/2."
+            "rationale": "The normalised absolute dot product is 1/2, giving 60°."
           },
           {
             "id": "choice-4",
             "text": "0°",
-            "rationale": "The vectors are not scalar multiples."
+            "rationale": "Parallel directions would give an absolute normalised dot product of one."
           }
         ],
         "correctId": "choice-3"
@@ -482,29 +482,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which point belongs to r=(2,−1,4)+t(0,3,−2)?",
-      "solution": "At t=2 the point is (2,5,0); x remains fixed.",
+      "solution": "The line has coordinates x=2, y=−1+3t and z=4−2t. Setting z=0 gives t=2, which yields y=5 and x=2. Thus (2,5,0) lies on the line.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "(2,5,0)",
-            "rationale": "Correct: t=2 satisfies all three coordinates."
+            "rationale": "At t=2 all three coordinates match the given point."
           },
           {
             "id": "choice-2",
             "text": "(3,2,2)",
-            "rationale": "The x coordinate must remain 2."
+            "rationale": "The x-coordinate is always 2, never 3."
           },
           {
             "id": "choice-3",
             "text": "(2,2,0)",
-            "rationale": "y=2 implies t=1, giving z=2."
+            "rationale": "The z-coordinate zero requires t=2 and y=5, not 2."
           },
           {
             "id": "choice-4",
             "text": "(2,−4,0)",
-            "rationale": "y=−4 implies t=−1, giving z=6."
+            "rationale": "The z-coordinate zero requires t=2 and y=5, not −4."
           }
         ],
         "correctId": "choice-1"
@@ -525,7 +525,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For lines r=(1,0,0)+t(1,1,0) and r=(0,1,4)+s(1,−1,0), find the shortest distance.",
-      "solution": "Their direction cross product is (0,0,−2). Displacement between base points is (−1,1,4). Absolute triple product=8; normal magnitude=2; distance=4.",
+      "solution": "The direction cross product is (1,1,0)×(1,−1,0)=(0,0,−2). The displacement of base points is (−1,1,4). Its absolute projection onto the cross-product direction gives |−8|/2=4 units, the shortest distance.",
       "answer": {
         "type": "numeric",
         "value": "4"
@@ -547,29 +547,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Consider lines r=(t,0,0) and r=(1,s,2). Which statement is correct?",
-      "solution": "Directions along x and y are perpendicular, but every point on the first line has z=0 and every point on the second has z=2. They are skew.",
+      "solution": "The directions (1,0,0) and (0,1,0) have zero dot product, but the first line lies at z=0 and the second at z=2. They are not parallel and cannot intersect, so they are skew with perpendicular directions.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "They intersect at (1,0,0)",
-            "rationale": "That point is not on the second line."
+            "rationale": "The proposed point has z=0 and cannot belong to the second line."
           },
           {
             "id": "choice-2",
             "text": "They are parallel",
-            "rationale": "Their directions are not proportional."
+            "rationale": "The direction vectors are not scalar multiples of each other."
           },
           {
             "id": "choice-3",
             "text": "They are coplanar perpendicular lines",
-            "rationale": "Their triple product is nonzero."
+            "rationale": "Nonparallel coplanar lines must intersect, but these have different fixed z-coordinates."
           },
           {
             "id": "choice-4",
             "text": "They are skew with perpendicular directions",
-            "rationale": "Correct: nonparallel lines with no intersection."
+            "rationale": "Their direction dot product is zero and they do not intersect."
           }
         ],
         "correctId": "choice-4"
@@ -590,7 +590,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Two point charges +2 μC and +8 μC are 0.2 m apart in vacuum. Use k=9×10⁹ N m²/C². Find force magnitude in newtons.",
-      "solution": "F=9×10⁹×16×10⁻¹²/0.04=3.6 N.",
+      "solution": "Use Coulomb's law F=k|q₁q₂|/r². Convert microcoulombs to coulombs: F=9×10⁹×(2×10⁻⁶)(8×10⁻⁶)/(0.2)²=3.6 N. Both charges are positive, so the force is repulsive.",
       "answer": {
         "type": "numeric",
         "value": "3.6"
@@ -612,29 +612,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A negative point charge produces an electric field at P. Which way does the force on a positive test charge at P point?",
-      "solution": "Field points toward a negative source; a positive test charge experiences force along E.",
+      "solution": "The electric field of a negative point charge points radially inward, toward that charge. A positive test charge experiences force F=qE in the same direction as the field, so the force is toward the source.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Away from the source",
-            "rationale": "That would be the field of a positive source."
+            "rationale": "This is the force direction for a positive test charge near a positive source."
           },
           {
             "id": "choice-2",
             "text": "Toward the source",
-            "rationale": "Correct: attraction."
+            "rationale": "The negative source attracts the positive test charge along the radial line."
           },
           {
             "id": "choice-3",
             "text": "Always upward",
-            "rationale": "No fixed vertical direction is implied."
+            "rationale": "Upward is not fixed by the geometry of a point charge."
           },
           {
             "id": "choice-4",
             "text": "Perpendicular to the source direction",
-            "rationale": "The point-charge field is radial."
+            "rationale": "The electrostatic force is radial, not perpendicular to the radial line."
           }
         ],
         "correctId": "choice-2"
@@ -654,30 +654,30 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "A closed surface encloses +q and −q; a third charge +2q lies outside. What is the net outward electric flux?",
-      "solution": "Enclosed charge sums to zero; external charges do not contribute net flux.",
+      "stem": "In vacuum, a closed surface encloses +q and −q; a third charge +2q lies outside. What is the net outward electric flux?",
+      "solution": "Gauss's law gives net outward flux Qenclosed/ε₀. The enclosed charges +q and −q sum to zero. The external charge can modify the field on the surface, but contributes zero net flux through it.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "q/ε₀",
-            "rationale": "The negative enclosed charge must be included."
+            "rationale": "This counts only one of the two enclosed charges."
           },
           {
             "id": "choice-2",
             "text": "2q/ε₀",
-            "rationale": "The external charge is not enclosed."
+            "rationale": "The +2q charge is outside the closed surface."
           },
           {
             "id": "choice-3",
             "text": "Zero",
-            "rationale": "Correct: net enclosed charge is zero."
+            "rationale": "The algebraic sum of enclosed charges is zero."
           },
           {
             "id": "choice-4",
             "text": "4q/ε₀",
-            "rationale": "Neither unsigned magnitudes nor external charges determine net flux."
+            "rationale": "Gauss's law uses signed enclosed charge, not the sum of magnitudes."
           }
         ],
         "correctId": "choice-3"
@@ -698,29 +698,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A +2 μC charge moves from 100 V to 40 V. What is the work done by the electrostatic field?",
-      "solution": "ΔU=qΔV=−120 μJ; field work=+120 μJ.",
+      "solution": "The change in electric potential energy is ΔU=q(Vf−Vi)=2 μC×(40−100) V=−120 μJ. Work done by the electrostatic field is −ΔU, so the required work is +120 μJ.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "−120 μJ",
-            "rationale": "This is the change in potential energy."
+            "rationale": "This is the potential-energy change, not the field's work."
           },
           {
             "id": "choice-2",
             "text": "+280 μJ",
-            "rationale": "Potential difference, not sum, determines work."
+            "rationale": "Potential difference must be taken by subtraction, not addition."
           },
           {
             "id": "choice-3",
             "text": "Zero",
-            "rationale": "The potentials differ."
+            "rationale": "A nonzero charge moves through a nonzero potential difference."
           },
           {
             "id": "choice-4",
             "text": "+120 μJ",
-            "rationale": "Correct: Wfield=−ΔU."
+            "rationale": "The electric field does positive work as this positive charge moves to lower potential."
           }
         ],
         "correctId": "choice-4"
@@ -741,7 +741,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A 4 μF and a 12 μF capacitor in series connect to a 20 V battery. Find total stored energy in microjoules.",
-      "solution": "Equivalent C=48/16=3 μF. U=CV²/2=3×400/2=600 μJ.",
+      "solution": "In series, 1/Ceq=1/4+1/12 in inverse microfarads, so Ceq=3 μF. The total energy is CeqV²/2=3×20²/2=600 μJ. The full battery voltage applies to the equivalent capacitance, not to each individual capacitor.",
       "answer": {
         "type": "numeric",
         "value": "600"
@@ -761,30 +761,30 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "An isolated charged capacitor receives a dielectric completely filling its gap with K=3. Which combination is correct?",
-      "solution": "Q is fixed, C triples, V=Q/C becomes one third and U=Q²/(2C) becomes one third.",
+      "stem": "An isolated charged ideal parallel-plate capacitor receives a linear dielectric completely filling its gap with K=3. Which combination of final charge, voltage and stored energy is correct?",
+      "solution": "An isolated capacitor cannot exchange free charge, so Q is fixed. Fully filling the gap with dielectric of K=3 triples the capacitance. Since V=Q/C and U=Q²/(2C), both voltage and stored energy become one third of their original values.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Q unchanged, V/3, U/3",
-            "rationale": "Correct for an isolated linear capacitor."
+            "rationale": "At fixed free charge, tripling capacitance divides voltage and energy by three."
           },
           {
             "id": "choice-2",
             "text": "Q triples, V unchanged, U triples",
-            "rationale": "This describes the connected ideal battery case."
+            "rationale": "This would apply to a voltage-maintained capacitor, not an isolated one."
           },
           {
             "id": "choice-3",
             "text": "Q unchanged, V triples, U triples",
-            "rationale": "The voltage decreases when capacitance increases at fixed charge."
+            "rationale": "At fixed charge, voltage and energy fall as capacitance rises."
           },
           {
             "id": "choice-4",
             "text": "Q/3, V unchanged, U/3",
-            "rationale": "The isolated plates cannot exchange free charge with a battery."
+            "rationale": "The free charge stays fixed in the isolated ideal model."
           }
         ],
         "correctId": "choice-1"
@@ -805,7 +805,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Given Fe=[Ar]3d⁶4s², how many d electrons are in Fe³⁺?",
-      "solution": "Remove two 4s electrons and one 3d electron, giving 3d⁵.",
+      "solution": "Neutral iron has configuration [Ar]3d⁶4s². In forming Fe³⁺, remove the two 4s electrons first and then one 3d electron. The remaining configuration is [Ar]3d⁵, so the ion has five d electrons.",
       "answer": {
         "type": "numeric",
         "value": "5"
@@ -826,29 +826,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which element is not classified as a transition element under the incomplete-d-subshell definition, considering its common ions?",
-      "solution": "Zn has 3d¹⁰4s² and Zn²⁺ has 3d¹⁰; both have full d subshells.",
+      "solution": "A transition element has an incomplete d subshell in the atom or can form a cation with an incomplete d subshell. Zinc has a filled 3d¹⁰ subshell both as a neutral atom and in its usual Zn²⁺ ion, unlike Sc, Fe and Cu.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Sc",
-            "rationale": "Sc atom has 3d¹."
+            "rationale": "The neutral scandium atom has an incomplete 3d subshell."
           },
           {
             "id": "choice-2",
             "text": "Fe",
-            "rationale": "Fe and common cations have incomplete d subshells."
+            "rationale": "Iron has incomplete d subshells in its atom and common ions."
           },
           {
             "id": "choice-3",
             "text": "Zn",
-            "rationale": "Correct: its common ion has a filled 3d subshell."
+            "rationale": "Zinc retains a filled 3d¹⁰ subshell in its usual divalent ion."
           },
           {
             "id": "choice-4",
             "text": "Cu",
-            "rationale": "Cu²⁺ has 3d⁹."
+            "rationale": "Although neutral Cu has 3d¹⁰, Cu²⁺ has an incomplete 3d⁹ subshell."
           }
         ],
         "correctId": "choice-3"
@@ -869,29 +869,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A high-spin d⁵ ion has five unpaired electrons. What is its spin-only magnetic moment?",
-      "solution": "μ=√[n(n+2)]=√35 BM.",
+      "solution": "In the spin-only approximation, magnetic moment μ=√[n(n+2)] BM, where n is the number of unpaired electrons. With n=5, μ=√(5×7)=√35 BM, approximately 5.92 BM.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "√15 BM",
-            "rationale": "This corresponds to n=3."
+            "rationale": "This does not use the five-electron product n(n+2)=35."
           },
           {
             "id": "choice-2",
             "text": "√35 BM",
-            "rationale": "Correct: n=5."
+            "rationale": "Substituting five unpaired electrons into the spin-only formula gives √35 BM."
           },
           {
             "id": "choice-3",
             "text": "5 BM",
-            "rationale": "The spin-only expression is not simply n."
+            "rationale": "The spin-only magnetic moment is not simply equal to the unpaired-electron count."
           },
           {
             "id": "choice-4",
             "text": "0 BM",
-            "rationale": "Five unpaired electrons give paramagnetism."
+            "rationale": "Zero would correspond to no unpaired electrons."
           }
         ],
         "correctId": "choice-2"
@@ -912,7 +912,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "How many moles of electrons are accepted when 0.5 mol Cr₂O₇²⁻ is completely reduced to Cr³⁺ in acidic medium?",
-      "solution": "Each dichromate accepts six electrons, so amount=0.5×6=3 mol.",
+      "solution": "Chromium changes from oxidation number +6 in dichromate to +3 in Cr³⁺. Each chromium accepts three electrons and each dichromate contains two chromium atoms. Thus 0.5 mol dichromate accepts 0.5×2×3=3 mol electrons.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -933,29 +933,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Compare reduction of MnO₄⁻ to Mn²⁺ in acid with reduction to MnO₂ in neutral medium. How many electrons are accepted per Mn in each case?",
-      "solution": "Mn starts at +7. Mn²⁺ is +2, accepting 5; MnO₂ has Mn(+4), accepting 3.",
+      "solution": "Mn in MnO₄⁻ has oxidation number +7. Reduction to Mn²⁺ requires five electrons per manganese; reduction to MnO₂ leaves Mn at +4 and requires three. The specified products, rather than medium alone, determine these counts.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "3 and 5",
-            "rationale": "The products have been interchanged."
+            "rationale": "This reverses the electron counts for the two specified products."
           },
           {
             "id": "choice-2",
             "text": "5 and 1",
-            "rationale": "MnO₂ has Mn(+4), not +6."
+            "rationale": "The MnO₂ product contains Mn(+4), requiring three electrons, not one."
           },
           {
             "id": "choice-3",
             "text": "7 and 4",
-            "rationale": "Oxidation numbers are not electron changes from +7."
+            "rationale": "These values do not equal the decreases from +7 to +2 and +4."
           },
           {
             "id": "choice-4",
             "text": "5 and 3",
-            "rationale": "Correct: +7→+2 and +7→+4."
+            "rationale": "The oxidation number decreases by five and three respectively."
           }
         ],
         "correctId": "choice-4"
@@ -976,29 +976,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which explanation accounts for comparable radii of Zr and Hf despite Hf having an additional principal shell?",
-      "solution": "Imperfect 4f shielding across the lanthanoids increases effective nuclear attraction and contracts the subsequent 5d series.",
+      "solution": "Across the lanthanoids the increasing nuclear charge is incompletely screened by added 4f electrons. The resulting contraction helps make the radii of later 5d elements such as Hf comparable with their 4d congeners such as Zr.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Imperfect 4f shielding and lanthanoid contraction",
-            "rationale": "Correct: the contraction offsets much of the expected increase."
+            "rationale": "Incomplete shielding increases effective attraction and explains the contraction."
           },
           {
             "id": "choice-2",
             "text": "Perfect shielding by 4f electrons",
-            "rationale": "Perfect shielding would not explain increased effective attraction."
+            "rationale": "Perfect screening would not account for the observed contraction."
           },
           {
             "id": "choice-3",
             "text": "Identical atomic numbers",
-            "rationale": "Zr and Hf have different atomic numbers."
+            "rationale": "Zr and Hf have different atomic numbers, 40 and 72 respectively."
           },
           {
             "id": "choice-4",
             "text": "Complete loss of the 5d shell in neutral Hf",
-            "rationale": "Neutral Hf has occupied 5d orbitals."
+            "rationale": "Neutral Hf has occupied 5d orbitals; loss of the shell is not the explanation."
           }
         ],
         "correctId": "choice-1"
