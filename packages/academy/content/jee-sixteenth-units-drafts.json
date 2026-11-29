@@ -254,29 +254,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For the equations kx+2y=3 and 2x+ky=4, which condition guarantees a unique real solution?",
-      "solution": "The coefficient determinant is k²−4; nonzero exactly when k differs from both 2 and −2.",
+      "solution": "The determinant of the coefficient matrix is k²−4. A square linear system has a unique solution for every right-hand side exactly when its coefficient matrix is invertible. Thus k must differ from both 2 and −2.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "k=2 only",
-            "rationale": "Determinant vanishes."
+            "rationale": "At k=2 the determinant is zero, so uniqueness fails."
           },
           {
             "id": "choice-2",
             "text": "k is neither 2 nor −2",
-            "rationale": "Correct: determinant nonzero."
+            "rationale": "Both singular values are excluded, making the determinant nonzero."
           },
           {
             "id": "choice-3",
             "text": "k is nonzero",
-            "rationale": "Nonzero k can still yield zero determinant."
+            "rationale": "Nonzero k alone is insufficient because k=±2 is singular."
           },
           {
             "id": "choice-4",
             "text": "Every real k",
-            "rationale": "Fails at k=±2."
+            "rationale": "The determinant vanishes at two real values of k."
           }
         ],
         "correctId": "choice-2"
@@ -298,7 +298,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find the minimum value of x³−12x+5 on the closed interval [0,3].",
-      "solution": "f'=3x²−12; critical point x=2. f(0)=5, f(2)=−11, f(3)=−4. Minimum −11.",
+      "solution": "Differentiate to obtain f′(x)=3x²−12. The only critical point in [0,3] is x=2. Compare f(0)=5, f(2)=−11 and f(3)=−4; the smallest is −11 at x=2.",
       "answer": {
         "type": "numeric",
         "value": "-11"
@@ -320,29 +320,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Find the bounded area between y=x² and y=2x.",
-      "solution": "Intersections at 0 and 2; 2x−x² is nonnegative between them. Integral from 0 to 2 is [x²−x³/3]=4/3.",
+      "solution": "Solve x²=2x to find intersections x=0 and x=2. Between these points the line lies above the parabola. Integrating 2x−x² gives [x²−x³/3] from 0 to 2, or 4/3 square units.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "8/3",
-            "rationale": "Integral of x² alone."
+            "rationale": "This is the integral of the parabola alone over the interval."
           },
           {
             "id": "choice-2",
             "text": "4",
-            "rationale": "Integral of 2x alone."
+            "rationale": "This is the integral under the line alone."
           },
           {
             "id": "choice-3",
             "text": "4/3",
-            "rationale": "Correct."
+            "rationale": "Subtracting the parabola integral from the line integral gives 4/3."
           },
           {
             "id": "choice-4",
             "text": "−4/3",
-            "rationale": "Area cannot be negative."
+            "rationale": "Geometric area is nonnegative; the negative result reverses curve order."
           }
         ],
         "correctId": "choice-3"
@@ -364,29 +364,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Line L₁=(t,0,0) and L₂=(0,s,3), with independent real parameters. Which statement is true?",
-      "solution": "Directions are perpendicular and nonparallel, and no point is common because their z coordinates differ. The common perpendicular joins (0,0,0) to (0,0,3); distance 3.",
+      "solution": "The direction vectors point along x and y and are perpendicular. The first line has z=0 and the second z=3, so they cannot intersect. Their common perpendicular joins (0,0,0) to (0,0,3), with length 3.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "They intersect at the origin",
-            "rationale": "L₂ has z=3."
+            "rationale": "The origin cannot lie on the second line, whose z coordinate is 3."
           },
           {
             "id": "choice-2",
             "text": "They are parallel and distance 3",
-            "rationale": "Directions are perpendicular."
+            "rationale": "The direction vectors are perpendicular rather than parallel."
           },
           {
             "id": "choice-3",
             "text": "They are skew and distance 0",
-            "rationale": "They have no common point."
+            "rationale": "Every pair of points differs by three units in z, so distance is positive."
           },
           {
             "id": "choice-4",
             "text": "They are skew and distance 3",
-            "rationale": "Correct."
+            "rationale": "The lines are nonparallel and disjoint, and their common perpendicular has length three."
           }
         ],
         "correctId": "choice-4"
@@ -408,29 +408,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "P(A)=0.5, P(B)=0.4 and P(A∩B)=0.2. Given that A or B occurs, find the probability both occur.",
-      "solution": "P(A∪B)=0.7. Intersection is a subset of union, so conditional probability=0.2/0.7=2/7.",
+      "solution": "The event both occur is a subset of the event at least one occurs. The latter has probability 0.5+0.4−0.2=0.7. Divide the intersection probability by this conditioning probability to obtain 0.2/0.7=2/7.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2/7",
-            "rationale": "Correct."
+            "rationale": "The desired conditional probability is 0.2 divided by 0.7."
           },
           {
             "id": "choice-2",
             "text": "1/2",
-            "rationale": "Conditions on B only."
+            "rationale": "This conditions on B alone, rather than the union."
           },
           {
             "id": "choice-3",
             "text": "2/5",
-            "rationale": "Conditions on A only."
+            "rationale": "This conditions on A alone, rather than the union."
           },
           {
             "id": "choice-4",
             "text": "1/5",
-            "rationale": "Unconditional intersection."
+            "rationale": "This is the unconditioned intersection probability."
           }
         ],
         "correctId": "choice-1"
@@ -452,7 +452,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Evaluate 12 arccos(1−2sin²(5π/6))/π.",
-      "solution": "The argument is cos(5π/3)=1/2. Principal arccos=π/3, so result=4.",
+      "solution": "Use 1−2sin²θ=cos 2θ. At θ=5π/6 this is cos(5π/3)=1/2. The principal arccos value is π/3, so multiplying by 12/π gives 4.",
       "answer": {
         "type": "numeric",
         "value": "4"
@@ -473,7 +473,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A thin converging lens has f=+15 cm and u=−30 cm in the Cartesian convention. Find v in centimetres.",
-      "solution": "1/v=1/15−1/30=1/30, hence v=+30 cm.",
+      "solution": "The Cartesian thin-lens equation is 1/f=1/v−1/u. With f=15 cm and u=−30 cm, 1/v=1/15−1/30=1/30 per cm. Thus v=+30 cm, a real image on the outgoing side.",
       "answer": {
         "type": "numeric",
         "value": "30"
@@ -537,29 +537,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "An astronomical telescope in normal adjustment has objective focal length 80 cm and eyepiece focal length 4 cm. Find angular magnification magnitude.",
-      "solution": "|M|=fo/fe=20.",
+      "solution": "For an astronomical telescope in normal adjustment, the final image is at infinity and angular magnification magnitude equals fo/fe. Substituting the focal lengths gives 80/4=20.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "84",
-            "rationale": "Tube length in cm."
+            "rationale": "Adding focal lengths gives the telescope length, not angular magnification."
           },
           {
             "id": "choice-2",
             "text": "76",
-            "rationale": "Difference of focal lengths."
+            "rationale": "Subtracting focal lengths does not give an angular ratio."
           },
           {
             "id": "choice-3",
             "text": "20",
-            "rationale": "Correct."
+            "rationale": "The ratio of objective to eyepiece focal length is twenty."
           },
           {
             "id": "choice-4",
             "text": "1/20",
-            "rationale": "Ratio reversed."
+            "rationale": "This reverses the required ratio of focal lengths."
           }
         ],
         "correctId": "choice-3"
@@ -580,29 +580,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "In Young's experiment, wavelength increases by a factor of 1.5 while slit separation doubles; screen distance is unchanged. What is new fringe spacing divided by old?",
-      "solution": "β=λD/d; ratio=1.5/2=0.75.",
+      "solution": "In the small-angle Young double-slit approximation, fringe spacing β=λD/d. Holding D fixed while multiplying λ by 1.5 and d by 2 gives βnew/βold=1.5/2=3/4.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "3",
-            "rationale": "Multiplies rather than divides separation."
+            "rationale": "This treats slit separation as a multiplying factor."
           },
           {
             "id": "choice-2",
             "text": "1.5",
-            "rationale": "Ignores separation."
+            "rationale": "This includes only the wavelength increase."
           },
           {
             "id": "choice-3",
             "text": "2/3",
-            "rationale": "Wrong ratio."
+            "rationale": "This reverses the new-to-old fringe-spacing ratio."
           },
           {
             "id": "choice-4",
             "text": "3/4",
-            "rationale": "Correct."
+            "rationale": "The direct wavelength factor divided by the slit-separation factor is 3/4."
           }
         ],
         "correctId": "choice-4"
@@ -623,7 +623,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A single slit has width 0.2 mm, screen distance 2 m, wavelength 500 nm. In the small-angle approximation, find central maximum width in millimetres.",
-      "solution": "2λD/a=2×500×10⁻⁹×2/(0.2×10⁻³)=0.01 m=10 mm.",
+      "solution": "The first minima of a single slit satisfy a sin θ=±λ. In the small-angle approximation, their screen separation is 2λD/a. In SI units this is 2×500×10⁻⁹×2/(0.2×10⁻³)=0.01 m=10 mm.",
       "answer": {
         "type": "numeric",
         "value": "10"
@@ -644,29 +644,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Unpolarized light of intensity 160 W/m² passes through ideal polarizers with axes at 0°, 45° and 90° respectively. Find final intensity.",
-      "solution": "First transmits 80; second transmits 40; third transmits 20 using the successive relative angles.",
+      "solution": "The first ideal polarizer transmits half the unpolarized intensity, 80 W/m². Each subsequent axis is 45° from the preceding polarization, so Malus's law multiplies by cos²45°=1/2 twice. Final intensity is 20 W/m².",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "20 W/m²",
-            "rationale": "Correct."
+            "rationale": "The first half-intensity factor and two Malus factors yield 20 W/m²."
           },
           {
             "id": "choice-2",
             "text": "0 W/m²",
-            "rationale": "Ignores intermediate polarizer."
+            "rationale": "The intermediate polarizer permits nonzero transmission despite crossed outer axes."
           },
           {
             "id": "choice-3",
             "text": "40 W/m²",
-            "rationale": "Stops after second."
+            "rationale": "This omits one of the two successive 45-degree attenuation factors."
           },
           {
             "id": "choice-4",
             "text": "80 W/m²",
-            "rationale": "Stops after first."
+            "rationale": "This accounts only for the first polarizer."
           }
         ],
         "correctId": "choice-1"
@@ -687,7 +687,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Of chlorobenzene, chloroethane, benzyl chloride and vinyl chloride, how many have chlorine directly bonded to an aromatic ring carbon?",
-      "solution": "Only chlorobenzene. Benzyl chloride has chlorine on the side-chain carbon; vinyl chloride is not aromatic.",
+      "solution": "An aryl chloride requires chlorine directly bonded to an aromatic ring carbon. Only chlorobenzene has that connectivity. Benzyl chloride has chlorine on a side-chain carbon, vinyl chloride has a nonaromatic alkene carbon, and chloroethane has an alkyl carbon.",
       "answer": {
         "type": "numeric",
         "value": "1"
@@ -708,29 +708,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which compound has a C–Cl bond directly on an aromatic ring?",
-      "solution": "Chlorobenzene has Cl on an aromatic sp² carbon.",
+      "solution": "In chlorobenzene the chlorine is directly attached to an aromatic sp² carbon of benzene. Benzyl chloride has chlorine attached to the CH₂ side chain instead, and the other alternatives are alkyl chlorides.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Chloroethane",
-            "rationale": "Aliphatic carbon."
+            "rationale": "Chloroethane has chlorine on a saturated alkyl carbon."
           },
           {
             "id": "choice-2",
             "text": "Chlorobenzene",
-            "rationale": "Correct."
+            "rationale": "Chlorobenzene has a direct aromatic carbon–chlorine bond."
           },
           {
             "id": "choice-3",
             "text": "Benzyl chloride",
-            "rationale": "Side-chain carbon."
+            "rationale": "The chlorine in benzyl chloride is on the side-chain CH₂ carbon."
           },
           {
             "id": "choice-4",
             "text": "Chloromethane",
-            "rationale": "Aliphatic carbon."
+            "rationale": "Chloromethane has no aromatic ring."
           }
         ],
         "correctId": "choice-2"
@@ -751,29 +751,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A reaction follows simple SN2 kinetics. Substrate concentration doubles and nucleophile concentration triples. What is the initial-rate factor?",
-      "solution": "Rate=k[substrate][nucleophile], factor 2×3=6.",
+      "solution": "For the stated simple SN2 mechanism, rate=k[substrate][nucleophile]. Holding k fixed while changing the concentrations multiplies the initial rate by 2×3=6.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2",
-            "rationale": "Ignores nucleophile."
+            "rationale": "This accounts for only the substrate concentration factor."
           },
           {
             "id": "choice-2",
             "text": "3",
-            "rationale": "Ignores substrate."
+            "rationale": "This accounts for only the nucleophile concentration factor."
           },
           {
             "id": "choice-3",
             "text": "6",
-            "rationale": "Correct."
+            "rationale": "Both reactant concentration factors multiply to give six."
           },
           {
             "id": "choice-4",
             "text": "5",
-            "rationale": "Factors multiply."
+            "rationale": "The two factors must be multiplied, not added."
           }
         ],
         "correctId": "choice-3"
@@ -794,29 +794,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which intermediate is characteristic of the conventional stepwise SN1 substitution mechanism?",
-      "solution": "Leaving-group ionisation produces a carbocation.",
+      "solution": "In conventional stepwise SN1 substitution, ionisation breaks the carbon–leaving-group bond heterolytically, producing a carbocation intermediate. The nucleophile attacks that electron-deficient carbon in a later step.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Carbanion",
-            "rationale": "Wrong charge."
+            "rationale": "Heterolytic departure of the leaving group leaves a positive carbon, not a negative one."
           },
           {
             "id": "choice-2",
             "text": "Free radical",
-            "rationale": "Not the conventional ionic mechanism."
+            "rationale": "The conventional ionic mechanism does not require a free radical."
           },
           {
             "id": "choice-3",
             "text": "Concerted transition state only",
-            "rationale": "Describes a one-step pathway, not the intermediate."
+            "rationale": "A single concerted transition state characterises ordinary SN2, not stepwise SN1."
           },
           {
             "id": "choice-4",
             "text": "Carbocation",
-            "rationale": "Correct."
+            "rationale": "Leaving-group ionisation produces the carbocation intermediate."
           }
         ],
         "correctId": "choice-4"
@@ -837,7 +837,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A reaction follows simple SN1 kinetics. Substrate concentration increases by factor 3 and nucleophile concentration increases by factor 4. Find initial-rate factor.",
-      "solution": "Rate=k[substrate], so factor 3.",
+      "solution": "The stated simple SN1 rate law is rate=k[substrate]. The nucleophile concentration is absent from this rate-determining ionisation expression. At fixed k, tripling substrate concentration triples the initial rate.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -858,29 +858,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Why is chlorobenzene generally resistant to ordinary SN2 substitution compared with a suitable primary haloalkane?",
-      "solution": "Backside attack at the aromatic sp² carbon is unfavourable and the C–Cl bond has partial double-bond character.",
+      "solution": "Ordinary SN2 attack at an aromatic sp² carbon is geometrically unfavourable, and conjugation gives the aryl C–Cl bond partial double-bond character. These factors make ordinary SN2 difficult compared with a suitable primary alkyl chloride.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Backside attack geometry and conjugation disfavour ordinary SN2",
-            "rationale": "Correct."
+            "rationale": "Both the aromatic attack geometry and bond conjugation disfavour ordinary SN2."
           },
           {
             "id": "choice-2",
             "text": "It has no C–Cl bond",
-            "rationale": "It does."
+            "rationale": "Chlorobenzene explicitly contains a carbon–chlorine bond."
           },
           {
             "id": "choice-3",
             "text": "It always forms a stable phenyl carbocation",
-            "rationale": "Phenyl carbocations are unfavourable."
+            "rationale": "A phenyl carbocation is not a generally stable intermediate."
           },
           {
             "id": "choice-4",
             "text": "All halides react at equal rates",
-            "rationale": "Structure matters."
+            "rationale": "Substitution rates depend strongly on substrate structure and mechanism."
           }
         ],
         "correctId": "choice-1"
