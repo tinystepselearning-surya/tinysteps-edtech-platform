@@ -25,3 +25,14 @@ test('P05.7 canonical binding candidate retains exact registry fields and held e
  const role=crosswalk.records.find(x=>x.code==='ROL');
  assert.equal(role.items.find(i=>i.semanticName==='scopeId').reference,'polymorphic:ORG|HOU|null');
 });
+
+test('P05.8 extension review does not allocate or enable any production contract',()=>{
+ const e=json('../infrastructure/admissions/production/staff-extension-review.proposed.json');
+ const b=json('../infrastructure/admissions/production/staff-canonical-binding.proposed.json');
+ assert.equal(e.source.osCommit,b.osCommit);assert.equal(e.source.registryManifestBlob,b.registryManifestBlob);
+ assert.equal(e.status,'review-only');assert.equal(e.productionAuthorized,false);
+ assert.deepEqual(e.extensions.map(x=>x.purpose),b.unallocatedExtensions.map(x=>x.purpose));
+ assert.ok(e.extensions.every(x=>x.approval==='held'&&x.recordCode===null&&x.collectionCandidate===null&&x.itemIds.length===0&&x.relatedRecords.every(code=>b.canonicalCandidates.some(r=>r.code===code))));
+ assert.deepEqual(e.experiment.operations,['staff.reserve','staff.recoverDisabled']);
+ assert.equal(e.experiment.providerMutation,'create-disabled-only');assert.equal(e.experiment.automaticActivation,false);assert.equal(e.experiment.automaticWorker,false);assert.equal(e.experiment.productionEndpoint,null);
+});
