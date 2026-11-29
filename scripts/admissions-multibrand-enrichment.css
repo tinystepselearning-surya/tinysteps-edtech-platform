@@ -129,3 +129,34 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 @media(max-width:760px){.sr-inner-page .hero-grid{grid-template-columns:minmax(0,1fr);gap:22px}.sr-inner-panel{padding:17px 19px}.sr-inner-art{height:90px}.sr-inner-directory .sr-campus-grid{grid-template-columns:minmax(0,1fr)}.sr-inner-page .cards article{padding:18px}.sr-inner-leadership .w77-leader-profile{padding:20px 0}}
 @media(prefers-reduced-motion:no-preference){@media(hover:hover){.sr-inner-directory .sr-campus-primary,.sr-inner-directory .sr-map-action,.sr-inner-panel-links a{transition:background .2s,color .2s}.sr-inner-directory .sr-campus-primary:hover{background:#8f1730}.sr-inner-directory .sr-map-action:hover{background:#dceafb}}}
 @media print{.sr-inner-page .hero{padding-block:20px!important}.sr-inner-page .content-section{margin-bottom:20px}.sr-inner-page .sr-campus-tile,.sr-inner-page .cards article{break-inside:avoid-page}.sr-inner-art{height:75px}}
+
+/* W07.8B/C — unique academic and campus detail experiences */
+.sr-inner-programme .hero-grid,.sr-inner-campus .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+.sr-inner-programme .hero,.sr-inner-campus .hero{background:radial-gradient(ellipse at 85% 20%,#397bb4 0%,transparent 65%),linear-gradient(120deg,#0b1e37,#173d67)}
+.sr-course-neet .hero,.sr-course-bipc .hero{background:radial-gradient(ellipse at 85% 20%,#25838a 0%,transparent 63%),linear-gradient(120deg,#0d2b3e,#174d60)}
+.sr-course-mec .hero,.sr-course-cec .hero{background:radial-gradient(ellipse at 85% 20%,#536c9a 0%,transparent 63%),linear-gradient(120deg,#18213c,#343e65)}
+.sr-course-tg-eapcet .hero{background:radial-gradient(ellipse at 85% 20%,#873e71 0%,transparent 63%),linear-gradient(120deg,#251c3d,#4b2b5d)}
+.sr-profile-panel{min-width:0;position:relative;isolation:isolate;overflow:hidden;border:1px solid #c5e1ff42;background:linear-gradient(145deg,#ffffff18,#ffffff08);border-radius:22px;padding:clamp(18px,2.8vw,32px);box-shadow:0 16px 40px #04162d38}
+.sr-profile-panel .sr-kicker{color:#f5d69e}
+.sr-profile-art{display:block;width:100%;height:clamp(138px,19vw,245px);color:#b6dcff}
+.sr-profile-statement{display:block;font:700 clamp(1.3rem,2.45vw,2rem)/1.22 var(--display);color:white;letter-spacing:-.035em;margin-top:12px}
+.sr-focus-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.sr-focus-tags span{font-size:.74rem;font-weight:750;color:#e3efff;border:1px solid #c4e1fc44;padding:5px 9px;border-radius:6px}
+.sr-profile-facts{display:grid;gap:9px;margin:10px 0 15px}.sr-profile-fact{display:grid;gap:3px;padding:10px 13px;background:#0d274b66;border:1px solid #9ebdda42;border-radius:9px}.sr-profile-fact span{color:#cbdef3;font-size:.71rem;font-weight:650}.sr-profile-fact strong{font-size:.95rem;line-height:1.35;color:#fff;overflow-wrap:anywhere}
+.sr-schematic-label{display:block;text-align:center;color:#c6d9ee;font-size:.69rem;margin:0 0 10px}
+.sr-profile-actions{display:flex;flex-wrap:wrap;gap:9px}.sr-profile-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;font-size:.8rem;font-weight:750;padding:10px 13px;text-decoration:none;border-radius:8px}.sr-profile-map{color:#fff;background:#bd2141;border:1px solid #e05b72}.sr-profile-call{color:#fff;border:1px solid #c3d9ef88}.sr-profile-actions a:hover{color:#fff;background:#294f78}.sr-profile-note{font-size:.76rem;color:#e5effc;margin:10px 0 0}
+.sr-subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sr-subject-card{min-width:0;background:linear-gradient(145deg,#15395f,#235b8a);color:#fff;padding:24px;border-radius:16px;position:relative;overflow:hidden}
+.sr-subject-card::after{content:"";position:absolute;right:-40px;top:-65px;width:165px;height:165px;border:1px solid #c8e5ff38;border-radius:50%;pointer-events:none}
+.sr-subject-number{display:inline-block;color:#f6d69a;font:700 1.2rem var(--display);margin-bottom:22px}.sr-subject-card h3{font-size:1.35rem;color:white;overflow-wrap:anywhere}.sr-subject-card p{font-size:.92rem;color:#e0ecf9;margin:0;line-height:1.55}
+.sr-course-neet .sr-subject-card,.sr-course-bipc .sr-subject-card{background:linear-gradient(145deg,#174451,#286e75)}
+.sr-course-mec .sr-subject-card,.sr-course-cec .sr-subject-card{background:linear-gradient(145deg,#293655,#50648a)}
+.sr-course-tg-eapcet .sr-subject-card{background:linear-gradient(145deg,#37264b,#70507c)}
+.sr-inner-programme .content-section>ol.sr-study-roadmap{list-style:none;padding:0;background:none;border:0;box-shadow:none;display:grid;gap:10px}
+.sr-study-roadmap li{display:flex;align-items:flex-start;gap:18px;padding:19px 22px;margin:0;background:#f1f6fc;border-left:3px solid #245b91;border-radius:0 12px 12px 0}
+.sr-study-roadmap li>span{font:700 1.6rem var(--display);color:#a51531;flex:none}.sr-study-roadmap li strong{display:block;font-size:1.05rem;margin-bottom:5px}.sr-study-roadmap li p{font-size:.92rem;color:#455972;margin:0}
+.sr-question-list{display:grid;gap:10px}.sr-question-list details{background:#f6f9fd;border:1px solid #dbe3ee;border-radius:11px;padding:15px 19px}.sr-question-list summary{cursor:pointer;font-weight:750}.sr-question-list p{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.sr-inner-campus #visit-campus .sr-location-panel{padding:clamp(20px,3vw,32px);border:1px solid #d8e4f2;border-left:4px solid #bf2142;border-radius:14px;background:linear-gradient(120deg,#e9f2fc,#fff)}
+.sr-campus-checklist{border:1px solid #dce7f4;border-radius:14px;padding:18px 24px;background:#f5f8fc}.sr-campus-checklist ul{margin:0}.sr-campus-checklist li{padding:8px 0;border-bottom:1px solid #dde7f3}.sr-campus-checklist li:last-child{border-bottom:0;margin-bottom:0}
+@media(max-width:760px){.sr-inner-programme .hero-grid,.sr-inner-campus .hero-grid{grid-template-columns:minmax(0,1fr)}.sr-profile-art{height:155px}.sr-subject-grid{grid-template-columns:minmax(0,1fr)}.sr-subject-card{padding:18px}.sr-subject-number{margin-bottom:12px}.sr-study-roadmap li{padding:15px;gap:13px}.sr-profile-panel{border-radius:16px}}
+@media(prefers-reduced-motion:no-preference){@media(hover:hover){.sr-profile-art{transition:transform .5s ease}.sr-profile-panel:hover .sr-profile-art{transform:scale(1.025)}}}
+@media print{.sr-profile-art{height:110px}.sr-subject-card,.sr-study-roadmap li,.sr-profile-panel{break-inside:avoid-page}}

@@ -1,6 +1,6 @@
 // W07.7C: differentiated public editorial experience, no third-party scripts or fabricated media.
 import assert from 'node:assert/strict';
-import {pages,campusContacts,heldLocations,sources,admissionsEmail} from './admissions-public-content.mjs';
+import {pages,campusContacts,heldLocations,sources,admissionsEmail,guide} from './admissions-public-content.mjs';
 import {campusMaps} from './admissions-campus-map-evidence.mjs';
 const base='/sri-rama/',origin='https://admissions.tinystepslearning.com';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -98,6 +98,78 @@ export function refineInnerPage(html,page){
   html=html.replace('data-leader="founder"','id="founder-profile" data-leader="founder"').replace('data-leader="academic-director"','id="director-profile" data-leader="academic-director"');
   assert.ok(html.includes('id="founder-profile"')&&html.includes('id="director-profile"'));
  }
+ if(page.campus)return campusExperience(html,page);
+ if(page.programme)return programmeExperience(html,page);
  // The original sourced content and links remain available on the remaining inner routes.
+ return html;
+}
+
+/* W07.8B/C: page-specific campus and programme editorial compositions. */
+const profileHero=/<aside class="hero-visual[^"]*"[^>]*>[\s\S]*?<\/aside>/;
+function replaceHero(html,body){assert.match(html,profileHero);return html.replace(profileHero,()=>body);}
+function replaceSectionList(html,title,tag,body){
+ const needle='<h2>'+esc(title)+'</h2></div><'+tag+'>';
+ assert.ok(html.includes(needle),'Missing section list: '+title);
+ const start=html.indexOf(needle)+needle.length-('<'+tag+'>').length;
+ const end=html.indexOf('</'+tag+'>',start)+('</'+tag+'>').length;
+ assert.ok(end>start);
+ return html.slice(0,start)+body+html.slice(end);
+}
+const illustrations={
+ mpc:'<path d="M30 172H306M58 190V20M66 153Q150 4 290 91" stroke="#b9dcff"/><path d="M75 142L164 47L254 142Z M164 47V142" stroke="#f7d69a"/><circle cx="164" cy="47" r="5" fill="#f7d69a"/><path d="M215 63l24-18 24 18-9 28h-30Z" opacity=".65"/>',
+ bipc:'<path d="M106 18C238 62 82 124 214 190M214 18C82 62 238 124 106 190" stroke="#9ae9db"/><path d="M121 29h78M145 50h30M136 80h48M135 127h50M145 156h30M121 179h78" stroke="#b9e4f5"/><circle cx="64" cy="105" r="30" stroke="#f7d69a"/><circle cx="64" cy="105" r="10"/>',
+ jee:'<path d="M65 64l96-42 98 42v93l-98 42-96-42Z M65 64l96 44 98-44M161 108v91M161 22v86" stroke="#b6dcff"/><path d="M23 180H310M42 194V25M45 154Q103 28 151 65" stroke="#f7d69a" opacity=".8"/><circle cx="161" cy="108" r="5" fill="#f7d69a"/>',
+ neet:'<path d="M26 119H86L105 78L126 151L145 98L162 119H294" stroke="#a4f0d6" stroke-width="2.5"/><circle cx="236" cy="64" r="34" stroke="#f5d49b"/><path d="M220 64h32M236 48v32" stroke="#f5d49b"/><path d="M72 24C146 62 60 128 134 188M134 24C60 62 146 128 72 188" opacity=".5"/>',
+ 'tg-eapcet':'<circle cx="160" cy="105" r="76"/><circle cx="160" cy="105" r="50"/><circle cx="160" cy="105" r="24"/><path d="M160 105L278 12M247 12h31v31" stroke="#f7d69a" stroke-width="3"/><path d="M160 10v15M160 185v15M65 105h15M240 105h15" opacity=".7"/>',
+ mec:'<path d="M38 170H290M55 182V24M83 150v-38h38v38M143 150V83h38v67M203 150V47h38v103" stroke="#b9dcff"/><path d="M76 98L137 66L185 76L271 23M251 23h20v20" stroke="#f7d69a" stroke-width="2.5"/>',
+ cec:'<path d="M60 171H260M80 158V76M120 158V76M200 158V76M240 158V76M62 66L160 20L258 66ZM62 76H258M60 158H260" stroke="#c6ddff"/><path d="M160 90v56M133 104h54M137 104l-16 29h32ZM183 104l-16 29h32Z" stroke="#f7d69a"/>'
+};
+const courseStory={
+ mpc:['MATHEMATICS · PHYSICAL SCIENCES','Build the reasoning behind science and engineering.','Quantitative thinking','Scientific models','Problem solving'],
+ bipc:['BIOLOGY · PHYSICAL SCIENCES','Understand life through observation and scientific reasoning.','Living systems','Scientific explanation','Numerical application'],
+ jee:['ENGINEERING ENTRANCE','Connect rigorous fundamentals with multi-step problems.','Conceptual depth','Mixed-topic practice','Error analysis'],
+ neet:['MEDICAL ENTRANCE','Build a strong foundation in biology, chemistry and physics.','Accurate recall','Diagram interpretation','Numerical reasoning'],
+ 'tg-eapcet':['TELANGANA ENTRANCE','Choose the appropriate stream and build examination fluency.','Stream selection','Subject fluency','Timed practice'],
+ mec:['MATHEMATICS · ECONOMICS · COMMERCE','Connect numbers, economic decisions and business concepts.','Quantitative reasoning','Economic thinking','Business foundations'],
+ cec:['COMMERCE · ECONOMICS · CIVICS','Understand business, markets and public institutions.','Commercial literacy','Economic decisions','Civic understanding']
+};
+const svg=(kind,draw)=>'<svg class="sr-profile-art" data-art="'+esc(kind)+'" viewBox="0 0 320 210" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+draw+'</svg>';
+const contactRow=(label,value)=>'<div class="sr-profile-fact"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';
+function programmeExperience(html,page){
+ const slug=page.programme.slug,g=guide(slug),story=courseStory[slug];
+ assert.ok(g&&story&&illustrations[slug],'Unknown programme '+slug);
+ html=html.replace('sr-inner-programme"','sr-inner-programme sr-course-'+slug+'"');
+ html=replaceHero(html,'<aside class="sr-profile-panel sr-course-panel" aria-label="Programme focus"><span class="sr-kicker">'+esc(story[0])+'</span>'+svg(slug,illustrations[slug])+'<strong class="sr-profile-statement">'+esc(story[1])+'</strong><div class="sr-focus-tags">'+story.slice(2).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></aside>');
+ const subjectCards='<div class="sr-subject-grid">'+g.subjects.map((s,i)=>{
+  const split=s.indexOf(' — '),label=split<0?s:s.slice(0,split),description=split<0?'':s.slice(split+3);
+  return '<article class="sr-subject-card"><span class="sr-subject-number">0'+(i+1)+'</span><h3>'+esc(label)+'</h3>'+p(description)+'</article>';
+ }).join('')+'</div>';
+ html=replaceSectionList(html,'Subject foundations','ul',subjectCards);
+ html=replaceSectionList(html,'Suggested study approach','ol','<ol class="sr-study-roadmap">'+g.approach.map((s,i)=>'<li><span aria-hidden="true">0'+(i+1)+'</span><div><strong>'+['Establish the foundations','Apply and practise','Review and improve'][i]+'</strong>'+p(s)+'</div></li>').join('')+'</ol>');
+ html=replaceSectionList(html,'Questions to confirm before enrolment','ul','<div class="sr-question-list">'+g.questions.map(s=>'<details><summary>'+esc(s)+'</summary><p>Discuss this with admissions for the intended academic year and selected campus.</p></details>').join('')+'</div>');
+ return html;
+}
+function campusExperience(html,page){
+ const c=page.campus,m=campusMaps[c.slug],contact=campusContacts[c.slug];
+ assert.ok(m&&contact);
+ const residential=!['kukatpally','nizampet','mehdipatnam','gudimalkapur'].includes(c.slug);
+ html=html.replace('sr-inner-campus"','sr-inner-campus sr-campus-'+(residential?'residential':'day')+'"');
+ const mapArt='<path d="M5 40l94 24 57-39 77 32 82-18M8 120l85-30 65 42 78-29 79 34M32 3l18 201M119 4l-13 202M239 4l-7 202M5 183l89-20 62 23 80-31 79 18" stroke="#92b9db" opacity=".48"/><circle cx="160" cy="98" r="68" fill="#183d5e" stroke="#9cd7ff" stroke-dasharray="5 8"/><circle cx="160" cy="98" r="47" fill="#204d76" stroke="#9cd7ff"/><path d="M160 49c-23 0-40 18-40 40 0 29 40 64 40 64s40-35 40-64c0-22-17-40-40-40Z" fill="#be2343" stroke="#ffc6ce"/><circle cx="160" cy="89" r="13" stroke="#fff" stroke-width="3"/>';
+ html=replaceHero(html,'<aside class="sr-profile-panel sr-campus-panel" aria-label="Campus location and study format"><span class="sr-kicker">HYDERABAD · CAMPUS PROFILE</span>'+svg('campus',mapArt)+'<span class="sr-schematic-label">Illustrative location graphic</span><div class="sr-profile-facts">'+contactRow('Locality',c.area)+contactRow('Study format',c.mode)+'</div><div class="sr-profile-actions">'+a(m.publicMapLink,m.publicLabel,'sr-profile-map')+a('tel:'+contact.phones[0],'Call campus','sr-profile-call')+'</div>'+(m.held?'<p class="sr-profile-note">Confirm the correct entrance before travelling.</p>':'')+'</aside>');
+ const photoPattern=/<figure class="photo-placeholder [^"]*" data-photo-slot="campus-[^"]+">[\s\S]*?<\/figure>/;
+ assert.match(html,photoPattern,'Expected campus placeholder '+c.slug);
+ html=html.replace(photoPattern,'');
+ html=replaceSectionList(html,'Questions to ask the admissions team','ul',(()=>{
+  const marker='<h2>Questions to ask the admissions team</h2></div><ul>';
+  assert.ok(html.includes(marker));
+  const body=html.slice(html.indexOf(marker)+marker.length).split('</ul>')[0];
+  return '<div class="sr-campus-checklist"><ul>'+body+'</ul></div>';
+ })());
+ // Move the existing location section to the top of the content flow so visitors
+ // can reach directions and both study-format details without scrolling past unrelated cards.
+ const location=/<section id="visit-campus" class="content-section sr-editorial-section ">[\s\S]*?<\/section>/;
+ assert.match(html,location);
+ const block=html.match(location)[0];
+ html=html.replace(block,'').replace('<div class="wrap content">','<div class="wrap content">'+block);
  return html;
 }

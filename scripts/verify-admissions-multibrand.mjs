@@ -22,10 +22,16 @@ try{
  for(const p of previewPages){const response=await fetch(origin+p.path);assert.equal(response.status,200,p.path);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');const h=await response.text();assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1);assert.match(h,/noindex,nofollow/);if(p.path!=='/'){if(p.kind!=='institution')assert.match(h,/sr-inner-page/);else assert.doesNotMatch(h,/sr-inner-page/);assert.match(h,/sr-primary-brand/);assert.match(h,/Back to Tiny Steps/);assert.ok(!h.includes('ts-home'));if(heldLocations.includes(p.campus?.slug)||p.kind==='fees')assert.doesNotMatch(h,/rel="canonical"|type="application\/ld\+json"/);}else{assert.match(h,/Big ambitions/);assert.match(h,/href="\/sri-rama\/"/);assert.doesNotMatch(h,/CHOOSE YOUR PATHWAY/);}}
  for(const p of pages.filter(x=>x.campus)){
   const h=await (await fetch(origin+p.path)).text(),m=campusMaps[p.campus.slug];
-  assert.match(h,/id="visit-campus"/);
+  assert.match(h,/id="visit-campus"/);assert.match(h,/sr-campus-panel/);assert.doesNotMatch(h,/data-photo-slot="campus-/);
   assert.ok(h.includes(m.publicMapLink.replaceAll('&','&amp;')),p.path+' missing map action');
   if(m.held)assert.doesNotMatch(h,/rel="canonical"|type="application\/ld\+json"/);
   else assert.ok(h.includes('"hasMap":"'+m.sourceLink+'"'));
+ }
+ for(const p of pages.filter(x=>x.programme)){
+  const h=await (await fetch(origin+p.path)).text();
+  assert.ok(h.includes('data-art="'+p.programme.slug+'"'),p.path+' artwork');
+  assert.equal((h.match(/class="sr-subject-card"/g)||[]).length,3);
+  assert.match(h,/class="sr-study-roadmap"/);
  }
  const feeHtml=await (await fetch(origin+'/sri-rama/fees/')).text();assert.match(feeHtml,/verified current fee schedule is not available/);assert.doesNotMatch(feeHtml,/₹\s*\d/);
 assert.equal((await fetch(origin+'/not-a-route/')).status,404);
@@ -41,6 +47,23 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
   assert.equal(await heroTitle.locator('.w77-title-sub').innerText(),'Educational Institutions');
   assert.ok(await heroTitle.evaluate(el=>{const a=el.querySelector('.w77-title-main'),b=el.querySelector('.w77-title-sub');return b.getBoundingClientRect().top>=a.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(b).fontSize)<parseFloat(getComputedStyle(a).fontSize)&&b.scrollWidth<=b.clientWidth+1;}),'Two-line institutional heading '+width);
   for(const p of previewPages){await tab.goto(origin+p.path);assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.path+' overflow at '+width+' '+JSON.stringify(await tab.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(el=>el.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(el).position!=='absolute').slice(0,10).map(el=>({tag:el.tagName,cls:el.className,right:Math.round(el.getBoundingClientRect().right)})))));if(p.path!=='/'){assert.equal(await tab.locator('.institution-logo').evaluate(el=>el.complete&&el.naturalWidth>0),true);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.doesNotMatch(await tab.locator('header.top').innerText(),/In partnership with Tiny Steps/i);}}
+  for(const p of pages.filter(x=>x.campus||x.programme)){
+   await tab.goto(origin+p.path);
+   assert.equal(await tab.locator('.sr-profile-panel').count(),1);
+   assert.ok(await tab.locator('.sr-profile-art').isVisible());
+   if(p.campus){
+    const m=campusMaps[p.campus.slug];
+    assert.equal(await tab.locator('.sr-profile-map').getAttribute('href'),m.publicMapLink);
+    assert.equal(await tab.locator('.sr-profile-call').count(),1);
+    assert.equal(await tab.locator('.photo-placeholder').count(),0);
+    const loc=await tab.locator('#visit-campus').boundingBox(),first=await tab.locator('#section-1').boundingBox();
+    assert.ok(loc&&first&&loc.y<first.y,'Campus directions should precede details');
+   }else{
+    assert.equal(await tab.locator('.sr-subject-card').count(),3);
+    assert.equal(await tab.locator('.sr-study-roadmap li').count(),3);
+    const q=tab.locator('.sr-question-list details').first();await q.locator('summary').click();assert.ok(await q.locator('p').isVisible());
+   }
+  }
   for(const path of ['/sri-rama/programmes/','/sri-rama/campuses/','/sri-rama/about-us/','/sri-rama/fees/']){
    await tab.goto(origin+path);
    assert.equal(await tab.locator('.sr-inner-panel').count(),1);
