@@ -1,13 +1,14 @@
 // Local faculty packet export. No public build, no deployment, no approval writes.
 import {inventory} from '../apps/ap-eapcet-review/src/data.mjs';
-import {buildApQualityRegister,apQualityBatch,apQualityChapterBatch,apQualityProgress,apQualityReviewCohorts,qualityGapCandidates} from '../packages/academy/assessment/ap-eapcet-quality.mjs';
+import {buildApQualityRegister,apQualityBatch,apQualityChapterBatch,apQualityProgress,apQualityReviewCohorts,apQualityMappingReview,qualityGapCandidates} from '../packages/academy/assessment/ap-eapcet-quality.mjs';
 const register=buildApQualityRegister(),args=process.argv.slice(2);
 if(args.length===0)console.log(JSON.stringify(register.summary,null,2));
 else if(args.length===1&&args[0]==='--progress')console.log(JSON.stringify(apQualityProgress(register),null,2));
 else if(args.length===1&&args[0]==='--cohorts')console.log(JSON.stringify(apQualityReviewCohorts(register),null,2));
+else if(args.length===1&&args[0]==='--mappings')console.log(JSON.stringify(apQualityMappingReview(register),null,2));
 else{
  const [flag,value,filter]=args;
- if(args.length<2||args.length>3||!['--subject','--chapter'].includes(flag)||(filter!==undefined&&filter!=='--pending'))throw Error('Usage: [--progress | --cohorts | --subject SUBJECT [--pending] | --chapter UNIT_ID [--pending]]');
+ if(args.length<2||args.length>3||!['--subject','--chapter'].includes(flag)||(filter!==undefined&&filter!=='--pending'))throw Error('Usage: [--progress | --cohorts | --mappings | --subject SUBJECT [--pending] | --chapter UNIT_ID [--pending]]');
  let batch;
  if(flag==='--chapter')batch=apQualityChapterBatch(register,{unitId:value,pendingOnly:filter==='--pending'});
  else{
