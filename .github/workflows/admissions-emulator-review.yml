@@ -25,7 +25,7 @@ jobs:
           java-version: '21'
       - name: Syntax check isolated staff workspace and tests
         run: |
-          for file in infrastructure/admissions/emulator/*.mjs infrastructure/admissions/emulator/portal.js; do
+          for file in infrastructure/admissions/emulator/*.mjs infrastructure/admissions/emulator/portal.js infrastructure/admissions/emulator/canonical-portal.js; do
             node --check "$file" || exit 1
           done
       - name: Install isolated pinned emulator tooling
@@ -70,6 +70,16 @@ jobs:
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           export EDX_BROWSER_TOOL_DIR="$RUNNER_TEMP/admissions-browser"
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/staff-browser.test.mjs"
+      - name: Verify canonical integrated workspace in fresh isolated emulators
+        env:
+          GCLOUD_PROJECT: demo-tiny-steps-admissions
+          FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
+          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+          CI: 'true'
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
+          export EDX_BROWSER_TOOL_DIR="$RUNNER_TEMP/admissions-browser"
+          infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/canonical-portal-browser.test.mjs"
       - name: Capture fictional workspace browser evidence
         if: always()
         uses: actions/upload-artifact@v4
