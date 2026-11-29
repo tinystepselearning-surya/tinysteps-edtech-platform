@@ -405,15 +405,15 @@
     "conceptId": "ap26-botany-ecology-topic-2",
     "subject": "botany",
     "difficulty": "application",
-    "stem": "Why does usable energy generally decrease at successive trophic levels?",
+    "stem": "A wetland plant community fixes carbon dioxide into organic compounds. Which ecological service does this directly illustrate?",
     "options": [
-      "Much is dissipated through metabolism and heat",
-      "Producers destroy all energy",
-      "Energy is created by carnivores",
-      "Energy always increases in each consumer"
+      "Carbon fixation",
+      "Pollination",
+      "Seed dispersal",
+      "Decomposition of litter"
     ],
     "answer": 0,
-    "solution": "Only a fraction of consumed energy is retained as biomass available to the next level.",
+    "solution": "Photosynthesis incorporates inorganic carbon into organic molecules. This is carbon fixation, not pollen transfer, seed movement or breakdown of litter.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
