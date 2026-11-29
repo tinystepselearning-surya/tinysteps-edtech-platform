@@ -1,0 +1,18 @@
+# EDX 19.4 — Biology chapter completion, review only
+
+Baseline Phase 19.3 PR #59, commit a9ec5c63e7809e46a214682695935f3960411848, passing workflow 46235241560. Dedicated stacked branch; no merge or production deployment.
+
+## Academic resources
+Four additive batches: seven diversity and structural organisation lessons with 29 concept MCQs; six reproduction, inheritance and evolution lessons with 41 concept MCQs; seven welfare, biotechnology and ecology lessons with 30 concept MCQs; 20 applied challenge MCQs (one per new chapter). All 20 remaining chapters and 100 registered groups have draft explanations and practice. Combined inventory: 35 lessons, 215 four-option MCQs, 32 chapters, 171 concept groups. Difficulty labels: 74 foundation, 106 application, 35 challenge, author-assigned. Answer positions: 54/54/54/53. Each new lesson contains a worked example, independent practice and answer, retrieval prompts, revision notes and a misconception. Previously committed learning content remains unchanged; the prior snapshot has explicit regression assertions.
+
+## Source evidence and limitations
+Rechecked NTA listing and official NMC NEET UG 2026 PDF, notice 22 December 2025 (https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/); viewer pages 14, 16, 17 visually inspected. No official 2027 syllabus located during this check. Initial concept-group coverage is not clause-level certification. Five plant families now named in the morphology lesson; practical specimen identification, diagnostic features and examples require deeper development. NMC's Unit 2 wording "insect (Frog)" is internally inconsistent; frog introductory material retained without asserting insect coverage or official clarification. Unit 1 explicitly requires multiple diagnostic features and examples per category; these need systematic granular expansion. Named diseases and inheritance disorders introduced, not exhaustively taught. No new NCERT section-level alignment, binary hash, or independent academic validation. No copying of NCERT prose or artwork.
+
+## Local learning library and models
+Existing noindex review application automatically exposes all 32 chapters via the aggregated validated inventory. Three additional functional panels: monohybrid Punnett square (complete dominance and equal gamete viability), Hardy-Weinberg equilibrium (ideal two-allele locus), and population balance (bounded counts). No change to earlier model code or to public Academy/Admissions routes. Practice is educational, not a secure exam; keys remain client-side. No persistent student records or live data.
+
+## Verification
+932 committed-JSON read-back checks passed: unique IDs/stems, distinct choices, answer bounds, solution length, valid concept links and complete registered group coverage. Corrected a scientific-naming item whose choices differed only in capitalisation (the existing normalized-option rule rejects them). Five new test cases added. Integrated CI, browser and faculty review pending. Local preview remains npm exec -- vite --host 127.0.0.1 --port 4177 --strictPort, then http://127.0.0.1:4177/apps/neet-lab/ after npm ci --ignore-scripts.
+
+## Next
+Phase 19.5 should reconcile the latest official exam blueprint, build chapter and part-syllabus practice with non-repeating eligible pools and explicit capacity constraints, deepen question and distractor quality, verify Physics/Chemistry reuse and MCQ eligibility, and fail closed for insufficient full-syllabus inventory. Full-syllabus tests are not ready merely because Biology has introductory coverage. Preserve publication gate, noindex and independent faculty/owner approval.
