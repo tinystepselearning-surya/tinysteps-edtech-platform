@@ -1,7 +1,7 @@
 // AR02–AR04: isolated candidate. No network, database access or production publishing.
 import {createHash} from 'node:crypto';
 export const origin='https://admissions.tinystepslearning.com';
-export const root='/sri-rama/achievements/records/';
+export const root='/sri-rama/achievements/';
 const categories=Object.freeze({iit:'IIT admissions',nit:'NIT admissions',engineering:'Engineering admissions','neet-medical':'NEET and medical-related admissions',eapcet:'EAPCET admissions',intermediate:'Intermediate examination results',other:'Other reported admissions'});
 const streams=new Set(['Junior MPC','Junior BiPC','Junior MEC','Junior CEC','Senior MPC','Senior BiPC','Senior MEC','Senior CEC']);
 const clean=(v,max=180)=>typeof v==='string'&&v.trim()===v&&v.length>0&&v.length<=max&&!/[\u0000-\u001f\u007f]/.test(v);
@@ -43,7 +43,7 @@ const link=(path,title)=>'<a href="'+esc(path)+'">'+esc(title)+'</a>';
 export function plan(packet){
  const {facts,holds,sourceCount}=normalize(packet);
  const routes=[{path:root,title:'Sri Raama academic achievement records',facts}];
- const add=(suffix,title,items)=>{if(items.length)routes.push({path:root+suffix+'/',title,facts:items});};
+ const add=(suffix,title,items)=>{if(items.length)routes.push({path:root+'records/'+suffix+'/',title,facts:items});};
  for(const [category,label] of Object.entries(categories))add('exam/'+category,label+' | Sri Raama',facts.filter(r=>r.category_key===category));
  for(const year of [2023,2024,2025])add('year/'+year,'Sri Raama academic achievements '+year,facts.filter(r=>r.exam_year===year));
  return {routes,holds,sourceCount,approvedCount:facts.length};
