@@ -45,7 +45,7 @@ test('all 49 chapter slots have unique book identities and explicit source confi
  assert.equal(chapters.filter(c=>c.bookId==='g7-math-2'&&c.sourceStatus==='catalogue-provisional').length,7);
  for(const l of links){const c=chapters.find(c=>c.id===l.chapterId);assert.ok(c);assert.ok(lessonsFor(c.grade).some(x=>x.id===l.lessonId));}
  assert.equal(new Set(links.map(l=>l.lessonId)).size,lessons.length);
- assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').lessonIds,['stem-decimals','stem-depth-decimal-grid-addition']);
+ assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').lessonIds,['stem-decimals','stem-depth-decimal-grid-addition','stem-close-decimal-density']);
  assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').extensionIds,[]);
  assert.equal(chapterInventory(6).filter(c=>c.lessonIds.length).length,22);
  assert.equal(chapterInventory(7).filter(c=>c.lessonIds.length).length,27);
