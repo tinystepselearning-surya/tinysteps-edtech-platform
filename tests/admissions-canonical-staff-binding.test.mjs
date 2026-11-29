@@ -36,3 +36,14 @@ test('P05.8 extension review does not allocate or enable any production contract
  assert.deepEqual(e.experiment.operations,['staff.reserve','staff.recoverDisabled']);
  assert.equal(e.experiment.providerMutation,'create-disabled-only');assert.equal(e.experiment.automaticActivation,false);assert.equal(e.experiment.automaticWorker,false);assert.equal(e.experiment.productionEndpoint,null);
 });
+
+test('P05.9 invitation review cannot authorize provider or membership activation',()=>{
+ const m=json('../infrastructure/admissions/production/staff-lifecycle-review.proposed.json');
+ const b=json('../infrastructure/admissions/production/staff-canonical-binding.proposed.json');
+ assert.equal(m.source.osCommit,b.osCommit);assert.equal(m.status,'review-only');assert.equal(m.productionAuthorized,false);assert.equal(m.extensionAllocation,null);assert.equal(m.productionEndpoint,null);
+ assert.ok(m.records.every(code=>b.canonicalCandidates.some(r=>r.code===code)));
+ assert.equal(m.experiment.providerMutation,false);assert.equal(m.experiment.loginEnable,false);assert.equal(m.experiment.membershipActivation,false);
+ assert.equal(m.experiment.proof,'synthetic-recipient-challenge-possession-only');
+ assert.ok(m.experiment.transitions.every(([a,z])=>m.experiment.states.includes(a)&&m.experiment.states.includes(z)));
+ assert.ok(!m.experiment.states.includes('active'));
+});
