@@ -31,6 +31,22 @@ try{
  const main=git(['rev-parse','refs/remotes/origin/main']);
  assert.equal(main,manifest.main,'Main advanced: refresh consolidated source manifest and reconcile again');
  assert.equal(git(['rev-parse','HEAD']),head);
+ // A materialized release is not a disposable historical merge. Verify the frozen
+ // exact tree and every input lineage, then allow only explicitly recorded CI fixes.
+ const freezePath='docs/architecture/evidence/EDX_PLATFORM_R01_SOURCE_FREEZE.json';
+ if(existsSync(freezePath)){
+  const freeze=json(freezePath);
+  assert.equal(freeze.scope,'PLATFORM_R01_EXACT_SOURCE_FREEZE_NO_DEPLOYMENT');
+  assert.equal(freeze.publicationAuthorized,false);assert.equal(freeze.deployAuthorized,false);
+  for(const sha of [freeze.frozenSource,...freeze.sourceInputs]){
+   assert.match(sha,/^[a-f0-9]{40}$/);
+   git(['merge-base','--is-ancestor',sha,head]);
+  }
+  assert.equal(git(['rev-parse',freeze.frozenSource+'^{tree}']),freeze.frozenTree);
+  const changed=git(['diff','--name-only','--no-renames','-z',freeze.frozenSource,head]).split('\0').filter(Boolean).sort();
+  assert.deepEqual(changed,[...freeze.allowedFollowupPaths].sort(),'Unexpected source changes after final integration freeze');
+  report.sourcePreservation={frozenSource:freeze.frozenSource,frozenTree:freeze.frozenTree,verifiedBaselinePaths:freeze.verifiedLeafPaths,approvedControlChanges:changed,inputAncestryVerified:true};save();
+ }
  const ap=manifest.programmes.find(p=>p.id==='ap-eapcet'),jee=manifest.programmes.find(p=>p.id==='jee-main');
  assert.equal(ap.sha,overlay.programmeOverrides[0].sha);
  step('install exact lockfile','npm',['ci','--ignore-scripts','--no-fund','--no-audit']);

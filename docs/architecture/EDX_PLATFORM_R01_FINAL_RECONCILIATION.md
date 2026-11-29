@@ -10,3 +10,6 @@ Frozen baseline: 64981ac473de883b38016d931d46ab7c8281a83c (PR #149). Main inspec
 
 ## Gates
 No merge to main, deployment, secret creation, publication authorization, production data or permission change. Fresh exact-head CI (including exact-source Academy and applicable programme/Admissions checks), review artifacts, live inventory and rollback verification, owner approval and separate approved Hosting releases remain mandatory. Do not deploy R01 fictional preview to the live site. Noindex is not access control.
+
+## Exact-source CI correction
+The first combined job (46262228744) attempted the historical disposable reconstruction on the materialized tree and correctly detected newer reconciled paths as mismatches. The existing historical runner is retained for earlier checkpoints. On materialized branches the combined job now executes the exact-source runner, with a strict frozen-tree and input ancestry check allowing only the named verification changes. The job additionally runs the existing TG lab, test centre and Academy browser acceptance commands against the actual checkout. The separate unified provisional workflow retains AP/JEE and all-six owner-preview Hosting checks. No test is disabled; no publication or deployment authority is granted.
