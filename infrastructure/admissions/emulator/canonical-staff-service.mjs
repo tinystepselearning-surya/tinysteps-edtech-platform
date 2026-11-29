@@ -791,9 +791,9 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   return db.runTransaction(async tx=>{
    const {a,g}=await academicContext(tx,t,input);
    let q=db.collection(academicDrafts).where('scopeKey','==',hash(JSON.stringify([a.tenantId,input.organisationId,input.channel]))).orderBy('__name__');
-   if(input.after){const v=await get(tx,academicDrafts,input.after);need(draftScope(v,a,input)&&v.draftId===input.after);q=q.startAfter(ref(academicDrafts,input.after));}
+   if(input.after){const v=await get(tx,academicDrafts,input.after);need(draftScope(v,a,input)&&v.draftId===input.after&&v.scopeKey===hash(JSON.stringify([a.tenantId,input.organisationId,input.channel])));q=q.startAfter(ref(academicDrafts,input.after));}
    const rows=await tx.get(q.limit(input.limit+1)),drafts=rows.docs.slice(0,input.limit).map(row=>{
-    const v=row.data();need(v.draftId===row.id&&draftScope(v,a,input)&&draftKind(v.kind)&&revision(v.revision)&&['draft','review-held','archived'].includes(v.state));
+    const v=row.data();need(v.draftId===row.id&&draftScope(v,a,input)&&v.scopeKey===hash(JSON.stringify([a.tenantId,input.organisationId,input.channel]))&&draftKind(v.kind)&&revision(v.revision)&&['draft','review-held','archived'].includes(v.state));
     return {draftId:v.draftId,kind:v.kind,name:v.name,programmeDraftId:v.programmeDraftId,revision:v.revision,state:v.state};
    });
    return {drafts,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
@@ -1058,7 +1058,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   return db.runTransaction(async tx=>{
    const a=await actor(tx,t),rows=await tx.get(db.collection('reviewAcademicCatalogueGrants').where('actorPersonId','==',a.personId).orderBy('__name__').limit(11)),scopes=[];
    for(const row of rows.docs.slice(0,10)){
-    const g=row.data(),parts=g.permission?.match(/^academic-catalogue-(physical|online)-review$/);
+    const g=row.data(),parts=typeof g.permission==='string'?g.permission.match(/^academic-catalogue-(physical|online)-review$/):null;
     if(!parts||g.kind!=='academic-catalogue-review'||g.status!=='active'||g.actorPersonId!==a.personId||g.tenantId!==a.tenantId||g.staffGrantRevision!==a.revision||!uuid(g.organisationId)||!revision(g.revision)||row.id!==hash(JSON.stringify([a.personId,a.tenantId,g.organisationId,g.permission])))continue;
     const channel=parts[1],org=await get(tx,'organisations',g.organisationId);
     if(org?.organisationId!==g.organisationId||org.tenantId!==a.tenantId||org.status!=='active'||!(channel==='physical'?org.type==='school':org.type==='company'&&org.organisationId===a.organisationId)||typeof org.name!=='string')continue;
