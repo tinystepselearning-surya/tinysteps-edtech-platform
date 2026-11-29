@@ -358,3 +358,6 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 @media(prefers-reduced-motion:reduce){.sr-motion-control{display:none}}
 @media(max-width:760px){.sr-inner-programmes .sr-inner-art[data-motion-art="pathways"]{height:120px}}
 @media print{.sr-motion-control{display:none}.sr-neet-wave{transform:none!important}.sr-pathways-flow,.sr-jee-curve,.sr-eapcet-arrow{stroke-dashoffset:0!important;opacity:1!important}.sr-eapcet-ripple{opacity:0!important}}
+
+/* AR13: source-labelled, responsive comparisons; no inferred annual trends. */
+.sr-compare-intro{max-width:76ch}.sr-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}.sr-compare-card{min-width:0;border:1px solid #d9e4ef;border-radius:14px;background:#f4f8fc;padding:clamp(14px,2vw,24px)}.sr-compare-card h4{color:#12365e;font-size:1.05rem;margin:0 0 14px}.sr-compare-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}.sr-compare-card dl>div{min-width:0}.sr-compare-card dt{font-size:.78rem;color:#435a72}.sr-compare-card dd{margin:6px 0 0;font:700 clamp(1.4rem,2.6vw,2.1rem)/1.15 var(--display);color:#12365e;overflow-wrap:anywhere}.sr-compare-card dd span{font-size:.58em;color:#435a72;font-weight:500}@media(max-width:640px){.sr-compare-grid{grid-template-columns:minmax(0,1fr)}}
