@@ -9,7 +9,7 @@ for(const name of ['academy','admissions']){
  assert.match(html,/Development preview/);
  assert.match(html,/<div id="root"><main/);
  assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);
- assert.match(html,name==='academy'?/Build stronger academic foundations/:/Find the right academic pathway/);
+ assert.match(html,name==='academy'?/Build stronger academic foundations/:/Big ambitions\./);
  assert.match(readFileSync(new URL('404.html',dir),'utf8'),/Page not found/);
  assert.match(readFileSync(new URL('robots.txt',dir),'utf8'),/Disallow: \//);
  assert.doesNotMatch(html,/tinysteps-react-v1|sri-rama-digital-demo/);
