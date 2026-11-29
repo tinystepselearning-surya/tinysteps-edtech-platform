@@ -40,6 +40,12 @@ try {
   assert.ok(await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.name.endsWith('.js'))),'No JS loaded');
   if(division==='admissions'){
    const group=page.getByRole('group',{name:'Learning pathway'});
+   const actions=await page.locator('.ts-actions').boundingBox();
+   const selector=await page.locator('.ts-console').boundingBox();
+   const copy=await page.locator('.ts-copy').boundingBox();
+   assert.ok(actions&&selector&&copy,'Missing hero layout elements');
+   assert.ok(selector.y>=actions.y+actions.height-1,'Pathway selector must sit below primary CTAs');
+   assert.ok(Math.abs(selector.x-copy.x)<=1&&selector.x+selector.width<=copy.x+copy.width+1,'Pathway selector must stay inside the hero copy column');
    await group.getByRole('button',{name:'English Learning'}).click();
    assert.equal(await group.getByRole('button',{name:'English Learning'}).getAttribute('aria-pressed'),'true');
    assert.equal(await page.getByRole('link',{name:'Explore English Learning',exact:true}).first().getAttribute('href'),'https://tinystepslearning.com/');
