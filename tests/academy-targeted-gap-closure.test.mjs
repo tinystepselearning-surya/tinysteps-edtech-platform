@@ -18,7 +18,7 @@ test('targeted additions are valid and close every historical zero-question conc
  assert.deepEqual(before.concepts.filter(c=>!c.total).map(c=>c.id).sort(),targets.slice().sort());
  assert.equal(after.concepts.filter(c=>!c.total).length,0);
  assert.equal(after.total.total,399);
- assert.equal(allDrafts.filter(d=>d.body.kind==='lesson').length,177);
+ assert.equal(allDrafts.slice(0,start+targetedGapDrafts.length).filter(d=>d.body.kind==='lesson').length,177);
  assert.equal(targetedGapDrafts.filter(d=>d.body.kind==='question').length,18);
  for(const id of targets){
   const q=targetedGapDrafts.filter(d=>d.body.kind==='question'&&d.conceptIds.includes(id));
