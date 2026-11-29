@@ -236,7 +236,7 @@ test('targeted depth expansion resolves exactly 12 prior single-question concept
  for(const d of newItems)assert.ok(pathways.some(p=>p.practice.some(g=>g.questionIds.includes(d.id))),d.id);
 });
 test('catalogue-wide length screens clear without academic certification or new lesson counts',()=>{
- const a=auditAcademic();assert.equal(a.summary.questions,624);assert.equal(a.summary.lessons,180);
+ const a=auditAcademic();assert.equal(a.summary.questions,628);assert.equal(a.summary.lessons,180);
  assert.equal(a.summary.shortSolutionScreen,0);assert.equal(a.questions.reduce((s,q)=>s+q.shortRationaleCount,0),0);
  assert.equal(a.summary.exactStemGroups,0);assert.equal(a.summary.exactSolutionGroups,0);assert.equal(a.summary.duplicateChoiceQuestions,0);
  assert.equal(a.summary.conceptsWithQuestions,205);assert.equal(a.priority.singleQuestionConcepts.length,0);
