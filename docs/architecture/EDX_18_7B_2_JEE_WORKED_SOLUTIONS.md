@@ -1,0 +1,15 @@
+# EDX 18.7B.2 — Large-scale academic remediation and chapter-wise worked solutions
+
+Baseline: Phase 18.7B.1 5ab94795c7044b9c453a16ba74cf539089d2ab98, integrated CI 46239284182 passed. This batch expands six existing academic batches (eighth through thirteenth), comprising 108 questions, 36 per subject, 47 numerical and 61 MCQ. No question or lesson additions/deletions.
+
+## Scope
+Integral calculus, differential equations, coordinate/3D geometry, vectors, statistics/probability; thermodynamics, kinetic theory, oscillations/waves, electrostatics, current electricity, magnetic effects; kinetics, periodicity, p-block, d/f-block, coordination and organic purification/characterisation. Re-derive answers from premises, rewrite worked solutions and every MCQ option rationale, clarify 12 stems (ideal model, work conventions, apparatus and physical conditions). Parent-to-branch readback confirms original IDs, choice IDs/texts, stored keys, concepts, difficulty, provenance and all nonselected records unchanged. No scoring or routing change.
+
+## Measurements
+108 solutions revised, including 93 previously under 80 characters. 244 option rationales rewritten, including 160 previously under 30 characters. Flagged solutions 198 → 105; MCQs with short rationales 157 → 105; short option rationales 472 → 312; bare Correct rationales 126 → 92. Length screens are editorial triage, not correctness proof. Added 108 explicit expected-answer tests (47 calculations and 61 selected texts). The nonoverlapping documented suites now cover 276/459 questions, including 108 newly checked in this batch; other tests may check additional items. These are AI-assisted re-derivations, not independent blind or human faculty review.
+
+## Audit extensions
+Retain exact and same-subject duplicate checks. Extend lexical trigram comparison across subjects at the same 0.7 Jaccard threshold and five-trigram minimum, record total cross-subject pair opportunities and eligible count. Synthetic test demonstrates cross-subject detection without altering same-subject output. The expected cross-subject pair opportunity count is 70,196; the actual eligibility and flag outputs require CI. This is advisory lexical comparison, not a complete semantic duplicate audit. Add explicit single-question concept queue (46 concepts) with unit, lesson, question IDs and missing difficulty levels to the CI inventory artifact and logs; no gap closure claimed. Full catalogue readback via one connector call exceeded tool limit, so the automated CI audit supplies the complete scan.
+
+## Release boundaries
+See [machine-readable evidence](evidence/EDX_18_7B_2_JEE_WORKED_SOLUTIONS.json). Remaining 105 short solutions, 105 flagged MCQs, 183 items outside the named verification suites, 46 single-item concepts, full official subtopic mapping, representative mock-paper blueprint and independent faculty review. No additional formula edits (prior three targeted corrections retained), full formula/model/lesson review incomplete. No production deployment or merge. Integrated CI required.
