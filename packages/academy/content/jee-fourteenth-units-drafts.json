@@ -413,7 +413,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Evaluate 2 sin 150°.",
-      "solution": "sin 150°=1/2, so 2 sin 150°=1.",
+      "solution": "The angle 150° lies in quadrant II and has reference angle 30°. Sine is positive there, so sin 150°=sin 30°=1/2. Multiplying by 2 gives 1.",
       "answer": {
         "type": "numeric",
         "value": "1"
@@ -434,29 +434,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "What is the least positive period of tan θ?",
-      "solution": "tan(θ+π)=tan θ wherever defined.",
+      "solution": "Tangent is sin θ/cos θ. Increasing θ by π changes the signs of both numerator and denominator, leaving their ratio unchanged wherever defined. Its poles recur every π, so the least positive period is π.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2π",
-            "rationale": "A period, but not the least positive one."
+            "rationale": "2π is a period but is not the least positive period."
           },
           {
             "id": "choice-2",
             "text": "π",
-            "rationale": "Correct."
+            "rationale": "Both numerator and denominator change sign after π, preserving tangent."
           },
           {
             "id": "choice-3",
             "text": "π/2",
-            "rationale": "Tangent is not unchanged."
+            "rationale": "A π/2 shift generally changes tangent to its negative reciprocal."
           },
           {
             "id": "choice-4",
             "text": "π/4",
-            "rationale": "Not a period."
+            "rationale": "A π/4 shift does not preserve tangent for all angles."
           }
         ],
         "correctId": "choice-2"
@@ -477,29 +477,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which expression equals cos 2θ for every real θ?",
-      "solution": "cos 2θ=cos²θ−sin²θ=1−2sin²θ.",
+      "solution": "Use the cosine addition identity with equal angles: cos 2θ=cos²θ−sin²θ. Substitute cos²θ=1−sin²θ to obtain 1−2sin²θ, valid for every real θ.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2sin θ cos θ",
-            "rationale": "This is sin 2θ."
+            "rationale": "This is the double-angle identity for sine, not cosine."
           },
           {
             "id": "choice-2",
             "text": "1+2sin²θ",
-            "rationale": "Wrong sign."
+            "rationale": "The sine-squared term must be subtracted twice, not added."
           },
           {
             "id": "choice-3",
             "text": "1−2sin²θ",
-            "rationale": "Correct."
+            "rationale": "Substituting the Pythagorean identity gives 1−2sin²θ."
           },
           {
             "id": "choice-4",
             "text": "cos²θ+sin²θ",
-            "rationale": "Equals one."
+            "rationale": "The sum of squared sine and cosine is always one."
           }
         ],
         "correctId": "choice-3"
@@ -520,29 +520,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Simplify (1−cos 2θ)/sin θ on its original domain.",
-      "solution": "Numerator=2sin²θ; cancel only when sin θ nonzero.",
+      "solution": "The numerator is 2sin²θ by the double-angle identity. Dividing by sin θ gives 2sin θ only where sin θ is nonzero. At integer multiples of π the original expression is undefined, even though its simplified expression has a value.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2cos θ for all θ",
-            "rationale": "Wrong expression."
+            "rationale": "Cosine is not the result of cancelling the sine factor."
           },
           {
             "id": "choice-2",
             "text": "2sin θ for all θ",
-            "rationale": "Extends original domain improperly."
+            "rationale": "The simplified formula cannot extend the original domain automatically."
           },
           {
             "id": "choice-3",
             "text": "sin θ for sin θ nonzero",
-            "rationale": "Missing factor 2."
+            "rationale": "Cancelling one sine factor leaves the coefficient two."
           },
           {
             "id": "choice-4",
             "text": "2sin θ for sin θ nonzero",
-            "rationale": "Correct."
+            "rationale": "The simplified expression and the original nonzero-denominator condition are both retained."
           }
         ],
         "correctId": "choice-4"
@@ -563,7 +563,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Find arcsin(sin 210°) in degrees.",
-      "solution": "sin 210°=−1/2, principal arcsine=−30°.",
+      "solution": "Since 210°=180°+30°, its sine is −1/2. The principal range of arcsine in degrees is [−90°,90°], and the unique angle in this range with sine −1/2 is −30°.",
       "answer": {
         "type": "numeric",
         "value": "-30"
@@ -584,29 +584,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Evaluate arccos(cos 7π/6).",
-      "solution": "cos 7π/6=−√3/2; within [0,π] angle=5π/6.",
+      "solution": "The cosine of 7π/6 equals −√3/2. Arccos returns the unique angle in [0,π] having this cosine. That angle is 5π/6; the original angle lies outside the principal range.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "5π/6",
-            "rationale": "Correct."
+            "rationale": "The angle has cosine −√3/2 and lies in the principal range."
           },
           {
             "id": "choice-2",
             "text": "7π/6",
-            "rationale": "Outside principal range."
+            "rationale": "The original angle exceeds π, outside the principal range."
           },
           {
             "id": "choice-3",
             "text": "π/6",
-            "rationale": "Cosine positive."
+            "rationale": "This angle has positive cosine √3/2."
           },
           {
             "id": "choice-4",
             "text": "−5π/6",
-            "rationale": "Outside principal range."
+            "rationale": "Negative angles are excluded from the principal arccos range."
           }
         ],
         "correctId": "choice-1"
@@ -627,7 +627,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A 20-turn coil has flux per turn change by 0.03 Wb in 0.2 s. Find average emf magnitude in volts.",
-      "solution": "N|ΔΦ|/Δt=20×0.03/0.2=3 V.",
+      "solution": "Faraday's law gives the average emf magnitude as N times the magnitude of flux change per turn divided by the time interval. Here 20×0.03/0.2=3 V. The turn count must not be omitted.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -648,29 +648,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "The upward magnetic flux through a closed stationary loop increases. What direction is the induced field through the loop?",
-      "solution": "Induced field opposes increase of upward flux, so downward.",
+      "solution": "Lenz's law states that the induced current produces a magnetic effect opposing the change of flux through the loop. An increasing upward flux therefore induces a downward field through the loop.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Upward",
-            "rationale": "Reinforces the increase."
+            "rationale": "An upward field would reinforce the increasing upward flux."
           },
           {
             "id": "choice-2",
             "text": "Downward",
-            "rationale": "Correct."
+            "rationale": "The induced downward field opposes the increase in upward flux."
           },
           {
             "id": "choice-3",
             "text": "Zero",
-            "rationale": "Flux changes in a closed conducting loop."
+            "rationale": "A changing flux induces an emf and can drive current in the closed loop."
           },
           {
             "id": "choice-4",
             "text": "Always horizontal",
-            "rationale": "Not Lenz's law."
+            "rationale": "The induced flux must oppose the change through the loop, not be arbitrarily horizontal."
           }
         ],
         "correctId": "choice-2"
@@ -691,29 +691,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A sinusoidal source has peak voltage 100√2 V. What is its RMS voltage?",
-      "solution": "Vrms=Vm/√2=100 V.",
+      "solution": "For a sinusoid v=Vm sin ωt, the time average of sin² over a complete cycle is 1/2. Thus Vrms=Vm/√2=(100√2)/√2=100 V.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "100√2 V",
-            "rationale": "Peak value."
+            "rationale": "This is the peak voltage rather than the root-mean-square value."
           },
           {
             "id": "choice-2",
             "text": "200 V",
-            "rationale": "Wrong conversion."
+            "rationale": "The peak value must be divided by √2, not multiplied by it."
           },
           {
             "id": "choice-3",
             "text": "100 V",
-            "rationale": "Correct."
+            "rationale": "The square root of mean squared sinusoidal voltage equals 100 V."
           },
           {
             "id": "choice-4",
             "text": "50 V",
-            "rationale": "Wrong conversion."
+            "rationale": "This incorrectly divides the peak voltage by more than √2."
           }
         ],
         "correctId": "choice-3"
@@ -734,29 +734,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "At resonance in a series RLC circuit with positive resistance, what is the impedance?",
-      "solution": "XL=XC, so Z=R.",
+      "solution": "For a series RLC circuit the impedance magnitude is √[R²+(XL−XC)²]. At resonance the inductive and capacitive reactances have equal magnitudes, so their difference vanishes and the positive resistance remains.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "XL+XC",
-            "rationale": "Reactances oppose."
+            "rationale": "The reactances enter with opposite signs, not as a sum."
           },
           {
             "id": "choice-2",
             "text": "Zero",
-            "rationale": "Positive resistance remains."
+            "rationale": "The stated positive resistance prevents impedance from vanishing."
           },
           {
             "id": "choice-3",
             "text": "R+XL",
-            "rationale": "Reactive contributions cancel."
+            "rationale": "The inductive reactance is cancelled by the capacitive reactance."
           },
           {
             "id": "choice-4",
             "text": "R",
-            "rationale": "Correct."
+            "rationale": "At resonance impedance magnitude reduces to the positive resistance R."
           }
         ],
         "correctId": "choice-4"
@@ -777,7 +777,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Ideal transformer: Np=400, Ns=100, secondary RMS current 8 A into a resistive load. Find primary RMS current in amperes.",
-      "solution": "Ip/Is=Ns/Np=1/4; Ip=2 A.",
+      "solution": "An ideal transformer conserves power for the resistive load. Its voltage ratio is Vs/Vp=Ns/Np=100/400=1/4, so Ip/Is=1/4. The primary RMS current is 8/4=2 A.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -798,29 +798,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "An ideal transformer supplies a 40 V RMS resistive load drawing 3 A. Primary voltage is 120 V RMS. Find primary current.",
-      "solution": "Power=120 W; primary current=120/120=1 A.",
+      "solution": "The resistive secondary load receives real power 40×3=120 W. An ideal transformer has no power loss, so the primary supplies the same power. Dividing by primary RMS voltage 120 V gives 1 A.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "1 A",
-            "rationale": "Correct."
+            "rationale": "Equal input and output power gives primary current 120/120=1 A."
           },
           {
             "id": "choice-2",
             "text": "3 A",
-            "rationale": "Voltage differs."
+            "rationale": "Primary and secondary currents need not match because voltages differ."
           },
           {
             "id": "choice-3",
             "text": "9 A",
-            "rationale": "Turns/current relationship reversed."
+            "rationale": "This reverses the current ratio for the voltage step-down."
           },
           {
             "id": "choice-4",
             "text": "120 A",
-            "rationale": "Power confused with current."
+            "rationale": "120 is the power in watts, not the primary current in amperes."
           }
         ],
         "correctId": "choice-1"
@@ -841,29 +841,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "What is the IUPAC name of CH₃CH₂CHO?",
-      "solution": "Three carbons including aldehyde carbon; propanal.",
+      "solution": "The terminal CHO group is an aldehyde and its carbon belongs to the parent chain. Counting all three carbons gives the parent propan-, with aldehyde suffix -al, hence propanal.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Propanone",
-            "rationale": "Ketone suffix."
+            "rationale": "Propanone has an internal ketone carbonyl rather than terminal CHO."
           },
           {
             "id": "choice-2",
             "text": "Propanal",
-            "rationale": "Correct."
+            "rationale": "Three carbons and a terminal aldehyde group give propanal."
           },
           {
             "id": "choice-3",
             "text": "Ethanal",
-            "rationale": "Incorrect carbon count."
+            "rationale": "Ethanal contains two carbons, not the three shown."
           },
           {
             "id": "choice-4",
             "text": "Propanol",
-            "rationale": "Alcohol suffix."
+            "rationale": "Propanol denotes an alcohol rather than an aldehyde."
           }
         ],
         "correctId": "choice-2"
@@ -884,29 +884,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Ethanol and methoxymethane have formula C₂H₆O. How are they related?",
-      "solution": "Alcohol versus ether connectivity; functional-group isomers.",
+      "solution": "Ethanol has connectivity CH₃CH₂OH and methoxymethane has CH₃OCH₃. Their molecular formula agrees but their functional groups and atom connectivity differ, making them constitutional functional-group isomers.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Enantiomers",
-            "rationale": "Different connectivity."
+            "rationale": "Enantiomers have identical connectivity but mirror-image arrangements."
           },
           {
             "id": "choice-2",
             "text": "Identical compounds",
-            "rationale": "Different functional groups."
+            "rationale": "Different oxygen connectivity means these are not identical compounds."
           },
           {
             "id": "choice-3",
             "text": "Functional-group isomers",
-            "rationale": "Correct."
+            "rationale": "Alcohol and ether functional groups differ despite the same molecular formula."
           },
           {
             "id": "choice-4",
             "text": "Geometrical isomers",
-            "rationale": "Not spatial arrangement of the same connectivity."
+            "rationale": "Geometrical isomers have the same connectivity and different spatial arrangements."
           }
         ],
         "correctId": "choice-3"
@@ -927,29 +927,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which feature must be unchanged between valid resonance contributors?",
-      "solution": "Atom connectivity remains; electrons redistribute.",
+      "solution": "Resonance contributors represent one delocalised structure by alternative electron arrangements. Atomic positions and sigma-bond connectivity remain unchanged; formal charges, pi bond locations and electron-pair positions may differ.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Positions of all electron pairs",
-            "rationale": "Electron distribution changes."
+            "rationale": "Electron-pair redistribution is central to resonance representations."
           },
           {
             "id": "choice-2",
             "text": "All formal charges on each atom",
-            "rationale": "Formal charge can redistribute."
+            "rationale": "Formal charges can shift between atoms in valid contributors."
           },
           {
             "id": "choice-3",
             "text": "All bond orders",
-            "rationale": "Bond orders can differ."
+            "rationale": "Bond orders can differ in individual contributing structures."
           },
           {
             "id": "choice-4",
             "text": "Atom connectivity",
-            "rationale": "Correct."
+            "rationale": "The same atoms remain connected while the electrons are represented differently."
           }
         ],
         "correctId": "choice-4"
@@ -970,7 +970,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "How many E/Z configurations are possible for but-2-ene, ignoring conformers?",
-      "solution": "Both alkene carbons have H and CH₃; E and Z give two.",
+      "solution": "Each double-bond carbon in but-2-ene has a hydrogen and a methyl substituent, so E/Z stereochemistry is possible. Methyl groups on the same side give Z and opposite sides give E. There are two configurations.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -991,7 +991,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "How many carbons are in 2-methylbutanoic acid including the carboxyl carbon?",
-      "solution": "Four parent carbons plus methyl substituent=5.",
+      "solution": "The parent butanoic acid has four carbons, including the carboxyl carbon. The methyl substituent at carbon 2 contributes one additional carbon. The molecule therefore has five carbon atoms.",
       "answer": {
         "type": "numeric",
         "value": "5"
@@ -1012,29 +1012,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Conversion of a suitable haloalkane to an alkene by net removal of HX is which reaction class?",
-      "solution": "Removal of groups and formation of a double bond is elimination.",
+      "solution": "Net loss of hydrogen and halogen from a suitable haloalkane as HX forms a new carbon-carbon double bond. This is an elimination reaction, specifically dehydrohalogenation.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Elimination",
-            "rationale": "Correct."
+            "rationale": "Removal of HX and formation of a double bond defines elimination."
           },
           {
             "id": "choice-2",
             "text": "Addition",
-            "rationale": "Opposite bond transformation."
+            "rationale": "Addition consumes a multiple bond rather than producing one by loss of HX."
           },
           {
             "id": "choice-3",
             "text": "Substitution",
-            "rationale": "No replacement group forms the product."
+            "rationale": "Substitution replaces a group without this net removal of two groups."
           },
           {
             "id": "choice-4",
             "text": "Polymerisation",
-            "rationale": "No repeating chain formed."
+            "rationale": "Polymerisation joins repeating monomer units, which is not the stated change."
           }
         ],
         "correctId": "choice-1"
