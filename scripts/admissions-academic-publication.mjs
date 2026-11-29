@@ -28,17 +28,25 @@ function append(html,id,title,body){
  assert.equal(html.split(marker).length,2);assert.equal(html.split(nav).length,2);assert.ok(!html.includes('id="'+id+'"'));
  return html.replace(marker,()=>marker+section(id,title,body)).replace(nav,()=>nav+'<a href="#'+id+'">'+esc(title)+'</a>');
 }
+// R02 combined release uses different wrappers from the original institutional site.
+function appendR02(html,id,title,body){
+ assert.equal(html.split('</main>').length,2,'Missing or repeated R02 main');
+ assert.ok(!html.includes('id="'+id+'"'),'Academic section already present');
+ return html.replace('</main>',()=>'<div class="wrap content w77-extra">'+section(id,title,body)+'</div></main>');
+}
 export const datasetName='Sri Raama historical academic brochure facts';
 export const datasetDescription='Historical brochure panel counts, selected displayed marks and institution destination examples; not unique student totals, success rates or online course results.';
 export function datasetSchema(){return {'@type':'Dataset','@id':origin+primary+'#academic-dataset',name:datasetName,description:datasetDescription,url:origin+primary,creator:{'@type':'Organization',name:'Sri Raama Educational Institutions'},citation:brochureFacts.sources.map(s=>s.url),distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:origin+datasetPath}};}
-export function enrichAggregate(path,html){
+export function enrichAggregate(path,html,layout='baseline'){
+ assert.ok(['baseline','r02'].includes(layout));
+ const insert=layout==='r02'?appendR02:append;
  if(path===primary){
   const title='Academic results: source and data access';
-  const result=append(html,'academic-data-access',title,'<p><strong>'+esc(datasetName)+'</strong></p><p>'+esc(datasetDescription)+'</p><p>'+esc(historical)+'</p><p>Source: '+brochureFacts.sources.map(s=>link(s.url,s.edition+' brochure (PDF)')).join(' · ')+'</p><p>'+link(datasetPath,'Download structured academic results (JSON)')+'</p>');
+  const result=insert(html,'academic-data-access',title,'<p><strong>'+esc(datasetName)+'</strong></p><p>'+esc(datasetDescription)+'</p><p>'+esc(historical)+'</p><p>Source: '+brochureFacts.sources.map(s=>link(s.url,s.edition+' brochure (PDF)')).join(' · ')+'</p><p>'+link(datasetPath,'Download structured academic results (JSON)')+'</p>');
   const pattern=/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;const matches=[...result.matchAll(pattern)];assert.equal(matches.length,1);
   return result.replace(pattern,(_,raw)=>{const graph=JSON.parse(raw);assert.ok(Array.isArray(graph['@graph']));graph['@graph'].push(datasetSchema());return '<script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>';});
  }
- if(insightCards(path).length)return append(html,'academic-insights','Historical academic achievements','<p>'+esc(historical)+'</p>'+cards(path)+'<p>'+link(primary,'Explore the complete historical achievements')+'</p>');
+ if(insightCards(path).length)return insert(html,'academic-insights','Historical academic achievements','<p>'+esc(historical)+'</p>'+cards(path)+'<p>'+link(primary,'Explore the complete historical achievements')+'</p>');
  return html;
 }
 export function aggregateRelease(){

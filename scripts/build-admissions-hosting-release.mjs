@@ -5,6 +5,7 @@ import {resolve,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {aggregateRelease,enrichAggregate,primary,datasetPath,datasetSchema,insightCards} from './admissions-academic-publication.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const source=resolve(root,'release-evidence/admissions-multibrand/site');
@@ -55,6 +56,9 @@ assert.ok(!existsSync(resolve(source,'sitemap.xml')));
 const sitemap=read('release-evidence/admissions-multibrand/production-sitemap-candidate.xml');
 const expected=audit.routes.filter(r=>!r.hold).map(r=>r.canonicalCandidate);
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),expected);assert.equal(new Set(expected).size,23);
+// Only previously public historical aggregates are added after reviewed preview checks.
+const academicData=aggregateRelease(),academicChanged=[];
+assert.equal(audit.routes.filter(r=>r.path===primary&&!r.hold).length,1);
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});cpSync(source,out,{recursive:true});
 for(const r of audit.routes){
  assert.match(r.path,/^\/(?:[a-z0-9-]+\/)*$/);
@@ -66,8 +70,25 @@ for(const r of audit.routes){
  else{assert.equal(r.canonicalCandidate,origin+r.path);assert.ok(after.includes('<link rel="canonical" href="'+r.canonicalCandidate+'">'));assert.equal((after.match(/type="application\/ld\+json"/g)||[]).length,1);assert.match(after,/name="robots" content="index,follow"/);}
  assert.equal((after.match(/<h1(?:\s|>)/g)||[]).length,1);assert.doesNotMatch(after,/<(?:form|input|textarea|iframe)\b/i);
  if(r.path!=='/')assert.doesNotMatch(after,/<script\b(?! type="application\/ld\+json">)/i);
- writeFileSync(p,after);
+ const enriched=r.hold?after:enrichAggregate(r.path,after,'r02');
+ if(enriched!==after){
+  assert.ok(r.path===primary||insightCards(r.path).length);
+  assert.equal((enriched.match(/<h1(?:\s|>)/g)||[]).length,1);
+  assert.equal((enriched.match(/type="application\/ld\+json"/g)||[]).length,1);
+  assert.doesNotMatch(enriched,/<script\b(?! type="application\/ld\+json">)/i);
+  academicChanged.push(r.path);
+ }
+ writeFileSync(p,enriched);
 }
+assert.equal(academicChanged.length,8);
+assert.ok(academicChanged.includes(primary));
+const datasetFile=datasetPath.slice(1);
+writeFileSync(resolve(out,datasetFile),JSON.stringify(academicData,null,2)+'\n',{flag:'wx'});
+const academicHtml=readFileSync(resolve(out,primary.slice(1)+'index.html'),'utf8');
+assert.ok(academicHtml.includes('href="'+datasetPath+'"'));
+const academicGraph=JSON.parse(academicHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+assert.deepEqual(academicGraph.filter(x=>x['@type']==='Dataset'),[datasetSchema()]);
+assert.doesNotMatch(JSON.stringify(academicData),/student_name|hall_ticket|consent_verified|record_id/);
 writeFileSync(resolve(out,'sitemap.xml'),sitemap);
 writeFileSync(resolve(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 const admin=['index.html','portal.js','portal.css'];mkdirSync(resolve(out,'surya'));
@@ -75,11 +96,11 @@ for(const name of admin)cpSync(resolve(root,'infrastructure/admissions/owner-por
 assert.match(readFileSync(resolve(out,'surya/index.html'),'utf8'),/noindex,nofollow,noarchive/);
 assert.match(readFileSync(resolve(out,'404.html'),'utf8'),/noindex/);
 const all=walk(out);
-assert.deepEqual(all,[...files,'sitemap.xml',...admin.map(n=>'surya/'+n)].sort());
+assert.deepEqual(all,[...files,'sitemap.xml',datasetFile,...admin.map(n=>'surya/'+n)].sort());
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const entries=all.map(path=>({path,sha256:hash(resolve(out,path))}));
 for(const name of admin)assert.equal(hash(resolve(out,'surya',name)),hash(resolve(root,'infrastructure/admissions/owner-portal/web',name)));
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
-const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:audit.routes.map(r=>({path:r.path,indexable:!r.hold,hold:r.hold})),indexable:23,held:6,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,files:entries,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
+const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:audit.routes.map(r=>({path:r.path,indexable:!r.hold,hold:r.hold})),indexable:23,held:6,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,academicPublication:{mode:'AGGREGATE_ONLY',primary,datasetPath,changedRoutes:academicChanged.sort(),namedRecords:0,firestoreReads:0},files:entries,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
 writeFileSync(resolve(out,'../manifest.json'),JSON.stringify(result,null,2)+'\n');
 console.log('Hosting candidate: '+all.length+' files, 29 public pages, 23 eligible, six held, existing admin files and rewrite preserved. No deployment.');
