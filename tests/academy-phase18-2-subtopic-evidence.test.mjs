@@ -37,7 +37,7 @@ test('2027 selected subtopic evidence links official source pages to published-c
 });
 test('new subtopic material preserves lesson/question inventory and review boundary',()=>{
  const a=auditAcademic();
- assert.equal(a.summary.lessons,180);assert.equal(a.summary.questions,624);
+ assert.equal(a.summary.lessons,180);assert.equal(a.summary.questions,628);
  assert.equal(a.summary.conceptsWithQuestions,205);assert.equal(a.summary.lessonsMissingBlocks,0);
  assert.equal(a.summary.exactStemGroups,0);assert.equal(a.summary.exactSolutionGroups,0);
  assert.equal(a.publicationReady,false);assert.equal(a.currentCycleVerified,false);
