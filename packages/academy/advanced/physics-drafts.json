@@ -725,27 +725,26 @@
       "options": [
         {
           "id": "a",
-          "text": "Doubling the fractional diameter error doubles its contribution."
-        },
-        {
-          "id": "b",
-          "text": "A positive length bias alone raises inferred resistivity."
-        },
-        {
-          "id": "c",
           "text": "Zero calibration error of the micrometer may affect resistivity."
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "The fractional diameter error contributes only once to fractional resistivity error."
+        },
+        {
+          "id": "c",
           "text": "Resistivity has units Ω m."
+        },
+        {
+          "id": "d",
+          "text": "A positive length bias alone raises inferred resistivity."
         }
       ],
       "correct": [
         "a",
-        "c",
-        "d"
+        "c"
       ],
-      "solution": "The diameter contribution is twice its fractional error. A larger measured L reduces inferred ρ, not increases it. A micrometer zero error shifts d. From RA/L the units are Ω m.",
+      "solution": "The diameter contribution is twice its fractional error. A larger measured L reduces inferred ρ, not increases it. A micrometer zero error shifts d. From RA/L the units are Ω m. The diameter contributes twice, not once.",
       "difficulty": "advanced-candidate"
     },
     {
@@ -783,25 +782,25 @@
       "options": [
         {
           "id": "a",
-          "text": "Vertical flight time is independent of target speed."
-        },
-        {
-          "id": "b",
           "text": "Relative horizontal velocity remains constant."
         },
         {
+          "id": "b",
+          "text": "The projectile acceleration is unchanged in the target frame."
+        },
+        {
           "id": "c",
-          "text": "Relative vertical acceleration is zero."
+          "text": "Vertical flight time is independent of target speed."
         },
         {
           "id": "d",
-          "text": "The projectile acceleration is unchanged in the target frame."
+          "text": "Relative vertical acceleration is zero."
         }
       ],
       "correct": [
         "a",
         "b",
-        "d"
+        "c"
       ],
       "solution": "A target frame translating uniformly is inertial. Subtracting its constant horizontal velocity changes neither vertical motion nor acceleration. Relative vertical acceleration is −g.",
       "difficulty": "advanced-candidate"
@@ -843,27 +842,26 @@
       "options": [
         {
           "id": "a",
-          "text": "Friction on the block points along platform acceleration."
+          "text": "Ground-frame horizontal acceleration is 6 m/s²."
         },
         {
           "id": "b",
-          "text": "Relative acceleration points opposite platform acceleration."
+          "text": "Normal reaction is 12 N."
         },
         {
           "id": "c",
-          "text": "Normal reaction is 20 N."
+          "text": "Relative acceleration points opposite platform acceleration."
         },
         {
           "id": "d",
-          "text": "Ground-frame horizontal acceleration is 6 m/s²."
+          "text": "Friction on the block points along platform acceleration."
         }
       ],
       "correct": [
-        "a",
-        "b",
-        "c"
+        "c",
+        "d"
       ],
-      "solution": "The platform moves ahead relative to the block, so friction on the block acts forward. N=mg=20 N. The block accelerates at μkg=3 m/s², hence relative acceleration is −3 m/s².",
+      "solution": "The platform moves ahead relative to the block, so friction on the block acts forward. N=mg=20 N. The block accelerates at μkg=3 m/s², hence relative acceleration is −3 m/s². The vertical equilibrium gives 20 N, not 12 N.",
       "difficulty": "advanced-candidate"
     },
     {
@@ -907,11 +905,11 @@
         },
         {
           "id": "b",
-          "text": "Mechanical energy gained is 18 J."
+          "text": "Friction does positive work on the moving block."
         },
         {
           "id": "c",
-          "text": "Friction does positive work on the moving block."
+          "text": "Mechanical energy gained is 18 J."
         },
         {
           "id": "d",
@@ -920,7 +918,7 @@
       ],
       "correct": [
         "a",
-        "b",
+        "c",
         "d"
       ],
       "solution": "Integrating gives 27 J; friction removes 9 J. The end force is 12 N, giving power 12v. Friction acts opposite displacement.",
@@ -963,27 +961,26 @@
       "options": [
         {
           "id": "a",
-          "text": "Total momentum is conserved."
-        },
-        {
-          "id": "b",
-          "text": "Relative kinetic energy after impact is one-quarter of its initial value."
-        },
-        {
-          "id": "c",
           "text": "Total kinetic energy after impact must be one-quarter of its initial value in every inertial frame."
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "The centre-of-mass velocity is unchanged."
+        },
+        {
+          "id": "c",
+          "text": "Total momentum is conserved."
+        },
+        {
+          "id": "d",
+          "text": "Relative kinetic energy after impact is half its initial value."
         }
       ],
       "correct": [
-        "a",
         "b",
-        "d"
+        "c"
       ],
-      "solution": "The relative speed halves, so relative kinetic energy quarters. Translational centre-of-mass energy remains unchanged; hence total kinetic energy need not quarter.",
+      "solution": "The relative speed halves, so relative kinetic energy quarters. Translational centre-of-mass energy remains unchanged; hence total kinetic energy need not quarter. It is one-quarter, not one-half, because speed is squared.",
       "difficulty": "advanced-candidate"
     },
     {
@@ -1023,25 +1020,25 @@
       "options": [
         {
           "id": "a",
-          "text": "The sphere has greater acceleration."
-        },
-        {
-          "id": "b",
           "text": "The ring has a larger rotational fraction of total kinetic energy."
         },
         {
+          "id": "b",
+          "text": "The sphere has greater acceleration."
+        },
+        {
           "id": "c",
-          "text": "Both have equal total kinetic energy after the same vertical descent."
+          "text": "The ring reaches the bottom first."
         },
         {
           "id": "d",
-          "text": "The ring reaches the bottom first."
+          "text": "Both have equal total kinetic energy after the same vertical descent."
         }
       ],
       "correct": [
         "a",
         "b",
-        "c"
+        "d"
       ],
       "solution": "κring=1 and κsphere=2/5. The sphere has greater a. The rotational fraction κ/(1+κ) is 1/2 versus 2/7. Both convert mgh to kinetic energy, so the sphere arrives first.",
       "difficulty": "advanced-candidate"
@@ -1083,7 +1080,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Displacement lags the driving force by π/2."
+          "text": "The restoring force is identically zero."
         },
         {
           "id": "b",
@@ -1091,19 +1088,18 @@
         },
         {
           "id": "c",
-          "text": "Amplitude is finite for positive damping."
+          "text": "Amplitude is infinite even for positive damping."
         },
         {
           "id": "d",
-          "text": "The restoring force is identically zero."
+          "text": "Displacement lags the driving force by π/2."
         }
       ],
       "correct": [
-        "a",
         "b",
-        "c"
+        "d"
       ],
-      "solution": "At k=mω², the response denominator is bω. The velocity is in phase with the force, supplying average power b⟨v²⟩. The restoring force still varies with displacement.",
+      "solution": "At k=mω², the response denominator is bω. The velocity is in phase with the force, supplying average power b⟨v²⟩. The restoring force still varies with displacement. Positive damping keeps amplitude finite.",
       "difficulty": "advanced-candidate"
     },
     {
@@ -1145,7 +1141,7 @@
         },
         {
           "id": "b",
-          "text": "Their strains must be equal even if Young moduli differ."
+          "text": "Each segment stores positive elastic energy under a nonzero load."
         },
         {
           "id": "c",
@@ -1153,13 +1149,13 @@
         },
         {
           "id": "d",
-          "text": "Each segment stores positive elastic energy under a nonzero load."
+          "text": "Their strains must be equal even if Young moduli differ."
         }
       ],
       "correct": [
         "a",
-        "c",
-        "d"
+        "b",
+        "c"
       ],
       "solution": "Stress F/A is common, but strain is stress/Y. Extensions and elastic energies add. Energy per segment is F²/(2k).",
       "difficulty": "advanced-candidate"
@@ -1201,24 +1197,24 @@
       "options": [
         {
           "id": "a",
-          "text": "The outer period is eight times the inner period."
-        },
-        {
-          "id": "b",
-          "text": "The outer speed is half the inner speed."
-        },
-        {
-          "id": "c",
           "text": "Outer orbital energy is more negative."
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "The outer period is eight times the inner period."
+        },
+        {
+          "id": "c",
           "text": "Outer angular momentum magnitude is twice the inner value."
+        },
+        {
+          "id": "d",
+          "text": "The outer speed is half the inner speed."
         }
       ],
       "correct": [
-        "a",
         "b",
+        "c",
         "d"
       ],
       "solution": "T∝r³ᐟ², v∝r⁻¹ᐟ², E=−GMm/(2r) becomes less negative, and L=mrv∝√r.",
@@ -1261,27 +1257,26 @@
       "options": [
         {
           "id": "a",
-          "text": "Volume flux is unchanged."
-        },
-        {
-          "id": "b",
           "text": "The narrower section has lower static pressure."
         },
         {
+          "id": "b",
+          "text": "The sum of static pressure and kinetic energy per unit volume is constant along a streamline."
+        },
+        {
           "id": "c",
-          "text": "Speed is proportional to cross-sectional area."
+          "text": "Volume flux is greater in the narrower section."
         },
         {
           "id": "d",
-          "text": "The sum of static pressure and kinetic energy per unit volume is constant along a streamline."
+          "text": "Speed is proportional to cross-sectional area."
         }
       ],
       "correct": [
         "a",
-        "b",
-        "d"
+        "b"
       ],
-      "solution": "Av is constant, so v increases as A decreases. Bernoulli keeps P+½ρv² constant, requiring pressure to fall.",
+      "solution": "Av is constant, so v increases as A decreases. Bernoulli keeps P+½ρv² constant, requiring pressure to fall. Volume flux is constant by continuity.",
       "difficulty": "advanced-candidate"
     },
     {
@@ -1321,24 +1316,24 @@
       "options": [
         {
           "id": "a",
-          "text": "The open-open fundamental is twice the closed-open fundamental."
+          "text": "At a rigid closed end, particle displacement is a node."
         },
         {
           "id": "b",
-          "text": "The closed-open pipe has only odd harmonics of its fundamental."
-        },
-        {
-          "id": "c",
           "text": "Their first overtones have equal frequencies."
         },
         {
+          "id": "c",
+          "text": "The closed-open pipe has only odd harmonics of its fundamental."
+        },
+        {
           "id": "d",
-          "text": "At a rigid closed end, particle displacement is a node."
+          "text": "The open-open fundamental is twice the closed-open fundamental."
         }
       ],
       "correct": [
         "a",
-        "b",
+        "c",
         "d"
       ],
       "solution": "Open-open frequencies are multiples of v/(2L), while closed-open frequencies are odd multiples of v/(4L). First overtones are 4 and 3 times the closed-open fundamental, respectively.",
@@ -1383,11 +1378,11 @@
         },
         {
           "id": "b",
-          "text": "Its efficiency is independent of the ideal-gas amount."
+          "text": "Heat rejected must be zero for nonzero cold-reservoir temperature."
         },
         {
           "id": "c",
-          "text": "Heat rejected must be zero for nonzero cold-reservoir temperature."
+          "text": "Its efficiency is independent of the ideal-gas amount."
         },
         {
           "id": "d",
@@ -1396,7 +1391,7 @@
       ],
       "correct": [
         "a",
-        "b",
+        "c",
         "d"
       ],
       "solution": "State functions return to initial values. η=1−Tc/Th depends on reservoir temperatures, not amount of gas. For Tc>0 and Qh>0, Qc>0.",
@@ -1439,27 +1434,26 @@
       "options": [
         {
           "id": "a",
-          "text": "Potential is zero."
-        },
-        {
-          "id": "b",
-          "text": "Electric field is nonzero."
-        },
-        {
-          "id": "c",
           "text": "A positive test charge experiences force toward the negative charge."
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "Electric potential energy of the two source charges is zero."
+        },
+        {
+          "id": "c",
+          "text": "Potential is zero."
+        },
+        {
+          "id": "d",
+          "text": "Electric field is zero."
         }
       ],
       "correct": [
         "a",
-        "b",
         "c"
       ],
-      "solution": "Potentials cancel while fields reinforce. A positive test charge follows the field. Source interaction energy is −kq²/separation, not zero.",
+      "solution": "Potentials cancel while fields reinforce. A positive test charge follows the field. Source interaction energy is −kq²/separation, not zero. The fields reinforce rather than cancel.",
       "difficulty": "advanced-candidate"
     },
     {
@@ -1499,25 +1493,25 @@
       "options": [
         {
           "id": "a",
-          "text": "Voltage remains fixed."
-        },
-        {
-          "id": "b",
           "text": "Charge magnitude increases."
         },
         {
+          "id": "b",
+          "text": "Voltage remains fixed."
+        },
+        {
           "id": "c",
-          "text": "Stored electrical energy decreases."
+          "text": "Capacitance increases."
         },
         {
           "id": "d",
-          "text": "Capacitance increases."
+          "text": "Stored electrical energy decreases."
         }
       ],
       "correct": [
         "a",
         "b",
-        "d"
+        "c"
       ],
       "solution": "At fixed V, C grows by κ; Q=CV and U=½CV² both grow by κ. The battery supplies charge.",
       "difficulty": "advanced-candidate"
@@ -1559,7 +1553,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Short-circuit terminal voltage tends to zero."
+          "text": "Open-circuit current equals the short-circuit current."
         },
         {
           "id": "b",
@@ -1571,15 +1565,14 @@
         },
         {
           "id": "d",
-          "text": "Open-circuit current tends to zero."
+          "text": "Short-circuit terminal voltage tends to zero."
         }
       ],
       "correct": [
-        "a",
         "b",
         "d"
       ],
-      "solution": "The terminal voltage is IR. At R=r, load and internal dissipation are equal, so efficiency is 50%. Current vanishes as R tends to infinity.",
+      "solution": "The terminal voltage is IR. At R=r, load and internal dissipation are equal, so efficiency is 50%. Current vanishes as R tends to infinity. Open-circuit current tends to zero, unlike short-circuit current.",
       "difficulty": "advanced-candidate"
     },
     {
@@ -1617,11 +1610,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Speed magnitude."
+          "text": "Speed magnitude increases continuously."
         },
         {
           "id": "b",
-          "text": "Velocity component parallel to the field."
+          "text": "Kinetic energy."
         },
         {
           "id": "c",
@@ -1629,15 +1622,14 @@
         },
         {
           "id": "d",
-          "text": "Kinetic energy."
+          "text": "Velocity component parallel to the field."
         }
       ],
       "correct": [
-        "a",
         "b",
         "d"
       ],
-      "solution": "Magnetic force is perpendicular to velocity and field. It changes direction of perpendicular velocity without changing speed, energy or parallel component.",
+      "solution": "Magnetic force is perpendicular to velocity and field. It changes direction of perpendicular velocity without changing speed, energy or parallel component. Magnetic force does no work, so speed stays fixed.",
       "difficulty": "advanced-candidate"
     },
     {
@@ -1677,24 +1669,24 @@
       "options": [
         {
           "id": "a",
-          "text": "Initial current is ε/R."
-        },
-        {
-          "id": "b",
-          "text": "At long times capacitor voltage approaches ε."
-        },
-        {
-          "id": "c",
           "text": "Current grows monotonically."
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "Initial current is ε/R."
+        },
+        {
+          "id": "c",
           "text": "The source supplies energy while the resistor dissipates energy."
+        },
+        {
+          "id": "d",
+          "text": "At long times capacitor voltage approaches ε."
         }
       ],
       "correct": [
-        "a",
         "b",
+        "c",
         "d"
       ],
       "solution": "From I=(ε/R)e^(−t/RC), current begins at ε/R and decays. Capacitor voltage rises to ε. The source supplies εI; resistor dissipates I²R.",
@@ -1735,25 +1727,25 @@
       "options": [
         {
           "id": "a",
-          "text": "Electric and magnetic fields are transverse to propagation."
-        },
-        {
-          "id": "b",
           "text": "Different frequencies have the same vacuum speed."
         },
         {
+          "id": "b",
+          "text": "An electromagnetic wave can carry energy through vacuum."
+        },
+        {
           "id": "c",
-          "text": "A higher-frequency wave has a longer vacuum wavelength."
+          "text": "Electric and magnetic fields are transverse to propagation."
         },
         {
           "id": "d",
-          "text": "An electromagnetic wave can carry energy through vacuum."
+          "text": "A higher-frequency wave has a longer vacuum wavelength."
         }
       ],
       "correct": [
         "a",
         "b",
-        "d"
+        "c"
       ],
       "solution": "Vacuum waves are transverse and travel at c. λ=c/f decreases with frequency. They transport electromagnetic energy.",
       "difficulty": "advanced-candidate"
@@ -1795,24 +1787,24 @@
       "options": [
         {
           "id": "a",
-          "text": "First image is real."
+          "text": "Overall signed magnification is +2."
         },
         {
           "id": "b",
-          "text": "The second lens forms a real image."
-        },
-        {
-          "id": "c",
           "text": "Final image is inverted relative to original object."
         },
         {
+          "id": "c",
+          "text": "The second lens forms a real image."
+        },
+        {
           "id": "d",
-          "text": "Overall signed magnification is +2."
+          "text": "First image is real."
         }
       ],
       "correct": [
         "a",
-        "b",
+        "c",
         "d"
       ],
       "solution": "First magnification=30/(−15)=−2; second=20/(−20)=−1. Overall +2, so final image is upright relative to original. Both v values are positive.",
@@ -1859,23 +1851,22 @@
         },
         {
           "id": "b",
-          "text": "Doubling individual slit width halves the distance to its first diffraction minimum."
-        },
-        {
-          "id": "c",
           "text": "Interference spacing depends only on the individual slit width."
         },
         {
+          "id": "c",
+          "text": "Doubling individual slit width halves the distance to its first diffraction minimum."
+        },
+        {
           "id": "d",
-          "text": "Central maxima occur at zero angle for symmetric normal illumination."
+          "text": "For symmetric normal illumination the central interference fringe is dark."
         }
       ],
       "correct": [
         "a",
-        "b",
-        "d"
+        "c"
       ],
-      "solution": "Interference spacing is λD/d; first diffraction minimum is λD/a. At zero angle the path difference vanishes and the single-slit contributions are in phase.",
+      "solution": "Interference spacing is λD/d; first diffraction minimum is λD/a. At zero angle the path difference vanishes and the single-slit contributions are in phase. Zero path difference gives a bright central fringe.",
       "difficulty": "advanced-candidate"
     },
     {
@@ -1913,24 +1904,24 @@
       "options": [
         {
           "id": "a",
-          "text": "Expected number remaining decreases exponentially."
-        },
-        {
-          "id": "b",
-          "text": "Activity is proportional to remaining radioactive nuclei."
-        },
-        {
-          "id": "c",
           "text": "Mean lifetime equals half-life."
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "After two half-lives one-quarter of the initial activity remains."
+        },
+        {
+          "id": "c",
+          "text": "Expected number remaining decreases exponentially."
+        },
+        {
+          "id": "d",
+          "text": "Activity is proportional to remaining radioactive nuclei."
         }
       ],
       "correct": [
-        "a",
         "b",
+        "c",
         "d"
       ],
       "solution": "N=N0e^(−λt) and A=λN. Mean life 1/λ exceeds half-life ln2/λ. Two half-lives leave 1/4.",
@@ -1973,27 +1964,26 @@
       "options": [
         {
           "id": "a",
-          "text": "Photoelectric maximum kinetic energy increases with incident frequency above threshold."
-        },
-        {
-          "id": "b",
           "text": "Increasing X-ray tube voltage decreases the continuous-spectrum cutoff wavelength."
         },
         {
+          "id": "b",
+          "text": "Photoelectric maximum kinetic energy increases with incident frequency above threshold."
+        },
+        {
           "id": "c",
-          "text": "Characteristic line frequencies depend on target element."
+          "text": "At fixed above-threshold light frequency, increasing intensity necessarily increases stopping voltage."
         },
         {
           "id": "d",
-          "text": "At fixed above-threshold light frequency, increasing intensity necessarily increases stopping voltage."
+          "text": "Characteristic line frequencies are identical for every target element."
         }
       ],
       "correct": [
         "a",
-        "b",
-        "c"
+        "b"
       ],
-      "solution": "Einstein's equation gives Kmax=hf−φ. The X-ray cutoff scales inversely with accelerating voltage. Atomic energy levels depend on target element. Intensity changes emission rate rather than maximum energy in the elementary model.",
+      "solution": "Einstein's equation gives Kmax=hf−φ. The X-ray cutoff scales inversely with accelerating voltage. Atomic energy levels depend on target element. Intensity changes emission rate rather than maximum energy in the elementary model. Characteristic frequencies depend on target element.",
       "difficulty": "advanced-candidate"
     }
   ]
