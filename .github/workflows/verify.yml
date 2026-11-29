@@ -121,4 +121,5 @@ jobs:
             release-evidence/academy-public-build.json
             release-evidence/academy-public-hosting.json
             release-evidence/academy-public-seo-audit.json
+            release-evidence/academy-public-visuals/
           if-no-files-found: ignore
