@@ -8,8 +8,10 @@ import secondSamples from '../content/ap-eapcet-quality-review-batch-02.json' wi
 import clauseTargets from '../knowledge/ap-eapcet-quality-clause-batch-02.json' with {type:'json'};
 import thirdCandidates from '../content/ap-eapcet-quality-gap-batch-03.json' with {type:'json'};
 import thirdSamples from '../content/ap-eapcet-quality-review-batch-03.json' with {type:'json'};
+import fourthMath from '../content/ap-eapcet-quality-review-batch-04-mathematics.json' with {type:'json'};
+import fourthScience from '../content/ap-eapcet-quality-review-batch-04-sciences.json' with {type:'json'};
 const candidates=[...firstCandidates,...secondCandidates,...thirdCandidates];
-const samples=[...firstSamples,...secondSamples,...thirdSamples];
+const samples=[...firstSamples,...secondSamples,...thirdSamples,...fourthMath,...fourthScience];
 import {inventory} from '../../../apps/ap-eapcet-review/src/data.mjs';
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const norm=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase();
@@ -25,7 +27,7 @@ const exactAnchors={
  'ap26-bank-phys-003':{clause:'one-dimensional displacement and average velocity',sourcePages:{engineering:[4],'agriculture-pharmacy':[9]}},
  'ap26-revision-q-081':{clause:'number-average polymer molar mass',sourcePages:{engineering:[13],'agriculture-pharmacy':[18]}}
 };
-const revisedIds=['ap26-bank-math-019','ap26-mock-math-014','ap26-bank-bot-021','ap26-revision-q-065','ap26-bank-phys-003','ap26-bank-zoo-014','ap26-bank-chem-018'];
+const revisedIds=['ap26-bank-math-019','ap26-mock-math-014','ap26-bank-bot-021','ap26-revision-q-065','ap26-bank-phys-003','ap26-bank-zoo-014','ap26-bank-chem-018','ap26-bank-math-052','ap26-bank-math-058','ap26-bank-zoo-040'];
 export function questionFingerprint(q){return hash([q.id,q.chapterId,q.conceptId??null,q.subject??null,q.difficulty??null,q.type,q.stem,q.options,q.answer,q.solution,q.distractorRationales??null,q.clause??null,q.sourcePages??null,...(q.clauseTargetId?[q.clauseTargetId]:[])]);}
 function checkAnchor(q,a,u){
  need(typeof a.clause==='string'&&a.clause.trim()&&Object.keys(a.sourcePages).sort().join()===Object.keys(u.sourceSections).sort().join(),'Invalid clause anchor '+q.id);
