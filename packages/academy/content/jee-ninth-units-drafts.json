@@ -377,7 +377,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find order of y‴+2(y″)²+y=0.",
-      "solution": "Highest derivative is third order.",
+      "solution": "The order of a differential equation is the order of its highest derivative. Here y‴ is the third derivative; squaring the second derivative does not increase its derivative order. Therefore the order is 3.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -398,7 +398,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "What is degree of (y″)³+(y′)⁵=0?",
-      "solution": "Highest-order derivative y″ has exponent three.",
+      "solution": "The equation is polynomial in its derivatives, so degree is defined. Its highest-order derivative is y″, and the power on that derivative is 3. The fifth power of y′ does not determine the degree.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -406,22 +406,22 @@
           {
             "id": "choice-a",
             "text": "2",
-            "rationale": "This is order."
+            "rationale": "Two is the derivative order, not the degree of its highest derivative."
           },
           {
             "id": "choice-b",
             "text": "5",
-            "rationale": "Exponent of lower-order derivative."
+            "rationale": "Five is the exponent on the lower-order first derivative."
           },
           {
             "id": "choice-c",
             "text": "3",
-            "rationale": "Correct."
+            "rationale": "The highest derivative y″ appears to the third power."
           },
           {
             "id": "choice-d",
             "text": "8",
-            "rationale": "Exponents are not added."
+            "rationale": "The exponents of separate derivative terms are not added."
           }
         ]
       }
@@ -441,7 +441,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Given y′=6x² and y(0)=2, find y(2).",
-      "solution": "y=2x³+2, hence 18.",
+      "solution": "Integrate dy/dx=6x² to obtain y=2x³+C. The condition y(0)=2 fixes C=2. Substituting x=2 gives y(2)=2×8+2=18. Differentiating this expression recovers the differential equation.",
       "answer": {
         "type": "numeric",
         "value": "18"
@@ -462,7 +462,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which constant function solves y′=x(y−2)?",
-      "solution": "The right side vanishes for y=2.",
+      "solution": "For a constant solution y=c, the derivative is zero everywhere on its interval. The equation requires x(c−2)=0 for all x in that interval, not merely at x=0. Thus c=2.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -470,22 +470,22 @@
           {
             "id": "choice-a",
             "text": "y=0",
-            "rationale": "Right side is −2x."
+            "rationale": "At y=0 the right side is −2x, not identically zero."
           },
           {
             "id": "choice-b",
             "text": "y=1",
-            "rationale": "Right side is −x."
+            "rationale": "At y=1 the right side is −x, not identically zero."
           },
           {
             "id": "choice-c",
             "text": "y=2",
-            "rationale": "Correct."
+            "rationale": "The factor y−2 vanishes for all x, giving zero derivative."
           },
           {
             "id": "choice-d",
             "text": "y=3",
-            "rationale": "Right side is x."
+            "rationale": "At y=3 the right side is x, not identically zero."
           }
         ]
       }
@@ -505,7 +505,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "For y′+3y=12 with y(0)=2, find y′(0).",
-      "solution": "12−3×2=6.",
+      "solution": "Rearrange the equation to y′=12−3y. At the initial point x=0, substitute y(0)=2 to get y′(0)=12−6=6. The full solution is unnecessary when only the initial slope is requested.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -526,7 +526,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For y′=1+y/x with x nonzero, which is a general solution?",
-      "solution": "Set y=vx, yielding v′=1/x and y=x(ln|x|+C).",
+      "solution": "On an interval excluding zero, set y=xv. Then y′=v+xv′ and the original equation becomes v+xv′=1+v. Integrating v′=1/x gives v=ln|x|+C, so y=x(ln|x|+C).",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -534,22 +534,22 @@
           {
             "id": "choice-a",
             "text": "y=x+C",
-            "rationale": "Does not satisfy the equation generally."
+            "rationale": "Substitution would require 1=2+C/x for all x, which is impossible."
           },
           {
             "id": "choice-b",
             "text": "y=x(ln|x|+C)",
-            "rationale": "Correct."
+            "rationale": "Its derivative equals ln|x|+C+1, matching 1+y/x."
           },
           {
             "id": "choice-c",
             "text": "y=ln|x|+C",
-            "rationale": "Missing factor x."
+            "rationale": "Its derivative is 1/x, which does not satisfy the equation throughout an interval."
           },
           {
             "id": "choice-d",
             "text": "y=Cx",
-            "rationale": "Derivative lacks extra 1."
+            "rationale": "This gives y′=C but 1+y/x=1+C."
           }
         ]
       }
@@ -568,8 +568,8 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "A fixed gas at constant temperature occupies 6 L at 100 kPa. Find pressure in kPa at 3 L.",
-      "solution": "pV constant gives 200.",
+      "stem": "A fixed amount of ideal gas at constant temperature occupies 6 L at 100 kPa. Find pressure in kPa at 3 L.",
+      "solution": "For a fixed amount of ideal gas at constant temperature, Boyle's law gives p₁V₁=p₂V₂. With volume halved from 6 L to 3 L, pressure doubles: p₂=100×6/3=200 kPa.",
       "answer": {
         "type": "numeric",
         "value": "200"
@@ -590,7 +590,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "An ideal gas has pV=4800 J at 300 K. Use R=8 J/(mol K). Find amount in moles.",
-      "solution": "n=4800/(8×300)=2.",
+      "solution": "The ideal-gas equation is pV=nRT. The product pV is already in joules, so divide 4800 J by 8 J/(mol K) multiplied by 300 K. This yields n=2 mol; the temperature is absolute.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -611,7 +611,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Same ideal gas is heated from 200 K to 800 K. Find final-to-initial RMS speed ratio.",
-      "solution": "√(800/200)=2.",
+      "solution": "For an ideal gas of fixed molecular mass, vrms=√(3RT/M), so the speed ratio is the square root of the absolute temperature ratio. √(800/200)=√4=2. Speed does not scale directly with temperature.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -632,7 +632,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Two ideal gases of different molecular masses have equal temperature. Which mean quantity is equal per molecule?",
-      "solution": "Mean translational kinetic energy is 3kBT/2.",
+      "solution": "In thermal equilibrium, the mean translational kinetic energy per molecule of a classical ideal gas is 3kBT/2. Equal temperatures therefore give equal mean translational energies even for unequal molecular masses.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -640,22 +640,22 @@
           {
             "id": "choice-a",
             "text": "RMS speed",
-            "rationale": "Depends on molecular mass."
+            "rationale": "RMS speed varies inversely with the square root of molecular mass at fixed temperature."
           },
           {
             "id": "choice-b",
             "text": "Momentum magnitude",
-            "rationale": "Depends on mass and speed."
+            "rationale": "Mean momentum magnitude depends on molecular mass at fixed temperature."
           },
           {
             "id": "choice-c",
             "text": "Translational kinetic energy",
-            "rationale": "Correct."
+            "rationale": "Equipartition gives the same mean translational kinetic energy at equal temperature."
           },
           {
             "id": "choice-d",
             "text": "Molecular mass",
-            "rationale": "Given different."
+            "rationale": "The premise explicitly states that the molecular masses differ."
           }
         ]
       }
@@ -675,7 +675,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "One mole of monatomic ideal gas warms by 50 K. Use R=8 J/(mol K). Find internal energy increase in J.",
-      "solution": "(3/2)×8×50=600.",
+      "solution": "A classical monatomic ideal gas has three translational quadratic degrees of freedom. Its molar heat capacity at constant volume is 3R/2, and its internal energy depends only on temperature. Thus ΔU=1×3×8×50/2=600 J.",
       "answer": {
         "type": "numeric",
         "value": "600"
@@ -695,8 +695,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "For five active quadratic degrees of freedom, find γ=Cp/Cv.",
-      "solution": "(5+2)/5=1.4.",
+      "stem": "For a classical ideal gas with five active quadratic degrees of freedom and constant heat capacities, find γ=Cp/Cv.",
+      "solution": "For a classical ideal gas with five active quadratic degrees of freedom, Cv=5R/2. Using Cp−Cv=R gives Cp=7R/2. The ratio γ=(7R/2)/(5R/2)=7/5=1.4.",
       "answer": {
         "type": "numeric",
         "value": "1.4"
@@ -717,7 +717,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Modern periodic table orders elements by which quantity?",
-      "solution": "Atomic number is number of protons.",
+      "solution": "Modern periodic law arranges elements by increasing atomic number Z, the number of protons in the nucleus. Isotopes of an element may have different masses but share the same Z and occupy the same position.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -725,22 +725,22 @@
           {
             "id": "choice-a",
             "text": "Atomic mass",
-            "rationale": "Historical ordering is not modern principle."
+            "rationale": "Mass-based ordering has exceptions and is not the modern ordering principle."
           },
           {
             "id": "choice-b",
             "text": "Atomic number",
-            "rationale": "Correct."
+            "rationale": "Atomic number identifies the element and determines its periodic position."
           },
           {
             "id": "choice-c",
             "text": "Neutron count",
-            "rationale": "Isotopes differ."
+            "rationale": "Isotopes can have different neutron counts while remaining the same element."
           },
           {
             "id": "choice-d",
             "text": "Density",
-            "rationale": "Not the ordering principle."
+            "rationale": "Density depends on material state and is not the ordering variable."
           }
         ]
       }
@@ -760,7 +760,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find group number for [Ne]3s²3p³.",
-      "solution": "Five main-group valence electrons correspond to group 15.",
+      "solution": "The outer configuration 3s²3p³ has five valence electrons in the p block. For main-group p-block elements, group number equals ten plus the valence electron count. Hence this atom is in group 15.",
       "answer": {
         "type": "numeric",
         "value": "15"
@@ -781,7 +781,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which ten-electron ion generally has smallest radius?",
-      "solution": "Al³⁺ has highest nuclear charge among the choices.",
+      "solution": "All four ions have ten electrons. Within this isoelectronic series, increasing nuclear charge generally pulls the same electron count closer to the nucleus. Al³⁺ has Z=13, the largest nuclear charge among the choices.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-d",
@@ -789,22 +789,22 @@
           {
             "id": "choice-a",
             "text": "O²⁻",
-            "rationale": "Lower nuclear charge."
+            "rationale": "O²⁻ has Z=8, the smallest nuclear charge in this series."
           },
           {
             "id": "choice-b",
             "text": "F⁻",
-            "rationale": "Lower nuclear charge."
+            "rationale": "F⁻ has Z=9, less nuclear attraction than the aluminium ion."
           },
           {
             "id": "choice-c",
             "text": "Na⁺",
-            "rationale": "Lower nuclear charge."
+            "rationale": "Na⁺ has Z=11, less nuclear charge than Al³⁺."
           },
           {
             "id": "choice-d",
             "text": "Al³⁺",
-            "rationale": "Correct."
+            "rationale": "Al³⁺ has Z=13 and ten electrons, giving the smallest radius here."
           }
         ]
       }
@@ -824,7 +824,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Why can B have lower first ionization enthalpy than Be?",
-      "solution": "B loses a higher-energy 2p electron rather than a 2s electron.",
+      "solution": "Be has configuration 1s²2s², while B has 1s²2s²2p¹. The first electron removed from B is in the higher-energy, less penetrating 2p subshell. This makes removal easier despite the increased nuclear charge.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -832,22 +832,22 @@
           {
             "id": "choice-a",
             "text": "B has fewer protons",
-            "rationale": "B has more."
+            "rationale": "B has five protons while Be has four, so B has more protons."
           },
           {
             "id": "choice-b",
             "text": "B loses a 2p electron",
-            "rationale": "Correct."
+            "rationale": "Removal of the higher-energy 2p electron explains the exception."
           },
           {
             "id": "choice-c",
             "text": "Be loses a 1s electron",
-            "rationale": "Be loses a valence 2s electron."
+            "rationale": "The first electron removed from Be is a valence 2s electron."
           },
           {
             "id": "choice-d",
             "text": "B has no valence electrons",
-            "rationale": "Incorrect."
+            "rationale": "B has three valence electrons in its second shell."
           }
         ]
       }
@@ -867,7 +867,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which halogen has generally more negative first electron gain enthalpy than fluorine?",
-      "solution": "Chlorine's less compact valence subshell reduces added-electron repulsion.",
+      "solution": "Fluorine accepts an electron into its compact 2p subshell, where electron repulsion is substantial. Chlorine's larger 3p subshell reduces that crowding; its first electron gain enthalpy is more negative than fluorine's.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-a",
@@ -875,22 +875,22 @@
           {
             "id": "choice-a",
             "text": "Chlorine",
-            "rationale": "Correct."
+            "rationale": "The less compact 3p subshell reduces electron repulsion compared with F."
           },
           {
             "id": "choice-b",
             "text": "Iodine",
-            "rationale": "Less negative than fluorine generally."
+            "rationale": "Iodine has a less negative first electron gain enthalpy than fluorine."
           },
           {
             "id": "choice-c",
             "text": "Astatine",
-            "rationale": "Not the usual more negative comparison."
+            "rationale": "Astatine does not show the chlorine exception in this comparison."
           },
           {
             "id": "choice-d",
             "text": "None",
-            "rationale": "Chlorine is the known exception."
+            "rationale": "Chlorine is a counterexample, so the answer cannot be none."
           }
         ]
       }
@@ -910,7 +910,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Electronegativity describes which tendency?",
-      "solution": "It describes attraction of shared electron density in a bond.",
+      "solution": "Electronegativity is a relative measure of how strongly an atom attracts shared electron density in a chemical bond. It differs from ionization enthalpy or electron gain enthalpy, which refer to specified isolated-atom processes.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -918,22 +918,22 @@
           {
             "id": "choice-a",
             "text": "Removing a neutron",
-            "rationale": "Unrelated."
+            "rationale": "Neutron removal concerns nuclear processes, not chemical bond polarity."
           },
           {
             "id": "choice-b",
             "text": "Attracting shared electron density",
-            "rationale": "Correct."
+            "rationale": "Attraction of shared bonding electron density defines electronegativity."
           },
           {
             "id": "choice-c",
             "text": "Increasing nuclear radius",
-            "rationale": "Unrelated."
+            "rationale": "Nuclear radius is not a measure of attraction in a chemical bond."
           },
           {
             "id": "choice-d",
             "text": "Releasing heat on any reaction",
-            "rationale": "Not its definition."
+            "rationale": "Reaction heat depends on the whole reaction, not solely electronegativity."
           }
         ]
       }
