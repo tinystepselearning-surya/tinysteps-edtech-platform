@@ -1,0 +1,758 @@
+[
+  {
+    "id": "tg-bot-146",
+    "chapterId": "tg-botany-01",
+    "subject": "botany",
+    "clauseId": "tg26-b1-05",
+    "stem": "Which investigation is principally a botanical study?",
+    "choices": [
+      "Measuring muscle contraction in frogs",
+      "Classifying mammalian teeth",
+      "Studying human cardiac output",
+      "Comparing stomatal density in leaves grown under different light conditions"
+    ],
+    "correctIndex": 3,
+    "solution": "Stomatal development and leaf responses are plant biology topics.",
+    "optionRationales": [
+      "Animal physiology",
+      "Animal anatomy",
+      "Human physiology",
+      "Stomatal development and leaf responses are plant biology topics."
+    ],
+    "revision": "Botany studies plants, including structure, physiology, diversity and ecology.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-147",
+    "chapterId": "tg-botany-04",
+    "subject": "botany",
+    "clauseId": "tg26-b4-02",
+    "stem": "In a typical floral formula, what does K(5) indicate?",
+    "choices": [
+      "Five fused sepals",
+      "Five free petals",
+      "Five fused stamens",
+      "Five separate carpels"
+    ],
+    "correctIndex": 0,
+    "solution": "K denotes calyx, 5 counts sepals and parentheses indicate fusion.",
+    "optionRationales": [
+      "K denotes calyx, 5 counts sepals and parentheses indicate fusion.",
+      "Petals use C",
+      "Stamens use A",
+      "Carpels use G"
+    ],
+    "revision": "Read floral formulas by whorl symbols, numbers and fusion notation.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-148",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "clauseId": "tg26-b5-04",
+    "stem": "Which cytoskeletal structure forms the mitotic spindle that separates chromosomes?",
+    "choices": [
+      "Cellulose microfibrils of cell wall",
+      "Microtubules",
+      "DNA double helices alone",
+      "Vacuolar membrane"
+    ],
+    "correctIndex": 1,
+    "solution": "Microtubules of the spindle interact with chromosome kinetochores to separate chromosomes.",
+    "optionRationales": [
+      "Cell wall fibres provide support",
+      "Microtubules of the spindle interact with chromosome kinetochores to separate chromosomes.",
+      "DNA is chromosome material, not spindle fibre",
+      "Vacuolar membrane surrounds vacuole"
+    ],
+    "revision": "Microtubules participate in chromosome segregation and intracellular organisation.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-149",
+    "chapterId": "tg-botany-06",
+    "subject": "botany",
+    "clauseId": "tg26-b6-02",
+    "stem": "Which tissue system contains stomata and regulates exchange between aerial plant surfaces and atmosphere?",
+    "choices": [
+      "Vascular tissue system exclusively",
+      "Pith only",
+      "Epidermal tissue system",
+      "Secondary xylem exclusively"
+    ],
+    "correctIndex": 2,
+    "solution": "Stomata are specialised epidermal structures with guard cells.",
+    "optionRationales": [
+      "Vascular tissue transports substances",
+      "Pith is ground tissue",
+      "Stomata are specialised epidermal structures with guard cells.",
+      "Xylem primarily transports water and minerals"
+    ],
+    "revision": "Epidermal, ground and vascular tissue systems serve distinct roles.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-150",
+    "chapterId": "tg-botany-09",
+    "subject": "botany",
+    "clauseId": "tg26-b9-03",
+    "stem": "Why are many soil decomposer bacteria ecologically important?",
+    "choices": [
+      "They prevent all nutrient cycling",
+      "They create energy without a source",
+      "They are all obligate pathogens of plants",
+      "They mineralise organic matter, recycling nutrients"
+    ],
+    "correctIndex": 3,
+    "solution": "Decomposers break down organic matter and release nutrients in forms available to other organisms.",
+    "optionRationales": [
+      "Decomposition supports cycling",
+      "Energy is conserved",
+      "Many bacteria are harmless or beneficial",
+      "Decomposers break down organic matter and release nutrients in forms available to other organisms."
+    ],
+    "revision": "Microbial decomposition connects organic matter to nutrient cycling.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-151",
+    "chapterId": "tg-botany-09",
+    "subject": "botany",
+    "clauseId": "tg26-b9-04",
+    "stem": "Which structure is the protein shell surrounding the genome of a conventional virus?",
+    "choices": [
+      "Capsid",
+      "Ribosome",
+      "Nucleus",
+      "Cellulose wall"
+    ],
+    "correctIndex": 0,
+    "solution": "A capsid consists of viral protein subunits enclosing the genome.",
+    "optionRationales": [
+      "A capsid consists of viral protein subunits enclosing the genome.",
+      "Viruses lack their own ribosomes",
+      "Viruses lack a cellular nucleus",
+      "Cellulose walls are not viral capsids"
+    ],
+    "revision": "Viral particles contain genetic material and a capsid, sometimes with an envelope.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-152",
+    "chapterId": "tg-botany-09",
+    "subject": "botany",
+    "clauseId": "tg26-b9-06",
+    "stem": "The tobacco mosaic virus is associated with which characteristic plant symptom?",
+    "choices": [
+      "Formation of vertebrate red blood cells",
+      "Mosaic pattern of light and dark areas on leaves",
+      "Conversion of roots into animal tissue",
+      "Absence of all genetic material in infected cells"
+    ],
+    "correctIndex": 1,
+    "solution": "TMV infection often causes mottled leaf colour and impaired growth.",
+    "optionRationales": [
+      "Not a plant symptom",
+      "TMV infection often causes mottled leaf colour and impaired growth.",
+      "Biologically unrelated",
+      "Infected cells retain genetic material"
+    ],
+    "revision": "Plant viral disease can alter pigmentation, development and yield.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-153",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "clauseId": "tg26-b12-02",
+    "stem": "In bacterial plasmid transformation, what is the purpose of a selectable antibiotic-resistance marker under controlled laboratory conditions?",
+    "choices": [
+      "Ensure every cell acquires a plasmid",
+      "Cut DNA at a specific sequence",
+      "Identify cells that acquired and express the marker-containing plasmid",
+      "Measure the size of every DNA fragment"
+    ],
+    "correctIndex": 2,
+    "solution": "Growth under the corresponding selection condition enriches cells carrying an expressed resistance marker.",
+    "optionRationales": [
+      "Transformation efficiency is not complete",
+      "Restriction enzymes cut DNA",
+      "Growth under the corresponding selection condition enriches cells carrying an expressed resistance marker.",
+      "Electrophoresis estimates DNA fragment size"
+    ],
+    "revision": "Selection identifies successful transformants but does not by itself prove the desired insert.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-154",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "clauseId": "tg26-b12-04",
+    "stem": "After a recombinant protein is produced in cultured cells, which stage aims to isolate and purify it for intended use?",
+    "choices": [
+      "Restriction digestion of the original cloning vector",
+      "Primary pollination",
+      "Meiotic crossing over",
+      "Downstream processing"
+    ],
+    "correctIndex": 3,
+    "solution": "Downstream processing recovers and purifies the desired product, followed by quality control as appropriate.",
+    "optionRationales": [
+      "Vector preparation occurs upstream",
+      "Pollination is unrelated",
+      "Crossing over is meiotic recombination",
+      "Downstream processing recovers and purifies the desired product, followed by quality control as appropriate."
+    ],
+    "revision": "Production and downstream product recovery are distinct biotechnology stages.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-155",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "clauseId": "tg26-b12-06",
+    "stem": "Why can DNA fingerprinting distinguish many unrelated individuals?",
+    "choices": [
+      "Variation in selected DNA repeat loci generates differing profiles",
+      "All individuals have identical alleles at every repeat locus",
+      "Proteins contain the same DNA sequences as chromosomes",
+      "DNA profiles are always determined by blood group alone"
+    ],
+    "correctIndex": 0,
+    "solution": "Variable loci such as short tandem repeats can generate informative multilocus profiles.",
+    "optionRationales": [
+      "Variable loci such as short tandem repeats can generate informative multilocus profiles.",
+      "Repeat loci can vary",
+      "Proteins are not DNA",
+      "Blood group does not establish a unique DNA profile"
+    ],
+    "revision": "DNA profiling uses selected variable genetic markers and statistical interpretation.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-156",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "clauseId": "tg26-b13-02",
+    "stem": "What is the principal goal of biofortification of a crop?",
+    "choices": [
+      "Remove all nutrients from seeds",
+      "Increase nutritional value of its edible parts",
+      "Prevent any genetic variation in nature",
+      "Increase water content as the sole goal"
+    ],
+    "correctIndex": 1,
+    "solution": "Biofortification improves nutritional traits such as micronutrient or protein content.",
+    "optionRationales": [
+      "Opposite goal",
+      "Biofortification improves nutritional traits such as micronutrient or protein content.",
+      "Breeding uses variation",
+      "Water content alone is not the nutritional objective"
+    ],
+    "revision": "Nutritional breeding targets the composition of edible crop products.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-134",
+    "chapterId": "tg-zoology-01",
+    "subject": "zoology",
+    "clauseId": "tg26-z1-01",
+    "stem": "Which taxonomic rank is immediately above genus in the usual hierarchy?",
+    "choices": [
+      "Species",
+      "Order",
+      "Family",
+      "Class"
+    ],
+    "correctIndex": 2,
+    "solution": "The usual ascending hierarchy is species, genus, family, order, class.",
+    "optionRationales": [
+      "Species is below genus",
+      "Order is above family",
+      "The usual ascending hierarchy is species, genus, family, order, class.",
+      "Class is above order"
+    ],
+    "revision": "Taxonomic ranks nest smaller groups within larger ones.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-135",
+    "chapterId": "tg-zoology-02",
+    "subject": "zoology",
+    "clauseId": "tg26-z2-01",
+    "stem": "Which embryonic germ layer typically gives rise to skeletal muscle?",
+    "choices": [
+      "Ectoderm",
+      "Endoderm",
+      "Blastocoel",
+      "Mesoderm"
+    ],
+    "correctIndex": 3,
+    "solution": "Skeletal muscle develops largely from mesodermal lineages.",
+    "optionRationales": [
+      "Ectoderm mainly gives rise to epidermis and nervous system",
+      "Endoderm gives rise to many internal epithelial linings",
+      "Blastocoel is a cavity, not a germ layer",
+      "Skeletal muscle develops largely from mesodermal lineages."
+    ],
+    "revision": "Triploblastic animals have ectoderm, mesoderm and endoderm.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-136",
+    "chapterId": "tg-zoology-03",
+    "subject": "zoology",
+    "clauseId": "tg26-z3-02",
+    "stem": "Which feature identifies an arachnid such as a typical adult spider rather than an insect?",
+    "choices": [
+      "Four pairs of walking legs",
+      "Three pairs of walking legs",
+      "One pair of antennae",
+      "Three thoracic segments each with a leg pair"
+    ],
+    "correctIndex": 0,
+    "solution": "Adult spiders have eight walking legs, unlike insects' six.",
+    "optionRationales": [
+      "Adult spiders have eight walking legs, unlike insects' six.",
+      "Typical insect feature",
+      "Insects have antennae, spiders lack them",
+      "Insect body organisation"
+    ],
+    "revision": "Class-level arthropod traits include appendage count and body segmentation.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-137",
+    "chapterId": "tg-zoology-05",
+    "subject": "zoology",
+    "clauseId": "tg26-z5-02",
+    "stem": "During the effective stroke of a beating cilium in a fluid, what is its primary role?",
+    "choices": [
+      "Retract DNA into a nucleus",
+      "Exert force on the fluid to generate propulsion or fluid movement",
+      "Synthesise ATP as its direct mechanical action",
+      "Permanently detach from the cell"
+    ],
+    "correctIndex": 1,
+    "solution": "The effective stroke pushes fluid, while the recovery stroke resets the cilium with reduced reverse effect.",
+    "optionRationales": [
+      "Unrelated to ciliary motion",
+      "The effective stroke pushes fluid, while the recovery stroke resets the cilium with reduced reverse effect.",
+      "ATP drives movement but synthesis is not the stroke's function",
+      "Normal beating does not require detachment"
+    ],
+    "revision": "Effective and recovery strokes produce net movement through an asymmetric beat.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-138",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "clauseId": "tg26-z8-01",
+    "stem": "Which is an abiotic factor affecting a freshwater ecosystem?",
+    "choices": [
+      "Predatory fish",
+      "Algae",
+      "Water temperature",
+      "Decomposer bacteria"
+    ],
+    "correctIndex": 2,
+    "solution": "Temperature is a nonliving environmental variable affecting biological processes.",
+    "optionRationales": [
+      "Living consumer",
+      "Living producer",
+      "Temperature is a nonliving environmental variable affecting biological processes.",
+      "Living decomposer"
+    ],
+    "revision": "Abiotic factors include temperature, light, water and chemical conditions.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-139",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "clauseId": "tg26-z8-02",
+    "stem": "A bee obtains nectar from a flower while transferring pollen between flowers. In this example, which interaction is represented?",
+    "choices": [
+      "Predation",
+      "Amensalism",
+      "Competition for the same limiting food",
+      "Mutualism"
+    ],
+    "correctIndex": 3,
+    "solution": "Both organisms benefit in the described interaction.",
+    "optionRationales": [
+      "Neither is consumed as prey here",
+      "Both benefit rather than one being harmed and the other unaffected",
+      "They are not competing for the same resource",
+      "Both organisms benefit in the described interaction."
+    ],
+    "revision": "Mutualism benefits both interacting partners.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-140",
+    "chapterId": "tg-zoology-09",
+    "subject": "zoology",
+    "clauseId": "tg26-z9-01",
+    "stem": "Which hormone stimulates pancreatic bicarbonate secretion in response to acidic chyme entering the duodenum?",
+    "choices": [
+      "Secretin",
+      "Insulin",
+      "Thyroxine",
+      "Adrenaline"
+    ],
+    "correctIndex": 0,
+    "solution": "Duodenal S cells release secretin in response to acid, promoting bicarbonate-rich pancreatic secretion.",
+    "optionRationales": [
+      "Duodenal S cells release secretin in response to acid, promoting bicarbonate-rich pancreatic secretion.",
+      "Regulates blood glucose",
+      "Regulates metabolism",
+      "Stress-related hormone"
+    ],
+    "revision": "Digestive hormones coordinate secretion and motility in response to luminal contents.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-141",
+    "chapterId": "tg-zoology-09",
+    "subject": "zoology",
+    "clauseId": "tg26-z9-03",
+    "stem": "Which physiological change explains lactose intolerance due to low intestinal lactase activity?",
+    "choices": [
+      "All glucose absorption stops permanently",
+      "Undigested lactose reaches the colon, where fermentation and osmotic effects can cause symptoms",
+      "The stomach stops secreting every enzyme",
+      "Lactose is absorbed only through lungs"
+    ],
+    "correctIndex": 1,
+    "solution": "Low lactase impairs lactose hydrolysis into absorbable monosaccharides, leaving lactose in the intestinal lumen.",
+    "optionRationales": [
+      "Does not abolish all glucose transport",
+      "Low lactase impairs lactose hydrolysis into absorbable monosaccharides, leaving lactose in the intestinal lumen.",
+      "Lactase is a brush-border enzyme",
+      "Lungs do not absorb dietary lactose"
+    ],
+    "revision": "Digestive enzyme deficiency can impair processing of a particular nutrient.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-142",
+    "chapterId": "tg-zoology-09",
+    "subject": "zoology",
+    "clauseId": "tg26-z9-07",
+    "stem": "Which change is characteristic of emphysema?",
+    "choices": [
+      "An increase in healthy alveolar surface area",
+      "Complete replacement of lungs by gills",
+      "Loss of alveolar walls and elastic recoil, reducing efficient gas exchange",
+      "A permanent increase in normal lung recoil"
+    ],
+    "correctIndex": 2,
+    "solution": "Alveolar destruction reduces surface area and elastic recoil, contributing to airflow limitation.",
+    "optionRationales": [
+      "Opposite structural change",
+      "Humans do not develop gills",
+      "Alveolar destruction reduces surface area and elastic recoil, contributing to airflow limitation.",
+      "Elastic recoil is reduced"
+    ],
+    "revision": "Alveolar structure is essential for effective gas exchange.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-143",
+    "chapterId": "tg-zoology-12",
+    "subject": "zoology",
+    "clauseId": "tg26-z12-05",
+    "stem": "Which organ is a primary lymphoid organ where T cells mature?",
+    "choices": [
+      "Spleen",
+      "Pancreas",
+      "Gallbladder",
+      "Thymus"
+    ],
+    "correctIndex": 3,
+    "solution": "T-cell precursors mature and undergo selection in the thymus.",
+    "optionRationales": [
+      "Spleen is a secondary lymphoid organ",
+      "Pancreas has digestive and endocrine functions",
+      "Gallbladder stores bile",
+      "T-cell precursors mature and undergo selection in the thymus."
+    ],
+    "revision": "Primary lymphoid organs support lymphocyte development.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-144",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "clauseId": "tg26-z13-01",
+    "stem": "Which male reproductive structure is a major site of sperm maturation and storage?",
+    "choices": [
+      "Epididymis",
+      "Seminal vesicle",
+      "Prostate gland",
+      "Ureter"
+    ],
+    "correctIndex": 0,
+    "solution": "Sperm mature during passage through the epididymis and may be stored there.",
+    "optionRationales": [
+      "Sperm mature during passage through the epididymis and may be stored there.",
+      "Contributes seminal fluid",
+      "Contributes prostatic secretions",
+      "Transports urine from kidney"
+    ],
+    "revision": "Distinguish sperm production, maturation and accessory gland secretions.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-145",
+    "chapterId": "tg-zoology-14",
+    "subject": "zoology",
+    "clauseId": "tg26-z14-01",
+    "stem": "In a classic Drosophila X-linked recessive white-eye cross, a homozygous white-eyed female is crossed with a red-eyed male. Which F₁ pattern is expected?",
+    "choices": [
+      "All offspring red-eyed",
+      "Red-eyed carrier daughters and white-eyed sons",
+      "All offspring white-eyed",
+      "White-eyed daughters and red-eyed sons"
+    ],
+    "correctIndex": 1,
+    "solution": "Daughters receive the father's wild-type X and mother's recessive X, whereas sons receive only the mother's recessive X.",
+    "optionRationales": [
+      "Sons express the recessive allele",
+      "Daughters receive the father's wild-type X and mother's recessive X, whereas sons receive only the mother's recessive X.",
+      "Daughters have a dominant red allele",
+      "Reverses the expected sex pattern"
+    ],
+    "revision": "X-linked crosses require tracking maternal and paternal sex chromosomes separately.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-146",
+    "chapterId": "tg-zoology-14",
+    "subject": "zoology",
+    "clauseId": "tg26-z14-02",
+    "stem": "Which term describes one gene affecting multiple phenotypic characteristics?",
+    "choices": [
+      "Polygenic inheritance",
+      "Incomplete dominance",
+      "Pleiotropy",
+      "Independent assortment"
+    ],
+    "correctIndex": 2,
+    "solution": "Pleiotropy occurs when variation at a single gene influences multiple traits.",
+    "optionRationales": [
+      "Many genes contribute to one trait",
+      "Describes heterozygote phenotype",
+      "Pleiotropy occurs when variation at a single gene influences multiple traits.",
+      "Describes allele segregation relationships"
+    ],
+    "revision": "Pleiotropy is one gene to multiple effects, polygenic inheritance is multiple genes contributing to a trait.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-147",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "clauseId": "tg26-z15-03",
+    "stem": "Which statement best represents the modern evolutionary synthesis?",
+    "choices": [
+      "Acquired traits are always inherited unchanged",
+      "Individuals consciously choose adaptive mutations",
+      "Allele frequencies can never change",
+      "Natural selection acts on heritable variation in populations, with mutation, recombination, drift and gene flow contributing to evolution"
+    ],
+    "correctIndex": 3,
+    "solution": "The synthesis integrates Darwinian selection with Mendelian genetics and population processes.",
+    "optionRationales": [
+      "Acquired traits are not universally genetically inherited",
+      "Mutations do not arise by conscious choice",
+      "Evolution includes changes in allele frequencies",
+      "The synthesis integrates Darwinian selection with Mendelian genetics and population processes."
+    ],
+    "revision": "Population genetics connects mechanisms of inheritance and evolutionary change.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-148",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "clauseId": "tg26-z15-06",
+    "stem": "Which statement about human evolution is scientifically accurate?",
+    "choices": [
+      "Humans and modern chimpanzees share a common ancestral population",
+      "Humans descended directly from living chimpanzees",
+      "All extinct hominins belong to a single straight unbranching line",
+      "Evolution stopped in humans after agriculture"
+    ],
+    "correctIndex": 0,
+    "solution": "Humans and chimpanzees are related lineages that diverged from shared ancestors.",
+    "optionRationales": [
+      "Humans and chimpanzees are related lineages that diverged from shared ancestors.",
+      "Living chimpanzees are a separate lineage",
+      "Hominin evolution was branching",
+      "Evolutionary processes continue in populations"
+    ],
+    "revision": "Evolutionary trees represent common ancestry, not a ladder of modern species.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-149",
+    "chapterId": "tg-zoology-16",
+    "subject": "zoology",
+    "clauseId": "tg26-z16-01",
+    "stem": "Which agricultural benefit is commonly associated with managed honeybee colonies besides honey production?",
+    "choices": [
+      "Elimination of all crop pests",
+      "Pollination of suitable flowering crops",
+      "Direct nitrogen fixation by bee wings",
+      "Production of all plant seeds without fertilisation"
+    ],
+    "correctIndex": 1,
+    "solution": "Bee visits can transfer pollen and improve fruit or seed set in compatible crops.",
+    "optionRationales": [
+      "Bees are not universal pest control",
+      "Bee visits can transfer pollen and improve fruit or seed set in compatible crops.",
+      "Nitrogen fixation is microbial",
+      "Pollination normally facilitates fertilisation"
+    ],
+    "revision": "Apiculture can support both hive products and pollination services.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-150",
+    "chapterId": "tg-zoology-16",
+    "subject": "zoology",
+    "clauseId": "tg26-z16-05",
+    "stem": "What distinguishes active immunisation by vaccination from passive administration of specific antibodies?",
+    "choices": [
+      "Vaccination provides only preformed antibodies in every case",
+      "Passive antibodies necessarily generate lifelong immune memory",
+      "Vaccination stimulates the recipient's immune response and can generate memory",
+      "Both act exclusively by directly destroying host DNA"
+    ],
+    "correctIndex": 2,
+    "solution": "Active immunisation presents antigens or instructions for antigens, inducing adaptive responses and memory where effective.",
+    "optionRationales": [
+      "That describes passive antibody transfer",
+      "Passive protection is generally temporary",
+      "Active immunisation presents antigens or instructions for antigens, inducing adaptive responses and memory where effective.",
+      "Neither relies on destroying host DNA"
+    ],
+    "revision": "Active immunity develops through the recipient's response, while passive immunity transfers antibodies.",
+    "format": "application",
+    "difficulty": "foundation",
+    "targetSeconds": 60,
+    "review": "draft",
+    "publicationReady": false
+  }
+]
