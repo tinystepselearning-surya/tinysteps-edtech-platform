@@ -159,7 +159,7 @@ try{
   await journey.getByText('Total: 90 m ÷ 30 s = 3.00 m/s average speed.',{exact:true}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'STEM assessment mobile overflow');
   const mixed=page.getByRole('region',{name:'Expanded STEM assessment engine',exact:true});
-  assert.match(await mixed.innerText(),/27 expanded chapter banks · 207 eligible bank items/);
+  assert.match(await mixed.innerText(),/27 expanded chapter banks · 288 eligible bank items/);
   await mixed.getByRole('combobox',{name:'Question format',exact:true}).selectOption('numeric');
   assert.equal(await mixed.getByRole('combobox',{name:'Expanded assessment chapter',exact:true}).locator('option[value="g7-science-6"]').count(),0);
   await mixed.getByRole('combobox',{name:'Expanded assessment chapter',exact:true}).selectOption('g7-math-2-7');
@@ -174,9 +174,10 @@ try{
   await mixed.getByRole('combobox',{name:'Question format',exact:true}).selectOption('written');
   await mixed.getByRole('button',{name:'Start mixed practice',exact:true}).click();
   await mixed.getByRole('textbox',{name:'Written response 1',exact:true}).fill('I isolate the unknown and check by substitution.');
+  await mixed.getByRole('textbox',{name:'Written response 2',exact:true}).fill('Divide each term and both sides by six.');
   await mixed.getByRole('button',{name:'Review mixed submission',exact:true}).click();
   await mixed.getByRole('button',{name:'Submit mixed practice',exact:true}).click();
-  assert.match(await mixedResult.getByRole('status').innerText(),/0 correct · 0 to review · 0 unanswered · 1 written responses/);
+  assert.match(await mixedResult.getByRole('status').innerText(),/0 correct · 0 to review · 0 unanswered · 2 written responses/);
   assert.match(await mixed.innerText(),/No automated written score is assigned/);
   assert.match(await mixedResult.innerText(),/Helpful prerequisites/);
   assert.equal(await mixed.getByRole('button',{name:'Retry missed mixed questions',exact:true}).isEnabled(),false);
@@ -184,6 +185,13 @@ try{
   await outlier.getByRole('slider',{name:'Final data value',exact:true}).fill('36');
   await outlier.getByText('Mean: 10.0 · Median: 4',{exact:true}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mixed STEM mobile overflow');
+  const shadow=page.getByRole('region',{name:'Point-source shadow model',exact:true});
+  await shadow.getByRole('slider',{name:'Shadow object distance',exact:true}).fill('10');
+  await shadow.getByRole('img',{name:'Ideal shadow height 8.00 centimetres',exact:true}).waitFor();
+  const motionGraph=page.getByRole('region',{name:'Distance time graph model',exact:true});
+  await motionGraph.getByRole('slider',{name:'Journey pause duration',exact:true}).fill('20');
+  await motionGraph.getByText('Total: 60 m in 40 s · Average speed: 1.50 m/s.',{exact:true}).waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'New Grade 7 lab overflow');
   await page.screenshot({path:'release-evidence/browser/academy-school-stem-grade7-mobile.png',fullPage:true});
   await page.setViewportSize({width:1440,height:900});
   await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('10');
@@ -197,9 +205,17 @@ try{
   const line=page.getByRole('region',{name:'Signed number line model',exact:true});
   await line.getByRole('button',{name:'Swap positions',exact:true}).click();
   await line.getByText('Signed change: -7 · Distance: 7 units.',{exact:true}).waitFor();
-  assert.match(await page.getByRole('region',{name:'Expanded STEM assessment engine',exact:true}).innerText(),/22 expanded chapter banks · 166 eligible bank items/);
+  assert.match(await page.getByRole('region',{name:'Expanded STEM assessment engine',exact:true}).innerText(),/22 expanded chapter banks · 232 eligible bank items/);
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'School STEM mobile overflow');
+  const product=page.getByRole('region',{name:'Fraction product area model',exact:true});
+  await product.getByRole('slider',{name:'Product columns',exact:true}).fill('3');
+  await product.getByRole('slider',{name:'Product rows',exact:true}).fill('2');
+  await product.getByRole('img',{name:'6 of 12 cells overlap',exact:true}).waitFor();
+  const ruler=page.getByRole('region',{name:'Ruler offset model',exact:true});
+  await ruler.getByRole('slider',{name:'Ruler start mark',exact:true}).fill('8');
+  await ruler.getByRole('img',{name:'Object from 8 to 15 centimetres',exact:true}).waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'New Grade 6 lab overflow');
   await page.screenshot({path:'release-evidence/browser/academy-school-stem-mobile.png',fullPage:true});
   await page.setViewportSize({width:1440,height:900});
  }
