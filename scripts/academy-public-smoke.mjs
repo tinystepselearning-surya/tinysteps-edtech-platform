@@ -29,6 +29,8 @@ try{
  // Navigate away during a live attempt; the practice component must not be remounted.
  await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'JEE Main',exact:true}).click();
  await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();
+ await page.getByRole('heading',{name:'How to prepare with Tiny Steps Academy',exact:true}).waitFor();
+ assert.match(await page.locator('main').innerText(),/Practise without hints/);
  await page.goBack();await practice.getByRole('button',{name:'Submit sample practice'}).waitFor();
  await practice.getByRole('button',{name:'Submit sample practice'}).click();assert.match(await practice.getByRole('region',{name:'Practice result'}).innerText(),/Score: 0 \/ 20/);
  await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'My learning'}).click();await page.getByRole('heading',{name:'My learning and revision',level:1}).waitFor();
