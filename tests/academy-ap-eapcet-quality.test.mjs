@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {inventory} from '../apps/ap-eapcet-review/src/data.mjs';
-import {buildApQualityRegister,apQualityBatch,apQualityChapterBatch,apQualityProgress,qualityGapCandidates,assistantReviewSamples,questionFingerprint} from '../packages/academy/assessment/ap-eapcet-quality.mjs';
+import {buildApQualityRegister,apQualityBatch,apQualityChapterBatch,apQualityProgress,apQualityReviewCohorts,qualityGapCandidates,assistantReviewSamples,questionFingerprint} from '../packages/academy/assessment/ap-eapcet-quality.mjs';
 import {apPublicationPlan} from '../packages/academy/site/ap-eapcet-search.mjs';
 const reg=buildApQualityRegister();
 const q=id=>inventory.config.questions.find(q=>q.id===id);
-test('quality queue accounts for all 495 baseline items and forty new clause drafts, without approving any',()=>{
- assert.deepEqual(reg.summary,{baseline:495,newDrafts:40,total:535,structuralPass:535,assistantRederived:153,newAuthorChecked:40,existingAwaitingAnswerReview:342,withAllOptionRationales:193,exactHistoricalAnchors:180,remediated:7,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
+test('quality queue accounts for all 495 baseline items and fifty new clause drafts, without approving any',()=>{
+ assert.deepEqual(reg.summary,{baseline:495,newDrafts:50,total:545,structuralPass:545,assistantRederived:256,newAuthorChecked:50,existingAwaitingAnswerReview:239,withAllOptionRationales:306,exactHistoricalAnchors:293,remediated:10,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
  assert.equal(reg.byChapter.length,123);
  assert.equal(reg.byChapter.flatMap(u=>u.clusters).length,329);
  assert.ok(reg.rows.every(r=>r.faculty==='pending'&&!r.eligible));
@@ -29,7 +29,7 @@ test('recompute selected numerical keys independently from the displayed worked 
 test('every newly authored gap candidate has distinct choices, precise page anchors and option rationales',()=>{
  assert.equal(new Set(qualityGapCandidates.map(q=>q.subject)).size,5);
  assert.ok(qualityGapCandidates.every(q=>q.distractorRationales.length===4&&q.solution===q.distractorRationales[q.answer]));
- assert.equal(reg.rows.filter(r=>r.revision==='new-clause-draft'&&r.historicalClause).length,40);
+ assert.equal(reg.rows.filter(r=>r.revision==='new-clause-draft'&&r.historicalClause).length,50);
  assert.equal(reg.rows.find(r=>r.id==='ap26-bank-bot-021').historicalClause.clause,'carbon fixation as ecological service');
 });
 test('changed question content invalidates saved assistant evidence and changes fingerprint',()=>{
@@ -65,9 +65,9 @@ test('batch 02 spans all five subjects, preserves current question scope, and va
 test('chapter-level progress and pending-only packets reconcile to the entire QA register',()=>{
  const p=apQualityProgress(reg);
  assert.equal(p.chapters.length,123);
- assert.equal(p.subjects.reduce((n,r)=>n+r.assistantRederived,0),153);
- assert.equal(p.subjects.reduce((n,r)=>n+r.existingAwaitingAnswerReview,0),342);
- assert.equal(p.chapters.reduce((n,r)=>n+r.total,0),535);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.assistantRederived,0),256);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.existingAwaitingAnswerReview,0),239);
+ assert.equal(p.chapters.reduce((n,r)=>n+r.total,0),545);
  assert.ok(p.chapters.every(r=>!r.releaseEligible&&!r.exhaustiveClauseReview));
  const id='ap26-mathematics-functions';
  const all=apQualityChapterBatch(reg,{unitId:id}),pending=apQualityChapterBatch(reg,{unitId:id,pendingOnly:true});
@@ -85,12 +85,12 @@ test('new clause candidate arithmetic and option keys are consistent',()=>{
  assert.equal(parseFloat(a[5].options[a[5].answer]),2/5*150);
 });
 
-test('30 targeted historical clauses preserve question linkage and explicit gaps',()=>{
- assert.equal(reg.clauses.length,30);
- assert.equal(new Set(reg.clauses.map(c=>c.unitId)).size,10);
- assert.equal(reg.clauses.filter(c=>c.questionIds.length).length,30);
+test('40 targeted historical clauses preserve question linkage and explicit gaps',()=>{
+ assert.equal(reg.clauses.length,40);
+ assert.equal(new Set(reg.clauses.map(c=>c.unitId)).size,19);
+ assert.equal(reg.clauses.filter(c=>c.questionIds.length).length,40);
  assert.ok(reg.clauses.every(c=>c.faculty==='pending'&&!c.publicationEligible));
- assert.deepEqual(apQualityProgress(reg).clauseTargets,{total:30,linkedDrafts:30,targetedGaps:0,exhaustiveClauseReview:false});
+ assert.deepEqual(apQualityProgress(reg).clauseTargets,{total:40,linkedDrafts:40,targetedGaps:0,exhaustiveClauseReview:false});
  for(const c of reg.clauses.filter(c=>c.questionIds.length)){
   const draft=qualityGapCandidates.find(q=>q.id===c.questionIds[0]);
   assert.equal(draft.chapterId,c.unitId);
@@ -99,15 +99,15 @@ test('30 targeted historical clauses preserve question linkage and explicit gaps
 });
 
 test('batch 03 adds 68 distinct reviewed existing questions across five subjects',()=>{
- const reviewed=assistantReviewSamples.slice(85);
+ const reviewed=assistantReviewSamples.slice(85,153);
  assert.equal(reviewed.length,68);
- assert.equal(new Set(assistantReviewSamples.map(r=>r.id)).size,153);
+ assert.equal(new Set(assistantReviewSamples.map(r=>r.id)).size,256);
  assert.deepEqual(Object.fromEntries(['mathematics','physics','chemistry','botany','zoology'].map(s=>[s,reviewed.filter(r=>r.expectedSubject===s).length])),{mathematics:20,physics:12,chemistry:12,botany:12,zoology:12});
  assert.ok(reviewed.every(r=>r.historicalClause&&r.optionRationales.length===4));
- assert.equal(reg.rows.filter(r=>r.revision==='remediated-existing').length,7);
+ assert.equal(reg.rows.filter(r=>r.revision==='remediated-existing').length,10);
 });
 test('all 20 third-batch candidates have one exact target and selected independently recomputed answers',()=>{
- const a=qualityGapCandidates.slice(20);
+ const a=qualityGapCandidates.slice(20,40);
  assert.equal(a.length,20);
  assert.equal(new Set(a.map(q=>q.clauseTargetId)).size,20);
  for(const q of a){
@@ -129,5 +129,34 @@ test('exact clause target mutation fails closed without changing prior question 
  additional[20].clauseTargetId=additional[21].clauseTargetId;
  assert.throws(()=>buildApQualityRegister({additional}),/Mismatched exact clause target/);
  assert.ok(reg.clauses.every(c=>c.questionIds.length===1&&!c.publicationEligible));
+ assert.equal(apPublicationPlan().approvedCount,0);
+});
+
+test('batch 04 completes the original 240 subject-bank reviews, not the full 495 bank',()=>{
+ const a=assistantReviewSamples.slice(153);
+ assert.equal(a.length,103);
+ assert.deepEqual(Object.fromEntries(['mathematics','physics','chemistry','botany','zoology'].map(s=>[s,a.filter(r=>r.expectedSubject===s).length])),{mathematics:41,physics:15,chemistry:16,botany:15,zoology:16});
+ const c=apQualityReviewCohorts(reg);
+ assert.equal(c.subjectBank.existing,240);
+ assert.equal(c.subjectBank.assistantRederived,240);
+ assert.equal(c.subjectBank.existingAwaitingAnswerReview,0);
+ assert.equal(c.otherExisting.existing,255);
+ assert.equal(c.otherExisting.assistantRederived,16);
+ assert.equal(c.otherExisting.existingAwaitingAnswerReview,239);
+ assert.equal(c.additionalDrafts.newAuthorChecked,50);
+ assert.equal(c.deployAuthorized,false);
+});
+test('revised circle, hyperbola and zoology items target distinct or aligned academic content',()=>{
+ assert.equal(q('ap26-bank-math-052').options[q('ap26-bank-math-052').answer],'60°');
+ assert.equal(q('ap26-bank-math-058').options[q('ap26-bank-math-058').answer],'x=3');
+ assert.equal(q('ap26-bank-zoo-040').options[q('ap26-bank-zoo-040').answer],'EEG');
+ for(const id of ['ap26-bank-math-052','ap26-bank-math-058','ap26-bank-zoo-040'])assert.equal(reg.rows.find(r=>r.id===id).revision,'remediated-existing');
+});
+test('ten new historical clause drafts have exact linkage and no release authorization',()=>{
+ const a=qualityGapCandidates.slice(40);
+ assert.equal(a.length,10);
+ assert.deepEqual(a.map(q=>q.options[q.answer]),['(2,3)','a=b','2.4 V','0.75 m','LiCl','It increases because exp(−Eₐ/RT) increases','One intermediate-density band','Transduction','Directional','MRI']);
+ assert.equal(parseFloat(a[3].options[a[3].answer]),3e8/1e8/4);
+ for(const q of a)assert.deepEqual(reg.clauses.find(c=>c.id===q.clauseTargetId).questionIds,[q.id]);
  assert.equal(apPublicationPlan().approvedCount,0);
 });
