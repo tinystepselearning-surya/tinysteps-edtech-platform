@@ -60,10 +60,12 @@ test('P08D recommendation snapshots, physical visit outcomes and held applicatio
   const newer=await svc.recordReviewRecommendation(token,p.op(6,{...p.selection,intakeRevision:2}));assert.equal(newer.revision,7);
   const page=await list(physical,p.ac,'recommendations',1);assert.ok(page.nextCursor);assert.equal((await list(physical,p.ac,'recommendations',1,page.nextCursor)).records.length,1);
   const vcmd=p.op(7,{recommendationId:newer.recommendationId,dueAt}),visit=await svc.requestReviewVisit(token,vcmd);assert.deepEqual(await svc.requestReviewVisit(token,vcmd),visit);
+  assert.equal((await svc.crmBoardPage(token,{...physical,limit:10,after:null})).records.find(x=>x.admissionCaseId===p.ac.admissionCaseId).openVisitPending,true);
   await assert.rejects(()=>svc.transitionReviewCase(token,p.op(8,{destination:'closed-review',reason:'sample-withdrawn'})),/unavailable/);
   await assert.rejects(()=>svc.recordReviewRecommendation(token,p.op(8,{...p.selection,intakeRevision:2})),/unavailable/);
   await assert.rejects(()=>svc.markReviewApplicationReadiness(token,p.op(8,{recommendationId:newer.recommendationId,visitDisposition:'sample-visit-not-required',checklist})),/unavailable/);
   const noShow=await svc.resolveReviewVisit(token,p.op(8,{visitId:visit.visitId,expectedVisitRevision:1,outcome:'sample-no-show'}));assert.equal(noShow.visitState,'resolved-review');
+  assert.equal((await svc.crmBoardPage(token,{...physical,limit:10,after:null})).records.find(x=>x.admissionCaseId===p.ac.admissionCaseId).openVisitPending,false);
   await assert.rejects(()=>svc.markReviewApplicationReadiness(token,p.op(9,{recommendationId:newer.recommendationId,visitDisposition:'sample-visit-completed',checklist})),/unavailable/);
   const second=await svc.requestReviewVisit(token,p.op(9,{recommendationId:newer.recommendationId,dueAt}));
   await svc.resolveReviewVisit(token,p.op(10,{visitId:second.visitId,expectedVisitRevision:1,outcome:'sample-completed'}));
