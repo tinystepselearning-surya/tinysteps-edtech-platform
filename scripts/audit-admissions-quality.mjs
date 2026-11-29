@@ -101,9 +101,18 @@ try{
    writeFileSync(new URL('lighthouse-'+id+'.json',output),JSON.stringify(lhr));
    const number=id=>lhr.audits[id]?.numericValue??null;
    const row={path,device,scores:Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,v.score])),lcpMs:number('largest-contentful-paint'),fcpMs:number('first-contentful-paint'),cls:number('cumulative-layout-shift'),tbtMs:number('total-blocking-time'),speedIndexMs:number('speed-index'),totalBytes:number('total-byte-weight'),report:'lighthouse-'+id+'.json'};
+   // Lighthouse findings are separate from axe findings and must not disappear
+   // behind a green summary. Preserve measured thresholds and detailed audits.
+   row.followup=[];
+   if(row.lcpMs>2500)row.followup.push({id:'LAB_LCP_ABOVE_REFERENCE',value:row.lcpMs});
+   if(row.cls>0.1)row.followup.push({id:'LAB_CLS_ABOVE_REFERENCE',value:row.cls});
+   for(const id of ['errors-in-console','label-content-name-mismatch','unsized-images']){
+    const a=lhr.audits[id];if(a?.score!==null&&a?.score<1)row.followup.push({id,score:a.score,items:a.details?.items??[]});
+   }
    result.lighthouse.push(row);write();
   }finally{await chrome.kill();chrome=null;}
  }
 }finally{if(chrome)await chrome.kill();await new Promise(ok=>server.close(ok));write();}
 function* representativePaths(){for(const path of ['/','/sri-rama/','/sri-rama/campuses/','/sri-rama/campuses/kukatpally/','/sri-rama/programmes/jee/','/sri-rama/achievements/','/sri-rama/apply/','/sri-rama/fees/'])yield [path,'mobile'];}
+console.log('W07.9B.2 Lighthouse follow-up: '+result.lighthouse.reduce((n,r)=>n+r.followup.length,0)+' observations across '+result.lighthouse.length+' runs; lab thresholds not field acceptance.');
 console.log('W07.9B quality audit: '+result.rows.length+' route/viewport observations, '+result.lighthouse.length+' Lighthouse runs, '+result.findings.length+' recorded findings (repeated by viewport). No production acceptance.');

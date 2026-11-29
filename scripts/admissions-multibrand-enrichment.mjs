@@ -143,6 +143,31 @@ export function enrichMultibrand(out){
   html=html.replace('<main id="content">','<main id="content" tabindex="-1">');
   writeFileSync(f,html);
  }
+ // Use explicit brand icons, and start font fetches early. Optional font display
+ // prevents late font substitution on cold slow connections.
+ for(const page of [...pages,{path:fees}]){
+  const f=new URL(page.path.slice(1)+'index.html',out);
+  let html=readFileSync(f,'utf8');
+  const icon=page.path==='/'?'<link rel="icon" type="image/svg+xml" href="/assets/tiny-steps-icon.svg">':'<link rel="icon" type="image/jpeg" href="/assets/sri-raama-logo.jpg"><link rel="preload" href="/assets/manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="/assets/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>';
+  html=html.replace('</head>',()=>icon+'</head>');
+  if(page.path!=='/'){
+   html=html.replace(/<img class="institution-logo" src="\/assets\/sri-raama-logo.jpg"/g,'<img class="institution-logo" width="145" height="44" src="/assets/sri-raama-logo.jpg"');
+   // WebP dimensions are read from the actual image header rather than assumed.
+   html=html.replace(/<img src="\/assets\/(founder-vijay-vardhan|academic-director-hari-prasad)\.webp"([^>]*?)>/g,(full,name,rest)=>{
+    const b=readFileSync(new URL('assets/'+name+'.webp',out));let w,h;
+    for(let off=12;off+8<=b.length;){
+     const kind=b.toString('ascii',off,off+4),size=b.readUInt32LE(off+4),i=off+8;
+     if(kind==='VP8X'&&size>=10){w=1+b.readUIntLE(i+4,3);h=1+b.readUIntLE(i+7,3);break;}
+     if(kind==='VP8 '&&size>=10){w=b.readUInt16LE(i+6)&0x3fff;h=b.readUInt16LE(i+8)&0x3fff;break;}
+     if(kind==='VP8L'&&size>=5){const v=b.readUInt32LE(i+1);w=1+(v&0x3fff);h=1+((v>>>14)&0x3fff);break;}
+     off=i+size+(size%2);
+    }
+    assert.ok(w>0&&h>0,'Invalid portrait dimensions '+name);
+    return '<img src="/assets/'+name+'.webp" width="'+w+'" height="'+h+'"'+rest+'>';
+   });
+  }
+  writeFileSync(f,html);
+ }
  const seo=optimiseSearch(out);
  const all=[...pages.map(x=>x.path),fees],known=new Set(all),titles=new Set(),descs=new Set(),routes=[];
  for(const path of all){

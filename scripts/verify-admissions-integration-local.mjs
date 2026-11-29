@@ -30,7 +30,7 @@ const ownerFiles=['index.html','portal.js','portal.css'].map(name=>{
  writeFileSync(new URL('surya/'+name,out),bytes);return {path:'surya/'+name,sha256:digest(bytes)};
 });
 for(const f of manifest.entries)assert.equal(digest(readFileSync(new URL(f.path,out))),f.sha256,'Public review changed: '+f.path);
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.jpeg':'image/jpeg','.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'};
 const fileMap=new Map([...manifest.entries,...ownerFiles].map(f=>['/'+f.path,f]));
 for(const p of manifest.routes)fileMap.set(p,fileMap.get(p+'index.html'));
 fileMap.set('/surya/',fileMap.get('/surya/index.html'));

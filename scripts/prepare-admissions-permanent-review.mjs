@@ -23,7 +23,7 @@ function walk(dir,prefix=''){
   assert.ok(x.isFile(),'Not a regular file: '+path);return [path];
  });
 }
-const allowed=path=>routeFiles.has(path)||['robots.txt','404.html','assets/sri-raama-logo.jpg','assets/founder-vijay-vardhan.webp','assets/academic-director-hari-prasad.webp','assets/founder-vijay-vardhan.jpeg','assets/space-grotesk.ttf','assets/manrope.ttf','assets/space-grotesk-OFL.txt','assets/manrope-OFL.txt'].includes(path)||/^assets\/index-[A-Za-z0-9_-]+\.(css|js)$/.test(path)||/^assets\/site\.css$/.test(path)||/^images\/homepage\/(?:academy|admissions|english|hero-master|hero-mobile)\.webp$/.test(path);
+const allowed=path=>routeFiles.has(path)||['robots.txt','404.html','assets/tiny-steps-icon.svg','assets/sri-raama-logo.jpg','assets/founder-vijay-vardhan.webp','assets/academic-director-hari-prasad.webp','assets/founder-vijay-vardhan.jpeg','assets/space-grotesk.ttf','assets/manrope.ttf','assets/space-grotesk-OFL.txt','assets/manrope-OFL.txt'].includes(path)||/^assets\/index-[A-Za-z0-9_-]+\.(css|js)$/.test(path)||/^assets\/site\.css$/.test(path)||/^images\/homepage\/(?:academy|admissions|english|hero-master|hero-mobile)\.webp$/.test(path);
 const files=walk(source);assert.ok(files.every(allowed),'Unexpected files: '+files.filter(x=>!allowed(x)).join(', '));assert.equal(files.filter(x=>routeFiles.has(x)).length,29);
 assert.ok(!existsSync(new URL('sitemap.xml',source)));
 rmSync(dest,{recursive:true,force:true});mkdirSync(dest,{recursive:true});cpSync(source,dest,{recursive:true});

@@ -201,3 +201,6 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 /* W07.9B: keyboard access to overflow tables and skip target. */
 .table-scroll:focus-visible,main#content:focus-visible{outline:3px solid #245b91;outline-offset:3px}.hero a:focus-visible,.hero summary:focus-visible,footer a:focus-visible{outline-color:#f4d69a}.section-links a:focus-visible{outline-offset:1px}main#content{scroll-margin-top:90px}
 @media(max-width:360px){.sr-hero .w77-title-sub{font-size:clamp(.95rem,5vw,1.12rem)}.sr-hero .w77-title-main{font-size:clamp(2.35rem,10.5vw,2.7rem)}.sr-enquiry-contact{padding:12px}.sr-enquiry-actions a{flex-basis:100%}}
+
+/* W07.9B.2 — compact campus hero on mobile, preserving all sourced information. */
+@media(max-width:760px){.sr-inner-campus .hero{padding-block:22px 26px}.sr-inner-campus .hero-grid{gap:14px}.sr-inner-campus .hero h1{margin-bottom:10px}.sr-inner-campus .hero-copy>p:not(.eyebrow){line-height:1.5;margin-bottom:8px}.sr-inner-campus .hero-actions{margin-top:12px;gap:7px}.sr-campus-panel{padding:14px}.sr-campus-panel .sr-profile-art{height:64px}.sr-campus-panel .sr-schematic-label{margin-bottom:4px}.sr-campus-panel .sr-profile-facts{gap:6px;margin:7px 0 10px}.sr-campus-panel .sr-profile-fact{padding:7px 10px}.sr-campus-panel .sr-profile-actions a{min-height:44px}.sr-inner-directory .sr-inner-art{height:65px}}
