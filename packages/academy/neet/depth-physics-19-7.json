@@ -326,7 +326,7 @@
       "subject": "physics",
       "unitId": "neet26-physics-06",
       "conceptId": "physics-gravity-potential",
-      "stem": "At the surface of a spherical planet, escape speed is v. What is escape speed at twice the planet's radius, ignoring atmosphere?",
+      "stem": "At the surface of a spherical planet of radius R, escape speed is v. What is the escape speed at a distance 2R from its centre, ignoring atmosphere?",
       "choices": [
         {
           "text": "v/2",
