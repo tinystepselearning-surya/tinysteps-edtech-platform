@@ -1,0 +1,31 @@
+name: Academy combined integration rehearsal (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'docs/architecture/evidence/EDX_24_1_INTEGRATION_INPUTS.json'
+      - 'scripts/academy-combined-rehearsal.mjs'
+      - 'packages/academy/site/programme-registry.ts'
+      - '.github/workflows/academy-combined-rehearsal.yml'
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Assemble and verify disposable combined source tree
+        run: node scripts/academy-combined-rehearsal.mjs
+      - name: Capture combined integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-combined-rehearsal
+          path: release-evidence/academy-combined-rehearsal.json
+          if-no-files-found: error
