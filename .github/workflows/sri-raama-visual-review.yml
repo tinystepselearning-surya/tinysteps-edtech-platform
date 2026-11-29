@@ -1,0 +1,30 @@
+name: Sri Raama local gallery review (no publication)
+on:
+  pull_request:
+    paths:
+      - 'scripts/review-sri-raama-visual-gallery.mjs'
+      - 'scripts/verify-sri-raama-visual-gallery-review.mjs'
+      - 'tests/sri-raama-visual-gallery-review.test.mjs'
+      - '.github/workflows/sri-raama-visual-review.yml'
+permissions:
+  contents: read
+jobs:
+  local-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: git cat-file -e 19ba965c113ac63c56d37938fabb5e2b02e978d2^{commit}
+      - run: node --test tests/sri-raama-visual-gallery-review.test.mjs
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: node scripts/build-admissions-multibrand.mjs
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - run: node_modules/.bin/playwright install --with-deps chromium
+      - run: node scripts/verify-sri-raama-visual-gallery-review.mjs
