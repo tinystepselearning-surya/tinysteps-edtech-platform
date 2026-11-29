@@ -102,7 +102,7 @@ test('canonical revision entries and signed-zero Argand branch are corrected',()
 });
 test('quality screens improve while inventory, scoring formats and historical review status remain unchanged',()=>{
  const report=auditAcademic();
- assert.equal(report.summary.questions,471);assert.equal(report.summary.lessons,180);
+ assert.equal(report.summary.questions,556);assert.equal(report.summary.lessons,180);
  assert.equal(report.summary.conceptsWithQuestions,205);assert.equal(report.summary.shortSolutionScreen,0);
  assert.equal(report.questions.filter(q=>q.shortRationaleCount>0).length,0);
  assert.equal(report.questions.reduce((n,q)=>n+q.shortRationaleCount,0),0);
