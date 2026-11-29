@@ -2,16 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {grades,subjects,pathways,lessons,lessonsFor,curriculumSources,fractionStrip} from '../packages/academy/content/school-stem.ts';
 import {chapterMappings,chapterSources,simpleCircuit,chapterChecks} from '../packages/academy/content/school-stem-expansion.ts';
+import {books,chapters,links,prerequisites,chapterInventory,angleTurn} from '../packages/academy/content/school-stem-curriculum.ts';
 import {isPublicRoute} from '../packages/academy/site/public-routes.ts';
 test('all five grades have six isolated proposed pathways',()=>{
  assert.equal(pathways.length,30);assert.equal(new Set(pathways.map(p=>p.id)).size,30);
  for(const g of grades)assert.deepEqual(pathways.filter(p=>p.grade===g).map(p=>p.subject),[...subjects]);
  for(const p of pathways){assert.ok(curriculumSources.some(s=>s.id===p.sourceId));assert.equal(p.mappingStatus,'proposed');}
 });
-test('sixteen Grade 6–7 lessons have unique practice identifiers and progressive levels',()=>{
- assert.equal(lessonsFor(6).length,10);assert.equal(lessonsFor(7).length,6);for(const g of [8,9,10])assert.equal(lessonsFor(g).length,0);
- assert.equal(new Set(lessons.map(l=>l.id)).size,16);const questions=lessons.flatMap(l=>l.questions);
- assert.equal(questions.length,48);assert.equal(new Set(questions.map(q=>q.id)).size,48);
+test('twenty-two Grade 6–7 lessons have unique practice identifiers and progressive levels',()=>{
+ assert.equal(lessonsFor(6).length,13);assert.equal(lessonsFor(7).length,9);for(const g of [8,9,10])assert.equal(lessonsFor(g).length,0);
+ assert.equal(new Set(lessons.map(l=>l.id)).size,22);const questions=lessons.flatMap(l=>l.questions);
+ assert.equal(questions.length,66);assert.equal(new Set(questions.map(q=>q.id)).size,66);
  for(const l of lessons){assert.ok(pathways.some(p=>p.id===l.pathwayId));assert.ok(l.explanation&&l.example&&l.investigate&&l.misconception);assert.deepEqual(l.questions.map(q=>q.level),['understand','apply','reason']);}
  for(const q of questions){assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.explanation);}
 });
@@ -34,4 +35,28 @@ test('concept checkpoints have original non-overlapping practice items and mappe
  assert.equal(chapterChecks.length,2);const lessonIds=new Set(lessons.flatMap(l=>l.questions.map(q=>q.id)));
  const ids=chapterChecks.flatMap(c=>c.questions.map(q=>q.id));assert.equal(ids.length,8);assert.equal(new Set(ids).size,8);
  for(const c of chapterChecks){assert.ok(lessonsFor(c.grade).some(l=>l.id===c.lessonId));assert.ok(chapterMappings.some(m=>m.lessonId===c.lessonId));for(const q of c.questions){assert.ok(!lessonIds.has(q.id));assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert.ok(q.correct>=0&&q.correct<4&&q.explanation);}}
+});
+test('all 49 chapter slots have unique book identities and explicit source confidence',()=>{
+ assert.deepEqual(books.map(b=>b.topics.length),[10,12,8,7,12]);assert.equal(chapters.length,49);assert.equal(new Set(chapters.map(c=>c.id)).size,49);
+ assert.equal(chapterInventory(6).length,22);assert.equal(chapterInventory(7).length,27);
+ for(const c of chapters){assert.ok(books.some(b=>b.id===c.bookId&&b.grade===c.grade));assert.ok(['official-topic-checked','catalogue-provisional'].includes(c.sourceStatus));}
+ assert.equal(chapters.filter(c=>c.sourceStatus==='official-topic-checked').length,35);
+ assert.equal(chapters.filter(c=>c.bookId==='g7-math-2'&&c.sourceStatus==='catalogue-provisional').length,7);
+ for(const l of links){const c=chapters.find(c=>c.id===l.chapterId);assert.ok(c);assert.ok(lessonsFor(c.grade).some(x=>x.id===l.lessonId));}
+ assert.equal(new Set(links.map(l=>l.lessonId)).size,lessons.length);
+ assert.equal(chapterInventory(7).find(c=>c.id==='g7-math-1-3').lessonIds.length,0);
+ assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').extensionIds,['stem-decimals']);
+ assert.equal(chapterInventory(6).filter(c=>c.lessonIds.length).length,12);
+ assert.equal(chapterInventory(7).filter(c=>c.lessonIds.length).length,8);
+});
+test('prerequisite graph contains valid nodes and no cycles',()=>{
+ const ids=new Set(lessons.map(l=>l.id));const graph=new Map(prerequisites.map(p=>[p.lessonId,p.requires]));
+ assert.equal(graph.size,prerequisites.length);
+ function visit(id,stack=new Set()){assert.ok(ids.has(id));assert.ok(!stack.has(id),'Prerequisite cycle');const next=new Set([...stack,id]);for(const dep of graph.get(id)||[])visit(dep,next);}
+ for(const p of prerequisites){assert.ok(p.requires.length);visit(p.lessonId);}
+});
+test('angle model classifies boundary cases and rejects invalid values',()=>{
+ for(const [n,kind] of [[0,'zero'],[45,'acute'],[90,'right'],[135,'obtuse'],[180,'straight']])assert.equal(angleTurn(n).kind,kind);
+ assert.ok(Math.abs(angleTurn(90).x-150)<1e-9);assert.ok(Math.abs(angleTurn(90).y-30)<1e-9);
+ for(const n of [-1,181,45.5,NaN,Infinity])assert.throws(()=>angleTurn(n));
 });
