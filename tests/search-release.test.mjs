@@ -1,12 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,rmSync,symlinkSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {planPostDeploy} from '../scripts/search-postdeploy.mjs';
 import {provision,writeIndexNowKey} from '../scripts/indexnow-key.mjs';
-import {origins,sitemapUrls,checkHtml,checkRobots,validateArtifact,delta,checkPublicContent,summarizeContent,checkHeldHtml,publicationPolicy} from '../scripts/search-release.mjs';
+import {origins,sitemapUrls,checkHtml,checkRobots,validateArtifact,delta,checkPublicContent,summarizeContent,checkHeldHtml,publicationPolicy,verifyManifestFiles} from '../scripts/search-release.mjs';
 const origin=origins.academy,home=origin+'/',other=origin+'/jee-main/';
 const xml=urls=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>\n';
 const html=url=>'<html><head><title>Public topic</title><meta name="description" content="Useful explanation"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"></head><body><h1>Public topic</h1><p>Useful explanation</p></body></html>';
@@ -100,4 +100,39 @@ test('R12 structural content checks and human-review report',()=>{
  assert.equal(summary.missingStructuredData.length,2);
  assert.throws(()=>checkHeldHtml(html(home),'held/index.html'));
  checkHeldHtml(html(home).replace('index,follow','noindex,follow'),'held/index.html');
+});
+
+test('R13 exact manifest coverage rejects extras, missing files, wrong hashes and symlinks',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'search-manifest-'));
+ try{
+  const path='asset.txt',bytes='asset',sha256=createHash('sha256').update(bytes).digest('hex');
+  writeFileSync(join(dir,path),bytes);
+  const entries=[{path,sha256}];
+  assert.equal(verifyManifestFiles(dir,entries).size,1);
+  assert.throws(()=>verifyManifestFiles(dir,[{path:'../asset.txt',sha256}]));
+  assert.throws(()=>verifyManifestFiles(dir,[{path,sha256:'0'.repeat(64)}]));
+  assert.throws(()=>verifyManifestFiles(dir,[...entries,{path:'missing.txt',sha256}]));
+  writeFileSync(join(dir,'extra.txt'),'extra');
+  assert.throws(()=>verifyManifestFiles(dir,entries));
+  rmSync(join(dir,'extra.txt'));
+  symlinkSync(join(dir,path),join(dir,'link.txt'));
+  assert.throws(()=>verifyManifestFiles(dir,[...entries,{path:'link.txt',sha256}]));
+ }finally{rmSync(dir,{recursive:true,force:true});}
+});
+test('R13 key-bearing artifact validates real file bytes and declared manifest binding',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'search-key-artifact-'));
+ try{
+  const files={'index.html':html(home),'sitemap.xml':xml([home]),'robots.txt':robots};
+  for(const [p,b] of Object.entries(files))writeFileSync(join(dir,p),b);
+  const key='a'.repeat(64);
+  const indexNowKeyFile=writeIndexNowKey('academy',dir,{EDX_INDEXNOW_KEY_SITE:'academy',EDX_INDEXNOW_KEY:key});
+  const entries=Object.entries(files).map(([path,b])=>({path,sha256:createHash('sha256').update(b).digest('hex')}));
+  const manifest={indexable:1,sourceHead:'a'.repeat(40),files:[...entries,indexNowKeyFile],indexNowKeyFile};
+  const config={hosting:{site:'tiny-steps-academy-7a886',headers:[]}};
+  const report=validateArtifact('academy',dir,manifest,config);
+  assert.equal(report.manifestFilesVerified,4);assert.equal(report.keyFileVerified,true);
+  assert.throws(()=>validateArtifact('academy',dir,{...manifest,indexNowKeyFile:{...indexNowKeyFile,sha256:'0'.repeat(64)}},config));
+  writeFileSync(join(dir,indexNowKeyFile.path),'invalid');
+  assert.throws(()=>validateArtifact('academy',dir,manifest,config));
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });

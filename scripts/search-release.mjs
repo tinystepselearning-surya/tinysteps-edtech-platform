@@ -1,7 +1,7 @@
 // Validate only final public Hosting artifacts. No deploy or cloud authentication.
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,lstatSync} from 'node:fs';
-import {resolve,sep} from 'node:path';
+import {readFileSync,writeFileSync,lstatSync,readdirSync} from 'node:fs';
+import {resolve,sep,relative,join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 export const origins=Object.freeze({academy:'https://academy.tinystepslearning.com',admissions:'https://admissions.tinystepslearning.com'});
@@ -98,14 +98,35 @@ const safeRead=(dir,p)=>{
  assert.ok(lstatSync(file).isFile()&&!lstatSync(file).isSymbolicLink(),'Not a regular artifact: '+p);
  return readFileSync(file);
 };
+export function verifyManifestFiles(dir,files){
+ const root=resolve(dir);assert.ok(lstatSync(root).isDirectory()&&!lstatSync(root).isSymbolicLink(),'Invalid artifact root');
+ const hashes=new Map();
+ for(const {path,sha256} of files){
+  assert.ok(typeof path==='string'&&path.length>0&&path.split('/').every(p=>p&&p!=='.'&&p!=='..')&&!path.includes('\\'),'Invalid manifest path');
+  assert.match(sha256,/^[a-f0-9]{64}$/);
+  assert.ok(!hashes.has(path),'Duplicate manifest path: '+path);hashes.set(path,sha256);
+ }
+ const seen=new Set();
+ function walk(d){
+  for(const name of readdirSync(d)){
+   const p=join(d,name),stat=lstatSync(p),key=relative(root,p).split(sep).join('/');
+   assert.ok(!stat.isSymbolicLink(),'Symlink in artifact: '+key);
+   if(stat.isDirectory()){walk(p);continue;}
+   assert.ok(stat.isFile()&&hashes.has(key),'Unmanifested artifact file: '+key);
+   assert.equal(digest(readFileSync(p)),hashes.get(key),'Manifest hash mismatch: '+key);
+   seen.add(key);
+  }
+ }
+ walk(root);assert.equal(seen.size,hashes.size,'Manifest file missing from artifact');
+ return hashes;
+}
 export function validateArtifact(site,dir,manifest,config){
- const origin=origins[site];assert.ok(origin,'Unknown site');
+ assert.ok(Object.hasOwn(origins,site),'Unknown site');const origin=origins[site];
  const read=p=>safeRead(dir,p),xml=read('sitemap.xml').toString(),robots=read('robots.txt').toString();
  const urls=sitemapUrls(xml,origin);checkRobots(robots,origin,urls);
  assert.equal(urls.length,manifest.indexable,'Sitemap count differs from manifest');
  assert.match(manifest.sourceHead,/^[a-f0-9]{40}$/);
- const hashes=new Map(manifest.files.map(f=>[f.path,f.sha256]));
- assert.equal(hashes.size,manifest.files.length,'Duplicate manifest paths');
+ const hashes=verifyManifestFiles(dir,manifest.files);
  assert.equal(config.hosting.site,site==='academy'?'tiny-steps-academy-7a886':'tiny-steps-admissions','Wrong Hosting site');
  assert.ok(!(config.hosting.headers??[]).some(r=>['**','/**','/','*.html'].includes(r.source)&&r.headers.some(h=>h.key.toLowerCase()==='x-robots-tag'&&/\b(?:noindex|none)\b/i.test(h.value))),'Global production noindex');
  if(site==='admissions')assert.ok((config.hosting.headers??[]).some(r=>r.source==='/surya/**'&&r.headers.some(h=>h.key.toLowerCase()==='x-robots-tag'&&/\bnoindex\b/i.test(h.value))),'Owner portal noindex missing');
@@ -125,7 +146,7 @@ export function validateArtifact(site,dir,manifest,config){
   assert.equal(hash,hashes.get(p),'Manifest hash mismatch: '+p);
   checkHtml(bytes.toString(),url);contentRows[url]=checkPublicContent(bytes.toString(),url);return [url,hash];
  }));
- return {site,origin,sourceHead:manifest.sourceHead,urls:pages,sitemapHash:digest(xml),robotsHash:digest(robots),policyVersion:publicationPolicy.version,crawlerPolicy:{search:publicationPolicy.searchCrawlers,retrieval:publicationPolicy.userRetrievalAgents,robotsCompatibilityChecked:true,actualBotReachabilityVerified:false},contentQuality:summarizeContent(contentRows)};
+ return {site,origin,sourceHead:manifest.sourceHead,manifestFilesVerified:hashes.size,keyFileVerified:!!manifest.indexNowKeyFile,urls:pages,sitemapHash:digest(xml),robotsHash:digest(robots),policyVersion:publicationPolicy.version,crawlerPolicy:{search:publicationPolicy.searchCrawlers,retrieval:publicationPolicy.userRetrievalAgents,robotsCompatibilityChecked:true,actualBotReachabilityVerified:false},contentQuality:summarizeContent(contentRows)};
 }
 export function delta(current,previous){
  assert.equal(previous.site,current.site,'Previous report site mismatch');assert.equal(previous.origin,current.origin,'Previous report origin mismatch');
@@ -164,6 +185,7 @@ async function cli(){
  assert.ok(baseline,'Provide previous accepted report or --bootstrap explicitly');
  const changes=delta(report,baseline==='--bootstrap'?{site,origin:report.origin,urls:{}}:json(baseline));
  if(flag!=='--submit'){assert.ok(!flag,'Unknown flag');console.log(JSON.stringify({mode:'DRY_RUN',site,...changes},null,2));return;}
+ assert.ok(!process.env.CI&&!process.env.GITHUB_ACTIONS,'IndexNow submission is owner-local only');
  await verifyLive(report,dir);
  const removed=[];
  for(const u of changes.removed){const r=await request(u);if([404,410].includes(r.status))removed.push(u);else console.warn('Removal withheld: '+u+' status '+r.status);}
