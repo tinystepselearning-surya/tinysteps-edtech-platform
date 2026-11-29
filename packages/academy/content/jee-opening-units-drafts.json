@@ -396,7 +396,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A set has six distinct elements. How many subsets contain two specified elements and exclude a third specified element?",
-      "solution": "Three remaining elements are free. Each has two choices, so 2³ = 8.",
+      "solution": "Fix the two required elements as present and the excluded element as absent. The other three elements can each independently be present or absent. The multiplication rule gives 2 × 2 × 2 = 8 subsets.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -417,7 +417,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A = {1,2,3,5}, B = {2,4,5}. Which is A ∖ B?",
-      "solution": "Remove the common elements 2 and 5 from A. The result is {1,3}.",
+      "solution": "A ∖ B consists of elements that belong to A but not B. The common elements are 2 and 5; remove both from A = {1,2,3,5}. The remaining set is {1,3}. Do not include 4, which belongs only to B.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-a",
@@ -461,7 +461,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "In a population of 70, sets A, B and C have sizes 32, 28 and 25. Pairwise intersections AB, AC and BC have sizes 10, 9 and 8 respectively, each including the triple intersection of size 4. How many belong to none?",
-      "solution": "Union = 32+28+25−10−9−8+4 = 62. None = 70−62 = 8.",
+      "solution": "Apply the three-set inclusion–exclusion formula. The sum of individual sizes is 32+28+25=85. Subtract the three pairwise intersections (27), then add the triple intersection (4) once to correct over-subtraction. The union has 62 members, so 70−62=8 belong to none.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -482,7 +482,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "On the integers, define aRb when a−b is divisible by 4. Which statement is true?",
-      "solution": "Zero, negation and sum of multiples of 4 are multiples of 4. Thus the relation is reflexive, symmetric and transitive, so it is an equivalence relation.",
+      "solution": "Reflexivity follows because a−a=0 is divisible by 4. If a−b is divisible by 4, so is its negative b−a, giving symmetry. If a−b and b−c are divisible by 4, their sum a−c is divisible by 4, giving transitivity. All three properties hold, so this is an equivalence relation.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -525,7 +525,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For f(x)=x², with domain all real numbers and codomain the nonnegative real numbers, which classification is correct?",
-      "solution": "Every nonnegative y has a real square root, so f is onto. But f(1)=f(−1), so it is not one-to-one.",
+      "solution": "For any y in the specified codomain, y is nonnegative, so x=√y is a real input with f(x)=y. This proves surjectivity. But f(1)=f(−1)=1 for distinct inputs, so injectivity fails. The function is surjective only.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -568,7 +568,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Let f(x)=3x−2 and g(x)=x²+1. Find g(f(2))−f(g(2)).",
-      "solution": "f(2)=4, g(4)=17. g(2)=5, f(5)=13. Difference = 4.",
+      "solution": "Evaluate each composition from the inside outward. First f(2)=3(2)−2=4, so g(f(2))=4²+1=17. Separately g(2)=5, so f(g(2))=3(5)−2=13. The requested difference is 17−13=4; reversing composition order generally changes the result.",
       "answer": {
         "type": "numeric",
         "value": "4"
@@ -589,7 +589,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Convert 1.35 g cm⁻³ to kg m⁻³. Enter the numerical value.",
-      "solution": "1 g cm⁻³ = 10⁻³ kg / 10⁻⁶ m³ = 1000 kg m⁻³. Therefore 1350.",
+      "solution": "Convert both mass and volume: 1 g = 10⁻³ kg and 1 cm³ = (10⁻² m)³ = 10⁻⁶ m³. Thus 1 g cm⁻³ = 10³ kg m⁻³. Multiply 1.35 by 1000 to obtain 1350 kg m⁻³. Remember to cube the length conversion for volume.",
       "answer": {
         "type": "numeric",
         "value": "1350"
@@ -610,7 +610,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which is the dimension of power?",
-      "solution": "Power = work/time. Work has M L² T⁻², giving M L² T⁻³.",
+      "solution": "Mechanical work is force multiplied by displacement, giving dimensions (M L T⁻²)L = M L² T⁻². Power is work per unit time, so divide by T to obtain M L² T⁻³. The extra inverse time distinguishes power from energy.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -653,7 +653,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Twenty vernier divisions span nineteen main scale divisions, each of length 1 mm. Find the least count in mm.",
-      "solution": "1 VSD = 19/20 mm = 0.95 mm. Least count = 1−0.95 = 0.05 mm.",
+      "solution": "Twenty vernier divisions span 19 mm, so one vernier division is 19/20 = 0.95 mm. For this direct vernier, least count is one main-scale division minus one vernier division: 1.00−0.95=0.05 mm. Do not divide the vernier reading by the number of divisions again.",
       "answer": {
         "type": "numeric",
         "value": "0.05"
@@ -674,7 +674,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A measured length is 3.16 cm and width is 2.4 cm. Which reported product has appropriate significant figures?",
-      "solution": "3.16×2.4=7.584 cm². Two significant figures are required, so 7.6 cm².",
+      "solution": "First multiply without intermediate rounding: 3.16×2.4=7.584 cm². The length has three significant figures and the width has two. For multiplication, use the smaller number of significant figures, giving 7.6 cm² after rounding.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-d",
@@ -717,7 +717,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A reference mass is 80.0 g and measured mass is 78.4 g. Find the magnitude of relative error as a percentage.",
-      "solution": "Difference 1.6 g. Divide by 80.0 g and multiply by 100: 2%.",
+      "solution": "The magnitude of the absolute error is |78.4−80.0|=1.6 g. Divide by the reference value (not the measured value) to obtain 1.6/80.0=0.02. Multiply by 100 to express the relative error as 2%.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -739,7 +739,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A model assumes drag force F = kρAv², where ρ is mass density, A is area, and v is speed. Which statement follows from dimensional analysis?",
-      "solution": "ρAv² has M L⁻³ × L² × L² T⁻² = M L T⁻², the force dimension. Thus k is dimensionless, but its value cannot be obtained by dimensional analysis.",
+      "solution": "Density has dimensions M L⁻³, area L² and squared speed L² T⁻². Their product is M L T⁻², matching force. Therefore k is dimensionless. Dimensional consistency is a necessary check, but does not determine the numerical value of k or prove that the physical model is correct.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -782,7 +782,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Use atomic masses S=32 and O=16. How many grams of oxygen are in 30 g of pure SO₃?",
-      "solution": "Formula molar mass = 32+48=80 g mol⁻¹. Oxygen mass fraction 48/80=0.6. Oxygen mass = 18 g.",
+      "solution": "One mole of SO₃ contains 32 g of sulfur and 3×16=48 g of oxygen, giving molar mass 80 g mol⁻¹. Oxygen makes up 48/80=0.6 of the compound by mass. A 30 g sample therefore contains 30×0.6=18 g oxygen.",
       "answer": {
         "type": "numeric",
         "value": "18"
@@ -803,7 +803,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Samples of a pure compound contain X and Y in mass ratio 2:3. A sample has 14 g X. What mass of Y is present?",
-      "solution": "Y mass = 14×3/2 = 21 g.",
+      "solution": "The law of definite proportions fixes the mass ratio of X to Y at 2:3 in the pure compound. Set 14/mY=2/3. Multiplying 14 g by 3/2 gives 21 g of Y. The total sample mass is 35 g, not the requested Y mass.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -846,7 +846,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A compound has 27 g aluminium and 24 g oxygen. Use Al=27, O=16. What is its empirical formula?",
-      "solution": "Amounts are 1 mol Al and 1.5 mol O. Multiply both ratios by 2 to obtain 2:3, so Al₂O₃.",
+      "solution": "Convert each elemental mass to moles: aluminium = 27/27=1 mol; oxygen = 24/16=1.5 mol. Convert 1:1.5 to the smallest whole-number ratio by multiplying both terms by two, giving 2:3. Therefore the empirical formula is Al₂O₃.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-d",
@@ -889,7 +889,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "The empirical formula is CH and the molar mass of the molecular substance is 78 g mol⁻¹. Use C=12, H=1. Which molecular formula follows?",
-      "solution": "Empirical molar mass 13; 78/13=6; multiply each subscript by six, giving C₆H₆.",
+      "solution": "The empirical formula CH has formula mass 12+1=13. The molecular molar mass is 78 g mol⁻¹, which is six times 13. Multiply both subscripts of CH by six to obtain C₆H₆. Scaling only one subscript would change the elemental ratio.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -933,7 +933,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For the idealized reaction 2Mg + O₂ → 2MgO, start with 7 mol Mg and 2.5 mol O₂. Assuming completion, how many moles of MgO are produced?",
-      "solution": "Compare 7/2=3.5 with 2.5/1=2.5. Oxygen is limiting; extent is 2.5 mol, MgO = 2×2.5 = 5 mol.",
+      "solution": "Compare each available reactant amount divided by its balanced coefficient: Mg gives 7/2=3.5 mol of reaction extent, while O₂ gives 2.5/1=2.5 mol. Oxygen is limiting. Two moles of MgO form per mole of reaction extent, so the product amount is 2×2.5=5 mol.",
       "answer": {
         "type": "numeric",
         "value": "5"
@@ -954,7 +954,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "The theoretical mass of a product is 32 g; the isolated pure product is 28 g. Find the percentage yield.",
-      "solution": "Percent yield = (28/32)×100 = 87.5%.",
+      "solution": "Percentage yield compares the actual isolated mass with the theoretical maximum: (actual/theoretical)×100. Using 28 g and 32 g gives (28/32)×100=87.5%. The calculation assumes the isolated mass is pure product, as stated.",
       "answer": {
         "type": "numeric",
         "value": "87.5"
