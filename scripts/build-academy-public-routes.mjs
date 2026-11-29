@@ -13,7 +13,7 @@ const expected=new Set(['404.html','robots.txt','sitemap.xml']);
 for(const r of publicRoutes){
  const file=reviewRouteFile(r.path),dest=resolve(dist,file),m=publicMetadata(r.id),json=publicStructuredData(r.id);
  expected.add(file);mkdirSync(dirname(dest),{recursive:true});
- const root=m.indexable?'<div id="root" data-prerendered="true">'+render(r.id)+'</div>':marker+'<noscript><h1>'+escape(r.title)+'</h1><p>'+escape(m.description)+'</p><p>Enable JavaScript to use interactive learning tools.</p><a href="/">Academy home</a></noscript>';
+ const root=m.indexable?'<div id="root" data-prerendered="true">'+(await render(r.id))+'</div>':marker+'<noscript><h1>'+escape(r.title)+'</h1><p>'+escape(m.description)+'</p><p>Enable JavaScript to use interactive learning tools.</p><a href="/">Academy home</a></noscript>';
  if(m.indexable){assert.equal((root.match(/<h1(?:\s|>)/g)||[]).length,1,r.path+' heading');assert.doesNotMatch(root,/Development review tools|Master data management|Content studio|Independent faculty approval and current-cycle reconciliation pending|Faculty review and 2027 reconciliation pending/);}
  const schema=json?'<script type="application/ld+json" data-academy-schema="true">'+json+'</script>':'';
  const out=html.replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="'+m.robots+'">').replace(/<title>[^<]*<\/title>/,()=>'<title>'+escape(m.title)+'</title><meta name="description" content="'+escape(m.description)+'"><link rel="canonical" href="'+escape(m.canonical)+'">'+schema).replace(marker,()=>root);
