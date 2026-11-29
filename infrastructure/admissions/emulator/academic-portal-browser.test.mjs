@@ -45,6 +45,9 @@ test('academic workspace: independent review scope, full configuration, fee arit
   await nav('offer','Fees & payment policies');await choose('product');await fill('startDay','2027-01-01');await fill('endDay','2027-05-31');await fill('tuition','90000');await fill('accommodation','30000');await fill('additional','5000');await fill('concession','5000');await p.locator('#reason').selectOption('scholarship');
   await p.locator('.due').fill('2027-06-01');await p.locator('.amount').fill('40000');await p.locator('#addInstallment').click();await p.locator('.due').nth(1).fill('2027-08-01');await p.locator('.amount').nth(1).fill('30000');await p.locator('#addInstallment').click();await p.locator('.due').nth(2).fill('2027-12-01');await p.locator('.amount').nth(2).fill('50000');await wait(p,'balance','Schedule balances');await fill('concession','95000');await wait(p,'balance','Check fee components');await p.locator('#create').click();await wait(p,'status','Check fee components');assert.equal((await svc.commercialOverview(fixture.idToken,{organisationId:physical.organisationId,channel:'physical',kind:'offer',limit:10,after:null})).drafts.length,0);await fill('concession','5000');await wait(p,'balance','Schedule balances');await save('1,20,000');
   await p.locator('#review').click();await wait(p,'selectedState','review-held');
+  assert.equal(await p.locator('#technicalDetails').isVisible(),true);assert.equal(await p.locator('#technicalDetails').evaluate(e=>e.open),false);
+  await p.locator('#technicalDetails summary').click();assert.equal(await p.locator('#technicalDetails').evaluate(e=>e.open),true);assert.match(await p.locator('#technicalRefs').textContent(),/Product Draft Id/);
+  await p.locator('#technicalDetails summary').click();await p.locator('#jumpCreate').click();assert.equal(await p.locator('#createHeading').evaluate(e=>e===document.activeElement),true);
   const offers=await svc.commercialOverview(fixture.idToken,{organisationId:physical.organisationId,channel:'physical',kind:'offer',limit:10,after:null});
   assert.equal(offers.drafts[0].netMinor,12000000);assert.equal(offers.drafts[0].approved,false);
   const evidence=resolve('release-evidence/admissions-staff-browser');await mkdir(evidence,{recursive:true});
@@ -52,7 +55,7 @@ test('academic workspace: independent review scope, full configuration, fee arit
   // Exercise independently paginated reference selectors with more than ten records.
   for(let i=0;i<11;i++)await svc.createAcademicDraft(fixture.idToken,{organisationId:physical.organisationId,channel:'physical',version:1,requestId:randomUUID(),expectedGrantRevision:1,kind:'programme',name:'Sample Programme Paging '+i,programmeDraftId:null});
   await nav('catalogue','Programmes & courses');await p.locator('#kind').selectOption('course');
-  const group=p.locator('#programme').locator('../..'),next=group.getByRole('button',{name:'Next references'}),first=group.getByRole('button',{name:'First references'});
+  const group=p.locator('#programme').locator('xpath=../..'),next=group.getByRole('button',{name:'Next references'}),first=group.getByRole('button',{name:'First references'});
   assert.equal(await next.isEnabled(),true);
   await choose('programme');await next.click();await p.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')!=='true'&&document.querySelector('#programme').closest('.reference-field').textContent.includes('Reference page 2'));
   assert.equal(await p.locator('#programme').inputValue(),'');assert.ok(await p.locator('#programme option').count()>1);assert.equal(await next.isDisabled(),true);
