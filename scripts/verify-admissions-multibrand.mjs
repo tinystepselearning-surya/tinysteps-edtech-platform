@@ -6,22 +6,27 @@ import {chromium} from 'playwright';
 const out=new URL('../release-evidence/admissions-multibrand/site/',import.meta.url);
 const manifest=JSON.parse(readFileSync(new URL('../release-evidence/admissions-multibrand/preview-manifest.json',import.meta.url),'utf8'));
 assert.equal(manifest.mode,'LOCAL_PREVIEW_ONLY');assert.equal(manifest.originalEligible,23);assert.equal(manifest.held.length,5);
+const search=JSON.parse(readFileSync(new URL('../release-evidence/admissions-multibrand/search-candidate.json',import.meta.url),'utf8'));
+assert.equal(search.routes.length,29);assert.equal(search.priorEligible,23);assert.equal(search.combinations.length,63);assert.ok(search.combinations.every(x=>x.publication==='BLOCKED'));
+const previewPages=[...pages,{path:'/sri-rama/fees/',kind:'fees'}];
 assert.equal(pages.length,28);assert.equal(pages.filter(p=>p.campus).length,9);assert.equal(pages.filter(p=>p.programme).length,7);
 assert.ok(!existsSync(new URL('sitemap.xml',out)));assert.match(readFileSync(new URL('robots.txt',out),'utf8'),/Disallow: \//);
 const server=await startPreview(0),origin='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
- for(const p of pages){const response=await fetch(origin+p.path);assert.equal(response.status,200,p.path);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');const h=await response.text();assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1);assert.match(h,/noindex,nofollow/);if(p.path!=='/'){assert.match(h,/sr-primary-brand/);assert.match(h,/Back to Tiny Steps/);assert.ok(!h.includes('ts-home'));if(heldLocations.includes(p.campus?.slug))assert.doesNotMatch(h,/rel="canonical"/);}else{assert.match(h,/Big ambitions/);assert.match(h,/href="\/sri-rama\/"/);assert.doesNotMatch(h,/CHOOSE YOUR PATHWAY/);}}
- assert.equal((await fetch(origin+'/not-a-route/')).status,404);
+ for(const p of previewPages){const response=await fetch(origin+p.path);assert.equal(response.status,200,p.path);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');const h=await response.text();assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1);assert.match(h,/noindex,nofollow/);if(p.path!=='/'){assert.match(h,/sr-primary-brand/);assert.match(h,/Back to Tiny Steps/);assert.ok(!h.includes('ts-home'));if(heldLocations.includes(p.campus?.slug)||p.kind==='fees')assert.doesNotMatch(h,/rel="canonical"|type="application\/ld\+json"/);}else{assert.match(h,/Big ambitions/);assert.match(h,/href="\/sri-rama\/"/);assert.doesNotMatch(h,/CHOOSE YOUR PATHWAY/);}}
+ const feeHtml=await (await fetch(origin+'/sri-rama/fees/')).text();assert.match(feeHtml,/verified current fee schedule is not available/);assert.doesNotMatch(feeHtml,/₹\s*\d/);
+assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  browser=await chromium.launch({headless:true});
  for(const width of [390,768,1440]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
   const errors=[],external=[];await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():(external.push(r.request().url()),r.abort()));
   const tab=await context.newPage();tab.on('pageerror',e=>errors.push(e.message));tab.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-  await tab.goto(origin+'/');assert.match(await tab.locator('h1').innerText(),/Big ambitions/);assert.ok(await tab.locator('.ts-scene img').evaluate(el=>el.complete&&el.naturalWidth>0));assert.equal(await tab.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationName),'none');
+  await tab.goto(origin+'/');assert.match(await tab.locator('h1').innerText(),/Big ambitions/);assert.ok(await tab.locator('.ts-scene img').evaluate(el=>el.complete&&el.naturalWidth>0));assert.ok(await tab.locator('.ts-official-logo').evaluate(el=>el.complete&&el.naturalWidth>0));assert.equal(await tab.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationName),'none');
   await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);
-  for(const p of pages){await tab.goto(origin+p.path);assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.path+' overflow at '+width);if(p.path!=='/')assert.equal(await tab.locator('.institution-logo').evaluate(el=>el.complete&&el.naturalWidth>0),true);}
+  for(const p of previewPages){await tab.goto(origin+p.path);assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.path+' overflow at '+width);if(p.path!=='/')assert.equal(await tab.locator('.institution-logo').evaluate(el=>el.complete&&el.naturalWidth>0),true);}
+  await tab.goto(origin+'/sri-rama/fees/');const faq=tab.locator('.w77-faq details').first();await faq.locator('summary').click();assert.ok(await faq.locator('p').isVisible());
   await tab.goto(origin+'/sri-rama/');await tab.locator('.ts-return').click();await tab.waitForURL(origin+'/');assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await context.close();
  }
- console.log('Multi-brand candidate: all 28 route responses and 84 viewport checks passed.');
+ console.log('Multi-brand candidate: all 29 route responses and 87 viewport checks passed.');
 }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}

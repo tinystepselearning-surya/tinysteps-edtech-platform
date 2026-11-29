@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'apps/admissions-homepage/**'
-      - 'scripts/*admissions-multibrand.mjs'
+      - 'scripts/*admissions-multibrand*'
       - '.github/workflows/admissions-multibrand.yml'
 permissions:
   contents: read
@@ -23,3 +23,10 @@ jobs:
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
       - run: node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-multibrand.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admissions-w077-search-candidate
+          path: |
+            release-evidence/admissions-multibrand/preview-manifest.json
+            release-evidence/admissions-multibrand/search-candidate.json

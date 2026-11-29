@@ -4,6 +4,7 @@ import {cpSync,existsSync,mkdirSync,readFileSync,writeFileSync,rmSync,readdirSyn
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {pages,heldLocations} from './admissions-public-content.mjs';
+import {enrichMultibrand} from './admissions-multibrand-enrichment.mjs';
 const root=new URL('../',import.meta.url);
 const run=(script,args=[])=>execFileSync(process.execPath,[fileURLToPath(new URL(script,root)),...args],{cwd:fileURLToPath(root),stdio:'inherit'});
 run('scripts/build-admissions-public.mjs');
@@ -46,5 +47,8 @@ for(const folder of ['assets','images']){
  for(const name of readdirSync(src)){assert.ok(!existsSync(new URL(name,dest)),'Asset collision '+name);cpSync(new URL(name,src),new URL(name,dest),{recursive:true});}
 }
 writeFileSync(new URL('index.html',out),html.replace('<div id="root"></div>',()=>'<div id="root">'+markup+'</div>'));
-writeFileSync(new URL('release-evidence/admissions-multibrand/preview-manifest.json',root),JSON.stringify({mode:'LOCAL_PREVIEW_ONLY',sourceInstitution:'e633869cd7dd217980135127c8155c55a47b508c',sourceHomepage:'2f3d247a041972a4b436a8324eeed8b96d360949',root:'/',institutionalRoutes:expected,originalEligible:1+expected.filter(x=>x.productionIndexEligible).length,held:heldLocations},null,2)+'\n');
-console.log('Combined local candidate: 28 pages, 9 campus profiles, 7 programmes. All noindex; no deployment.');
+const search=enrichMultibrand(out);
+writeFileSync(siteCss,readFileSync(siteCss,'utf8')+'\n'+readFileSync(new URL('scripts/admissions-multibrand-enrichment.css',root),'utf8'));
+writeFileSync(new URL('release-evidence/admissions-multibrand/search-candidate.json',root),JSON.stringify(search,null,2)+'\n');
+writeFileSync(new URL('release-evidence/admissions-multibrand/preview-manifest.json',root),JSON.stringify({mode:'LOCAL_PREVIEW_ONLY',sourceInstitution:'e633869cd7dd217980135127c8155c55a47b508c',sourceHomepage:'2f3d247a041972a4b436a8324eeed8b96d360949',root:'/',institutionalRoutes:expected,originalEligible:1+expected.filter(x=>x.productionIndexEligible).length,held:heldLocations,commercialRoutes:[search.feesPath],totalPreviewRoutes:search.routes.length},null,2)+'\n');
+console.log('Combined local candidate: 29 pages, 9 campus profiles, 7 programmes, fee guidance. All noindex; no deployment.');

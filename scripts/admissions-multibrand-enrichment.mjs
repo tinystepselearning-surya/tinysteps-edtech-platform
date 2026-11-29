@@ -1,0 +1,91 @@
+// W07.7: additive commercial content and search candidate; no publication.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {pages,heldLocations,pathways,campusContacts,sources,admissionsEmail} from './admissions-public-content.mjs';
+const origin='https://admissions.tinystepslearning.com',base='/sri-rama/',fees=base+'fees/';
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const a=(url,label,cls='')=>'<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(url)+'">'+esc(label)+'</a>';
+const p=x=>'<p>'+esc(x)+'</p>';
+const list=xs=>'<ul>'+xs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const section=(id,title,html)=>'<section id="'+id+'" class="content-section w77-section"><div class="section-heading"><span class="section-marker" aria-hidden="true"></span><h2>'+esc(title)+'</h2></div>'+html+'</section>';
+const questions=items=>'<div class="w77-faq">'+items.map(([q,v])=>'<details><summary>'+esc(q)+'</summary>'+p(v)+'</details>').join('')+'</div>';
+const cards=items=>'<div class="w77-grid">'+items.map(([title,body,url,label])=>'<article><h3>'+esc(title)+'</h3>'+p(body)+(url?a(url,label,'w77-link'):'')+'</article>').join('')+'</div>';
+const institution={'@type':'EducationalOrganization','@id':origin+base+'#institution',name:'Sri Raama Educational Institutions',url:origin+base,sameAs:['https://sriraama.in/']};
+const tiny={'@type':'Organization','@id':'https://tinystepslearning.com/#organization',name:'Tiny Steps Learning',url:'https://tinystepslearning.com/'};
+const json=graph=>JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c');
+const feeDescription='Understand the fee components to confirm for Sri Raama intermediate, entrance preparation and residential study options in Hyderabad. Request a current written quotation from admissions.';
+const feeTitle='Sri Raama College Fees and Admission Guidance | Hyderabad';
+function inject(html,marker,content){assert.equal(html.split(marker).length,2,'Unexpected HTML marker '+marker);return html.replace(marker,()=>content+marker);}
+function enrichNav(html){
+ return html.replace(/<nav\b[^>]*aria-label="(?:Sri Raama navigation|Mobile navigation|Footer navigation)"[^>]*>[\s\S]*?<\/nav>/g,n=>n.replace('</nav>',a(fees,'Fees')+'</nav>'));
+}
+function addSection(html,fragment){return inject(html,'</main>', '<div class="wrap content w77-extra">'+fragment+'</div>');}
+function applyMeta(html,title,description){
+ html=html.replace(/<title>[^<]+<\/title>/,'<title>'+esc(title)+'</title>').replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(description)+'">');
+ html=html.replace(/<meta property="og:title" content="[^"]*">/,'<meta property="og:title" content="'+esc(title)+'">').replace(/<meta property="og:description" content="[^"]*">/,'<meta property="og:description" content="'+esc(description)+'">');
+ return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(_,raw)=>{const g=JSON.parse(raw);g['@graph'][0].name=title;g['@graph'][0].description=description;return '<script type="application/ld+json">'+json(g['@graph'])+'</script>';});
+}
+export function enrichMultibrand(out){
+ const home=new URL('index.html',out);
+ let root=readFileSync(home,'utf8').replace('lang="en"','lang="en-IN"');
+ const title='Tiny Steps Learning | English, STEM Academy & Institutional Admissions',description='Discover Tiny Steps English learning, STEM and entrance examination foundations, and academic partnerships including Sri Raama Educational Institutions.';
+ root=applyMeta(root,title,description);
+ const rootGraph=[tiny,{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'Tiny Steps Admissions',publisher:{'@id':tiny['@id']}},{'@type':'WebPage','@id':origin+'/#webpage',url:origin+'/',name:title,description,inLanguage:'en-IN',isPartOf:{'@id':origin+'/#website'},about:{'@id':tiny['@id']},mentions:{'@id':institution['@id']}},institution];
+ root=inject(root,'</head>','<link rel="canonical" href="'+origin+'/"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+origin+'/"><meta property="og:image" content="'+origin+'/images/homepage/hero-master.webp"><script type="application/ld+json">'+json(rootGraph)+'</script>');
+ writeFileSync(home,root);
+ for(const page of pages.filter(x=>x.path!=='/')){
+  const target=new URL(page.path.slice(1)+'index.html',out);
+  let html=enrichNav(readFileSync(target,'utf8'));
+  if(page.kind==='institution'){
+   const fragment=section('admission-start','Plan your next chapter',cards([
+    ['Choose your programme','Compare intermediate streams and entrance preparation pathways.',base+'programmes/','Explore programmes'],
+    ['Find a suitable study location','Compare day and residential campus profiles.',base+'campuses/','Explore campuses'],
+    ['Understand fees','Review the cost components to confirm with admissions.',fees,'Fee guidance'],
+    ['Talk to admissions','Prepare questions and arrange a campus visit.',base+'apply/','Admission guidance']
+   ]))+section('institution-faq','Sri Raama admissions questions',questions([
+    ['What academic pathways can I explore?','The website describes MPC, BiPC, MEC, CEC and JEE, NEET-UG and TG EAPCET preparation pathways. Confirm the current programme and campus availability with admissions.'],
+    ['Does Sri Raama offer residential study options?','The published profiles include day, semi-residential and residential formats. Confirm room arrangements and eligibility with the institution.'],
+    ['How do I get the current fee structure?','Ask the admissions team for a written, campus- and programme-specific quotation for the intended academic year.']
+   ]));
+   html=html.replace('<div class="wrap content">','<div class="wrap content">'+fragment);
+   html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(_,raw)=>{const g=JSON.parse(raw);g['@graph'][0].about={'@id':institution['@id']};return '<script type="application/ld+json">'+json([...g['@graph'],institution])+'</script>';});
+  }
+  if(page.campus){
+   const c=page.campus,held=heldLocations.includes(c.slug),contact=campusContacts[c.slug];
+   if(!held)html=applyMeta(html,c.name+' | Sri Raama Junior College Admissions, Hyderabad','Explore '+c.name+' at '+c.area+', Hyderabad. Review the published '+c.mode.toLowerCase()+' profile, contact information and questions about programmes, fees and campus visits.');
+   const items=[
+    ['Which programmes are available at '+c.name+'?','Confirm the current intermediate stream and entrance preparation options directly with the campus before applying.'],
+    ['How can I confirm fees for this campus?','Request a written quote for your academic year, programme and '+c.mode.toLowerCase()+' study arrangement.'],
+    ['How do I arrange a campus visit?',held?'Contact admissions to verify the correct campus entrance and visitor arrangements.':'Use the published campus contacts to confirm visitor timings and directions before travelling.']
+   ];
+   html=addSection(html,section('campus-admission-faq','Planning admission at '+c.name,questions(items)+'<div class="w77-actions">'+a(fees,'Fee guidance','action')+a(base+'apply/','Admission guidance','action secondary')+a('tel:'+contact.phones[0],'Call published campus contact')+'</div>'));
+   if(held)assert.doesNotMatch(html,/rel="canonical"|type="application\/ld\+json"/);
+  }
+  if(page.kind==='programme')html=addSection(html,section('programme-admission','Planning '+page.programme.name+' admissions',p('Confirm the campus, course structure, eligibility, academic year and total cost before enrolling.')+'<div class="w77-actions">'+a(base+'campuses/','Compare campus profiles','action')+a(fees,'Fee guidance')+a(base+'apply/','Admission guidance')+'</div>'));
+  if(page.kind==='guidance')html=addSection(html,section('admission-checklist','A practical admission checklist','<ol class="learning-steps">'+['Choose a programme and academic year.','Confirm subject eligibility and available campuses.','Request a campus visit and discuss teaching and residential arrangements.','Request the written fee structure, due dates and refund conditions.','Confirm application documents and payment instructions directly with the institution.'].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+a(fees,'Understand fee components','action')));
+  writeFileSync(target,html);
+ }
+ // Fees guidance only: no invented prices, discount, seat count, or enrolment transaction.
+ const guide=readFileSync(new URL('sri-rama/apply/index.html',out),'utf8');
+ const feeMain='<main id="content"><div class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow">Sri Raama · Admission guidance</p><h1>Fees and financial planning</h1>'+p('Make an informed decision with a current, written fee quotation for your selected academic pathway and campus.')+'<div class="hero-actions">'+a(base+'apply/','Contact admissions','action')+a(base+'campuses/','Compare campuses','action secondary')+'</div></div><aside class="hero-visual visual-guidance"><div class="visual-top">PLAN WITH CLARITY</div><div class="pathway-feature"><strong>Know what is included.</strong>'+p('Tuition · preparation · residential options · payment terms')+'</div></aside></div></div><div class="wrap content">'+section('fee-status','Current fee information',p('A verified current fee schedule is not available on this website. Fees may vary by academic year, programme, campus and accommodation format. Contact Sri Raama for an official written quotation.'))+section('fee-components','What to ask about',cards([
+ ['Academic tuition','Confirm the annual academic fee and what is included.'],['Entrance preparation','Ask whether coaching, tests and learning materials are included or separately charged.'],['Residential arrangements','For residential formats, request the accommodation, meals and other applicable charges.'],['Payment terms','Confirm instalments, due dates, deposits, cancellation and refund conditions.']
+ ]))+section('fee-faq','Frequently asked fee questions',questions([
+ ['What is the current Sri Raama fee?','A current approved amount has not been supplied for publication. Request a quotation for your chosen programme and campus.'],['Do residential options cost more?','Accommodation configurations can have different cost components. Ask the institution for the actual applicable charges.'],['Where can I pay admission fees?','Follow only the payment instructions confirmed directly by the institution. This website does not collect payments.']
+ ]))+section('fee-contact','Get the current fee structure',p('Share your intended programme, academic year, preferred campus and study format directly with admissions.')+'<div class="w77-actions">'+a(base+'apply/','Admission guidance','action')+a('mailto:'+admissionsEmail,'Email admissions')+a(sources.contact,'Institution contact page')+'</div>')+'</div></main>';
+ let feeHtml=guide.replace(/<head>[\s\S]*?<\/head>/,'<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(feeTitle)+'</title><meta name="description" content="'+esc(feeDescription)+'"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/assets/site.css"></head>').replace(/<main id="content">[\s\S]*?<\/main>/,()=>feeMain).replace(/<nav class="breadcrumbs"[\s\S]*?<\/nav>/,'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li>'+a('/','Tiny Steps')+'</li><li>'+a(base,'Sri Raama')+'</li><li><span aria-current="page">Fees</span></li></ol></nav>');
+ assert.equal((feeHtml.match(/<h1(?:\s|>)/g)||[]).length,1);
+ const feeDir=new URL('sri-rama/fees/',out);mkdirSync(feeDir,{recursive:true});writeFileSync(new URL('index.html',feeDir),feeHtml);
+ const all=[...pages.map(x=>x.path),fees],known=new Set(all),titles=new Set(),descs=new Set(),routes=[];
+ for(const path of all){
+  const html=readFileSync(new URL(path.slice(1)+'index.html',out),'utf8'),title=html.match(/<title>([^<]+)<\/title>/)?.[1],description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title&&description&&!titles.has(title)&&!descs.has(description),'Missing/duplicate metadata '+path);titles.add(title);descs.add(description);
+  assert.match(html,/noindex,nofollow/);assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);
+  for(const m of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)){assert.ok(known.has(m[1].split('#')[0]),'Broken local link '+path+' -> '+m[1]);}
+  for(const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(m[1]);
+  const source=pages.find(x=>x.path===path),hold=path===fees?'CURRENT_FEE_SCHEDULE_NOT_APPROVED':heldLocations.includes(source?.campus?.slug)?'EXISTING_CAMPUS_VERIFICATION_HOLD':null;
+  routes.push({path,title,description,previewNoindex:true,priorProductionEligibility:path===fees?false:!hold,hold});
+ }
+ const combinations=pages.filter(x=>x.campus).flatMap(x=>pathways.map(y=>({campus:x.campus.slug,programme:y.slug,publication:'BLOCKED',reason:heldLocations.includes(x.campus.slug)?'Campus identity and programme availability require confirmation':'Campus-specific programme availability and differentiated content require confirmation'})));
+ assert.equal(combinations.length,63);
+ return {routes,combinations,feesPath:fees,priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
+}
