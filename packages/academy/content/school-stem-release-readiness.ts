@@ -13,7 +13,7 @@ export function stemReleaseReadiness(){
  {id:'objective',status:a.remainingObjective+b.remainingObjective===0?'passed':'blocked',detail:(a.remainingObjective+b.remainingObjective)+' objective answers remain for academic re-solve'},
  {id:'written',status:a.writtenPending+b.writtenPending===0?'passed':'blocked',detail:(a.writtenPending+b.writtenPending)+' written tasks remain for AI review'},
  {id:'curriculum',status:unresolved.length===0?'pending':'blocked',detail:unresolved.length+' provisional primary references; '+supplementary+' government-backed title corroborations; print sections and competencies still pending'},
- {id:'lesson-quality',status:lessonAudit.issues.length?'blocked':'pending',detail:lessonAudit.issues.length+' structural findings; complete manual prose and investigation acceptance pending'},
+ {id:'lesson-quality',status:lessonAudit.issues.length?'blocked':'pending',detail:lessonAudit.issues.length+' structural findings; '+lessonAudit.proseReviewed+' AI source-prose reviews; independent faculty and classroom acceptance pending'},
  {id:'visual-acceptance',status:'pending',detail:'Source model review recorded; independent visual, keyboard and screen-reader acceptance pending'},
  {id:'faculty',status:'pending',detail:'Named faculty sign-off on content and assessment quality not recorded'},
  {id:'permissions',status:'pending',detail:'Source-link and content-rights review not recorded'},
