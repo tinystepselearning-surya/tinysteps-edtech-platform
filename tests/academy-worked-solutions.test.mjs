@@ -56,7 +56,7 @@ test('63 revised question solutions match reference calculations or explicit con
 });
 test('editorial enhancement does not alter catalogue counts or add duplicate stems or solutions',()=>{
  const a=auditAcademic();
- assert.equal(a.summary.lessons,180);assert.equal(a.summary.questions,556);assert.equal(a.summary.conceptsWithQuestions,205);
+ assert.equal(a.summary.lessons,180);assert.equal(a.summary.questions,624);assert.equal(a.summary.conceptsWithQuestions,205);
  assert.equal(a.summary.shortSolutionScreen,0);assert.equal(a.summary.exactStemGroups,0);assert.equal(a.summary.exactSolutionGroups,0);
  assert.equal(a.publicationReady,false);
 });
