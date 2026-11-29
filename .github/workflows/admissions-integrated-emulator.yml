@@ -5,6 +5,7 @@ on:
       - 'scripts/*admissions-multibrand*'
       - 'scripts/*admissions-enterprise-local*'
       - 'scripts/admissions-enterprise-crm-local.mjs'
+      - 'scripts/admissions-crm-operations-insights*.mjs'
       - 'scripts/admissions-enterprise-release-preflight*.mjs'
       - 'infrastructure/admissions/w079c-release-policy.json'
       - 'firebase.admissions*.json'
@@ -44,7 +45,7 @@ jobs:
         working-directory: public
         run: |
           npm ci --ignore-scripts --no-fund --no-audit
-          node --test scripts/admissions-enterprise-local-session.test.mjs scripts/admissions-publication-review.test.mjs scripts/admissions-enterprise-release-preflight.test.mjs scripts/admissions-public-intake-review.test.mjs
+          node --test scripts/admissions-enterprise-local-session.test.mjs scripts/admissions-publication-review.test.mjs scripts/admissions-enterprise-release-preflight.test.mjs scripts/admissions-public-intake-review.test.mjs scripts/admissions-crm-operations-insights.test.mjs
           node scripts/build-admissions-multibrand.mjs
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
           node_modules/.bin/playwright install --with-deps chromium
