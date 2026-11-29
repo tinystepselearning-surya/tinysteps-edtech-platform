@@ -13,7 +13,10 @@ import fourthScience from '../content/ap-eapcet-quality-review-batch-04-sciences
 import fourthCandidates from '../content/ap-eapcet-quality-gap-batch-04.json' with {type:'json'};
 import fourthClauseTargets from '../knowledge/ap-eapcet-quality-clause-batch-04.json' with {type:'json'};
 const candidates=[...firstCandidates,...secondCandidates,...thirdCandidates,...fourthCandidates];
-const samples=[...firstSamples,...secondSamples,...thirdSamples,...fourthMath,...fourthScience];
+import fifthA from '../content/ap-eapcet-quality-review-batch-05a.json' with {type:'json'};
+import fifthB from '../content/ap-eapcet-quality-review-batch-05b.json' with {type:'json'};
+import mappingBatch from '../knowledge/ap-eapcet-quality-mapping-batch-05.json' with {type:'json'};
+const samples=[...firstSamples,...secondSamples,...thirdSamples,...fourthMath,...fourthScience,...fifthA,...fifthB];
 import {inventory} from '../../../apps/ap-eapcet-review/src/data.mjs';
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const norm=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase();
@@ -29,7 +32,7 @@ const exactAnchors={
  'ap26-bank-phys-003':{clause:'one-dimensional displacement and average velocity',sourcePages:{engineering:[4],'agriculture-pharmacy':[9]}},
  'ap26-revision-q-081':{clause:'number-average polymer molar mass',sourcePages:{engineering:[13],'agriculture-pharmacy':[18]}}
 };
-const revisedIds=['ap26-bank-math-019','ap26-mock-math-014','ap26-bank-bot-021','ap26-revision-q-065','ap26-bank-phys-003','ap26-bank-zoo-014','ap26-bank-chem-018','ap26-bank-math-052','ap26-bank-math-058','ap26-bank-zoo-040'];
+const revisedIds=['ap26-bank-math-019','ap26-mock-math-014','ap26-bank-bot-021','ap26-revision-q-065','ap26-bank-phys-003','ap26-bank-zoo-014','ap26-bank-chem-018','ap26-bank-math-052','ap26-bank-math-058','ap26-bank-zoo-040','ap26-revision-q-044','ap26-revision-q-092','ap26-revision-q-094','ap26-revision-q-106'];
 export function questionFingerprint(q){return hash([q.id,q.chapterId,q.conceptId??null,q.subject??null,q.difficulty??null,q.type,q.stem,q.options,q.answer,q.solution,q.distractorRationales??null,q.clause??null,q.sourcePages??null,...(q.clauseTargetId?[q.clauseTargetId]:[])]);}
 function checkAnchor(q,a,u){
  need(typeof a.clause==='string'&&a.clause.trim()&&Object.keys(a.sourcePages).sort().join()===Object.keys(u.sourceSections).sort().join(),'Invalid clause anchor '+q.id);
@@ -77,7 +80,25 @@ export function buildApQualityRegister({existing=inventory.config.questions,addi
   }
  }
  for(const q of additional)if(q.clauseTargetId)need(linkedIds.has(q.id),'Unlinked clause-specific question '+q.id);
- return {rows,byChapter,clauses,summary:{baseline:existing.length,newDrafts:additional.length,total:rows.length,structuralPass:rows.length,assistantRederived:rows.filter(r=>r.assistantAnswerCheck==='rederived').length,newAuthorChecked:rows.filter(r=>r.assistantAnswerCheck==='author-checked').length,existingAwaitingAnswerReview:existing.length-reviews.size,withAllOptionRationales:rows.filter(r=>r.optionRationale).length,exactHistoricalAnchors:rows.filter(r=>r.historicalClause).length,remediated:rows.filter(r=>r.revision==='remediated-existing').length,untaggedExisting:existing.filter(q=>!q.conceptId).length,proposedStarterMappings:rows.filter(r=>r.proposedConceptId).length,facultyApproved:0,publicationEligible:0},publicationReady:false};
+ const starterMappings=structuredClone(mappingBatch.mappings),mapped=new Set();
+ for(const m of starterMappings){
+  const q=byId.get(m.id),r=reviews.get(m.id),u=units.get(m.unitId);
+  need(q&&u&&r&&m.id.startsWith('ap26-original-')&&!mapped.has(m.id)&&q.chapterId===u.id&&(q.conceptId??null)===m.sourceConceptId&&q.stem===m.expectedStem&&q.answer===m.expectedAnswer&&m.faculty==='pending'&&!m.publicationEligible,'Invalid starter mapping '+m.id);
+  checkAnchor(m,{clause:m.subtopic,sourcePages:m.sourcePages},u);
+  if(m.taxonomy==='existing-cluster')need(r.proposedConceptId===m.reviewConceptId&&u.conceptClusters.some(c=>c.id===m.reviewConceptId),'Invalid existing mapping');
+  else need(m.taxonomy==='review-only-subtopic'&&u.id==='ap26-mathematics-matrices'&&['ap26-qa-matrices-determinant-evaluation','ap26-qa-matrices-determinant-singularity'].includes(m.reviewConceptId)&&r.proposedConceptId===null,'Invalid finer mapping');
+  mapped.add(m.id);m.questionFingerprint=questionFingerprint(q);
+ }
+ need(mapped.size===existing.filter(q=>q.id.startsWith('ap26-original-')).length,'Incomplete starter review mappings');
+ const findings=structuredClone(mappingBatch.findings);
+ need(new Set(findings.map(f=>f.id)).size===findings.length,'Duplicate finding');
+ for(const f of findings){
+  need(f.questionIds.length&&f.questionIds.every(id=>byId.has(id)&&reviews.has(id))&&f.reason.trim(),'Invalid review finding');
+  if(f.kind==='mapping-refinement')need(f.questionIds.length===1&&f.disposition==='review-only'&&units.get(byId.get(f.questionIds[0]).chapterId).conceptClusters.some(c=>c.id===f.suggestedConceptId),'Invalid mapping refinement');
+  else need(f.kind==='near-repeat'&&f.questionIds.length===2&&f.disposition==='remediated-second'&&revisedIds.includes(f.questionIds[1]),'Invalid duplicate disposition');
+  f.questionFingerprints=f.questionIds.map(id=>questionFingerprint(byId.get(id)));
+ }
+ return {rows,byChapter,clauses,starterMappings,findings,summary:{baseline:existing.length,newDrafts:additional.length,total:rows.length,structuralPass:rows.length,assistantRederived:rows.filter(r=>r.assistantAnswerCheck==='rederived').length,newAuthorChecked:rows.filter(r=>r.assistantAnswerCheck==='author-checked').length,existingAwaitingAnswerReview:existing.length-reviews.size,withAllOptionRationales:rows.filter(r=>r.optionRationale).length,exactHistoricalAnchors:rows.filter(r=>r.historicalClause).length,remediated:rows.filter(r=>r.revision==='remediated-existing').length,untaggedExisting:existing.filter(q=>!q.conceptId).length,proposedStarterMappings:rows.filter(r=>r.proposedConceptId).length,facultyApproved:0,publicationEligible:0},publicationReady:false};
 }
 // A batch is a review work packet, not a public release. Per-item gate is intentionally
 // closed until separately authenticated faculty and release evidence is implemented.
@@ -109,4 +130,8 @@ export function apQualityReviewCohorts(register){
  const other=register.rows.filter(r=>r.revision!=='new-clause-draft'&&!r.id.startsWith('ap26-bank-'));
  const added=register.rows.filter(r=>r.revision==='new-clause-draft');
  return {subjectBank:progress(bank),otherExisting:progress(other),additionalDrafts:progress(added),facultyApproved:0,deployAuthorized:false};
+}
+
+export function apQualityMappingReview(register){
+ return {starterMappings:register.starterMappings,findings:register.findings,summary:{starterMapped:register.starterMappings.length,existingCluster:register.starterMappings.filter(m=>m.taxonomy==='existing-cluster').length,reviewOnlySubtopics:register.starterMappings.filter(m=>m.taxonomy==='review-only-subtopic').length,mappingRefinements:register.findings.filter(f=>f.kind==='mapping-refinement').length,nearRepeatsRemediated:register.findings.filter(f=>f.kind==='near-repeat').length},operationalMappingChanged:false,exhaustiveSemanticReview:false,facultyApproved:0,deployAuthorized:false};
 }
