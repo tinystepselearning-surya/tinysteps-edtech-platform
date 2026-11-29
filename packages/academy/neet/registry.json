@@ -1,0 +1,2071 @@
+{
+  "schemaVersion": 1,
+  "exam": "neet-ug",
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "publicationReady": false,
+  "facultyReview": "pending",
+  "currentCycleStatus": "not-located",
+  "source": {
+    "listing": "https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/",
+    "pdf": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/01/202601081066816297.pdf",
+    "noticeDate": "2025-12-22",
+    "checkedOn": "2026-11-29",
+    "pageConvention": "zero-based PDF viewer indices",
+    "verification": "extracted text reviewed; selected biology and chemistry pages visually inspected; no binary checksum"
+  },
+  "reuseBase": "34eecaabff5d43dcf1118a879376aef837c1883d",
+  "units": [
+    {
+      "id": "neet26-physics-01",
+      "subject": "physics",
+      "ordinal": 1,
+      "title": "Measurement and dimensions",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-01",
+        "conceptIds": [
+          "physics-measurement-units",
+          "physics-dimensional-check",
+          "physics-si-units",
+          "physics-least-count",
+          "physics-significant-figures",
+          "physics-measurement-error",
+          "physics-dimensional-formula",
+          "physics-dimensional-scaling"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-02",
+      "subject": "physics",
+      "ordinal": 2,
+      "title": "Kinematics",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-02",
+        "conceptIds": [
+          "physics-motion-reference",
+          "physics-motion-graphs",
+          "physics-constant-acceleration",
+          "physics-projectile",
+          "physics-relative-circular-motion"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-03",
+      "subject": "physics",
+      "ordinal": 3,
+      "title": "Newtonian dynamics",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-03",
+        "conceptIds": [
+          "physics-force-diagrams",
+          "physics-newton-dynamics",
+          "physics-momentum-impulse",
+          "physics-friction",
+          "physics-centripetal-dynamics"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-04",
+      "subject": "physics",
+      "ordinal": 4,
+      "title": "Work and energy",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-04",
+        "conceptIds": [
+          "physics-work-power",
+          "physics-energy-balance",
+          "physics-spring-vertical-energy",
+          "physics-collisions"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-05",
+      "subject": "physics",
+      "ordinal": 5,
+      "title": "Rigid-body rotation",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-05",
+        "conceptIds": [
+          "physics-centre-mass",
+          "physics-torque",
+          "physics-rotational-inertia",
+          "physics-angular-motion"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-06",
+      "subject": "physics",
+      "ordinal": 6,
+      "title": "Gravity",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-06",
+        "conceptIds": [
+          "physics-gravity-field",
+          "physics-gravity-potential",
+          "physics-orbits"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-07",
+      "subject": "physics",
+      "ordinal": 7,
+      "title": "Materials, fluids and thermal properties",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-07",
+        "conceptIds": [
+          "physics-elasticity",
+          "physics-fluid-pressure",
+          "physics-fluid-flow",
+          "physics-surface-tension",
+          "physics-thermal-transfer"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-08",
+      "subject": "physics",
+      "ordinal": 8,
+      "title": "Thermodynamics",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-08",
+        "conceptIds": [
+          "physics-thermal-equilibrium",
+          "physics-first-law",
+          "physics-thermo-processes"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-09",
+      "subject": "physics",
+      "ordinal": 9,
+      "title": "Gas kinetic theory",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-09",
+        "conceptIds": [
+          "physics-ideal-gas",
+          "physics-molecular-motion",
+          "physics-equipartition"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-10",
+      "subject": "physics",
+      "ordinal": 10,
+      "title": "Oscillations and waves",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-10",
+        "conceptIds": [
+          "physics-shm",
+          "physics-shm-energy",
+          "physics-traveling-waves",
+          "physics-standing-waves"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-11",
+      "subject": "physics",
+      "ordinal": 11,
+      "title": "Electrostatics",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-11",
+        "conceptIds": [
+          "physics-electric-force",
+          "physics-electric-field",
+          "physics-electric-potential",
+          "physics-capacitance"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-12",
+      "subject": "physics",
+      "ordinal": 12,
+      "title": "Electric circuits",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-12",
+        "conceptIds": [
+          "physics-current-resistance",
+          "physics-dc-networks",
+          "physics-electrical-power"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-13",
+      "subject": "physics",
+      "ordinal": 13,
+      "title": "Magnetic fields and materials",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-13",
+        "conceptIds": [
+          "physics-magnetic-fields",
+          "physics-magnetic-force",
+          "physics-magnetic-materials",
+          "physics-meter-conversion"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-14",
+      "subject": "physics",
+      "ordinal": 14,
+      "title": "Induction and AC",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-14",
+        "conceptIds": [
+          "physics-induction",
+          "physics-ac-circuit",
+          "physics-transformer"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-15",
+      "subject": "physics",
+      "ordinal": 15,
+      "title": "Electromagnetic waves",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-15",
+        "conceptIds": [
+          "physics-em-spectrum",
+          "physics-em-propagation"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-16",
+      "subject": "physics",
+      "ordinal": 16,
+      "title": "Geometric and wave optics",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-16",
+        "conceptIds": [
+          "physics-ray-optics",
+          "physics-optical-instruments",
+          "physics-wave-optics",
+          "physics-polarization"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-17",
+      "subject": "physics",
+      "ordinal": 17,
+      "title": "Quantum nature of matter and light",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-17",
+        "conceptIds": [
+          "physics-photoelectric",
+          "physics-matter-waves"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-18",
+      "subject": "physics",
+      "ordinal": 18,
+      "title": "Atomic and nuclear physics",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-18",
+        "conceptIds": [
+          "physics-atomic-model",
+          "physics-nuclear-binding"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-19",
+      "subject": "physics",
+      "ordinal": 19,
+      "title": "Semiconductor devices",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-19",
+        "conceptIds": [
+          "physics-semiconductor-diode",
+          "physics-semiconductor-devices",
+          "physics-logic-gates"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-physics-20",
+      "subject": "physics",
+      "ordinal": 20,
+      "title": "Experimental physics",
+      "sourcePageRange": [
+        3,
+        7
+      ],
+      "reuse": {
+        "unitId": "jm26-physics-20",
+        "conceptIds": [
+          "physics-experiment-dimensions",
+          "physics-experiment-mechanics",
+          "physics-experiment-fluids",
+          "physics-experiment-thermal-sound",
+          "physics-experiment-electric",
+          "physics-experiment-optics",
+          "physics-experiment-electronics"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-01",
+      "subject": "chemistry",
+      "ordinal": 1,
+      "title": "Chemical quantities and stoichiometry",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-01",
+        "conceptIds": [
+          "chem-amount-substance",
+          "chem-stoichiometry",
+          "chem-matter-classification",
+          "chem-particle-model",
+          "chem-combination-laws",
+          "chem-relative-mass",
+          "chem-percent-composition",
+          "chem-empirical-formula",
+          "chem-molecular-formula",
+          "chem-balanced-equation"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-02",
+      "subject": "chemistry",
+      "ordinal": 2,
+      "title": "Atomic structure",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-02",
+        "conceptIds": [
+          "chem-atomic-spectra",
+          "chem-quantum-orbitals",
+          "chem-electron-configuration",
+          "chem-atomic-wave-model"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-03",
+      "subject": "chemistry",
+      "ordinal": 3,
+      "title": "Bonding and molecular geometry",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-03",
+        "conceptIds": [
+          "chem-lewis-bonding",
+          "chem-molecular-shape",
+          "chem-bond-orbitals",
+          "chem-intermolecular-bonding"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-04",
+      "subject": "chemistry",
+      "ordinal": 4,
+      "title": "Chemical thermodynamics",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-04",
+        "conceptIds": [
+          "chem-thermo-state",
+          "chem-enthalpy",
+          "chem-gibbs-energy"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-05",
+      "subject": "chemistry",
+      "ordinal": 5,
+      "title": "Solutions",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-05",
+        "conceptIds": [
+          "chem-concentration",
+          "chem-vapour-pressure",
+          "chem-colligative-properties"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-06",
+      "subject": "chemistry",
+      "ordinal": 6,
+      "title": "Chemical and ionic equilibrium",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-06",
+        "conceptIds": [
+          "chem-dynamic-equilibrium",
+          "chem-equilibrium-constant",
+          "chem-acid-base",
+          "chem-buffers-solubility"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-07",
+      "subject": "chemistry",
+      "ordinal": 7,
+      "title": "Redox and electrochemistry",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-07",
+        "conceptIds": [
+          "chem-redox",
+          "chem-electrochemical-cell",
+          "chem-electrolyte-conduction"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-08",
+      "subject": "chemistry",
+      "ordinal": 8,
+      "title": "Reaction kinetics",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-08",
+        "conceptIds": [
+          "chem-rate-law",
+          "chem-integrated-rate",
+          "chem-activation-energy"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-09",
+      "subject": "chemistry",
+      "ordinal": 9,
+      "title": "Periodic classification",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-09",
+        "conceptIds": [
+          "chem-periodic-table",
+          "chem-periodic-trends"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-10",
+      "subject": "chemistry",
+      "ordinal": 10,
+      "title": "p-block chemistry",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-10",
+        "conceptIds": [
+          "chem-p-block",
+          "chem-p-block-anomalies"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-11",
+      "subject": "chemistry",
+      "ordinal": 11,
+      "title": "d- and f-block chemistry",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-11",
+        "conceptIds": [
+          "chem-transition-metals",
+          "chem-transition-oxidants",
+          "chem-inner-transition"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-12",
+      "subject": "chemistry",
+      "ordinal": 12,
+      "title": "Coordination chemistry",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-12",
+        "conceptIds": [
+          "chem-coordination-names",
+          "chem-coordination-isomers",
+          "chem-crystal-field"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-13",
+      "subject": "chemistry",
+      "ordinal": 13,
+      "title": "Organic separation and analysis",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-13",
+        "conceptIds": [
+          "chem-organic-purification",
+          "chem-organic-analysis"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-14",
+      "subject": "chemistry",
+      "ordinal": 14,
+      "title": "Organic chemistry foundations",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-14",
+        "conceptIds": [
+          "chem-organic-names",
+          "chem-organic-isomerism",
+          "chem-organic-electron-effects",
+          "chem-organic-reaction-types"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-15",
+      "subject": "chemistry",
+      "ordinal": 15,
+      "title": "Hydrocarbons",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-15",
+        "conceptIds": [
+          "chem-alkane-conformations",
+          "chem-alkene-alkyne",
+          "chem-aromaticity"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-16",
+      "subject": "chemistry",
+      "ordinal": 16,
+      "title": "Halogenated organic compounds",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-16",
+        "conceptIds": [
+          "chem-halogen-bond",
+          "chem-substitution-mechanisms"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-17",
+      "subject": "chemistry",
+      "ordinal": 17,
+      "title": "Oxygen-containing organic compounds",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-17",
+        "conceptIds": [
+          "chem-alcohol-phenol",
+          "chem-ether-structure",
+          "chem-carbonyl-reactivity",
+          "chem-carboxylic-acidity"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-18",
+      "subject": "chemistry",
+      "ordinal": 18,
+      "title": "Nitrogen-containing organic compounds",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-18",
+        "conceptIds": [
+          "chem-amine-basicity",
+          "chem-diazonium"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-19",
+      "subject": "chemistry",
+      "ordinal": 19,
+      "title": "Biological molecules",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-19",
+        "conceptIds": [
+          "chem-carbohydrates",
+          "chem-proteins",
+          "chem-nucleic-acids",
+          "chem-vitamins-hormones"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-chemistry-20",
+      "subject": "chemistry",
+      "ordinal": 20,
+      "title": "Practical chemistry principles",
+      "sourcePageRange": [
+        8,
+        13
+      ],
+      "reuse": {
+        "unitId": "jm26-chemistry-20",
+        "conceptIds": [
+          "chem-practical-organic",
+          "chem-practical-preparation",
+          "chem-practical-titration",
+          "chem-practical-salts",
+          "chem-practical-energetics",
+          "chem-practical-colloids-kinetics"
+        ],
+        "status": "candidate-only",
+        "review": "pending-clause-comparison"
+      }
+    },
+    {
+      "id": "neet26-biology-01",
+      "subject": "biology",
+      "ordinal": 1,
+      "title": "Living diversity",
+      "sourcePages": [
+        14
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "neet26-biology-02",
+      "subject": "biology",
+      "ordinal": 2,
+      "title": "Organism structure",
+      "sourcePages": [
+        14
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "neet26-biology-03",
+      "subject": "biology",
+      "ordinal": 3,
+      "title": "Cell biology",
+      "sourcePages": [
+        14
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "neet26-biology-04",
+      "subject": "biology",
+      "ordinal": 4,
+      "title": "Plant function",
+      "sourcePages": [
+        14,
+        15
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "neet26-biology-05",
+      "subject": "biology",
+      "ordinal": 5,
+      "title": "Human physiology",
+      "sourcePages": [
+        15
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "neet26-biology-06",
+      "subject": "biology",
+      "ordinal": 6,
+      "title": "Reproductive biology",
+      "sourcePages": [
+        16
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "neet26-biology-07",
+      "subject": "biology",
+      "ordinal": 7,
+      "title": "Inheritance and evolution",
+      "sourcePages": [
+        16
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "neet26-biology-08",
+      "subject": "biology",
+      "ordinal": 8,
+      "title": "Biology in society",
+      "sourcePages": [
+        16,
+        17
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "neet26-biology-09",
+      "subject": "biology",
+      "ordinal": 9,
+      "title": "Biotechnology",
+      "sourcePages": [
+        17
+      ],
+      "review": "draft"
+    },
+    {
+      "id": "neet26-biology-10",
+      "subject": "biology",
+      "ordinal": 10,
+      "title": "Ecology",
+      "sourcePages": [
+        17
+      ],
+      "review": "draft"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "neet-bio-living-world",
+      "unitId": "neet26-biology-01",
+      "track": "shared",
+      "title": "Living organisms and taxonomy",
+      "concepts": [
+        {
+          "id": "neet-bio-living-world-01",
+          "title": "Properties of life",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-living-world-02",
+          "title": "Biodiversity and classification",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-living-world-03",
+          "title": "Species and taxonomic ranks",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-living-world-04",
+          "title": "Scientific naming",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-biological-classification",
+      "unitId": "neet26-biology-01",
+      "track": "shared",
+      "title": "Biological classification",
+      "concepts": [
+        {
+          "id": "neet-bio-biological-classification-01",
+          "title": "Five-kingdom framework",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biological-classification-02",
+          "title": "Monera and Protista",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biological-classification-03",
+          "title": "Fungi and lichens",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biological-classification-04",
+          "title": "Viruses and viroids",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-plant-kingdom",
+      "unitId": "neet26-biology-01",
+      "track": "botany",
+      "title": "Plant kingdom",
+      "concepts": [
+        {
+          "id": "neet-bio-plant-kingdom-01",
+          "title": "Algal groups",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-kingdom-02",
+          "title": "Bryophytes",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-kingdom-03",
+          "title": "Pteridophytes",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-kingdom-04",
+          "title": "Gymnosperms",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-kingdom-05",
+          "title": "Distinguishing features and examples",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-animal-kingdom",
+      "unitId": "neet26-biology-01",
+      "track": "zoology",
+      "title": "Animal kingdom",
+      "concepts": [
+        {
+          "id": "neet-bio-animal-kingdom-01",
+          "title": "Body plans and symmetry",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-animal-kingdom-02",
+          "title": "Non-chordate phyla",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-animal-kingdom-03",
+          "title": "Chordate classes",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-animal-kingdom-04",
+          "title": "Distinguishing features and examples",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-flowering-plant-morphology",
+      "unitId": "neet26-biology-02",
+      "track": "botany",
+      "title": "Flowering plant morphology",
+      "concepts": [
+        {
+          "id": "neet-bio-flowering-plant-morphology-01",
+          "title": "Root stem and leaf modifications",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-flowering-plant-morphology-02",
+          "title": "Inflorescence types",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-flowering-plant-morphology-03",
+          "title": "Flower fruit and seed",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-flowering-plant-morphology-04",
+          "title": "Five prescribed plant families and practical identification",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-flowering-plant-anatomy",
+      "unitId": "neet26-biology-02",
+      "track": "botany",
+      "title": "Flowering plant anatomy",
+      "concepts": [
+        {
+          "id": "neet-bio-flowering-plant-anatomy-01",
+          "title": "Meristematic and permanent tissues",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-flowering-plant-anatomy-02",
+          "title": "Root anatomy",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-flowering-plant-anatomy-03",
+          "title": "Stem anatomy",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-flowering-plant-anatomy-04",
+          "title": "Leaf anatomy",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-animal-structure",
+      "unitId": "neet26-biology-02",
+      "track": "zoology",
+      "title": "Animal tissues and frog",
+      "concepts": [
+        {
+          "id": "neet-bio-animal-structure-01",
+          "title": "Epithelial connective muscular and nervous tissues",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-animal-structure-02",
+          "title": "Frog external morphology",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-animal-structure-03",
+          "title": "Digestive circulatory and respiratory systems",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-animal-structure-04",
+          "title": "Nervous and reproductive systems",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-cell",
+      "unitId": "neet26-biology-03",
+      "track": "shared",
+      "title": "Cells and organelles",
+      "concepts": [
+        {
+          "id": "neet-bio-cell-01",
+          "title": "Cell theory",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-02",
+          "title": "Prokaryotic and eukaryotic organisation",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-03",
+          "title": "Plant and animal cell comparison",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-04",
+          "title": "Cell boundaries",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-05",
+          "title": "Endomembrane system",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-06",
+          "title": "Mitochondria and plastids",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-07",
+          "title": "Ribosomes and microbodies",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-08",
+          "title": "Cytoskeleton cilia flagella and centrioles",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-09",
+          "title": "Nuclear structure",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-biomolecules",
+      "unitId": "neet26-biology-03",
+      "track": "shared",
+      "title": "Biological molecules",
+      "concepts": [
+        {
+          "id": "neet-bio-biomolecules-01",
+          "title": "Carbohydrates and lipids",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biomolecules-02",
+          "title": "Protein structure and functions",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biomolecules-03",
+          "title": "Nucleic acids",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biomolecules-04",
+          "title": "Enzyme classes and naming",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biomolecules-05",
+          "title": "Enzyme action and properties",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-cell-division",
+      "unitId": "neet26-biology-03",
+      "track": "shared",
+      "title": "Cell cycle and division",
+      "concepts": [
+        {
+          "id": "neet-bio-cell-division-01",
+          "title": "Interphase and checkpoints",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-division-02",
+          "title": "Mitosis",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-division-03",
+          "title": "Meiosis",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-cell-division-04",
+          "title": "Biological significance",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-photosynthesis",
+      "unitId": "neet26-biology-04",
+      "track": "botany",
+      "title": "Photosynthesis",
+      "concepts": [
+        {
+          "id": "neet-bio-photosynthesis-01",
+          "title": "Chloroplasts and pigments",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-photosynthesis-02",
+          "title": "Light reactions",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-photosynthesis-03",
+          "title": "Cyclic and noncyclic electron flow",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-photosynthesis-04",
+          "title": "Chemiosmosis",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-photosynthesis-05",
+          "title": "Carbon fixation",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-photosynthesis-06",
+          "title": "C3 and C4 pathways",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-photosynthesis-07",
+          "title": "Photorespiration",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-photosynthesis-08",
+          "title": "Environmental factors",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-plant-respiration",
+      "unitId": "neet26-biology-04",
+      "track": "botany",
+      "title": "Respiration in plants",
+      "concepts": [
+        {
+          "id": "neet-bio-plant-respiration-01",
+          "title": "Gas exchange",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-respiration-02",
+          "title": "Glycolysis",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-respiration-03",
+          "title": "Fermentation",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-respiration-04",
+          "title": "Citric acid cycle",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-respiration-05",
+          "title": "Electron transport",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-respiration-06",
+          "title": "ATP accounting and assumptions",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-respiration-07",
+          "title": "Amphibolic pathways and respiratory quotient",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-plant-development",
+      "unitId": "neet26-biology-04",
+      "track": "botany",
+      "title": "Plant growth and development",
+      "concepts": [
+        {
+          "id": "neet-bio-plant-development-01",
+          "title": "Germination",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-development-02",
+          "title": "Growth phases rates and conditions",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-development-03",
+          "title": "Cell differentiation and its reversal",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-development-04",
+          "title": "Developmental sequence",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-development-05",
+          "title": "Auxin gibberellin cytokinin ethylene and ABA",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-breathing",
+      "unitId": "neet26-biology-05",
+      "track": "zoology",
+      "title": "Breathing and gas exchange",
+      "concepts": [
+        {
+          "id": "neet-bio-breathing-01",
+          "title": "Animal respiratory organs",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-breathing-02",
+          "title": "Human respiratory anatomy",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-breathing-03",
+          "title": "Ventilation mechanics",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-breathing-04",
+          "title": "Volumes and capacities",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-breathing-05",
+          "title": "Gas exchange and transport",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-breathing-06",
+          "title": "Regulation and disorders",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-circulation",
+      "unitId": "neet26-biology-05",
+      "track": "zoology",
+      "title": "Blood and circulation",
+      "concepts": [
+        {
+          "id": "neet-bio-circulation-01",
+          "title": "Blood components and groups",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-circulation-02",
+          "title": "Clotting and lymph",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-circulation-03",
+          "title": "Heart and vessels",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-circulation-04",
+          "title": "Cardiac cycle and output",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-circulation-05",
+          "title": "ECG",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-circulation-06",
+          "title": "Double circulation",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-circulation-07",
+          "title": "Regulation and disorders",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-excretion",
+      "unitId": "neet26-biology-05",
+      "track": "zoology",
+      "title": "Excretion and osmoregulation",
+      "concepts": [
+        {
+          "id": "neet-bio-excretion-01",
+          "title": "Nitrogenous waste types",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-excretion-02",
+          "title": "Kidney and nephron",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-excretion-03",
+          "title": "Filtration reabsorption and secretion",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-excretion-04",
+          "title": "Osmoregulation",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-excretion-05",
+          "title": "RAAS ANF and ADH",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-excretion-06",
+          "title": "Other excretory organs",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-excretion-07",
+          "title": "Disorders and dialysis",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-movement",
+      "unitId": "neet26-biology-05",
+      "track": "zoology",
+      "title": "Movement and locomotion",
+      "concepts": [
+        {
+          "id": "neet-bio-movement-01",
+          "title": "Ciliary flagellar and muscular motion",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-movement-02",
+          "title": "Skeletal muscle and sliding filaments",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-movement-03",
+          "title": "Skeleton and practical identification",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-movement-04",
+          "title": "Joint types",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-movement-05",
+          "title": "Neuromuscular and skeletal disorders",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-neural-control",
+      "unitId": "neet26-biology-05",
+      "track": "zoology",
+      "title": "Neural control",
+      "concepts": [
+        {
+          "id": "neet-bio-neural-control-01",
+          "title": "Neurons and nerves",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-neural-control-02",
+          "title": "Central peripheral and visceral nervous systems",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-neural-control-03",
+          "title": "Impulse generation and conduction",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-endocrine-control",
+      "unitId": "neet26-biology-05",
+      "track": "zoology",
+      "title": "Endocrine regulation",
+      "concepts": [
+        {
+          "id": "neet-bio-endocrine-control-01",
+          "title": "Hypothalamus and pituitary",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-endocrine-control-02",
+          "title": "Pineal thyroid and parathyroid",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-endocrine-control-03",
+          "title": "Adrenals pancreas and gonads",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-endocrine-control-04",
+          "title": "Hormone action",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-endocrine-control-05",
+          "title": "Hormonal disorders",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-plant-reproduction",
+      "unitId": "neet26-biology-06",
+      "track": "botany",
+      "title": "Flowering plant reproduction",
+      "concepts": [
+        {
+          "id": "neet-bio-plant-reproduction-01",
+          "title": "Flower and gametophytes",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-reproduction-02",
+          "title": "Pollination and outbreeding",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-reproduction-03",
+          "title": "Pollen recognition",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-reproduction-04",
+          "title": "Double fertilisation",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-reproduction-05",
+          "title": "Embryo and endosperm",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-reproduction-06",
+          "title": "Seed and fruit formation",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-plant-reproduction-07",
+          "title": "Apomixis parthenocarpy and polyembryony",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-human-reproduction",
+      "unitId": "neet26-biology-06",
+      "track": "zoology",
+      "title": "Human reproduction",
+      "concepts": [
+        {
+          "id": "neet-bio-human-reproduction-01",
+          "title": "Reproductive organs and histology",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-human-reproduction-02",
+          "title": "Gametogenesis",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-human-reproduction-03",
+          "title": "Menstrual cycle",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-human-reproduction-04",
+          "title": "Fertilisation and blastocyst",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-human-reproduction-05",
+          "title": "Implantation and placenta",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-human-reproduction-06",
+          "title": "Birth and lactation",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-reproductive-health",
+      "unitId": "neet26-biology-06",
+      "track": "zoology",
+      "title": "Reproductive health",
+      "concepts": [
+        {
+          "id": "neet-bio-reproductive-health-01",
+          "title": "STI prevention",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-reproductive-health-02",
+          "title": "Contraception and MTP",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-reproductive-health-03",
+          "title": "Amniocentesis",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-reproductive-health-04",
+          "title": "Infertility and assisted reproduction",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-inheritance",
+      "unitId": "neet26-biology-07",
+      "track": "shared",
+      "title": "Inheritance and variation",
+      "concepts": [
+        {
+          "id": "neet-bio-inheritance-01",
+          "title": "Mendelian crosses",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-inheritance-02",
+          "title": "Incomplete dominance and codominance",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-inheritance-03",
+          "title": "Multiple alleles and blood groups",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-inheritance-04",
+          "title": "Pleiotropy and polygenic traits",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-inheritance-05",
+          "title": "Chromosomal theory",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-inheritance-06",
+          "title": "Sex determination",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-inheritance-07",
+          "title": "Linkage and recombination",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-inheritance-08",
+          "title": "Inherited and chromosomal disorders",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-molecular-inheritance",
+      "unitId": "neet26-biology-07",
+      "track": "shared",
+      "title": "Molecular genetics",
+      "concepts": [
+        {
+          "id": "neet-bio-molecular-inheritance-01",
+          "title": "Genetic material evidence",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-molecular-inheritance-02",
+          "title": "DNA and RNA structure",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-molecular-inheritance-03",
+          "title": "DNA packaging",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-molecular-inheritance-04",
+          "title": "Replication",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-molecular-inheritance-05",
+          "title": "Transcription and genetic code",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-molecular-inheritance-06",
+          "title": "Translation",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-molecular-inheritance-07",
+          "title": "Lac operon",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-molecular-inheritance-08",
+          "title": "Genome projects and DNA profiling",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-evolution",
+      "unitId": "neet26-biology-07",
+      "track": "shared",
+      "title": "Evolution",
+      "concepts": [
+        {
+          "id": "neet-bio-evolution-01",
+          "title": "Origin of life",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-evolution-02",
+          "title": "Fossil anatomical embryological and molecular evidence",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-evolution-03",
+          "title": "Darwin and modern synthesis",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-evolution-04",
+          "title": "Mutation recombination and selection",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-evolution-05",
+          "title": "Gene flow and drift",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-evolution-06",
+          "title": "Hardy-Weinberg equilibrium",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-evolution-07",
+          "title": "Adaptive radiation",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-evolution-08",
+          "title": "Human evolution",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-health-disease",
+      "unitId": "neet26-biology-08",
+      "track": "zoology",
+      "title": "Human health and disease",
+      "concepts": [
+        {
+          "id": "neet-bio-health-disease-01",
+          "title": "Prescribed pathogens and parasites",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-health-disease-02",
+          "title": "Innate and adaptive immunity",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-health-disease-03",
+          "title": "Vaccination",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-health-disease-04",
+          "title": "Cancer and HIV",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-health-disease-05",
+          "title": "Substance and tobacco misuse",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-microbes",
+      "unitId": "neet26-biology-08",
+      "track": "shared",
+      "title": "Useful microorganisms",
+      "concepts": [
+        {
+          "id": "neet-bio-microbes-01",
+          "title": "Household and industrial products",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-microbes-02",
+          "title": "Sewage treatment",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-microbes-03",
+          "title": "Biogas",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-microbes-04",
+          "title": "Biocontrol and biofertilisers",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-biotech-principles",
+      "unitId": "neet26-biology-09",
+      "track": "shared",
+      "title": "Biotechnology principles",
+      "concepts": [
+        {
+          "id": "neet-bio-biotech-principles-01",
+          "title": "Recombinant DNA tools",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biotech-principles-02",
+          "title": "Gene cloning workflow",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biotech-principles-03",
+          "title": "Separation and selection of products",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-biotech-applications",
+      "unitId": "neet26-biology-09",
+      "track": "shared",
+      "title": "Biotechnology applications",
+      "concepts": [
+        {
+          "id": "neet-bio-biotech-applications-01",
+          "title": "Insulin and vaccines",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biotech-applications-02",
+          "title": "Gene therapy",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biotech-applications-03",
+          "title": "Bt crops",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biotech-applications-04",
+          "title": "Transgenic animals",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biotech-applications-05",
+          "title": "Biosafety patents and biopiracy",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-populations",
+      "unitId": "neet26-biology-10",
+      "track": "shared",
+      "title": "Organisms and populations",
+      "concepts": [
+        {
+          "id": "neet-bio-populations-01",
+          "title": "Mutualism competition predation and parasitism",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-populations-02",
+          "title": "Population growth",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-populations-03",
+          "title": "Birth and death rates",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-populations-04",
+          "title": "Age structure",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-ecosystems",
+      "unitId": "neet26-biology-10",
+      "track": "shared",
+      "title": "Ecosystems",
+      "concepts": [
+        {
+          "id": "neet-bio-ecosystems-01",
+          "title": "Components and patterns",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-ecosystems-02",
+          "title": "Productivity",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-ecosystems-03",
+          "title": "Decomposition",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-ecosystems-04",
+          "title": "Energy transfer",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-ecosystems-05",
+          "title": "Ecological pyramids",
+          "review": "draft"
+        }
+      ]
+    },
+    {
+      "id": "neet-bio-biodiversity",
+      "unitId": "neet26-biology-10",
+      "track": "shared",
+      "title": "Biodiversity conservation",
+      "concepts": [
+        {
+          "id": "neet-bio-biodiversity-01",
+          "title": "Patterns and importance",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biodiversity-02",
+          "title": "Biodiversity loss and extinction",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biodiversity-03",
+          "title": "Hotspots and threatened species",
+          "review": "draft"
+        },
+        {
+          "id": "neet-bio-biodiversity-04",
+          "title": "Protected areas and sacred groves",
+          "review": "draft"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Biology tracks are Academy navigation labels, not separate NMC syllabus subjects. Shared content has one canonical identity.",
+    "Physics and Chemistry candidate links do not establish exam coverage or question eligibility; assess objectives, level and official clauses before reuse.",
+    "Official Unit 2 contains inconsistent insect/Frog wording. Frog is an initial chapter label; do not silently infer or certify insect scope. Verify clarification before publication.",
+    "Chemistry Unit 19 includes introductory hormones; separately verify the existing JEE biomolecules resource.",
+    "NEET question pools must exclude numeric-entry items and any out-of-scope content."
+  ]
+}
