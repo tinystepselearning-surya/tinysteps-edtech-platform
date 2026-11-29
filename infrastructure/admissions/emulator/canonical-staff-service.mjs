@@ -939,6 +939,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    need(v.revision===input.expectedRevision&&['draft','review-held'].includes(v.state)&&(input.action!=='review-readiness'||v.state==='draft'));
    if(input.action==='archive'){
     if(v.kind==='year'||v.kind==='offering')need((await tx.get(db.collection(planning).where(v.kind==='year'?'yearDraftId':'offeringDraftId','==',v.draftId).limit(1))).empty);
+    if(v.kind==='offering')need((await tx.get(db.collection(commercial).where('offeringDraftId','==',v.draftId).limit(1))).empty);
    }else if(v.kind==='offering')await offeringDependencies(tx,a,input,v);
    else if(v.kind==='intake')await intakeDependencies(tx,a,input,v);
    if(input.action==='revise-capacity')need(v.proposedCapacity!==input.proposedCapacity);
@@ -951,5 +952,105 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    audit(tx,a,v.draftId,'academic-planning-'+input.action,auditId);return result;
   });
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft});
+ // P07C: isolated commercial configuration; no agreements, charges or payment execution.
+ const commercial='reviewCommercialDrafts',commercialKeys='reviewCommercialKeys',commercialReceipts='reviewCommercialReceipts';
+ const commercialKind=x=>['product','offer'].includes(x);
+ const commercialResult=v=>({draftId:v.draftId,kind:v.kind,state:v.state,revision:v.revision,productionAuthorized:false});
+ async function commercialContext(tx,t,input){
+  const {a,p,scopeKey}=await planningContext(tx,t,input),permission='commercial-configuration-'+input.channel+'-review';
+  const g=await get(tx,'reviewCommercialConfigurationGrants',hash(JSON.stringify([a.personId,a.tenantId,input.organisationId,permission])));
+  need(g?.kind==='commercial-configuration-review'&&g.permission===permission&&g.status==='active'&&g.actorPersonId===a.personId&&g.tenantId===a.tenantId&&g.organisationId===input.organisationId&&g.staffGrantRevision===a.revision&&g.planningGrantRevision===p.revision&&revision(g.revision));
+  return {a,g,scopeKey};
+ }
+ async function commercialRecord(tx,a,input,id,kind){
+  const v=await get(tx,commercial,id);
+  need(v?.draftId===id&&draftScope(v,a,input)&&v.scopeKey===planScope(a,input)&&v.kind===kind&&revision(v.revision)&&['draft','review-held','archived'].includes(v.state));
+  return v;
+ }
+ async function commercialOffering(tx,a,input,id){
+  const o=await planningRecord(tx,a,input,id,'offering');need(o.state!=='archived');
+  const {year}=await offeringDependencies(tx,a,input,o);return {o,year};
+ }
+ function validateTerms(d,channel){
+  need(exact(d,['productDraftId','startDay','endDay','currency','tuitionMinor','accommodationMinor','additionalMinor','concessionMinor','concessionReason','installments'])&&uuid(d.productDraftId)&&validDay(d.startDay)&&validDay(d.endDay)&&d.startDay<=d.endDay&&d.currency==='INR');
+  for(const k of ['tuitionMinor','accommodationMinor','additionalMinor','concessionMinor'])need(safeInt(d[k],0,100000000));
+  need(d.tuitionMinor>0&&d.concessionMinor<=d.tuitionMinor&&(channel==='physical'||d.accommodationMinor===0));
+  need(d.concessionMinor===0?d.concessionReason===null:['scholarship','discount','special-review'].includes(d.concessionReason));
+  const grossMinor=d.tuitionMinor+d.accommodationMinor+d.additionalMinor,netMinor=grossMinor-d.concessionMinor;
+  need(netMinor>0&&Array.isArray(d.installments)&&d.installments.length>=1&&d.installments.length<=12);
+  let sum=0,previous=null;
+  for(const row of d.installments){
+   need(exact(row,['dueDay','amountMinor'])&&validDay(row.dueDay)&&safeInt(row.amountMinor,1,300000000)&&(!previous||row.dueDay>previous));
+   previous=row.dueDay;sum+=row.amountMinor;
+  }
+  need(sum===netMinor);return {grossMinor,netMinor};
+ }
+ async function createCommercialDraft(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','channel','expectedGrantRevision','kind','data'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&channelOk(input.channel)&&revision(input.expectedGrantRevision)&&commercialKind(input.kind));
+  const d=input.data;
+  if(input.kind==='product')need(exact(d,['offeringDraftId','name','productType'])&&uuid(d.offeringDraftId)&&fictionalName(d.name,'Product')&&(input.channel==='physical'?d.productType==='annual-education':['online-long-term','online-crash'].includes(d.productType)));
+  const totals=input.kind==='offer'?validateTerms(d,input.channel):null;
+  const draftId=randomUUID(),auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,g,scopeKey}=await commercialContext(tx,t,input);need(g.revision===input.expectedGrantRevision);
+   const key=hash(JSON.stringify([a.personId,scopeKey,'commercial-create',input.requestId])),canonicalData=input.kind==='product'?[d.offeringDraftId,d.name,d.productType]:[d.productDraftId,d.startDay,d.endDay,d.currency,d.tuitionMinor,d.accommodationMinor,d.additionalMinor,d.concessionMinor,d.concessionReason,d.installments.map(x=>[x.dueDay,x.amountMinor])],fingerprint=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.kind,canonicalData])),old=await get(tx,commercialReceipts,key);
+   if(old){need(receiptMatches(old,a,fingerprint)&&old.scopeKey===scopeKey&&uuid(old.result?.draftId));return old.result;}
+   let product=null,offerKey=null,terms={};
+   if(input.kind==='product'){
+    await commercialOffering(tx,a,input,d.offeringDraftId);
+    offerKey=hash(JSON.stringify([scopeKey,'product',d.offeringDraftId,d.productType]));need(!await get(tx,commercialKeys,offerKey));
+    terms={offerCount:0};
+   }else{
+    product=await commercialRecord(tx,a,input,d.productDraftId,'product');need(product.state!=='archived'&&safeInt(product.offerCount,0,19));
+    const {o,year}=await commercialOffering(tx,a,input,product.offeringDraftId);
+    const earliest=String(year.startYear-1)+'-01-01';
+    need(d.startDay>=earliest&&d.endDay<=year.endDay&&d.installments.every(x=>x.dueDay>=d.startDay&&x.dueDay<=year.endDay));
+    if(input.channel==='physical'&&o.studyFormat==='day')need(d.accommodationMinor===0);
+    const history=await tx.get(db.collection(commercial).where('productDraftId','==',product.draftId).limit(21));
+    need(history.size===product.offerCount&&history.docs.every(row=>{const v=row.data();return v.draftId===row.id&&draftScope(v,a,input)&&v.kind==='offer'&&validDay(v.startDay)&&validDay(v.endDay)&&(v.endDay<d.startDay||v.startDay>d.endDay);}));
+    terms={...totals,billingBasis:input.channel==='physical'?'annual-obligation':'programme-obligation',offeringDraftId:product.offeringDraftId,productType:product.productType};
+   }
+   const v={...d,...terms,draftId,tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey,kind:input.kind,state:'draft',revision:1};
+   const result=commercialResult(v);
+   tx.create(ref(commercial,draftId),v);
+   if(offerKey)tx.create(ref(commercialKeys,offerKey),{draftId,scopeKey});
+   if(product)tx.update(ref(commercial,product.draftId),{offerCount:product.offerCount+1,revision:product.revision+1,state:'draft'});
+   tx.create(ref(commercialReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint,result});
+   audit(tx,a,draftId,'commercial-review-'+input.kind+'-created',auditId);return result;
+  });
+ }
+ async function commercialOverview(token,input){
+  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','kind','limit','after'])&&uuid(input.organisationId)&&channelOk(input.channel)&&commercialKind(input.kind)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a,g,scopeKey}=await commercialContext(tx,t,input);
+   let q=db.collection(commercial).where('scopeKey','==',scopeKey).where('kind','==',input.kind).orderBy('__name__');
+   if(input.after){await commercialRecord(tx,a,input,input.after,input.kind);q=q.startAfter(ref(commercial,input.after));}
+   const rows=await tx.get(q.limit(input.limit+1)),drafts=rows.docs.slice(0,input.limit).map(row=>{
+    const v=row.data();need(v.draftId===row.id&&draftScope(v,a,input)&&v.scopeKey===scopeKey&&v.kind===input.kind&&revision(v.revision)&&['draft','review-held','archived'].includes(v.state));
+    const base=commercialResult(v);
+    if(v.kind==='product')return {...base,name:v.name,offeringDraftId:v.offeringDraftId,productType:v.productType,offerCount:v.offerCount};
+    return {...base,productDraftId:v.productDraftId,offeringDraftId:v.offeringDraftId,startDay:v.startDay,endDay:v.endDay,currency:v.currency,tuitionMinor:v.tuitionMinor,accommodationMinor:v.accommodationMinor,additionalMinor:v.additionalMinor,concessionMinor:v.concessionMinor,concessionReason:v.concessionReason,grossMinor:v.grossMinor,netMinor:v.netMinor,installments:v.installments,billingBasis:v.billingBasis,approved:false,chargeCreated:false};
+   });
+   return {drafts,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function reviewCommercialDraft(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','channel','expectedGrantRevision','kind','draftId','expectedRevision','action'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&channelOk(input.channel)&&revision(input.expectedGrantRevision)&&commercialKind(input.kind)&&uuid(input.draftId)&&revision(input.expectedRevision)&&['review-readiness','archive'].includes(input.action));
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,g,scopeKey}=await commercialContext(tx,t,input);need(g.revision===input.expectedGrantRevision);
+   const v=await commercialRecord(tx,a,input,input.draftId,input.kind),key=hash(JSON.stringify([a.personId,scopeKey,'commercial-lifecycle',input.requestId])),fingerprint=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.kind,input.draftId,input.expectedRevision,input.action])),old=await get(tx,commercialReceipts,key);
+   if(old){need(receiptMatches(old,a,fingerprint)&&old.scopeKey===scopeKey&&old.result?.draftId===v.draftId);return old.result;}
+   need(v.revision===input.expectedRevision&&['draft','review-held'].includes(v.state)&&(input.action!=='review-readiness'||v.state==='draft'));
+   if(input.action==='archive'&&v.kind==='product')need(v.offerCount===0&&(await tx.get(db.collection(commercial).where('productDraftId','==',v.draftId).limit(1))).empty);
+   if(input.action==='review-readiness'){
+    await commercialOffering(tx,a,input,v.offeringDraftId);
+    if(v.kind==='offer'){const p=await commercialRecord(tx,a,input,v.productDraftId,'product');need(p.state!=='archived'&&p.offeringDraftId===v.offeringDraftId);}
+   }
+   const changes={state:input.action==='archive'?'archived':'review-held',revision:v.revision+1},result=commercialResult({...v,...changes});
+   tx.update(ref(commercial,v.draftId),changes);tx.create(ref(commercialReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint,result});
+   audit(tx,a,v.draftId,'commercial-review-'+input.action,auditId);return result;
+  });
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft});
 }
