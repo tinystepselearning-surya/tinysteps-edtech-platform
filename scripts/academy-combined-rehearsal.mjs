@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,existsSync} from
 import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
+import {reconcileNeetCohort} from './reconcile-academy-neet-cohort.mjs';
 import {provisionalApInputs,verifyProvisionalScope} from '../packages/academy/site/provisional-release-scope.mjs';
 const root=process.cwd(),out=resolve(root,'release-evidence/academy-combined-rehearsal.json');
 const baseManifest=JSON.parse(readFileSync(new URL('../docs/architecture/evidence/EDX_24_1_INTEGRATION_INPUTS.json',import.meta.url),'utf8'));
@@ -26,7 +27,7 @@ function resolveHome(current,incoming,path){
  for(const marker of ["import {AdvancedLabPreview} from './AdvancedLabPreview';","import {AdvancedAssessmentPreview} from './AdvancedAssessmentPreview';","Open JEE Advanced programme development preview","<AdvancedLabPreview/>","<AdvancedAssessmentPreview/>"])assert.ok(other.includes(marker),marker);
  if(!s.includes('reference types="vite/client"'))s='/// <reference types="vite/client" />\n'+s;
  s=replaceOnce(s,"import {InteractiveLab} from './InteractiveLab';","import {InteractiveLab} from './InteractiveLab';\nimport {AdvancedLabPreview} from './AdvancedLabPreview';\nimport {AdvancedAssessmentPreview} from './AdvancedAssessmentPreview';");
- s=replaceOnce(s,'<InteractiveLab go={go}/>','<InteractiveLab go={go}/>\n {import.meta.env.DEV&&<><p className="inst-note"><a href="/jee-advanced/">Open JEE Advanced programme development preview</a></p><AdvancedLabPreview/><AdvancedAssessmentPreview/></>}');
+ s=replaceOnce(s,'<InteractiveLab go={go}/>','<InteractiveLab go={go}/>\n {import.meta.env.DEV&&<p className="inst-note"><a href="/jee-advanced/">Open JEE Advanced programme development preview</a></p>}{import.meta.env.DEV&&<><AdvancedLabPreview/><AdvancedAssessmentPreview/></>}');
  assert.ok(s.includes('disabled={!ready}'),'JEE hydration safeguard lost');return s;
 }
 function resolveBuild(current,incoming,path){
@@ -79,6 +80,15 @@ try{
  }
  report.sourcePreservation={distinctChangedPaths:changed.size,verifiedUnchangedProgrammePaths:verified,explicitResolutionPaths:[...exceptions],mismatches};save();assert.deepEqual(mismatches,[]);
  git(['worktree','add','--detach',worktree,current]);worktreeCreated=true;
+ const neet=m.programmes.find(p=>p.id==='neet');
+ const reconciled=await reconcileNeetCohort({worktree,readHistorical:path=>read(neet.sha,path),neetSha:neet.sha});
+ report.neetSharedCohort=reconciled.report;report.explicitIntegrationPatches=reconciled.paths;save();
+ const stepCommit=(args)=>{const r=run(args,{cwd:worktree});assert.equal(r.status,0,r.stderr||r.stdout);return r.stdout.trim();};
+ stepCommit(['add','--',...reconciled.paths]);
+ stepCommit(['-c','commit.gpgsign=false','commit','-m','Explicit integration reconciliation: historical NEET candidate cohort']);
+ current=stepCommit(['rev-parse','HEAD']);
+ report.syntheticHead=current;report.reconciledTree=stepCommit(['rev-parse','HEAD^{tree}']);save();
+
  for(const [label,args] of [['dependency install',['ci','--ignore-scripts','--no-fund','--no-audit']],['unit tests',['test']],['platform build',['run','build']],['review build',['run','build:academy-review']],['public build',['run','build:academy-public']]]){
   const step={label,status:'started'};report.steps.push(step);save();const result=spawnSync('npm',args,{cwd:worktree,stdio:'inherit',env:{...env,CI:'true'}});step.exitCode=result.status;step.status=result.status===0?'passed':'failed';save();if(result.error)throw result.error;assert.equal(result.status,0,label+' failed');
  }
@@ -94,7 +104,7 @@ try{
   report.provisionalCandidate=verifyProvisionalScope(result,overlay);
   report.provisionalCandidate.syntheticSourceHead=current;
   report.provisionalCandidate.outputDirectory=releaseDir;
-  result.syntheticSourceHead=current;result.unifiedFoundationHead=report.foundationCheckout;
+  result.syntheticSourceHead=current;result.unifiedFoundationHead=report.foundationCheckout;result.reconciledTree=report.reconciledTree;
   writeFileSync(join(releaseDir,'release.json'),JSON.stringify(result,null,2)+'\n');
   step.status='passed';save();
  }
