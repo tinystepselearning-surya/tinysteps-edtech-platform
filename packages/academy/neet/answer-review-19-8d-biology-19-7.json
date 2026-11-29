@@ -1,0 +1,1064 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "reviewMethod": "AI-assisted reasoned checks from key-omitted projections; known answer pattern precludes true blindness",
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "neet19-7-biology-001",
+      "snapshot": {
+        "stem": "Consider two statements: I. Every species belongs to a genus. II. All organisms in one genus belong to a single species. Which is true in the standard taxonomic hierarchy?",
+        "choices": [
+          {
+            "text": "I only",
+            "rationale": "A genus contains one or more species; II is false."
+          },
+          {
+            "text": "II only",
+            "rationale": "II incorrectly treats genus and species as equivalent."
+          },
+          {
+            "text": "Both I and II",
+            "rationale": "Genera may contain multiple species."
+          },
+          {
+            "text": "Neither I nor II",
+            "rationale": "The first statement is true."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-living-world-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "A genus can contain multiple species; every species has a genus in standard binomial taxonomy.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-002",
+      "snapshot": {
+        "stem": "A lichen has a fungal partner and a cyanobacterial partner. Which statement best describes their roles?",
+        "choices": [
+          {
+            "text": "Both partners lack cells",
+            "rationale": "Fungi and cyanobacteria are cellular organisms."
+          },
+          {
+            "text": "The cyanobacterium fixes carbon through photosynthesis; the fungus provides structural support and a protected microenvironment",
+            "rationale": "Lichen partners cooperate, though exact exchange varies by species."
+          },
+          {
+            "text": "Only the fungus performs oxygenic photosynthesis",
+            "rationale": "The photosynthetic partner carries out oxygenic photosynthesis."
+          },
+          {
+            "text": "The cyanobacterium is a virus",
+            "rationale": "Cyanobacteria are prokaryotic cells."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biological-classification-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "The photosynthetic photobiont provides organic carbon while the fungal partner forms much of the lichen thallus.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-003",
+      "snapshot": {
+        "stem": "A plant produces microspores and megaspores in different sporangia but does not produce seeds. Which example fits this description?",
+        "choices": [
+          {
+            "text": "Pinus",
+            "rationale": "Pine is heterosporous but produces seeds."
+          },
+          {
+            "text": "Marchantia",
+            "rationale": "This liverwort does not produce microspores and megaspores as described."
+          },
+          {
+            "text": "Selaginella",
+            "rationale": "This heterosporous pteridophyte has vascular tissues and spores but no seeds."
+          },
+          {
+            "text": "Spirogyra",
+            "rationale": "This green alga lacks the land-plant sporangial organisation described."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-kingdom-03"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Selaginella is a heterosporous seedless vascular plant.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-004",
+      "snapshot": {
+        "stem": "An unknown aquatic vertebrate has gills, paired fins and a cartilaginous skeleton. Which additional feature would be typical of many members of its class?",
+        "choices": [
+          {
+            "text": "Feathers",
+            "rationale": "Feathers characterise birds."
+          },
+          {
+            "text": "Mammary glands",
+            "rationale": "These characterise mammals."
+          },
+          {
+            "text": "A bony operculum covering gills in the usual teleost pattern",
+            "rationale": "This is typical of many bony fishes, not the described class."
+          },
+          {
+            "text": "Placoid scales",
+            "rationale": "Many cartilaginous fishes have placoid scales."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-animal-kingdom-03"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Many cartilaginous fishes have dermal denticles or placoid scales.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-005",
+      "snapshot": {
+        "stem": "A specimen has a papilionaceous corolla, typically diadelphous stamens and a legume fruit. Which identification is most consistent?",
+        "choices": [
+          {
+            "text": "Fabaceae, pea group",
+            "rationale": "These are typical features of papilionoid legumes."
+          },
+          {
+            "text": "Poaceae",
+            "rationale": "Grasses have spikelets and reduced perianth."
+          },
+          {
+            "text": "Asteraceae",
+            "rationale": "This family typically has capitula and cypsela fruits."
+          },
+          {
+            "text": "Brassicaceae",
+            "rationale": "Cruciferous flowers generally have tetradynamous stamens and siliqua or silicula fruits."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-flowering-plant-morphology-04"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Papilionaceous flowers, diadelphous stamens and legumes are typical of the pea group.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-006",
+      "snapshot": {
+        "stem": "In a transverse root section the protoxylem lies nearer the periphery than the metaxylem. What arrangement is described?",
+        "choices": [
+          {
+            "text": "Endarch xylem",
+            "rationale": "Endarch xylem places protoxylem nearer the centre."
+          },
+          {
+            "text": "Exarch xylem",
+            "rationale": "Exarch maturation places protoxylem toward the outside."
+          },
+          {
+            "text": "Collateral phloem only",
+            "rationale": "The observation concerns xylem maturation."
+          },
+          {
+            "text": "Concentric leaf bundle",
+            "rationale": "The described relationship does not specify a concentric bundle."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-flowering-plant-anatomy-02"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Exarch primary xylem has protoxylem toward the periphery and metaxylem toward the centre.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-007",
+      "snapshot": {
+        "stem": "Compare gas exchange in a frog resting in water and an actively ventilating adult frog on land. Which statement is best supported?",
+        "choices": [
+          {
+            "text": "Adult frogs use only external gills",
+            "rationale": "Typical adult frogs lack larval external gills."
+          },
+          {
+            "text": "Frog skin is impermeable to gases",
+            "rationale": "Cutaneous respiration depends on gas permeability."
+          },
+          {
+            "text": "Cutaneous gas exchange may be important in both settings; lungs contribute on land",
+            "rationale": "Moist vascular skin supports diffusion and pulmonary ventilation contributes to exchange."
+          },
+          {
+            "text": "Pulmonary exchange requires gills inside the lungs",
+            "rationale": "Lungs and gills are distinct respiratory organs."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-animal-structure-03"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Adult frogs exchange gases through moist skin and ventilate lungs on land.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-008",
+      "snapshot": {
+        "stem": "Which pairing of structure and function is incorrect?",
+        "choices": [
+          {
+            "text": "Peroxisome — oxidative metabolism",
+            "rationale": "This is a valid pairing."
+          },
+          {
+            "text": "Ribosome — peptide bond formation",
+            "rationale": "This is a valid function of ribosomes."
+          },
+          {
+            "text": "Nucleolus — ribosomal subunit assembly",
+            "rationale": "This is a valid nuclear function."
+          },
+          {
+            "text": "Ribosome — hydrolysis of hydrogen peroxide by catalase",
+            "rationale": "Ribosomes synthesise polypeptides; catalase occurs notably in peroxisomes."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-07"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Catalase is principally associated with peroxisomes, not ribosomal translation.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-009",
+      "snapshot": {
+        "stem": "A protein retains its amino-acid sequence after heating but loses its normal three-dimensional shape and activity. Which structural change is most directly involved?",
+        "choices": [
+          {
+            "text": "Disruption of higher-order folding",
+            "rationale": "Denaturation can alter secondary and tertiary structure without cleaving peptide bonds."
+          },
+          {
+            "text": "Change in the genetic code",
+            "rationale": "Heating the protein does not alter codon assignments."
+          },
+          {
+            "text": "Replacement of all peptide bonds by glycosidic bonds",
+            "rationale": "Denaturation does not convert protein into carbohydrate."
+          },
+          {
+            "text": "Removal of every amino acid from the chain",
+            "rationale": "Amino-acid sequence remains intact by assumption."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biomolecules-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Denaturation disrupts native folding without necessarily cleaving peptide bonds.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-010",
+      "snapshot": {
+        "stem": "An organism has 2n=14. A cell completes meiosis II normally. What does each product contain, before any further DNA synthesis?",
+        "choices": [
+          {
+            "text": "14 chromosomes and 14 DNA molecules",
+            "rationale": "The products are haploid."
+          },
+          {
+            "text": "7 chromosomes and 7 nuclear DNA molecules",
+            "rationale": "Sister chromatids separate in meiosis II; each haploid product has one DNA molecule per chromosome."
+          },
+          {
+            "text": "7 chromosomes and 14 DNA molecules",
+            "rationale": "This describes the products of meiosis I."
+          },
+          {
+            "text": "14 chromosomes and 28 DNA molecules",
+            "rationale": "This describes the replicated diploid cell."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-division-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Meiosis II separates sister chromatids; each haploid product contains seven single-chromatid chromosomes.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-011",
+      "snapshot": {
+        "stem": "For three CO2 molecules fixed in the ordinary Calvin cycle, how many ATP and NADPH molecules are required for one net triose phosphate, excluding auxiliary costs?",
+        "choices": [
+          {
+            "text": "6 ATP and 9 NADPH",
+            "rationale": "This reverses the required amounts."
+          },
+          {
+            "text": "3 ATP and 2 NADPH",
+            "rationale": "These are the per-CO2 amounts."
+          },
+          {
+            "text": "9 ATP and 6 NADPH",
+            "rationale": "The cycle uses 3 ATP and 2 NADPH per CO2 fixed."
+          },
+          {
+            "text": "18 ATP and 12 NADPH",
+            "rationale": "This corresponds to six CO2 molecules."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-photosynthesis-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Three CO2 require six NADPH and nine ATP for one net G3P in the Calvin cycle.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-012",
+      "snapshot": {
+        "stem": "During glycolysis of one glucose molecule, 2 ATP are invested and 4 ATP are produced by substrate-level phosphorylation. What is the net ATP gain?",
+        "choices": [
+          {
+            "text": "4 ATP",
+            "rationale": "This is gross production."
+          },
+          {
+            "text": "6 ATP",
+            "rationale": "The investment must be subtracted."
+          },
+          {
+            "text": "0 ATP",
+            "rationale": "The pathway generates a positive net ATP amount."
+          },
+          {
+            "text": "2 ATP",
+            "rationale": "Gross production minus investment is 4−2."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-respiration-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Net ATP=4 produced−2 invested.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-013",
+      "snapshot": {
+        "stem": "A root measures 2 cm initially and 5 cm after 6 days. A second root grows from 5 cm to 8 cm over the same interval. Which comparison is valid?",
+        "choices": [
+          {
+            "text": "Both have the same absolute growth rate of 0.5 cm/day",
+            "rationale": "Each gains 3 cm over 6 days."
+          },
+          {
+            "text": "Both necessarily have the same relative growth rate",
+            "rationale": "Their starting lengths differ."
+          },
+          {
+            "text": "The second root grows faster in absolute terms",
+            "rationale": "Both gain the same length."
+          },
+          {
+            "text": "The first root does not grow",
+            "rationale": "Its length increases by 3 cm."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-development-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Both increase by 3 cm over six days; absolute rate 3/6.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-014",
+      "snapshot": {
+        "stem": "Two tissue regions have the same haemoglobin concentration and blood oxygen supply. One has higher CO2 and lower pH due to metabolism. What is the typical effect on haemoglobin oxygen affinity there?",
+        "choices": [
+          {
+            "text": "Increased affinity prevents unloading",
+            "rationale": "This reverses the typical Bohr effect."
+          },
+          {
+            "text": "Reduced affinity promotes oxygen unloading",
+            "rationale": "The Bohr effect facilitates unloading in metabolically active tissue."
+          },
+          {
+            "text": "Oxygen binds only to bicarbonate",
+            "rationale": "Most oxygen is carried by haemoglobin."
+          },
+          {
+            "text": "All haemoglobin is destroyed",
+            "rationale": "A physiological pH shift does not imply destruction."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-breathing-05"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "The Bohr effect lowers haemoglobin oxygen affinity with higher CO2 and lower pH.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-015",
+      "snapshot": {
+        "stem": "In an ordinary ECG, a P wave precedes QRS, and QRS precedes T. Which sequence of electrical events matches these waveforms?",
+        "choices": [
+          {
+            "text": "Ventricular repolarisation → atrial depolarisation → ventricular depolarisation",
+            "rationale": "The ordering is incorrect."
+          },
+          {
+            "text": "Valve opening → arterial pressure → valve closing",
+            "rationale": "An ECG records electrical activity, not valve movement directly."
+          },
+          {
+            "text": "Atrial depolarisation → ventricular depolarisation → ventricular repolarisation",
+            "rationale": "These are the conventional principal electrical events."
+          },
+          {
+            "text": "Atrial contraction → ventricular contraction → atrial contraction only",
+            "rationale": "Mechanical activity follows electrical activity and is not identical to it."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "P, QRS and T correspond to those electrical events, respectively.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-016",
+      "snapshot": {
+        "stem": "A nephron's thick ascending limb transports NaCl out but is relatively impermeable to water. What is the immediate effect on tubular fluid along this segment?",
+        "choices": [
+          {
+            "text": "Tubular fluid always becomes more concentrated",
+            "rationale": "This would require net water removal exceeding solute removal."
+          },
+          {
+            "text": "All glucose is secreted into the limb",
+            "rationale": "Glucose handling occurs mainly in the proximal tubule."
+          },
+          {
+            "text": "Filtration stops at Bowman’s capsule",
+            "rationale": "The described transport is downstream of filtration."
+          },
+          {
+            "text": "Tubular fluid becomes more dilute",
+            "rationale": "Solute leaves without comparable water movement."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "NaCl reabsorption without proportional water movement lowers tubular solute concentration.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-017",
+      "snapshot": {
+        "stem": "During a skeletal muscle cross-bridge cycle, ATP binds to myosin after a power stroke. What immediate event does this binding promote?",
+        "choices": [
+          {
+            "text": "Detachment of myosin from actin",
+            "rationale": "ATP binding reduces actin-myosin affinity, allowing detachment."
+          },
+          {
+            "text": "Permanent covalent bonding of actin and myosin",
+            "rationale": "Cross-bridges are reversible."
+          },
+          {
+            "text": "Hydrolysis of actin into amino acids",
+            "rationale": "Actin filaments remain intact during the cycle."
+          },
+          {
+            "text": "Loss of all calcium from bone",
+            "rationale": "The question concerns the cross-bridge cycle, not bone mineral."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-movement-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "ATP binding weakens the actin-myosin interaction, causing crossbridge release.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-018",
+      "snapshot": {
+        "stem": "A myelinated axon conducts an impulse normally. At which structures is the action potential principally regenerated?",
+        "choices": [
+          {
+            "text": "Every mitochondrial crista",
+            "rationale": "Mitochondria support metabolism but do not regenerate the impulse."
+          },
+          {
+            "text": "Nodes of Ranvier",
+            "rationale": "Voltage-gated sodium channels are concentrated at nodes; conduction is saltatory."
+          },
+          {
+            "text": "All internodal membrane equally",
+            "rationale": "Myelin limits ion exchange along internodes."
+          },
+          {
+            "text": "Nuclear pores",
+            "rationale": "Nuclear transport is unrelated to impulse regeneration."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-neural-control-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Voltage-gated sodium channels concentrated at nodes regenerate action potentials in saltatory conduction.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-019",
+      "snapshot": {
+        "stem": "A rise in thyroid hormone concentration suppresses secretion of TSH in a healthy feedback system. Which regulation is represented?",
+        "choices": [
+          {
+            "text": "Positive feedback",
+            "rationale": "Positive feedback would amplify upstream stimulation."
+          },
+          {
+            "text": "Independent assortment",
+            "rationale": "This is a genetic inheritance principle."
+          },
+          {
+            "text": "Negative feedback",
+            "rationale": "The downstream hormone opposes further upstream stimulation."
+          },
+          {
+            "text": "Feedforward digestion",
+            "rationale": "The described mechanism concerns endocrine feedback."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-endocrine-control-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Elevated thyroid hormone suppresses upstream TSH release.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-020",
+      "snapshot": {
+        "stem": "An angiosperm has a haploid chromosome number of 11. Under typical double fertilisation, what chromosome numbers occur in the zygote and primary endosperm nucleus?",
+        "choices": [
+          {
+            "text": "11 and 22",
+            "rationale": "This undercounts both fertilisation products."
+          },
+          {
+            "text": "33 and 22",
+            "rationale": "This reverses the expected numbers."
+          },
+          {
+            "text": "22 and 22",
+            "rationale": "The normal primary endosperm nucleus is triploid."
+          },
+          {
+            "text": "22 and 33",
+            "rationale": "Syngamy combines two haploid nuclei and triple fusion combines three."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-reproduction-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Zygote combines n+n=22; triple fusion combines n+n+n=33.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-021",
+      "snapshot": {
+        "stem": "A blastocyst implants and early trophoblastic tissue secretes hCG. Which immediate endocrine role is associated with hCG in early pregnancy?",
+        "choices": [
+          {
+            "text": "Support of the corpus luteum",
+            "rationale": "hCG helps maintain luteal progesterone secretion in early pregnancy."
+          },
+          {
+            "text": "Direct initiation of sperm formation",
+            "rationale": "hCG has a different physiological role in this context."
+          },
+          {
+            "text": "Immediate cessation of progesterone production",
+            "rationale": "Maintaining progesterone helps support the endometrium."
+          },
+          {
+            "text": "Replacement of all placental exchange functions",
+            "rationale": "hCG is a hormone, not the exchange surface."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-human-reproduction-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "hCG maintains the luteal progesterone source during early pregnancy.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-022",
+      "snapshot": {
+        "stem": "Which statement correctly distinguishes ZIFT and GIFT as described in elementary assisted reproduction?",
+        "choices": [
+          {
+            "text": "Both transfer only unfertilised ova",
+            "rationale": "ZIFT transfers fertilised material."
+          },
+          {
+            "text": "ZIFT transfers a zygote or early embryo into a fallopian tube; GIFT transfers gametes",
+            "rationale": "The developmental stage of transferred material distinguishes the methods."
+          },
+          {
+            "text": "GIFT requires prior fertilisation outside the body",
+            "rationale": "Gametes are transferred for fertilisation in the tube."
+          },
+          {
+            "text": "Both are methods of prenatal genetic sampling",
+            "rationale": "These are assisted reproductive techniques, not sampling."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-reproductive-health-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "ZIFT transfers fertilised material whereas GIFT transfers gametes before fertilisation.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-023",
+      "snapshot": {
+        "stem": "In an X-linked recessive model, a heterozygous carrier mother and unaffected father have children. Assuming equal probability of sex and ordinary segregation, what fraction of sons is expected to be affected?",
+        "choices": [
+          {
+            "text": "1/4",
+            "rationale": "This is the expected affected fraction among all children, not sons."
+          },
+          {
+            "text": "All sons",
+            "rationale": "Only half of the maternal X gametes carry the recessive allele."
+          },
+          {
+            "text": "1/2",
+            "rationale": "Sons receive Y from the father and one of the mother's two X alleles."
+          },
+          {
+            "text": "No sons",
+            "rationale": "Sons can express the recessive allele on their single X chromosome."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-inheritance-08"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Sons receive Y from father and either maternal X with equal probability.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-024",
+      "snapshot": {
+        "stem": "An mRNA segment reads 5′-AUG UUU UGA-3′. Under the standard genetic code, what happens at the third codon?",
+        "choices": [
+          {
+            "text": "A third amino acid is always added",
+            "rationale": "Stop codons do not normally encode an amino acid in the standard code."
+          },
+          {
+            "text": "A DNA nucleotide is inserted into protein",
+            "rationale": "Translation produces a polypeptide, not DNA."
+          },
+          {
+            "text": "The ribosome starts DNA replication",
+            "rationale": "Replication is a separate process."
+          },
+          {
+            "text": "Translation terminates",
+            "rationale": "UGA is a standard stop codon recognised by release factors."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-molecular-inheritance-06"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "UGA is a stop codon in the standard code.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-025",
+      "snapshot": {
+        "stem": "A population initially shows a roughly bell-shaped distribution of body size. Over generations, intermediate sizes have greater reproductive success than both extremes. What selection pattern is expected?",
+        "choices": [
+          {
+            "text": "Stabilising selection",
+            "rationale": "Intermediate phenotypes are favoured, often reducing variance."
+          },
+          {
+            "text": "Directional selection",
+            "rationale": "This favours one extreme."
+          },
+          {
+            "text": "Disruptive selection",
+            "rationale": "This favours both extremes relative to intermediates."
+          },
+          {
+            "text": "Gene flow alone",
+            "rationale": "The scenario specifies differential reproductive success."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-evolution-04"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Intermediate phenotypes have higher fitness than either extreme.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-026",
+      "snapshot": {
+        "stem": "A patient has recurrent fever caused by Plasmodium. Which statement about the organism and usual vector is correct?",
+        "choices": [
+          {
+            "text": "It is a bacterium transmitted only by contaminated water",
+            "rationale": "Plasmodium is a eukaryotic parasite."
+          },
+          {
+            "text": "It is a protozoan parasite transmitted by infected female Anopheles mosquitoes",
+            "rationale": "This is the standard malaria transmission pathway."
+          },
+          {
+            "text": "It is a fungus transmitted only by skin contact",
+            "rationale": "Malaria is not ringworm."
+          },
+          {
+            "text": "It is a virus transmitted by every mosquito species",
+            "rationale": "The pathogen is not viral and vector competence is specific."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-health-disease-01"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Plasmodium is an apicomplexan parasite transmitted by female Anopheles.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-027",
+      "snapshot": {
+        "stem": "Which pair correctly matches a microorganism with a standard industrial product?",
+        "choices": [
+          {
+            "text": "Lactobacillus — methane in biogas",
+            "rationale": "Methanogenic archaea are responsible for methane production."
+          },
+          {
+            "text": "Plasmodium — bread leavening",
+            "rationale": "Yeasts are used for bread fermentation."
+          },
+          {
+            "text": "Aspergillus niger — citric acid",
+            "rationale": "This fungus is widely used for citric acid production."
+          },
+          {
+            "text": "Rhizobium — penicillin in standard industrial production",
+            "rationale": "Penicillin is associated with Penicillium fungi."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-microbes-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "A. niger is used industrially to produce citric acid.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-028",
+      "snapshot": {
+        "stem": "A conceptual gel contains DNA bands labelled X at 200 bp, Y at 500 bp and Z at 1000 bp. Under ordinary size separation, which band should be closest to the positive electrode after the same run?",
+        "choices": [
+          {
+            "text": "Y",
+            "rationale": "It is intermediate in fragment size."
+          },
+          {
+            "text": "Z",
+            "rationale": "Larger fragments generally migrate more slowly."
+          },
+          {
+            "text": "All bands necessarily move equally",
+            "rationale": "Gel pores permit size-dependent separation."
+          },
+          {
+            "text": "X",
+            "rationale": "Smaller DNA fragments generally travel farther through agarose toward the positive electrode."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-principles-03"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "For comparable linear DNA fragments, smaller fragments migrate farther toward the positive electrode.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-029",
+      "snapshot": {
+        "stem": "Which scenario most directly illustrates a biosafety question rather than a patent question?",
+        "choices": [
+          {
+            "text": "Assessing potential ecological effects of a genetically modified crop on non-target organisms",
+            "rationale": "Biosafety concerns risks to organisms, people and environments."
+          },
+          {
+            "text": "Determining ownership of a valid invention claim",
+            "rationale": "This concerns patent rights."
+          },
+          {
+            "text": "Comparing licensing royalty rates",
+            "rationale": "This is a commercial or legal issue."
+          },
+          {
+            "text": "Selecting a brand name for a seed company",
+            "rationale": "This concerns branding, not biological risk."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-applications-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Biosafety concerns biological risk; patent matters concern legal rights.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-030",
+      "snapshot": {
+        "stem": "In an ideal logistic model with r=0.2 per year, K=1000 and N=500, what is the instantaneous net growth rate rN(1−N/K)?",
+        "choices": [
+          {
+            "text": "100 individuals/year",
+            "rationale": "This omits the density-dependent factor."
+          },
+          {
+            "text": "50 individuals/year",
+            "rationale": "0.2×500×0.5=50."
+          },
+          {
+            "text": "0 individuals/year",
+            "rationale": "Growth is zero at K, not K/2."
+          },
+          {
+            "text": "200 individuals/year",
+            "rationale": "This uses carrying capacity instead of actual population."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-populations-02"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "0.2×500×(1−500/1000)=50.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-031",
+      "snapshot": {
+        "stem": "An illustrative food chain receives 20,000 kJ at the producer level. If exactly 10% transfers at each step, how much reaches the secondary consumer level?",
+        "choices": [
+          {
+            "text": "2000 kJ",
+            "rationale": "This is the amount at the primary consumer level."
+          },
+          {
+            "text": "20 kJ",
+            "rationale": "This assumes three transfers."
+          },
+          {
+            "text": "200 kJ",
+            "rationale": "Two successive transfers yield 20,000×0.1×0.1."
+          },
+          {
+            "text": "18,000 kJ",
+            "rationale": "This is the first transfer loss, not secondary-consumer energy."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-ecosystems-04"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Two successive 10% transfers give 20000×0.1²=200 kJ.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-032",
+      "snapshot": {
+        "stem": "An endemic pollinator disappears after its sole host plant becomes globally extinct. Which process is best illustrated?",
+        "choices": [
+          {
+            "text": "Immigration",
+            "rationale": "No migration event is described."
+          },
+          {
+            "text": "Adaptive radiation",
+            "rationale": "The scenario is loss, not diversification."
+          },
+          {
+            "text": "Primary succession",
+            "rationale": "Succession concerns community establishment or change."
+          },
+          {
+            "text": "Co-extinction",
+            "rationale": "Extinction of a dependent species follows extinction of its partner."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biodiversity-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Loss of an obligatory host can cause extinction of a dependent species.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    }
+  ]
+}
