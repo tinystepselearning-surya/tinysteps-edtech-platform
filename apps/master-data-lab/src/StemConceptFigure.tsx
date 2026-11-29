@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import {conceptFigureFor,type Mark} from '../../../packages/academy/content/school-stem-concept-figures';
 function FigureMark({mark:m}:{mark:Mark}){
  switch(m.kind){
@@ -8,12 +9,16 @@ function FigureMark({mark:m}:{mark:Mark}){
  case 'path':return <path d={m.d} fill={m.fill??'none'} stroke={m.stroke} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={m.dash?'4 3':undefined}/>;
  }
 }
-export function StemConceptFigure({lessonId}:{lessonId:string}){
+export function StemConceptFigure({lessonId,catalogue}:{lessonId:string;catalogue:boolean}){
+ const [step,setStep]=useState(1);
  const f=conceptFigureFor(lessonId);if(!f)return null;
+ const shown=catalogue?f.reasoning.length:step;
  return <figure className="stem-visual-example stem-concept-figure" data-lesson-id={lessonId}>
   <h3>{f.title}</h3>
   <svg viewBox={'0 0 360 '+f.height} role="img" aria-label={f.description}>{f.marks.map((mark,i)=><FigureMark key={i} mark={mark}/>)}</svg>
-  <ol className="stem-worked-steps">{f.reasoning.map((s,i)=><li key={i}>{s}</li>)}</ol>
-  <figcaption>{f.takeaway}</figcaption>
+  {!catalogue&&<p className="stem-walkthrough-count" aria-live="polite">Reasoning step {shown} of {f.reasoning.length}</p>}
+  <ol className="stem-worked-steps">{f.reasoning.map((s,i)=><li key={i} hidden={i>=shown}>{s}</li>)}</ol>
+  <figcaption hidden={shown<f.reasoning.length}>{f.takeaway}</figcaption>
+  {!catalogue&&<div className="stem-walkthrough-controls" aria-label="Visual reasoning walkthrough"><button type="button" disabled={step===1} onClick={()=>setStep(s=>Math.max(1,s-1))}>Previous reasoning step</button><button type="button" disabled={step===f.reasoning.length} onClick={()=>setStep(s=>Math.min(f.reasoning.length,s+1))}>Show next reasoning step</button><button type="button" disabled={step===f.reasoning.length} onClick={()=>setStep(f.reasoning.length)}>Show all reasoning</button></div>}
  </figure>;
 }
