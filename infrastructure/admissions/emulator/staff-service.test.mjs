@@ -256,6 +256,43 @@ test('one-time owner bootstrap, scoped delegation, protected accounts and pagina
   const inviteHistory=await svc.auditHistory(owner.token,{personId:invited.personId,limit:25,after:null});
   assert.ok(inviteHistory.events.some(e=>e.action==='invitation-completed'));
   assert.doesNotMatch(JSON.stringify(inviteHistory),/secretDigest|password|example\\.invalid/);
+  // P05.3: uncertain delivery, explicit cancellation and interrupted reset recovery.
+  const recoveryMail=[];let deliveryFails=true,resetFails=true,redeemFails=true;
+  const recoverySvc=createStaffService({...env,deliverInvitation:async message=>{recoveryMail.push(message);if(deliveryFails){deliveryFails=false;throw Error('synthetic transport uncertainty');}},afterInvitationProvider:async()=>{if(redeemFails){redeemFails=false;throw Error('synthetic redemption interruption');}},afterInvitationReset:async()=>{if(resetFails){resetFails=false;throw Error('synthetic reset interruption');}}});
+  const recoveryEmail='sample-recovery-staff@example.invalid',recoveryPassword=randomUUID();
+  let recovery=await svc.execute(owner.token,cmd('create',{displayName:'Sample Staff Recovery',email:recoveryEmail}));
+  recovery=await svc.execute(owner.token,cmd('map',{...target(recovery),role:'central-admissions',funnel:'physical',campus:null}));
+  const recoveryTarget=target(recovery);
+  assert.equal((await recoverySvc.invitationStatus(owner.token,recovery.personId)).state,'not-issued');
+  const uncertain=await recoverySvc.issueInvitation(owner.token,recoveryTarget);assert.equal(uncertain.deliveryState,'uncertain');
+  const state=await recoverySvc.invitationStatus(owner.token,recovery.personId);
+  assert.equal(state.deliveryState,'uncertain');assert.equal(state.expired,false);assert.doesNotMatch(JSON.stringify(state),/secretDigest|emailDigest|providerSubject/);
+  await assert.rejects(()=>recoverySvc.invitationStatus(fresh,recovery.personId),/Owner authority/);
+  const cancel={...recoveryTarget,inviteId:state.inviteId};
+  await assert.rejects(()=>recoverySvc.revokeInvitation(fresh,cancel),/Owner authority/);
+  await assert.rejects(()=>recoverySvc.revokeInvitation(owner.token,{...cancel,inviteId:'invite-unknown'}),/Revocation unavailable/);
+  const acceptance={personId:recovery.personId,secret:recoveryMail[0].secret,password:recoveryPassword};
+  // Possession can prove synthetic delivery even when acknowledgement was uncertain.
+  await assert.rejects(()=>recoverySvc.redeemInvitation(acceptance),/synthetic redemption interruption/);
+  await doc('invitations',recovery.personId).update({expiresAt:Date.now()-1});
+  assert.equal((await recoverySvc.invitationStatus(owner.token,recovery.personId)).expired,true);
+  await assert.rejects(()=>recoverySvc.redeemInvitation(acceptance),/Invitation unavailable/);
+  await assert.rejects(()=>recoverySvc.revokeInvitation(owner.token,cancel),/synthetic reset interruption/);
+  assert.equal((await recoverySvc.invitationStatus(owner.token,recovery.personId)).state,'revocation-pending');
+  await assert.rejects(()=>svc.execute(owner.token,cmd('activate',recoveryTarget)),/Activation unavailable/);
+  await assert.rejects(()=>recoverySvc.redeemInvitation(acceptance),/Invitation unavailable/);
+  const revoked=await recoverySvc.revokeInvitation(owner.token,cancel);
+  assert.equal(revoked.state,'revoked');assert.deepEqual(await recoverySvc.revokeInvitation(owner.token,cancel),revoked);
+  const resetProvider=await auth.getUserByEmail(recoveryEmail);assert.equal(resetProvider.disabled,true);assert.equal(resetProvider.emailVerified,false);
+  const revokedRecord=(await doc('invitations',recovery.personId).get()).data();assert.equal(revokedRecord.secretDigest,undefined);assert.equal(revokedRecord.providerSubject,undefined);
+  const replacement=await recoverySvc.issueInvitation(owner.token,recoveryTarget);assert.equal(replacement.deliveryState,'adapter-accepted');
+  await assert.rejects(()=>recoverySvc.revokeInvitation(owner.token,cancel),/Revocation unavailable/);
+  await assert.rejects(()=>recoverySvc.redeemInvitation(acceptance),/Invitation unavailable/);
+  await recoverySvc.redeemInvitation({...acceptance,secret:recoveryMail[1].secret});
+  recovery=await svc.execute(owner.token,cmd('activate',recoveryTarget));assert.equal(recovery.provisioning,'enabled');
+  const recoveryHistory=await svc.auditHistory(owner.token,{personId:recovery.personId,limit:25,after:null});
+  assert.ok(recoveryHistory.events.some(e=>e.action==='invitation-revoked'));assert.ok(recoveryHistory.events.some(e=>e.action==='invitation-delivery-uncertain'));
+  assert.doesNotMatch(JSON.stringify(recoveryHistory),/synthetic transport uncertainty|secretDigest|password/);
   await doc('members',ownerPerson.personId).update({status:'inactive'});await assert.rejects(()=>svc.list(owner.token),/Owner identity unavailable/);await assert.rejects(()=>svc.bootstrapOwner(owner.token),/Owner identity unavailable/);
  }finally{await env.close();}
 });
