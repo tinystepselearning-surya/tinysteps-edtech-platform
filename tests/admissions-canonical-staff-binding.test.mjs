@@ -47,3 +47,12 @@ test('P05.9 invitation review cannot authorize provider or membership activation
  assert.ok(m.experiment.transitions.every(([a,z])=>m.experiment.states.includes(a)&&m.experiment.states.includes(z)));
  assert.ok(!m.experiment.states.includes('active'));
 });
+
+test('P05.10 provider experiment holds production and all business authority',()=>{
+ const m=json('../infrastructure/admissions/production/staff-provider-lifecycle-review.proposed.json');
+ const b=json('../infrastructure/admissions/production/staff-canonical-binding.proposed.json');
+ assert.equal(m.source.osCommit,b.osCommit);assert.equal(m.status,'review-only');assert.equal(m.productionAuthorized,false);assert.equal(m.productionEndpoint,null);assert.equal(m.extensionAllocation,null);
+ assert.equal(m.target,'demo-tiny-steps-admissions');assert.equal(m.businessAccess,false);assert.equal(m.administrativeGrant,false);assert.equal(m.restoreEnabled,false);assert.equal(m.archiveEnabled,false);
+ assert.equal(m.recipientVerification,'trusted-fictional-provider-fixture-only');assert.equal(m.enablePolicy,'single-reserved-attempt-observation-only-recovery');
+ assert.deepEqual(m.states,['activation-held','enable-pending','active-no-role','revoke-pending','revoked']);
+});
