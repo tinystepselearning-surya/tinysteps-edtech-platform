@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "organization": "Sri Raama Educational Institutions",
+  "sourceKind": "institution-published historical brochure transcription",
+  "sources": [
+    {
+      "edition": 2023,
+      "url": "https://www.sriraama.in/wp-content/uploads/2024/02/Sri_Raama_Folder_2023.pdf"
+    },
+    {
+      "edition": 2025,
+      "url": "https://www.sriraama.in/wp-content/uploads/2025/01/Sri_Raama_Folder_2025.pdf"
+    }
+  ],
+  "resultPanels": [
+    {
+      "edition": 2023,
+      "engineering": 50,
+      "medicalRelated": 36,
+      "ipe": 10,
+      "engineeringPage": 2,
+      "medicalPage": 2,
+      "ipePage": 2
+    },
+    {
+      "edition": 2025,
+      "engineering": 54,
+      "medicalRelated": 42,
+      "ipe": 43,
+      "engineeringPage": 1,
+      "medicalPage": 2,
+      "ipePage": 2
+    }
+  ],
+  "repeatedPanelEntries": {
+    "engineering": 3,
+    "medicalRelated": 18
+  },
+  "panelNote": "These figures count displayed records in the original brochures, not counts of independently confirmed admissions, unique students or success rates. The 2025 edition repeats at least three engineering and eighteen medical-related entries from the earlier edition; the panels must not be added together as fresh annual results. The medical panel also includes a veterinary-related listing; it is not a count of MBBS seats.",
+  "iitDestinations": [
+    "IIT Kharagpur",
+    "IIT (ISM) Dhanbad",
+    "IIT Roorkee"
+  ],
+  "nitDestinations": [
+    "NIT Jamshedpur"
+  ],
+  "ipeResults": [
+    {
+      "edition": 2023,
+      "year": "2023 brochure",
+      "rows": [
+        [
+          "Junior MPC",
+          466,
+          470
+        ],
+        [
+          "Junior BiPC",
+          433,
+          440
+        ],
+        [
+          "Senior MPC",
+          987,
+          1000
+        ],
+        [
+          "Senior BiPC",
+          987,
+          1000
+        ]
+      ]
+    },
+    {
+      "edition": 2025,
+      "year": "2024 IPE",
+      "rows": [
+        [
+          "Junior MPC",
+          467,
+          470
+        ],
+        [
+          "Junior BiPC",
+          437,
+          440
+        ],
+        [
+          "Junior MEC",
+          489,
+          500
+        ],
+        [
+          "Junior CEC",
+          477,
+          500
+        ],
+        [
+          "Senior MPC",
+          990,
+          1000
+        ],
+        [
+          "Senior BiPC",
+          987,
+          1000
+        ]
+      ]
+    }
+  ],
+  "destinationExamples": [
+    {
+      "edition": 2023,
+      "engineering": [
+        "IIT Kharagpur",
+        "IIT Dhanbad",
+        "NIT Jamshedpur",
+        "JNTU",
+        "Kakatiya University",
+        "CBIT"
+      ],
+      "medical": [
+        "Gandhi Medical College",
+        "Osmania Medical College",
+        "Kakatiya Medical College",
+        "RIMS Adilabad",
+        "Government Medical College Mahabubnagar"
+      ]
+    },
+    {
+      "edition": 2025,
+      "engineering": [
+        "IIT Roorkee",
+        "IIT Kharagpur",
+        "IIT Dhanbad",
+        "NIT Jamshedpur",
+        "JNTU Hyderabad",
+        "JNTU Sultanpur",
+        "CBIT",
+        "BVRIT"
+      ],
+      "medical": [
+        "Government Medical College Mahabubabad",
+        "Government Medical College Mahabubnagar",
+        "Government Medical College Suryapet",
+        "Government Medical College Mancherial",
+        "Government Medical College Sangareddy",
+        "Government Medical College Nalgonda"
+      ]
+    }
+  ],
+  "displayedScores": [
+    {
+      "edition": 2023,
+      "year": "2023 brochure",
+      "rows": [
+        [
+          "Junior MPC",
+          "466 × 2; 465; 464"
+        ],
+        [
+          "Junior BiPC",
+          "433; 432; 431"
+        ],
+        [
+          "Senior MPC",
+          "987"
+        ],
+        [
+          "Senior BiPC",
+          "987; 978"
+        ]
+      ]
+    },
+    {
+      "edition": 2025,
+      "year": "2024 IPE panel",
+      "rows": [
+        [
+          "Junior MPC",
+          "467 × 6; 466 × 4; 465 × 7; 464 × 2"
+        ],
+        [
+          "Junior BiPC",
+          "437; 436; 435 × 2; 434; 433 × 3; 432 × 2; 431; 430 × 2"
+        ],
+        [
+          "Junior MEC",
+          "489; 482 × 2; 476; 473"
+        ],
+        [
+          "Junior CEC",
+          "477"
+        ],
+        [
+          "Senior MPC",
+          "990; 982; 980"
+        ],
+        [
+          "Senior BiPC",
+          "987; 980"
+        ]
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 import type {ReviewView} from '../../../packages/academy/site/review-routes';
 import {SiteLink} from './PublicLinks';
+import {InstitutionalAchievementsLink} from './InstitutionalAchievementsLink';
 import {InteractiveLab} from './InteractiveLab';
 import {AdvancedLabPreview} from './AdvancedLabPreview';
 import {AdvancedAssessmentPreview} from './AdvancedAssessmentPreview';
@@ -37,6 +38,7 @@ export function AcademyHome({go}:{go:Go}){
  <section className="inst-section premium-section"><div className="premium-section-heading"><p className="eyebrow">02 / HOW WE LEARN</p><h2>Understand, explore, apply.</h2><p>Discover the ideas behind equations, investigate scientific models, practise independently and reflect on your progress.</p></div><div className="premium-tool-grid">{[{title:'Concept learning',symbol:'∑',text:'Understand why a principle works before applying it.'},{title:'Interactive science',symbol:'ψ',text:'Change variables and predict what will happen.'},{title:'Purposeful practice',symbol:'✓',text:'Attempt original questions and study explained solutions.'},{title:'Revision and reflection',symbol:'↻',text:'Use feedback to decide which ideas need another look.'}].map((d,i)=><article key={d.title}><span className="tool-symbol" aria-hidden="true">{d.symbol}</span><span className="tool-number">0{i+1}</span><h3>{d.title}</h3><p>{d.text}</p></article>)}</div></section>
  <InteractiveLab go={go}/>
  <section className="inst-section premium-section" aria-labelledby="available-jee-title"><div className="premium-section-heading"><p className="eyebrow">03 / AVAILABLE NOW</p><h2 id="available-jee-title">Start with JEE Main</h2><p>Explore the currently available study materials by subject, or enter the dedicated programme workspace.</p></div><SubjectDeck go={go}/><div className="premium-study-strip"><div><h3>Build a preparation routine</h3><p>Learn, practise, review mistakes and revisit concepts.</p></div><SiteLink to="jee" go={go} className="inst-primary">Open JEE Main</SiteLink></div></section>
+ <InstitutionalAchievementsLink/>
  <p className="inst-note premium-scope">Programme availability varies. Currently available JEE Main materials are based on the historical 2026 Paper 1 reference; consult <SiteLink to="exam-guide" go={go}>official examination sources</SiteLink> for current requirements.</p></section>;
 }
 export function JeeStudyWorkspace({go}:{go:Go}){

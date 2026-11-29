@@ -1,3 +1,4 @@
+import {brochureFacts} from './admissions-academic-catalogue.mjs';
 // Page-by-page editorial extraction of the 2023 and 2025 institution-published brochures.
 // Historical observations, never a live offering, seat count, current result or facility guarantee.
 export const brochureRoutes=Object.freeze([
@@ -37,14 +38,7 @@ export const residentialFeatures=Object.freeze([
  {title:'Student safety and health',text:'Continuous security, CCTV monitoring and access to medical services.'},
  {title:'Wellbeing and family connection',text:'Parent interaction, daily indoor games and weekly outdoor games for physical wellbeing and stress relief.'}
 ]);
-export const ipeResults=Object.freeze([
- {edition:2023,year:'2023 brochure',rows:[['Junior MPC',466,470],['Junior BiPC',433,440],['Senior MPC',987,1000],['Senior BiPC',987,1000]]},
- {edition:2025,year:'2024 IPE',rows:[['Junior MPC',467,470],['Junior BiPC',437,440],['Junior MEC',489,500],['Junior CEC',477,500],['Senior MPC',990,1000],['Senior BiPC',987,1000]]}
-]);
-export const destinationExamples=Object.freeze([
- {edition:2023,engineering:['IIT Kharagpur','IIT Dhanbad','NIT Jamshedpur','JNTU','Kakatiya University','CBIT'],medical:['Gandhi Medical College','Osmania Medical College','Kakatiya Medical College','RIMS Adilabad','Government Medical College Mahabubnagar']},
- {edition:2025,engineering:['IIT Roorkee','IIT Kharagpur','IIT Dhanbad','NIT Jamshedpur','JNTU Hyderabad','JNTU Sultanpur','CBIT','BVRIT'],medical:['Government Medical College Mahabubabad','Government Medical College Mahabubnagar','Government Medical College Suryapet','Government Medical College Mancherial','Government Medical College Sangareddy','Government Medical College Nalgonda']}
-]);
+export const {ipeResults,destinationExamples}=brochureFacts;
 export const photoSlots=Object.freeze([
  {id:'founder-vijay-vardhan',type:'portrait',label:'V. Vijay Vardhan'},
  {id:'academic-director-hari-prasad',type:'portrait',label:'K. Hari Prasad'},
@@ -89,8 +83,5 @@ export const brochureReasons=Object.freeze([
  {id:'hostel',reason:'Home-like residential environment',disposition:'covered',route:'campus-life'}
 ]);
 // Score distributions of the entries pictured in the IPE panels, not all enrolled students.
-export const displayedScores=Object.freeze([
- {edition:2023,year:'2023 brochure',rows:[['Junior MPC','466 × 2; 465; 464'],['Junior BiPC','433; 432; 431'],['Senior MPC','987'],['Senior BiPC','987; 978']]},
- {edition:2025,year:'2024 IPE panel',rows:[['Junior MPC','467 × 6; 466 × 4; 465 × 7; 464 × 2'],['Junior BiPC','437; 436; 435 × 2; 434; 433 × 3; 432 × 2; 431; 430 × 2'],['Junior MEC','489; 482 × 2; 476; 473'],['Junior CEC','477'],['Senior MPC','990; 982; 980'],['Senior BiPC','987; 980']]}
-]);
+export const {displayedScores}=brochureFacts;
 export const corporateOffice=Object.freeze({address:'Plots 130–131, Gate 3, beside Bajaj Electronics, opposite APR Logistics, Mathrusree Nagar, Miyapur, Hyderabad, Telangana, India',phones:Object.freeze(['+918184981234','+918184991234'])});
