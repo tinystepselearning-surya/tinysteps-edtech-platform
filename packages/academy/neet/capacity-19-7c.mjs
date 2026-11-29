@@ -33,10 +33,10 @@ const stop=new Set(['the','a','an','of','in','to','is','are','for','and','which'
 const words=s=>new Set(s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)?.filter(w=>!stop.has(w))??[]);
 export function lexicalReviewHints(threshold=.72){
  require(Number.isFinite(threshold)&&threshold>=.5&&threshold<=1,'Invalid lexical threshold');
- const index=new Map(),hints=[];
+ const index=new Map(),hints=[],newIds=new Set(added.map(q=>q.id));
  for(const q of all){
   const tokens=words(q.stem),group=index.get(q.conceptId)??[];
-  for(const prev of group){const common=[...tokens].filter(w=>prev.tokens.has(w)).length,union=new Set([...tokens,...prev.tokens]).size;const score=union?common/union:0;if(common>=4&&score>=threshold&&(q.id.includes('-c')||prev.id.includes('-c')))hints.push({left:prev.id,right:q.id,conceptId:q.conceptId,score:Number(score.toFixed(3)),status:'manual-semantic-review-required'})}
+  for(const prev of group){const common=[...tokens].filter(w=>prev.tokens.has(w)).length,union=new Set([...tokens,...prev.tokens]).size;const score=union?common/union:0;if(common>=4&&score>=threshold&&(newIds.has(q.id)||newIds.has(prev.id)))hints.push({left:prev.id,right:q.id,conceptId:q.conceptId,score:Number(score.toFixed(3)),status:'manual-semantic-review-required'})}
   group.push({id:q.id,tokens});index.set(q.conceptId,group);
  }
  return hints.sort((a,b)=>b.score-a.score||a.left.localeCompare(b.left)||a.right.localeCompare(b.right))
