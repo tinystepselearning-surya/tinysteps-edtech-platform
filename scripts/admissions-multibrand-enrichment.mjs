@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,existsSync,rmSync} from 'node:fs';
 import {leaders,authoritySources} from './admissions-leadership-content.mjs';
+import {refineInstitutionalPage} from './admissions-institutional-experience.mjs';
+import {campusMaps} from './admissions-campus-map-evidence.mjs';
 import {pages,heldLocations,pathways,campusContacts,sources,admissionsEmail} from './admissions-public-content.mjs';
 const origin='https://admissions.tinystepslearning.com',base='/sri-rama/',fees=base+'fees/';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -110,6 +112,7 @@ export function enrichMultibrand(out){
   }
   if(page.kind==='programme')html=addSection(html,section('programme-admission','Planning '+page.programme.name+' admissions',p('Confirm the campus, course structure, eligibility, academic year and total cost before enrolling.')+'<div class="w77-actions">'+a(base+'campuses/','Compare campus profiles','action')+a(fees,'Fee guidance')+a(base+'apply/','Admission guidance')+'</div>'));
   if(page.kind==='guidance')html=addSection(html,section('admission-checklist','A practical admission checklist','<ol class="learning-steps">'+['Choose a programme and academic year.','Confirm subject eligibility and available campuses.','Request a campus visit and discuss teaching and residential arrangements.','Request the written fee structure, due dates and refund conditions.','Confirm application documents and payment instructions directly with the institution.'].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+a(fees,'Understand fee components','action')));
+  html=refineInstitutionalPage(html,page);
   writeFileSync(target,html);
  }
  // Fees guidance only: no invented prices, discount, seat count, or enrolment transaction.
@@ -138,5 +141,5 @@ export function enrichMultibrand(out){
  }
  const combinations=pages.filter(x=>x.campus).flatMap(x=>pathways.map(y=>({campus:x.campus.slug,programme:y.slug,publication:'BLOCKED',reason:heldLocations.includes(x.campus.slug)?'Campus identity and programme availability require confirmation':'Campus-specific programme availability and differentiated content require confirmation'})));
  assert.equal(combinations.length,63);
- return {routes,combinations,feesPath:fees,leadershipPortraits:hasPortraits?'OWNER_WEBP_PAIR':'ORIGINAL_FALLBACK_AWAITING_UPLOAD',priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
+ return {routes,combinations,campusMapEvidence:Object.values(campusMaps),feesPath:fees,leadershipPortraits:hasPortraits?'OWNER_WEBP_PAIR':'ORIGINAL_FALLBACK_AWAITING_UPLOAD',priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
 }
