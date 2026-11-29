@@ -73,3 +73,7 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 @media(max-width:760px){.sr-hero .hero-grid{grid-template-columns:minmax(0,1fr)}.sr-hero .w77-title-sub{font-size:clamp(1.05rem,5.4vw,1.5rem)}.sr-hero .w77-title-main{font-size:clamp(2.7rem,11vw,4.1rem)}.sr-pathway-grid,.sr-campus-grid,.sr-experience-grid,.sr-results-band{grid-template-columns:minmax(0,1fr)}.sr-pathway:last-child{grid-column:auto}.sr-pathway{min-height:0;padding:20px}.sr-brochure-link{padding:20px 0 0;border-left:0;border-top:1px solid #a0b8d36b}.sr-leadership-section .w77-leader-profile{padding:20px 0}.sr-journey-nav{gap:10px 15px}.sr-hero-orbits{height:140px}.sr-streams{padding:16px}.sr-stream-links{grid-template-columns:1fr}.sr-campus-tile{padding:16px}.sr-admission-steps{gap:10px}.sr-admission-steps a{padding:13px}}
 @media(prefers-reduced-motion:no-preference){@media(hover:hover){.sr-campus-tile,.sr-pathway{transition:box-shadow .25s,transform .25s}.sr-campus-tile:hover,.sr-pathway:hover{transform:translateY(-3px);box-shadow:0 12px 25px #10274424}}}
 @media print{.sr-pathway,.sr-results-band,.sr-hero-graphic{break-inside:avoid-page}.sr-campus-tile,.sr-feature{break-inside:avoid-page}.sr-hero-orbits{height:100px}}
+
+/* Preview release: allow long section titles to wrap inside the mobile navigator. */
+.section-links a{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.section-nav .wrap,.section-links{max-width:100%;min-width:0}
