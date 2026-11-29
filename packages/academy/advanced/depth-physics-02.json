@@ -1,0 +1,849 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-depth-p-measurement-01-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A pendulum model proposes T=C L^a g^b, with C dimensionless. Its length is reported as 1.20 m. Which statements are valid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a=−1/2 and b=1/2"
+        },
+        {
+          "id": "b",
+          "text": "a=1/2 and b=−1/2"
+        },
+        {
+          "id": "c",
+          "text": "1.20 m has two significant digits"
+        },
+        {
+          "id": "d",
+          "text": "Dimensional analysis alone cannot determine C"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "Equate L exponents a+b=0 and time exponent −2b=1. C remains dimensionless and undetermined. 1.20 has three significant digits.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-measurement-03-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A sensor gives output V=0.2+2x when x is in cm. A second calibration at the same temperature reads 0.2 V at x=0. In an experiment V rises from 1.2 to 3.2 V. Find the displacement in cm.",
+      "correct": "1",
+      "solution": "The fixed offset cancels in the difference: Δx=(3.2−1.2)/2=1 cm. Corrected endpoints are 0.5 and 1.5 cm.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-kinematics-03-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A particle moves counterclockwise on a radius 2 m circle at angular speed 3 rad/s. At the rightmost point a nonrotating frame has upward velocity 4 m/s and acceleration 18 m/s² leftward. Which statements about the relative motion at this instant are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Relative acceleration is 36 m/s² leftward"
+        },
+        {
+          "id": "b",
+          "text": "Relative velocity is zero"
+        },
+        {
+          "id": "c",
+          "text": "Relative acceleration is zero"
+        },
+        {
+          "id": "d",
+          "text": "Relative velocity is 2 m/s upward"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Lab velocity is 6 m/s upward, lab acceleration 18 m/s² left. Subtract frame velocity and acceleration as vectors. Zero instantaneous acceleration does not mean the trajectory is a straight line.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-collisions-01-04",
+      "subject": "physics",
+      "chapterId": "ja26-physics-collisions",
+      "conceptIds": [
+        "ja26-physics-collisions-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two particles of masses 2 kg and 3 kg are initially at rest on a smooth horizontal surface. An internal spring releases, then an external impulse of 10 N s acts on the 2 kg particle to the right. Find the final centre-of-mass speed in m/s.",
+      "correct": "2",
+      "solution": "Internal spring forces cancel in total momentum. The external impulse supplies total momentum 10 kg m/s, so centre-of-mass speed=10/5=2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-rotation-01-05",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A rigid disk of inertia 0.5 kg m² initially rotates at 4 rad/s. A tangential impulse of 3 N s at radius 0.5 m acts opposite its rotation. Find the rotational kinetic energy immediately afterward in J.",
+      "correct": "0.25",
+      "solution": "Initial angular momentum 2; opposing angular impulse 1.5; final angular momentum 0.5. Energy L²/(2I)=0.25 J. Linear impulse must be converted to angular impulse.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-oscillations-02-06",
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For a driven oscillator with mass m, spring constant k and viscous drag b>0, consider steady-state displacement amplitude. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At ω=√(k/m), increasing b lowers displacement amplitude"
+        },
+        {
+          "id": "b",
+          "text": "The mean dissipated power is zero in steady state"
+        },
+        {
+          "id": "c",
+          "text": "At ω=√(k/m), the displacement lags force by π/2"
+        },
+        {
+          "id": "d",
+          "text": "Maximum displacement amplitude always occurs at √(k/m)"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "A=F₀/√((k−mω²)²+b²ω²); at natural frequency A=F₀/(bω). Peak displacement occurs at √(k/m−b²/(2m²)) if real and positive. Mean power balances positive dissipation.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-elasticity-02-07",
+      "subject": "physics",
+      "chapterId": "ja26-physics-elasticity",
+      "conceptIds": [
+        "ja26-physics-elasticity-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "An isotropic linear elastic solid is subjected separately to hydrostatic pressure p and simple shear stress τ, both within the linear regime. Which expressions describe the respective magnitude of volumetric strain and engineering shear strain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "K/p and G/τ"
+        },
+        {
+          "id": "b",
+          "text": "p/G and τ/Y"
+        },
+        {
+          "id": "c",
+          "text": "p/Y and τ/K"
+        },
+        {
+          "id": "d",
+          "text": "p/K and τ/G"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Bulk modulus K relates hydrostatic pressure to fractional volume change; shear modulus G relates shear stress to shear strain. Young modulus relates axial stress to axial strain in uniaxial loading.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-gravitation-02-08",
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two satellites orbit Earth in the same equatorial plane in the prograde direction. Satellite A is geostationary at radius r; satellite B follows a circular orbit at r/4. Find the number of complete revolutions B makes in one rotation of Earth.",
+      "correct": "8",
+      "solution": "Kepler scaling T∝r^(3/2). T_B/T_A=(1/4)^(3/2)=1/8. A geostationary satellite has orbital period equal to Earth's sidereal rotation period.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-fluids-01-09",
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A cube of side 0.2 m and density 750 kg/m³ floats in water of density 1000 kg/m³. A downward force is applied until the top face just reaches the undisturbed water surface. Neglect surface tension; g=10 m/s². Find the force in N.",
+      "correct": "20",
+      "solution": "Volume=0.008 m³. At full submergence buoyancy=80 N, weight=60 N, so external downward force=20 N. At equilibrium the submerged fraction before forcing was 0.75.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-fluids-02-10",
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A spherical soap bubble has radius R and surface tension γ for each of its two interfaces. Four identical bubbles merge into a single bubble with total enclosed gas volume conserved. Ignore changes in γ. Which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Final excess pressure is 4^(−1/3) times the original"
+        },
+        {
+          "id": "b",
+          "text": "Final total surface energy is unchanged"
+        },
+        {
+          "id": "c",
+          "text": "Final radius is 4^(1/3)R"
+        },
+        {
+          "id": "d",
+          "text": "Final excess pressure is four times the original"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Volume conservation gives R_f=4^(1/3)R. Bubble excess pressure 4γ/R scales inversely with radius. Surface energy 8πγR², so final/initial energy=4^(−1/3).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-fluids-02-11",
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Water rises in a vertical capillary of radius 0.5 mm, with surface tension 0.075 N/m and contact angle 0°. Density is 1000 kg/m³ and g=10 m/s². A second capillary has twice the radius and contact angle 60°. Find the ratio of the first rise to the second.",
+      "correct": "4",
+      "solution": "h=2γ cosθ/(ρgr). Doubling radius and halving cosθ reduces height by four. First height=0.03 m, second=0.0075 m.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-waves-01-12",
+      "subject": "physics",
+      "chapterId": "ja26-physics-waves",
+      "conceptIds": [
+        "ja26-physics-waves-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Two equal waves y₁=A sin(kx−ωt) and y₂=A sin(kx+ωt) superpose. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At x=π/(2k), displacement amplitude is 2A"
+        },
+        {
+          "id": "b",
+          "text": "Every point oscillates with amplitude 2A"
+        },
+        {
+          "id": "c",
+          "text": "Adjacent nodes are separated by π/k"
+        },
+        {
+          "id": "d",
+          "text": "There is a net time-averaged energy flux in the +x direction for ideal equal counterpropagating waves"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Sum=2A sin(kx)cos(ωt). Nodes at kx=nπ, antinodes at kx=(n+1/2)π. Equal opposite travelling energy fluxes cancel.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-thermal-01-13",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "An insulated vessel contains 200 g water at 30°C. A 50 g ice cube at −10°C is added. Use c_water=4.2 J/(g K), c_ice=2.1 J/(g K), L=336 J/g. Neglect vessel heat capacity. Find the equilibrium temperature in °C, rounded to two decimals.",
+      "correct": "7.00",
+      "solution": "Heat water could lose to 0°C=25200 J. Warming and melting ice needs 1050+16800=17850 J. Remaining 7350 J warms 250 g liquid by 7350/1050=7°C.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-thermal-02-14",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A wall consists of two equal-area layers with thermal resistances 1 and 3 K/W, placed between 80°C and 20°C. Layer with resistance 1 is next to the hot side. Another identical resistance 3 layer is added in parallel to the entire original wall. Which statements hold for the steady ideal network?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The heat current through the original wall remains 15 W"
+        },
+        {
+          "id": "b",
+          "text": "The total heat current remains 15 W"
+        },
+        {
+          "id": "c",
+          "text": "Original interface temperature is 65°C"
+        },
+        {
+          "id": "d",
+          "text": "The added branch reduces original heat current to zero"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Original resistance=4; current=60/4=15 W, interface=80−15=65°C. Fixed boundary temperatures keep original current unchanged. Parallel 3 K/W adds 20 W, total 35 W.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-thermal-05-15",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Two black spheres have radii R and 2R, absolute temperatures 600 K and 300 K, respectively. Their surroundings are at 300 K. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hot sphere's peak wavelength is twice the cooler sphere's"
+        },
+        {
+          "id": "b",
+          "text": "Their emitted powers have ratio 16:1"
+        },
+        {
+          "id": "c",
+          "text": "Net radiative loss of the cooler sphere is zero"
+        },
+        {
+          "id": "d",
+          "text": "Their emitted powers have ratio 4:1 (hot:cool)"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Emission scales as R²T⁴, so ratio=16/4=4. Net exchange vanishes at surroundings temperature; Wien peak inversely scales with T.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-electrostatic-02-16",
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A uniformly charged insulating sphere of radius R has total charge Q. A concentric conducting shell with inner radius 2R and outer radius 3R has net charge −Q. In electrostatic equilibrium which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Electric field at r=R/2 is half that at r=R"
+        },
+        {
+          "id": "b",
+          "text": "Electric field in the metal is nonzero"
+        },
+        {
+          "id": "c",
+          "text": "The shell's outer surface carries zero net charge"
+        },
+        {
+          "id": "d",
+          "text": "Electric field at r=4R has magnitude kQ/(16R²)"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Inside uniform volume charge, Gauss law gives E=kQr/R³. In metal E=0, inner induced charge −Q, outer charge 0. Outside total charge is zero with spherical symmetry.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-magnetism-01-17",
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Two infinitely long parallel wires carry equal currents I in the same direction, with axes separated by 2a. A third wire halfway between them carries current I opposite to both. Which statements are true about the magnetic field from the first two wires and force on the third?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two repulsive forces on the third wire point in the same direction"
+        },
+        {
+          "id": "b",
+          "text": "The field from the first two wires is zero at the midpoint"
+        },
+        {
+          "id": "c",
+          "text": "The individual forces on the third wire are zero"
+        },
+        {
+          "id": "d",
+          "text": "The net magnetic force per unit length on the third wire is zero"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "Each source produces equal opposite B at midpoint. Opposite-current wires repel with equal magnitudes μ₀I²/(2πa), in opposite directions. Net force zero, individual forces nonzero.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-magnetism-03-18",
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A rectangular current loop has N turns, area A and current I. Its normal initially makes 60° with a uniform field B. It is rotated quasistatically to align the normal with the field. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Magnetic potential energy decreases by NIAB/2"
+        },
+        {
+          "id": "b",
+          "text": "Potential energy increases by NIAB/2"
+        },
+        {
+          "id": "c",
+          "text": "Initial torque magnitude is √3 NIAB/2"
+        },
+        {
+          "id": "d",
+          "text": "Initial torque magnitude is NIAB/2"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "μ=NI A. τ=μB sin60°. U=−μB cosθ changes from −μB/2 to −μB. This is an energy change of −μB/2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-induction-01-19",
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A single rigid conducting loop of resistance 2 Ω has area 0.1 m². A spatially uniform perpendicular magnetic field rises linearly from 0 to 4 T in 0.2 s, then falls linearly to 0 in 0.4 s. Neglect self-inductance. Find total Joule energy dissipated in J.",
+      "correct": "0.6",
+      "solution": "Emfs magnitudes 0.1×4/0.2=2 V and 1 V. Heat=E²t/R: 4×0.2/2+1×0.4/2=0.6 J. Currents reverse but heating remains positive.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-induction-04-20",
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A series RL circuit has resistance 6 Ω and inductive reactance 8 Ω at an AC source's frequency. The source rms voltage is 20 V. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rms current is 2 A"
+        },
+        {
+          "id": "b",
+          "text": "Power factor is 0.8"
+        },
+        {
+          "id": "c",
+          "text": "Average power dissipated is 24 W"
+        },
+        {
+          "id": "d",
+          "text": "Average power dissipated is 40 W"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Z=√(6²+8²)=10 Ω, I=2 A. cosφ=6/10=0.6; P=I²R=24 W. Apparent power VI=40 VA, not average watts.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-em-waves-02-21",
+      "subject": "physics",
+      "chapterId": "ja26-physics-em-waves",
+      "conceptIds": [
+        "ja26-physics-em-waves-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Three vacuum electromagnetic waves have wavelengths 10⁻² m, 5×10⁻⁷ m and 10⁻¹⁰ m. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The visible-wavelength wave travels faster than the microwave in vacuum"
+        },
+        {
+          "id": "b",
+          "text": "The longest wavelength is in the microwave region"
+        },
+        {
+          "id": "c",
+          "text": "Photon energy is proportional to wavelength"
+        },
+        {
+          "id": "d",
+          "text": "The shortest wavelength has the greatest photon energy"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "The three correspond approximately to microwave, visible and X-ray wavelengths. E=hc/λ, all propagate at c in vacuum.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-ray-optics-03-22",
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A prism of apex angle 60° has minimum deviation 30° for one wavelength. For a second wavelength its refractive index is √3. Which statements hold for a prism in air?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Minimum deviation for the second wavelength is 60°"
+        },
+        {
+          "id": "b",
+          "text": "The larger refractive index has smaller minimum deviation"
+        },
+        {
+          "id": "c",
+          "text": "Index for the first wavelength is √2"
+        },
+        {
+          "id": "d",
+          "text": "Both wavelengths have equal minimum deviation"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "At minimum deviation n=sin((A+δ)/2)/sin(A/2). First n=sin45°/sin30°=√2. For n=√3, sin((60+δ)/2)=√3/2 gives δ=60°.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-ray-optics-04-23",
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A ray travels inside glass of index 1.5 toward a planar interface with water of index 1.2. It has incidence angle θ measured from the normal, with sinθ=0.85. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Total internal reflection would occur for any incidence from water into glass"
+        },
+        {
+          "id": "b",
+          "text": "A real refracted ray in water has sin of its angle equal to 0.68"
+        },
+        {
+          "id": "c",
+          "text": "The critical angle has sine 0.8"
+        },
+        {
+          "id": "d",
+          "text": "Total internal reflection occurs"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Critical sine=1.2/1.5=0.8. The stated sinθ exceeds it. Snell's law would require sinθ_t=1.5×0.85/1.2>1; no propagating refracted ray. TIR requires denser-to-rarer travel.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-wave-optics-03-24",
+      "subject": "physics",
+      "chapterId": "ja26-physics-wave-optics",
+      "conceptIds": [
+        "ja26-physics-wave-optics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Unpolarised light of intensity I₀ passes an ideal polariser, then an analyser at 60° to the first. The transmitted beam strikes glass at Brewster incidence, with polarisation perpendicular to the plane of incidence. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Intensity after the analyser is I₀/8"
+        },
+        {
+          "id": "b",
+          "text": "All reflected light must vanish for the specified s-polarised beam"
+        },
+        {
+          "id": "c",
+          "text": "The incident p-polarised component would have zero reflectance at Brewster incidence"
+        },
+        {
+          "id": "d",
+          "text": "The analyser transmits I₀/4"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "First polariser gives I₀/2, analyser multiplies by cos²60°=1/4. Brewster zero reflection applies to p polarisation, not s.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-nuclear-02-25",
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A balanced nuclear reaction has initial total rest mass greater than final total rest mass by 0.004 u. Initial kinetic energy is 1 MeV and final products have no excitation. Use 1 u c²=931 MeV. Find total final kinetic energy in MeV.",
+      "correct": "4.724",
+      "solution": "Q=0.004×931=3.724 MeV. Energy conservation gives final kinetic energy=1+3.724=4.724 MeV. No excitation energy is retained.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-nuclear-03-26",
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A hypothetical balanced rearrangement combines 4 nucleons with mean binding energy 2 MeV each into one nucleus with binding energy 7 MeV per nucleon. Another rearrangement splits 200 nucleons from 7.6 to 8.5 MeV mean binding per nucleon. Find the ratio of energy released by the second to the first.",
+      "correct": "9",
+      "solution": "First gain=4(7−2)=20 MeV; second=200(8.5−7.6)=180 MeV. Ratio 9. Compare total binding energies, not per-nucleon values.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-p-quantum-03-27",
+      "subject": "physics",
+      "chapterId": "ja26-physics-quantum",
+      "conceptIds": [
+        "ja26-physics-quantum-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For the same Kα series, assume Moseley's relation √ν=C(Z−1). Element X has Z=21 and element Y Z=41. An X-ray tube is also operated at twice its initial accelerating voltage. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The characteristic line frequency for fixed target must double with accelerating voltage"
+        },
+        {
+          "id": "b",
+          "text": "Characteristic frequency ratio is 2"
+        },
+        {
+          "id": "c",
+          "text": "Continuous-spectrum minimum wavelength halves when accelerating voltage doubles"
+        },
+        {
+          "id": "d",
+          "text": "Characteristic frequency ν_Y/ν_X=4"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Moseley gives squared effective atomic number ratio (40/20)²=4. Cutoff λ_min=hc/(eV) depends on accelerating voltage, characteristic lines depend on target transitions.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}
