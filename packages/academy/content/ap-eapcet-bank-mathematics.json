@@ -365,15 +365,15 @@
     "conceptId": "ap26-mathematics-partial-fractions-topic-1",
     "subject": "mathematics",
     "difficulty": "application",
-    "stem": "In 1/[(x−1)(x+2)]=A/(x−1)+B/(x+2), find A.",
+    "stem": "Write (2x+1)/(x−1)² = A/(x−1)+B/(x−1)². Find B.",
     "options": [
-      "1/2",
+      "0",
+      "2",
       "3",
-      "1/3",
-      "−1/3"
+      "1"
     ],
     "answer": 2,
-    "solution": "Multiply by (x−1)(x+2), then set x=1: 1=3A.",
+    "solution": "Multiply by (x−1)²: 2x+1=A(x−1)+B. Substituting x=1 gives B=3; comparison of x coefficients gives A=2.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
