@@ -1,0 +1,873 @@
+[
+  {
+    "id": "p183-lesson-matrix-system",
+    "title": "Matrix structure and parameter-dependent systems",
+    "conceptIds": [
+      "math-matrix-operations",
+      "math-determinant",
+      "math-linear-systems"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a two-variable linear system AX=B, classify the coefficient matrix before solving. If det A is nonzero, the inverse exists and the solution is unique. If det A is zero, compare the equations: proportional left sides with proportional right sides give infinitely many solutions when one nonzero independent equation remains; inconsistent right sides give no solution. Transposing a product reverses factor order."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For x+2y=5 and 2x+ky=10, det A=k−4. When k≠4, subtract twice the first equation from the second to get (k−4)y=0, hence y=0 and x=5. When k=4 both equations coincide, so infinitely many solutions satisfy x+2y=5."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Replace the second right side by 11. Classify the solution at k=4 and solve at k=5. Check: at k=4 no solution; at k=5, y=1 and x=3."
+        },
+        {
+          "kind": "misconception",
+          "text": "A zero determinant does not by itself distinguish infinitely many solutions from no solution. A nonzero determinant cannot coexist with an inconsistent square system."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain what the determinant measures about invertibility and why the right-hand side matters in a singular system."
+        }
+      ]
+    }
+  },
+  {
+    "id": "p183-lesson-equilibrium-rolling",
+    "title": "Force balance, rolling resistance and acceleration",
+    "conceptIds": [
+      "physics-force-diagrams",
+      "physics-friction",
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Draw each external force on the chosen system and choose axes. For a level vehicle, vertical equilibrium gives N=mg if no other vertical forces act. A simple rolling-resistance model is Frr=Crr N opposite motion, with Crr dimensionless and empirically determined. The net horizontal force gives ma. Constant speed means zero horizontal acceleration, not absence of forces. Pure rolling and rolling resistance are distinct."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 400 kg cart on level ground moves forward under 160 N traction with Crr=0.03 and g=10 m/s². N=4000 N, resistance=120 N, net=40 N, so a=0.10 m/s². To maintain constant speed in this model, traction must instead be 120 N."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A 300 kg cart has Crr=0.02, g=10 m/s² and forward traction 90 N. Find resistance and acceleration. Check: 60 N and 0.10 m/s²."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not add centripetal force as a separate interaction or treat μsN as the actual rolling resistance. The simple resistance model does not describe all road or speed effects."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Draw a force diagram for a steadily moving cart and explain what happens if the forward traction drops below rolling resistance."
+        }
+      ]
+    }
+  },
+  {
+    "id": "p183-lesson-bonding-evidence",
+    "title": "Bonding models and evidence-based comparisons",
+    "conceptIds": [
+      "chem-lewis-bonding",
+      "chem-bond-orbitals",
+      "chem-intermolecular-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Choose a bonding model to match the property. Fajans' rule compares qualitative ionic polarisation; Born–Haber cycles apply Hess's law to ionic lattice enthalpy. Molecular orbital occupancy explains bond order and magnetism. Metallic conduction instead involves mobile electronic states across the solid. These models address different physical questions and cannot be substituted for each other."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For hypothetical MX, gas-ion formation from elements costs +450 kJ/mol and formation of solid MX from elements releases 350 kJ/mol. Lattice formation enthalpy is −350−450=−800 kJ/mol. In O₂⁺, removing one antibonding π* electron from O₂ increases bond order from 2 to 2.5 and leaves one unpaired electron."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the lattice dissociation enthalpy for an ionic solid with gas-ion preparation +600 kJ/mol and solid formation −300 kJ/mol. Then predict bond order of O₂⁻. Check: +900 kJ/mol and 1.5."
+        },
+        {
+          "kind": "misconception",
+          "text": "The sign of lattice enthalpy depends on the specified process. Fajans' rule does not provide an exact numerical covalency; bond order does not by itself determine all material properties."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain which bonding model can address lattice stability, relative covalent character, metallic conductivity and oxygen's magnetism."
+        }
+      ]
+    }
+  },
+  {
+    "id": "p183-rel-symmetric",
+    "title": "Relation with a missing diagonal",
+    "conceptIds": [
+      "math-relations",
+      "math-equivalence"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "On A={1,2,3}, R={(1,2),(2,1)}. Which classification is correct?",
+      "solution": "The two listed ordered pairs are reverses of each other, so symmetry holds. Reflexivity fails because (1,1) is absent, and transitivity fails because (1,2) and (2,1) imply a required but absent (1,1).",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Reflexive only",
+            "rationale": "No diagonal pair is present, so reflexivity fails."
+          },
+          {
+            "id": "choice-b",
+            "text": "Symmetric only",
+            "rationale": "Both reverse pairs occur, but diagonals needed for reflexivity and transitivity are missing."
+          },
+          {
+            "id": "choice-c",
+            "text": "Symmetric and transitive",
+            "rationale": "The chain 1R2 and 2R1 would require 1R1, which is absent."
+          },
+          {
+            "id": "choice-d",
+            "text": "Equivalence relation",
+            "rationale": "An equivalence relation must also be reflexive and transitive."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-rel-equivalence-count",
+    "title": "Equivalence relation ordered pairs",
+    "conceptIds": [
+      "math-relations",
+      "math-equivalence"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A set of five elements is partitioned into equivalence classes of sizes 2 and 3. How many ordered pairs belong to the induced equivalence relation?",
+      "solution": "Two elements are related exactly when they are in the same class. The first class contributes 2²=4 ordered pairs and the second contributes 3²=9, including self-pairs. No cross-class pairs occur, so the total is 13.",
+      "answer": {
+        "type": "numeric",
+        "value": "13"
+      }
+    }
+  },
+  {
+    "id": "p183-function-into",
+    "title": "Into function classification",
+    "conceptIds": [
+      "math-function-types",
+      "math-functions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A function from {1,2,3} to {a,b,c,d} sends 1 to a, 2 to b and 3 to c. Which classification is correct?",
+      "solution": "Every input maps to a distinct output, which proves injectivity. The range is {a,b,c}, a proper subset of the specified codomain. Thus the map is one-to-one and into, not onto.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "One-to-one and onto",
+            "rationale": "The output d is never attained, so the function is not onto."
+          },
+          {
+            "id": "choice-b",
+            "text": "Many-to-one and onto",
+            "rationale": "Distinct inputs have distinct outputs and d is omitted."
+          },
+          {
+            "id": "choice-c",
+            "text": "Many-to-one and into",
+            "rationale": "The outputs are distinct; the function is not many-to-one."
+          },
+          {
+            "id": "choice-d",
+            "text": "One-to-one and into",
+            "rationale": "All three outputs are different, and d is not attained."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-function-injective-count",
+    "title": "Counting injective maps",
+    "conceptIds": [
+      "math-function-types",
+      "math-functions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "How many injective functions exist from a three-element set to a five-element set?",
+      "solution": "Assign outputs to the three distinct inputs in order. The first has 5 choices, the second 4 unused choices, and the third 3. Injectivity forbids repeated outputs. Therefore there are 5×4×3=60 functions.",
+      "answer": {
+        "type": "numeric",
+        "value": "60"
+      }
+    }
+  },
+  {
+    "id": "p183-matrix-skew",
+    "title": "Skew-symmetric matrix test",
+    "conceptIds": [
+      "math-matrix-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which real matrix is skew-symmetric?",
+      "solution": "A real skew-symmetric matrix satisfies Aᵀ=−A. The diagonal must be zero, and opposite off-diagonal entries must be negatives of each other. Only the first matrix satisfies both conditions.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "[[0,−2],[2,0]]",
+            "rationale": "Transposition reverses its off-diagonal signs and leaves zeros on the diagonal, so Aᵀ=−A."
+          },
+          {
+            "id": "choice-b",
+            "text": "[[2,0],[0,2]]",
+            "rationale": "Its nonzero diagonal contradicts skew symmetry."
+          },
+          {
+            "id": "choice-c",
+            "text": "[[0,3],[3,0]]",
+            "rationale": "It equals its transpose, so it is symmetric, not skew-symmetric."
+          },
+          {
+            "id": "choice-d",
+            "text": "[[0,1],[0,0]]",
+            "rationale": "Its transpose is not its negative."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-matrix-trace-product",
+    "title": "Trace of matrix product",
+    "conceptIds": [
+      "math-matrix-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For A=[[1,3],[2,−1]] and B=[[2,0],[−1,4]], find the trace of AB.",
+      "solution": "Only diagonal entries of AB are needed. The first is 1×2+3×(−1)=−1; the second is 2×0+(−1)×4=−4. Their sum is −5. Trace is the sum of diagonal entries, not the determinant.",
+      "answer": {
+        "type": "numeric",
+        "value": "-5"
+      }
+    }
+  },
+  {
+    "id": "p183-det-row-operation",
+    "title": "Determinant under row changes",
+    "conceptIds": [
+      "math-determinant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A three-by-three matrix has determinant 7. Swap its first two rows, then multiply its third row by 3. Find the new determinant.",
+      "solution": "One row swap changes the determinant's sign to −7. Multiplying exactly one row by 3 multiplies the determinant by 3, giving −21. Multiplication of every row would instead introduce a factor of 3³.",
+      "answer": {
+        "type": "numeric",
+        "value": "-21"
+      }
+    }
+  },
+  {
+    "id": "p183-system-singular",
+    "title": "Inconsistent singular system",
+    "conceptIds": [
+      "math-linear-systems",
+      "math-determinant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Consider x+3y=8 and 2x+6y=17. Which statement is correct?",
+      "solution": "The second left side is twice the first. Any solution of the first equation would give 2x+6y=16, contradicting 17. The system is singular and inconsistent, so it has no solution.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Exactly one solution",
+            "rationale": "The coefficient rows are proportional, so the determinant vanishes."
+          },
+          {
+            "id": "choice-b",
+            "text": "Infinitely many solutions",
+            "rationale": "Doubling the first equation gives right side 16, not 17."
+          },
+          {
+            "id": "choice-c",
+            "text": "No solution",
+            "rationale": "The equations impose contradictory values on the same linear expression."
+          },
+          {
+            "id": "choice-d",
+            "text": "Exactly two solutions",
+            "rationale": "Two linear equations over the reals cannot have exactly two isolated solutions."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-equilibrium-components",
+    "title": "Force balance at a knot",
+    "conceptIds": [
+      "physics-force-diagrams",
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A stationary knot is acted on by 9 N east and 12 N north. Which third force keeps it in equilibrium?",
+      "solution": "Translational equilibrium requires the sum of each Cartesian component to vanish. The third force must have components (−9,−12) N when east and north are positive. Its magnitude is 15 N, but the direction is essential.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "9 N east and 12 N north",
+            "rationale": "This doubles the existing resultant rather than cancelling it."
+          },
+          {
+            "id": "choice-b",
+            "text": "12 N west and 9 N south",
+            "rationale": "These do not cancel the individual horizontal and vertical components."
+          },
+          {
+            "id": "choice-c",
+            "text": "9 N west and 12 N south",
+            "rationale": "Each component cancels the corresponding component of the given forces."
+          },
+          {
+            "id": "choice-d",
+            "text": "15 N due west",
+            "rationale": "The northward force would remain unbalanced."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-equilibrium-tension",
+    "title": "Symmetric supporting tensions",
+    "conceptIds": [
+      "physics-force-diagrams",
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A 40 N weight is held by two identical light strings, each making 30° with the horizontal on opposite sides. Find the tension in either string in N.",
+      "solution": "The horizontal tension components cancel by symmetry. Vertical equilibrium requires 2T sin 30°=40 N. Since sin 30°=1/2, T=40 N. Using the cosine for the vertical component would mistake the reference direction.",
+      "answer": {
+        "type": "numeric",
+        "value": "40"
+      }
+    }
+  },
+  {
+    "id": "p183-equilibrium-oblique",
+    "title": "Oblique string equilibrium",
+    "conceptIds": [
+      "physics-force-diagrams",
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A stationary knot is pulled downward by 60 N and horizontally left by 80 N. A single third string balances both. Find its tension in N.",
+      "solution": "The balancing string must pull upward with 60 N and rightward with 80 N. These are perpendicular components, so the tension magnitude is √(60²+80²)=100 N. Both components must be balanced simultaneously.",
+      "answer": {
+        "type": "numeric",
+        "value": "100"
+      }
+    }
+  },
+  {
+    "id": "p183-rolling-model",
+    "title": "Rolling resistance versus static friction",
+    "conceptIds": [
+      "physics-friction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which statement about rolling resistance on a level road is correct?",
+      "solution": "Ideal rigid pure rolling need not dissipate energy at the contact. Real rolling often involves material deformation and energy losses, producing resistance. The empirical model Frr=CrrN is distinct from the maximum static-friction law.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "It always equals μsN",
+            "rationale": "The limiting static-friction value is not a general rolling-resistance law."
+          },
+          {
+            "id": "choice-b",
+            "text": "It is always zero in real rolling",
+            "rationale": "Deformation of a wheel or surface can dissipate energy even without macroscopic sliding."
+          },
+          {
+            "id": "choice-c",
+            "text": "It must equal the wheel's weight",
+            "rationale": "Its magnitude depends on the contact and conditions, not simply the weight."
+          },
+          {
+            "id": "choice-d",
+            "text": "It can arise from deformation and energy loss",
+            "rationale": "Real wheels and surfaces can deform and dissipate energy during rolling."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-rolling-traction",
+    "title": "Traction against rolling resistance",
+    "conceptIds": [
+      "physics-friction",
+      "physics-newton-dynamics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A 200 kg cart on a level track moves forward. Take g=10 m/s², Crr=0.025 and constant forward traction 110 N. Ignore other drag. Find its acceleration in m/s².",
+      "solution": "Vertical equilibrium gives N=mg=2000 N. Rolling resistance is 0.025×2000=50 N, opposing motion. The net forward force is 110−50=60 N. Newton's second law gives a=60/200=0.3 m/s².",
+      "answer": {
+        "type": "numeric",
+        "value": "0.3"
+      }
+    }
+  },
+  {
+    "id": "p183-impulse-reversal",
+    "title": "Impulse from average force",
+    "conceptIds": [
+      "physics-momentum-impulse"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A 0.5 kg ball moves at 8 m/s east. A constant 12 N westward force acts for 0.5 s. Find the final velocity in m/s, taking east as positive.",
+      "solution": "Initial momentum is +0.5×8=4 kg m/s. The westward impulse is −12×0.5=−6 N s, giving final momentum −2 kg m/s. Divide by mass 0.5 kg to obtain −4 m/s, indicating westward motion.",
+      "answer": {
+        "type": "numeric",
+        "value": "-4"
+      }
+    }
+  },
+  {
+    "id": "p183-circle-force",
+    "title": "Centripetal force on a level road",
+    "conceptIds": [
+      "physics-centripetal-dynamics",
+      "physics-force-diagrams"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A car rounds a level unbanked curve at constant speed without skidding. In the ideal dry-friction model, what provides the inward horizontal force?",
+      "solution": "For a level road, weight and normal force balance vertically. Static friction from the road can supply the inward horizontal resultant mv²/r, while the speed remains constant and direction changes.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Static friction from the road",
+            "rationale": "The tyres roll without macroscopic slipping; static friction supplies the required radial component."
+          },
+          {
+            "id": "choice-b",
+            "text": "The vertical normal force alone",
+            "rationale": "The normal force is vertical and has no inward horizontal component on a level surface."
+          },
+          {
+            "id": "choice-c",
+            "text": "The weight alone",
+            "rationale": "Gravity acts vertically rather than toward the horizontal centre."
+          },
+          {
+            "id": "choice-d",
+            "text": "A separate centripetal interaction",
+            "rationale": "Centripetal force is the inward resultant, not an additional force."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-circle-limit",
+    "title": "Maximum non-skidding speed squared",
+    "conceptIds": [
+      "physics-centripetal-dynamics",
+      "physics-friction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "On a level circular road of radius 50 m, the static friction coefficient is 0.4 and g=10 m/s². In the ideal model, find the maximum non-skidding speed squared in m²/s².",
+      "solution": "Static friction must supply mv²/r and cannot exceed μs mg. At the limiting speed, mv²/r=μs mg. Cancel m to get v²=μs gr=0.4×10×50=200 m²/s². Mass does not affect this ideal limit.",
+      "answer": {
+        "type": "numeric",
+        "value": "200"
+      }
+    }
+  },
+  {
+    "id": "p183-lattice-cycle",
+    "title": "Lattice formation from a thermochemical cycle",
+    "conceptIds": [
+      "chem-lewis-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For a hypothetical ionic solid, the sum of enthalpies for preparing its gaseous ions from the elements is +610 kJ/mol. Its standard formation enthalpy is −290 kJ/mol. Find the lattice formation enthalpy in kJ/mol.",
+      "solution": "By Hess's law, gas-ion preparation plus lattice formation equals the direct formation enthalpy. Therefore ΔH_lattice,formation=−290−610=−900 kJ/mol. Dissociation would be +900 kJ/mol, but the requested process is formation.",
+      "answer": {
+        "type": "numeric",
+        "value": "-900"
+      }
+    }
+  },
+  {
+    "id": "p183-lattice-sign",
+    "title": "Lattice enthalpy convention",
+    "conceptIds": [
+      "chem-lewis-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "The lattice dissociation enthalpy of an ionic solid is +750 kJ/mol. What is the lattice formation enthalpy for the reverse process?",
+      "solution": "Lattice dissociation separates one mole of solid into the specified gaseous ions. Lattice formation is the exact reverse under the same convention and conditions. Its enthalpy is therefore −750 kJ/mol.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "+750 kJ/mol",
+            "rationale": "The sign would not reverse despite reversing the process."
+          },
+          {
+            "id": "choice-b",
+            "text": "−750 kJ/mol",
+            "rationale": "Reversal of a thermochemical process changes the sign, not the magnitude."
+          },
+          {
+            "id": "choice-c",
+            "text": "0 kJ/mol",
+            "rationale": "The two reverse steps together sum to zero; each individual step is nonzero."
+          },
+          {
+            "id": "choice-d",
+            "text": "−1500 kJ/mol",
+            "rationale": "There is no factor of two when reversing the same molar process."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-fajans-anion",
+    "title": "Anion polarisability comparison",
+    "conceptIds": [
+      "chem-lewis-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "According to Fajans' rule, which lithium halide is predicted to exhibit greatest covalent character?",
+      "solution": "The cation is fixed as Li⁺. In the halide series the electron cloud becomes larger and more polarisable down the group. Greater distortion increases predicted covalent character, so LiI is favoured by this qualitative rule.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "LiF",
+            "rationale": "Fluoride has the smallest and least readily distorted anion cloud in this series."
+          },
+          {
+            "id": "choice-b",
+            "text": "LiCl",
+            "rationale": "Chloride is less polarisable than bromide and iodide."
+          },
+          {
+            "id": "choice-c",
+            "text": "LiBr",
+            "rationale": "Bromide is less polarisable than iodide."
+          },
+          {
+            "id": "choice-d",
+            "text": "LiI",
+            "rationale": "Iodide has the largest, most polarisable anion cloud in this comparison."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-metal-carriers",
+    "title": "Electrical conduction in metals",
+    "conceptIds": [
+      "chem-bond-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In the simple metallic-bonding model, which particles are chiefly responsible for electrical conduction in solid copper?",
+      "solution": "Metallic bonding involves valence electrons delocalised over many atomic sites. An electric field drives electronic charge transport in the solid, whereas the positive ion cores remain associated with lattice sites.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Mobile delocalised electrons",
+            "rationale": "Electronic states extend through the metal and respond to an electric field."
+          },
+          {
+            "id": "choice-b",
+            "text": "Copper nuclei freely travelling through the lattice",
+            "rationale": "The nuclei are bound to lattice sites rather than being the main mobile charge carriers."
+          },
+          {
+            "id": "choice-c",
+            "text": "Chloride ions moving between lattice sites",
+            "rationale": "Pure copper contains no chloride ions."
+          },
+          {
+            "id": "choice-d",
+            "text": "Neutral copper atoms carrying net charge",
+            "rationale": "Neutral atoms have no net charge to transport in this model."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-mo-nitrogen-ion",
+    "title": "Bond order of nitrogen molecular ion",
+    "conceptIds": [
+      "chem-bond-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Using the standard valence MO ordering for N₂, find the bond order of N₂⁺ after removal of one electron from its highest occupied bonding orbital.",
+      "solution": "Neutral N₂ has eight bonding and two antibonding valence electrons, giving bond order 3. Removing one electron from its highest occupied bonding orbital leaves seven bonding and two antibonding electrons. Bond order=(7−2)/2=2.5.",
+      "answer": {
+        "type": "numeric",
+        "value": "2.5"
+      }
+    }
+  },
+  {
+    "id": "p183-mo-oxygen-anion",
+    "title": "Bond order of superoxide",
+    "conceptIds": [
+      "chem-bond-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "In the standard valence MO model for O₂, one additional electron occupies an antibonding π* orbital to form O₂⁻. Find the resulting bond order.",
+      "solution": "O₂ has eight bonding and four antibonding valence electrons. Adding one electron to an antibonding orbital changes the counts to eight and five. Therefore the bond order of O₂⁻ is (8−5)/2=1.5.",
+      "answer": {
+        "type": "numeric",
+        "value": "1.5"
+      }
+    }
+  },
+  {
+    "id": "p183-mo-boron-magnetism",
+    "title": "Boron molecule magnetic behaviour",
+    "conceptIds": [
+      "chem-bond-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "In the standard valence MO ordering for ground-state B₂, which statement is correct?",
+      "solution": "B₂ has six valence electrons: σ2s², σ*2s² and two electrons occupying distinct degenerate π2p bonding orbitals. Four bonding minus two antibonding electrons gives bond order 1. The two unpaired electrons make it paramagnetic.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Diamagnetic with bond order 0",
+            "rationale": "The two π bonding electrons occupy separate degenerate orbitals, so neither assertion holds."
+          },
+          {
+            "id": "choice-b",
+            "text": "Paramagnetic with bond order 1",
+            "rationale": "There are two unpaired π2p bonding electrons and the 2s contributions cancel in bond order."
+          },
+          {
+            "id": "choice-c",
+            "text": "Paramagnetic with bond order 3",
+            "rationale": "B₂ has only six valence electrons; the bonding count is insufficient for bond order 3."
+          },
+          {
+            "id": "choice-d",
+            "text": "Diamagnetic with bond order 2",
+            "rationale": "The π electrons are unpaired under Hund's rule and the bond order is 1."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "p183-fajans-charge-density",
+    "title": "Comparing ionic charge and size proxy",
+    "conceptIds": [
+      "chem-lewis-bonding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A simplified comparison uses the proxy |z|/r² for cation polarising power, with r in the same arbitrary length units. Cation A has |z|=1 and r=2; cation B has |z|=3 and r=1. Find the ratio of B's proxy to A's proxy.",
+      "solution": "Using the specified proxy only, A gives 1/2²=0.25 and B gives 3/1²=3. The ratio is 3/0.25=12. This is an illustrative calculation, not a quantitative formula for covalent character under Fajans' rule.",
+      "answer": {
+        "type": "numeric",
+        "value": "12"
+      }
+    }
+  }
+]
