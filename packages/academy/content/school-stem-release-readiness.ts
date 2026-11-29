@@ -15,6 +15,7 @@ export function stemReleaseReadiness(){
  {id:'curriculum',status:unresolved.length===0?'pending':'blocked',detail:unresolved.length+' provisional primary references; '+supplementary+' government-backed title corroborations; print sections and competencies still pending'},
  {id:'lesson-quality',status:lessonAudit.issues.length?'blocked':'pending',detail:lessonAudit.issues.length+' structural findings; '+lessonAudit.proseReviewed+' AI source-prose reviews; independent faculty and classroom acceptance pending'},
  {id:'visual-acceptance',status:'pending',detail:'Source model review recorded; independent visual, keyboard and screen-reader acceptance pending'},
+ {id:'assessment-quality',status:'pending',detail:'Numeric-equivalence and lexical-overlap triage available; faculty disposition, semantic uniqueness and distractor quality acceptance pending'},
  {id:'faculty',status:'pending',detail:'Named faculty sign-off on content and assessment quality not recorded'},
  {id:'permissions',status:'pending',detail:'Source-link and content-rights review not recorded'},
  {id:'accessibility',status:'pending',detail:'Manual keyboard, screen-reader and visual accessibility acceptance not recorded'},
