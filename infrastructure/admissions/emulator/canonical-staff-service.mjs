@@ -74,11 +74,14 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const a=await actor(tx,t),v=await target(tx,a,input.personId);
    const receiptId=hash(JSON.stringify([a.personId,a.tenantId,a.organisationId,input.requestId]));
    const old=await get(tx,reviewCollections.receipt,receiptId);
+   const lifecycle=await get(tx,reviewCollections.lifecycle,input.personId);
+   if(lifecycle)need(lifecycle.state==='active-no-role'&&sameScope(lifecycle,a)&&lifecycle.revision===v.link.revision);
    if(old){need(old.fingerprint===fingerprint&&old.actorPersonId===a.personId&&old.tenantId===a.tenantId&&old.organisationId===a.organisationId&&old.personId===v.p.personId);return {personId:old.personId,revision:old.revision,productionAuthorized:false};}
    need(v.link.revision===input.expectedRevision&&v.p.displayName!==input.displayName);
    const at=new Date(),next=v.link.revision+1;
    tx.update(ref('people',v.p.personId),{displayName:input.displayName,updatedAt:at,updatedBy:a.personId});
    tx.update(ref(reviewCollections.link,v.p.personId),{revision:next});
+   if(lifecycle)tx.update(ref(reviewCollections.lifecycle,v.p.personId),{revision:next});
    tx.create(ref('auditLogs',auditId),{auditEventId:auditId,scopeType:'tenant',tenantId:a.tenantId,actorPersonId:a.personId,action:'staff-review-rename',entityReference:v.p.personId,occurredAt:at});
    tx.create(ref(reviewCollections.receipt,receiptId),{fingerprint,actorPersonId:a.personId,tenantId:a.tenantId,organisationId:a.organisationId,personId:v.p.personId,revision:next,auditEventId:auditId});
    return {personId:v.p.personId,revision:next,productionAuthorized:false};
@@ -382,6 +385,8 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    need(l?.personId===input.personId&&sameScope(l,a)&&l.revision===v.revision);
    const [p,i,m,tm]=await Promise.all([get(tx,'people',input.personId),get(tx,'authIdentities',l.authIdentityId),get(tx,'organisationMemberships',l.organisationMembershipId),get(tx,'tenantMemberships',l.tenantMembershipId)]);
    need(p?.personId===input.personId&&p.status==='suspended'&&i?.authIdentityId===l.authIdentityId&&i.personId===input.personId&&i.status==='disabled'&&i.provider==='firebase'&&i.providerSubject===v.revokeProviderSubject&&i.providerSubject.startsWith('staff-')&&m?.organisationMembershipId===l.organisationMembershipId&&m.personId===input.personId&&m.organisationId===a.organisationId&&m.status==='inactive'&&tm?.tenantMembershipId===l.tenantMembershipId&&tm.personId===input.personId&&tm.tenantId===a.tenantId&&tm.status==='inactive');
+   const memberships=await Promise.all(['organisationMemberships','tenantMemberships','authIdentities'].map(k=>tx.get(db.collection(k).where('personId','==',input.personId).limit(2))));
+   need(memberships.every((s,n)=>s.size===1&&s.docs[0].id===[l.organisationMembershipId,l.tenantMembershipId,l.authIdentityId][n]));
    const aliases=await tx.get(db.collection('authIdentities').where('providerSubject','==',i.providerSubject).limit(2));need(aliases.size===1&&aliases.docs[0].id===l.authIdentityId);
    need(!await get(tx,reviewCollections.grant,reviewGrantKey(i.providerSubject)));
    for(const collection of ['admissionsAdministrationGrants','roleAssignments'])need((await tx.get(db.collection(collection).where('personId','==',input.personId).limit(1))).empty);
