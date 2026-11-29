@@ -7,7 +7,7 @@ import {publicRoutes,publicMetadata,publicSitemap,publicRobots} from '../package
 import {reviewRouteFile,routeFor} from '../packages/academy/site/review-routes.ts';
 const origin='http://127.0.0.1:5094';
 const {chromium}=await import(pathToFileURL(resolve(process.env.EDX_TOOL_DIR,'node_modules/playwright/index.mjs')).href);
-const rows=[];let homepageAssets=[];
+const rows=[];let homepageAssets=[],routePerformance=[];
 for(const r of publicRoutes){const response=await fetch(origin+r.path,{redirect:'manual'}),m=publicMetadata(r.id);assert.equal(response.status,200,r.path);assert.ok(!/noindex/i.test(response.headers.get('x-robots-tag')||''),r.path);assert.match(response.headers.get('content-security-policy')||'',/connect-src 'none'/);const html=await response.text();assert.equal(html,readFileSync(resolve('apps/academy-public/dist',reviewRouteFile(r.path)),'utf8'));assert.ok(html.includes('name="robots" content="'+m.robots+'"'));assert.ok(html.includes('rel="canonical" href="'+m.canonical+'"'));rows.push({path:r.path,status:response.status,indexable:m.indexable});}
 for(const path of ['/review/academic/','/review/content/','/review/site-plan/','/review/academic-coverage/','/results/','/neet/','/unknown-edx-page/']){const response=await fetch(origin+path,{redirect:'manual'});assert.equal(response.status,404,path);}
 assert.equal(await (await fetch(origin+'/sitemap.xml')).text(),publicSitemap());assert.equal(await (await fetch(origin+'/robots.txt')).text(),publicRobots);
@@ -122,8 +122,28 @@ try{
  await exam.getByText('Saved answer: 2',{exact:true}).waitFor();assert.match(await exam.innerText(),/Answered 1 \/ 75/);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Active exam mobile overflow');
  await exam.getByRole('button',{name:'Review and submit',exact:true}).click();await exam.getByRole('button',{name:'Confirm submission',exact:true}).click();await exam.getByRole('region',{name:'Timed test result'}).waitFor();assert.equal(await page.getByRole('complementary',{name:'Active assessment'}).count(),0);
+
+ // Measure representative cold route payloads in fresh isolated browser contexts.
+ // This is local lab evidence, not field LCP, INP or CLS.
+ for(const id of ['home','jee','resources','subject-physics','chapter-physics-11','revision','test-centre']){
+  const cold=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),tab=await cold.newPage(),loaded=new Set(),outside=[],faults=[];
+  try{
+   await cold.route('**/*',req=>{if(new URL(req.request().url()).origin!==origin){outside.push(req.request().url());return req.abort();}return req.continue();});
+   tab.on('pageerror',e=>faults.push(e.message));
+   tab.on('response',res=>{const u=new URL(res.url());if(u.origin===origin&&/^\/assets\/[^/]+\.(js|css)$/.test(u.pathname))loaded.add(u.pathname.slice(1));});
+   const path=routeFor(id).path,response=await tab.goto(origin+path);assert.equal(response.status(),200,path);await tab.waitForLoadState('networkidle');await tab.locator('main h1').waitFor();
+   const assets=[...loaded].sort().map(p=>({path:p,...sizeMetrics(readFileSync(resolve('apps/academy-public/dist',p)))}));
+   const jsGzipBytes=assets.filter(a=>a.path.endsWith('.js')).reduce((n,a)=>n+a.gzipBytes,0),cssGzipBytes=assets.filter(a=>a.path.endsWith('.css')).reduce((n,a)=>n+a.gzipBytes,0);
+   assert.ok(jsGzipBytes>0&&cssGzipBytes>0,path+' asset evidence missing');
+   if(id==='home'||id==='jee')assert.ok(jsGzipBytes<=150000,path+' initial JavaScript gzip budget exceeded');
+   assert.deepEqual(outside,[]);assert.deepEqual(faults,[]);
+   const timing=await tab.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {domContentLoadedMs:Math.round(n.domContentLoadedEventEnd),loadMs:Math.round(n.loadEventEnd)};});
+   routePerformance.push({id,path,jsGzipBytes,cssGzipBytes,assetCount:assets.length,assets,timing});
+   if(id==='home'){const asset=await fetch(origin+'/'+assets[0].path);assert.match(asset.headers.get('cache-control')||'',/max-age=31536000/);assert.match(asset.headers.get('cache-control')||'',/immutable/);assert.doesNotMatch(response.headers()['cache-control']||'',/immutable/);}
+  }finally{await cold.close();}
+ }
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  await context.close();
 }finally{await browser.close();}
-mkdirSync('release-evidence',{recursive:true});writeFileSync('release-evidence/academy-public-hosting.json',JSON.stringify({mode:'EMULATOR_ONLY',routes:rows,internalRouteChecks:'passed',browserJourney:'passed',homepageAssets,homepageInitialJsGzipBytes:homepageAssets.reduce((n,a)=>n+a.gzipBytes,0)},null,2)+'\n');
+mkdirSync('release-evidence',{recursive:true});writeFileSync('release-evidence/academy-public-hosting.json',JSON.stringify({mode:'EMULATOR_ONLY',routes:rows,internalRouteChecks:'passed',browserJourney:'passed',homepageAssets,homepageInitialJsGzipBytes:homepageAssets.reduce((n,a)=>n+a.gzipBytes,0),routePerformance,fieldCoreWebVitalsVerified:false},null,2)+'\n');
 console.log('Public route HTTP, indexing, student journey and isolation checks passed. Initial homepage JS gzip bytes: '+homepageAssets.reduce((n,a)=>n+a.gzipBytes,0));
