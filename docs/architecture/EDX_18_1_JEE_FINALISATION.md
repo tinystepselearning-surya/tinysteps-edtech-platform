@@ -1,0 +1,11 @@
+# EDX 18.1 — JEE Main release stabilisation and worked solutions
+
+Base: Phase 17.4 commit 2d3344c78b19998364ec8b9a61f636d5629fa7b0, draft PR #41. CI 46231466516 failed public browser verification: the capacitor selector interaction returned the still-prerendered series result 600 μJ instead of the requested parallel result 3200 μJ. Formula tests passed. Hydration timing is the suspected cause, not a proven root cause. Disable advanced scientific controls in SSR and initial client rendering, enable after React commits; browser checks require real updated SVG labels and exact energy output, then reset. No weakened assertions, new dependencies or routes.
+
+## Academic scope
+Official NTA 2027 Paper 1 syllabus: https://jeemain.nta.nic.in/document/syllabus-2027/ ; PDF https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf . Checked 2026-11-29, matches existing candidate crosswalk source and 14 Mathematics / 20 Physics / 20 Chemistry units. Crosswalk is not proof of subtopic completeness. Historical reference remains intact; no new current-cycle completeness or faculty-review claims.
+
+Expand 24 original numerical solutions from fourth content batch (8 per subject: permutations and combinations, work/energy/power, chemical thermodynamics). One stem specifies ideal gases; preserve IDs, keys, difficulty, concept links and all lesson blocks. Independently calculated answer checks, existing catalogue membership, uniqueness and inventory regression. Expected inventory 177 lessons, 435 questions, 54 historical units, 205 mapped concepts; short-solution editorial screen 279 → 255, not a correctness metric.
+
+## Release boundary
+No production deployment, merge, backend access, persistence, pricing, scoring or other programme changes. Verify exact branch CI (including real public browser interactions, mobile overflow, static SEO and bundle budget). Existing public and historical coverage disclaimers remain. Next: review current-syllabus subtopic evidence, prioritise low-depth concepts and dedicated lessons, broaden free-test item mix and improve additional models/revision. Faculty review is deferred under existing owner waiver, not certified. CI and visual acceptance pending.
