@@ -9,9 +9,9 @@ const revision=x=>Number.isSafeInteger(x)&&x>=1&&x<Number.MAX_SAFE_INTEGER;
 const snapshot=s=>s.exists?s.data():null;
 const currentStart=x=>{const ms=x instanceof Date?x.getTime():typeof x?.toMillis==='function'?x.toMillis():NaN;return Number.isFinite(ms)&&ms<=Date.now();};
 // The three review-only extensions are deliberately NOT allocated canonical record families.
-export const reviewCollections=Object.freeze({grant:'reviewCanonicalStaffGrants',link:'reviewCanonicalStaffLinks',receipt:'reviewCanonicalStaffReceipts'});
+export const reviewCollections=Object.freeze({grant:'reviewCanonicalStaffGrants',link:'reviewCanonicalStaffLinks',receipt:'reviewCanonicalStaffReceipts',provisioning:'reviewCanonicalProvisioning',emailReservation:'reviewCanonicalEmailReservations'});
 export const reviewGrantKey=uid=>hash(uid);
-export function createCanonicalStaffService({auth,db}){
+export function createCanonicalStaffService({auth,db,afterProviderCreated=async()=>{}}){
  function guard(){assertEmulatorEnvironment();need(auth.app.options.projectId===projectId&&db.projectId===projectId);}
  guard();
  const ref=(collection,id)=>db.collection(collection).doc(id);
@@ -84,5 +84,92 @@ export function createCanonicalStaffService({auth,db}){
    return {personId:v.p.personId,revision:next,productionAuthorized:false};
   });
  }
- return Object.freeze({detail,rename});
+ // P05.8: durable disabled-account reservation; no invitation, enable or provider update.
+ const leaseMs=30000;
+ const sameScope=(a,b)=>a.tenantId===b.tenantId&&a.organisationId===b.organisationId;
+ const safeIntent=v=>({personId:v.personId,state:v.state,productionAuthorized:false});
+ const reservationId=(a,key)=>hash(JSON.stringify(['provision',a.personId,a.tenantId,a.organisationId,key]));
+ async function reserveStaff(token,input){
+  const t=await tokenClaims(token);
+  need(exact(input,['version','requestId','displayName','email'])&&input.version===1&&uuid(input.requestId)&&typeof input.displayName==='string'&&/^Sample Staff [A-Za-z][A-Za-z0-9 -]{0,39}$/.test(input.displayName)&&typeof input.email==='string'&&/^sample-[a-z0-9-]{1,48}@example\\.invalid$/.test(input.email));
+  const fingerprint=hash(JSON.stringify([input.version,input.displayName,input.email]));
+  const ids=Object.fromEntries(['personId','authIdentityId','organisationMembershipId','tenantMembershipId','outboxEventId','auditEventId'].map(k=>[k,randomUUID()]));
+  const providerSubject='staff-'+randomUUID(),emailKey=hash(input.email);
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t),key=reservationId(a,input.requestId);
+   const prior=await get(tx,reviewCollections.provisioning,key);
+   if(prior){need(sameScope(prior,a)&&prior.actorPersonId===a.personId&&prior.fingerprint===fingerprint);return safeIntent(prior);}
+   need(!await get(tx,reviewCollections.emailReservation,emailKey));
+   const v={...ids,tenantId:a.tenantId,organisationId:a.organisationId,actorPersonId:a.personId,grantRevision:a.revision,providerSubject,email:input.email,emailKey,displayName:input.displayName,fingerprint,state:'reserved',fence:0,leaseUntil:0};
+   tx.create(ref(reviewCollections.provisioning,key),v);
+   tx.create(ref(reviewCollections.emailReservation,emailKey),{personId:v.personId,reservationKey:key});
+   tx.create(ref('outboxEvents',v.outboxEventId),{outboxEventId:v.outboxEventId,scopeType:'tenant',tenantId:a.tenantId,eventType:'staff-review-provision-reserved',sourceRecordKey:v.personId,sourceRevision:1,status:'pending',idempotencyKey:key});
+   tx.create(ref('auditLogs',v.auditEventId),{auditEventId:v.auditEventId,scopeType:'tenant',tenantId:a.tenantId,actorPersonId:a.personId,action:'staff-review-provision-reserved',entityReference:v.personId,occurredAt:new Date()});
+   return safeIntent(v);
+  });
+ }
+ async function recoverStaff(token,input){
+  const t=await tokenClaims(token);need(exact(input,['requestId'])&&uuid(input.requestId));
+  const readIntent=async tx=>{
+   const a=await actor(tx,t),key=reservationId(a,input.requestId),v=await get(tx,reviewCollections.provisioning,key);
+   need(v&&sameScope(v,a)&&v.actorPersonId===a.personId&&v.grantRevision===a.revision);
+   const e=await get(tx,reviewCollections.emailReservation,v.emailKey),o=await get(tx,'outboxEvents',v.outboxEventId);
+   need(e?.personId===v.personId&&e.reservationKey===key&&o?.outboxEventId===v.outboxEventId&&o.tenantId===a.tenantId&&o.sourceRecordKey===v.personId&&o.idempotencyKey===key&&o.status===(v.state==='completed'?'completed':'pending'));
+   return {a,key,v};
+  };
+  const claim=await db.runTransaction(async tx=>{
+   const {key,v}=await readIntent(tx);
+   if(v.state==='completed')return {done:true,v};
+   need(['reserved','leased'].includes(v.state)&&Number.isSafeInteger(v.fence)&&v.fence>=0&&v.fence<Number.MAX_SAFE_INTEGER&&Number.isSafeInteger(v.leaseUntil)&&v.leaseUntil<=Date.now());
+   const fence=v.fence+1,leaseUntil=Date.now()+leaseMs;
+   tx.update(ref(reviewCollections.provisioning,key),{state:'leased',fence,leaseUntil});
+   return {done:false,v:{...v,state:'leased',fence,leaseUntil}};
+  });
+  if(claim.done)return safeIntent(claim.v);
+  const v=claim.v;
+  const checkLease=async tx=>{
+   const x=await readIntent(tx);
+   need(x.v.state==='leased'&&x.v.fence===v.fence&&x.v.leaseUntil>Date.now()&&x.v.providerSubject===v.providerSubject&&x.v.email===v.email&&x.v.personId===v.personId);
+   return x;
+  };
+  // Recheck current token and persisted lease before the external operation.
+  // Firebase Auth itself does not support the Firestore fence. Only create the
+  // reserved UID in a disabled state; never mutate/enable an existing account.
+  need((await tokenClaims(token)).uid===t.uid);
+  await db.runTransaction(checkLease,{readOnly:true});
+  let u;
+  try{u=await auth.getUser(v.providerSubject);}
+  catch(e){
+   if(e.code!=='auth/user-not-found')throw Error('Staff operation unavailable');
+   try{u=await auth.createUser({uid:v.providerSubject,email:v.email,disabled:true,emailVerified:false});}
+   catch(e){
+    if(e.code!=='auth/uid-already-exists')throw Error('Staff operation unavailable');
+    u=await auth.getUser(v.providerSubject);
+   }
+  }
+  need(u.uid===v.providerSubject&&u.email===v.email&&u.disabled===true&&u.emailVerified===false);
+  await afterProviderCreated(); // fault injection for emulator tests only.
+  need((await tokenClaims(token)).uid===t.uid);
+  const observed=await auth.getUser(v.providerSubject);
+  need(observed.uid===v.providerSubject&&observed.email===v.email&&observed.disabled===true&&observed.emailVerified===false);
+  const completedAudit=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,key,v:current}=await checkLease(tx);
+   const aliases=await tx.get(db.collection('authIdentities').where('providerSubject','==',observed.uid).limit(1));
+   need(aliases.empty);
+   const at=new Date(),audit={schemaVersion:1,createdAt:at,updatedAt:at,createdBy:a.personId,updatedBy:a.personId};
+   tx.create(ref('people',current.personId),{personId:current.personId,kind:'adult',status:'active',displayName:current.displayName,...audit});
+   tx.create(ref('authIdentities',current.authIdentityId),{authIdentityId:current.authIdentityId,personId:current.personId,provider:'firebase',providerSubject:observed.uid,status:'disabled',...audit});
+   tx.create(ref('organisationMemberships',current.organisationMembershipId),{organisationMembershipId:current.organisationMembershipId,organisationId:a.organisationId,personId:current.personId,role:'member',status:'inactive',isPrimary:true,effectiveStartAt:null,effectiveEndAt:null,...audit});
+   tx.create(ref('tenantMemberships',current.tenantMembershipId),{tenantMembershipId:current.tenantMembershipId,tenantId:a.tenantId,personId:current.personId,status:'inactive',effectiveStartAt:null,effectiveEndAt:null});
+   tx.create(ref(reviewCollections.link,current.personId),{personId:current.personId,authIdentityId:current.authIdentityId,organisationMembershipId:current.organisationMembershipId,tenantMembershipId:current.tenantMembershipId,tenantId:a.tenantId,organisationId:a.organisationId,kind:'ordinary-review-staff',revision:1});
+   // Preserve durable idempotency and uniqueness, remove the raw email from the completed intent.
+   const {email,displayName,...remaining}=current;
+   tx.set(ref(reviewCollections.provisioning,key),{...remaining,state:'completed',leaseUntil:0});
+   tx.update(ref('outboxEvents',current.outboxEventId),{status:'completed'});
+   tx.create(ref('auditLogs',completedAudit),{auditEventId:completedAudit,scopeType:'tenant',tenantId:a.tenantId,actorPersonId:a.personId,action:'staff-review-provision-disabled',entityReference:current.personId,occurredAt:at});
+   return safeIntent({...current,state:'completed'});
+  });
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff});
 }
