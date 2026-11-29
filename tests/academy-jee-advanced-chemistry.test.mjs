@@ -28,5 +28,6 @@ test('choice scoring and option-position variation',()=>{
   const wrong=q.options.find(o=>!q.correct.includes(o.id));assert.ok(wrong);assert.equal(scoreAdvanced(q,[wrong.id],rule).points,-2);
   if(multi){assert.equal(scoreAdvanced(q,[q.correct[0]],rule).points,1);keys.add(q.correct.join(''));}
  }
- assert.ok(keys.size>=4);
+ assert.ok(keys.size>=6);
+ assert.deepEqual([...new Set(batch.questions.filter(q=>q.format==='multiple-correct').map(q=>q.correct.length))].sort(),[2,3]);
 });
