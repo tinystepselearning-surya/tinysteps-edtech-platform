@@ -1,12 +1,13 @@
 import {chapters,links,prerequisites} from './school-stem-curriculum.ts';
 import {chapterBankItems} from './school-stem-chapter-bank.ts';
 import {expansionMcqs,numericItems,writtenItems,type ExtendedMcq,type NumericItem,type WrittenItem} from './school-stem-expanded-bank.ts';
+import {scenarioMcqs} from './school-stem-scenario-bank.ts';
 export type MixedItem=ExtendedMcq|NumericItem|WrittenItem;
 export type MixedFormat='all'|MixedItem['kind'];
 export type MixedAnswer=number|string;
 export type MixedAnswers=Readonly<Record<string,MixedAnswer>>;
 export type MixedPlan={grade:6|7;chapterIds:readonly string[];format:MixedFormat;items:readonly MixedItem[]};
-export const mixedItems:readonly MixedItem[]=[...chapterBankItems.map(q=>({...q,kind:'mcq' as const})),...expansionMcqs,...numericItems,...writtenItems];
+export const mixedItems:readonly MixedItem[]=[...chapterBankItems.map(q=>({...q,kind:'mcq' as const})),...expansionMcqs,...scenarioMcqs,...numericItems,...writtenItems];
 export const expandedBanks=chapters.map(c=>({chapterId:c.id,grade:c.grade,title:c.topic,sourceStatus:c.sourceStatus,items:mixedItems.filter(q=>q.chapterId===c.id)}));
 export function expandedBanksFor(grade:6|7){return expandedBanks.filter(b=>b.grade===grade);}
 export function prepareMixedAssessment(grade:6|7,chapterIds:readonly string[],format:MixedFormat='all'):MixedPlan{
