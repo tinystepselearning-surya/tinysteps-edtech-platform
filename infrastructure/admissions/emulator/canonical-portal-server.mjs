@@ -44,7 +44,7 @@ export function createCanonicalPortalServer(service,{mailbox=null}={}){
      if(!exact(input,['email','password'])||!emailOk(input.email)||typeof input.password!=='string'||input.password.length<12||input.password.length>128)throw Error('Denied');
      const r=await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,returnSecureToken:true}),signal:AbortSignal.timeout(10000)});
      if(!r.ok)throw Error('Denied');
-     const {idToken}=await r.json();await service.workspaceList(idToken,{limit:1,after:null});return send(res,200,{token:idToken,productionAuthorized:false});
+     const {idToken}=await r.json();await service.workspaceSession(idToken);return send(res,200,{token:idToken,productionAuthorized:false});
     }
     if(path==='accept'){if(++accept>12)return send(res,429,{error:'Try again later'});if(!mailbox)throw Error('Denied');return send(res,200,await mailbox.accept(input,x=>service.proveCanonicalInvitation(x)));}
     const m=/^Bearer ([^\s]{1,8192})$/.exec(req.headers.authorization??'');if(!m)throw Error('Denied');
