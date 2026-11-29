@@ -93,6 +93,13 @@ try{
   await circuit.getByRole('img',{name:'Complete circuit, lamp glowing'}).waitFor();
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Grade 7 STEM mobile overflow');
+  const checkpoint=page.getByRole('region',{name:'Electric circuits: concept checkpoint',exact:true});
+  assert.equal(await checkpoint.getByRole('button',{name:'Check answers',exact:true}).isEnabled(),false);
+  for(const [i,answer] of [1,2,0,3].entries())await checkpoint.locator('fieldset').nth(i).getByRole('radio').nth(answer).check();
+  await checkpoint.getByRole('button',{name:'Check answers',exact:true}).click();
+  assert.match(await checkpoint.getByRole('status').innerText(),/4 of 4 correct/);
+  await checkpoint.getByRole('button',{name:'Try checkpoint again',exact:true}).click();
+  assert.equal(await checkpoint.getByRole('button',{name:'Check answers',exact:true}).isEnabled(),false);
   await page.screenshot({path:'release-evidence/browser/academy-school-stem-grade7-mobile.png',fullPage:true});
   await page.setViewportSize({width:1440,height:900});
   await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('10');
