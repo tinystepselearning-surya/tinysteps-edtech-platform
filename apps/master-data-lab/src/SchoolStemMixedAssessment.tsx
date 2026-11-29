@@ -1,0 +1,35 @@
+import {useState} from 'react';
+import {expandedBanksFor,prepareMixedAssessment,evaluateMixedAssessment,prepareMixedRetry,isMixedAnswered,type MixedPlan,type MixedFormat,type MixedAnswer} from '../../../packages/academy/content/school-stem-mixed-assessment';
+import {lessons} from '../../../packages/academy/content/school-stem';
+const formatLabels={mcq:'Multiple choice',numeric:'Numerical answer',written:'Written reasoning'} as const;
+export function SchoolStemMixedAssessment({grade}:{grade:6|7}){
+ const banks=expandedBanksFor(grade);
+ const [format,setFormat]=useState<MixedFormat>('all'),[choice,setChoice]=useState(''),[selected,setSelected]=useState<string[]>([]);
+ const [plan,setPlan]=useState<MixedPlan|null>(null),[answers,setAnswers]=useState<Record<string,MixedAnswer>>({}),[confirm,setConfirm]=useState(false),[submitted,setSubmitted]=useState(false);
+ const eligible=banks.filter(b=>format==='all'||b.items.some(q=>q.kind===format));
+ const count=eligible.filter(b=>selected.includes(b.chapterId)).reduce((n,b)=>n+b.items.filter(q=>format==='all'||q.kind===format).length,0);
+ const result=plan&&submitted?evaluateMixedAssessment(plan,answers):null;
+ const title=(id:string)=>banks.find(b=>b.chapterId===id)?.title??id;
+ const answered=plan?.items.filter(q=>isMixedAnswered(q,answers[q.id])).length??0;
+ function start(p:MixedPlan){setPlan(p);setAnswers({});setConfirm(false);setSubmitted(false);}
+ function reset(){setPlan(null);setAnswers({});setConfirm(false);setSubmitted(false);}
+ function changeFormat(f:MixedFormat){setFormat(f);setChoice('');setSelected(s=>s.filter(id=>banks.some(b=>b.chapterId===id&&b.items.some(q=>f==='all'||q.kind===f))));}
+ return <section className="inst-section" aria-label="Expanded STEM assessment engine"><h2>Mixed-format chapter practice</h2>
+ <p>Explore numerical problems, written reasoning and multiple choice. Written work is self-reviewed against a model answer and rubric, not automatically marked. Selected concepts only; no timer, ranking or saved personal record.</p>
+ {!plan?<><p>{banks.length} expanded chapter banks · {banks.reduce((n,b)=>n+b.items.length,0)} eligible bank items across this class.</p><label className="inst-field">Question format<select aria-label="Question format" value={format} onChange={e=>changeFormat(e.target.value as MixedFormat)}><option value="all">All formats</option><option value="mcq">Multiple choice</option><option value="numeric">Numerical answers</option><option value="written">Written reasoning</option></select></label>
+ <label className="inst-field">Expanded assessment chapter<select aria-label="Expanded assessment chapter" value={choice} onChange={e=>setChoice(e.target.value)}><option value="">Choose a chapter</option>{eligible.map(b=><option value={b.chapterId} key={b.chapterId} disabled={selected.includes(b.chapterId)}>{b.title} ({b.items.filter(q=>format==='all'||q.kind===format).length} items)</option>)}</select></label>
+ <button type="button" disabled={!choice||selected.length>=3||selected.includes(choice)} onClick={()=>{setSelected(s=>[...s,choice]);setChoice('');}}>Add chapter to mixed practice</button>
+ <ul>{selected.map(id=><li key={id}>{title(id)} <button type="button" aria-label={'Remove '+title(id)} onClick={()=>setSelected(s=>s.filter(x=>x!==id))}>Remove</button></li>)}</ul>
+ <p aria-live="polite">{count} questions selected across {selected.length} of 3 chapters.</p><button type="button" disabled={!count} onClick={()=>start(prepareMixedAssessment(grade,selected,format))}>Start mixed practice</button></>:<>
+ <p aria-live="polite">{answered} of {plan.items.length} answered</p>
+ {plan.items.map((q,i)=><fieldset key={q.id} style={{minWidth:0,marginBlock:'1rem'}}><legend>{i+1}. {q.prompt}</legend><p>{title(q.chapterId)} · {formatLabels[q.kind]}</p>
+ {q.kind==='mcq'?q.choices.map((c,n)=><label key={n} style={{display:'block',padding:'.35rem'}}><input type="radio" name={q.id} checked={answers[q.id]===n} disabled={submitted||confirm} onChange={()=>setAnswers(a=>({...a,[q.id]:n}))}/> {c}</label>):q.kind==='numeric'?<label className="inst-field">Numerical response {i+1}{q.unit?' ('+q.unit+')':''}<input aria-label={'Numerical response '+(i+1)} inputMode="decimal" maxLength={40} value={String(answers[q.id]??'')} disabled={submitted||confirm} onChange={e=>setAnswers(a=>({...a,[q.id]:e.target.value}))}/></label>:<label className="inst-field">Written response {i+1}<textarea aria-label={'Written response '+(i+1)} rows={4} maxLength={2000} value={String(answers[q.id]??'')} disabled={submitted||confirm} onChange={e=>setAnswers(a=>({...a,[q.id]:e.target.value}))}/></label>}
+ {submitted&&<div><p><strong>{result?.outcomes[i].status==='self-review'?'Compare your reasoning':result?.outcomes[i].status==='correct'?'Correct':result?.outcomes[i].status==='unanswered'?'Not attempted':'Review this idea'}</strong></p>{q.kind==='written'?<><p>Model response: {q.modelAnswer}</p><ul>{q.rubric.map((point,n)=><li key={n}>{point}</li>)}</ul><p>Consider whether your explanation includes these ideas. No automated written score is assigned.</p></>:<p>Answer: {q.kind==='numeric'?q.answer+(q.unit?' '+q.unit:''):q.choices[q.correct]}. {q.explanation}</p>}</div>}
+ </fieldset>)}
+ {!submitted&&!confirm&&<button type="button" onClick={()=>setConfirm(true)}>Review mixed submission</button>}
+ {confirm&&!submitted&&<div><p>{plan.items.length-answered} unanswered. Continue answering or submit.</p><button type="button" onClick={()=>setConfirm(false)}>Continue mixed practice</button> <button type="button" onClick={()=>{setSubmitted(true);setConfirm(false);}}>Submit mixed practice</button></div>}
+ {result&&<div role="region" aria-label="Mixed assessment results"><h3>Review your work</h3><p role="status">{result.correct} correct · {result.incorrect} to review · {result.unanswered} unanswered · {result.selfReview} written responses for self-review</p><p>{result.objectiveTotal} objective questions; written responses are excluded from automated correctness counts.</p><h4>Chapter feedback</h4><ul>{result.byChapter.map(c=><li key={c.chapterId}>{title(c.chapterId)}: {c.correct} correct, {c.incorrect} to review, {c.unanswered} unanswered, {c.selfReview} self-review</li>)}</ul><h4>Suggested lessons to revisit</h4>{result.lessonIds.length?<ul>{result.lessonIds.map(id=><li key={id}>{lessons.find(l=>l.id===id)?.title??id}</li>)}</ul>:<p>No unresolved objective items or written responses in this attempt.</p>}{result.prerequisiteIds.length>0&&<><h4>Helpful prerequisites</h4><ul>{result.prerequisiteIds.map(id=><li key={id}>{lessons.find(l=>l.id===id)?.title??id}</li>)}</ul></>}<button type="button" disabled={!result.reviewIds.length} onClick={()=>{const p=prepareMixedRetry(plan,answers);if(p)start(p);}}>Retry missed mixed questions</button> <button type="button" onClick={reset}>Choose mixed chapters again</button></div>}
+ {!submitted&&<details><summary>Leave mixed practice</summary><p>This clears the current attempt.</p><button type="button" onClick={reset}>Discard mixed attempt</button></details>}
+ </>}
+ </section>;
+}
