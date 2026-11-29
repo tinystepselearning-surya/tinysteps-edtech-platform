@@ -330,5 +330,37 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
    return result;
   });
  });}
- return {execute,list,detail,myAccess,bootstrapOwner,delegate};
+ // P05: owner-only inspection of delegated administration, with no provider identifiers.
+ async function delegationState(token,personId){
+  const t=await verified(token);fail(ref(personId,'person'),'Invalid target');
+  return db.runTransaction(async tx=>{
+   const a=await grant(tx,t.uid,t.auth_time);
+   if(a.kind!=='owner')return {available:false,productionAuthorized:false};
+   const p=data(await tx.get(doc('people',personId))),i=data(await tx.get(doc('identities',personId))),m=data(await tx.get(doc('members',personId)));
+   fail(p&&same(p,a)&&m&&same(m,a)&&(!i||same(i,a)),'Target unavailable');
+   if(!i||i.providerSubject===t.uid)return {available:false,productionAuthorized:false};
+   const g=data(await tx.get(doc('admins',i.providerSubject)));
+   fail(!g||g.kind==='delegated'&&g.personId===personId&&same(g,a)&&rev(g.revision),'Protected grant');
+   const active=g?.active===true;
+   const current=active&&p.status==='active'&&i.status==='active'&&m.status==='active'&&Number.isSafeInteger(i.minAuthTime)&&g.activationEpoch===i.minAuthTime;
+   const eligible=!active&&p.status==='active'&&i.status==='active'&&m.status==='active'&&Number.isSafeInteger(i.minAuthTime);
+   return {available:true,revision:g?.revision??0,active,current,canGrant:eligible,canRevoke:active,productionAuthorized:false};
+  });
+ }
+ // Scoped audit page; lexical receipt order, not a chronological or snapshot query.
+ async function auditHistory(token,options){
+  const t=await verified(token);
+  fail(exact(options,['personId','limit','after'])&&ref(options.personId,'person')&&Number.isInteger(options.limit)&&options.limit>=1&&options.limit<=25&&(options.after===null||typeof options.after==='string'&&/^(?:[a-f0-9]{64}(?:-provider)?|owner-bootstrap)$/.test(options.after)),'Invalid audit page');
+  return db.runTransaction(async tx=>{
+   const a=await grant(tx,t.uid,t.auth_time);fail(a.kind==='owner','Owner authority required');
+   const p=data(await tx.get(doc('people',options.personId)));fail(p&&same(p,a),'Target unavailable');
+   let q=col('audit').where('entityReference','==',options.personId).orderBy(FieldPath.documentId());
+   if(options.after!==null){const cursor=data(await tx.get(doc('audit',options.after)));fail(cursor&&same(cursor,a)&&cursor.entityReference===options.personId,'Audit cursor unavailable');q=q.startAfter(options.after);}
+   const rows=(await tx.get(q.limit(options.limit+1))).docs;
+   fail(rows.every(d=>same(d.data(),a)&&d.data().entityReference===options.personId),'Audit scope conflict');
+   const page=rows.slice(0,options.limit);
+   return {events:page.map(d=>{const x=d.data();return {action:x.action,occurredAt:x.occurredAt,revision:x.revision??null};}),nextCursor:rows.length>options.limit?page.at(-1).id:null,productionAuthorized:false};
+  });
+ }
+ return {execute,list,detail,myAccess,bootstrapOwner,delegate,delegationState,auditHistory};
 }
