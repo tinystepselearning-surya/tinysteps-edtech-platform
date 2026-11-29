@@ -120,12 +120,12 @@ body.academy-public{--ac-navy:#142b50;--ac-navy-deep:#081629;--ac-ink:#162b43;--
 .academy-public .workspace-main:has(>.academy-public-home){width:100%;max-width:1800px;padding-inline:clamp(12px,2.5vw,40px);padding-block-start:clamp(12px,2.2vw,30px)}
 .academy-public .academy-public-home>.premium-hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(20px,3vw,48px);padding:clamp(18px,3.2vw,52px);min-height:420px;min-block-size:clamp(390px,calc(100svh - 168px),680px)}
 .academy-public .academy-public-home .premium-hero-copy{container-type:inline-size}
-.academy-public .academy-public-home .premium-hero h1{font-size:clamp(1.35rem,3.7vw,4.5rem);font-size:clamp(1.35rem,9cqi,4.5rem);line-height:1.08;letter-spacing:-.05em;overflow-wrap:break-word}
+.academy-public .academy-public-home .premium-hero h1{font-size:clamp(1.35rem,3.3vw,4.5rem);font-size:clamp(1.35rem,8cqi,4.5rem);line-height:1.08;letter-spacing:-.05em;overflow-wrap:break-word}
 .academy-public .academy-public-home .premium-hero .stem-preview{width:100%;max-width:none}
 .academy-public .academy-public-home .stem-wave{max-height:300px}
 @media(max-width:920px){
  .academy-public .academy-public-home>.premium-hero{grid-template-columns:minmax(0,1fr);min-height:0;min-block-size:0}
- .academy-public .academy-public-home .premium-hero h1{font-size:clamp(1.35rem,6.8vw,3.8rem);font-size:clamp(1.35rem,9cqi,3.8rem)}
+ .academy-public .academy-public-home .premium-hero h1{font-size:clamp(1.35rem,6vw,3.8rem);font-size:clamp(1.35rem,8cqi,3.8rem)}
  .academy-public .academy-public-home .stem-wave{max-height:260px}
 }
 @media(max-width:600px){
