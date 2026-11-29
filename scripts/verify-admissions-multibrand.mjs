@@ -121,6 +121,10 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
     assert.deepEqual(await tab.locator('#section-2 .sr-result-metrics strong').allTextContents(),ipeResults.find(r=>r.edition===2025).rows.map(([,score,max])=>score+'/'+max));
     assert.equal(await tab.locator('main table').count(),2);
     assert.equal(await tab.locator('main a[href$=".pdf"]').count(),2);
+    assert.equal(await tab.locator('#section-4 .sr-compare-card').count(),4);
+    assert.deepEqual(await tab.locator('#section-4 .sr-compare-card h4').allTextContents(),['Junior MPC','Junior BiPC','Senior MPC','Senior BiPC']);
+    assert.match(await tab.locator('#section-4').innerText(),/not matched cohorts, annual trends, pass rates/);
+    for(const card of await tab.locator('#section-4 .sr-compare-card').all()){assert.equal(await card.locator('dt').count(),2);assert.deepEqual(await card.locator('dt').allTextContents(),['2023 brochure','2024 IPE']);assert.ok(await card.evaluate(e=>e.scrollWidth<=e.clientWidth+1));}
     assert.equal(await tab.locator('#section-5 details').count(),1);
     assert.equal(await tab.locator('#section-5 details').getAttribute('open'),null);
     await tab.locator('#section-5 summary').click();assert.ok(await tab.locator('#section-5 a').first().isVisible());
