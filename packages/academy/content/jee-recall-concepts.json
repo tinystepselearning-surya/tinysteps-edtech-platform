@@ -1,0 +1,146 @@
+[
+  {
+    "id": "relation-symmetry",
+    "conceptId": "math-relations",
+    "unitId": "jm26-mathematics-01",
+    "front": "What makes a relation symmetric?",
+    "back": "aRb implies bRa for every related pair.",
+    "condition": "Symmetry alone does not imply reflexivity or transitivity."
+  },
+  {
+    "id": "into",
+    "conceptId": "math-function-types",
+    "unitId": "jm26-mathematics-01",
+    "front": "When is a function into rather than onto?",
+    "back": "Its range is a proper subset of the codomain.",
+    "condition": "Injectivity and surjectivity are separate properties."
+  },
+  {
+    "id": "composition",
+    "conceptId": "math-function-composition",
+    "unitId": "jm26-mathematics-01",
+    "front": "When is g ∘ f defined?",
+    "back": "The image of f lies inside the domain of g.",
+    "condition": "Order matters: apply f first, then g."
+  },
+  {
+    "id": "matrix-skew",
+    "conceptId": "math-matrix-operations",
+    "unitId": "jm26-mathematics-03",
+    "front": "What condition defines a real skew-symmetric matrix?",
+    "back": "Aᵀ = −A; every diagonal entry is zero.",
+    "condition": "The matrix is square."
+  },
+  {
+    "id": "matrix-area",
+    "conceptId": "math-determinant",
+    "unitId": "jm26-mathematics-03",
+    "front": "How does a 2 × 2 linear map scale area?",
+    "back": "By |det A|.",
+    "condition": "Negative determinant reverses orientation; zero collapses area."
+  },
+  {
+    "id": "system-singular",
+    "conceptId": "math-linear-systems",
+    "unitId": "jm26-mathematics-03",
+    "front": "What does det A = 0 tell us about AX = B?",
+    "back": "There is no unique solution.",
+    "condition": "Check consistency to distinguish none from infinitely many."
+  },
+  {
+    "id": "force-balance",
+    "conceptId": "physics-force-diagrams",
+    "unitId": "jm26-physics-03",
+    "front": "What conditions balance concurrent coplanar forces?",
+    "back": "ΣFx = 0 and ΣFy = 0.",
+    "condition": "For general rigid bodies also check net torque."
+  },
+  {
+    "id": "rolling",
+    "conceptId": "physics-friction",
+    "unitId": "jm26-physics-03",
+    "front": "Is rolling resistance always μsN?",
+    "back": "No. Rolling resistance often comes from deformation.",
+    "condition": "Static friction may provide torque; μsN is its upper limit."
+  },
+  {
+    "id": "third-law",
+    "conceptId": "physics-newton-dynamics",
+    "unitId": "jm26-physics-03",
+    "front": "Can a Newton third-law pair cancel on one body?",
+    "back": "No. Its two forces act on different bodies.",
+    "condition": "They arise from the same interaction."
+  },
+  {
+    "id": "orbit-speed",
+    "conceptId": "physics-orbits",
+    "unitId": "jm26-physics-06",
+    "front": "At four times circular orbital radius, what happens to speed?",
+    "back": "It halves.",
+    "condition": "Same dominant central mass; v ∝ r⁻½."
+  },
+  {
+    "id": "orbit-period",
+    "conceptId": "physics-orbits",
+    "unitId": "jm26-physics-06",
+    "front": "At four times circular orbital radius, what happens to period?",
+    "back": "It becomes eight times longer.",
+    "condition": "Same dominant central mass; T ∝ r³⁄²."
+  },
+  {
+    "id": "gravity-energy",
+    "conceptId": "physics-gravity-potential",
+    "unitId": "jm26-physics-06",
+    "front": "How does circular orbital total energy change as radius increases?",
+    "back": "It becomes less negative.",
+    "condition": "For fixed masses, E = −GMm/(2r)."
+  },
+  {
+    "id": "lattice-sign",
+    "conceptId": "chem-lewis-bonding",
+    "unitId": "jm26-chemistry-03",
+    "front": "How do lattice formation and dissociation enthalpies relate?",
+    "back": "Equal magnitudes, opposite signs.",
+    "condition": "They are exact reverse molar processes at the same conditions."
+  },
+  {
+    "id": "fajans",
+    "conceptId": "chem-lewis-bonding",
+    "unitId": "jm26-chemistry-03",
+    "front": "What cation properties favour polarising an anion?",
+    "back": "High charge and small radius.",
+    "condition": "Fajans' rule is a qualitative trend; anion polarisability also matters."
+  },
+  {
+    "id": "mo-order",
+    "conceptId": "chem-bond-orbitals",
+    "unitId": "jm26-chemistry-03",
+    "front": "How is molecular orbital bond order calculated?",
+    "back": "(Bonding electrons − antibonding electrons)/2.",
+    "condition": "Use consistent orbital occupancy; filled cancelling core levels may be omitted."
+  },
+  {
+    "id": "oxygen",
+    "conceptId": "chem-bond-orbitals",
+    "unitId": "jm26-chemistry-03",
+    "front": "Why is ground-state O₂ paramagnetic?",
+    "back": "Two unpaired electrons in degenerate π*2p orbitals.",
+    "condition": "Hund's rule applies to degenerate orbitals."
+  },
+  {
+    "id": "quotient",
+    "conceptId": "chem-equilibrium-constant",
+    "unitId": "jm26-chemistry-06",
+    "front": "Which direction is favoured if Q is below K?",
+    "back": "Forward, for the reaction as written.",
+    "condition": "Compare Q and K at the same temperature and activity conventions."
+  },
+  {
+    "id": "catalyst",
+    "conceptId": "chem-dynamic-equilibrium",
+    "unitId": "jm26-chemistry-06",
+    "front": "Does a catalyst change K at fixed temperature?",
+    "back": "No; it accelerates approach to equilibrium.",
+    "condition": "It lowers kinetic barriers in both directions."
+  }
+]
