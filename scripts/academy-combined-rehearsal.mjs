@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {spawnSync} from 'node:child_process';
+const root=process.cwd(),out=resolve(root,'release-evidence/academy-combined-rehearsal.json');
+const m=JSON.parse(readFileSync(new URL('../docs/architecture/evidence/EDX_24_1_INTEGRATION_INPUTS.json',import.meta.url),'utf8'));
+const temporary=mkdtempSync(join(tmpdir(),'academy-integration-')),index=join(temporary,'index'),worktree=join(temporary,'candidate');
+const env={...process.env,GIT_AUTHOR_NAME:'Academy integration rehearsal',GIT_AUTHOR_EMAIL:'rehearsal@example.invalid',GIT_COMMITTER_NAME:'Academy integration rehearsal',GIT_COMMITTER_EMAIL:'rehearsal@example.invalid'};
+const report={mode:'DISPOSABLE_COMBINED_REHEARSAL_NO_BRANCH_MERGE',inputs:m.programmes,steps:[],sourcePreservation:null,combinedBuildVerified:false,publicationAuthorized:false,deployAuthorized:false};
+function save(){mkdirSync(resolve(root,'release-evidence'),{recursive:true});writeFileSync(out,JSON.stringify(report,null,2)+'\n');}
+function run(args,extra={}){const r=spawnSync('git',args,{cwd:root,env,maxBuffer:32*1024*1024,encoding:'utf8',...extra});if(r.error)throw r.error;return r;}
+function git(args,extra={}){const r=run(args,extra);assert.equal(r.status,0,r.stderr||r.stdout);return r.stdout.trim();}
+function read(ref,path){const r=run(['show',ref+':'+path]);assert.equal(r.status,0,r.stderr);return r.stdout;}
+function replaceOnce(s,a,b){assert.ok(s.includes(a)&&s.indexOf(a)===s.lastIndexOf(a),'Resolution anchor missing or repeated: '+a.slice(0,100));return s.replace(a,b);}
+function resolveHome(current,incoming,path){
+ let s=read(current,path),other=read(incoming,path);
+ for(const marker of ["import {AdvancedLabPreview} from './AdvancedLabPreview';","import {AdvancedAssessmentPreview} from './AdvancedAssessmentPreview';","Open JEE Advanced programme development preview","<AdvancedLabPreview/>","<AdvancedAssessmentPreview/>"])assert.ok(other.includes(marker),marker);
+ if(!s.includes('reference types="vite/client"'))s='/// <reference types="vite/client" />\n'+s;
+ s=replaceOnce(s,"import {InteractiveLab} from './InteractiveLab';","import {InteractiveLab} from './InteractiveLab';\nimport {AdvancedLabPreview} from './AdvancedLabPreview';\nimport {AdvancedAssessmentPreview} from './AdvancedAssessmentPreview';");
+ s=replaceOnce(s,'<InteractiveLab go={go}/>','<InteractiveLab go={go}/>\n {import.meta.env.DEV&&<><p className="inst-note"><a href="/jee-advanced/">Open JEE Advanced programme development preview</a></p><AdvancedLabPreview/><AdvancedAssessmentPreview/></>}');
+ assert.ok(s.includes('disabled={!ready}'),'JEE hydration safeguard lost');return s;
+}
+function resolveBuild(current,incoming,path){
+ const s=read(current,path),other=read(incoming,path);
+ for(const marker of ['Advanced draft route leaked into public catalogue','Advanced draft route leaked into sitemap','Advanced preview link leaked into public HTML','Advanced draft asset leaked into public JS'])assert.ok(s.includes(marker)&&other.includes(marker),marker);
+ assert.ok(s.includes('verifyExistingPublicScope(publicRoutes)')&&s.includes('Review-only programme link leaked')&&s.includes('{8,}'),'Release guard missing');return s;
+}
+function resolveStem(current,incoming,path){
+ const ancestor=read(m.commonAncestor,path).split('\n'),other=read(incoming,path).split('\n'),ours=read(current,path);
+ let pre=0,post=0;while(pre<ancestor.length&&ancestor[pre]===other[pre])pre++;
+ while(post<ancestor.length-pre&&ancestor[ancestor.length-1-post]===other[other.length-1-post])post++;
+ assert.equal(pre+post,ancestor.length,'STEM smoke changes no longer a pure insertion; review manually');
+ const inserted=other.slice(pre,other.length-post).join('\n');
+ assert.ok(inserted.includes("await page.goto(origin+'/classes-6-10/');")&&inserted.includes('STEM curriculum quality review'),'STEM browser block missing');
+ const anchor=ancestor[pre-1]+'\n';return replaceOnce(ours,anchor,anchor+inserted+'\n');
+}
+const resolutions={'jee-advanced':{'apps/academy-public/src/AcademyHome.tsx':resolveHome,'scripts/build-academy-public-routes.mjs':resolveBuild},'school-stem':{'scripts/academy-lab-smoke.mjs':resolveStem}};
+let worktreeCreated=false;
+try{
+ assert.equal(m.publicationAuthorized,false);assert.equal(m.deployAuthorized,false);assert.equal(m.programmes.length,6);assert.equal(new Set(m.programmes.map(p=>p.id)).size,6);
+ let current=git(['rev-parse','HEAD']);report.foundationCheckout=current;
+ for(const p of m.programmes){assert.match(p.sha,/^[a-f0-9]{40}$/);git(['cat-file','-e',p.sha+'^{commit}']);git(['merge-base','--is-ancestor',m.commonAncestor,p.sha]);}
+ git(['merge-base','--is-ancestor',m.foundation,current]);git(['merge-base','--is-ancestor',m.programmes.find(p=>p.id==='jee-main').sha,current]);
+ for(const p of m.programmes.filter(p=>p.id!=='jee-main')){
+  const step={programme:p.id,sha:p.sha,conflicts:[],resolved:[],status:'started'};report.steps.push(step);save();
+  const result=run(['merge-tree','--write-tree','--name-only',current,p.sha]);
+  assert.ok(result.status===0||result.status===1,result.stderr||result.stdout);
+  const lines=result.stdout.split('\n'),tree=lines[0].trim();assert.match(tree,/^[a-f0-9]{40}$/);
+  const conflicts=result.status===1?lines.slice(1,lines.indexOf('',1)):[];step.conflicts=conflicts;
+  const known=resolutions[p.id]||{};
+  for(const path of conflicts)assert.ok(Object.hasOwn(known,path),'Unexpected conflict: '+path);
+  const indexEnv={...env,GIT_INDEX_FILE:index};
+  git(['read-tree',tree],{env:indexEnv});
+  for(const [path,resolver] of Object.entries(known)){
+   const content=resolver(current,p.sha,path);
+   const blob=git(['hash-object','-w','--stdin'],{input:content});
+   git(['update-index','--add','--cacheinfo','100644',blob,path],{env:indexEnv});step.resolved.push(path);
+  }
+  const resolvedTree=git(['write-tree'],{env:indexEnv});
+  current=git(['-c','commit.gpgsign=false','commit-tree',resolvedTree,'-p',current,'-p',p.sha,'-m','Disposable rehearsal: '+p.id]);step.syntheticCommit=current;step.status='assembled';save();
+ }
+ report.syntheticHead=current;
+ const changed=new Map();
+ for(const p of m.programmes){git(['merge-base','--is-ancestor',p.sha,current]);const r=run(['diff','--name-only','-z',m.commonAncestor,p.sha]);assert.equal(r.status,0,r.stderr);for(const path of r.stdout.split('\0').filter(Boolean)){const owners=changed.get(path)||[];owners.push(p);changed.set(path,owners);}}
+ const exceptions=new Set(Object.values(resolutions).flatMap(x=>Object.keys(x))),mismatches=[];let verified=0;
+ for(const [path,owners] of changed){if(exceptions.has(path))continue;assert.equal(owners.length,1,'Unexpected shared path '+path);
+ const expected=run(['rev-parse','--verify',owners[0].sha+':'+path]),actual=run(['rev-parse','--verify',current+':'+path]);
+ if(expected.status!==actual.status||expected.status===0&&expected.stdout.trim()!==actual.stdout.trim())mismatches.push({path,programme:owners[0].id});else verified++;
+ }
+ report.sourcePreservation={distinctChangedPaths:changed.size,verifiedUnchangedProgrammePaths:verified,explicitResolutionPaths:[...exceptions],mismatches};save();assert.deepEqual(mismatches,[]);
+ git(['worktree','add','--detach',worktree,current]);worktreeCreated=true;
+ for(const [label,args] of [['dependency install',['ci','--ignore-scripts','--no-fund','--no-audit']],['unit tests',['test']],['platform build',['run','build']],['review build',['run','build:academy-review']],['public build',['run','build:academy-public']]]){
+  const step={label,status:'started'};report.steps.push(step);save();const result=spawnSync('npm',args,{cwd:worktree,stdio:'inherit',env:{...env,CI:'true'}});step.exitCode=result.status;step.status=result.status===0?'passed':'failed';save();if(result.error)throw result.error;assert.equal(result.status,0,label+' failed');
+ }
+ report.combinedBuildVerified=true;save();
+}catch(error){report.error=String(error);save();throw error;}
+finally{if(worktreeCreated)git(['worktree','remove','--force',worktree]);rmSync(temporary,{recursive:true,force:true});console.log(JSON.stringify(report,null,2));}
