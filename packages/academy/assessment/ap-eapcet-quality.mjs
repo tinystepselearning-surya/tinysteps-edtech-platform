@@ -1,8 +1,12 @@
 // Offline QA register. Review evidence is revision-sensitive, never publication authority.
 import {createHash} from 'node:crypto';
 import cross from '../knowledge/ap-eapcet-2026-crosswalk.json' with {type:'json'};
-import candidates from '../content/ap-eapcet-quality-gap-drafts.json' with {type:'json'};
-import samples from '../content/ap-eapcet-quality-review-samples.json' with {type:'json'};
+import firstCandidates from '../content/ap-eapcet-quality-gap-drafts.json' with {type:'json'};
+import secondCandidates from '../content/ap-eapcet-quality-gap-batch-02.json' with {type:'json'};
+import firstSamples from '../content/ap-eapcet-quality-review-samples.json' with {type:'json'};
+import secondSamples from '../content/ap-eapcet-quality-review-batch-02.json' with {type:'json'};
+const candidates=[...firstCandidates,...secondCandidates];
+const samples=[...firstSamples,...secondSamples];
 import {inventory} from '../../../apps/ap-eapcet-review/src/data.mjs';
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const norm=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase();
@@ -29,14 +33,14 @@ function checkAnchor(q,a,u){
 }
 export function buildApQualityRegister({existing=inventory.config.questions,additional=candidates,reviewSamples=samples}={}){
  const units=new Map(cross.units.map(u=>[u.id,u]));
- need(existing.length===495&&additional.length===10,'Unexpected candidate inventory');
+ need(existing.length===495&&additional.length===20,'Unexpected candidate inventory');
  const all=[...existing,...additional];
  need(new Set(all.map(q=>q.id)).size===all.length&&new Set(all.map(q=>norm(q.stem))).size===all.length,'Duplicate question');
  const byId=new Map(all.map(q=>[q.id,q]));
  const reviews=new Map();
  for(const r of reviewSamples){
   const q=byId.get(r.id);need(q&&!reviews.has(r.id),'Unknown or duplicate review');
-  need(r.reviewMethod==='assistant-rederivation-not-independent-faculty'&&r.expectedStem===q.stem&&JSON.stringify(r.expectedOptions)===JSON.stringify(q.options)&&r.expectedAnswer===q.answer&&r.expectedSolution===q.solution,'Stale assistant review '+r.id);
+  need(r.reviewMethod==='assistant-rederivation-not-independent-faculty'&&r.expectedStem===q.stem&&JSON.stringify(r.expectedOptions)===JSON.stringify(q.options)&&r.expectedAnswer===q.answer&&r.expectedSolution===q.solution&&r.expectedChapterId===q.chapterId&&r.expectedConceptId===(q.conceptId??null)&&r.expectedDifficulty===(q.difficulty??null)&&r.expectedSubject===(q.subject??null),'Stale assistant review '+r.id);
   need(r.reason.trim()&&r.optionRationales.length===4&&r.optionRationales.every(x=>x.trim()),'Incomplete rationale '+r.id);
   if(r.proposedConceptId)need(units.get(q.chapterId).conceptClusters.some(c=>c.id===r.proposedConceptId),'Invalid proposed mapping');
   reviews.set(r.id,r);
@@ -45,7 +49,7 @@ export function buildApQualityRegister({existing=inventory.config.questions,addi
   const u=units.get(q.chapterId);
   need(u&&q.type==='single-correct-mcq'&&q.review==='pending'&&q.origin==='original-academy-draft'&&(!q.subject||q.subject===u.subject)&&(!q.conceptId||u.conceptClusters.some(c=>c.id===q.conceptId)),'Invalid question linkage '+q.id);
   need(q.options.length===4&&q.options.every(o=>o.trim())&&new Set(q.options.map(norm)).size===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4&&q.stem.trim()&&q.solution.trim(),'Malformed item '+q.id);
-  const fresh=q.id.startsWith('ap26-quality-q-'),r=reviews.get(q.id),a=fresh?{clause:q.clause,sourcePages:q.sourcePages}:exactAnchors[q.id]??null;
+  const fresh=q.id.startsWith('ap26-quality-q-'),r=reviews.get(q.id),a=fresh?{clause:q.clause,sourcePages:q.sourcePages}:r?.historicalClause??exactAnchors[q.id]??null;
   if(fresh)need(q.sourceStatus==='historical-clause-candidate'&&q.distractorRationales.length===4&&q.distractorRationales.every(x=>x.trim())&&q.solution===q.distractorRationales[q.answer],'Incomplete new candidate');
   if(a)checkAnchor(q,a,u);
   return {id:q.id,subject:u.subject,chapterId:q.chapterId,conceptId:q.conceptId??null,proposedConceptId:r?.proposedConceptId??null,fingerprint:questionFingerprint(q),structural:'pass',assistantAnswerCheck:r?'rederived':fresh?'author-checked':'pending',optionRationale:r?.optionRationales??q.distractorRationales??null,answerReason:r?.reason??(fresh?q.solution:null),historicalClause:a,faculty:'pending',semanticReview:'pending',currentCycle:'unverified',eligible:false,revision:revisedIds.includes(q.id)?'remediated-existing':fresh?'new-clause-draft':'unchanged-existing'};
@@ -60,4 +64,20 @@ export function apQualityBatch(register,{subject,ids}={}){
  need(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length,'Unique item IDs required');
  const rows=ids.map(id=>{const r=register.rows.find(r=>r.id===id);need(r?.subject===subject,'Unknown or cross-subject item');return r;});
  return {subject,items:rows.map(r=>({id:r.id,fingerprint:r.fingerprint,assistantAnswerCheck:r.assistantAnswerCheck,hasOptionRationale:!!r.optionRationale,hasExactHistoricalAnchor:!!r.historicalClause,faculty:r.faculty,eligible:false})),batchFingerprint:hash(rows.map(r=>[r.id,r.fingerprint])),approvedCount:0,releaseEligible:false,deployAuthorized:false};
+}
+
+// Each chapter can advance independently through review, not through automatic public release.
+function progress(rows){
+ const existing=rows.filter(r=>r.revision!=='new-clause-draft');
+ return {total:rows.length,existing:existing.length,assistantRederived:existing.filter(r=>r.assistantAnswerCheck==='rederived').length,existingAwaitingAnswerReview:existing.filter(r=>r.assistantAnswerCheck==='pending').length,newAuthorChecked:rows.filter(r=>r.assistantAnswerCheck==='author-checked').length,withAllOptionRationales:rows.filter(r=>r.optionRationale).length,withHistoricalPageAnchor:rows.filter(r=>r.historicalClause).length,facultyApproved:0,publicationEligible:0};
+}
+export function apQualityProgress(register){
+ return {subjects:[...new Set(register.byChapter.map(u=>u.subject))].map(subject=>({subject,...progress(register.rows.filter(r=>r.subject===subject))})),chapters:register.byChapter.map(u=>({unitId:u.unitId,subject:u.subject,...progress(register.rows.filter(r=>r.chapterId===u.unitId)),exhaustiveClauseReview:false,releaseEligible:false})),deployAuthorized:false};
+}
+export function apQualityChapterBatch(register,{unitId,pendingOnly=false}={}){
+ const u=register.byChapter.find(u=>u.unitId===unitId);need(u,'Unknown chapter');
+ need(typeof pendingOnly==='boolean','Invalid filter');
+ const rows=register.rows.filter(r=>r.chapterId===unitId&&(!pendingOnly||r.assistantAnswerCheck==='pending'));
+ if(!rows.length)return {subject:u.subject,unitId,items:[],batchFingerprint:hash([]),approvedCount:0,releaseEligible:false,deployAuthorized:false};
+ return {...apQualityBatch(register,{subject:u.subject,ids:rows.map(r=>r.id)}),unitId};
 }
