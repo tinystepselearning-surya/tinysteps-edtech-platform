@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-five-m-sets-functions-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-02",
+        "ja26-mathematics-sets-functions-03",
+        "ja26-mathematics-sets-functions-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "On S={0,1,2,3,4,5,6,7}, define f(x) as the least nonnegative remainder of 3x modulo 8. Define g(x) as the remainder of x modulo 4. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "g(f(x))=g(x) whenever x is even"
+        },
+        {
+          "id": "b",
+          "text": "f is a bijection on S"
+        },
+        {
+          "id": "c",
+          "text": "g is injective on S"
+        },
+        {
+          "id": "d",
+          "text": "f(f(x))=x for every x∈S"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Multiplication by 3 is invertible modulo 8, and 3²≡1 modulo 8. Modulo 4, 3x≡x iff 2x≡0, i.e. x even. g has two preimages for each output.",
+      "alternativeSolution": "The inverse of 3 modulo 8 is itself; reducing modulo 4 after multiplication leaves the same residue precisely for even x.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-complex-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A complex number z satisfies |z−1|=|z+1| and |z−2i|≤3. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The maximum of |z| is 5"
+        },
+        {
+          "id": "b",
+          "text": "Every point satisfying these constraints has positive imaginary part"
+        },
+        {
+          "id": "c",
+          "text": "Re z=0"
+        },
+        {
+          "id": "d",
+          "text": "The minimum of |z+2i| is 1"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Equidistance gives x=0. Then |y−2|≤3 so −1≤y≤5. Max |y|=5, min |y+2|=1 at y=−1. Negative and zero imaginary values occur.",
+      "alternativeSolution": "Perpendicular bisector of real points ±1 intersects the disk centred at 2i in a closed segment.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-quadratics-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For positive real a, consider x²−ax+4=0. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At a=4 the equation has no real roots"
+        },
+        {
+          "id": "b",
+          "text": "At a=5 the roots are 1 and 4"
+        },
+        {
+          "id": "c",
+          "text": "If both roots lie in [1,4], then a≤5"
+        },
+        {
+          "id": "d",
+          "text": "There are distinct positive real roots iff a>4"
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Discriminant a²−16 gives distinct roots iff a>4; positive sum and product ensure positivity. If roots u,4/u with 1≤u≤4, their sum is at most 5 (since (u−1)(u−4)≤0 gives u+4/u≤5). a=5 factors (x−1)(x−4); a=4 has double root 2.",
+      "alternativeSolution": "By AM–GM, sum ≥4; the product constraint and interval bound give maximum 5 at the endpoints.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-progressions-04",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-progressions",
+      "conceptIds": [
+        "ja26-mathematics-progressions-01",
+        "ja26-mathematics-progressions-02",
+        "ja26-mathematics-progressions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let a,b,c be successive positive terms of a nonconstant geometric progression with a<c. Suppose a+b+c=21 and ac=36. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "b=6"
+        },
+        {
+          "id": "b",
+          "text": "The common ratio is 2"
+        },
+        {
+          "id": "c",
+          "text": "a+c=15"
+        },
+        {
+          "id": "d",
+          "text": "a²+c²=189"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "b²=ac=36, b=6. Then a+c=15 and ac=36, so a,c are 3,12. Ratio 2. Sum of squares=225−72=153, not 189.",
+      "alternativeSolution": "Solve the quadratic t²−15t+36=0 for outer terms.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-counting-05",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Seven distinct people A,B,C,D,E,F,G sit in a row, with A before B and C,D adjacent. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly 360 valid arrangements have C before D"
+        },
+        {
+          "id": "b",
+          "text": "The number of valid arrangements is 720"
+        },
+        {
+          "id": "c",
+          "text": "Exactly 120 valid arrangements have A first"
+        },
+        {
+          "id": "d",
+          "text": "Exactly 240 valid arrangements have A first"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Use a CD block with two internal orders. Half of 2·6! have A before B, giving 720. Half have C before D, 360. A first leaves B,CD,E,F,G as five units with two block orientations: 2·5!=240.",
+      "alternativeSolution": "Order symmetry of A,B applies only when their positions are not fixed; with A first no factor 1/2 remains.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-binomial-06",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-01",
+        "ja26-mathematics-binomial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let P(x)=(1+x)^5(1−x)^3, and c_k be the coefficient of x^k. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "c₈=−1"
+        },
+        {
+          "id": "b",
+          "text": "c₃=+6"
+        },
+        {
+          "id": "c",
+          "text": "c₁=2"
+        },
+        {
+          "id": "d",
+          "text": "c₂=−2"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "P=(1+x)^2(1−x²)^3. c₁=2, c₂=1−3=−2, c₃=2(−3)=−6, leading coefficient −1.",
+      "alternativeSolution": "Separate odd and even powers by convolution with 1+2x+x².",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-matrices-07",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02",
+        "ja26-mathematics-matrices-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let A be the 2×2 real matrix with rows (2,1),(1,2), and B=A−I. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The system Bx=(1,1)ᵀ has infinitely many solutions"
+        },
+        {
+          "id": "b",
+          "text": "det A=3"
+        },
+        {
+          "id": "c",
+          "text": "The system Bx=(1,−1)ᵀ has a unique solution"
+        },
+        {
+          "id": "d",
+          "text": "B is singular"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "A determinant=4−1=3. B has identical rows (1,1); rank one. RHS (1,1) gives x₁+x₂=1 with infinitely many solutions. RHS (1,−1) inconsistent.",
+      "alternativeSolution": "The independent directions (1,1) and (1,−1) have eigenvalues 3 and 1 under A; B annihilates the latter.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-probability-08",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A fair die is rolled twice. Let X be the number of even outcomes and Y the number of outcomes divisible by 3. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "E[Y]=2/3"
+        },
+        {
+          "id": "b",
+          "text": "X+Y can never exceed 2"
+        },
+        {
+          "id": "c",
+          "text": "E[X]=1"
+        },
+        {
+          "id": "d",
+          "text": "X and Y are independent"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "On a single roll, P(even)=1/2 and P(multiple of 3)=1/3; intersection {6} has probability 1/6, so indicators are independent. Independent rolls give independent two-roll counts. X+Y can equal 4 if both rolls are 6.",
+      "alternativeSolution": "The joint probability-generating function factors into the product of the two marginal generating functions for each roll and hence for two rolls.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-statistics-09",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-statistics",
+      "conceptIds": [
+        "ja26-mathematics-statistics-01",
+        "ja26-mathematics-statistics-02",
+        "ja26-mathematics-statistics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A data set of five values has mean 4 and population variance 6. Append two values 1 and 7. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The new population variance is 6"
+        },
+        {
+          "id": "b",
+          "text": "The new population variance is 48/7"
+        },
+        {
+          "id": "c",
+          "text": "The original sum of squared deviations from 4 is 30"
+        },
+        {
+          "id": "d",
+          "text": "The new mean is 4"
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Old total=20, new total=28, mean=4. Old squared deviations=5·6=30; new add 9+9=18. Divide 48 by 7. Appending symmetric values preserves mean but not variance.",
+      "alternativeSolution": "Use Σx²=5(6+16)=110; append 1+49 to get 160, so variance=160/7−16=48/7.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-trigonometry-10",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "conceptIds": [
+        "ja26-mathematics-trigonometry-01",
+        "ja26-mathematics-trigonometry-02",
+        "ja26-mathematics-trigonometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For x∈[0,2π), consider cos(2x)=sin x. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x=π/6 and 5π/6 satisfy the equation"
+        },
+        {
+          "id": "b",
+          "text": "Exactly three distinct solutions occur"
+        },
+        {
+          "id": "c",
+          "text": "x=3π/2 satisfies it"
+        },
+        {
+          "id": "d",
+          "text": "x=π/2 satisfies it"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Write 1−2s²=s, giving (2s−1)(s+1)=0. sin x=1/2 gives two roots; sin x=−1 gives 3π/2. sin π/2=1 does not satisfy the quadratic.",
+      "alternativeSolution": "The graph intersections can be counted by the two permitted sine values; endpoints 0 and 2π are not roots.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-circles-11",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-circles",
+      "conceptIds": [
+        "ja26-mathematics-circles-01",
+        "ja26-mathematics-circles-02",
+        "ja26-mathematics-circles-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A circle passes through (0,0), (4,0), and (0,6). A tangent at (4,0) intersects the y-axis at T. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The radius squared is 13"
+        },
+        {
+          "id": "b",
+          "text": "The centre is (2,3)"
+        },
+        {
+          "id": "c",
+          "text": "The tangent is horizontal"
+        },
+        {
+          "id": "d",
+          "text": "T=(0,−8/3)"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Centre lies on perpendicular bisectors x=2,y=3. Radius squared=4+9=13. Tangent normal at (4,0) is (2,−3), so 2(x−4)−3y=0; at x=0, y=−8/3. Its slope is 2/3, not zero.",
+      "alternativeSolution": "The circle equation x²+y²−4x−6y=0 gives tangent through (4,0) by taking its gradient there.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-conics-12",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01",
+        "ja26-mathematics-conics-02",
+        "ja26-mathematics-conics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "On parabola y²=4x, the points corresponding to parameters t=1 and t=3 are P and Q, where (x,y)=(t²,2t). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The midpoint of PQ is (5,4)"
+        },
+        {
+          "id": "b",
+          "text": "PQ passes through the focus (1,0)"
+        },
+        {
+          "id": "c",
+          "text": "The chord PQ has slope 1/2"
+        },
+        {
+          "id": "d",
+          "text": "Tangents at P and Q meet at (3,4)"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "P=(1,2), Q=(9,6); slope 4/8=.5 and midpoint (5,4). Tangents ty=x+t² give y=x+1 and 3y=x+9; intersection x=3,y=4. At x=1 chord y=2, not focus.",
+      "alternativeSolution": "Chord and tangent formulas follow by substituting parameter points and implicit derivative 2/y.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-differential-13",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-01",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Consider f(x)=x³−3x²+2 on [0,4]. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The maximum on the interval is 18"
+        },
+        {
+          "id": "b",
+          "text": "There are exactly two interior zeros"
+        },
+        {
+          "id": "c",
+          "text": "f is increasing throughout [0,4]"
+        },
+        {
+          "id": "d",
+          "text": "Its minimum on the interval is −2"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "f′=3x(x−2); decreasing on (0,2), increasing on (2,4). f(0)=2,f(2)=−2,f(4)=18, so IVT and strict monotonicity give one root in each segment and extrema as stated.",
+      "alternativeSolution": "Factor f=(x−1)(x²−2x−2): roots 1,1±√3, of which 1 and 1+√3 lie inside.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-integral-14",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "On [−1,3], let f(x)=(x−1)²−1. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The region below the axis has area 4/3"
+        },
+        {
+          "id": "b",
+          "text": "The signed integral vanishes by symmetry"
+        },
+        {
+          "id": "c",
+          "text": "The signed integral equals 4/3"
+        },
+        {
+          "id": "d",
+          "text": "The total unsigned area equals 4"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Shift t=x−1, so f=t²−1 on [−2,2]. Signed integral=2(8/3−2)=4/3; negative area between −1 and 1 is 2(1−1/3)=4/3. Unsigned area=4/3+2·4/3=4.",
+      "alternativeSolution": "Even symmetry permits integrating on [0,1] and [1,2] after translation.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-counting-15",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Seven distinct students include A,B,C. How many linear arrangements have A and B adjacent, but C not adjacent to either A or B?",
+      "correct": "960",
+      "solution": "Treat AB as one ordered block (two orientations): total 2·6!=1440. C adjacent to that block means combine C and AB in either order, yielding 2·2·5!=480. Difference 960.",
+      "alternativeSolution": "In each AB orientation, the six units include C and AB; subtract arrangements in which these two units are adjacent.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-probability-16",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A box has 3 red and 2 blue balls; another has 1 red and 4 blue balls. One box is selected uniformly, two balls are drawn without replacement, and both are red. Find the probability the next ball drawn from that box is red.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "1/5"
+        },
+        {
+          "id": "d",
+          "text": "3/5"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Both red is impossible in second box, so first box selected with posterior probability 1. One red and two blue remain, giving 1/3.",
+      "alternativeSolution": "Condition on observed feasibility before updating the remaining composition.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-spatial-17",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-01",
+        "ja26-mathematics-spatial-02",
+        "ja26-mathematics-spatial-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "The line through (1,0,0) in direction (1,2,2) meets plane x+y+z=6. What is the squared distance of the intersection from (1,0,0)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "25"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Point=(1+t,2t,2t); plane gives 1+5t=6, t=1. Displacement=(1,2,2), squared 9.",
+      "alternativeSolution": "Use projection along line: plane equation changes by 5 per unit parameter.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-differential-18",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-02",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "For positive a, the equation x³−12x=a has exactly two distinct real solutions. What is a?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12"
+        },
+        {
+          "id": "b",
+          "text": "24"
+        },
+        {
+          "id": "c",
+          "text": "16"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "f′=3x²−12 vanishes at ±2. Local maximum f(−2)=16, local minimum −16. A positive level gives exactly two distinct roots iff it equals 16.",
+      "alternativeSolution": "A repeated root must occur at −2 or 2. Positive a requires −2; x³−12x−16=(x+2)²(x−4).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-ode-19",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-02",
+        "ja26-mathematics-ode-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A differentiable function satisfies y′=2x(1+y²), y(0)=0. Find y(√(π/4)), assuming the solution remains finite on this interval.",
+      "correct": "1",
+      "solution": "Separation gives arctan y=x²+C. Initial value gives C=0. At x²=π/4, y=tan(π/4)=1.",
+      "alternativeSolution": "Check y=tan(x²) satisfies the equation on |x|<√(π/2), containing the requested interval.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-integral-20",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For a>0, y=a²−x² and the x-axis enclose a region. A vertical line x=a/2 cuts off a right-hand cap. Find 32 times the ratio of the cap area to the whole area.",
+      "correct": "5",
+      "solution": "Scale x=at. Whole area=a³∫₋₁¹(1−t²)dt=4a³/3. Right cap=a³∫₁/₂¹(1−t²)dt=a³(2/3−11/24)=5a³/24. Ratio=5/32.",
+      "alternativeSolution": "Compute the two areas using a²x−x³/3; powers of a cancel in the ratio.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-matrices-21",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02",
+        "ja26-mathematics-matrices-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "For a 3×3 matrix A with diagonal entries 2 and all off-diagonal entries −1, find the sum of all entries of A².",
+      "correct": "0",
+      "solution": "Each row sums to zero, so A·1=0, hence A²·1=0 and every row of A² sums to zero. Total 0.",
+      "alternativeSolution": "A=3I−J and J²=3J, so A²=9I−3J=3A; sum of entries remains zero.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-complex-22",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-02",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Let z satisfy z⁴=−16. The four roots form a square. Find squared area of the square.",
+      "correct": "64",
+      "solution": "Each root modulus 2; equally spaced arguments π/4+kπ/2. Square diagonal=4, side=2√2, area 8, squared 64.",
+      "alternativeSolution": "Coordinates are (±√2,±√2), so each side length 2√2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-quadratics-23",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Positive roots α,β of x²−sx+9=0 have ratio 4:1. What is s²?",
+      "options": [
+        {
+          "id": "a",
+          "text": "45"
+        },
+        {
+          "id": "b",
+          "text": "225/4"
+        },
+        {
+          "id": "c",
+          "text": "144/5"
+        },
+        {
+          "id": "d",
+          "text": "81/4"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Let α=4β. Product 4β²=9, so β=1.5, α=6 and sum=7.5. Square 225/4.",
+      "alternativeSolution": "Use (α+β)²/(αβ)=4+1/4+2=25/4; multiply by 9.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-lines-24",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-lines",
+      "conceptIds": [
+        "ja26-mathematics-lines-01",
+        "ja26-mathematics-lines-02",
+        "ja26-mathematics-lines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Triangle vertices A=(0,0), B=(6,0), C=(2,8). Find 36 times the squared separation between its circumcentre and centroid.",
+      "correct": "29",
+      "solution": "O=(3,y). Equal distances to A,C give 4·3+16y=68 so y=3.5. G=(8/3,8/3). Difference (1/3,5/6), squared=1/9+25/36=29/36. Scaled 29.",
+      "alternativeSolution": "Perpendicular bisectors of AB and AC intersect at (3,7/2); centroid averages coordinates.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}
