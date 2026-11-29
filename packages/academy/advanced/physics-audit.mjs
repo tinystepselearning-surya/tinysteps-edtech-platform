@@ -20,7 +20,7 @@ export function auditPhysics(batch,registry){
   check(l.practiceIds.length===2&&unique(l.practiceIds)&&l.practiceIds.every(id=>batch.questions.some(q=>q.id===id&&q.chapterId===l.chapterId)),'Invalid practice link');
  }
  check(lessonChapters.size===chapters.size,'Incomplete chapter coverage');
- for(const c of chapters.keys()){const q=batch.questions.filter(x=>x.chapterId===c);check(q.length===2&&q.some(x=>x.format==='numeric')&&q.some(x=>x.format==='multiple-correct'),'Missing practice format');}
+ for(const c of chapters.keys()){const q=batch.questions.filter(x=>x.chapterId===c);check(q.length>=2&&q.some(x=>x.format==='numeric')&&q.some(x=>x.format==='multiple-correct'),'Missing practice format');}
  check(unique(batch.questions.map(q=>q.stem.trim())),'Duplicate stem');
  for(const q of batch.questions){
   validateItem(q);check(q.difficulty==='advanced-candidate'&&text(q.stem)&&text(q.solution),'Missing question rationale');

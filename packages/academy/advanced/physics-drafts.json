@@ -1985,6 +1985,153 @@
       ],
       "solution": "Einstein's equation gives Kmax=hf−φ. The X-ray cutoff scales inversely with accelerating voltage. Atomic energy levels depend on target element. Intensity changes emission rate rather than maximum energy in the elementary model. Characteristic frequencies depend on target element.",
       "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-p-rotation-challenge",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-01",
+        "ja26-physics-rotation-03",
+        "ja26-physics-rotation-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "A uniform rod of mass 3 kg and length 2 m is initially at rest on a smooth horizontal plane, hinged at one end about a vertical axis. A particle of mass 1 kg moving at 12 m/s perpendicular to the rod strikes its free end and sticks. A constant opposing torque of 6 N m then acts until the rod stops. Find the angular displacement in radians after impact.",
+      "correct": "6",
+      "solution": "During the brief impact neglect the braking torque impulse. Angular momentum about hinge is 1×12×2=24 kg m²/s. Total inertia is 3×2²/3+1×2²=8 kg m². Angular speed is 3 rad/s and rotational energy is ½×8×9=36 J. Subsequent braking work is 6θ; equating to 36 J gives θ=6 rad.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-p-dynamics-challenge",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-01",
+        "ja26-physics-dynamics-02",
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "A smooth wedge has its incline rising to the right with sinθ=3/5 and cosθ=4/5. The wedge accelerates horizontally to the left at 10 m/s². A block starts from rest relative to the wedge. Take g=10 m/s². After travelling 4 m along the incline relative to the wedge, find its relative speed in m/s.",
+      "correct": "4",
+      "solution": "In the wedge frame the inertial acceleration is 10 m/s² to the right. Its uphill projection is 10 cosθ=8; gravity contributes downhill 10 sinθ=6. Net relative acceleration uphill is 2 m/s². Normal acceleration is zero and contact is maintained since normal reaction per mass equals g cosθ+10 sinθ=14. Thus v²=2×2×4=16, v=4 m/s.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-p-oscillations-challenge",
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-01",
+        "ja26-physics-oscillations-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "A uniform rod of mass 3 kg and length 2 m pivots without friction at one end in a vertical plane. An additional 1 kg point mass is fixed at the free end. The rod hangs vertically downward. For small angular oscillations with g=10 m/s², find the square of angular frequency in s⁻².",
+      "correct": "6.25",
+      "solution": "About the pivot, Irod=3×4/3=4 and Ipoint=1×4=4 kg m², total 8. For small angle θ, restoring torque is −[3g(L/2)+1gL]θ=−50θ N m. Therefore 8θ″=−50θ, giving ω²=50/8=6.25 s⁻².",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-p-fluids-challenge",
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-02",
+        "ja26-physics-fluids-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "A small solid sphere of radius r falls at terminal speed v in a viscous liquid in the Stokes regime. Eight identical spheres are melted and formed into one spherical drop of the same density, which also moves within the Stokes regime. Find the ratio of the new terminal speed to v. Neglect wall effects.",
+      "correct": "4",
+      "solution": "At terminal motion, net weight 4πr³(ρs−ρl)g/3 equals Stokes drag 6πηrv. Hence v=2r²(ρs−ρl)g/(9η). Conserving volume gives new radius 2r; terminal speed scales as r², giving ratio 4.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-p-thermal-challenge",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-03",
+        "ja26-physics-thermal-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "A monatomic ideal gas of one mole expands isobarically from temperature T to 2T, then is cooled isochorically to T, and finally compressed isothermally to the original state. Use ln2=0.693 and find net work per cycle divided by RT, to three decimal places.",
+      "correct": "0.307",
+      "solution": "On isobaric expansion, W1=PΔV=R(2T−T)=RT. Isochoric cooling has W2=0. Isothermal compression at T returns volume 2V to V, giving W3=RT ln(1/2)=−RT ln2. Net work is RT(1−ln2), and the requested ratio is 0.307.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-p-capacitors-challenge",
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-01",
+        "ja26-physics-capacitors-02",
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "An isolated 4 μF capacitor initially at 12 V is connected in parallel with an initially uncharged 8 μF capacitor through a resistive wire. After equilibrium, find the energy dissipated in microjoules, neglecting radiation.",
+      "correct": "192",
+      "solution": "Initial charge is 4×12=48 μC and energy is ½×4×12²=288 μJ. Final common voltage is 48/(4+8)=4 V. Final stored energy is ½×12×4²=96 μJ. With no battery, the loss 288−96=192 μJ is dissipated in the wire.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-p-induction-challenge",
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-02",
+        "ja26-physics-induction-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "An initially charged ideal 8 μF capacitor at 12 V is connected to an ideal 2 mH inductor in an isolated LC loop. Find the peak current in milliamperes, rounded to the nearest integer.",
+      "correct": "759",
+      "solution": "Initial electrical energy is ½CV². At peak current all of this is magnetic energy ½LImax². Therefore Imax=V√(C/L)=12√(8×10⁻⁶/(2×10⁻³)) A=0.758946… A, which rounds to 759 mA.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "id": "ja-p-ray-optics-challenge",
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-01",
+        "ja26-physics-ray-optics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "format": "numeric",
+      "stem": "Two converging thin lenses have focal lengths 12 cm and 8 cm and are separated by 30 cm. An object is 18 cm to the left of the first lens. Using Cartesian signs, find the final image distance from the second lens in centimetres to two decimal places.",
+      "correct": "3.43",
+      "solution": "For the first lens, 1/v1=1/12−1/18=1/36. Its would-be image lies 36 cm to its right, or 6 cm beyond lens 2. Thus the second lens has a virtual object u2=+6 cm. From 1/v2=1/8+1/6=7/24, v2=24/7≈3.43 cm to the right.",
+      "difficulty": "advanced-candidate"
     }
   ]
 }

@@ -6,7 +6,7 @@ import {scoreAdvanced} from '../packages/academy/advanced/scoring.mjs';
 const load=p=>JSON.parse(readFileSync(new URL('../packages/academy/advanced/'+p,import.meta.url),'utf8'));
 const batch=load('physics-drafts.json'),registry=load('syllabus-registry-2026.json');
 test('Physics drafts have chapter-wide links and independent practice formats',()=>{
- const a=auditPhysics(batch,registry);assert.equal(a.chapterCount,22);assert.equal(a.lessons,22);assert.equal(a.questions,44);assert.equal(a.numeric,22);assert.equal(a.multipleCorrect,22);assert.equal(a.publicationReady,false);
+ const a=auditPhysics(batch,registry);assert.equal(a.chapterCount,22);assert.equal(a.lessons,22);assert.equal(a.questions,52);assert.equal(a.numeric,30);assert.equal(a.multipleCorrect,22);assert.equal(a.publicationReady,false);
  assert.equal(a.objectiveCount+a.unaddressedObjectives.length,71);
 });
 test('rejects missing chapter, wrong objective, changed source and false publication',()=>{
@@ -26,4 +26,11 @@ test('multiple-correct subset and wrong-choice scoring',()=>{
   assert.equal(scoreAdvanced(q,q.correct,rule).points,4);assert.equal(scoreAdvanced(q,[q.correct[0]],rule).points,1);
   const bad=q.options.find(o=>!q.correct.includes(o.id));assert.ok(bad);assert.equal(scoreAdvanced(q,[q.correct[0],bad.id],rule).points,-2);assert.equal(scoreAdvanced(q,null,rule).points,0);
  }
+});
+test('challenge calculations and multiple-correct key diversity',()=>{
+ const expected={rotation:(.5*(3*4/3+4)*(24/(3*4/3+4))**2)/6,dynamics:Math.sqrt(2*(10*.8-10*.6)*4),oscillations:50/8,fluids:2**2,thermal:1-.693,capacitors:.5*4*12**2-.5*12*(48/12)**2,induction:Math.round(12*Math.sqrt(8e-6/2e-3)*1000),'ray-optics':Math.round((1/(1/8+1/6))*100)/100};
+ for(const [slug,n] of Object.entries(expected)){const q=batch.questions.find(x=>x.id==='ja-p-'+slug+'-challenge');assert.ok(q);assert.ok(Math.abs(Number(q.correct)-n)<1e-8,q.id);}
+ const multi=batch.questions.filter(q=>q.format==='multiple-correct');
+ assert.deepEqual([...new Set(multi.map(q=>q.correct.length))].sort(),[2,3]);
+ assert.ok(new Set(multi.map(q=>q.correct.join(''))).size>=6);
 });
