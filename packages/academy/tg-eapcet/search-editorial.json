@@ -2413,5 +2413,730 @@
     ],
     "editorialStatus": "draft",
     "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-02",
+    "heading": "Periodic classification for TG EAPCET",
+    "title": "TG EAPCET Periodic classification | Chemistry Concepts and Example",
+    "description": "Revise periodic classification for TG EAPCET Chemistry: Why is a cation usually smaller than its parent atom? Study a worked example and key principles.",
+    "answer": "Periodic trends arise from electron configuration, nuclear charge and shielding, with exceptions explained by subshell energies and electron repulsion.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Across a period effective nuclear charge generally increases and atomic radius decreases; ionisation energy generally increases. Down a group additional shells increase radius. Isoelectronic ions shrink as nuclear charge increases."
+      },
+      {
+        "heading": "Worked example",
+        "text": "O²⁻, F⁻, Na⁺ and Mg²⁺ each have ten electrons. Nuclear charges 8,9,11,12 increase in that order, so radius decreases: O²⁻ > F⁻ > Na⁺ > Mg²⁺."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Treat trends as tendencies, not exceptionless rules; nitrogen’s half-filled p subshell helps explain its higher first ionisation energy than oxygen."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is a cation usually smaller than its parent atom?",
+        "answer": "Electron removal reduces repulsion and may remove an outer shell, increasing effective attraction per remaining electron."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-03",
+    "heading": "Chemical bonding for TG EAPCET",
+    "title": "TG EAPCET Chemical bonding | Chemistry Concepts and Example",
+    "description": "Revise chemical bonding for TG EAPCET Chemistry: Why is CO₂ nonpolar despite polar C=O bonds? Study a worked example and key principles.",
+    "answer": "Chemical bonding explains stable atomic arrangements through electron sharing, transfer and electrostatic interactions; molecular shape determines many physical properties.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Lewis structures count valence electrons; formal charge=valence electrons−nonbonding electrons−half bonding electrons. VSEPR predicts geometry from electron domains; lone pairs alter bond angles. MO bond order=(bonding−antibonding electrons)/2."
+      },
+      {
+        "heading": "Worked example",
+        "text": "NH₃ has three N–H bonds and one lone pair: four electron domains give tetrahedral electron geometry, but trigonal pyramidal molecular geometry. The asymmetric structure has a net dipole."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Molecular geometry counts atoms, whereas electron-domain geometry includes lone pairs."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is CO₂ nonpolar despite polar C=O bonds?",
+        "answer": "Its linear symmetric structure makes the two bond dipoles cancel."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-04",
+    "heading": "States of matter for TG EAPCET",
+    "title": "TG EAPCET States of matter | Chemistry Concepts and Example",
+    "description": "Revise states of matter for TG EAPCET Chemistry: Why do real gases approach ideal behaviour at low pressure? Study a worked example and key principles.",
+    "answer": "States of matter differ in molecular arrangement and mobility; gas laws relate pressure, volume, temperature and amount under specified conditions.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "PV=nRT for ideal gases. At fixed n,T, P∝1/V; at fixed n,P, V∝T. Real gases deviate particularly at high pressure or low temperature because molecules have volume and attractions."
+      },
+      {
+        "heading": "Worked example",
+        "text": "An ideal gas occupies 3 L at 2 atm and constant temperature. At 1 atm it occupies 6 L because P₁V₁=P₂V₂."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Gas-law temperatures must be kelvin, not Celsius; use consistent units for R."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why do real gases approach ideal behaviour at low pressure?",
+        "answer": "Molecules are widely separated, so their finite size and intermolecular attractions are relatively less significant."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-05",
+    "heading": "Stoichiometry for TG EAPCET",
+    "title": "TG EAPCET Stoichiometry | Chemistry Concepts and Example",
+    "description": "Revise stoichiometry for TG EAPCET Chemistry: How is empirical formula calculated? Study a worked example and key principles.",
+    "answer": "Stoichiometry uses balanced equations and mole ratios to connect reactant quantities with product quantities and identify the limiting reagent.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "n=m/M; particles=nNₐ. Balance atoms and charges as appropriate, convert reactant quantities to moles, divide by stoichiometric coefficients and compare available reaction extents."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For 2H₂+O₂→2H₂O, 3 mol H₂ and 2 mol O₂ allow extents 1.5 and 2 mol respectively. Hydrogen limits; 3 mol water forms and 0.5 mol oxygen remains."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Compare mole quantities divided by coefficients, not masses or raw mole counts."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How is empirical formula calculated?",
+        "answer": "Convert element masses to moles, divide by the smallest amount and find the simplest whole-number ratio."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-06",
+    "heading": "Thermodynamics for TG EAPCET",
+    "title": "TG EAPCET Thermodynamics | Chemistry Concepts and Example",
+    "description": "Revise thermodynamics for TG EAPCET Chemistry: Why can Hess’s law combine reaction enthalpies? Study a worked example and key principles.",
+    "answer": "Chemical thermodynamics relates heat, work, enthalpy, entropy and Gibbs energy to the feasibility of chemical changes.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "With work on the system w, ΔU=q+w. At constant pressure with only pressure-volume work qₚ=ΔH. At fixed T,P, ΔG=ΔH−TΔS; negative ΔG favours the forward change."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For ΔH=−40 kJ/mol, ΔS=−100 J/(mol K) and T=300 K, ΔG=−40−300(−0.100)=−10 kJ/mol."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Convert entropy to compatible energy units and use kelvin. Negative ΔG says nothing by itself about reaction rate."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why can Hess’s law combine reaction enthalpies?",
+        "answer": "Enthalpy is a state function; only initial and final states matter."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-07",
+    "heading": "Equilibrium and acid-base chemistry for TG EAPCET",
+    "title": "TG EAPCET Equilibrium and acid-base chemistry | Chemistry Concepts and Example",
+    "description": "Revise equilibrium and acid-base chemistry for TG EAPCET Chemistry: What is the common-ion effect? Study a worked example and key principles.",
+    "answer": "Chemical equilibrium is dynamic: forward and reverse rates are equal while macroscopic composition remains constant; acid-base and solubility equilibria use the same principles.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Compare reaction quotient Q with K to predict net direction. For dilute solutions pH≈−log₁₀[H⁺]. For AgCl(s)⇌Ag⁺+Cl⁻, Ksp=[Ag⁺][Cl⁻] in the concentration approximation."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A strong monoprotic acid at 0.001 mol/L, assuming full dissociation and negligible water contribution, has pH≈3."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A catalyst changes the rate of reaching equilibrium, not the equilibrium constant at fixed temperature."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the common-ion effect?",
+        "answer": "Adding an ion already present in an equilibrium can shift composition, often reducing weak-electrolyte dissociation or salt solubility."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-08",
+    "heading": "Hydrogen compounds for TG EAPCET",
+    "title": "TG EAPCET Hydrogen compounds | Chemistry Concepts and Example",
+    "description": "Revise hydrogen compounds for TG EAPCET Chemistry: Why can hydrogen peroxide act as either oxidant or reductant? Study a worked example and key principles.",
+    "answer": "Hydrogen forms diverse hydrides and compounds such as water and hydrogen peroxide; its isotopes differ in neutron number.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Protium, deuterium and tritium have zero, one and two neutrons. Ionic hydrides contain H⁻, covalent hydrides share electrons, and interstitial hydrides accommodate hydrogen in metal lattices."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Temporary hardness from dissolved calcium hydrogencarbonate can be reduced by boiling: Ca(HCO₃)₂→CaCO₃+CO₂+H₂O; insoluble carbonate separates."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not confuse hard water with heavy water; hardness concerns dissolved ions, whereas D₂O contains deuterium."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why can hydrogen peroxide act as either oxidant or reductant?",
+        "answer": "Oxygen in peroxide has oxidation state −1, intermediate between elemental oxygen and oxide."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-09",
+    "heading": "s-block elements for TG EAPCET",
+    "title": "TG EAPCET s-block elements | Chemistry Concepts and Example",
+    "description": "Revise s-block elements for TG EAPCET Chemistry: Why are group 1 metals generally strong reducing agents? Study a worked example and key principles.",
+    "answer": "The s-block comprises highly electropositive group 1 and group 2 elements whose outer electrons govern common ionic compounds.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Group 1 usually forms +1 ions; group 2 forms +2 ions. Lithium and beryllium show anomalous behaviour related to small size and high charge density. Carbonates and hydroxides exhibit group-specific solubility trends."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Limewater turns milky with carbon dioxide: Ca(OH)₂+CO₂→CaCO₃+H₂O. The precipitated calcium carbonate causes turbidity."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Group trends do not erase diagonal relationships; Li resembles Mg in selected properties rather than every property."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why are group 1 metals generally strong reducing agents?",
+        "answer": "Their low first ionisation energies favour electron donation, though reaction energetics also depend on the chemical environment."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-10",
+    "heading": "Boron family for TG EAPCET",
+    "title": "TG EAPCET Boron family | Chemistry Concepts and Example",
+    "description": "Revise boron family for TG EAPCET Chemistry: Why is aluminium oxide amphoteric? Study a worked example and key principles.",
+    "answer": "The boron family has outer configuration ns²np¹; boron’s small size favours covalency while heavier members exhibit metallic behaviour.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Boron compounds can be electron deficient. BF₃ has an incomplete octet and acts as a Lewis acid; diborane contains bridging three-centre two-electron bonds. Aluminium oxide is amphoteric."
+      },
+      {
+        "heading": "Worked example",
+        "text": "BF₃ accepts a lone pair from NH₃ to form F₃B←NH₃; boron gains a fourth bonding domain in the adduct."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Boric acid acts mainly as a Lewis acid in water by accepting hydroxide rather than by directly donating a proton from a B–H bond."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is aluminium oxide amphoteric?",
+        "answer": "It reacts with acids and strong bases to form aluminium-containing products under suitable conditions."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-11",
+    "heading": "Carbon family for TG EAPCET",
+    "title": "TG EAPCET Carbon family | Chemistry Concepts and Example",
+    "description": "Revise carbon family for TG EAPCET Chemistry: Why does the +2 oxidation state become more important down group 14? Study a worked example and key principles.",
+    "answer": "Group 14 chemistry includes carbon’s diverse covalent structures and silicon-based materials; oxidation-state stability changes down the group.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "The outer configuration is ns²np². Carbon readily catenates through strong C–C bonds. Diamond is a three-dimensional network, graphite consists of layers, and silicates are built from SiO₄ tetrahedra."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Graphite conducts electricity along its layers because each carbon has a delocalised electron in the π system; diamond lacks analogous mobile electrons in its ideal network."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Allotropes have the same element composition but different structures and properties."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does the +2 oxidation state become more important down group 14?",
+        "answer": "The inert-pair effect makes participation of the outer s-electron pair less favourable in heavier elements."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-12",
+    "heading": "Environmental chemistry for TG EAPCET",
+    "title": "TG EAPCET Environmental chemistry | Chemistry Concepts and Example",
+    "description": "Revise environmental chemistry for TG EAPCET Chemistry: What is green chemistry? Study a worked example and key principles.",
+    "answer": "Environmental chemistry studies pollutants, chemical transformation in air and water, and methods of reducing harmful emissions and waste.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "SO₂ and nitrogen oxides contribute to acid deposition; photochemical smog involves sunlight-driven reactions of nitrogen oxides and volatile organics. Stratospheric ozone absorbs UV, while ground-level ozone is a pollutant."
+      },
+      {
+        "heading": "Worked example",
+        "text": "When rainwater becomes more acidic from dissolved sulfur oxides and oxidation products, carbonate materials can react with acid: CaCO₃+2H⁺→Ca²⁺+CO₂+H₂O."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Ozone depletion and greenhouse warming are distinct mechanisms, although some substances influence both."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is green chemistry?",
+        "answer": "It designs chemical products and processes to reduce hazardous substances and waste at the source."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-13",
+    "heading": "Organic foundations and hydrocarbons for TG EAPCET",
+    "title": "TG EAPCET Organic foundations and hydrocarbons | Chemistry Concepts and Example",
+    "description": "Revise organic foundations and hydrocarbons for TG EAPCET Chemistry: Why does benzene usually undergo substitution rather than addition? Study a worked example and key principles.",
+    "answer": "Organic chemistry connects carbon skeletons, functional groups, electron effects and reaction mechanisms to molecular properties.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Classify electrophiles and nucleophiles; distinguish homolytic from heterolytic cleavage. Resonance delocalises electrons without moving nuclei. Alkenes undergo addition and benzene typically undergoes electrophilic substitution."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Propene reacts with HBr in ordinary non-peroxide conditions mainly to give 2-bromopropane: protonation favours the more stable secondary carbocation, followed by bromide attack."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Resonance contributors are not molecules rapidly switching structures; the actual electronic structure is delocalised."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does benzene usually undergo substitution rather than addition?",
+        "answer": "Substitution can restore aromaticity, whereas simple addition would disrupt the aromatic π system."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-14",
+    "heading": "Solid state for TG EAPCET",
+    "title": "TG EAPCET Solid state | Chemistry Concepts and Example",
+    "description": "Revise solid state for TG EAPCET Chemistry: Why do metals conduct electricity? Study a worked example and key principles.",
+    "answer": "Solid-state chemistry links lattice structure, packing, defects and electronic behaviour to properties of materials.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "For cubic cells density ρ=ZM/(Nₐa³). Simple cubic has Z=1, BCC Z=2 and FCC Z=4. Schottky defects reduce density by vacancies; Frenkel defects relocate ions without changing overall mass ideally."
+      },
+      {
+        "heading": "Worked example",
+        "text": "An FCC cell has eight corner atoms contributing 1/8 each and six face atoms contributing 1/2 each: 1+3=4 atoms per cell."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Count shared lattice positions fractionally rather than assigning each visible atom to one cell."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why do metals conduct electricity?",
+        "answer": "Their electronic band structure allows mobile electrons to respond to an applied electric field."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-15",
+    "heading": "Solutions for TG EAPCET",
+    "title": "TG EAPCET Solutions | Chemistry Concepts and Example",
+    "description": "Revise solutions for TG EAPCET Chemistry: What does the van ’t Hoff factor represent? Study a worked example and key principles.",
+    "answer": "Solution chemistry describes concentration, vapour pressure, gas solubility and properties dependent on the number of dissolved particles.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Molarity=n/Vsolution; molality=n/kg solvent. For dilute ideal solutions, ΔTb=iKb m, ΔTf=iKf m and osmotic pressure π=iCRT. Raoult’s law describes ideal solution vapour pressures."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For 0.10 molal ideal glucose in water with Kf=1.86 K kg/mol and i=1, freezing-point depression is 0.186 K."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Molarity depends on solution volume and temperature; molality uses solvent mass."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does the van ’t Hoff factor represent?",
+        "answer": "It relates observed colligative effects to the ideal undissociated-solute prediction, accounting for effective particle number."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-16",
+    "heading": "Electrochemistry and kinetics for TG EAPCET",
+    "title": "TG EAPCET Electrochemistry and kinetics | Chemistry Concepts and Example",
+    "description": "Revise electrochemistry and kinetics for TG EAPCET Chemistry: How does increasing temperature usually affect a rate constant? Study a worked example and key principles.",
+    "answer": "Electrochemistry connects redox reactions with electrical energy, while kinetics measures reaction rates and their dependence on concentration and temperature.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "At standard conditions E°cell=E°cathode−E°anode and ΔG°=−nFE°cell. First-order kinetics obey ln([A]₀/[A]t)=kt and t½=ln2/k. The Nernst relation adjusts cell voltage for composition."
+      },
+      {
+        "heading": "Worked example",
+        "text": "If standard reduction potentials are +0.34 V for the cathode and −0.76 V for the anode, E°cell=1.10 V. Separately, a first-order reaction with k=0.0693 min⁻¹ has half-life 10 min."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not multiply electrode potentials by stoichiometric coefficients when balancing redox equations."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How does increasing temperature usually affect a rate constant?",
+        "answer": "The Arrhenius expression k=Ae^(−Ea/RT) predicts an increase for positive activation energy when other factors remain constant."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-17",
+    "heading": "Surface chemistry for TG EAPCET",
+    "title": "TG EAPCET Surface chemistry | Chemistry Concepts and Example",
+    "description": "Revise surface chemistry for TG EAPCET Chemistry: Does a catalyst alter thermodynamic equilibrium? Study a worked example and key principles.",
+    "answer": "Surface chemistry examines adsorption, catalysis and colloids, where interfaces strongly affect chemical and physical behaviour.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Physisorption involves relatively weak intermolecular interactions; chemisorption involves chemical bonding. Catalysts provide alternative reaction pathways. Colloids contain dispersed particles and may show the Tyndall effect."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A beam through a dilute starch sol is visibly scattered, while a true dilute molecular solution may show little visible scattering under the same conditions."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Adsorption is enrichment at a surface; absorption involves penetration into a bulk phase."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does a catalyst alter thermodynamic equilibrium?",
+        "answer": "No. It accelerates approach to equilibrium without changing equilibrium composition at fixed conditions."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-18",
+    "heading": "Metallurgy for TG EAPCET",
+    "title": "TG EAPCET Metallurgy | Chemistry Concepts and Example",
+    "description": "Revise metallurgy for TG EAPCET Chemistry: Why is aluminium commonly extracted electrolytically? Study a worked example and key principles.",
+    "answer": "Metallurgy transforms mineral resources into purified metals by concentration, chemical conversion, reduction and refining.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Extraction routes depend on ore chemistry and metal reactivity. Sulfides may be roasted; carbon reduction works for some oxides; highly reactive metals may require electrolysis. Ellingham diagrams compare oxide formation free energies."
+      },
+      {
+        "heading": "Worked example",
+        "text": "In the simplified reaction Fe₂O₃+3CO→2Fe+3CO₂, 1 mol iron(III) oxide yields 2 mol iron at complete conversion."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "An ore is a mineral-bearing material from which a metal can be extracted economically; not every mineral is an ore."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is aluminium commonly extracted electrolytically?",
+        "answer": "Aluminium oxide is very stable, making ordinary carbon reduction unsuitable for producing aluminium metal under conventional extraction conditions."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-19",
+    "heading": "p-block groups 15 to 18 for TG EAPCET",
+    "title": "TG EAPCET p-block groups 15 to 18 | Chemistry Concepts and Example",
+    "description": "Revise p-block groups 15 to 18 for TG EAPCET Chemistry: Why does water have an unusually high boiling point relative to H₂S? Study a worked example and key principles.",
+    "answer": "The heavier p-block groups show trends in bonding, oxidation states, molecular structures and chemical reactivity from nitrogen through noble gases.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Group 15 includes nitrogen/phosphorus compounds; group 16 includes oxygen/sulfur; group 17 halogens commonly form −1 ions; group 18 gases are relatively unreactive but xenon can form compounds."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Cl₂+2Br⁻→2Cl⁻+Br₂ illustrates chlorine oxidising bromide under suitable aqueous conditions; chlorine is reduced and bromide is oxidised."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not treat noble gases as absolutely inert; xenon fluorides demonstrate chemical reactivity."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does water have an unusually high boiling point relative to H₂S?",
+        "answer": "Strong intermolecular hydrogen bonding in water raises the energy needed to separate molecules."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-20",
+    "heading": "d and f block and coordination chemistry for TG EAPCET",
+    "title": "TG EAPCET d and f block and coordination chemistry | Chemistry Concepts and Example",
+    "description": "Revise d and f block and coordination chemistry for TG EAPCET Chemistry: Why are many transition-metal complexes coloured? Study a worked example and key principles.",
+    "answer": "Transition and inner-transition elements exhibit characteristic electron configurations, variable oxidation states and coordination chemistry.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Ligands donate electron pairs to metal centres. Coordination number counts donor atoms bound to a centre. Crystal-field splitting and d-electron configurations influence colour and magnetism; lanthanide contraction reflects imperfect 4f shielding."
+      },
+      {
+        "heading": "Worked example",
+        "text": "In [Co(NH₃)₆]³⁺, NH₃ is neutral, so cobalt is +3 and coordination number is 6; the complex has octahedral coordination."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Coordination number is not automatically the oxidation state; polydentate ligands can contribute multiple donor atoms."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why are many transition-metal complexes coloured?",
+        "answer": "Absorption can arise from electronic transitions between split d levels or charge-transfer transitions, depending on the complex."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-21",
+    "heading": "Polymers for TG EAPCET",
+    "title": "TG EAPCET Polymers | Chemistry Concepts and Example",
+    "description": "Revise polymers for TG EAPCET Chemistry: What distinguishes a thermoplastic from a thermoset? Study a worked example and key principles.",
+    "answer": "Polymers are macromolecules made from repeating units, with properties determined by monomer chemistry, chain structure and intermolecular forces.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Addition polymerisation can join unsaturated monomers without eliminating small molecules; condensation polymerisation often releases small molecules. Copolymers use more than one monomer type."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Ethene units form polyethylene with repeat unit –CH₂–CH₂–. The carbon-carbon double bond becomes single bonds linking the growing chain."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Monomer and repeat unit are related but need not have identical molecular structures or masses in condensation polymers."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What distinguishes a thermoplastic from a thermoset?",
+        "answer": "Thermoplastics can soften on heating; extensively cross-linked thermosets do not readily remelt."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-22",
+    "heading": "Biomolecules for TG EAPCET",
+    "title": "TG EAPCET Biomolecules | Chemistry Concepts and Example",
+    "description": "Revise biomolecules for TG EAPCET Chemistry: What distinguishes DNA from RNA sugars? Study a worked example and key principles.",
+    "answer": "Biomolecules include carbohydrates, proteins, lipids and nucleic acids that support energy storage, catalysis, structure and genetic information.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Amino acids join through peptide bonds; protein folding determines function. Nucleotides comprise a base, sugar and phosphate. Enzymes accelerate reactions with substrate specificity."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Hydrolysis of a peptide bond adds water across the bond and yields smaller peptides or amino acids; it reverses the bond-forming condensation at the structural level."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Denaturation generally disrupts higher-order protein structure rather than hydrolysing every peptide bond."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What distinguishes DNA from RNA sugars?",
+        "answer": "DNA contains deoxyribose, whereas RNA contains ribose with a hydroxyl group at the 2′ position."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-23",
+    "heading": "Everyday chemistry for TG EAPCET",
+    "title": "TG EAPCET Everyday chemistry | Chemistry Concepts and Example",
+    "description": "Revise everyday chemistry for TG EAPCET Chemistry: How does a surfactant help remove grease? Study a worked example and key principles.",
+    "answer": "Everyday chemistry explains how molecular properties support medicines, food preservation and cleaning; suitability depends on use and formulation.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Soaps are fatty-acid salts; synthetic detergents include surfactants that can perform better in hard water. Medicines interact with molecular targets; preservatives and additives have distinct functions."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Soap anions react with Ca²⁺ in hard water to form less-soluble calcium salts, reducing lather and cleaning effectiveness."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not infer therapeutic safety or dosage from a chemical class alone; practical medical use requires approved guidance."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How does a surfactant help remove grease?",
+        "answer": "Its hydrophobic part associates with oil and its hydrophilic part interacts with water, helping disperse grease."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-24",
+    "heading": "Haloalkanes and haloarenes for TG EAPCET",
+    "title": "TG EAPCET Haloalkanes and haloarenes | Chemistry Concepts and Example",
+    "description": "Revise haloalkanes and haloarenes for TG EAPCET Chemistry: What stereochemical result is characteristic of an SN2 reaction at a stereocentre? Study a worked example and key principles.",
+    "answer": "Haloalkanes and haloarenes contain carbon-halogen bonds whose polarity and bonding environment influence substitution and elimination.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "SN2 substitution is concerted and often favoured by unhindered substrates; SN1 proceeds through a carbocation and favours suitable stabilised intermediates. Aryl C–X bonds have different reactivity from ordinary alkyl C–X bonds."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A primary bromoalkane such as CH₃CH₂Br can undergo nucleophilic substitution with OH⁻ to give CH₃CH₂OH and Br⁻ under suitable conditions."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not assume every halo compound reacts by the same substitution mechanism; solvent, substrate and nucleophile matter."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What stereochemical result is characteristic of an SN2 reaction at a stereocentre?",
+        "answer": "Backside attack gives inversion of configuration at the reacting carbon, subject to how priority labels are assigned."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-25",
+    "heading": "Oxygen-containing organics for TG EAPCET",
+    "title": "TG EAPCET Oxygen-containing organics | Chemistry Concepts and Example",
+    "description": "Revise oxygen-containing organics for TG EAPCET Chemistry: Why is phenol more acidic than ethanol? Study a worked example and key principles.",
+    "answer": "Oxygen-containing organic compounds differ by functional groups such as hydroxyl, ether, carbonyl and carboxyl groups, which determine reactivity.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Alcohols undergo oxidation depending on substitution; aldehydes and ketones undergo nucleophilic carbonyl addition; carboxylic acids form resonance-stabilised carboxylate ions. Phenol is more acidic than typical aliphatic alcohols."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Oxidation of ethanol under suitable conditions can first yield ethanal and, with further oxidation, ethanoic acid. The functional group changes from alcohol to aldehyde to carboxylic acid."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A ketone does not generally give a positive Tollens test; some special reducing compounds are exceptions."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is phenol more acidic than ethanol?",
+        "answer": "The phenoxide conjugate base is resonance stabilised relative to an ordinary alkoxide."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chemistry-26",
+    "heading": "Nitrogen-containing organics for TG EAPCET",
+    "title": "TG EAPCET Nitrogen-containing organics | Chemistry Concepts and Example",
+    "description": "Revise nitrogen-containing organics for TG EAPCET Chemistry: Why is aniline generally less basic than an aliphatic amine? Study a worked example and key principles.",
+    "answer": "Nitrogen-containing organic compounds include amines, diazonium salts, nitriles and isocyanides, whose bonding controls basicity and reactions.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Amines accept protons using a nitrogen lone pair. Aniline’s lone pair is delocalised into the aromatic ring. Aromatic diazonium salts can undergo substitution and coupling under controlled conditions."
+      },
+      {
+        "heading": "Worked example",
+        "text": "An amine RNH₂ reacts with HCl to form RNH₃⁺Cl⁻. Protonation consumes the lone pair and changes the compound’s ionic character."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not rank amine basicity using alkyl groups alone; resonance, solvation and steric factors affect the order."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is aniline generally less basic than an aliphatic amine?",
+        "answer": "Its nitrogen lone pair participates in aromatic conjugation, making it less available for proton binding."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
   }
 ]
