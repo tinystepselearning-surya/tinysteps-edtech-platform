@@ -2,9 +2,9 @@ import { useState, type PointerEvent } from 'react';
 import './homepage.css';
 
 const paths = [
-  { id: 'english', name: 'English Learning', icon: 'Aa', title: 'Find your confident voice.', description: 'Phonics, reading, grammar, communication and public speaking.', href: 'https://tinystepslearning.com/', alt: 'Illustrative English learning experience', action: 'Explore English Learning' },
-  { id: 'academy', name: 'Academy', icon: '∑', title: 'Turn curiosity into mastery.', description: 'STEM foundations, concept learning and competitive exam preparation.', href: 'https://academy.tinystepslearning.com/', alt: 'Illustrative STEM learning experience', action: 'Explore Academy' },
-  { id: 'admissions', name: 'Admissions', icon: '↗', title: 'Discover your next academic pathway.', description: 'Institutional partnerships, campus discovery and admission guidance.', href: '#partners', alt: 'Illustrative educational campus', action: 'Discover partnerships' },
+  { id: 'english', name: 'English Learning', icon: 'Aa', description: 'Phonics, reading, grammar, communication and public speaking.', href: 'https://tinystepslearning.com/', alt: 'Illustrative English learning experience', action: 'Explore English Learning' },
+  { id: 'academy', name: 'Academy', icon: '∑', description: 'STEM foundations, concept learning and competitive exam preparation.', href: 'https://academy.tinystepslearning.com/', alt: 'Illustrative STEM learning experience', action: 'Explore Academy' },
+  { id: 'admissions', name: 'Admissions', icon: '↗', description: 'Institutional partnerships, campus discovery and admission guidance.', href: '#partners', alt: 'Illustrative educational campus', action: 'Discover partnerships' },
 ] as const;
 const imageRoot = '/images/homepage/';
 const partnerUrl = 'https://admissions.tinystepslearning.com/sri-rama/';
@@ -21,11 +21,9 @@ function Globe() {
   </svg>;
 }
 export function App() {
-  const [selected, setSelected] = useState<number>(1);
   const [paused, setPaused] = useState(false);
   const [direction, setDirection] = useState('center');
   const [menuOpen, setMenuOpen] = useState(false);
-  const active = paths[selected];
   function move(event: PointerEvent<HTMLElement>) {
     if (paused || event.pointerType !== 'mouse') return;
     const rect = event.currentTarget.getBoundingClientRect();
@@ -42,7 +40,7 @@ export function App() {
     <section className={'ts-hero ts-'+direction+(paused?' ts-paused':'')} aria-labelledby="ts-headline" onPointerMove={move} onPointerLeave={()=>setDirection('center')}>
       <div className="ts-scene" aria-hidden="true"><picture><source media="(max-width: 700px)" srcSet={imageRoot+'hero-mobile.webp'}/><img src={imageRoot+'hero-master.webp'} alt="" fetchPriority="high" width="1648" height="928"/></picture><div className="ts-shade"/><div className="ts-hologram"><Globe/></div><div className="ts-light"/><div className="ts-sparks"><i/><i/><i/><i/><i/></div></div>
       <div className="ts-hero-inner"><div className="ts-copy"><p className="ts-kicker">THE NEXT GENERATION OF LEARNING</p><h1 id="ts-headline">Big ambitions. <em>Limitless learning.</em></h1><p className="ts-lead">From strong English foundations to advanced academic pathways, discover learning experiences designed for every stage.</p><div className="ts-actions"><a className="ts-btn ts-primary" href="#pathways">Explore our programmes</a><a className="ts-btn ts-secondary" href="#partners">Discover partnerships</a></div>
-      <div className="ts-console"><p className="ts-console-label">CHOOSE YOUR PATHWAY</p><div className="ts-options" role="group" aria-label="Learning pathway">{paths.map((p,i)=><button type="button" key={p.id} aria-pressed={selected===i} onClick={()=>setSelected(i)}><span aria-hidden="true">{p.icon}</span>{p.name}</button>)}</div><div className="ts-detail" aria-live="polite"><h2>{active.title}</h2><p>{active.description}</p><a href={active.href}>{active.action} <span aria-hidden="true">→</span></a></div></div></div>
+      </div>
       </div><button className="ts-motion" type="button" aria-pressed={paused} onClick={()=>{setPaused(v=>!v);setDirection('center')}}>{paused?'Resume motion':'Pause motion'}</button>
     </section>
     <section className="ts-wrap ts-ecosystem" id="pathways" aria-labelledby="ts-eco-heading"><p className="ts-section-kicker">EXPLORE TINY STEPS</p><h2 id="ts-eco-heading">One ecosystem. <span>Multiple possibilities.</span></h2><p className="ts-intro">Three learning pathways. One shared commitment to curiosity, confidence and progress.</p><div className="ts-grid">{paths.map(p=><article className="ts-card" key={p.id}><a href={p.href}><div className="ts-card-img"><img src={imageRoot+p.id+'.webp'} alt={p.alt} loading="lazy" width="480" height="270"/></div><div className="ts-card-copy"><span className="ts-card-icon" aria-hidden="true">{p.icon}</span><h3>{p.name}</h3><p>{p.description}</p><span className="ts-card-action">{p.action} →</span></div></a></article>)}</div></section>

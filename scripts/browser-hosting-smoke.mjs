@@ -39,22 +39,22 @@ try {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Horizontal overflow');
   assert.ok(await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>e.name.endsWith('.js'))),'No JS loaded');
   if(division==='admissions'){
-   const group=page.getByRole('group',{name:'Learning pathway'});
-   const actions=await page.locator('.ts-actions').boundingBox();
-   const selector=await page.locator('.ts-console').boundingBox();
-   const copy=await page.locator('.ts-copy').boundingBox();
-   assert.ok(actions&&selector&&copy,'Missing hero layout elements');
-   assert.ok(selector.y>=actions.y+actions.height-1,'Pathway selector must sit below primary CTAs');
-   assert.ok(Math.abs(selector.x-copy.x)<=1&&selector.x+selector.width<=copy.x+copy.width+1,'Pathway selector must stay inside the hero copy column');
-   await group.getByRole('button',{name:'English Learning'}).click();
-   assert.equal(await group.getByRole('button',{name:'English Learning'}).getAttribute('aria-pressed'),'true');
-   assert.equal(await page.getByRole('link',{name:'Explore English Learning',exact:true}).first().getAttribute('href'),'https://tinystepslearning.com/');
-   await group.getByRole('button',{name:'Admissions'}).click();
-   assert.equal(await group.getByRole('button',{name:'Admissions'}).getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('.ts-console').count(),0,'Redundant pathway selector must be absent');
+   assert.equal(await page.getByText('CHOOSE YOUR PATHWAY',{exact:true}).count(),0);
+   assert.equal(await page.locator('.ts-hero .ts-actions a').count(),2);
+   assert.equal(await page.locator('.ts-hero .ts-actions a').nth(0).getAttribute('href'),'#pathways');
+   assert.equal(await page.locator('.ts-hero .ts-actions a').nth(1).getAttribute('href'),'#partners');
+   const cards=page.locator('#pathways .ts-card a');
+   assert.equal(await cards.count(),3);
+   assert.deepEqual(await cards.evaluateAll(links=>links.map(link=>link.getAttribute('href'))),['https://tinystepslearning.com/','https://academy.tinystepslearning.com/','#partners']);
+   await page.getByRole('link',{name:'Explore our programmes',exact:true}).click();
+   assert.equal(new URL(page.url()).hash,'#pathways');
+   await page.getByRole('link',{name:'Discover partnerships',exact:true}).first().click();
+   assert.equal(new URL(page.url()).hash,'#partners');
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
    await page.getByRole('button',{name:'Pause motion'}).click();
    assert.equal(await page.getByRole('button',{name:'Resume motion'}).getAttribute('aria-pressed'),'true');
    await page.getByRole('button',{name:'Resume motion'}).click();
-   await group.getByRole('button',{name:'Academy'}).click();
    if(width===390){await page.getByRole('button',{name:'Menu',exact:true}).click();assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).isVisible(),true);await page.getByRole('button',{name:'Close',exact:true}).click();}
    assert.ok(await page.locator('.ts-scene img').evaluate(img=>img.complete&&img.naturalWidth>0),'Hero missing');
    for(const image of ['hero-master','hero-mobile','english','academy','admissions']){const response=await fetch(origin+'/images/homepage/'+image+'.webp');assert.equal(response.status,200);assert.match(response.headers.get('content-type')||'',/image\/webp/);}
