@@ -38,8 +38,8 @@ export function verifyIntegrationEvidence({manifest,integration,security,configu
  for(const x of [manifest,integration,security,configuration,proposal])equal(x.productionAuthorized,false);
  equal(manifest.commit,head);equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');equal(manifest.project,'tiny-steps-admissions');equal(manifest.site,'tiny-steps-admissions-preview');equal(manifest.adminIncluded,false);equal(manifest.searchIndexing,false);equal(manifest.routes.length,29);equal(manifest.entries.length,47);
  for(const x of [integration,security]){equal(x.publicCommit,head);equal(x.adminCommit,pin.adminRef);equal(x.mode,'EMULATOR_ONLY');equal(x.publicationEnabled,false);}
- equal(integration.publicRoutes,29);equal(integration.adminPages,pin.adminPages);
- for(const k of ['actualDemoAuthentication','unifiedLocalSession','canonicalRevocationDenied','scopedRevocationVerified','configurationConnectivity','intakeConnectivity','crossChannelDependenciesDenied','unauthenticatedAndCrossOriginDenied','publicPostDenied','crmAndProductionSessionAbsent'])equal(integration[k],true,k);
+ equal(integration.publicRoutes,29);equal(integration.adminPages,pin.adminPages);equal(pin.crmReviewOnly,true);assert.ok(pin.adminPages.includes('/surya/crm/'));
+ for(const k of ['actualDemoAuthentication','unifiedLocalSession','canonicalRevocationDenied','scopedRevocationVerified','configurationConnectivity','intakeConnectivity','crossChannelDependenciesDenied','unauthenticatedAndCrossOriginDenied','publicPostDenied','crmReviewConnectivity','independentCrmGrantsVerified','productionSessionAbsent','publicCrmIntakeAbsent'])equal(integration[k],true,k);
  equal(security.publicFilesVerified,manifest.entries.length);equal(security.probes.length,integration.routeSecurityProbes);assert.ok(security.probes.length>=39);equal(security.scopedRevocationVerified,true);
  assert.equal(new Set(security.probes.map(x=>x.name)).size,security.probes.length);
  equal(configuration.publicationEnabled,false);equal(configuration.financialWrites,false);
