@@ -5,8 +5,8 @@ import {buildApQualityRegister,apQualityBatch,apQualityChapterBatch,apQualityPro
 import {apPublicationPlan} from '../packages/academy/site/ap-eapcet-search.mjs';
 const reg=buildApQualityRegister();
 const q=id=>inventory.config.questions.find(q=>q.id===id);
-test('quality queue accounts for all 495 baseline items and twenty new clause drafts, without approving any',()=>{
- assert.deepEqual(reg.summary,{baseline:495,newDrafts:20,total:515,structuralPass:515,assistantRederived:85,newAuthorChecked:20,existingAwaitingAnswerReview:410,withAllOptionRationales:105,exactHistoricalAnchors:92,remediated:5,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
+test('quality queue accounts for all 495 baseline items and forty new clause drafts, without approving any',()=>{
+ assert.deepEqual(reg.summary,{baseline:495,newDrafts:40,total:535,structuralPass:535,assistantRederived:153,newAuthorChecked:40,existingAwaitingAnswerReview:342,withAllOptionRationales:193,exactHistoricalAnchors:180,remediated:7,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
  assert.equal(reg.byChapter.length,123);
  assert.equal(reg.byChapter.flatMap(u=>u.clusters).length,329);
  assert.ok(reg.rows.every(r=>r.faculty==='pending'&&!r.eligible));
@@ -29,7 +29,7 @@ test('recompute selected numerical keys independently from the displayed worked 
 test('every newly authored gap candidate has distinct choices, precise page anchors and option rationales',()=>{
  assert.equal(new Set(qualityGapCandidates.map(q=>q.subject)).size,5);
  assert.ok(qualityGapCandidates.every(q=>q.distractorRationales.length===4&&q.solution===q.distractorRationales[q.answer]));
- assert.equal(reg.rows.filter(r=>r.revision==='new-clause-draft'&&r.historicalClause).length,20);
+ assert.equal(reg.rows.filter(r=>r.revision==='new-clause-draft'&&r.historicalClause).length,40);
  assert.equal(reg.rows.find(r=>r.id==='ap26-bank-bot-021').historicalClause.clause,'carbon fixation as ecological service');
 });
 test('changed question content invalidates saved assistant evidence and changes fingerprint',()=>{
@@ -53,7 +53,7 @@ test('per-subject review packets remain fail-closed and cannot enable the existi
 });
 
 test('batch 02 spans all five subjects, preserves current question scope, and validates review snapshots',()=>{
- const reviewed=assistantReviewSamples.slice(19);
+ const reviewed=assistantReviewSamples.slice(19,85);
  assert.equal(reviewed.length,66);
  assert.deepEqual(Object.fromEntries(['mathematics','physics','chemistry','botany','zoology'].map(s=>[s,reviewed.filter(r=>r.expectedSubject===s).length])),{mathematics:18,physics:12,chemistry:12,botany:12,zoology:12});
  assert.ok(reviewed.every(r=>r.historicalClause&&r.optionRationales.length===4));
@@ -65,9 +65,9 @@ test('batch 02 spans all five subjects, preserves current question scope, and va
 test('chapter-level progress and pending-only packets reconcile to the entire QA register',()=>{
  const p=apQualityProgress(reg);
  assert.equal(p.chapters.length,123);
- assert.equal(p.subjects.reduce((n,r)=>n+r.assistantRederived,0),85);
- assert.equal(p.subjects.reduce((n,r)=>n+r.existingAwaitingAnswerReview,0),410);
- assert.equal(p.chapters.reduce((n,r)=>n+r.total,0),515);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.assistantRederived,0),153);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.existingAwaitingAnswerReview,0),342);
+ assert.equal(p.chapters.reduce((n,r)=>n+r.total,0),535);
  assert.ok(p.chapters.every(r=>!r.releaseEligible&&!r.exhaustiveClauseReview));
  const id='ap26-mathematics-functions';
  const all=apQualityChapterBatch(reg,{unitId:id}),pending=apQualityChapterBatch(reg,{unitId:id,pendingOnly:true});
@@ -77,7 +77,7 @@ test('chapter-level progress and pending-only packets reconcile to the entire QA
  assert.throws(()=>apQualityChapterBatch(reg,{unitId:'not-a-chapter'}));
 });
 test('new clause candidate arithmetic and option keys are consistent',()=>{
- const a=qualityGapCandidates.slice(10);
+ const a=qualityGapCandidates.slice(10,20);
  assert.equal(a.length,10);
  assert.deepEqual(a.map(q=>q.options[q.answer]),['x²−4x+13','3','√(l/g)','2.5 m/s','+1','60 kPa','Axile','Apomixis','Metachronal beating','Pseudocoelom']);
  assert.equal(parseFloat(a[1].options[a[1].answer]),0*2+1*3);
@@ -88,12 +88,46 @@ test('new clause candidate arithmetic and option keys are consistent',()=>{
 test('30 targeted historical clauses preserve question linkage and explicit gaps',()=>{
  assert.equal(reg.clauses.length,30);
  assert.equal(new Set(reg.clauses.map(c=>c.unitId)).size,10);
- assert.equal(reg.clauses.filter(c=>c.questionIds.length).length,10);
+ assert.equal(reg.clauses.filter(c=>c.questionIds.length).length,30);
  assert.ok(reg.clauses.every(c=>c.faculty==='pending'&&!c.publicationEligible));
- assert.deepEqual(apQualityProgress(reg).clauseTargets,{total:30,linkedDrafts:10,targetedGaps:20,exhaustiveClauseReview:false});
+ assert.deepEqual(apQualityProgress(reg).clauseTargets,{total:30,linkedDrafts:30,targetedGaps:0,exhaustiveClauseReview:false});
  for(const c of reg.clauses.filter(c=>c.questionIds.length)){
   const draft=qualityGapCandidates.find(q=>q.id===c.questionIds[0]);
   assert.equal(draft.chapterId,c.unitId);
   assert.deepEqual(draft.sourcePages,c.sourcePages);
  }
+});
+
+test('batch 03 adds 68 distinct reviewed existing questions across five subjects',()=>{
+ const reviewed=assistantReviewSamples.slice(85);
+ assert.equal(reviewed.length,68);
+ assert.equal(new Set(assistantReviewSamples.map(r=>r.id)).size,153);
+ assert.deepEqual(Object.fromEntries(['mathematics','physics','chemistry','botany','zoology'].map(s=>[s,reviewed.filter(r=>r.expectedSubject===s).length])),{mathematics:20,physics:12,chemistry:12,botany:12,zoology:12});
+ assert.ok(reviewed.every(r=>r.historicalClause&&r.optionRationales.length===4));
+ assert.equal(reg.rows.filter(r=>r.revision==='remediated-existing').length,7);
+});
+test('all 20 third-batch candidates have one exact target and selected independently recomputed answers',()=>{
+ const a=qualityGapCandidates.slice(20);
+ assert.equal(a.length,20);
+ assert.equal(new Set(a.map(q=>q.clauseTargetId)).size,20);
+ for(const q of a){
+  const c=reg.clauses.find(c=>c.id===q.clauseTargetId);
+  assert.deepEqual(c.questionIds,[q.id]);
+  assert.equal(c.clause,q.clause);
+ }
+ for(const x of [-2,-.5,.5,2])assert.equal(4*x**4-17*x**2+4,0);
+ assert.equal(a[2].options[a[2].answer],'{−2,−1/2,1/2,2}');
+ assert.equal(Number(a[0].options[a[0].answer].replace('−','-')),-2*3);
+ assert.equal(Number(a[3].options[a[3].answer].replace('−','-')),-(2*4*6));
+ assert.equal(parseFloat(a[4].options[a[4].answer]),50*(.2/10+.1/5));
+ assert.equal(parseFloat(a[5].options[a[5].answer]),Number((12.34+.6).toFixed(1)));
+ assert.equal(a[6].options[a[6].answer],'90°');
+ assert.equal(a[7].options[a[7].answer],'36 W and 18 W');
+});
+test('exact clause target mutation fails closed without changing prior question fingerprints',()=>{
+ const additional=structuredClone(qualityGapCandidates);
+ additional[20].clauseTargetId=additional[21].clauseTargetId;
+ assert.throws(()=>buildApQualityRegister({additional}),/Mismatched exact clause target/);
+ assert.ok(reg.clauses.every(c=>c.questionIds.length===1&&!c.publicationEligible));
+ assert.equal(apPublicationPlan().approvedCount,0);
 });
