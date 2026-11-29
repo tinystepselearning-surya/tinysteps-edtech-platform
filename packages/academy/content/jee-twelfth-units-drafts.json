@@ -551,12 +551,12 @@
           {
             "id": "choice-1",
             "text": "(2,5,−4)",
-            "rationale": "This is b×a, which has the opposite direction."
+            "rationale": "The determinant component expansion gives (2,5,−4), perpendicular to both inputs."
           },
           {
             "id": "choice-2",
             "text": "(−2,−5,4)",
-            "rationale": "The determinant component expansion gives (2,5,−4), perpendicular to both inputs."
+            "rationale": "This is b×a, which has the opposite direction."
           },
           {
             "id": "choice-3",
