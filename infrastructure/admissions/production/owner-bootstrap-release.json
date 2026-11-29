@@ -47,7 +47,7 @@
   },
   "iamReview": {
     "date": "2026-11-29",
-    "source": "owner-provided gcloud project IAM, ancestor and service-account listings",
+    "source": "owner-provided gcloud project IAM, ancestor and service-account listings; owner-provided user-managed key list returned zero",
     "projectOnlyHierarchy": true,
     "humanOwnerCount": 1,
     "humanOwnerMatchesVerifiedAccount": true,
@@ -65,9 +65,10 @@
     ],
     "unexpectedHumanOrGroupBindingsObserved": false,
     "serviceAccountCanWrite": true,
-    "serviceAccountKeyUsageNotVerified": true,
+    "serviceAccountKeyUsageNotVerified": false,
     "exclusiveWriterNotEstablished": true,
-    "assessment": "No unexpected project-level grants observed; preserve managed roles. Existing SDK privileges are broad and not approved as the future Functions runtime identity."
+    "assessment": "No unexpected project-level grants observed; preserve managed roles. Existing SDK privileges are broad and not approved as the future Functions runtime identity. Zero user-managed keys reported; managed credential use still not proven absent.",
+    "userManagedSdkKeyCount": 0
   },
   "registryReview": {
     "manifest": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",

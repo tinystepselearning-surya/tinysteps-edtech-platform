@@ -11,6 +11,13 @@ const dir=new URL('surya/',out);mkdirSync(dir,{recursive:true});
 for(const name of ['index.html','portal.js','portal.css'])cpSync(new URL('infrastructure/admissions/owner-portal/web/'+name,root),new URL(name,dir));
 assert.doesNotMatch(readFileSync(new URL('sitemap.xml',out),'utf8'),/\/surya\//);
 const old=JSON.parse(readFileSync(new URL('firebase.admissions-public.json',root),'utf8')),next=JSON.parse(readFileSync(new URL('firebase.admissions-owner-portal.json',root),'utf8'));
-assert.deepEqual(next.hosting.headers[0],old.hosting.headers[0]);
+const original=old.hosting.headers[0].headers,common=next.hosting.headers[0].headers;
+for(const path of ['/','/sri-rama','/sri-rama/**','/assets/**','/robots.txt','/sitemap.xml','/404.html']){
+ const specific=next.hosting.headers.find(x=>x.source===path);
+ assert.deepEqual([...common,...specific.headers].sort((a,b)=>a.key.localeCompare(b.key)),[...original].sort((a,b)=>a.key.localeCompare(b.key)));
+}
+assert.ok(!common.some(x=>x.key==='Content-Security-Policy'));
+for(const path of ['/surya','/surya/**']){const h=next.hosting.headers.find(x=>x.source===path).headers;assert.equal(h.filter(x=>x.key==='Content-Security-Policy').length,1);assert.ok(h.some(x=>x.key==='X-Robots-Tag'&&x.value.includes('noindex')));assert.ok(h.some(x=>x.key==='Cache-Control'&&x.value==='no-store'));}
+
 assert.equal(next.hosting.site,'tiny-steps-admissions');assert.equal(next.functions[0].codebase,'admissions-owner');
 console.log('Owner-login candidate assembled; no deployment or production release approval.');

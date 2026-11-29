@@ -103,6 +103,12 @@ jobs:
       - run: node scripts/verify-admissions-public.mjs
       - run: node --test tests/admissions-owner-session.test.mjs
       - run: node scripts/build-admissions-owner-portal.mjs
+      - name: Install locked owner session dependencies
+        run: npm ci --prefix infrastructure/admissions/owner-portal/functions --ignore-scripts --no-fund --no-audit
+      - name: Verify owner session function can load
+        run: |
+          cd infrastructure/admissions/owner-portal/functions
+          GCLOUD_PROJECT=tiny-steps-admissions node --input-type=module -e "import('./index.mjs').then(m=>{if(typeof m.admissionsOwnerSession!=='function')process.exit(1)})"
       - run: node --check infrastructure/admissions/owner-portal/functions/index.mjs
       - run: node --check infrastructure/admissions/owner-portal/web/portal.js
       - name: Install isolated browser tooling
