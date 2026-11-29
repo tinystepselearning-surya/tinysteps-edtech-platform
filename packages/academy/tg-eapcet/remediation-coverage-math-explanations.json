@@ -1,0 +1,835 @@
+[
+  {
+    "id": "tg-math-072",
+    "expectedChoices": [
+      "x³",
+      "x²",
+      "sin x",
+      "x+1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "f(−x)=f(x) for x².",
+    "optionRationales": [
+      "x³ changes sign under x→−x",
+      "f(−x)=f(x) for x².",
+      "Sine is odd rather than even",
+      "Replacing x by −x changes the linear term"
+    ]
+  },
+  {
+    "id": "tg-math-073",
+    "expectedChoices": [
+      "8",
+      "2",
+      "5",
+      "3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Row 1 dot column 1 gives 2+6=8.",
+    "optionRationales": [
+      "Row 1 dot column 1 gives 2+6=8.",
+      "Counts only the first product 1×2",
+      "Does not sum the products of corresponding row and column entries",
+      "Uses a single column entry rather than the dot product"
+    ]
+  },
+  {
+    "id": "tg-math-074",
+    "expectedChoices": [
+      "22",
+      "−2",
+      "12",
+      "2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "3×4−2×5=2.",
+    "optionRationales": [
+      "Adds the diagonal products rather than subtracting",
+      "Reverses the determinant subtraction",
+      "Includes only the main diagonal product",
+      "3×4−2×5=2."
+    ]
+  },
+  {
+    "id": "tg-math-075",
+    "expectedChoices": [
+      "I",
+      "III",
+      "II",
+      "IV"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Negative real and positive imaginary components.",
+    "optionRationales": [
+      "Quadrant I has positive real and imaginary parts",
+      "Quadrant III has both parts negative",
+      "Negative real and positive imaginary components.",
+      "Quadrant IV has positive real and negative imaginary parts"
+    ]
+  },
+  {
+    "id": "tg-math-076",
+    "expectedChoices": [
+      "8−i",
+      "4−i",
+      "6−i",
+      "8+i"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Expand using i²=−1.",
+    "optionRationales": [
+      "Expand using i²=−1.",
+      "Uses i²=1 instead of −1",
+      "Omits the contribution −2i²=2",
+      "The imaginary cross terms total −i, not +i"
+    ]
+  },
+  {
+    "id": "tg-math-077",
+    "expectedChoices": [
+      "3",
+      "7",
+      "12",
+      "4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Factor (x−3)(x−4).",
+    "optionRationales": [
+      "3 is the smaller root",
+      "7 is the sum of roots",
+      "12 is the product of roots",
+      "Factor (x−3)(x−4)."
+    ]
+  },
+  {
+    "id": "tg-math-078",
+    "expectedChoices": [
+      "x<1 or x>5",
+      "All x",
+      "1<x<5",
+      "x=1 or 5"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Opposite factor signs occur between roots.",
+    "optionRationales": [
+      "Outside the roots both factors have the same sign",
+      "The sign changes at each root",
+      "Opposite factor signs occur between roots.",
+      "At either root the product equals zero"
+    ]
+  },
+  {
+    "id": "tg-math-079",
+    "expectedChoices": [
+      "−2−3i",
+      "2+3i",
+      "−2+3i",
+      "3+2i"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Nonreal roots occur in conjugate pairs.",
+    "optionRationales": [
+      "This is the negative of the conjugate, not the conjugate",
+      "Nonreal roots occur in conjugate pairs.",
+      "Changes the sign of the real part",
+      "Interchanges the real and imaginary magnitudes"
+    ]
+  },
+  {
+    "id": "tg-math-080",
+    "expectedChoices": [
+      "21",
+      "49",
+      "14",
+      "42"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Ordered roles: 7×6.",
+    "optionRationales": [
+      "21 counts unordered pairs, ignoring the two roles",
+      "Allows one person to hold both positions",
+      "Adds choices instead of multiplying",
+      "Ordered roles: 7×6."
+    ]
+  },
+  {
+    "id": "tg-math-081",
+    "expectedChoices": [
+      "1.02",
+      "1.50",
+      "1.10",
+      "1.01"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "1+5×0.02, ignoring higher powers.",
+    "optionRationales": [
+      "Uses only the single increment 0.02 rather than five increments",
+      "Treats 0.02 as 0.10",
+      "1+5×0.02, ignoring higher powers.",
+      "Uses an incorrect first-order increment"
+    ]
+  },
+  {
+    "id": "tg-math-082",
+    "expectedChoices": [
+      "1/2",
+      "√3/2",
+      "0",
+      "1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "cos30°=√3/2.",
+    "optionRationales": [
+      "This is sin30°, not cos30°",
+      "cos30°=√3/2.",
+      "Cosine vanishes at 90°, not 30°",
+      "Cosine equals one at 0°, not 30°"
+    ]
+  },
+  {
+    "id": "tg-math-083",
+    "expectedChoices": [
+      "π/2",
+      "2π",
+      "4π",
+      "π/4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "2π/4.",
+    "optionRationales": [
+      "2π/4.",
+      "This is the period before multiplying the angle by four",
+      "Multiplying frequency shortens the period",
+      "This produces an angle change of π, reversing the sign"
+    ]
+  },
+  {
+    "id": "tg-math-084",
+    "expectedChoices": [
+      "x=nπ",
+      "x=2nπ",
+      "x=π/2+nπ",
+      "x=π/2+2nπ"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Zeros are spaced π apart.",
+    "optionRationales": [
+      "At integer multiples of π cosine is ±1",
+      "At even multiples of π cosine equals one",
+      "Zeros are spaced π apart.",
+      "Misses the zeros at 3π/2 modulo 2π"
+    ]
+  },
+  {
+    "id": "tg-math-085",
+    "expectedChoices": [
+      "All real numbers",
+      "[−1,1]",
+      "[0,π]",
+      "(−∞,0]"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Sine takes values between −1 and 1.",
+    "optionRationales": [
+      "Real arcsine is undefined outside [−1,1]",
+      "Sine takes values between −1 and 1.",
+      "This is the principal range of arccosine, not the domain",
+      "Includes invalid inputs below −1 and omits positive inputs"
+    ]
+  },
+  {
+    "id": "tg-math-086",
+    "expectedChoices": [
+      "y=±π/2",
+      "y=±π",
+      "x=±π/2",
+      "y=0"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Limits at ±∞ are ±π/2.",
+    "optionRationales": [
+      "Limits at ±∞ are ±π/2.",
+      "Principal arctangent stays between −π/2 and π/2",
+      "These are vertical lines, not limiting horizontal values",
+      "The function passes through zero but does not approach zero at infinity"
+    ]
+  },
+  {
+    "id": "tg-math-087",
+    "expectedChoices": [
+      "5√3",
+      "10",
+      "0",
+      "5"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "10cos60°=5.",
+    "optionRationales": [
+      "This is the perpendicular component for an angle of 60°",
+      "This is the full vector magnitude",
+      "The x component is nonzero because cos60° is nonzero",
+      "10cos60°=5."
+    ]
+  },
+  {
+    "id": "tg-math-088",
+    "expectedChoices": [
+      "(2+t,t,−1+3t)",
+      "(1+2t,2,3−t)",
+      "(1,2+t,3)",
+      "(2t,0,−t)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Point plus t times direction.",
+    "optionRationales": [
+      "Interchanges the given point and direction components",
+      "Point plus t times direction.",
+      "Has direction along the y-axis",
+      "Passes through the origin rather than the specified point"
+    ]
+  },
+  {
+    "id": "tg-math-089",
+    "expectedChoices": [
+      "1",
+      "5",
+      "−1",
+      "4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "3−2+0=1.",
+    "optionRationales": [
+      "3−2+0=1.",
+      "Adds 2 instead of multiplying by −1",
+      "Reverses the sign of the result 3−2",
+      "Includes a contribution from the zero third component"
+    ]
+  },
+  {
+    "id": "tg-math-090",
+    "expectedChoices": [
+      "All pairwise dot products positive",
+      "All magnitudes equal",
+      "Every cross product zero",
+      "Scalar triple product zero"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Determinant zero implies linear dependence.",
+    "optionRationales": [
+      "Positive pairwise dot products do not imply linear dependence",
+      "Equal lengths do not imply coplanarity",
+      "Pairwise parallel vectors are coplanar but this condition is unnecessarily restrictive",
+      "Determinant zero implies linear dependence."
+    ]
+  },
+  {
+    "id": "tg-math-091",
+    "expectedChoices": [
+      "0",
+      "√3",
+      "3",
+      "6"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Squared separation t²+s²+9 minimized at t=s=0.",
+    "optionRationales": [
+      "The lines lie at different fixed z levels and cannot intersect",
+      "The minimum squared distance is nine, not three",
+      "Squared separation t²+s²+9 minimized at t=s=0.",
+      "Doubles the actual vertical separation"
+    ]
+  },
+  {
+    "id": "tg-math-092",
+    "expectedChoices": [
+      "7",
+      "49",
+      "2401",
+      "24.5"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Nonnegative square root.",
+    "optionRationales": [
+      "Nonnegative square root.",
+      "49 is variance rather than its square root",
+      "Squares variance instead of taking its square root",
+      "Halves variance rather than taking its square root"
+    ]
+  },
+  {
+    "id": "tg-math-093",
+    "expectedChoices": [
+      "5%",
+      "32%",
+      "80%",
+      "20%"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "100×8/40.",
+    "optionRationales": [
+      "5 is mean divided by SD, not the percentage ratio",
+      "Subtracts SD from mean instead of using the ratio",
+      "80% is not SD divided by mean",
+      "100×8/40."
+    ]
+  },
+  {
+    "id": "tg-math-094",
+    "expectedChoices": [
+      "0.036",
+      "0.18",
+      "0.4",
+      "2.5"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "0.12/0.3.",
+    "optionRationales": [
+      "Multiplies the intersection probability by P(B)",
+      "Subtracts probabilities instead of dividing by the condition probability",
+      "0.12/0.3.",
+      "Reverses numerator and denominator, producing an impossible probability"
+    ]
+  },
+  {
+    "id": "tg-math-095",
+    "expectedChoices": [
+      "0.9",
+      "0.2",
+      "0.1",
+      "0.45"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Multiply independent probabilities.",
+    "optionRationales": [
+      "Adds the probabilities rather than multiplying",
+      "Multiply independent probabilities.",
+      "Subtracts them rather than taking their product",
+      "Averages them rather than computing the intersection"
+    ]
+  },
+  {
+    "id": "tg-math-096",
+    "expectedChoices": [
+      "(x+1)²+(y−2)²=16",
+      "(x−1)²+(y+2)²=4",
+      "x+y=4",
+      "(x−1)²+(y+2)²=16"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Square distance equals 16.",
+    "optionRationales": [
+      "Uses centre (−1,2) instead of (1,−2)",
+      "Uses radius instead of squared radius",
+      "Describes a straight line rather than a fixed-distance circle",
+      "Square distance equals 16."
+    ]
+  },
+  {
+    "id": "tg-math-097",
+    "expectedChoices": [
+      "x/6+y/4=1",
+      "4x+6y=1",
+      "x/4+y/6=1",
+      "x/4+y/6=0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Use x/a+y/b=1.",
+    "optionRationales": [
+      "Interchanges the x and y intercepts",
+      "Has intercepts 1/4 and 1/6",
+      "Use x/a+y/b=1.",
+      "Passes through the origin and has neither required intercept"
+    ]
+  },
+  {
+    "id": "tg-math-098",
+    "expectedChoices": [
+      "5",
+      "1",
+      "2",
+      "11/5"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Absolute numerator 5 divided by normal length 5.",
+    "optionRationales": [
+      "This is the unnormalised numerator",
+      "Absolute numerator 5 divided by normal length 5.",
+      "Uses an incorrect normal length",
+      "Uses the wrong sign for the constant term"
+    ]
+  },
+  {
+    "id": "tg-math-099",
+    "expectedChoices": [
+      "2x+y=8",
+      "x+y=6",
+      "x=2",
+      "y=3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Intersection (3,2) satisfies first option.",
+    "optionRationales": [
+      "Intersection (3,2) satisfies first option.",
+      "At intersection (3,2), x+y=5 rather than 6",
+      "The intersection has x=3",
+      "The intersection has y=2"
+    ]
+  },
+  {
+    "id": "tg-math-100",
+    "expectedChoices": [
+      "x²−y²=0",
+      "x²+y²=4",
+      "x²−5x+6=0",
+      "xy=0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Factors x−2 and x−3 define vertical lines.",
+    "optionRationales": [
+      "Factors into two intersecting lines",
+      "Represents a circle",
+      "Factors x−2 and x−3 define vertical lines.",
+      "The coordinate axes intersect at the origin"
+    ]
+  },
+  {
+    "id": "tg-math-101",
+    "expectedChoices": [
+      "4x+3y=25",
+      "3x+4y=25",
+      "3x−4y=25",
+      "x+y=25"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Normal is radius vector (3,4).",
+    "optionRationales": [
+      "Swaps the coordinates used in the circle tangent formula",
+      "Normal is radius vector (3,4).",
+      "Changes the sign of the y component of the radius",
+      "Uses the wrong normal vector and does not pass through (3,4)"
+    ]
+  },
+  {
+    "id": "tg-math-102",
+    "expectedChoices": [
+      "y=x+2",
+      "y=2x",
+      "y=−x+6",
+      "y=4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Derivative 8/(2y)=1 at point.",
+    "optionRationales": [
+      "Derivative 8/(2y)=1 at point.",
+      "Passes through the point but has slope two rather than one",
+      "Has the opposite slope",
+      "Is horizontal rather than tangent at this point"
+    ]
+  },
+  {
+    "id": "tg-math-103",
+    "expectedChoices": [
+      "y=0",
+      "x=16",
+      "y=3",
+      "x=4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Right vertex has horizontal normal.",
+    "optionRationales": [
+      "The horizontal line is normal to the ellipse there",
+      "Confuses the squared semimajor axis with the vertex coordinate",
+      "Does not pass through the given point",
+      "Right vertex has horizontal normal."
+    ]
+  },
+  {
+    "id": "tg-math-104",
+    "expectedChoices": [
+      "y=0",
+      "x=3",
+      "x=−3",
+      "y=2"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Right vertex has vertical tangent.",
+    "optionRationales": [
+      "This is the normal at the given vertex",
+      "Right vertex has vertical tangent.",
+      "Touches the opposite vertex",
+      "Does not pass through (3,0)"
+    ]
+  },
+  {
+    "id": "tg-math-105",
+    "expectedChoices": [
+      "7",
+      "11",
+      "49",
+      "5"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "√(4+9+36)=7.",
+    "optionRationales": [
+      "√(4+9+36)=7.",
+      "Adds absolute coordinate differences instead of their squared sum's square root",
+      "Gives squared distance rather than distance",
+      "Ignores the z-coordinate difference"
+    ]
+  },
+  {
+    "id": "tg-math-106",
+    "expectedChoices": [
+      "0°",
+      "45°",
+      "180°",
+      "90°"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Dot product zero.",
+    "optionRationales": [
+      "The directions are perpendicular, not parallel",
+      "The dot product is zero, not a positive value",
+      "The directions are not antiparallel",
+      "Dot product zero."
+    ]
+  },
+  {
+    "id": "tg-math-107",
+    "expectedChoices": [
+      "2",
+      "0",
+      "4",
+      "8"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Limit at 2 equals 4.",
+    "optionRationales": [
+      "Uses the input value rather than its squared limit",
+      "The limit of x² at two is not zero",
+      "Limit at 2 equals 4.",
+      "The limit is 2² rather than 2³"
+    ]
+  },
+  {
+    "id": "tg-math-108",
+    "expectedChoices": [
+      "eˣ(x²+2x)",
+      "2xeˣ",
+      "x²eˣ",
+      "eˣ(2+x)"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Differentiate both factors using product rule.",
+    "optionRationales": [
+      "Differentiate both factors using product rule.",
+      "Differentiates the polynomial factor only",
+      "Differentiates the exponential factor only",
+      "Uses the wrong polynomial derivative"
+    ]
+  },
+  {
+    "id": "tg-math-109",
+    "expectedChoices": [
+      "4x³−6x",
+      "12x−6",
+      "24x",
+      "12x²−6"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Differentiate 4x³−6x again.",
+    "optionRationales": [
+      "This is the first derivative",
+      "Drops a power of x in the second derivative",
+      "This is the third derivative",
+      "Differentiate 4x³−6x again."
+    ]
+  },
+  {
+    "id": "tg-math-110",
+    "expectedChoices": [
+      "2",
+      "1/2",
+      "−1/2",
+      "−2"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Negative reciprocal of tangent slope 2.",
+    "optionRationales": [
+      "Two is the tangent slope, not the normal slope",
+      "The perpendicular slope must have opposite sign",
+      "Negative reciprocal of tangent slope 2.",
+      "Negates without taking the reciprocal"
+    ]
+  },
+  {
+    "id": "tg-math-111",
+    "expectedChoices": [
+      "12π cm²/s",
+      "24π cm²/s",
+      "16π cm²/s",
+      "6π cm²/s"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "dA/dt=2πr dr/dt.",
+    "optionRationales": [
+      "Omits the factor two in differentiating πr²",
+      "dA/dt=2πr dr/dt.",
+      "This is the area rather than its time derivative",
+      "Omits the radius factor"
+    ]
+  },
+  {
+    "id": "tg-math-112",
+    "expectedChoices": [
+      "2",
+      "4",
+      "6",
+      "3"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Secant slope 6, so 2c=6.",
+    "optionRationales": [
+      "The derivative at x=2 is four rather than the secant slope six",
+      "The derivative at x=4 is eight",
+      "Six is the secant slope, not its corresponding x-coordinate",
+      "Secant slope 6, so 2c=6."
+    ]
+  },
+  {
+    "id": "tg-math-113",
+    "expectedChoices": [
+      "xeˣ+C",
+      "eˣ(x+1)+C",
+      "eˣ(x−1)+C",
+      "x²eˣ/2+C"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Integration by parts gives xeˣ−eˣ.",
+    "optionRationales": [
+      "Its derivative is eˣ(x+1), not xeˣ",
+      "Its derivative contains an extra 2eˣ term",
+      "Integration by parts gives xeˣ−eˣ.",
+      "Differentiating this expression introduces an extra x²eˣ/2 term"
+    ]
+  },
+  {
+    "id": "tg-math-114",
+    "expectedChoices": [
+      "ln((x−1)/(x+1))+C",
+      "½ ln((x−1)/(x+1))+C",
+      "½ ln((x−1)(x+1))+C",
+      "arctan x+C"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Split into half the difference of reciprocal factors.",
+    "optionRationales": [
+      "Differentiation gives twice the integrand",
+      "Split into half the difference of reciprocal factors.",
+      "Adds reciprocal terms instead of subtracting them",
+      "Derivative of arctangent is 1/(1+x²)"
+    ]
+  },
+  {
+    "id": "tg-math-115",
+    "expectedChoices": [
+      "3/4",
+      "1/2",
+      "4/3",
+      "2/3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Iₙ=(n−1)Iₙ₋₂/n.",
+    "optionRationales": [
+      "Iₙ=(n−1)Iₙ₋₂/n.",
+      "Uses the reduction factor for n=2 rather than n=4",
+      "Inverts the required ratio",
+      "Uses an incorrect reduction coefficient"
+    ]
+  },
+  {
+    "id": "tg-math-116",
+    "expectedChoices": [
+      "−2x sin(x²)",
+      "cos x",
+      "cos(x²)",
+      "0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Fundamental theorem gives integrand at upper limit.",
+    "optionRationales": [
+      "Differentiates the integrand again after applying the fundamental theorem",
+      "Drops the square in the integrand's argument",
+      "Fundamental theorem gives integrand at upper limit.",
+      "The upper limit varies with x"
+    ]
+  },
+  {
+    "id": "tg-math-117",
+    "expectedChoices": [
+      "2∫₀³ f(x)dx",
+      "0",
+      "3f(3)",
+      "∫₀³ f(x)dx"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Opposite halves cancel.",
+    "optionRationales": [
+      "Doubling one half is valid for even functions, not odd functions",
+      "Opposite halves cancel.",
+      "A single endpoint value cannot determine the integral",
+      "Ignores cancellation from the negative half of the interval"
+    ]
+  },
+  {
+    "id": "tg-math-118",
+    "expectedChoices": [
+      "2 and 3",
+      "3 and 2",
+      "1 and 3",
+      "2 and 1"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Highest derivative order 2, power 3.",
+    "optionRationales": [
+      "Highest derivative order 2, power 3.",
+      "Interchanges the order and degree",
+      "First derivative is not the highest derivative",
+      "The highest derivative is cubed, not linear"
+    ]
+  },
+  {
+    "id": "tg-math-119",
+    "expectedChoices": [
+      "dv/dx=1",
+      "v+x dv/dx=1",
+      "x dv/dx=v+1",
+      "x dv/dx=1"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "v+xv′=v+1.",
+    "optionRationales": [
+      "Drops the x factor from differentiating y=vx",
+      "Fails to cancel v from both sides",
+      "Retains a v term after cancellation",
+      "v+xv′=v+1."
+    ]
+  },
+  {
+    "id": "tg-math-120",
+    "expectedChoices": [
+      "e^(−3x)",
+      "e^(3x)",
+      "3x",
+      "e^(x²/2)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "exp(∫3dx).",
+    "optionRationales": [
+      "Uses the negative of the coefficient of y",
+      "exp(∫3dx).",
+      "An integrating factor is the exponential of the integral, not the integral itself",
+      "Integrates x instead of the coefficient three"
+    ]
+  }
+]

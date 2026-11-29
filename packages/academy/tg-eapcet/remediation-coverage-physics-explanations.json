@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "tg-phys-048",
+    "expectedChoices": [
+      "Classifying words by spelling",
+      "Memorising measurements without comparison",
+      "Testing quantitative models of natural phenomena",
+      "Replacing experiments with opinion"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Physics develops and tests explanations using observation and measurement.",
+    "optionRationales": [
+      "Spelling classification is linguistic rather than physical",
+      "Measurements must be compared with predictions to test models",
+      "Physics develops and tests explanations using observation and measurement.",
+      "Opinions alone cannot replace empirical tests"
+    ]
+  },
+  {
+    "id": "tg-phys-049",
+    "expectedChoices": [
+      "Volt",
+      "Ampere",
+      "Coulomb",
+      "Ohm"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Current is a base quantity with unit ampere.",
+    "optionRationales": [
+      "Volt is a derived unit of potential difference",
+      "Current is a base quantity with unit ampere.",
+      "Coulomb equals ampere-second and measures charge",
+      "Ohm is a derived unit of resistance"
+    ]
+  },
+  {
+    "id": "tg-phys-050",
+    "expectedChoices": [
+      "1%",
+      "10%",
+      "0.1%",
+      "2%"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "100×0.2/20=1%.",
+    "optionRationales": [
+      "100×0.2/20=1%.",
+      "Ten percent would require uncertainty 2 cm",
+      "0.1% would require uncertainty 0.02 cm",
+      "Divides by 10 cm rather than 20 cm"
+    ]
+  },
+  {
+    "id": "tg-phys-051",
+    "expectedChoices": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Leading zeros excluded, internal and final decimal zeros count.",
+    "optionRationales": [
+      "The final zero after the decimal is significant",
+      "One leading zero is incorrectly counted",
+      "Leading zeros only locate the decimal point",
+      "Leading zeros excluded, internal and final decimal zeros count."
+    ]
+  },
+  {
+    "id": "tg-phys-052",
+    "expectedChoices": [
+      "6 m/s",
+      "12 m/s",
+      "3 m/s",
+      "24 m/s"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "dx/dt=6t=12.",
+    "optionRationales": [
+      "Six is the coefficient of t in the derivative, not velocity at t=2",
+      "dx/dt=6t=12.",
+      "Three is the coefficient in the position function",
+      "Twenty-four doubles the derivative"
+    ]
+  },
+  {
+    "id": "tg-phys-053",
+    "expectedChoices": [
+      "10 m/s east",
+      "40 m/s east",
+      "10 m/s west",
+      "15 m/s east"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Subtract reference velocity: 25−15.",
+    "optionRationales": [
+      "Subtract reference velocity: 25−15.",
+      "Adds two velocities travelling in the same direction",
+      "Reverses the reference frame subtraction",
+      "This is the slower train's ground velocity"
+    ]
+  },
+  {
+    "id": "tg-phys-054",
+    "expectedChoices": [
+      "14 m",
+      "2 m",
+      "48 m",
+      "10 m"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "√(36+64)=10.",
+    "optionRationales": [
+      "Adds lengths as if the displacements were collinear",
+      "Subtracts lengths as if the directions were opposite",
+      "Multiplies lengths, giving area units",
+      "√(36+64)=10."
+    ]
+  },
+  {
+    "id": "tg-phys-055",
+    "expectedChoices": [
+      "3 m/s²",
+      "12 m/s²",
+      "18 m/s²",
+      "0 m/s²"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Centripetal acceleration v²/r=36/2.",
+    "optionRationales": [
+      "Uses v/r, which gives angular speed",
+      "Does not square the full speed before dividing by radius",
+      "Centripetal acceleration v²/r=36/2.",
+      "Constant speed does not imply constant velocity direction"
+    ]
+  },
+  {
+    "id": "tg-phys-056",
+    "expectedChoices": [
+      "4 m/s²",
+      "36 m/s²",
+      "0.25 m/s²",
+      "12 m/s²"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "F=ma gives 12/3.",
+    "optionRationales": [
+      "F=ma gives 12/3.",
+      "Multiplies force by mass instead of dividing",
+      "Inverts mass and force",
+      "Force has units of newtons, not acceleration"
+    ]
+  },
+  {
+    "id": "tg-phys-057",
+    "expectedChoices": [
+      "16 N s",
+      "8 N s",
+      "0.0625 N s",
+      "4 N s"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Impulse FΔt=4.",
+    "optionRationales": [
+      "Divides force by time rather than multiplying",
+      "Uses force alone without the duration",
+      "Inverts the ratio and has incompatible units",
+      "Impulse FΔt=4."
+    ]
+  },
+  {
+    "id": "tg-phys-058",
+    "expectedChoices": [
+      "9 m/s",
+      "4.5 m/s",
+      "3 m/s",
+      "6 m/s"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "18=mv²/2=2v², so v=3.",
+    "optionRationales": [
+      "Nine is the squared final speed",
+      "Divides work by mass without the kinetic-energy factor",
+      "18=mv²/2=2v², so v=3.",
+      "Fails to take the square root of the energy relation correctly"
+    ]
+  },
+  {
+    "id": "tg-phys-059",
+    "expectedChoices": [
+      "480 W",
+      "30 W",
+      "116 W",
+      "120 W"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Power is work/time.",
+    "optionRationales": [
+      "Multiplies work by time",
+      "Power is work/time.",
+      "Subtracts quantities with different dimensions",
+      "Work alone does not specify a rate"
+    ]
+  },
+  {
+    "id": "tg-phys-060",
+    "expectedChoices": [
+      "4 m",
+      "5 m",
+      "10 m",
+      "6 m"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Weighted mean (2×0+3×10)/5.",
+    "optionRationales": [
+      "Weights the positions with the opposite masses",
+      "Assumes the two masses are equal",
+      "Locates the centre at the heavier mass despite the other nonzero mass",
+      "Weighted mean (2×0+3×10)/5."
+    ]
+  },
+  {
+    "id": "tg-phys-061",
+    "expectedChoices": [
+      "2.5 kg m²/s",
+      "25 kg m²/s",
+      "10 kg m²/s",
+      "5 kg m²/s"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "L=Iω=10.",
+    "optionRationales": [
+      "Divides angular speed by moment of inertia",
+      "Squares angular speed rather than using Iω",
+      "L=Iω=10.",
+      "Omits moment of inertia"
+    ]
+  },
+  {
+    "id": "tg-phys-062",
+    "expectedChoices": [
+      "Zero frequency always",
+      "Natural frequency",
+      "Infinite frequency",
+      "Twice the driving frequency always"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Resonant response peaks near natural frequency for weak damping.",
+    "optionRationales": [
+      "Static forcing does not produce resonance for a nonzero natural frequency",
+      "Resonant response peaks near natural frequency for weak damping.",
+      "Very high forcing frequency gives a small response",
+      "Resonance is related to natural frequency rather than an arbitrary multiple of the drive"
+    ]
+  },
+  {
+    "id": "tg-phys-063",
+    "expectedChoices": [
+      "8",
+      "4",
+      "2",
+      "16"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Kepler T²∝a³, ratio 4^(3/2)=8.",
+    "optionRationales": [
+      "Kepler T²∝a³, ratio 4^(3/2)=8.",
+      "Uses a linear radius dependence",
+      "Uses a square-root dependence instead of a three-halves power",
+      "Squares the semimajor-axis ratio rather than applying Kepler's law"
+    ]
+  },
+  {
+    "id": "tg-phys-064",
+    "expectedChoices": [
+      "GM/r²",
+      "GM/r",
+      "−GM/r",
+      "−GM/r²"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Potential is negative work per unit mass from infinity.",
+    "optionRationales": [
+      "This has acceleration dimensions rather than potential dimensions",
+      "The gravitational potential is negative with zero at infinity",
+      "Potential is negative work per unit mass from infinity.",
+      "This is the signed radial acceleration, not potential"
+    ]
+  },
+  {
+    "id": "tg-phys-065",
+    "expectedChoices": [
+      "50 Pa",
+      "5×10⁷ Pa",
+      "2×10⁸ Pa",
+      "200 Pa"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "2 mm²=2×10⁻⁶ m²; force/area.",
+    "optionRationales": [
+      "Fails to convert square millimetres to square metres",
+      "2 mm²=2×10⁻⁶ m²; force/area.",
+      "Uses an incorrect cross-sectional area",
+      "Multiplies force by the numerical area instead of dividing by SI area"
+    ]
+  },
+  {
+    "id": "tg-phys-066",
+    "expectedChoices": [
+      "−6000 Pa",
+      "+6000 Pa",
+      "−2000 Pa",
+      "−12000 Pa"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Bernoulli ΔP=ρ(v₁²−v₂²)/2=−6000.",
+    "optionRationales": [
+      "Bernoulli ΔP=ρ(v₁²−v₂²)/2=−6000.",
+      "Reverses the pressure difference as speed increases",
+      "Uses an incorrect difference of speed squares",
+      "Omits the factor one-half"
+    ]
+  },
+  {
+    "id": "tg-phys-067",
+    "expectedChoices": [
+      "Pa/s",
+      "N/m",
+      "kg/m³",
+      "Pa s"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Viscosity relates shear stress to velocity gradient.",
+    "optionRationales": [
+      "Dynamic viscosity is stress divided by strain rate, not stress per second",
+      "N/m measures surface tension",
+      "kg/m³ measures mass density",
+      "Viscosity relates shear stress to velocity gradient."
+    ]
+  },
+  {
+    "id": "tg-phys-068",
+    "expectedChoices": [
+      "0.003 N",
+      "0.006 N",
+      "0.3 N",
+      "0.06 N"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Two surfaces give 2γL.",
+    "optionRationales": [
+      "Counts only one of the two film surfaces",
+      "Two surfaces give 2γL.",
+      "Divides by length rather than multiplying",
+      "Uses an incorrect decimal scale"
+    ]
+  },
+  {
+    "id": "tg-phys-069",
+    "expectedChoices": [
+      "1 mm",
+      "10 mm",
+      "0.1 mm",
+      "100 mm"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "αLΔT=0.001 m.",
+    "optionRationales": [
+      "αLΔT=0.001 m.",
+      "Overstates the conversion from metres to millimetres by ten",
+      "Understates the length increase by ten",
+      "Overstates the increase by one hundred"
+    ]
+  },
+  {
+    "id": "tg-phys-070",
+    "expectedChoices": [
+      "Conduction only",
+      "Convection only",
+      "Both conduction and convection",
+      "Thermal radiation"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Electromagnetic radiation requires no material medium.",
+    "optionRationales": [
+      "Conduction requires matter to transfer energy microscopically",
+      "Convection requires bulk motion of a fluid",
+      "Neither material transport mechanism operates through empty vacuum",
+      "Electromagnetic radiation requires no material medium."
+    ]
+  },
+  {
+    "id": "tg-phys-071",
+    "expectedChoices": [
+      "Always positive",
+      "Always negative",
+      "Zero",
+      "Equal to pressure"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Ideal-gas internal energy depends on temperature alone.",
+    "optionRationales": [
+      "For an ideal gas at fixed temperature internal energy does not rise",
+      "For an ideal gas at fixed temperature internal energy does not fall",
+      "Ideal-gas internal energy depends on temperature alone.",
+      "Pressure and energy have different dimensions"
+    ]
+  },
+  {
+    "id": "tg-phys-072",
+    "expectedChoices": [
+      "37.5%",
+      "62.5%",
+      "60%",
+      "100%"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Work 300 J, efficiency 300/800.",
+    "optionRationales": [
+      "Work 300 J, efficiency 300/800.",
+      "This is the fraction of heat rejected",
+      "Uses an incorrect ratio of rejected to absorbed heat",
+      "Positive heat rejection rules out complete heat-to-work conversion"
+    ]
+  },
+  {
+    "id": "tg-phys-073",
+    "expectedChoices": [
+      "25%",
+      "75%",
+      "100%",
+      "50%"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "1−Tc/Th=0.5.",
+    "optionRationales": [
+      "Uses an incorrect cold-to-hot temperature ratio",
+      "Subtracts a ratio smaller than the actual one-half",
+      "A finite cold reservoir temperature rules out unit efficiency",
+      "1−Tc/Th=0.5."
+    ]
+  },
+  {
+    "id": "tg-phys-074",
+    "expectedChoices": [
+      "1/2",
+      "4",
+      "2",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "At fixed n,V, P∝T.",
+    "optionRationales": [
+      "Inverts the direct temperature-pressure proportionality",
+      "Squares the temperature factor",
+      "At fixed n,V, P∝T.",
+      "Pressure cannot remain fixed at constant amount and volume when absolute temperature doubles"
+    ]
+  },
+  {
+    "id": "tg-phys-075",
+    "expectedChoices": [
+      "Increases",
+      "Decreases",
+      "Exactly unchanged",
+      "Becomes infinite"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "More molecules per volume increase collision probability.",
+    "optionRationales": [
+      "Higher density increases collision frequency and shortens mean free path",
+      "More molecules per volume increase collision probability.",
+      "Mean free path depends on number density",
+      "Finite nonzero density prevents an infinite mean free path"
+    ]
+  },
+  {
+    "id": "tg-phys-076",
+    "expectedChoices": [
+      "125 m/s",
+      "0.008 m/s",
+      "50 m/s",
+      "20 m/s"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "v=fλ=20.",
+    "optionRationales": [
+      "Divides frequency by wavelength instead of multiplying",
+      "Inverts the frequency-wavelength product",
+      "Frequency alone is not a speed",
+      "v=fλ=20."
+    ]
+  },
+  {
+    "id": "tg-phys-077",
+    "expectedChoices": [
+      "80 Hz",
+      "180 Hz",
+      "40 Hz",
+      "60 Hz"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Fundamental λ=2L=3 m, f=120/3.",
+    "optionRationales": [
+      "This is the second harmonic",
+      "Multiplies speed by length rather than dividing by twice length",
+      "Fundamental λ=2L=3 m, f=120/3.",
+      "Uses the wrong standing-wave wavelength"
+    ]
+  },
+  {
+    "id": "tg-phys-078",
+    "expectedChoices": [
+      "30 cm",
+      "15 cm",
+      "60 cm",
+      "10 cm"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Paraxial spherical mirror f=R/2.",
+    "optionRationales": [
+      "This is the radius of curvature, not the focal length",
+      "Paraxial spherical mirror f=R/2.",
+      "Doubles radius instead of halving it",
+      "Divides radius by three instead of two"
+    ]
+  },
+  {
+    "id": "tg-phys-079",
+    "expectedChoices": [
+      "Violet",
+      "Red",
+      "Yellow",
+      "All exactly equally"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Normal dispersion gives larger refractive index at shorter visible wavelengths.",
+    "optionRationales": [
+      "Normal dispersion gives larger refractive index at shorter visible wavelengths.",
+      "Red has the lowest refractive index among the listed colours in normal dispersion",
+      "Yellow generally deviates less than violet",
+      "Ordinary glass has wavelength-dependent refractive index"
+    ]
+  },
+  {
+    "id": "tg-phys-080",
+    "expectedChoices": [
+      "Always shorter",
+      "Zero",
+      "Longer than eyepiece",
+      "Exactly equal always"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Angular magnification magnitude is fo/fe for normal adjustment.",
+    "optionRationales": [
+      "A shorter objective focal length would reduce angular magnification",
+      "A zero focal length is not the ordinary telescope objective model",
+      "Angular magnification magnitude is fo/fe for normal adjustment.",
+      "Equal focal lengths would give angular magnification magnitude one"
+    ]
+  },
+  {
+    "id": "tg-phys-081",
+    "expectedChoices": [
+      "Stationary barrier",
+      "Source of secondary wavelets",
+      "Independent charged particle",
+      "Permanent node"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Envelope of secondary wavelets constructs next wavefront.",
+    "optionRationales": [
+      "A wavefront is a surface of equal phase, not a barrier",
+      "Envelope of secondary wavelets constructs next wavefront.",
+      "The construction does not require charged particles at every point",
+      "A node has zero amplitude, unlike a general wavefront point"
+    ]
+  },
+  {
+    "id": "tg-phys-082",
+    "expectedChoices": [
+      "a sinθ=λ",
+      "a sinθ=λ/2",
+      "a cosθ=λ",
+      "θ=0"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "First destructive minimum occurs at a sinθ=λ.",
+    "optionRationales": [
+      "First destructive minimum occurs at a sinθ=λ.",
+      "Half a wavelength is not the first single-slit minimum condition across the full slit",
+      "Uses the complement of the specified angle",
+      "The central direction is a maximum"
+    ]
+  },
+  {
+    "id": "tg-phys-083",
+    "expectedChoices": [
+      "Longitudinal-only motion",
+      "Zero electromagnetic field",
+      "Absence of interference",
+      "Transverse wave nature"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Polarisation selects transverse field orientation.",
+    "optionRationales": [
+      "Pure longitudinal waves cannot exhibit transverse polarisation",
+      "Polarised light still has nonzero electric and magnetic fields",
+      "Polarised waves can interfere",
+      "Polarisation selects transverse field orientation."
+    ]
+  },
+  {
+    "id": "tg-phys-084",
+    "expectedChoices": [
+      "10/3 N m²/C",
+      "30 N m²/C",
+      "0",
+      "13 N m²/C"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Flux EA cos0=30.",
+    "optionRationales": [
+      "Divides field by area instead of multiplying",
+      "Flux EA cos0=30.",
+      "The field is normal to the surface, so flux magnitude is maximal",
+      "Adds quantities with different units"
+    ]
+  },
+  {
+    "id": "tg-phys-085",
+    "expectedChoices": [
+      "2q/ε₀",
+      "q/ε₀",
+      "Zero always",
+      "2qε₀"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Gauss law flux equals enclosed charge/ε₀.",
+    "optionRationales": [
+      "Gauss law flux equals enclosed charge/ε₀.",
+      "Omits the factor two in enclosed charge",
+      "Flux vanishes only for zero net enclosed charge",
+      "Permittivity belongs in the denominator"
+    ]
+  },
+  {
+    "id": "tg-phys-086",
+    "expectedChoices": [
+      "1.5 J",
+      "−6 J",
+      "0 J",
+      "6 J"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "ΔU=qΔV=6 J.",
+    "optionRationales": [
+      "Divides potential difference by charge",
+      "This is work by the electric field for the specified change",
+      "A nonzero positive charge moving to higher potential gains potential energy",
+      "ΔU=qΔV=6 J."
+    ]
+  },
+  {
+    "id": "tg-phys-087",
+    "expectedChoices": [
+      "1/4",
+      "2",
+      "4",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "For fixed geometry C=κε₀A/d.",
+    "optionRationales": [
+      "Dielectric increases, not decreases, capacitance",
+      "Full filling multiplies capacitance by relative permittivity, not its square root",
+      "For fixed geometry C=κε₀A/d.",
+      "The dielectric changes permittivity even when charge is fixed"
+    ]
+  },
+  {
+    "id": "tg-phys-088",
+    "expectedChoices": [
+      "Doubles",
+      "Halves",
+      "Quadruples",
+      "Unchanged"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "I=nqAvd.",
+    "optionRationales": [
+      "I=nqAvd.",
+      "Current is directly proportional to drift speed",
+      "Current does not depend on drift speed squared",
+      "With other factors fixed, changing drift speed changes current"
+    ]
+  },
+  {
+    "id": "tg-phys-089",
+    "expectedChoices": [
+      "1/2",
+      "4",
+      "1",
+      "2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "R=ρL/A.",
+    "optionRationales": [
+      "Resistance is directly proportional to length at fixed area",
+      "Length does not enter as a square",
+      "Resistance changes when conductor length changes",
+      "R=ρL/A."
+    ]
+  },
+  {
+    "id": "tg-phys-090",
+    "expectedChoices": [
+      "24 J",
+      "60 J",
+      "120 J",
+      "10 J"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "E=VIt=120.",
+    "optionRationales": [
+      "24 is the power in watts before multiplying by time",
+      "Omits current factor",
+      "E=VIt=120.",
+      "Multiplies current by time but omits voltage"
+    ]
+  },
+  {
+    "id": "tg-phys-091",
+    "expectedChoices": [
+      "2",
+      "1/2",
+      "1/4",
+      "4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "B=μ₀I/(2πr).",
+    "optionRationales": [
+      "Field decreases as distance increases",
+      "B=μ₀I/(2πr).",
+      "The long-wire field scales as inverse distance, not inverse square",
+      "Increasing distance cannot increase field at fixed current"
+    ]
+  },
+  {
+    "id": "tg-phys-092",
+    "expectedChoices": [
+      "I/μ₀",
+      "Zero",
+      "μ₀I²",
+      "μ₀I"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Line integral of B·dl=μ₀ enclosed current.",
+    "optionRationales": [
+      "Permittivity-like division is not Ampere's law",
+      "Nonzero enclosed current gives nonzero circulation",
+      "Circulation depends linearly on enclosed current",
+      "Line integral of B·dl=μ₀ enclosed current."
+    ]
+  },
+  {
+    "id": "tg-phys-093",
+    "expectedChoices": [
+      "High resistance in series",
+      "Capacitor in series",
+      "Low resistance in parallel",
+      "Open circuit"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Shunt carries most current.",
+    "optionRationales": [
+      "A high series resistance is used for a voltmeter",
+      "A capacitor does not provide the required DC shunt",
+      "Shunt carries most current.",
+      "An open circuit interrupts current measurement"
+    ]
+  },
+  {
+    "id": "tg-phys-094",
+    "expectedChoices": [
+      "Zero",
+      "mB",
+      "m/B",
+      "2mB"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "τ=mB sin90°.",
+    "optionRationales": [
+      "Torque vanishes for parallel or antiparallel moment, not perpendicular",
+      "τ=mB sin90°.",
+      "Torque is a product of moment and field, not a ratio",
+      "The maximum torque for one dipole is mB"
+    ]
+  },
+  {
+    "id": "tg-phys-095",
+    "expectedChoices": [
+      "0°",
+      "90°",
+      "180°",
+      "45° always"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Field is horizontal at dip equator.",
+    "optionRationales": [
+      "Field is horizontal at dip equator.",
+      "A vertical magnetic field corresponds to magnetic poles",
+      "Inclination is zero for a horizontal field, not 180°",
+      "The magnetic equator is defined by zero dip"
+    ]
+  },
+  {
+    "id": "tg-phys-096",
+    "expectedChoices": [
+      "2.5 Wb",
+      "0 Wb",
+      "0.1 Wb",
+      "0.7 Wb"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Φ=BA=0.1.",
+    "optionRationales": [
+      "Divides field by area instead of multiplying",
+      "Normal incidence gives nonzero flux",
+      "Φ=BA=0.1.",
+      "Adds field and area despite incompatible units"
+    ]
+  },
+  {
+    "id": "tg-phys-097",
+    "expectedChoices": [
+      "12.5 V",
+      "2 V",
+      "0.08 V",
+      "5 V"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Magnitude L di/dt=2.",
+    "optionRationales": [
+      "Divides rate of current change by inductance",
+      "Magnitude L di/dt=2.",
+      "Divides inductance by the rate rather than multiplying",
+      "Omits inductance and gives a numerically different result"
+    ]
+  },
+  {
+    "id": "tg-phys-098",
+    "expectedChoices": [
+      "5 Ω",
+      "7 Ω",
+      "1 Ω",
+      "12 Ω"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "√(R²+XL²)=5.",
+    "optionRationales": [
+      "√(R²+XL²)=5.",
+      "Adds resistance and reactance as if in phase",
+      "Subtracts resistance and reactance linearly",
+      "Multiplies them despite incorrect dimensions"
+    ]
+  },
+  {
+    "id": "tg-phys-099",
+    "expectedChoices": [
+      "R=0 always",
+      "XL=0 always",
+      "XC=0 always",
+      "XL=XC"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Inductive and capacitive reactances cancel.",
+    "optionRationales": [
+      "A resonant circuit may have finite resistance",
+      "Inductive reactance need not vanish at resonance",
+      "Capacitive reactance need not vanish at resonance",
+      "Inductive and capacitive reactances cancel."
+    ]
+  },
+  {
+    "id": "tg-phys-100",
+    "expectedChoices": [
+      "Gravitational potential",
+      "Electric flux",
+      "Mass",
+      "Temperature only"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Id=ε₀ dΦE/dt.",
+    "optionRationales": [
+      "Displacement current concerns changing electric fields, not gravity",
+      "Id=ε₀ dΦE/dt.",
+      "Mass change is not Maxwell's displacement-current term",
+      "Temperature alone does not determine displacement current"
+    ]
+  },
+  {
+    "id": "tg-phys-101",
+    "expectedChoices": [
+      "2 m",
+      "0.5 m",
+      "150 m",
+      "450 m"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "λ=c/f=2.",
+    "optionRationales": [
+      "λ=c/f=2.",
+      "Inverts the numerical ratio of light speed to frequency",
+      "Confuses the frequency in MHz with wavelength in metres",
+      "Multiplies quantities rather than dividing"
+    ]
+  },
+  {
+    "id": "tg-phys-102",
+    "expectedChoices": [
+      "2",
+      "4",
+      "1",
+      "1/2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "λ=h/p.",
+    "optionRationales": [
+      "Wavelength is inversely proportional to momentum",
+      "Momentum does not enter wavelength squared",
+      "Momentum change necessarily changes de Broglie wavelength",
+      "λ=h/p."
+    ]
+  },
+  {
+    "id": "tg-phys-103",
+    "expectedChoices": [
+      "Uniform positive charge throughout atom",
+      "No nucleus",
+      "Small dense positively charged nucleus",
+      "Electrons fixed in nucleus"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Large-angle scattering implies concentrated positive charge.",
+    "optionRationales": [
+      "A diffuse positive-charge model cannot explain large deflections",
+      "Large-angle scattering gives evidence for a nucleus",
+      "Large-angle scattering implies concentrated positive charge.",
+      "Scattering evidence supports a small positive nucleus, not electrons fixed within it"
+    ]
+  },
+  {
+    "id": "tg-phys-104",
+    "expectedChoices": [
+      "9.315 MeV",
+      "93.15 MeV",
+      "931.5 MeV",
+      "0.01 MeV"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Δmc²=0.01×931.5.",
+    "optionRationales": [
+      "Δmc²=0.01×931.5.",
+      "Uses a mass defect of 0.1 u rather than 0.01 u",
+      "This is the rest energy per whole atomic mass unit",
+      "Fails to multiply by the conversion factor"
+    ]
+  },
+  {
+    "id": "tg-phys-105",
+    "expectedChoices": [
+      "Chemical combustion",
+      "Radioactive alpha decay alone",
+      "Nuclear fission of uranium",
+      "Nuclear fusion"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Light nuclei combine, releasing binding energy.",
+    "optionRationales": [
+      "Chemical combustion yields far too little energy for long-lived stars",
+      "Alpha decay alone is not the main stellar energy source",
+      "Ordinary main-sequence stars primarily fuse light nuclei rather than fission heavy nuclei",
+      "Light nuclei combine, releasing binding energy."
+    ]
+  },
+  {
+    "id": "tg-phys-106",
+    "expectedChoices": [
+      "Free electrons only",
+      "Free holes only",
+      "Ionised donor and acceptor atoms",
+      "Neutral water molecules"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Carrier diffusion leaves ionised dopants.",
+    "optionRationales": [
+      "Mobile electrons are depleted from the region",
+      "Mobile holes are depleted from the region",
+      "Carrier diffusion leaves ionised dopants.",
+      "The fixed charges are dopant ions in the semiconductor lattice"
+    ]
+  },
+  {
+    "id": "tg-phys-107",
+    "expectedChoices": [
+      "Very large always",
+      "Zero",
+      "Equal to forward current",
+      "Independent of bias at all values"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Ideal reverse-biased diode is open circuit.",
+    "optionRationales": [
+      "Ideal reverse bias blocks conduction",
+      "Ideal reverse-biased diode is open circuit.",
+      "Forward conduction differs from reverse blocking",
+      "Ideal diode current depends on the direction of bias"
+    ]
+  },
+  {
+    "id": "tg-phys-108",
+    "expectedChoices": [
+      "10",
+      "0.01",
+      "90",
+      "100"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "β=3000/30.",
+    "optionRationales": [
+      "Fails to convert milliamperes to microamperes consistently",
+      "Inverts base and collector currents",
+      "Subtracts instead of dividing the currents",
+      "β=3000/30."
+    ]
+  },
+  {
+    "id": "tg-phys-109",
+    "expectedChoices": [
+      "Eliminate all noise",
+      "Remove message permanently",
+      "Encode information onto a carrier suited to transmission",
+      "Make electromagnetic waves longitudinal"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Modulation varies carrier properties with message.",
+    "optionRationales": [
+      "Modulation does not guarantee elimination of noise",
+      "The message is encoded for recovery, not removed",
+      "Modulation varies carrier properties with message.",
+      "Electromagnetic waves retain their transverse character in free space"
+    ]
+  },
+  {
+    "id": "tg-phys-110",
+    "expectedChoices": [
+      "Direct line of sight only",
+      "Sky wave",
+      "Optical fibre only",
+      "Sound wave"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Sky waves can return from ionosphere to Earth.",
+    "optionRationales": [
+      "Line-of-sight propagation does not use ionospheric return",
+      "Sky waves can return from ionosphere to Earth.",
+      "Optical fibres guide light through a physical medium",
+      "Sound is a mechanical wave and not the relevant radio propagation mechanism"
+    ]
+  }
+]
