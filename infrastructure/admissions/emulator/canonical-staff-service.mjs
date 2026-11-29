@@ -104,7 +104,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const prior=await get(tx,reviewCollections.provisioning,key);
    if(prior){need(sameScope(prior,a)&&prior.actorPersonId===a.personId&&prior.fingerprint===fingerprint);return safeIntent(prior);}
    need(!await get(tx,reviewCollections.emailReservation,emailKey));
-   const v={...ids,tenantId:a.tenantId,organisationId:a.organisationId,actorPersonId:a.personId,grantRevision:a.revision,providerSubject,email:input.email,emailKey,displayName:input.displayName,fingerprint,state:'reserved',fence:0,leaseUntil:0};
+   const v={...ids,requestId:input.requestId,tenantId:a.tenantId,organisationId:a.organisationId,actorPersonId:a.personId,grantRevision:a.revision,providerSubject,email:input.email,emailKey,displayName:input.displayName,fingerprint,state:'reserved',fence:0,leaseUntil:0};
    tx.create(ref(reviewCollections.provisioning,key),v);
    tx.create(ref(reviewCollections.emailReservation,emailKey),{personId:v.personId,reservationKey:key});
    tx.create(ref('outboxEvents',v.outboxEventId),{outboxEventId:v.outboxEventId,scopeType:'tenant',tenantId:a.tenantId,eventType:'staff-review-provision-reserved',sourceRecordKey:v.personId,sourceRevision:1,status:'pending',idempotencyKey:key});
@@ -512,5 +512,43 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {personId:input.personId,revision:x.link.revision,role:definition.id,scope:definition.scope,funnel:input.funnel,campusId:input.campusId,candidateCommands:candidateCommands(input.role),assignmentStatus:'held',businessAccess:false,administrativeGrant:false,productionAuthorized:false};
   },{readOnly:true});
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview});
+ // P05.12: bounded workspace queries. Only the pilot's own reservation inventory.
+ async function workspaceList(token,input){
+  const t=await tokenClaims(token);need(exact(input,['limit','after'])&&Number.isInteger(input.limit)&&input.limit>=1&&input.limit<=8&&(input.after===null||/^[a-f0-9]{64}$/.test(input.after)));
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t);
+   let q=db.collection(reviewCollections.provisioning).where('actorPersonId','==',a.personId).orderBy('__name__');
+   if(input.after){const cursor=await get(tx,reviewCollections.provisioning,input.after);need(cursor&&sameScope(cursor,a)&&cursor.actorPersonId===a.personId);q=q.startAfter(ref(reviewCollections.provisioning,input.after));}
+   const rows=await tx.get(q.limit(input.limit+1)),people=[];
+   for(const row of rows.docs.slice(0,input.limit)){
+    const v=row.data();need(sameScope(v,a)&&v.actorPersonId===a.personId&&uuid(v.personId)&&['reserved','leased','cancelled','completed'].includes(v.state));
+    if(v.state==='completed'){
+     const x=await retainedTarget(tx,a,v.personId),lifecycle=await get(tx,reviewCollections.lifecycle,v.personId);
+     need(!lifecycle||sameScope(lifecycle,a)&&lifecycle.personId===v.personId&&lifecycle.revision===x.l.revision);
+     people.push({personId:v.personId,displayName:x.p.displayName,state:lifecycle?.state??'provisioned-disabled',revision:x.l.revision});
+    }else people.push({personId:v.personId,displayName:v.state==='cancelled'?'Cancelled reservation':v.displayName,state:v.state,revision:null,requestId:uuid(v.requestId)&&reservationId(a,v.requestId)===row.id&&v.grantRevision===a.revision?v.requestId:null});
+   }
+   return {people,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,activationReviewEnabled:enableActivationReview===true,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function workspaceProfile(token,input){
+  const t=await tokenClaims(token);need(exact(input,['personId'])&&uuid(input.personId));
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t),x=await retainedTarget(tx,a,input.personId),v=await get(tx,reviewCollections.lifecycle,input.personId);
+   need(!v||sameScope(v,a)&&v.personId===input.personId&&v.revision===x.l.revision);
+   return {personId:input.personId,displayName:x.p.displayName,profileStatus:x.p.status,identityStatus:x.i.status,membershipStatus:x.m.status,tenantMembershipStatus:x.t.status,revision:x.l.revision,state:v?.state??'provisioned-disabled',deliveryState:v?.deliveryState??null,operationId:v?.operationId??null,activationReviewEnabled:enableActivationReview===true,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function workspaceAudit(token,input){
+  const t=await tokenClaims(token);need(exact(input,['personId','after'])&&uuid(input.personId)&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t);await retainedTarget(tx,a,input.personId);
+   let q=db.collection('auditLogs').where('entityReference','==',input.personId).orderBy('__name__');
+   if(input.after){const e=await get(tx,'auditLogs',input.after);need(e?.tenantId===a.tenantId&&e.entityReference===input.personId);q=q.startAfter(ref('auditLogs',input.after));}
+   const rows=await tx.get(q.limit(11));
+   const events=rows.docs.slice(0,10).map(row=>{const e=row.data();need(e.auditEventId===row.id&&e.tenantId===a.tenantId&&e.entityReference===input.personId&&typeof e.action==='string'&&e.action.startsWith('staff-review-'));return {action:e.action,occurredAt:e.occurredAt.toDate().toISOString()};});
+   return {events,nextCursor:rows.size>10?rows.docs[9].id:null,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceList,workspaceProfile,workspaceAudit});
 }
