@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-complex-c-stoichiometry-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-01",
+        "ja26-chemistry-stoichiometry-02",
+        "ja26-chemistry-stoichiometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 10 g solid contains only CaCO₃ (100 g/mol) and MgCO₃ (84 g/mol). Complete theoretical conversion to oxides releases 0.11 mol CO₂. Subsequently 80% of the calcium oxide and 60% of the magnesium oxide are separately converted back to their carbonates. Find combined recovered carbonate mass in grams.",
+      "correct": "6.95",
+      "solution": "Let x+y=.11 and 100x+84y=10. Then x=.0475,y=.0625. Recovered mass=.8×100×.0475+.6×84×.0625=3.8+3.15=6.95 g.",
+      "alternativeSolution": "Solve composition via excess mass over an all-MgCO₃ sample, then apply unequal recovery yields.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-gas-liquid-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-gas-liquid",
+      "conceptIds": [
+        "ja26-chemistry-gas-liquid-01",
+        "ja26-chemistry-gas-liquid-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Two chambers at the same temperature contain ideal gases X and Y, of molar masses 4 and 16 respectively, and equal volume. X initially has twice the pressure of Y. Both effuse through identical tiny orifices into vacuum. What is the ratio of their initial molecular effusion rates?",
+      "correct": "4",
+      "solution": "Effusion flux is proportional to number density times mean speed, or P/√M at fixed temperature. Pressure ratio 2 and speed ratio √(16/4)=2 give 4.",
+      "alternativeSolution": "Compare molecular collision rates per aperture area; identical volumes do not affect the instantaneous pressure-based ratio.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-atomic-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-atomic",
+      "conceptIds": [
+        "ja26-chemistry-atomic-01",
+        "ja26-chemistry-atomic-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A hydrogen-like ion has nuclear charge Z=2. Two photons are emitted in a cascade n=4→3→2. Using E_n=−13.6 Z²/n² eV, find the ratio of the second photon energy to the total cascade energy, multiplied by 27.",
+      "correct": "20",
+      "solution": "Second photon energy is proportional to 1/4−1/9=5/36. Total is proportional to 1/4−1/16=3/16. Ratio=20/27, scaled 20.",
+      "alternativeSolution": "Intermediate-level energy cancels from total; Z² cancels from the fraction.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-thermo-04",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-thermo",
+      "conceptIds": [
+        "ja26-chemistry-thermo-01",
+        "ja26-chemistry-thermo-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A hypothetical reaction has ΔH°=−40 kJ/mol and ΔS°=−100 J/(mol K), treated as temperature-independent. At 500 K the reaction quotient Q is chosen so that RT ln Q=−15 kJ/mol. Find actual ΔG in kJ/mol.",
+      "correct": "-5",
+      "solution": "Standard ΔG°=−40−500(−.1)=+10 kJ/mol. Actual ΔG=ΔG°+RT ln Q=10−15=−5 kJ/mol. Composition reverses the standard-state direction.",
+      "alternativeSolution": "The crossover for standard Gibbs energy is 400 K; above it actual direction still depends on Q.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-equilibrium-05",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01",
+        "ja26-chemistry-equilibrium-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A monoprotic acid HA with Ka=10⁻⁵ and its sodium salt are mixed to form an ideal buffer containing 0.030 mol HA and 0.020 mol A⁻ in 1 L. Add 0.010 mol strong base without changing volume. Neglect water autoionization and buffer depletion at saturation. Salt MA has Ksp=6×10⁻⁹. Find 10⁸ times free [M⁺] at precipitation onset.",
+      "correct": "20",
+      "solution": "Neutralization changes HA to .020 mol and A⁻ to .030 mol. The buffer has pH=5+log₁₀(1.5). Onset requires [M⁺]=6×10⁻⁹/.030=2×10⁻⁷ M, scaled 20.",
+      "alternativeSolution": "Use base equivalents first, then free anion concentration in Ksp; pH is an independent consistency check.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-electrochem-06",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-electrochem",
+      "conceptIds": [
+        "ja26-chemistry-electrochem-01",
+        "ja26-chemistry-electrochem-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "At 298 K a two-electron cell has E°=0.118 V. Use E=E°−(0.059/n)log₁₀Q. During discharge, Q grows from 1 to 100. Find decrease in the maximum reversible electrical work per mole of reaction in J, using F=96500 C/mol.",
+      "correct": "11387",
+      "solution": "Voltage drops by .059/2×log₁₀100=.059 V. Reversible electrical work nFE decreases by 2×96500×.059=11387 J/mol.",
+      "alternativeSolution": "Difference of Gibbs energies between compositions equals RT ln(Q₂/Q₁), with RT ln10≈F×.059 at 298 K.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-kinetics-07",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-01",
+        "ja26-chemistry-kinetics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Two irreversible first-order paths A→B and A→C have rate constants k and 2k. Initially 0.90 mol A is present. At time t=ln(3)/(3k), the B-forming path is selectively stopped while the C-forming path continues at rate 2k until all A is consumed. Find final moles of C.",
+      "correct": "0.7",
+      "solution": "Before switch, remaining A=.90e^(−3kt)=.30; consumed .60 splits B=.20,C=.40. After switch, remaining .30 all forms C, giving .70 mol.",
+      "alternativeSolution": "B is frozen at .20 mol when its path stops, so conservation gives final C=.90−.20=.70.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-solids-08",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solids",
+      "conceptIds": [
+        "ja26-chemistry-solids-01",
+        "ja26-chemistry-solids-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A monatomic BCC metal expands isotropically so edge length increases by 10%. Simultaneously 12% of lattice sites become vacant; mass per occupied atom stays constant. Find defective density divided by original density, rounded to six decimals.",
+      "correct": "0.661157",
+      "solution": "Density ratio=.88/1.1³=.88/1.331=0.661157 to six decimals. The original two sites per cell cancel.",
+      "alternativeSolution": "Mass scales with occupancy and volume with cube of edge; do not combine percentage changes linearly.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-solutions-09",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solutions",
+      "conceptIds": [
+        "ja26-chemistry-solutions-01",
+        "ja26-chemistry-solutions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "In an ideal dilute solution a solute forms trimers. At fixed analytical molality its freezing depression is 60% of the hypothetical undissociated monomer result. Find percentage of monomer units present in trimers.",
+      "correct": "60",
+      "solution": "i=(1−α)+α/3=1−2α/3. Set i=.60, giving α=.60. This is the fraction of original monomer units, not the particle fraction.",
+      "alternativeSolution": "For 100 monomer units, 60 form 20 trimers and 40 remain monomers, yielding 60 particles.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-coordination-10",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-01",
+        "ja26-chemistry-coordination-02",
+        "ja26-chemistry-coordination-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "In the ideal spin-only model, an octahedral complex of a d⁴ ion has magnetic moment squared 24 BM², while a second d⁴ complex has moment squared 8 BM². If orbital energies are −0.4Δ and +0.6Δ and each electron pair costs P, find (E_high−E_low)/Δ when P=0.75Δ.",
+      "correct": "0.25",
+      "solution": "μ²=n(n+2) gives four and two unpaired electrons respectively. High spin t₂g³e_g¹ energy −.6Δ; low spin t₂g⁴ energy −1.6Δ+P. Difference Δ−P=.25Δ.",
+      "alternativeSolution": "Count the one additional pair in low spin and its transfer from e_g to t₂g, gaining Δ but costing P.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-organic-basics-11",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "conceptIds": [
+        "ja26-chemistry-organic-basics-02",
+        "ja26-chemistry-organic-basics-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An acyclic saturated neutral compound has formula C₅H₁₂O and is a primary alcohol. Count constitutional isomers only.",
+      "correct": "4",
+      "solution": "Pentane skeleton gives pentan-1-ol. 2-methylbutane has two inequivalent primary carbon environments (its two equivalent methyls on C2 and its remote methyl), giving 2-methylbutan-1-ol and 3-methylbutan-1-ol. Neopentane gives 2,2-dimethylpropan-1-ol. Total four.",
+      "alternativeSolution": "Enumerate the three carbon skeletons and choose inequivalent primary carbons; exclude secondary and tertiary alcohols.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-carbonyls-12",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "conceptIds": [
+        "ja26-chemistry-carbonyls-01",
+        "ja26-chemistry-carbonyls-02",
+        "ja26-chemistry-carbonyls-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 0.20 mol mixture contains ethanal and propanone only. In an idealized aldehyde-selective oxidation, 0.12 mol electrons are transferred; each ethanal molecule loses two electrons. A separate equivalent sample gives one mole of iodoform per mole of either compound. Find mass of the mixture in grams (molar masses 44 and 58).",
+      "correct": "10.76",
+      "solution": "Ethanal=.12/2=.06 mol; propanone=.20−.06=.14 mol. Mass=.06×44+.14×58=2.64+8.12=10.76 g. The iodoform signal alone would not distinguish them.",
+      "alternativeSolution": "Use electron balance to find aldehyde amount and total molecule count for ketone; both yield iodoform under stated ideal conditions.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-bonding-13",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-bonding",
+      "conceptIds": [
+        "ja26-chemistry-bonding-01",
+        "ja26-chemistry-bonding-02",
+        "ja26-chemistry-bonding-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Consider isolated N₂, N₂⁺, O₂ and O₂⁻ in the elementary molecular-orbital model. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "N₂ and O₂ have different magnetic behaviour"
+        },
+        {
+          "id": "b",
+          "text": "N₂⁺ has lower bond order than N₂"
+        },
+        {
+          "id": "c",
+          "text": "O₂⁻ has greater bond order than O₂"
+        },
+        {
+          "id": "d",
+          "text": "O₂⁻ has one unpaired electron"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "N₂ has bond order 3, diamagnetic; N₂⁺ loses bonding electron, order 2.5. O₂ has order 2 and two unpaired π* electrons; O₂⁻ adds one π* electron, order 1.5 and one unpaired.",
+      "alternativeSolution": "Count bonding and antibonding occupancy separately from unpaired electrons.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-thermo-14",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-thermo",
+      "conceptIds": [
+        "ja26-chemistry-thermo-02",
+        "ja26-chemistry-thermo-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "An ideal monatomic gas follows two paths between the same equilibrium states at T₁ and T₂>T₁. One is constant-volume heating followed by isothermal expansion at T₂; the other is isothermal expansion at T₁ followed by constant-volume heating. Both expand from V to 2V reversibly. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first path does more work"
+        },
+        {
+          "id": "b",
+          "text": "The two paths have identical work"
+        },
+        {
+          "id": "c",
+          "text": "Both paths have the same ΔU"
+        },
+        {
+          "id": "d",
+          "text": "The first path absorbs more net heat"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "ΔU=(3/2)nR(T₂−T₁) for either. Isothermal work equals nRT ln2 at the respective temperature, so first path has greater W and Q=ΔU+W.",
+      "alternativeSolution": "Compare areas of the two horizontal-temperature isotherms in the PV plane; constant-volume legs do no work.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-equilibrium-15",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01",
+        "ja26-chemistry-equilibrium-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "An ideal gaseous reaction A(g)⇌2B(g) is at equilibrium at fixed T. Volume doubles instantaneously, then the system relaxes. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Immediately after expansion Q=2K"
+        },
+        {
+          "id": "b",
+          "text": "K doubles at fixed temperature"
+        },
+        {
+          "id": "c",
+          "text": "Forward reaction is initially favoured"
+        },
+        {
+          "id": "d",
+          "text": "Immediately after expansion Q=K/2"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Both partial pressures halve, so Q=p_B²/p_A becomes K/2. ΔG=RT ln(1/2)<0. K remains fixed at T.",
+      "alternativeSolution": "Use Δn_gas=+1 so reaction quotient scales by the common pressure factor.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-electrochem-16",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-electrochem",
+      "conceptIds": [
+        "ja26-chemistry-electrochem-01",
+        "ja26-chemistry-electrochem-02",
+        "ja26-chemistry-electrochem-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Two ideal cells are connected electrically in series and pass the same charge. One cathode deposits Ag from Ag⁺, the other deposits Cu from Cu²⁺. Assume 100% current efficiency. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Silver atom moles deposited are twice copper atom moles"
+        },
+        {
+          "id": "b",
+          "text": "Copper deposited has twice silver's mass for any molar masses"
+        },
+        {
+          "id": "c",
+          "text": "Both cells transfer the same electron moles"
+        },
+        {
+          "id": "d",
+          "text": "Doubling charge halves both deposits"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Faraday accounting gives n_Ag=Q/F and n_Cu=Q/(2F). Mass depends additionally on molar masses; deposits scale linearly with Q.",
+      "alternativeSolution": "Equal circuit charge is not equal metal atom count when stoichiometric electron numbers differ.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-kinetics-17",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-01",
+        "ja26-chemistry-kinetics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For parallel irreversible first-order A→B and A→C with rate constants k and 3k, initially only A is present. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The B:C molar ratio is 1:3 for all positive times"
+        },
+        {
+          "id": "b",
+          "text": "A decays with overall rate constant 4k"
+        },
+        {
+          "id": "c",
+          "text": "At long times all A becomes C"
+        },
+        {
+          "id": "d",
+          "text": "A half-life is ln2/k"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Rate of disappearance is 4k[A]. Product formation rates have fixed ratio 1:3, so integrated amounts share that ratio. Half-life ln2/(4k); B retains one quarter of consumed A.",
+      "alternativeSolution": "Integrate B′ and C′ proportional to common A(t), with both initial products zero.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-coordination-18",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-01",
+        "ja26-chemistry-coordination-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Consider ideal octahedral [M(en)₂Cl₂]⁺ with two identical symmetric bidentate ethylenediamine ligands and two chlorido ligands. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The metal coordination number is four"
+        },
+        {
+          "id": "b",
+          "text": "The trans form necessarily has the same enantiomeric pair as cis"
+        },
+        {
+          "id": "c",
+          "text": "Cis and trans geometries are possible"
+        },
+        {
+          "id": "d",
+          "text": "The cis form can occur as an enantiomeric pair"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Each en occupies two adjacent sites, giving four donor atoms plus two chlorides, total six. Cis arrangement permits Δ/Λ forms; ordinary trans form is achiral in the ideal model.",
+      "alternativeSolution": "Classify chlorides as adjacent or opposite, then test mirror superposition of chelate orientations.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-organic-basics-19",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "conceptIds": [
+        "ja26-chemistry-organic-basics-01",
+        "ja26-chemistry-organic-basics-02",
+        "ja26-chemistry-organic-basics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Compare idealized reaction intermediates and constitutional structures. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resonance contributors are not distinct constitutional isomers of the molecule"
+        },
+        {
+          "id": "b",
+          "text": "A benzyl cation permits resonance delocalisation into an aromatic ring"
+        },
+        {
+          "id": "c",
+          "text": "All carbocations necessarily have identical stability"
+        },
+        {
+          "id": "d",
+          "text": "Homolytic cleavage yields radical fragments"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Conjugation delocalizes charge in benzyl cation. Homolysis divides the bond electrons. Resonance contributors describe one electronic structure, whereas constitutional isomers differ in connectivity. Carbocation stability depends on structure.",
+      "alternativeSolution": "Distinguish electron delocalization, electron partition and atom connectivity.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-alkyl-halides-20",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alkyl-halides",
+      "conceptIds": [
+        "ja26-chemistry-alkyl-halides-01",
+        "ja26-chemistry-alkyl-halides-02",
+        "ja26-chemistry-alkyl-halides-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "In conceptual carbon-skeleton transformations, consider methylmagnesium halide addition followed by protonation to ethanal or propanone, and ordinary SN2 substitution at a stereogenic carbon. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The propanone route gives a four-carbon tertiary alcohol"
+        },
+        {
+          "id": "b",
+          "text": "SN2 necessarily retains the original spatial arrangement"
+        },
+        {
+          "id": "c",
+          "text": "The ethanal route gives a three-carbon secondary alcohol"
+        },
+        {
+          "id": "d",
+          "text": "SN2 involves geometric inversion at the reacting stereocentre"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Ethanal plus methyl forms propan-2-ol; propanone plus methyl forms 2-methylpropan-2-ol. SN2 backside attack inverts local geometry. Formal R/S labels still require recalculating priorities.",
+      "alternativeSolution": "Track carbon fragments before and after carbonyl addition; distinguish stereochemical geometry from naming.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-unsaturated-21",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-unsaturated",
+      "conceptIds": [
+        "ja26-chemistry-unsaturated-01",
+        "ja26-chemistry-unsaturated-02",
+        "ja26-chemistry-unsaturated-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "An acyclic monoalkene gives methanal and butan-2-one in a hypothetical reductive ozonolysis. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Complete hydrogenation gives straight-chain pentane"
+        },
+        {
+          "id": "b",
+          "text": "The parent has an E/Z pair"
+        },
+        {
+          "id": "c",
+          "text": "Its structure is CH₂=C(CH₃)CH₂CH₃"
+        },
+        {
+          "id": "d",
+          "text": "The parent contains five carbons"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Rejoin the carbonyl carbons: CH₂=C(CH₃)CH₂CH₃. Terminal CH₂ excludes E/Z. Hydrogenation retains branched skeleton, giving 2-methylbutane.",
+      "alternativeSolution": "Carbon counts of products add to five; methyl and ethyl substituents on ketone identify branching.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-carboxylic-22",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carboxylic",
+      "conceptIds": [
+        "ja26-chemistry-carboxylic-01",
+        "ja26-chemistry-carboxylic-02",
+        "ja26-chemistry-carboxylic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Compare a theoretical sequence starting with propanenitrile, hydrolysing to acid, then converting that acid to amide. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The carboxylic acid contains three carbons"
+        },
+        {
+          "id": "b",
+          "text": "Nitrile hydrolysis necessarily removes one carbon"
+        },
+        {
+          "id": "c",
+          "text": "The amide retains the nitrile carbon as its carbonyl carbon"
+        },
+        {
+          "id": "d",
+          "text": "The final amide is ethanamide"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Nitrile carbon becomes carboxyl carbon, then amide carbonyl carbon; final compound propanamide. Both steps retain the skeleton.",
+      "alternativeSolution": "Label the nitrile carbon and track it through both functional-group conversions.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-amines-23",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-amines",
+      "conceptIds": [
+        "ja26-chemistry-amines-01",
+        "ja26-chemistry-amines-02",
+        "ja26-chemistry-amines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Compare idealized Hofmann degradation of butanamide and reduction of propanenitrile, then possible acylation of the amine products. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Acylation of either product can give the same secondary amide if the same acetyl donor is used"
+        },
+        {
+          "id": "b",
+          "text": "Both initial pathways give propan-1-amine"
+        },
+        {
+          "id": "c",
+          "text": "Hofmann degradation gives butan-1-amine"
+        },
+        {
+          "id": "d",
+          "text": "Both initial transformations retain every starting carbon"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Hofmann degradation removes carbonyl carbon (C₄→C₃); nitrile reduction retains carbon (C₃→C₃). Both produce the same primary amine and hence the same acetylated amide.",
+      "alternativeSolution": "Count carbon atoms and functional group changes, rather than identifying product from reagent name alone.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-c-practical-organic-24",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-practical-organic",
+      "conceptIds": [
+        "ja26-chemistry-practical-organic-01",
+        "ja26-chemistry-practical-organic-02",
+        "ja26-chemistry-practical-organic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "An idealized unknown is one of ethanal, propanone, propan-2-ol and benzaldehyde. It is iodoform-positive but aldehyde-selective-negative. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Benzaldehyde remains possible"
+        },
+        {
+          "id": "b",
+          "text": "These observations uniquely identify propanone"
+        },
+        {
+          "id": "c",
+          "text": "Propanone remains possible"
+        },
+        {
+          "id": "d",
+          "text": "Propan-2-ol remains possible"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Both methyl ketone and secondary alcohol oxidizable to that ketone can yield iodoform; neither is an aldehyde. Ethanal fails aldehyde-negative and benzaldehyde fails iodoform-positive. A carbonyl-selective observation can distinguish the remaining pair.",
+      "alternativeSolution": "Intersect the sets compatible with each observation, then identify the extra test required.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}
