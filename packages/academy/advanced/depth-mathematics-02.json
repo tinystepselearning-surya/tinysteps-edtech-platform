@@ -554,7 +554,7 @@
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
       "format": "single-choice",
-      "stem": "Find the coefficient of x³ in (1+x)⁵(1−x)⁴.",
+      "stem": "Write (1+x)⁵(1−x)⁴=Σ a_k x^k. What is the sum a₁+a₃+a₅ of its first three odd-degree coefficients?",
       "options": [
         {
           "id": "a",
@@ -566,17 +566,17 @@
         },
         {
           "id": "c",
-          "text": "4"
+          "text": "−4"
         },
         {
           "id": "d",
-          "text": "−4"
+          "text": "3"
         }
       ],
       "correct": [
         "d"
       ],
-      "solution": "Rewrite as (1+x)(1−x²)⁴. The x³ term comes solely from x times coefficient of x² in second factor, −4.",
+      "solution": "Factor the polynomial as (1+x)(1−x²)⁴. The odd powers arise only from x times the even polynomial. Hence a₁=1, a₃=−4, a₅=6; their sum is 3. The value −4 is just a₃, and 6 is just a₅.",
       "calibrationStatus": "pending-independent-review"
     },
     {

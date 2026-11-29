@@ -2631,7 +2631,7 @@
       "id": "ja-depth-m-binomial-01-15",
       "subject": "mathematics",
       "format": "single-choice",
-      "stem": "Find the coefficient of x³ in (1+x)⁵(1−x)⁴.",
+      "stem": "Write (1+x)⁵(1−x)⁴=Σ a_k x^k. What is the sum a₁+a₃+a₅ of its first three odd-degree coefficients?",
       "options": [
         {
           "id": "a",
@@ -2643,11 +2643,11 @@
         },
         {
           "id": "c",
-          "text": "4"
+          "text": "−4"
         },
         {
           "id": "d",
-          "text": "−4"
+          "text": "3"
         }
       ],
       "review": {

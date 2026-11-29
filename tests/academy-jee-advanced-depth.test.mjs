@@ -40,7 +40,7 @@ test('19 numerical recomputations and mathematical quantitative choice anchors',
  const m=Object.fromEntries(items.filter(q=>q.subject==='mathematics'&&q.format==='single-choice').map(q=>[q.conceptIds[0],q.options.find(o=>q.correct.includes(o.id)).text]));
  assert.equal(Number(m['ja26-mathematics-progressions-03']),Array.from({length:8},(_,i)=>(i+1)*2**i).reduce((a,b)=>a+b,0));
  assert.equal(Number(m['ja26-mathematics-statistics-02']),((1-3)**2+2*(3-3)**2+(5-3)**2)/4);
- assert.equal(Number(m['ja26-mathematics-counting-02']),120-2*24+6);assert.equal(Number(m['ja26-mathematics-binomial-01'].replace('−','-')),-4);
+ assert.equal(Number(m['ja26-mathematics-counting-02']),120-2*24+6);assert.equal(Number(m['ja26-mathematics-binomial-01'].replace('−','-')),1-4+6);
  assert.equal(m['ja26-mathematics-integral-01'],'7/12');assert.equal(m['ja26-mathematics-limits-02'],'−1/6');
 });
 test('blind reviewer packet and disjoint custom mock capacity remain gated',()=>{
