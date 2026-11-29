@@ -3,7 +3,8 @@ function bounded(value:number,min:number,max:number){if(!Number.isFinite(value)|
 export function complexPlane(real:number,imaginary:number){
  bounded(real,-4,4);bounded(imaginary,-4,4);
  const modulus=Math.hypot(real,imaginary);
- return {modulus,argument:modulus===0?null:Math.atan2(imaginary,real)*180/Math.PI,conjugate:{real,imaginary:-imaginary}};
+ const angle=Math.atan2(imaginary,real)*180/Math.PI;
+ return {modulus,argument:modulus===0?null:angle===-180?180:angle===0?0:angle,conjugate:{real,imaginary:-imaginary}};
 }
 export function capacitors(c1:number,c2:number,voltage:number,connection:'series'|'parallel'){
  bounded(c1,1,12);bounded(c2,1,12);bounded(voltage,5,20);
