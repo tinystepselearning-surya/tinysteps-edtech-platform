@@ -68,7 +68,8 @@ export function planFullMock(stream:Stream,items:readonly Question[]=questions){
 }
 export function planChapterDrill(stream:Stream,chapterId:string,limit:number,items:readonly Question[]=questions){
  validateInventory(items);const p=examProfile(stream),ch=registry.chapters.find(c=>c.id===chapterId);
- if(!ch||!p.quotas[ch.subject]||!Number.isSafeInteger(limit)||limit<1||limit>40)throw Error('Invalid chapter drill');
+ const subject=subjects.find(s=>s===ch?.subject);
+ if(!ch||!subject||!p.quotas[subject]||!Number.isSafeInteger(limit)||limit<1||limit>40)throw Error('Invalid chapter drill');
  const selected=items.filter(q=>q.chapterId===chapterId).sort((a,b)=>a.id.localeCompare(b.id)).slice(0,limit);
  return {selected,missing:limit-selected.length,complete:selected.length===limit,durationSeconds:selected.reduce((n,q)=>n+q.targetSeconds,0),publicationReady:false as const};
 }
