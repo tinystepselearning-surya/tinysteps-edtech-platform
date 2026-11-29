@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {inventory} from '../apps/ap-eapcet-review/src/data.mjs';
-import {buildApQualityRegister,apQualityBatch,qualityGapCandidates,assistantReviewSamples,questionFingerprint} from '../packages/academy/assessment/ap-eapcet-quality.mjs';
+import {buildApQualityRegister,apQualityBatch,apQualityChapterBatch,apQualityProgress,qualityGapCandidates,assistantReviewSamples,questionFingerprint} from '../packages/academy/assessment/ap-eapcet-quality.mjs';
 import {apPublicationPlan} from '../packages/academy/site/ap-eapcet-search.mjs';
 const reg=buildApQualityRegister();
 const q=id=>inventory.config.questions.find(q=>q.id===id);
-test('quality queue accounts for all 495 baseline items and ten new clause drafts, without approving any',()=>{
- assert.deepEqual(reg.summary,{baseline:495,newDrafts:10,total:505,structuralPass:505,assistantRederived:19,newAuthorChecked:10,existingAwaitingAnswerReview:476,withAllOptionRationales:29,exactHistoricalAnchors:16,remediated:5,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
+test('quality queue accounts for all 495 baseline items and twenty new clause drafts, without approving any',()=>{
+ assert.deepEqual(reg.summary,{baseline:495,newDrafts:20,total:515,structuralPass:515,assistantRederived:85,newAuthorChecked:20,existingAwaitingAnswerReview:410,withAllOptionRationales:105,exactHistoricalAnchors:92,remediated:5,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
  assert.equal(reg.byChapter.length,123);
  assert.equal(reg.byChapter.flatMap(u=>u.clusters).length,329);
  assert.ok(reg.rows.every(r=>r.faculty==='pending'&&!r.eligible));
@@ -29,7 +29,7 @@ test('recompute selected numerical keys independently from the displayed worked 
 test('every newly authored gap candidate has distinct choices, precise page anchors and option rationales',()=>{
  assert.equal(new Set(qualityGapCandidates.map(q=>q.subject)).size,5);
  assert.ok(qualityGapCandidates.every(q=>q.distractorRationales.length===4&&q.solution===q.distractorRationales[q.answer]));
- assert.equal(reg.rows.filter(r=>r.revision==='new-clause-draft'&&r.historicalClause).length,10);
+ assert.equal(reg.rows.filter(r=>r.revision==='new-clause-draft'&&r.historicalClause).length,20);
  assert.equal(reg.rows.find(r=>r.id==='ap26-bank-bot-021').historicalClause.clause,'carbon fixation as ecological service');
 });
 test('changed question content invalidates saved assistant evidence and changes fingerprint',()=>{
@@ -50,4 +50,37 @@ test('per-subject review packets remain fail-closed and cannot enable the existi
  assert.throws(()=>apQualityBatch(reg,{subject:'mathematics',ids:['ap26-original-005']}));
  assert.throws(()=>apQualityBatch(reg,{subject:'mathematics',ids:[ids[0],ids[0]]}));
  assert.equal(apPublicationPlan().approvedCount,0);
+});
+
+test('batch 02 spans all five subjects, preserves current question scope, and validates review snapshots',()=>{
+ const reviewed=assistantReviewSamples.slice(19);
+ assert.equal(reviewed.length,66);
+ assert.deepEqual(Object.fromEntries(['mathematics','physics','chemistry','botany','zoology'].map(s=>[s,reviewed.filter(r=>r.expectedSubject===s).length])),{mathematics:18,physics:12,chemistry:12,botany:12,zoology:12});
+ assert.ok(reviewed.every(r=>r.historicalClause&&r.optionRationales.length===4));
+ const existing=structuredClone(inventory.config.questions);
+ const item=existing.find(q=>q.id==='ap26-bank-math-001');
+ item.conceptId='ap26-mathematics-functions-topic-2';
+ assert.throws(()=>buildApQualityRegister({existing}),/Stale assistant review/);
+});
+test('chapter-level progress and pending-only packets reconcile to the entire QA register',()=>{
+ const p=apQualityProgress(reg);
+ assert.equal(p.chapters.length,123);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.assistantRederived,0),85);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.existingAwaitingAnswerReview,0),410);
+ assert.equal(p.chapters.reduce((n,r)=>n+r.total,0),515);
+ assert.ok(p.chapters.every(r=>!r.releaseEligible&&!r.exhaustiveClauseReview));
+ const id='ap26-mathematics-functions';
+ const all=apQualityChapterBatch(reg,{unitId:id}),pending=apQualityChapterBatch(reg,{unitId:id,pendingOnly:true});
+ assert.equal(all.items.length,reg.rows.filter(r=>r.chapterId===id).length);
+ assert.ok(pending.items.length<all.items.length&&pending.items.every(r=>r.assistantAnswerCheck==='pending'));
+ assert.ok(!all.releaseEligible&&!pending.deployAuthorized);
+ assert.throws(()=>apQualityChapterBatch(reg,{unitId:'not-a-chapter'}));
+});
+test('new clause candidate arithmetic and option keys are consistent',()=>{
+ const a=qualityGapCandidates.slice(10);
+ assert.equal(a.length,10);
+ assert.deepEqual(a.map(q=>q.options[q.answer]),['x²−4x+13','3','√(l/g)','2.5 m/s','+1','60 kPa','Axile','Apomixis','Metachronal beating','Pseudocoelom']);
+ assert.equal(parseFloat(a[1].options[a[1].answer]),0*2+1*3);
+ assert.equal(parseFloat(a[3].options[a[3].answer]),Math.hypot(2*3,2*4)/4);
+ assert.equal(parseFloat(a[5].options[a[5].answer]),2/5*150);
 });
