@@ -33,7 +33,7 @@ export function reuseInventory(){
  const ids=new Set(c.reuseCandidates.filter(r=>r.programme==='jee-main').map(r=>r.conceptId));
  const drafts=allDrafts.filter(d=>d.conceptIds.some(id=>ids.has(id)));
  const neetIds=[...new Set(c.reuseCandidates.flatMap(r=>r.programme==='neet-ug'?r.resourceIds??[]:[]))].sort();
- return {chapterId:c.id,subject:c.subject,jeeLessonIds:drafts.filter(d=>d.body.kind==='lesson').map(d=>d.id).sort(),jeeQuestionIds:drafts.filter(d=>d.body.kind==='question'&&d.body.answer.type==='single-choice').map(d=>d.id).sort(),neetDraftResourceIds:neetIds,status:c.reuseCandidates.length?'candidate-only':'new-authoring-required',review:'pending',publicationReady:false};
+ return {chapterId:c.id,subject:c.subject,jeeLessonIds:drafts.filter(d=>d.body.kind==='lesson').map(d=>d.id).sort(),jeeQuestionIds:drafts.filter(d=>d.body.kind==='question'&&d.body.answer?.type==='single-choice').map(d=>d.id).sort(),neetDraftResourceIds:neetIds,status:c.reuseCandidates.length?'candidate-only':'new-authoring-required',review:'pending',publicationReady:false};
  });
 }
 export function reconciliationQueue(){return validateRegistry().chapters.map(c=>({chapterId:c.id,referenceCycle:2026,targetCycle:2027,status:'awaiting-official-2027-document',clauseReview:'pending',facultyReview:'pending',publicationReady:false}));}
