@@ -152,23 +152,23 @@
       "subject": "physics",
       "unitId": "neet26-physics-02",
       "conceptId": "physics-projectile",
-      "stem": "At the highest point of ideal oblique projectile motion, which quantity remains nonzero for a nonvertical launch?",
+      "stem": "At the highest point of ideal projectile motion after an upward oblique launch, which statement about the velocity components is correct?",
       "choices": [
         {
-          "text": "Vertical velocity",
-          "rationale": "It vanishes momentarily at the top."
+          "text": "Both components are zero",
+          "rationale": "The horizontal component remains nonzero for an oblique launch."
         },
         {
-          "text": "Vertical acceleration is zero",
-          "rationale": "Gravity still acts downward."
+          "text": "Horizontal component is zero; vertical component is nonzero",
+          "rationale": "The vertical component vanishes at the apex, not the horizontal component."
         },
         {
-          "text": "Total velocity necessarily zero",
-          "rationale": "Horizontal motion persists."
+          "text": "Both components are nonzero",
+          "rationale": "The vertical component is momentarily zero at the apex."
         },
         {
-          "text": "Horizontal velocity",
-          "rationale": "Horizontal velocity stays constant in the absence of air resistance."
+          "text": "Horizontal component is nonzero; vertical component is zero",
+          "rationale": "Without air resistance, horizontal velocity is constant while vertical velocity reaches zero at the highest point."
         }
       ],
       "correct": 3,
