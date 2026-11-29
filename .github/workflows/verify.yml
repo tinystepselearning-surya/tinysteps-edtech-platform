@@ -16,6 +16,15 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Academic inventory and quality gap audit
+        run: npm run audit:academy-academic
+      - name: Capture academic inventory evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edx-academy-academic-inventory
+          path: release-evidence/academy-academic-inventory.json
+          if-no-files-found: ignore
       - run: npm test
       - run: npm run build
       - name: Dependency advisory gate
