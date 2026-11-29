@@ -1,0 +1,31 @@
+name: TG EAPCET visual lab verification (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'apps/tg-eapcet-lab/**'
+      - 'packages/academy/tg-eapcet/**'
+      - 'tests/academy-tg-eapcet-visuals.test.mjs'
+      - 'scripts/tg-eapcet-visual-smoke.mjs'
+      - '.github/workflows/tg-eapcet-visuals.yml'
+permissions:
+  contents: read
+jobs:
+  visual-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm run typecheck
+      - run: node --test tests/academy-tg-eapcet-visuals.test.mjs
+      - run: node node_modules/vite/bin/vite.js build apps/tg-eapcet-lab
+      - name: Isolated mobile browser verification
+        run: |
+          export TG_TOOL_DIR="$RUNNER_TEMP/tg-tools"
+          npm install --prefix "$TG_TOOL_DIR" --ignore-scripts --no-fund --no-audit playwright@1.65.1
+          "$TG_TOOL_DIR/node_modules/.bin/playwright" install --with-deps chromium
+          node scripts/tg-eapcet-visual-smoke.mjs

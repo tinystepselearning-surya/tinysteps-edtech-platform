@@ -1,0 +1,503 @@
+[
+  {
+    "id": "diborane",
+    "lessonId": "tg-chemistry-10-c2-lesson-01",
+    "title": "Diborane bond schematic",
+    "assumptions": "Conceptual topology only; not a scaled 3D molecular geometry.",
+    "nodes": [
+      {
+        "id": "b1",
+        "label": "B₁",
+        "x": 32,
+        "y": 50,
+        "explanation": "Boron with terminal hydrogens and shared bridge bonding."
+      },
+      {
+        "id": "b2",
+        "label": "B₂",
+        "x": 68,
+        "y": 50,
+        "explanation": "Second boron centre."
+      },
+      {
+        "id": "h1",
+        "label": "H",
+        "x": 10,
+        "y": 22,
+        "explanation": "Terminal H: conventional two-centre two-electron bond."
+      },
+      {
+        "id": "h2",
+        "label": "H",
+        "x": 10,
+        "y": 78,
+        "explanation": "Terminal H: conventional two-centre two-electron bond."
+      },
+      {
+        "id": "h3",
+        "label": "H",
+        "x": 90,
+        "y": 22,
+        "explanation": "Terminal H on second boron."
+      },
+      {
+        "id": "h4",
+        "label": "H",
+        "x": 90,
+        "y": 78,
+        "explanation": "Terminal H on second boron."
+      },
+      {
+        "id": "bridge1",
+        "label": "H bridge",
+        "x": 50,
+        "y": 17,
+        "explanation": "One three-centre two-electron B–H–B bond."
+      },
+      {
+        "id": "bridge2",
+        "label": "H bridge",
+        "x": 50,
+        "y": 83,
+        "explanation": "Second three-centre two-electron B–H–B bond."
+      }
+    ],
+    "edges": [
+      {
+        "from": "b1",
+        "to": "h1"
+      },
+      {
+        "from": "b1",
+        "to": "h2"
+      },
+      {
+        "from": "b2",
+        "to": "h3"
+      },
+      {
+        "from": "b2",
+        "to": "h4"
+      },
+      {
+        "from": "b1",
+        "to": "bridge1"
+      },
+      {
+        "from": "b2",
+        "to": "bridge1"
+      },
+      {
+        "from": "b1",
+        "to": "bridge2"
+      },
+      {
+        "from": "b2",
+        "to": "bridge2"
+      }
+    ],
+    "prediction": "Identify the two bridging hydrogens.",
+    "experiment": "Select a bridge H and compare it with a terminal H.",
+    "answer": "A bridge involves both boron centres; a terminal H bonds to one."
+  },
+  {
+    "id": "silicates",
+    "lessonId": "tg-chemistry-11-c3-lesson-01",
+    "title": "Silicate corner sharing",
+    "assumptions": "Schematic connectivity, not tetrahedral projection; each shared O counted once.",
+    "nodes": [
+      {
+        "id": "si1",
+        "label": "Si",
+        "x": 28,
+        "y": 50,
+        "explanation": "Silicon centre of first tetrahedron."
+      },
+      {
+        "id": "si2",
+        "label": "Si",
+        "x": 72,
+        "y": 50,
+        "explanation": "Silicon centre of second tetrahedron."
+      },
+      {
+        "id": "shared",
+        "label": "O shared",
+        "x": 50,
+        "y": 50,
+        "explanation": "This oxygen belongs to both tetrahedra but is counted once."
+      },
+      {
+        "id": "left",
+        "label": "3 O",
+        "x": 12,
+        "y": 20,
+        "explanation": "Three nonshared oxygens of first tetrahedron."
+      },
+      {
+        "id": "right",
+        "label": "3 O",
+        "x": 88,
+        "y": 20,
+        "explanation": "Three nonshared oxygens of second tetrahedron."
+      }
+    ],
+    "edges": [
+      {
+        "from": "si1",
+        "to": "left"
+      },
+      {
+        "from": "si1",
+        "to": "shared"
+      },
+      {
+        "from": "si2",
+        "to": "shared"
+      },
+      {
+        "from": "si2",
+        "to": "right"
+      }
+    ],
+    "prediction": "How many oxygens do two corner-sharing tetrahedra contain?",
+    "experiment": "Select the shared O and count all O labels.",
+    "answer": "3+1+3=7 oxygens; Si₂O₇⁶⁻."
+  },
+  {
+    "id": "polymer",
+    "lessonId": "tg-chemistry-21-lesson-01",
+    "title": "Ethene to polyethylene",
+    "assumptions": "Schematic repeat-unit representation; mechanism and end groups omitted.",
+    "nodes": [
+      {
+        "id": "monomer",
+        "label": "CH₂=CH₂",
+        "x": 17,
+        "y": 45,
+        "explanation": "Ethene contains a carbon–carbon double bond."
+      },
+      {
+        "id": "open",
+        "label": "Chain growth",
+        "x": 50,
+        "y": 45,
+        "explanation": "Addition opens the π bond and links monomers."
+      },
+      {
+        "id": "repeat",
+        "label": "(–CH₂–CH₂–)ₙ",
+        "x": 82,
+        "y": 45,
+        "explanation": "Polyethylene repeat unit contains single bonds."
+      }
+    ],
+    "edges": [
+      {
+        "from": "monomer",
+        "to": "open"
+      },
+      {
+        "from": "open",
+        "to": "repeat"
+      }
+    ],
+    "prediction": "Which bond changes during addition?",
+    "experiment": "Trace monomer to repeat unit.",
+    "answer": "The π component of the alkene bond is consumed as new C–C single bonds form."
+  },
+  {
+    "id": "secondary",
+    "lessonId": "tg-botany-06-c3-lesson-01",
+    "title": "Secondary growth in a dicot stem",
+    "assumptions": "Radial order schematic, not an anatomical cross-section or thickness scale.",
+    "nodes": [
+      {
+        "id": "inner",
+        "label": "Secondary xylem",
+        "x": 17,
+        "y": 50,
+        "explanation": "Vascular cambium produces xylem inward."
+      },
+      {
+        "id": "cambium",
+        "label": "Vascular cambium",
+        "x": 50,
+        "y": 50,
+        "explanation": "Lateral meristem producing vascular tissues."
+      },
+      {
+        "id": "outer",
+        "label": "Secondary phloem",
+        "x": 83,
+        "y": 50,
+        "explanation": "Vascular cambium produces phloem outward."
+      },
+      {
+        "id": "cork",
+        "label": "Cork cambium",
+        "x": 50,
+        "y": 15,
+        "explanation": "Produces cork outward and phelloderm inward."
+      }
+    ],
+    "edges": [
+      {
+        "from": "cambium",
+        "to": "inner"
+      },
+      {
+        "from": "cambium",
+        "to": "outer"
+      }
+    ],
+    "prediction": "Which vascular tissue is produced inward?",
+    "experiment": "Select cambium then the inward and outward products.",
+    "answer": "Secondary xylem is produced inward; secondary phloem outward."
+  },
+  {
+    "id": "nutrients",
+    "lessonId": "tg-botany-08-c2-lesson-01",
+    "title": "Nutrient mobility and deficiency",
+    "assumptions": "Qualitative transport model; symptoms depend on species and conditions.",
+    "nodes": [
+      {
+        "id": "old",
+        "label": "Older leaves",
+        "x": 20,
+        "y": 25,
+        "explanation": "Mobile nitrogen can be redistributed from older leaves."
+      },
+      {
+        "id": "new",
+        "label": "Young leaves",
+        "x": 80,
+        "y": 25,
+        "explanation": "Growing tissue receives mobile nutrients."
+      },
+      {
+        "id": "root",
+        "label": "Root uptake",
+        "x": 50,
+        "y": 78,
+        "explanation": "Mineral uptake supplies the plant; calcium moves largely with xylem flow."
+      },
+      {
+        "id": "ca",
+        "label": "Growing tips",
+        "x": 80,
+        "y": 78,
+        "explanation": "Calcium is relatively poorly remobilised; growing tissues may show deficiency first."
+      }
+    ],
+    "edges": [
+      {
+        "from": "old",
+        "to": "new"
+      },
+      {
+        "from": "root",
+        "to": "new"
+      },
+      {
+        "from": "root",
+        "to": "ca"
+      }
+    ],
+    "prediction": "Where can mobile nitrogen deficiency appear first?",
+    "experiment": "Inspect older leaves and growing tips.",
+    "answer": "Older leaves often show symptoms first for mobile nutrients; calcium deficiency often affects young tissues."
+  },
+  {
+    "id": "cockroach",
+    "lessonId": "tg-zoology-07-lesson-01",
+    "title": "Cockroach respiration pathway",
+    "assumptions": "Functional schematic, not anatomical placement or scale.",
+    "nodes": [
+      {
+        "id": "air",
+        "label": "Outside air",
+        "x": 12,
+        "y": 45,
+        "explanation": "Air enters through spiracles."
+      },
+      {
+        "id": "spiracle",
+        "label": "Spiracles",
+        "x": 37,
+        "y": 45,
+        "explanation": "Openings on the body surface."
+      },
+      {
+        "id": "trachea",
+        "label": "Tracheae",
+        "x": 63,
+        "y": 45,
+        "explanation": "Branching air-filled tubes."
+      },
+      {
+        "id": "tissue",
+        "label": "Tracheoles / cells",
+        "x": 87,
+        "y": 45,
+        "explanation": "Fine branches supply tissues directly."
+      },
+      {
+        "id": "waste",
+        "label": "Malpighian tubules",
+        "x": 50,
+        "y": 85,
+        "explanation": "Excretion and water balance; separate from respiration."
+      }
+    ],
+    "edges": [
+      {
+        "from": "air",
+        "to": "spiracle"
+      },
+      {
+        "from": "spiracle",
+        "to": "trachea"
+      },
+      {
+        "from": "trachea",
+        "to": "tissue"
+      }
+    ],
+    "prediction": "Does oxygen reach cells primarily through haemolymph?",
+    "experiment": "Trace the respiratory pathway and inspect the separate excretory structure.",
+    "answer": "No; air travels through spiracles, tracheae and tracheoles."
+  },
+  {
+    "id": "digestion",
+    "lessonId": "tg-zoology-09-c1-lesson-01",
+    "title": "Digestion and absorption pathway",
+    "assumptions": "Functional flow, not scaled human anatomy; secretions and food pathway distinguished.",
+    "nodes": [
+      {
+        "id": "mouth",
+        "label": "Mouth",
+        "x": 14,
+        "y": 22,
+        "explanation": "Salivary amylase starts starch digestion."
+      },
+      {
+        "id": "stomach",
+        "label": "Stomach",
+        "x": 48,
+        "y": 22,
+        "explanation": "Pepsin acts on proteins in acidic conditions."
+      },
+      {
+        "id": "intestine",
+        "label": "Small intestine",
+        "x": 81,
+        "y": 22,
+        "explanation": "Most nutrient absorption occurs here."
+      },
+      {
+        "id": "bile",
+        "label": "Bile",
+        "x": 64,
+        "y": 77,
+        "explanation": "Emulsifies fats; not an enzyme."
+      },
+      {
+        "id": "pancreas",
+        "label": "Pancreas",
+        "x": 93,
+        "y": 77,
+        "explanation": "Pancreatic enzymes act in small intestine."
+      }
+    ],
+    "edges": [
+      {
+        "from": "mouth",
+        "to": "stomach"
+      },
+      {
+        "from": "stomach",
+        "to": "intestine"
+      },
+      {
+        "from": "bile",
+        "to": "intestine"
+      },
+      {
+        "from": "pancreas",
+        "to": "intestine"
+      }
+    ],
+    "prediction": "Where does most nutrient absorption occur?",
+    "experiment": "Trace food flow and select the two secretions.",
+    "answer": "Small intestine; bile emulsifies lipids and pancreatic enzymes digest nutrients."
+  },
+  {
+    "id": "eye",
+    "lessonId": "tg-zoology-11-c3-lesson-01",
+    "title": "Retinal function schematic",
+    "assumptions": "Functional relationships only; not a cross-sectional anatomical drawing.",
+    "nodes": [
+      {
+        "id": "light",
+        "label": "Light",
+        "x": 12,
+        "y": 50,
+        "explanation": "Light reaches retinal photoreceptors."
+      },
+      {
+        "id": "rods",
+        "label": "Rods",
+        "x": 42,
+        "y": 22,
+        "explanation": "High sensitivity in dim light."
+      },
+      {
+        "id": "cones",
+        "label": "Cones / fovea",
+        "x": 42,
+        "y": 78,
+        "explanation": "Cones support colour and fine detail; fovea has high cone density."
+      },
+      {
+        "id": "signal",
+        "label": "Neural signal",
+        "x": 70,
+        "y": 50,
+        "explanation": "Retinal circuitry transmits signals."
+      },
+      {
+        "id": "disc",
+        "label": "Optic disc",
+        "x": 89,
+        "y": 18,
+        "explanation": "Optic nerve exit; lacks photoreceptors."
+      }
+    ],
+    "edges": [
+      {
+        "from": "light",
+        "to": "rods"
+      },
+      {
+        "from": "light",
+        "to": "cones"
+      },
+      {
+        "from": "rods",
+        "to": "signal"
+      },
+      {
+        "from": "cones",
+        "to": "signal"
+      },
+      {
+        "from": "signal",
+        "to": "disc"
+      }
+    ],
+    "prediction": "Why is the optic disc a blind spot?",
+    "experiment": "Compare rods, cones and optic disc.",
+    "answer": "The optic disc lacks rods and cones; light falling there is not detected."
+  }
+]
