@@ -773,5 +773,73 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {proposals,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
   },{readOnly:true});
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext});
+ // P07A: unallocated review catalogue; never write canonical PRG/CRS or financial records.
+ const academicDrafts='reviewAcademicCatalogueDrafts',academicNames='reviewAcademicCatalogueNames',academicReceipts='reviewAcademicCatalogueReceipts';
+ const channelOk=x=>['physical','online'].includes(x);
+ const draftKind=x=>['programme','course'].includes(x);
+ async function academicContext(tx,t,input){
+  const a=await actor(tx,t),permission='academic-catalogue-'+input.channel+'-review',key=hash(JSON.stringify([a.personId,a.tenantId,input.organisationId,permission]));
+  const g=await get(tx,'reviewAcademicCatalogueGrants',key),org=await get(tx,'organisations',input.organisationId);
+  need(g?.kind==='academic-catalogue-review'&&g.permission===permission&&g.status==='active'&&g.actorPersonId===a.personId&&g.staffGrantRevision===a.revision&&g.tenantId===a.tenantId&&g.organisationId===input.organisationId&&revision(g.revision));
+  need(org?.organisationId===input.organisationId&&org.tenantId===a.tenantId&&org.status==='active'&&(input.channel==='physical'?org.type==='school':org.type==='company'&&org.organisationId===a.organisationId));
+  return {a,g,org};
+ }
+ const draftScope=(v,a,input)=>v?.tenantId===a.tenantId&&v.organisationId===input.organisationId&&v.channel===input.channel;
+ async function academicCatalogueOverview(token,input){
+  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','limit','after'])&&uuid(input.organisationId)&&channelOk(input.channel)&&Number.isInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a,g}=await academicContext(tx,t,input);
+   let q=db.collection(academicDrafts).where('scopeKey','==',hash(JSON.stringify([a.tenantId,input.organisationId,input.channel]))).orderBy('__name__');
+   if(input.after){const v=await get(tx,academicDrafts,input.after);need(draftScope(v,a,input)&&v.draftId===input.after);q=q.startAfter(ref(academicDrafts,input.after));}
+   const rows=await tx.get(q.limit(input.limit+1)),drafts=rows.docs.slice(0,input.limit).map(row=>{
+    const v=row.data();need(v.draftId===row.id&&draftScope(v,a,input)&&draftKind(v.kind)&&revision(v.revision)&&['draft','review-held','archived'].includes(v.state));
+    return {draftId:v.draftId,kind:v.kind,name:v.name,programmeDraftId:v.programmeDraftId,revision:v.revision,state:v.state};
+   });
+   return {drafts,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function createAcademicDraft(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','channel','expectedGrantRevision','kind','name','programmeDraftId'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&channelOk(input.channel)&&revision(input.expectedGrantRevision)&&draftKind(input.kind)&&typeof input.name==='string'&&input.name===input.name.trim()&&(input.kind==='programme'?/^Sample Programme [A-Za-z][A-Za-z0-9 -]{0,39}$/.test(input.name)&&input.programmeDraftId===null:/^Sample Course [A-Za-z][A-Za-z0-9 -]{0,39}$/.test(input.name)&&uuid(input.programmeDraftId)));
+  const draftId=randomUUID(),auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,g}=await academicContext(tx,t,input);need(g.revision===input.expectedGrantRevision);
+   const scopeKey=hash(JSON.stringify([a.tenantId,input.organisationId,input.channel])),key=hash(JSON.stringify([a.personId,scopeKey,'create',input.requestId])),fingerprint=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.kind,input.name,input.programmeDraftId]));
+   const old=await get(tx,academicReceipts,key);
+   if(old){need(receiptMatches(old,a,fingerprint)&&old.scopeKey===scopeKey&&uuid(old.result?.draftId));return old.result;}
+   if(input.kind==='course'){
+    const p=await get(tx,academicDrafts,input.programmeDraftId);
+    need(draftScope(p,a,input)&&p.draftId===input.programmeDraftId&&p.kind==='programme'&&p.state==='draft');
+   }
+   const nameKey=hash(JSON.stringify([scopeKey,input.kind,input.programmeDraftId,normalizedName(input.name)]));need(!await get(tx,academicNames,nameKey));
+   const result={draftId,kind:input.kind,state:'draft',revision:1,productionAuthorized:false};
+   tx.create(ref(academicDrafts,draftId),{draftId,scopeKey,tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,kind:input.kind,name:input.name,programmeDraftId:input.programmeDraftId,state:'draft',revision:1});
+   tx.create(ref(academicNames,nameKey),{draftId,scopeKey});
+   tx.create(ref(academicReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint,result});
+   audit(tx,a,draftId,'academic-review-'+input.kind+'-created',auditId);return result;
+  });
+ }
+ async function reviewAcademicDraft(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','channel','expectedGrantRevision','draftId','expectedRevision','action'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&channelOk(input.channel)&&revision(input.expectedGrantRevision)&&uuid(input.draftId)&&revision(input.expectedRevision)&&['review-readiness','archive'].includes(input.action));
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,g}=await academicContext(tx,t,input);need(g.revision===input.expectedGrantRevision);
+   const scopeKey=hash(JSON.stringify([a.tenantId,input.organisationId,input.channel])),v=await get(tx,academicDrafts,input.draftId);
+   need(draftScope(v,a,input)&&v.scopeKey===scopeKey&&v.draftId===input.draftId&&draftKind(v.kind)&&revision(v.revision));
+   const key=hash(JSON.stringify([a.personId,scopeKey,'lifecycle',input.requestId])),fingerprint=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.draftId,input.expectedRevision,input.action])),old=await get(tx,academicReceipts,key);
+   if(old){need(receiptMatches(old,a,fingerprint)&&old.scopeKey===scopeKey&&old.result?.draftId===v.draftId);return old.result;}
+   need(v.revision===input.expectedRevision&&['draft','review-held'].includes(v.state)&&(input.action==='archive'||v.state==='draft'));
+   if(v.kind==='programme'){
+    const children=await tx.get(db.collection(academicDrafts).where('programmeDraftId','==',v.draftId).limit(1));
+    // Until programme/course dependency semantics are approved, retain linked programmes.
+    if(input.action==='archive')need(children.empty);
+   }else{
+    const parent=await get(tx,academicDrafts,v.programmeDraftId);need(draftScope(parent,a,input)&&parent.kind==='programme'&&parent.state!=='archived');
+   }
+   const result={draftId:v.draftId,kind:v.kind,state:input.action==='archive'?'archived':'review-held',revision:v.revision+1,productionAuthorized:false};
+   tx.update(ref(academicDrafts,v.draftId),{state:result.state,revision:result.revision});
+   tx.create(ref(academicReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint,result});
+   audit(tx,a,v.draftId,'academic-review-'+result.state,auditId);return result;
+  });
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft});
 }
