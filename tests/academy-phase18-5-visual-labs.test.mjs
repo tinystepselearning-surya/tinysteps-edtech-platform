@@ -36,6 +36,6 @@ test('four new laboratories use existing unit and lesson mappings and appear in 
  const ids=['matrix-transform','circular-orbit','molecular-orbitals','equilibrium-mixture'];
  const combined=[...additionalVisuals,...advancedVisuals];assert.equal(new Set(combined.map(m=>m.id)).size,combined.length);
  const report=auditAcademic();assert.equal(report.summary.models,combined.length);assert.equal(report.summary.unitsWithRegisteredModels,new Set(combined.map(m=>m.unitId)).size);
- assert.equal(report.summary.lessons,180);assert.equal(report.summary.questions,459);
+ assert.equal(report.summary.lessons,180);assert.equal(report.summary.questions,471);
  for(const id of ids){const m=advancedVisuals.find(m=>m.id===id);assert.ok(m);const l=allDrafts.find(d=>d.id===m.lessonId);assert.equal(l.body.kind,'lesson');assert.ok(l.conceptIds.every(c=>academicReference.mappings.some(x=>x.unitId===m.unitId&&x.conceptId===c)));assert.ok(advancedModelsFor(m.unitId).some(v=>v.id===id));assert.ok(advancedModelsFor(undefined,m.lessonId).some(v=>v.id===id));assert.ok(report.units.find(u=>u.id===m.unitId).modelIds.includes(id));}
 });
