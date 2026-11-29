@@ -7,6 +7,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {resolve,extname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createReviewSessionGateway} from './admissions-enterprise-local-session.mjs';
+import {configurationCrosswalk,inspectScope,assertPublicationAuthorized} from './admissions-configuration-reconciliation.mjs';
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root);
 const pin=JSON.parse(readFileSync(new URL('infrastructure/admissions/w079c-integration-pin.json',root),'utf8'));
 const [mode,adminArg]=process.argv.slice(2);
@@ -26,6 +27,7 @@ const {createCanonicalStaffService,reviewCollections,reviewGrantKey}=await load(
 const {createCanonicalPortalServer}=await load('canonical-portal-server.mjs');
 const {seedAcademicPilot}=await load('seed-academic-pilot.mjs');
 assertEmulatorEnvironment();
+const crosswalk=configurationCrosswalk(admin);assert.throws(()=>assertPublicationAuthorized(crosswalk),/not allocated/);
 const manifest=JSON.parse(readFileSync(new URL('permanent-review-manifest.json',evidence),'utf8'));
 assert.equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');assert.equal(manifest.productionAuthorized,false);assert.equal(manifest.routes.length,pin.publicRoutes);
 const publicRoot=new URL('review-site/',evidence),sha=b=>createHash('sha256').update(b).digest('hex');
@@ -85,6 +87,32 @@ try{
   const staff=await post('list',{limit:8,after:null},handle);assert.equal(staff.status,200);assert.ok(Array.isArray((await staff.json()).people));
   const institutions=await post('institution-context',{},handle);assert.equal(institutions.status,200);assert.ok((await institutions.json()).campusScopes.length>0);
   const academic=await post('academic-context',{},handle);assert.equal(academic.status,200);const scopes=(await academic.json()).scopes;assert.deepEqual(new Set(scopes.map(x=>x.channel)),new Set(['physical','online']));
+  const physical=scopes.find(x=>x.channel==='physical'),online=scopes.find(x=>x.channel==='online');
+  const ictx=await (await post('institution-context',{},handle)).json();
+  const campusGrant=ictx.campusScopes.find(x=>x.organisationId===physical.organisationId);assert.ok(campusGrant);
+  const call=async(op,input)=>{const r=await post(op,input,handle);assert.equal(r.status,200,op);return r.json();};
+  // Fresh fictional fixture only. Exercise existing canonical operations through
+  // the shared session, never write canonical finance or publication records.
+  async function make(scope,campus){
+   const base={organisationId:scope.organisationId,channel:scope.channel};
+   const create=(op,revision,kind,data)=>call(op,{...base,version:1,requestId:randomUUID(),expectedGrantRevision:revision,kind,data});
+   const cat=(kind,name,programmeDraftId)=>call('academic-create',{...base,version:1,requestId:randomUUID(),expectedGrantRevision:scope.catalogueRevision,kind,name,programmeDraftId});
+   const p=await cat('programme','Sample Programme Connectivity',null),c=await cat('course','Sample Course Connectivity',p.draftId);
+   const y=await create('planning-create',scope.planningRevision,'year',{startYear:2027,endYear:2028,startDay:'2027-06-01',endDay:'2028-05-31'});
+   const o=await create('planning-create',scope.planningRevision,'offering',{yearDraftId:y.draftId,courseDraftId:c.draftId,campusId:campus,studyFormat:campus?'day':'online',durationMinutes:60,maxStudentsPerSession:20});
+   const product=await create('commercial-create',scope.commercialRevision,'product',{offeringDraftId:o.draftId,name:'Sample Product Connectivity',productType:campus?'annual-education':'online-crash'});
+   await create('commercial-create',scope.commercialRevision,'offer',{productDraftId:product.draftId,startDay:'2027-01-01',endDay:'2027-05-31',currency:'INR',tuitionMinor:300000,accommodationMinor:0,additionalMinor:0,concessionMinor:0,concessionReason:null,installments:[{dueDay:'2027-01-01',amountMinor:300000}]});
+  }
+  const campusPage=await call('campus-list',{organisationId:physical.organisationId,limit:10,after:null});assert.ok(campusPage.campuses.length);
+  await make(physical,campusPage.campuses[0].campusId);await make(online,null);
+  const scopedInspection=[await inspectScope(call,physical,campusGrant.grantRevision),await inspectScope(call,online,null)];
+  assert.ok(scopedInspection.every(x=>x.linkedOfferingsInWindow===1&&x.counts.offer.returned===1&&x.unresolvedReferences.length===0&&!x.canonicalPublicationAuthorized));
+  assert.equal(scopedInspection[0].readRequests,7);assert.equal(scopedInspection[1].readRequests,6);
+  assert.equal((await post('campus-list',{organisationId:online.organisationId,limit:10,after:null},handle)).status,403);
+  for(const collection of ['products','commercialOffers','commercialAgreements','billingCharges','payments','paymentAllocations','enrollments'])assert.equal((await env.db.collection(collection).limit(1).get()).size,0);
+  const configurationEvidence={...crosswalk,scopedInspection,financialWrites:false,productionAuthorized:false};
+  writeFileSync(new URL('configuration-reconciliation.json',evidence),JSON.stringify(configurationEvidence,null,2)+'\n');
+  console.log('W07.9C.4 configuration '+JSON.stringify({campusSourceMatches:crosswalk.campuses.length,programmeSourceMatches:crosswalk.programmes.filter(x=>x.reviewMapping==='SOURCE_KEY_MATCH_ONLY').length,unmapped:crosswalk.programmes.filter(x=>x.reviewMapping==='UNMAPPED').map(x=>x.sourceKey),blockedCombinations:crosswalk.combinations.length,scopedInspection,productionAuthorized:false}));
   for(const path of ['/surya/api/session','/surya/api/crm-intake','/surya/crm/','/sitemap.xml','/__/firebase/init.json','/not-a-route/'])assert.equal((await fetch(origin+path)).status,404,path);
   assert.equal((await post('crm-intake',{},handle)).status,404);
   assert.equal((await post('review-session-logout',{},handle,'https://example.invalid')).status,403);
@@ -120,7 +148,7 @@ try{
   const user=await env.auth.getUserByEmail('sample-canonical-owner@example.invalid');const grant=env.db.collection(reviewCollections.grant).doc(reviewGrantKey(user.uid));
   await grant.update({status:'revoked'});
   assert.equal((await post('list',{limit:8,after:null},active)).status,403);assert.equal((await post('review-session-status',{},active)).status,401);assert.equal((await post('list',{limit:8,after:null},active)).status,401);
-  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmAndProductionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
+  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,configurationConnectivity:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmAndProductionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
   writeFileSync(new URL('enterprise-integration.json',evidence),JSON.stringify(result,null,2)+'\n');
   console.log('W07.9C verified '+JSON.stringify(result));
  }

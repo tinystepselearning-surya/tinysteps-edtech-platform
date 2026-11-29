@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/*admissions-multibrand*'
       - 'scripts/*admissions-enterprise-local*'
+      - 'scripts/admissions-configuration-reconciliation.mjs'
+      - 'scripts/admissions-enquiry-handoff.mjs'
       - 'scripts/*admissions-permanent-review*'
       - 'apps/admissions-homepage/**'
       - 'infrastructure/admissions/w079c-integration-pin.json'
@@ -57,5 +59,7 @@ jobs:
         if: always()
         with:
           name: admissions-w079c-enterprise-integration
-          path: public/release-evidence/admissions-multibrand/enterprise-integration.json
+          path: |
+            public/release-evidence/admissions-multibrand/enterprise-integration.json
+            public/release-evidence/admissions-multibrand/configuration-reconciliation.json
           retention-days: 7
