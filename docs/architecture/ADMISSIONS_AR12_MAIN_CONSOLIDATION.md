@@ -1,0 +1,7 @@
+# AR12 — main-based controlled release candidate
+
+Prior AR09–AR11 head 4f509f8886041e2d5d13aafb6b6d82ea99f72196: all three workflows passed. Transplant only 23 PR #157 academic files onto main edb8d69608427b27fc7e8736991dfc8183d2ba79; avoid unrelated old integration history. The overlapping Academy components were edited on the new six-programme baseline.
+
+R02 final informational Hosting builder enriches eight eligible routes after verified multibrand preview and policy checks. Existing /sri-rama/achievements/ remains primary, public historical aggregate JSON and matching Dataset schema included in candidate, no named records or additional indexable HTML routes. Preserve 29 existing routes, 23 eligible, six held, exact sitemap and existing /surya admin files and function rewrite. No Firebase configuration, rule, API, credentials, or Firestore changes. Baseline institutional build and permanent preview unchanged in scope; named records remain blocked.
+
+R02 workflow adds raw HTTP JSON integrity, all file hashes, six held routes and 24 Chromium viewport checks with JavaScript disabled on loopback. Existing 87 browser checks run before final assembly. No live Firebase, indexing, consent, admin live parity or production authorization implied. Draft candidate requires exact-head CI, independent review and explicit coordinated release authorization. PR #157 remains historical evidence; do not separately merge. Academy links only in homepage/JEE, no new course scope or outcome claim.
