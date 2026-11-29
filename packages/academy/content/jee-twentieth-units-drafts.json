@@ -533,29 +533,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A committee of three is selected from five women and four men. How many selections contain exactly two women?",
-      "solution": "Choose two of five and one of four: C(5,2)×C(4,1)=40.",
+      "solution": "Choose two women from five and one man from four. The independent selections give C(5,2)×C(4,1)=10×4=40 committees. Order within a committee is irrelevant.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "20",
-            "rationale": "Omits some selections."
+            "rationale": "This undercounts the ten possible pairs of women and four choices of man."
           },
           {
             "id": "choice-2",
             "text": "40",
-            "rationale": "Correct."
+            "rationale": "Ten pairs of women can each be combined with any of four men."
           },
           {
             "id": "choice-3",
             "text": "60",
-            "rationale": "Wrong combination count."
+            "rationale": "This exceeds the product of the required independent choices."
           },
           {
             "id": "choice-4",
             "text": "84",
-            "rationale": "Counts all committees."
+            "rationale": "This is the count of all three-person committees from nine people."
           }
         ],
         "correctId": "choice-2"
@@ -576,7 +576,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For z=3+4i, find |z+i|²−|z|².",
-      "solution": "|3+5i|²=34 and |3+4i|²=25; difference=9.",
+      "solution": "The squared modulus of a+bi is a²+b². Here z+i=3+5i has squared modulus 34, while z=3+4i has squared modulus 25. Their difference is 34−25=9.",
       "answer": {
         "type": "numeric",
         "value": "9"
@@ -597,29 +597,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "An infinite geometric series has first term 12 and common ratio 1/3. What fraction of its total sum remains after the first two terms?",
-      "solution": "The tail is r² of the total, hence 1/9.",
+      "solution": "For a convergent geometric series, the tail after its first two terms is r² times the full sum. Here r=1/3, so the fraction remaining is (1/3)²=1/9.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "1/3",
-            "rationale": "Tail after one term."
+            "rationale": "This is the fraction remaining after just one term."
           },
           {
             "id": "choice-2",
             "text": "2/9",
-            "rationale": "Wrong tail ratio."
+            "rationale": "The remaining fraction after two terms is the square of the ratio."
           },
           {
             "id": "choice-3",
             "text": "1/9",
-            "rationale": "Correct."
+            "rationale": "The tail starts with a third term scaled by r²."
           },
           {
             "id": "choice-4",
             "text": "8/9",
-            "rationale": "Fraction already included."
+            "rationale": "This is the fraction already included in the first two terms."
           }
         ],
         "correctId": "choice-3"
@@ -640,29 +640,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which equation describes points (x,y) equidistant from (2,0) and (0,4)?",
-      "solution": "(x−2)²+y²=x²+(y−4)² gives x−2y=−3.",
+      "solution": "Equate squared distances: (x−2)²+y²=x²+(y−4)². Cancelling x² and y² gives −4x+4=−8y+16, or x−2y=−3. This is the perpendicular bisector of the segment.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "x+2y=3",
-            "rationale": "Wrong sign."
+            "rationale": "The distance equation gives opposite signs on the x and y terms."
           },
           {
             "id": "choice-2",
             "text": "x−2y=3",
-            "rationale": "Constant sign wrong."
+            "rationale": "The midpoint (1,2) satisfies x−2y=−3, not positive three."
           },
           {
             "id": "choice-3",
             "text": "2x−y=−3",
-            "rationale": "Coefficients reversed."
+            "rationale": "This has the wrong coefficients for the perpendicular bisector."
           },
           {
             "id": "choice-4",
             "text": "x−2y=−3",
-            "rationale": "Correct."
+            "rationale": "Expanding and cancelling squared terms gives x−2y=−3."
           }
         ],
         "correctId": "choice-4"
@@ -683,7 +683,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Find the distance between foci of x²/25+y²/9=1.",
-      "solution": "c²=25−9=16; distance=2c=8.",
+      "solution": "The ellipse has a²=25 and b²=9 with its major axis along x. Its focal distance from the centre is c=√(25−9)=4. The foci lie at x=±4, so their separation is 8.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -704,29 +704,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A universal set has 40 elements. Sets A and B have 19 and 17 elements respectively, and their intersection has 6. How many elements are outside both?",
-      "solution": "Union size=19+17−6=30; complement size=10.",
+      "solution": "The union has 19+17−6=30 elements, since the six common elements must be subtracted once. Its complement in the universal set contains 40−30=10 elements.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "10",
-            "rationale": "Correct."
+            "rationale": "Subtracting the union size from forty gives ten."
           },
           {
             "id": "choice-2",
             "text": "4",
-            "rationale": "Ignores overlap."
+            "rationale": "This does not account correctly for the shared six elements."
           },
           {
             "id": "choice-3",
             "text": "30",
-            "rationale": "Union rather than complement."
+            "rationale": "Thirty is the union size rather than the complement size."
           },
           {
             "id": "choice-4",
             "text": "6",
-            "rationale": "Intersection size."
+            "rationale": "Six counts the intersection rather than elements outside both sets."
           }
         ],
         "correctId": "choice-1"
@@ -747,7 +747,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Find population variance of 2,4,6,8,10.",
-      "solution": "Mean=6; squared deviations sum=16+4+0+4+16=40; variance=8.",
+      "solution": "The population mean is (2+4+6+8+10)/5=6. Squared deviations are 16,4,0,4,16, with sum 40. Divide by population size five to obtain variance 8.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -768,29 +768,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Roots α and β satisfy x²−5x+6=0. Which monic quadratic has roots α+2 and β+2?",
-      "solution": "Original sum 5, product 6; new sum 9, product=6+2×5+4=20.",
+      "solution": "Original roots have sum 5 and product 6. Shifting each by two gives sum 5+4=9 and product 6+2(5)+4=20. The required monic polynomial is x²−9x+20.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "x²−5x+20",
-            "rationale": "New sum wrong."
+            "rationale": "This retains the old sum despite increasing both roots."
           },
           {
             "id": "choice-2",
             "text": "x²−9x+20",
-            "rationale": "Correct."
+            "rationale": "The new root sum is nine and the new product is twenty."
           },
           {
             "id": "choice-3",
             "text": "x²−9x+6",
-            "rationale": "Product unchanged incorrectly."
+            "rationale": "The product changes when each root is shifted by two."
           },
           {
             "id": "choice-4",
             "text": "x²+9x+20",
-            "rationale": "Wrong sign of sum."
+            "rationale": "The coefficient of x is the negative of the new root sum."
           }
         ],
         "correctId": "choice-2"
@@ -811,7 +811,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Main scale reads 1.2 cm, fourth vernier division coincides, least count 0.01 cm, signed zero error +0.01 cm. Find corrected reading in cm.",
-      "solution": "1.2+4×0.01−0.01=1.23 cm.",
+      "solution": "The observed reading is main scale plus coinciding division times least count: 1.2+4×0.01=1.24 cm. Subtract the signed zero error +0.01 cm to get corrected reading 1.23 cm.",
       "answer": {
         "type": "numeric",
         "value": "1.23"
@@ -831,30 +831,30 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "A linear spring oscillator has amplitude reduced to one-third its original value. What fraction of its original turning-point energy remains?",
-      "solution": "Energy is kA²/2; ratio=1/9.",
+      "stem": "A linear spring oscillator of unchanged spring constant has its amplitude reduced to one-third of its original value. What fraction of its original turning-point energy remains?",
+      "solution": "At a turning point of a linear spring oscillator, speed is zero and energy equals kA²/2. With unchanged spring constant and amplitude reduced to A/3, the energy ratio is (1/3)²=1/9.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "1/3",
-            "rationale": "Amplitude ratio, not energy."
+            "rationale": "Energy depends on the square of amplitude, not amplitude itself."
           },
           {
             "id": "choice-2",
             "text": "1/9",
-            "rationale": "Correct."
+            "rationale": "Squaring the one-third amplitude ratio gives one ninth."
           },
           {
             "id": "choice-3",
             "text": "2/3",
-            "rationale": "Not the energy fraction."
+            "rationale": "This is the fractional amplitude decrease, not energy remaining."
           },
           {
             "id": "choice-4",
             "text": "8/9",
-            "rationale": "Fraction lost, not remaining."
+            "rationale": "This is the fraction of turning-point energy lost, not retained."
           }
         ],
         "correctId": "choice-2"
@@ -874,30 +874,30 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "Two ideal capillary tubes have radii r and 3r in the same liquid with equal contact angle. What is h(r)/h(3r)?",
-      "solution": "Rise varies inversely with radius, ratio=3.",
+      "stem": "Two ideal capillary tubes have radii r and 3r in the same liquid with equal contact angle and nonzero capillary rise. What is h(r)/h(3r)?",
+      "solution": "In the ideal capillary model, h=2γ cos θ/(ρgr). For the same liquid and contact angle with nonzero capillary height, all factors except radius cancel. Therefore h(r)/h(3r)=3r/r=3.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "1/3",
-            "rationale": "Ratio reversed."
+            "rationale": "This reverses the requested small-to-large tube height ratio."
           },
           {
             "id": "choice-2",
             "text": "9",
-            "rationale": "Not inverse-square dependence."
+            "rationale": "Capillary height varies with inverse radius, not inverse radius squared."
           },
           {
             "id": "choice-3",
             "text": "3",
-            "rationale": "Correct."
+            "rationale": "The smaller radius produces three times the signed capillary height."
           },
           {
             "id": "choice-4",
             "text": "1",
-            "rationale": "Radius matters."
+            "rationale": "The capillary height is not independent of the tube radius."
           }
         ],
         "correctId": "choice-3"
@@ -918,7 +918,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Consecutive resonances of a closed-open tube at 400 Hz occur at 0.19 m and 0.62 m. Find sound speed in m/s.",
-      "solution": "λ=2×(0.62−0.19)=0.86 m; v=400×0.86=344 m/s.",
+      "solution": "Successive resonances in an ideal closed-open tube differ by half a wavelength when the end correction is unchanged. Here λ=2(0.62−0.19)=0.86 m. Wave speed is fλ=400×0.86=344 m/s.",
       "answer": {
         "type": "numeric",
         "value": "344"
@@ -982,7 +982,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A converging thin lens forms a real image at V=30 cm for object distance magnitude U=15 cm. Find focal length in cm.",
-      "solution": "f=UV/(U+V)=450/45=10 cm.",
+      "solution": "With real object and real image distance magnitudes U and V, the converging-lens relation is 1/f=1/U+1/V. Thus f=UV/(U+V)=15×30/45=10 cm.",
       "answer": {
         "type": "numeric",
         "value": "10"
@@ -1002,30 +1002,30 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "A measured voltage-current graph is linear through the origin at fixed temperature. Which interpretation is consistent?",
-      "solution": "Constant V/I is consistent with an ohmic resistor.",
+      "stem": "A measured voltage-current graph at fixed temperature is a straight line through the origin with finite positive slope for both polarities. Which interpretation is consistent?",
+      "solution": "At fixed temperature a straight voltage-current line through the origin with finite positive slope implies a constant positive ratio V/I. This is consistent with an ohmic resistor over the measured range.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "An ohmic resistor",
-            "rationale": "Correct."
+            "rationale": "A constant positive voltage-to-current ratio is consistent with Ohm's law."
           },
           {
             "id": "choice-2",
             "text": "An ideal rectifier conducting only on one polarity",
-            "rationale": "Its curve is asymmetric."
+            "rationale": "One-polarity conduction would not yield the stated bilateral linear relation."
           },
           {
             "id": "choice-3",
             "text": "A component with necessarily zero resistance",
-            "rationale": "Slope need not be zero."
+            "rationale": "A nonzero finite positive voltage-to-current slope indicates nonzero resistance."
           },
           {
             "id": "choice-4",
             "text": "A component with necessarily infinite resistance",
-            "rationale": "Nonzero current is measured."
+            "rationale": "A finite slope does not imply infinite resistance."
           }
         ],
         "correctId": "choice-1"
@@ -1046,29 +1046,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A screw gauge observed reading is 2.56 mm and signed zero error is −0.04 mm. What is corrected reading?",
-      "solution": "Corrected=observed−signed error=2.60 mm.",
+      "solution": "Corrected reading equals observed reading minus signed zero error. The observed value is 2.56 mm and the zero error is −0.04 mm. Therefore the correction adds 0.04 mm, giving 2.60 mm.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2.52 mm",
-            "rationale": "Subtracts magnitude incorrectly."
+            "rationale": "This subtracts the magnitude instead of the signed zero error."
           },
           {
             "id": "choice-2",
             "text": "2.60 mm",
-            "rationale": "Correct."
+            "rationale": "Subtracting negative 0.04 mm adds 0.04 mm to the observed reading."
           },
           {
             "id": "choice-3",
             "text": "2.56 mm",
-            "rationale": "No correction."
+            "rationale": "This leaves the observed value uncorrected despite the known zero error."
           },
           {
             "id": "choice-4",
             "text": "0.04 mm",
-            "rationale": "Only error magnitude."
+            "rationale": "This is only the magnitude of the instrument's zero error."
           }
         ],
         "correctId": "choice-2"
@@ -1089,29 +1089,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A sample known to be either ethanol or ethanoic acid gives reported carbonate effervescence. Which candidate is supported?",
-      "solution": "Ethanoic acid is sufficiently acidic to react with carbonate.",
+      "solution": "Ethanoic acid reacts with carbonate, liberating carbon dioxide gas as acid is consumed. Ethanol is not sufficiently acidic for this ordinary carbonate test. For the stated two candidates the reported effervescence supports ethanoic acid.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Ethanol",
-            "rationale": "Ordinary ethanol does not produce this observation."
+            "rationale": "Ethanol does not ordinarily produce this acid-carbonate effervescence."
           },
           {
             "id": "choice-2",
             "text": "Ethanoic acid",
-            "rationale": "Correct within the stated candidate list."
+            "rationale": "The carboxylic acid can react with carbonate and release carbon dioxide."
           },
           {
             "id": "choice-3",
             "text": "Both must be present",
-            "rationale": "Not supported."
+            "rationale": "The premise restricts the sample to either one of the two substances."
           },
           {
             "id": "choice-4",
             "text": "Neither could be present",
-            "rationale": "Acid is consistent."
+            "rationale": "Ethanoic acid is consistent with the reported carbonate observation."
           }
         ],
         "correctId": "choice-2"
@@ -1132,7 +1132,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A reported synthesis gives 6.4 g pure product against 8.0 g theoretical yield. Find percentage yield.",
-      "solution": "6.4/8.0×100=80%.",
+      "solution": "Percentage yield compares actual pure product mass with theoretical product mass from stoichiometry. Here yield=100×6.4/8.0=80%. The lost fraction is twenty percent.",
       "answer": {
         "type": "numeric",
         "value": "80"
@@ -1153,29 +1153,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For complete neutralisation of a diprotic acid by hydroxide, what is the hydroxide-to-acid mole ratio?",
-      "solution": "Two acidic protons are neutralised per acid molecule; ratio 2:1.",
+      "solution": "A diprotic acid H₂A provides two neutralisable acidic protons per molecule. Complete neutralisation follows H₂A+2OH⁻→A²⁻+2H₂O. Hence hydroxide-to-acid amount ratio is 2:1.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "1:2",
-            "rationale": "Ratio reversed."
+            "rationale": "This reverses the required hydroxide-to-acid mole ratio."
           },
           {
             "id": "choice-2",
             "text": "1:1",
-            "rationale": "Only one proton counted."
+            "rationale": "A one-to-one ratio only accounts for one proton per acid molecule."
           },
           {
             "id": "choice-3",
             "text": "2:1",
-            "rationale": "Correct."
+            "rationale": "Complete neutralisation requires two hydroxide ions per diprotic acid molecule."
           },
           {
             "id": "choice-4",
             "text": "3:1",
-            "rationale": "Too many hydroxides."
+            "rationale": "Three hydroxide ions would exceed the two-proton stoichiometric requirement."
           }
         ],
         "correctId": "choice-3"
@@ -1196,29 +1196,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For a hypothetical 1:1 salt, the supplied ionic product is 10⁻⁶ and Ksp is 10⁻⁸. What is predicted?",
-      "solution": "Q exceeds Ksp, so precipitation is thermodynamically favoured.",
+      "solution": "At the same temperature, compare the ionic activity product Q with Ksp. Here Q/Ksp=10⁻⁶/10⁻⁸=100, so the solution is supersaturated with respect to the salt and precipitation is thermodynamically favoured.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Unsaturated solution",
-            "rationale": "Q would be below Ksp."
+            "rationale": "An unsaturated solution would require Q to be below Ksp."
           },
           {
             "id": "choice-2",
             "text": "Exactly saturated",
-            "rationale": "Q would equal Ksp."
+            "rationale": "Exact saturation requires Q=Ksp rather than a factor of one hundred."
           },
           {
             "id": "choice-3",
             "text": "No possible solid phase",
-            "rationale": "Not supported."
+            "rationale": "Supersaturation provides a thermodynamic driving force for solid formation."
           },
           {
             "id": "choice-4",
             "text": "Precipitation favoured",
-            "rationale": "Correct."
+            "rationale": "Q exceeds Ksp, which favours precipitation although kinetics may delay it."
           }
         ],
         "correctId": "choice-4"
@@ -1238,8 +1238,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "A 200 g solution with specific heat 4 J g⁻¹ K⁻¹ warms by 3 K for 0.10 mol of reaction. Neglect losses and calorimeter heat capacity. Find reaction enthalpy in kJ mol⁻¹.",
-      "solution": "Solution gains 2400 J. Reaction loses 2.4 kJ, divided by 0.10 mol gives −24 kJ mol⁻¹.",
+      "stem": "At constant pressure, a 200 g solution with specific heat 4 J g⁻¹ K⁻¹ warms by 3 K for 0.10 mol of reaction. Neglect heat losses and calorimeter heat capacity. Find reaction enthalpy in kJ mol⁻¹.",
+      "solution": "The solution absorbs q=mcΔT=200×4×3=2400 J=2.4 kJ. Under the stated loss and heat-capacity approximations at constant pressure, reaction heat is −2.4 kJ. Per 0.10 mol reaction, ΔH=−24 kJ/mol.",
       "answer": {
         "type": "numeric",
         "value": "-24"
@@ -1260,29 +1260,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A supplied observation reports a visible light-beam path through a dispersion. Which interpretation is appropriate?",
-      "solution": "Scattering by dispersed particles can produce a visible beam path; this is consistent with the Tyndall effect.",
+      "solution": "A visible beam path can arise from light scattered by dispersed particles. This is consistent with the Tyndall effect, but the observation alone cannot identify the material or determine its exact particle size.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Consistent with particle scattering, not a unique identity test",
-            "rationale": "Correct."
+            "rationale": "Particle scattering is consistent with the observation but not uniquely diagnostic."
           },
           {
             "id": "choice-2",
             "text": "Proves the exact particle diameter",
-            "rationale": "Not from this observation alone."
+            "rationale": "A visible beam path cannot determine exact particle diameter by itself."
           },
           {
             "id": "choice-3",
             "text": "Proves no dispersed phase exists",
-            "rationale": "Contrary to scattering interpretation."
+            "rationale": "The observation can support rather than rule out a dispersed phase."
           },
           {
             "id": "choice-4",
             "text": "Measures reaction enthalpy directly",
-            "rationale": "Unrelated."
+            "rationale": "Optical scattering does not directly measure reaction enthalpy."
           }
         ],
         "correctId": "choice-1"
@@ -1303,7 +1303,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Reactant concentration falls from 0.080 to 0.020 mol L⁻¹ in 30 s. Find average disappearance rate in mol L⁻¹ s⁻¹.",
-      "solution": "(0.080−0.020)/30=0.002 mol L⁻¹ s⁻¹.",
+      "solution": "Average disappearance rate is the negative concentration change divided by elapsed time. The concentration decrease is 0.080−0.020=0.060 mol/L over 30 s, giving 0.002 mol L⁻¹ s⁻¹.",
       "answer": {
         "type": "numeric",
         "value": "0.002"
@@ -1324,29 +1324,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A reported isolated product mass exceeds theoretical yield. Which explanation should be investigated?",
-      "solution": "Retained solvent or impurities may inflate the measured mass; check stoichiometry and measurement.",
+      "solution": "The theoretical yield is the stoichiometric maximum of pure target product under the stated assumptions. An isolated mass above that value suggests reviewing retained solvent, impurities, measurement and stoichiometric assumptions before claiming a yield above 100%.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Mass conservation has necessarily failed",
-            "rationale": "No such conclusion follows."
+            "rationale": "An apparent excess mass does not establish violation of mass conservation."
           },
           {
             "id": "choice-2",
             "text": "Retained solvent or impurities may inflate mass",
-            "rationale": "Correct."
+            "rationale": "Residual solvent or impurities can increase measured isolated mass."
           },
           {
             "id": "choice-3",
             "text": "The product is necessarily perfectly pure",
-            "rationale": "Not established."
+            "rationale": "The apparent yield alone cannot demonstrate the sample's purity."
           },
           {
             "id": "choice-4",
             "text": "The balanced equation no longer matters",
-            "rationale": "Stoichiometry remains essential."
+            "rationale": "Balanced stoichiometry remains essential for calculating theoretical yield."
           }
         ],
         "correctId": "choice-2"
