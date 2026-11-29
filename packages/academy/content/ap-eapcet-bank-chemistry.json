@@ -345,15 +345,15 @@
     "conceptId": "ap26-chemistry-metallurgy-topic-1",
     "subject": "chemistry",
     "difficulty": "foundation",
-    "stem": "Which concentration method is commonly used for sulfide ores?",
+    "stem": "Which ore-concentration method commonly exploits selective attachment of sulfide mineral particles to air bubbles?",
     "options": [
-      "Crystallisation of metal vapour",
+      "Gravity separation",
       "Froth flotation",
-      "Simple distillation",
-      "Sublimation"
+      "Magnetic separation",
+      "Electrolytic refining"
     ],
     "answer": 1,
-    "solution": "Collectors make sulfide particles preferentially attach to air bubbles and separate in froth.",
+    "solution": "In froth flotation, collectors increase the hydrophobicity of selected sulfide particles so they attach to air bubbles and rise into the froth. Gangue is separated by differential wettability.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
