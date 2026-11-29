@@ -296,8 +296,8 @@ test('one-time owner bootstrap, scoped delegation, protected accounts and pagina
   assert.ok(recoveryHistory.events.some(e=>e.action==='invitation-revoked'));assert.ok(recoveryHistory.events.some(e=>e.action==='invitation-delivery-uncertain'));
   assert.doesNotMatch(JSON.stringify(recoveryHistory),/synthetic transport uncertainty|secretDigest|password/);
   // P05.4 actual local HTTP workflow with a separately configured synthetic mailbox.
-  const key=randomUUID(),mailbox=createSyntheticMailbox(key),portalSvc=createStaffService({...env,deliverInvitation:mailbox.deliverInvitation});
-  const server=createPortalServer(portalSvc,{mailbox});
+  const key=randomUUID(),httpMailbox=createSyntheticMailbox(key),portalSvc=createStaffService({...env,deliverInvitation:httpMailbox.deliverInvitation});
+  const server=createPortalServer(portalSvc,{mailbox:httpMailbox});
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4177,'127.0.0.1',resolve);});
   try{
    const base='http://127.0.0.1:4177';
