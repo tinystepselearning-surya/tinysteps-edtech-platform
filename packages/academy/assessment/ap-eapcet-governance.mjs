@@ -1,5 +1,5 @@
 // Faculty evidence workbench: local evidence only, never authentication or release authority.
-import {buildApQualityRegister,qualityGapCandidates,questionFingerprint} from './ap-eapcet-quality.mjs';
+import {buildApQualityRegister,qualityGapCandidates} from './ap-eapcet-quality.mjs';
 import {inventory} from '../../../apps/ap-eapcet-review/src/data.mjs';
 const need=(x,m)=>{if(!x)throw Error(m);};
 const text=x=>typeof x==='string'&&x.trim().length>0&&x.length<=2000;
@@ -44,5 +44,5 @@ export function calibrationReport(attempts=[],queue=facultyQueue()){
 export function provisionalPracticeInventory(){
  const queue=facultyQueue(),reg=buildApQualityRegister();
  need(queue.length===545&&reg.summary.assistantRederived===495&&reg.summary.newAuthorChecked===50&&reg.summary.withAllOptionRationales===545,'Incomplete provisional inventory');
- return queue.map(({question:q,review})=>({id:q.id,chapterId:q.chapterId,conceptId:q.conceptId??null,subject:queue.find(r=>r.id===q.id).subject,difficulty:q.difficulty??null,type:q.type,stem:q.stem,options:q.options.slice(),answer:q.answer,solution:q.solution,review:'pending',practiceStatus:review==='rederived'?'assistant-reviewed':'author-checked'}));
+ return queue.map(({question:q,review,subject,optionRationales})=>({id:q.id,chapterId:q.chapterId,conceptId:q.conceptId??null,subject,difficulty:q.difficulty??null,type:q.type,stem:q.stem,options:q.options.slice(),answer:q.answer,solution:q.solution,choiceExplanations:Object.fromEntries(q.options.map((option,i)=>[option,optionRationales[i]])),review:'pending',practiceStatus:review==='rederived'?'assistant-reviewed':'author-checked'}));
 }
