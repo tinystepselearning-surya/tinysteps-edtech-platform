@@ -185,15 +185,15 @@
     "conceptId": "ap26-zoology-physiology-2-topic-3",
     "subject": "zoology",
     "difficulty": "application",
-    "stem": "If ADH secretion falls while other factors are unchanged, how does collecting-duct water reabsorption generally change?",
+    "stem": "A patient has central diabetes insipidus due to inadequate ADH secretion. Which pattern is expected before treatment, assuming normal renal responsiveness?",
     "options": [
-      "It increases and urine becomes concentrated",
-      "It is unchanged in every case",
+      "Low urine volume with high concentration",
+      "Normal urine concentration regardless of water balance",
       "Glucose filtration stops",
-      "It decreases and urine becomes more dilute"
+      "Large volume of dilute urine"
     ],
     "answer": 3,
-    "solution": "Lower ADH reduces aquaporin insertion, decreasing water permeability and reabsorption.",
+    "solution": "Inadequate ADH reduces collecting-duct water permeability, causing increased excretion of dilute urine.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
