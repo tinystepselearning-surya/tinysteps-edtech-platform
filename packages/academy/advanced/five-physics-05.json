@@ -422,7 +422,7 @@
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
       "format": "multiple-correct",
-      "stem": "A solid cylinder rolls without slipping on a horizontal surface at speed v. It then climbs a fixed rough incline, still rolling without slipping until its first turning point. Compare its motion with a point mass launched at speed v up a frictionless incline of the same slope.",
+      "stem": "A solid cylinder rolls without slipping on a horizontal surface at speed v. Via an ideal smooth transition without energy loss it then climbs a fixed rough incline, still rolling without slipping until its first turning point. Compare its motion with a point mass launched at speed v up a frictionless incline of the same slope.",
       "options": [
         {
           "id": "a",
