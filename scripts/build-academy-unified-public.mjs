@@ -1,6 +1,7 @@
 // R04: compose an explicitly public student candidate from the exact source.
 // Never authenticates or deploys. The narrower JEE build and owner preview remain separate.
 import assert from 'node:assert/strict';
+import {writeIndexNowKey} from './indexnow-key.mjs';
 import {readFileSync,writeFileSync,mkdirSync,cpSync,rmSync,mkdtempSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {resolve,join,relative,sep,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -81,7 +82,8 @@ try{
   h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+(path.startsWith('/jee-advanced/')?'<noscript>'+nav+'</noscript>':nav));
   writeFileSync(p,h);
  }
- writeFileSync(join(site,'sitemap.xml'),read(join(base,'sitemap.xml')).replace('</urlset>',ap.indexable.map(u=>'  <url><loc>'+u+'</loc>').join('\n')+'\n</urlset>'));
+ writeFileSync(join(site,'sitemap.xml'),read(join(base,'sitemap.xml')).replace('</urlset>',ap.indexable.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>'));
+ const indexNowKeyFile=writeIndexNowKey('academy',site);
  const files=scan(site),paths=new Set(files.map(f=>f.path)),routes=files.filter(f=>f.path.endsWith('index.html')).map(f=>route(f.path));
  const routeSet=new Set(routes);assert.equal(routes.length,786);assert.equal(routeSet.size,routes.length);
  for(const p of programmeRegistry)assert.ok(routeSet.has(p.entry),p.id+' missing programme');
@@ -111,7 +113,7 @@ try{
  writeFileSync(join(out,'firebase.unified-public.json'),JSON.stringify({hosting},null,2)+'\n');
  const {site:ignored,...local}=hosting;
  writeFileSync(join(out,'firebase.unified-emulator.json'),JSON.stringify({hosting:local,emulators:{hosting:{host:'127.0.0.1',port:5097},ui:{enabled:false},singleProjectMode:true}},null,2)+'\n');
- const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,productionBaselineVerified:false,deployAuthorized:false};
+ const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files ,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
  writeFileSync(join(out,'manifest.json'),JSON.stringify(report,null,2)+'\n');
  console.log('Unified student candidate: '+routes.length+' routes; '+indexable.length+' sitemap entries; '+guideCount+' TG guides; six programmes. No deployment.');
 }finally{rmSync(scratch,{recursive:true,force:true});}
