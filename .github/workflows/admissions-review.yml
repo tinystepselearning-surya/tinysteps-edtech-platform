@@ -123,3 +123,28 @@ jobs:
           path: |
             release-evidence/admissions-review/
             release-evidence/admissions-public/release-plan.json
+
+  owner-session-security-candidate:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Resolve compatible security fixes without changing direct SDK versions
+        working-directory: infrastructure/admissions/owner-portal/functions
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts --omit=dev --audit-level=high --no-fund || true
+          npm audit --omit=dev --audit-level=high --json > audit-candidate.json || true
+          node --input-type=module -e "import fs from 'node:fs';const a=JSON.parse(fs.readFileSync('audit-candidate.json','utf8'));console.log('SECURITY_AUDIT_COUNTS '+JSON.stringify(a.metadata?.vulnerabilities??null));for(const [name,v] of Object.entries(a.vulnerabilities??{}))console.log('SECURITY_FINDING '+JSON.stringify({name,severity:v.severity,fixAvailable:v.fixAvailable}));if(!a.metadata?.vulnerabilities)process.exit(1)"
+          git diff --exit-code -- package.json
+          npm ci --ignore-scripts --no-audit --no-fund
+          GCLOUD_PROJECT=tiny-steps-admissions node --input-type=module -e "import('./index.mjs').then(m=>{if(typeof m.admissionsOwnerSession!=='function')process.exit(1)})"
+          node --input-type=module -e "import fs from 'node:fs';const l=JSON.parse(fs.readFileSync('package-lock.json','utf8'));const {packages,...metadata}=l;console.log('SECURITY_LOCK_METADATA '+JSON.stringify(metadata));for(const [path,entry] of Object.entries(packages))console.log('SECURITY_LOCK_ENTRY '+JSON.stringify([path,entry]));console.log('SECURITY_LOCK_END '+Object.keys(packages).length)"
+      - name: Require no high or critical vulnerabilities
+        working-directory: infrastructure/admissions/owner-portal/functions
+        run: npm audit --omit=dev --audit-level=high
