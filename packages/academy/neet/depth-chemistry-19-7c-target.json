@@ -1370,23 +1370,23 @@
       "subject": "chemistry",
       "unitId": "neet26-chemistry-14",
       "conceptId": "chem-organic-isomerism",
-      "stem": "Which molecular feature is necessary for a carbon atom to be an ordinary tetrahedral stereogenic centre with four different substituents?",
+      "stem": "Which arrangement of substituents at a tetrahedral sp³ carbon is sufficient to identify an ordinary stereogenic centre in the standard four-substituent model?",
       "choices": [
         {
-          "text": "Four identical groups",
-          "rationale": "Identical substituents prevent this stereogenic arrangement."
+          "text": "Two identical groups and two different groups",
+          "rationale": "A pair of identical substituents prevents this ordinary stereogenic-centre arrangement."
         },
         {
           "text": "Four distinguishable groups attached to the tetrahedral carbon",
-          "rationale": "This allows two non-superimposable configurations when the overall structure supports chirality."
+          "rationale": "Four distinguishable substituents on a tetrahedral carbon define an ordinary stereogenic centre; whole-molecule chirality is a separate question."
         },
         {
-          "text": "A carbon-carbon triple bond at that carbon",
-          "rationale": "An sp carbon is linear, not tetrahedral."
+          "text": "Three identical groups and one different group",
+          "rationale": "Three identical substituents cannot produce four distinguishable groups."
         },
         {
-          "text": "A planar carbon with three identical groups",
-          "rationale": "This is not a tetrahedral stereocentre."
+          "text": "Two pairs of identical groups",
+          "rationale": "Repeated groups prevent the four-distinct-substituent arrangement."
         }
       ],
       "correct": 1,
@@ -1544,23 +1544,23 @@
       "subject": "chemistry",
       "unitId": "neet26-chemistry-15",
       "conceptId": "chem-alkene-alkyne",
-      "stem": "Under suitable oxidative cleavage conditions, ozonolysis of a carbon-carbon double bond is useful for what structural purpose?",
+      "stem": "In alkene ozonolysis followed by reductive workup, what structural information can the resulting aldehydes and ketones reveal?",
       "choices": [
         {
-          "text": "Identifying only the atomic mass of hydrogen",
-          "rationale": "The cleavage products reveal connectivity."
+          "text": "Only the number of hydrogen atoms in the original alkene",
+          "rationale": "Fragment connectivity reveals more than hydrogen count."
         },
         {
-          "text": "Converting every carbon into identical fragments",
-          "rationale": "Product structure depends on substituents."
+          "text": "Only the original alkene's E/Z configuration",
+          "rationale": "Cleavage products alone generally do not distinguish E/Z configurations."
         },
         {
-          "text": "Demonstrating that alkenes have no π bond",
-          "rationale": "The reaction occurs at unsaturation."
+          "text": "Only the total number of carbon atoms, not the position of unsaturation",
+          "rationale": "The fragment structures can identify where the double bond was located."
         },
         {
           "text": "Identifying the original double-bond location through carbonyl fragments",
-          "rationale": "Cleaving the alkene gives products reflecting the original substitution pattern."
+          "rationale": "Reductive workup preserves aldehyde and ketone cleavage products, whose carbon skeletons identify the original C=C location."
         }
       ],
       "correct": 3,
@@ -1689,7 +1689,7 @@
       "subject": "chemistry",
       "unitId": "neet26-chemistry-17",
       "conceptId": "chem-ether-structure",
-      "stem": "Which pair is the constitutional isomer of ethanol with ether connectivity?",
+      "stem": "Which compound is a constitutional isomer of ethanol and contains an ether linkage?",
       "choices": [
         {
           "text": "Dimethyl ether",
