@@ -1,0 +1,1166 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-chemistry-001",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-01",
+      "conceptId": "chem-amount-substance",
+      "stem": "How many molecules are present in 0.25 mol of CO2? Use NA for Avogadro's constant.",
+      "choices": [
+        {
+          "text": "0.25 NA",
+          "rationale": "Molecule count equals amount in moles multiplied by NA."
+        },
+        {
+          "text": "NA",
+          "rationale": "This is the count in one mole."
+        },
+        {
+          "text": "0.75 NA",
+          "rationale": "This counts atoms, not molecules."
+        },
+        {
+          "text": "4 NA",
+          "rationale": "This incorrectly inverts the amount."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-002",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-01",
+      "conceptId": "chem-stoichiometry",
+      "stem": "In the reaction 2H2 + O2 → 2H2O, 3 mol H2 and 2 mol O2 react completely. What amount of water can form?",
+      "choices": [
+        {
+          "text": "4 mol",
+          "rationale": "This would require 4 mol H2."
+        },
+        {
+          "text": "3 mol",
+          "rationale": "Hydrogen limits the reaction and its stoichiometric ratio to water is 1:1."
+        },
+        {
+          "text": "2 mol",
+          "rationale": "This assumes oxygen is limiting."
+        },
+        {
+          "text": "5 mol",
+          "rationale": "Reactant amounts cannot simply be added."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-003",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-02",
+      "conceptId": "chem-quantum-orbitals",
+      "stem": "Which set of quantum numbers is allowed for an electron in a 3d orbital?",
+      "choices": [
+        {
+          "text": "n=3, l=3, ml=0, ms=+1/2",
+          "rationale": "l must be less than n."
+        },
+        {
+          "text": "n=3, l=2, ml=3, ms=−1/2",
+          "rationale": "The magnitude of ml cannot exceed l."
+        },
+        {
+          "text": "n=3, l=2, ml=−2, ms=+1/2",
+          "rationale": "For d orbitals l=2 and ml ranges from −2 to +2."
+        },
+        {
+          "text": "n=3, l=2, ml=0, ms=0",
+          "rationale": "Electron spin quantum number is ±1/2."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-004",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-02",
+      "conceptId": "chem-electron-configuration",
+      "stem": "What is the ground-state electron configuration of Fe²⁺, given Fe is [Ar] 3d⁶ 4s²?",
+      "choices": [
+        {
+          "text": "[Ar] 3d⁴ 4s²",
+          "rationale": "This removes 3d electrons first."
+        },
+        {
+          "text": "[Ar] 3d⁵ 4s¹",
+          "rationale": "This leaves an electron in 4s unnecessarily."
+        },
+        {
+          "text": "[Ar] 3d⁵",
+          "rationale": "This corresponds to one fewer electron."
+        },
+        {
+          "text": "[Ar] 3d⁶",
+          "rationale": "The two 4s electrons are removed before 3d electrons."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-005",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-03",
+      "conceptId": "chem-molecular-shape",
+      "stem": "Which species has a trigonal pyramidal molecular geometry under VSEPR?",
+      "choices": [
+        {
+          "text": "NH3",
+          "rationale": "Three bonding pairs and one lone pair around nitrogen give a trigonal pyramid."
+        },
+        {
+          "text": "BF3",
+          "rationale": "Three bonding regions without a lone pair give trigonal planar geometry."
+        },
+        {
+          "text": "CO2",
+          "rationale": "Two bonding regions give linear geometry."
+        },
+        {
+          "text": "CH4",
+          "rationale": "Four bonding pairs give tetrahedral geometry."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-006",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-03",
+      "conceptId": "chem-intermolecular-bonding",
+      "stem": "Which pure substance exhibits intermolecular hydrogen bonding through an O−H group?",
+      "choices": [
+        {
+          "text": "Dimethyl ether",
+          "rationale": "It has an acceptor but no O−H donor in pure ether."
+        },
+        {
+          "text": "Methanol",
+          "rationale": "Methanol contains an O−H donor and oxygen acceptor."
+        },
+        {
+          "text": "Methane",
+          "rationale": "It lacks a suitable electronegative donor atom."
+        },
+        {
+          "text": "Chloromethane",
+          "rationale": "It has no hydrogen bonded to N, O or F."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-007",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-04",
+      "conceptId": "chem-enthalpy",
+      "stem": "For a reaction at constant pressure, 50 kJ of heat is released. What is ΔH if only pressure-volume work occurs?",
+      "choices": [
+        {
+          "text": "+50 kJ",
+          "rationale": "This is the sign for heat absorbed."
+        },
+        {
+          "text": "0 kJ",
+          "rationale": "Heat is exchanged."
+        },
+        {
+          "text": "−50 kJ",
+          "rationale": "At constant pressure, qp=ΔH; released heat is negative."
+        },
+        {
+          "text": "−100 kJ",
+          "rationale": "There is no factor of two."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-008",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-04",
+      "conceptId": "chem-gibbs-energy",
+      "stem": "At 300 K a reaction has ΔH=−20 kJ/mol and ΔS=−50 J/(mol K). What is ΔG?",
+      "choices": [
+        {
+          "text": "−35 kJ/mol",
+          "rationale": "This incorrectly adds a negative TΔS."
+        },
+        {
+          "text": "+5 kJ/mol",
+          "rationale": "The computed change is negative."
+        },
+        {
+          "text": "−15020 kJ/mol",
+          "rationale": "This mixes joules with kilojoules."
+        },
+        {
+          "text": "−5 kJ/mol",
+          "rationale": "Convert ΔS to −0.050 kJ/(mol K): ΔG=−20−300×(−0.050)."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-009",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-05",
+      "conceptId": "chem-concentration",
+      "stem": "A solution contains 0.2 mol solute in 500 mL of solution. What is molarity?",
+      "choices": [
+        {
+          "text": "0.4 mol/L",
+          "rationale": "Molarity=0.2/0.5."
+        },
+        {
+          "text": "0.1 mol/L",
+          "rationale": "This multiplies amount by volume."
+        },
+        {
+          "text": "0.0004 mol/L",
+          "rationale": "This divides by millilitres without converting to litres."
+        },
+        {
+          "text": "2.5 mol/L",
+          "rationale": "This inverts the quotient."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-010",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-05",
+      "conceptId": "chem-colligative-properties",
+      "stem": "Ideal aqueous solutions contain equal molalities of glucose and NaCl. Assuming complete NaCl dissociation, what is the ratio of their freezing-point depressions, NaCl:glucose?",
+      "choices": [
+        {
+          "text": "1:1",
+          "rationale": "Equal molality does not imply equal particle molality."
+        },
+        {
+          "text": "2:1",
+          "rationale": "ΔTf=iKfm; NaCl gives two ions and glucose one particle."
+        },
+        {
+          "text": "1:2",
+          "rationale": "This reverses the ratio."
+        },
+        {
+          "text": "4:1",
+          "rationale": "The ideal van't Hoff factor for NaCl is 2, not 4."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-011",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-06",
+      "conceptId": "chem-equilibrium-constant",
+      "stem": "For N2(g)+3H2(g) ⇌ 2NH3(g), which is the concentration quotient at equilibrium?",
+      "choices": [
+        {
+          "text": "[NH3]/([N2][H2])",
+          "rationale": "This omits stoichiometric exponents."
+        },
+        {
+          "text": "[N2][H2]³/[NH3]²",
+          "rationale": "This is the expression for the reverse reaction."
+        },
+        {
+          "text": "[NH3]²/([N2][H2]³)",
+          "rationale": "Activities approximated by concentrations enter with stoichiometric powers."
+        },
+        {
+          "text": "[NH3]²/[H2]³",
+          "rationale": "Nitrogen must be included."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-012",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-06",
+      "conceptId": "chem-buffers-solubility",
+      "stem": "An ideal buffer contains equal concentrations of a weak acid HA and its conjugate base A−. If pKa=4.8, what is its pH?",
+      "choices": [
+        {
+          "text": "2.4",
+          "rationale": "pH is not half the pKa."
+        },
+        {
+          "text": "7.0",
+          "rationale": "A buffer is not necessarily neutral."
+        },
+        {
+          "text": "9.6",
+          "rationale": "pH is not twice the pKa."
+        },
+        {
+          "text": "4.8",
+          "rationale": "Henderson–Hasselbalch gives pH=pKa+log(1)."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-013",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-07",
+      "conceptId": "chem-redox",
+      "stem": "What is the oxidation number of Mn in MnO4−?",
+      "choices": [
+        {
+          "text": "+7",
+          "rationale": "x+4(−2)=−1, giving x=+7."
+        },
+        {
+          "text": "+6",
+          "rationale": "This would yield total charge −2."
+        },
+        {
+          "text": "+4",
+          "rationale": "This is the oxidation state in MnO2."
+        },
+        {
+          "text": "−7",
+          "rationale": "The manganese state is positive."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-014",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-07",
+      "conceptId": "chem-electrochemical-cell",
+      "stem": "For a galvanic cell, E°cell=+1.10 V and n=2. Using F≈96500 C/mol, what is ΔG°?",
+      "choices": [
+        {
+          "text": "+212.3 kJ/mol",
+          "rationale": "Positive cell potential means negative standard Gibbs change."
+        },
+        {
+          "text": "−212.3 kJ/mol",
+          "rationale": "ΔG°=−nFE°=−2×96500×1.10 J/mol."
+        },
+        {
+          "text": "−106.15 kJ/mol",
+          "rationale": "This omits the factor n=2."
+        },
+        {
+          "text": "−1.10 kJ/mol",
+          "rationale": "Voltage is not Gibbs energy without charge."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-015",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-08",
+      "conceptId": "chem-rate-law",
+      "stem": "A reaction rate doubles when [A] doubles while [B] is fixed; it quadruples when [B] doubles while [A] is fixed. What is total order?",
+      "choices": [
+        {
+          "text": "2",
+          "rationale": "This accounts only for B."
+        },
+        {
+          "text": "1",
+          "rationale": "This accounts only for A."
+        },
+        {
+          "text": "3",
+          "rationale": "Orders are one in A and two in B; sum is three."
+        },
+        {
+          "text": "4",
+          "rationale": "The total is not the product of rate multipliers."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-016",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-08",
+      "conceptId": "chem-integrated-rate",
+      "stem": "A first-order reaction has half-life 10 min. What fraction of the starting reactant remains after 30 min?",
+      "choices": [
+        {
+          "text": "1/3",
+          "rationale": "Time and remaining fraction are not inversely proportional."
+        },
+        {
+          "text": "1/4",
+          "rationale": "This corresponds to two half-lives."
+        },
+        {
+          "text": "1/2",
+          "rationale": "This corresponds to one half-life."
+        },
+        {
+          "text": "1/8",
+          "rationale": "Three half-lives leave (1/2)³."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-017",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-09",
+      "conceptId": "chem-periodic-trends",
+      "stem": "Which atom has the largest radius among Li, Na, K and Rb under the usual group trend?",
+      "choices": [
+        {
+          "text": "Rb",
+          "rationale": "The number of occupied shells increases down Group 1."
+        },
+        {
+          "text": "Li",
+          "rationale": "Lithium has the fewest occupied shells."
+        },
+        {
+          "text": "Na",
+          "rationale": "Sodium is above potassium and rubidium."
+        },
+        {
+          "text": "K",
+          "rationale": "Potassium is above rubidium."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-018",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-09",
+      "conceptId": "chem-periodic-table",
+      "stem": "Which element belongs to the p-block?",
+      "choices": [
+        {
+          "text": "Calcium",
+          "rationale": "Calcium is an s-block element."
+        },
+        {
+          "text": "Sulfur",
+          "rationale": "Sulfur's differentiating electrons enter a 3p subshell."
+        },
+        {
+          "text": "Iron",
+          "rationale": "Iron is a d-block element."
+        },
+        {
+          "text": "Lanthanum",
+          "rationale": "Lanthanum is conventionally classified with the transition/lanthanoid region, not p-block."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-019",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-10",
+      "conceptId": "chem-p-block",
+      "stem": "Which element has ground-state valence-shell configuration ns²np⁵ in the main-group pattern?",
+      "choices": [
+        {
+          "text": "Oxygen",
+          "rationale": "Group 16 has ns²np⁴."
+        },
+        {
+          "text": "Neon",
+          "rationale": "Group 18 neon has ns²np⁶."
+        },
+        {
+          "text": "Chlorine",
+          "rationale": "Halogens in Group 17 have seven valence electrons."
+        },
+        {
+          "text": "Aluminium",
+          "rationale": "Group 13 has ns²np¹."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-020",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-10",
+      "conceptId": "chem-p-block-anomalies",
+      "stem": "Which property helps explain why nitrogen differs from heavier Group 15 elements in forming strong multiple bonds?",
+      "choices": [
+        {
+          "text": "It has vacant 3d orbitals in its valence shell",
+          "rationale": "Nitrogen's valence shell is n=2."
+        },
+        {
+          "text": "It has a metallic lattice at room temperature",
+          "rationale": "Elemental nitrogen is molecular N2."
+        },
+        {
+          "text": "It has seven valence electrons",
+          "rationale": "Nitrogen has five valence electrons."
+        },
+        {
+          "text": "Small atomic size permits effective pπ−pπ overlap",
+          "rationale": "The compact 2p orbitals overlap effectively."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-021",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-11",
+      "conceptId": "chem-transition-metals",
+      "stem": "Why can many transition metals exhibit variable oxidation states?",
+      "choices": [
+        {
+          "text": "The ns and (n−1)d electrons have comparable energies",
+          "rationale": "Different numbers of these electrons can participate in bonding or ion formation."
+        },
+        {
+          "text": "All d subshells are always full",
+          "rationale": "Many transition species have partially filled d orbitals."
+        },
+        {
+          "text": "Only core electrons are removed",
+          "rationale": "Core electron removal is not the usual origin."
+        },
+        {
+          "text": "Their atoms have no valence electrons",
+          "rationale": "They have valence electrons available for bonding."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-022",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-11",
+      "conceptId": "chem-transition-oxidants",
+      "stem": "In acidic solution MnO4− is reduced to Mn²⁺. How many electrons are accepted per manganese?",
+      "choices": [
+        {
+          "text": "2",
+          "rationale": "This is the product oxidation number."
+        },
+        {
+          "text": "5",
+          "rationale": "Mn changes from +7 to +2, gaining five electrons."
+        },
+        {
+          "text": "7",
+          "rationale": "This is the starting oxidation number."
+        },
+        {
+          "text": "3",
+          "rationale": "This would correspond to a different oxidation-state change."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-023",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-12",
+      "conceptId": "chem-coordination-names",
+      "stem": "What is the oxidation state of cobalt in [Co(NH3)5Cl]²⁺?",
+      "choices": [
+        {
+          "text": "+2",
+          "rationale": "This ignores the ligand charge."
+        },
+        {
+          "text": "+1",
+          "rationale": "This subtracts instead of adding the chloride contribution."
+        },
+        {
+          "text": "+3",
+          "rationale": "NH3 is neutral and Cl is −1: x−1=+2."
+        },
+        {
+          "text": "+5",
+          "rationale": "Coordination number and oxidation state differ."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-024",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-12",
+      "conceptId": "chem-coordination-isomers",
+      "stem": "Which pair of geometries permits cis-trans isomerism in [MA2B2] when all ligands are monodentate?",
+      "choices": [
+        {
+          "text": "Both permit it",
+          "rationale": "Tetrahedral MA2B2 has no distinct cis-trans pair."
+        },
+        {
+          "text": "Neither permits it",
+          "rationale": "Square planar MA2B2 has two arrangements."
+        },
+        {
+          "text": "Only tetrahedral permits it",
+          "rationale": "This reverses the geometric result."
+        },
+        {
+          "text": "Square planar permits it; tetrahedral does not",
+          "rationale": "Square planar positions can be adjacent or opposite; tetrahedral positions are equivalent in this respect."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-025",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-13",
+      "conceptId": "chem-organic-purification",
+      "stem": "Which method is most suitable for separating two miscible volatile liquids with close boiling points?",
+      "choices": [
+        {
+          "text": "Fractional distillation",
+          "rationale": "Repeated vapour-liquid equilibration in a column improves separation."
+        },
+        {
+          "text": "Filtration",
+          "rationale": "Filtration separates an insoluble solid from a fluid."
+        },
+        {
+          "text": "Sublimation",
+          "rationale": "This requires a solid that readily vaporises."
+        },
+        {
+          "text": "Decantation",
+          "rationale": "Miscible liquids do not form separable layers."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-026",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-13",
+      "conceptId": "chem-organic-analysis",
+      "stem": "An organic compound contains 40% carbon, 6.67% hydrogen and 53.33% oxygen by mass. Using atomic masses 12, 1 and 16, what is its empirical formula?",
+      "choices": [
+        {
+          "text": "C2H4O2",
+          "rationale": "This is a possible molecular formula but not simplest ratio."
+        },
+        {
+          "text": "CH2O",
+          "rationale": "Mole ratios are approximately 3.33:6.67:3.33, reducing to 1:2:1."
+        },
+        {
+          "text": "CHO",
+          "rationale": "This undercounts hydrogen."
+        },
+        {
+          "text": "CH4O",
+          "rationale": "This doubles the required hydrogen ratio."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-027",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-14",
+      "conceptId": "chem-organic-isomerism",
+      "stem": "Which pair represents functional-group isomers?",
+      "choices": [
+        {
+          "text": "Propan-1-ol and propan-2-ol",
+          "rationale": "These are positional isomers."
+        },
+        {
+          "text": "Butane and 2-methylpropane",
+          "rationale": "These are chain isomers."
+        },
+        {
+          "text": "Ethanol and dimethyl ether",
+          "rationale": "Both have formula C2H6O but different functional groups."
+        },
+        {
+          "text": "Ethane and ethene",
+          "rationale": "Their molecular formulae differ."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-028",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-14",
+      "conceptId": "chem-organic-electron-effects",
+      "stem": "Which substituent generally withdraws electron density through the inductive effect?",
+      "choices": [
+        {
+          "text": "−CH3",
+          "rationale": "Methyl generally has an electron-releasing inductive effect."
+        },
+        {
+          "text": "−C(CH3)3",
+          "rationale": "An alkyl group is generally electron-releasing inductively."
+        },
+        {
+          "text": "−CH2CH3",
+          "rationale": "Ethyl is generally electron-releasing inductively."
+        },
+        {
+          "text": "−NO2",
+          "rationale": "The electronegative nitro group withdraws electron density through sigma bonds."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-029",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-15",
+      "conceptId": "chem-alkene-alkyne",
+      "stem": "What is the major addition product when propene reacts with HBr in the absence of peroxides under ordinary ionic conditions?",
+      "choices": [
+        {
+          "text": "2-bromopropane",
+          "rationale": "Markovnikov addition proceeds through the more stable secondary carbocation pathway."
+        },
+        {
+          "text": "1-bromopropane",
+          "rationale": "This is favoured by radical anti-Markovnikov HBr addition with suitable initiation."
+        },
+        {
+          "text": "1,2-dibromopropane",
+          "rationale": "That would require bromine addition, not HBr."
+        },
+        {
+          "text": "Propane",
+          "rationale": "Hydrogenation, not HBr addition, gives propane."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-030",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-15",
+      "conceptId": "chem-aromaticity",
+      "stem": "Which species is aromatic according to Hückel's rule, assuming a planar cyclic conjugated structure?",
+      "choices": [
+        {
+          "text": "Cyclobutadiene with 4 π electrons",
+          "rationale": "Four π electrons satisfy 4n and are antiaromatic if planar and conjugated."
+        },
+        {
+          "text": "Cyclopentadienyl anion with 6 π electrons",
+          "rationale": "Six π electrons satisfy 4n+2 with n=1."
+        },
+        {
+          "text": "Cyclopentadienyl cation with 4 π electrons",
+          "rationale": "Four π electrons do not satisfy 4n+2."
+        },
+        {
+          "text": "A saturated cyclohexane molecule",
+          "rationale": "It lacks a conjugated π system."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-031",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-16",
+      "conceptId": "chem-substitution-mechanisms",
+      "stem": "Which substrate is generally most favourable for SN2 attack by an unhindered nucleophile under comparable conditions?",
+      "choices": [
+        {
+          "text": "tert-Butyl bromide",
+          "rationale": "Severe steric hindrance suppresses SN2."
+        },
+        {
+          "text": "2-Bromopropane",
+          "rationale": "Secondary carbon is more hindered than methyl."
+        },
+        {
+          "text": "Methyl bromide",
+          "rationale": "The least sterically hindered electrophilic carbon favours backside attack."
+        },
+        {
+          "text": "Bromobenzene",
+          "rationale": "The aryl carbon does not undergo ordinary SN2."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-032",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-16",
+      "conceptId": "chem-halogen-bond",
+      "stem": "Why is chlorobenzene relatively resistant to ordinary nucleophilic substitution compared with many alkyl chlorides?",
+      "choices": [
+        {
+          "text": "Its carbon has no bond to chlorine",
+          "rationale": "It contains a C−Cl bond."
+        },
+        {
+          "text": "Chlorine is a metal in chlorobenzene",
+          "rationale": "Chlorine is a halogen nonmetal."
+        },
+        {
+          "text": "The ring contains only single bonds without delocalisation",
+          "rationale": "The benzene π system is delocalised."
+        },
+        {
+          "text": "The aryl C−Cl bond has partial double-bond character and the carbon is sp² hybridised",
+          "rationale": "Resonance and aryl geometry make standard substitution pathways difficult."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-033",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-17",
+      "conceptId": "chem-carbonyl-reactivity",
+      "stem": "Which compound gives a positive Tollens' test under standard textbook conditions?",
+      "choices": [
+        {
+          "text": "Ethanal",
+          "rationale": "An aldehyde reduces the silver(I) reagent while being oxidised."
+        },
+        {
+          "text": "Propanone",
+          "rationale": "An ordinary simple ketone does not give this test."
+        },
+        {
+          "text": "Ethanol",
+          "rationale": "An ordinary primary alcohol is not an aldehyde in this test."
+        },
+        {
+          "text": "Ethanoic acid",
+          "rationale": "The carboxylic acid is already oxidised relative to aldehyde."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-034",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-17",
+      "conceptId": "chem-carboxylic-acidity",
+      "stem": "Why is chloroacetic acid more acidic than acetic acid?",
+      "choices": [
+        {
+          "text": "Chlorine donates electron density strongly through sigma bonds",
+          "rationale": "Its inductive effect is withdrawing."
+        },
+        {
+          "text": "Chlorine withdraws electron density and stabilises the carboxylate conjugate base",
+          "rationale": "The negative inductive effect reduces charge density on the conjugate base."
+        },
+        {
+          "text": "Chloroacetic acid cannot form a conjugate base",
+          "rationale": "Both acids can lose a proton."
+        },
+        {
+          "text": "Chlorine removes the carboxyl group",
+          "rationale": "The carboxyl group remains present."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-035",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-18",
+      "conceptId": "chem-amine-basicity",
+      "stem": "Why is aniline generally less basic than methylamine in water?",
+      "choices": [
+        {
+          "text": "Methylamine contains no nitrogen lone pair",
+          "rationale": "Its nitrogen has a lone pair."
+        },
+        {
+          "text": "Aniline is already permanently positively charged",
+          "rationale": "Neutral aniline is not permanently charged."
+        },
+        {
+          "text": "Aniline's nitrogen lone pair is delocalised into the aromatic ring",
+          "rationale": "Resonance reduces lone-pair availability for protonation."
+        },
+        {
+          "text": "The aromatic ring eliminates all nitrogen valence electrons",
+          "rationale": "The lone pair is delocalised, not eliminated."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-036",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-18",
+      "conceptId": "chem-diazonium",
+      "stem": "Which condition is conventionally used when forming benzenediazonium chloride from aniline in aqueous acidic nitrite solution?",
+      "choices": [
+        {
+          "text": "Strong heating to boiling",
+          "rationale": "Heating can promote decomposition."
+        },
+        {
+          "text": "Completely dry nonpolar solvent only",
+          "rationale": "The conventional reaction uses aqueous acid."
+        },
+        {
+          "text": "Strongly alkaline conditions throughout",
+          "rationale": "Acidic conditions generate the diazotising species."
+        },
+        {
+          "text": "Low temperature, about 0–5°C",
+          "rationale": "Aromatic diazonium salts are generally more stable at low temperature."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-037",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-19",
+      "conceptId": "chem-carbohydrates",
+      "stem": "Which carbohydrate is non-reducing in the standard textbook classification?",
+      "choices": [
+        {
+          "text": "Sucrose",
+          "rationale": "Both anomeric carbons participate in the glycosidic linkage."
+        },
+        {
+          "text": "Maltose",
+          "rationale": "It has a free anomeric carbon and is reducing."
+        },
+        {
+          "text": "Lactose",
+          "rationale": "It has a free anomeric carbon and is reducing."
+        },
+        {
+          "text": "Glucose",
+          "rationale": "Glucose is a reducing monosaccharide."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-038",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-19",
+      "conceptId": "chem-proteins",
+      "stem": "What type of bond joins amino-acid residues in the primary structure of proteins?",
+      "choices": [
+        {
+          "text": "Glycosidic bond",
+          "rationale": "This joins sugar residues."
+        },
+        {
+          "text": "Peptide bond",
+          "rationale": "An amide linkage forms between amino and carboxyl groups."
+        },
+        {
+          "text": "Phosphodiester bond",
+          "rationale": "This joins nucleotides in nucleic acids."
+        },
+        {
+          "text": "Hydrogen bond only",
+          "rationale": "Hydrogen bonds help stabilise secondary structure, not the covalent primary chain."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-039",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-20",
+      "conceptId": "chem-practical-titration",
+      "stem": "25.0 mL of 0.100 M HCl is neutralised by 20.0 mL of NaOH. What is NaOH molarity?",
+      "choices": [
+        {
+          "text": "0.080 M",
+          "rationale": "This reverses the volume ratio."
+        },
+        {
+          "text": "0.100 M",
+          "rationale": "Equal concentration would need equal volumes."
+        },
+        {
+          "text": "0.125 M",
+          "rationale": "HCl and NaOH react 1:1; M=0.100×25.0/20.0."
+        },
+        {
+          "text": "0.250 M",
+          "rationale": "This introduces an unjustified factor of two."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-040",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-20",
+      "conceptId": "chem-practical-colloids-kinetics",
+      "stem": "Why does a colloidal dispersion show the Tyndall effect?",
+      "choices": [
+        {
+          "text": "The solvent always chemically emits light",
+          "rationale": "Scattering does not require chemical light emission."
+        },
+        {
+          "text": "All particles settle immediately",
+          "rationale": "Colloidal particles can remain dispersed."
+        },
+        {
+          "text": "The solution contains only isolated ions too small to scatter appreciably",
+          "rationale": "That describes a true solution with weak scattering."
+        },
+        {
+          "text": "Dispersed particles scatter incident light",
+          "rationale": "Particles of suitable size scatter light, making the beam visible."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}
