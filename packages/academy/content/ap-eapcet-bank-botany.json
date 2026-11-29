@@ -1,0 +1,802 @@
+[
+  {
+    "id": "ap26-bank-bot-001",
+    "chapterId": "ap26-botany-diversity",
+    "conceptId": "ap26-botany-diversity-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "In binomial nomenclature, which part of Mangifera indica denotes the genus?",
+    "options": [
+      "Mangifera",
+      "indica",
+      "Both words independently",
+      "Neither word"
+    ],
+    "answer": 0,
+    "solution": "The first word is the genus, capitalized; the second is the specific epithet.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-002",
+    "chapterId": "ap26-botany-diversity",
+    "conceptId": "ap26-botany-diversity-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which organism lacks a membrane-bound nucleus?",
+    "options": [
+      "Fern",
+      "Cyanobacterium",
+      "Amoeba",
+      "Yeast"
+    ],
+    "answer": 1,
+    "solution": "Cyanobacteria are prokaryotes; their genetic material is not enclosed in a nuclear membrane.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-003",
+    "chapterId": "ap26-botany-diversity",
+    "conceptId": "ap26-botany-diversity-topic-3",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Which generation is the dominant, independent plant body in a typical fern?",
+    "options": [
+      "Endosperm",
+      "Zygote only",
+      "Sporophyte",
+      "Gametophyte"
+    ],
+    "answer": 2,
+    "solution": "Ferns have a prominent diploid sporophyte; their haploid gametophyte is smaller.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-004",
+    "chapterId": "ap26-botany-morphology",
+    "conceptId": "ap26-botany-morphology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "A potato tuber has eyes that can develop shoots. What does this indicate?",
+    "options": [
+      "It is a modified taproot",
+      "It is a seed",
+      "It is a modified leaf",
+      "It is a modified stem"
+    ],
+    "answer": 3,
+    "solution": "Eyes are buds at nodes, a defining stem characteristic.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-005",
+    "chapterId": "ap26-botany-morphology",
+    "conceptId": "ap26-botany-morphology-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "In a racemose inflorescence, how are younger flowers generally positioned on the main axis?",
+    "options": [
+      "Toward the apex",
+      "Toward the base",
+      "Randomly only",
+      "At the base and apex equally"
+    ],
+    "answer": 0,
+    "solution": "The main axis keeps growing, forming older flowers below younger ones.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-006",
+    "chapterId": "ap26-botany-morphology",
+    "conceptId": "ap26-botany-morphology-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which fruit develops from a single ovary with a fleshy pericarp and stony endocarp, as in mango?",
+    "options": [
+      "Caryopsis",
+      "Drupe",
+      "Legume",
+      "Capsule"
+    ],
+    "answer": 1,
+    "solution": "A drupe has a fleshy outer region and a hard inner endocarp enclosing the seed.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-007",
+    "chapterId": "ap26-botany-plant-reproduction",
+    "conceptId": "ap26-botany-plant-reproduction-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which structure of Bryophyllum commonly produces vegetative plantlets?",
+    "options": [
+      "Pollen grains",
+      "Anther wall",
+      "Leaf margins",
+      "Root cap"
+    ],
+    "answer": 2,
+    "solution": "Adventitious buds along the leaf margin can develop into new plants.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-008",
+    "chapterId": "ap26-botany-plant-reproduction",
+    "conceptId": "ap26-botany-plant-reproduction-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Pollen from one flower reaches the stigma of another flower on the same plant. What is this called?",
+    "options": [
+      "Autogamy",
+      "Xenogamy",
+      "Apomixis",
+      "Geitonogamy"
+    ],
+    "answer": 3,
+    "solution": "Geitonogamy transfers pollen between flowers of one genetic individual.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-009",
+    "chapterId": "ap26-botany-plant-reproduction",
+    "conceptId": "ap26-botany-plant-reproduction-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "What does the zygote normally develop into in a flowering plant seed?",
+    "options": [
+      "Embryo",
+      "Seed coat",
+      "Endosperm only",
+      "Pericarp"
+    ],
+    "answer": 0,
+    "solution": "The fertilised egg forms the zygote, which develops into the embryo.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-010",
+    "chapterId": "ap26-botany-systematics",
+    "conceptId": "ap26-botany-systematics-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "A classification based primarily on evolutionary relationships is termed what?",
+    "options": [
+      "Geographical",
+      "Phylogenetic",
+      "Artificial",
+      "Alphabetical"
+    ],
+    "answer": 1,
+    "solution": "Phylogenetic systems aim to represent common ancestry and evolutionary relationships.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-011",
+    "chapterId": "ap26-botany-systematics",
+    "conceptId": "ap26-botany-systematics-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which feature is typical of the androecium in a pea flower?",
+    "options": [
+      "Four didynamous stamens",
+      "A single stamen only",
+      "Diadelphous stamens, usually 9+1",
+      "Six epiphyllous stamens"
+    ],
+    "answer": 2,
+    "solution": "Pea belongs to Fabaceae; nine stamens commonly unite and one remains free.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-012",
+    "chapterId": "ap26-botany-systematics",
+    "conceptId": "ap26-botany-systematics-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which plant family commonly exhibits six tepals arranged in two whorls of three, as in Lilium?",
+    "options": [
+      "Fabaceae",
+      "Solanaceae",
+      "Asteraceae",
+      "Liliaceae"
+    ],
+    "answer": 3,
+    "solution": "Lilium has a trimerous perianth characteristic of the traditional Liliaceae description.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-013",
+    "chapterId": "ap26-botany-cell",
+    "conceptId": "ap26-botany-cell-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which organelle is the principal site of ATP synthesis during aerobic respiration in a eukaryotic cell?",
+    "options": [
+      "Mitochondrion",
+      "Golgi apparatus",
+      "Lysosome",
+      "Ribosome"
+    ],
+    "answer": 0,
+    "solution": "Oxidative phosphorylation occurs across the inner mitochondrial membrane.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-014",
+    "chapterId": "ap26-botany-cell",
+    "conceptId": "ap26-botany-cell-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which carbohydrate is the primary structural polymer of most plant cell walls?",
+    "options": [
+      "Chitin",
+      "Cellulose",
+      "Glycogen",
+      "Starch"
+    ],
+    "answer": 1,
+    "solution": "Cellulose consists of β-linked glucose units forming strong microfibrils.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-015",
+    "chapterId": "ap26-botany-cell",
+    "conceptId": "ap26-botany-cell-topic-3",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "A diploid cell has 2n=16 chromosomes. How many chromosomes normally occur in each product of meiosis II?",
+    "options": [
+      "32",
+      "4",
+      "8",
+      "16"
+    ],
+    "answer": 2,
+    "solution": "Meiosis reduces the chromosome number from diploid to haploid, n=8.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-016",
+    "chapterId": "ap26-botany-anatomy",
+    "conceptId": "ap26-botany-anatomy-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which mature xylem cell type retains living protoplasm and commonly stores food?",
+    "options": [
+      "Vessel element",
+      "Tracheid",
+      "Xylem fibre",
+      "Xylem parenchyma"
+    ],
+    "answer": 3,
+    "solution": "Xylem parenchyma is living; the other listed conducting or support cells are typically dead at maturity.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-017",
+    "chapterId": "ap26-botany-anatomy",
+    "conceptId": "ap26-botany-anatomy-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "In a typical dicot root, xylem and phloem are arranged in what pattern?",
+    "options": [
+      "Radial",
+      "Conjoint collateral in one ring",
+      "Bicollateral only",
+      "Scattered conjoint bundles"
+    ],
+    "answer": 0,
+    "solution": "Xylem and phloem occupy alternating radii in a typical root.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-018",
+    "chapterId": "ap26-botany-anatomy",
+    "conceptId": "ap26-botany-anatomy-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which meristem gives rise to secondary xylem in a woody dicot stem?",
+    "options": [
+      "Intercalary meristem",
+      "Vascular cambium",
+      "Root apical meristem",
+      "Phellogen"
+    ],
+    "answer": 1,
+    "solution": "Vascular cambium produces secondary xylem inward and secondary phloem outward.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-019",
+    "chapterId": "ap26-botany-ecology",
+    "conceptId": "ap26-botany-ecology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which structural feature commonly reduces transpiration in xerophytic leaves?",
+    "options": [
+      "Continuously open stomata",
+      "Complete absence of epidermis",
+      "Thick waxy cuticle",
+      "Extremely thin cuticle"
+    ],
+    "answer": 2,
+    "solution": "A thick waxy cuticle reduces water loss through the epidermal surface.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-020",
+    "chapterId": "ap26-botany-ecology",
+    "conceptId": "ap26-botany-ecology-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which organisms often pioneer succession on bare rock?",
+    "options": [
+      "Large forest trees",
+      "Aquatic fish",
+      "Mammalian herbivores",
+      "Lichens"
+    ],
+    "answer": 3,
+    "solution": "Lichens tolerate exposed rock and contribute to weathering and early soil formation.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-021",
+    "chapterId": "ap26-botany-ecology",
+    "conceptId": "ap26-botany-ecology-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Why does usable energy generally decrease at successive trophic levels?",
+    "options": [
+      "Much is dissipated through metabolism and heat",
+      "Producers destroy all energy",
+      "Energy is created by carnivores",
+      "Energy always increases in each consumer"
+    ],
+    "answer": 0,
+    "solution": "Only a fraction of consumed energy is retained as biomass available to the next level.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-022",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "In the pressure-flow model, which tissue transports sucrose from source to sink?",
+    "options": [
+      "Epidermis",
+      "Phloem",
+      "Xylem",
+      "Cork"
+    ],
+    "answer": 1,
+    "solution": "Sucrose loading into phloem creates osmotic and pressure gradients for bulk flow.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-023",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which mineral is the central atom in the chlorophyll molecule?",
+    "options": [
+      "Calcium",
+      "Sodium",
+      "Magnesium",
+      "Iron"
+    ],
+    "answer": 2,
+    "solution": "Chlorophyll has a Mg ion coordinated within a tetrapyrrole ring.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-024",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-3",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Which initial CO₂-fixing enzyme operates in the mesophyll of typical C₄ plants?",
+    "options": [
+      "Rubisco only",
+      "Nitrogenase",
+      "Catalase",
+      "PEP carboxylase"
+    ],
+    "answer": 3,
+    "solution": "PEP carboxylase fixes bicarbonate into oxaloacetate before CO₂ is concentrated in bundle sheath cells.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-025",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-4",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which plant hormone commonly promotes stomatal closure during water stress?",
+    "options": [
+      "Abscisic acid",
+      "Gibberellin",
+      "Cytokinin",
+      "Auxin only"
+    ],
+    "answer": 0,
+    "solution": "Abscisic acid signalling changes guard cell ion transport, promoting stomatal closure.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-026",
+    "chapterId": "ap26-botany-microbiology",
+    "conceptId": "ap26-botany-microbiology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Transfer of bacterial DNA through direct cell-to-cell contact is called what?",
+    "options": [
+      "Translation",
+      "Conjugation",
+      "Transformation",
+      "Transduction"
+    ],
+    "answer": 1,
+    "solution": "Conjugation involves cell contact and transfer of genetic material, often plasmid DNA.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-027",
+    "chapterId": "ap26-botany-microbiology",
+    "conceptId": "ap26-botany-microbiology-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "During a bacteriophage lytic cycle, what directly releases newly assembled phages?",
+    "options": [
+      "Formation of root nodules",
+      "Photosynthesis",
+      "Lysis of host cell",
+      "Meiosis of phage"
+    ],
+    "answer": 2,
+    "solution": "Phage-induced lysis disrupts the bacterial cell and releases progeny.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-028",
+    "chapterId": "ap26-botany-microbiology",
+    "conceptId": "ap26-botany-microbiology-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "What is a prophage in a typical lysogenic bacterium?",
+    "options": [
+      "A ribosome inside the phage",
+      "A released virion only",
+      "A bacterial flagellum",
+      "Phage DNA maintained in the host genome"
+    ],
+    "answer": 3,
+    "solution": "In lysogeny, phage DNA can integrate into the host chromosome and replicate with it.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-029",
+    "chapterId": "ap26-botany-inheritance",
+    "conceptId": "ap26-botany-inheritance-topic-1",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "A heterozygous tall pea Tt is crossed with tt. With complete dominance, what fraction of offspring is tall?",
+    "options": [
+      "1/2",
+      "1/4",
+      "3/4",
+      "1"
+    ],
+    "answer": 0,
+    "solution": "The cross produces Tt and tt equally; only Tt is tall.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-030",
+    "chapterId": "ap26-botany-inheritance",
+    "conceptId": "ap26-botany-inheritance-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Red RR crossed with white rr gives pink Rr under incomplete dominance. What fraction of Rr×Rr offspring is pink?",
+    "options": [
+      "1",
+      "1/2",
+      "1/4",
+      "3/4"
+    ],
+    "answer": 1,
+    "solution": "Genotypes segregate 1 RR:2 Rr:1 rr, with heterozygotes pink.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-031",
+    "chapterId": "ap26-botany-inheritance",
+    "conceptId": "ap26-botany-inheritance-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Genes very close together on the same chromosome generally show what?",
+    "options": [
+      "Exactly 100% recombination",
+      "Absence of inheritance",
+      "Low recombination frequency",
+      "Independent assortment in every cross"
+    ],
+    "answer": 2,
+    "solution": "Close loci are less likely to be separated by crossing over.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-032",
+    "chapterId": "ap26-botany-molecular",
+    "conceptId": "ap26-botany-molecular-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "DNA replication produces two molecules each with one parental strand and one new strand. What is this mechanism called?",
+    "options": [
+      "Conservative",
+      "Dispersive only",
+      "Random degradation",
+      "Semiconservative"
+    ],
+    "answer": 3,
+    "solution": "Each daughter DNA double helix retains one strand of the parental molecule.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-033",
+    "chapterId": "ap26-botany-molecular",
+    "conceptId": "ap26-botany-molecular-topic-2",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Which mRNA codon is complementary to the DNA template triplet 3′-TAC-5′?",
+    "options": [
+      "5′-AUG-3′",
+      "5′-UAC-3′",
+      "5′-ATG-3′",
+      "5′-GUA-3′"
+    ],
+    "answer": 0,
+    "solution": "RNA is antiparallel and complementary to the DNA template; A pairs with T, U with A, G with C.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-034",
+    "chapterId": "ap26-botany-molecular",
+    "conceptId": "ap26-botany-molecular-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "In the lac operon, which molecule directly binds the repressor to reduce its operator binding?",
+    "options": [
+      "ATP only",
+      "Allolactose",
+      "Glucose",
+      "DNA polymerase"
+    ],
+    "answer": 1,
+    "solution": "Allolactose is the natural inducer that changes repressor conformation.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-035",
+    "chapterId": "ap26-botany-biotech",
+    "conceptId": "ap26-botany-biotech-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which enzyme joins compatible DNA fragments by forming phosphodiester bonds?",
+    "options": [
+      "RNA polymerase",
+      "Amylase",
+      "DNA ligase",
+      "Restriction endonuclease"
+    ],
+    "answer": 2,
+    "solution": "DNA ligase seals breaks in the sugar-phosphate backbone.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-036",
+    "chapterId": "ap26-botany-biotech",
+    "conceptId": "ap26-botany-biotech-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Bt crops express insecticidal proteins derived from which organism?",
+    "options": [
+      "Rhizobium leguminosarum",
+      "Saccharomyces cerevisiae",
+      "Lactobacillus acidophilus",
+      "Bacillus thuringiensis"
+    ],
+    "answer": 3,
+    "solution": "B. thuringiensis produces Cry proteins used against susceptible insects.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-037",
+    "chapterId": "ap26-botany-biotech",
+    "conceptId": "ap26-botany-biotech-topic-3",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Why is a biosafety assessment needed before environmental release of a genetically modified crop?",
+    "options": [
+      "To evaluate possible effects on health and ecosystems",
+      "To guarantee all plants have identical yields",
+      "To eliminate all mutations in nature",
+      "To replace field trials with advertising"
+    ],
+    "answer": 0,
+    "solution": "Risk assessment examines traits and plausible effects on organisms, gene flow and environment.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-038",
+    "chapterId": "ap26-botany-welfare",
+    "conceptId": "ap26-botany-welfare-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "What property enables a single suitable plant cell to regenerate a whole plant under appropriate culture conditions?",
+    "options": [
+      "Plasmolysis",
+      "Totipotency",
+      "Photoperiodism",
+      "Transpiration"
+    ],
+    "answer": 1,
+    "solution": "Totipotency is the capacity of a cell to regenerate a complete organism under suitable conditions.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-039",
+    "chapterId": "ap26-botany-welfare",
+    "conceptId": "ap26-botany-welfare-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "Which microorganism commonly ferments sugar to ethanol in bread and brewing?",
+    "options": [
+      "Plasmodium",
+      "Rhizopus only",
+      "Saccharomyces cerevisiae",
+      "Nostoc"
+    ],
+    "answer": 2,
+    "solution": "Yeast converts sugars into ethanol and carbon dioxide during alcoholic fermentation.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-bot-040",
+    "chapterId": "ap26-botany-welfare",
+    "conceptId": "ap26-botany-welfare-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "stem": "What is the usual effect of effective secondary biological sewage treatment on BOD?",
+    "options": [
+      "It increases BOD indefinitely",
+      "It leaves BOD unchanged by definition",
+      "It converts all water to oxygen",
+      "It decreases BOD"
+    ],
+    "answer": 3,
+    "solution": "Microbes degrade biodegradable organic matter, reducing oxygen demand.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]
