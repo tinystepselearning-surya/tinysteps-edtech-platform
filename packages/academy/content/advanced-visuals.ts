@@ -23,6 +23,10 @@ export function acidBaseTitration(acidConcentration:number,baseVolume:number){
 export const advancedVisuals=[
  {id:'argand',unitId:'jm26-mathematics-02',lessonId:'lesson-complex-plane-polar'},
  {id:'capacitor-network',unitId:'jm26-physics-11',lessonId:'lesson-capacitor-energy'},
- {id:'titration',unitId:'jm26-chemistry-20',lessonId:'lesson-practical-titration-stoichiometry'}
+ {id:'titration',unitId:'jm26-chemistry-20',lessonId:'lesson-practical-titration-stoichiometry'},
+ {id:'matrix-transform',unitId:'jm26-mathematics-03',lessonId:'lesson-matrix-products'},
+ {id:'circular-orbit',unitId:'jm26-physics-06',lessonId:'lesson-gravity-orbits'},
+ {id:'molecular-orbitals',unitId:'jm26-chemistry-03',lessonId:'lesson-orbital-interactions'},
+ {id:'equilibrium-mixture',unitId:'jm26-chemistry-06',lessonId:'lesson-equilibrium-quotient'}
 ] as const;
 export function advancedModelsFor(unitId?:string,lessonId?:string){return advancedVisuals.filter(m=>lessonId!==undefined?m.lessonId===lessonId:unitId!==undefined&&m.unitId===unitId);}
