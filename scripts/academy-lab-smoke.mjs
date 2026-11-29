@@ -113,6 +113,7 @@ try{
   await circuit.getByRole('img',{name:'Complete circuit, lamp glowing'}).waitFor();
   await circuit.getByRole('checkbox',{name:'Wire connected',exact:true}).uncheck();
   await circuit.getByRole('img',{name:'Open circuit, lamp off'}).waitFor();
+  assert.equal(await circuit.locator('[data-stem-wire]').getAttribute('d'),'M278 110 V150 H130 M90 150 H42 V104');
   await circuit.getByRole('checkbox',{name:'Wire connected',exact:true}).check();
   await circuit.getByRole('img',{name:'Complete circuit, lamp glowing'}).waitFor();
   await page.setViewportSize({width:390,height:844});
@@ -249,6 +250,12 @@ try{
   await qa7.getByText('Inspect lesson and checkpoint MCQ re-solve',{exact:true}).click();
   await qa7.getByText(/248 of 248 lesson and checkpoint MCQs match/).waitFor();
   await qa7.getByText('Inspect lesson and checkpoint MCQ re-solve',{exact:true}).click();
+  await qa7.getByText('Inspect supplementary curriculum reconciliation',{exact:true}).click();
+  await qa7.getByText(/11 of 11 provisional chapter titles corroborated/).waitFor();
+  await qa7.getByText('Inspect supplementary curriculum reconciliation',{exact:true}).click();
+  await qa7.getByText('Inspect lesson-library quality',{exact:true}).click();
+  await qa7.getByText(/150 lessons structurally inspected across Grades 6–7 · 0 findings/).waitFor();
+  await qa7.getByText('Inspect lesson-library quality',{exact:true}).click();
   await qa7.getByText('Inspect Grades 6–7 release readiness',{exact:true}).click();
   await qa7.getByText('Release blocked — review-only candidate. Faculty approval is not recorded.',{exact:true}).waitFor();
   await qa7.getByText('Inspect Grades 6–7 release readiness',{exact:true}).click();
@@ -264,6 +271,11 @@ try{
   const triangle=page.getByRole('region',{name:'Triangle angle constraint lab',exact:true});
   await triangle.getByRole('slider',{name:'First angle',exact:true}).fill('120');
   await triangle.getByText('No nondegenerate triangle for this selection.',{exact:true}).waitFor();
+  await triangle.getByRole('slider',{name:'First angle',exact:true}).fill('1');
+  await triangle.getByRole('slider',{name:'Second angle',exact:true}).fill('178');
+  await triangle.getByRole('img',{name:'Triangle angles 1, 178, 1 degrees',exact:true}).waitFor();
+  const vertices=(await triangle.locator('[data-stem-triangle]').getAttribute('points')).split(' ').map(p=>p.split(',').map(Number));
+  assert.equal(vertices.length,3);for(const [x,y] of vertices)assert.ok(x>=29.99&&x<=290.01&&y>=25.99&&y<=154.01);
   const thermal=page.getByRole('region',{name:'Ideal thermal equilibrium lab',exact:true});
   await thermal.getByRole('slider',{name:'First temperature Celsius',exact:true}).fill('30');
   await thermal.getByRole('img',{name:'Final temperature 35 Celsius',exact:true}).waitFor();
@@ -300,6 +312,9 @@ try{
   await verifyStemCheckpoint('Lines and angles: concept checkpoint');
   const qa6=page.getByRole('region',{name:'STEM curriculum quality review',exact:true});
   assert.match(await qa6.getByRole('status').innerText(),/19 of 22 chapter references.*12 of 12 numerical answers/);
+  await qa6.getByText('Inspect supplementary curriculum reconciliation',{exact:true}).click();
+  await qa6.getByText(/3 of 3 provisional chapter titles corroborated/).waitFor();
+  await qa6.getByText('Inspect supplementary curriculum reconciliation',{exact:true}).click();
   await qa6.getByText('Inspect full question inventory quality',{exact:true}).click();
   await qa6.getByText(/450 authored items · 406 AI re-solved or recalculated/).waitFor();
   await qa6.getByText('Inspect full question inventory quality',{exact:true}).click();
