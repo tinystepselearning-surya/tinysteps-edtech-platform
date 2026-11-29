@@ -1,0 +1,2 @@
+# Phase 22A.6B — Physics editorial increment
+Adds 29 Physics chapter guides to the Mathematics increment, covering 30/30 Physics groups, for 83 total draft pages (12 hubs and 71 chapter guides). Original worked examples are editorial drafts requiring independent review; source and current-cycle caveats, noindex, no public sitemap, and production guards remain unchanged. Remaining chapter guides: 52. No merge or deployment.

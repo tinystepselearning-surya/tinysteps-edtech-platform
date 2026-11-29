@@ -1572,5 +1572,846 @@
     ],
     "editorialStatus": "draft",
     "publicationReady": false
+  },
+  {
+    "id": "tg-physics-01",
+    "heading": "Physical world for TG EAPCET",
+    "title": "TG EAPCET Physical world | Physics Concepts and Example",
+    "description": "Revise physical world for TG EAPCET Physics: Why does physics use idealised models? Study a worked example and key principles.",
+    "answer": "Physics builds quantitative models of nature, tests their predictions against observations and connects apparently different phenomena through common laws.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Four fundamental interactions are gravitational, electromagnetic, strong and weak. Gravity dominates large astronomical systems; electromagnetic interaction explains chemical bonding and everyday contact forces. Strong interaction binds quarks and contributes to nuclear binding; weak interaction participates in beta decay."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Compare a falling charged ball with one at rest near a charged plate. Its weight mg remains gravitational; the plate adds an electric force qE, which can accelerate it in another direction."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A model has a range of applicability; Newtonian mechanics is not a universal replacement for relativistic or quantum descriptions."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does physics use idealised models?",
+        "answer": "They isolate important variables and allow testable predictions, while approximations and limitations remain explicit."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-02",
+    "heading": "Units and measurement for TG EAPCET",
+    "title": "TG EAPCET Units and measurement | Physics Concepts and Example",
+    "description": "Revise units and measurement for TG EAPCET Physics: Can dimensional analysis determine a dimensionless numerical constant? Study a worked example and key principles.",
+    "answer": "Measurement assigns a numerical value and unit with finite uncertainty. Accuracy is agreement with a reference; precision describes repeatability.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "SI base units include metre, kilogram and second. For products and powers, first-order maximum fractional uncertainties add with absolute exponent weights. Dimensional consistency is necessary but does not prove a formula."
+      },
+      {
+        "heading": "Worked example",
+        "text": "If l=2.00±0.02 m and b=1.00±0.01 m, area=2.00 m². Its estimated maximum fractional uncertainty is 1%+1%=2%, giving ±0.04 m²."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not confuse the smallest instrument division with a guarantee of accuracy or retain unjustified significant digits."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can dimensional analysis determine a dimensionless numerical constant?",
+        "answer": "No. It can constrain the dimensions and powers of variables, not an arbitrary dimensionless factor."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-04",
+    "heading": "Plane motion for TG EAPCET",
+    "title": "TG EAPCET Plane motion | Physics Concepts and Example",
+    "description": "Revise plane motion for TG EAPCET Physics: What changes in uniform circular motion? Study a worked example and key principles.",
+    "answer": "Motion in a plane is resolved into independent coordinate components, while acceleration may change direction even at constant speed.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For ideal projectile motion on level ground, T=2u sin θ/g, H=u²sin²θ/(2g), R=u²sin 2θ/g. In uniform circular motion, centripetal acceleration has magnitude v²/r and points inward."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Launch at 20 m/s and 30° with g=10 m/s². Initial vertical speed=10 m/s, flight time=2 s, maximum height=5 m and range=20√3 m."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The acceleration of a projectile at its highest point is still g downward; only its vertical velocity vanishes."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What changes in uniform circular motion?",
+        "answer": "Velocity direction changes continuously; speed and acceleration magnitude remain constant for fixed radius."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-05",
+    "heading": "Laws of motion for TG EAPCET",
+    "title": "TG EAPCET Laws of motion | Physics Concepts and Example",
+    "description": "Revise laws of motion for TG EAPCET Physics: Does static friction always equal μₛN? Study a worked example and key principles.",
+    "answer": "Newton’s laws connect net force to momentum change and describe interactions between bodies through force pairs.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For constant mass ΣF=ma; impulse J=Δp. Static friction adjusts up to μₛN, whereas kinetic friction is approximately μₖN. Banking without friction gives tan θ=v²/(rg)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A 5 kg block on a horizontal surface receives a 20 N horizontal pull and kinetic friction of 5 N. Net force=15 N, so acceleration=3 m/s²."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Action and reaction act on different bodies; they do not cancel in the free-body diagram of one body."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does static friction always equal μₛN?",
+        "answer": "No. It takes the value needed to prevent relative sliding until that maximum is reached."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-06",
+    "heading": "Work energy and power for TG EAPCET",
+    "title": "TG EAPCET Work energy and power | Physics Concepts and Example",
+    "description": "Revise work energy and power for TG EAPCET Physics: What is the work of a perpendicular constant-magnitude centripetal force? Study a worked example and key principles.",
+    "answer": "Work transfers energy through force acting over displacement; the work-energy theorem links net work to change in kinetic energy.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "W=F·s for constant force; K=mv²/2; spring potential energy=kx²/2. Mechanical energy is conserved when only conservative forces do work. Instantaneous power P=F·v."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A 2 kg object speeds up from 3 to 5 m/s. Net work=(2/2)(25−9)=16 J, irrespective of the particular force history."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Momentum conservation in an isolated collision does not imply kinetic energy conservation; the latter holds only for elastic collisions."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the work of a perpendicular constant-magnitude centripetal force?",
+        "answer": "Zero, because at each instant the force is perpendicular to velocity."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-07",
+    "heading": "Particle systems and rotation for TG EAPCET",
+    "title": "TG EAPCET Particle systems and rotation | Physics Concepts and Example",
+    "description": "Revise particle systems and rotation for TG EAPCET Physics: What are the two equilibrium conditions for a rigid body? Study a worked example and key principles.",
+    "answer": "Extended bodies have translational and rotational motion governed by mass distribution, torque and angular momentum.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Torque τ=r×F; for a fixed principal axis τ=Iα. I=Σmr², rotational energy=Iω²/2, and parallel-axis theorem I=Icm+Md². Pure rolling obeys vcm=ωR."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A solid disk of mass 2 kg and radius 0.5 m has I=MR²/2=0.25 kg m² about its axis. Torque 1 N m gives angular acceleration 4 rad/s²."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Moment of inertia depends on the axis, not only on total mass."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What are the two equilibrium conditions for a rigid body?",
+        "answer": "The net external force and net external torque must both be zero."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-08",
+    "heading": "Oscillations for TG EAPCET",
+    "title": "TG EAPCET Oscillations | Physics Concepts and Example",
+    "description": "Revise oscillations for TG EAPCET Physics: Where are speed and acceleration maximum in SHM? Study a worked example and key principles.",
+    "answer": "Simple harmonic motion occurs when acceleration is proportional to displacement from equilibrium and opposite in direction.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "a=−ω²x; x=A cos(ωt+φ); T=2π/ω. A mass-spring oscillator has ω=√(k/m); a small-angle simple pendulum has T=2π√(L/g)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For a 0.5 kg mass on a spring of 200 N/m, ω=20 rad/s and T=π/10 s. At amplitude 0.1 m, maximum speed=ωA=2 m/s."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The small-angle pendulum formula is not exact for arbitrary amplitudes."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Where are speed and acceleration maximum in SHM?",
+        "answer": "Speed magnitude is greatest at equilibrium; acceleration magnitude is greatest at the turning points."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-09",
+    "heading": "Gravitation for TG EAPCET",
+    "title": "TG EAPCET Gravitation | Physics Concepts and Example",
+    "description": "Revise gravitation for TG EAPCET Physics: Why do astronauts in orbit feel weightless despite gravity? Study a worked example and key principles.",
+    "answer": "Gravitation describes attraction between masses, orbital motion and the variation of gravitational field with distance.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For spherical mass M outside its surface, g=GM/r², potential V=−GM/r and escape speed=√(2GM/r). A circular orbit has speed √(GM/r)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "At altitude equal to Earth’s radius R, distance from the centre is 2R. Gravitational acceleration is therefore g_surface/4, ignoring rotation."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Use distance from the centre of the spherical body, not altitude alone, in the inverse-square law."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why do astronauts in orbit feel weightless despite gravity?",
+        "answer": "The astronaut and spacecraft are both in free fall, so the supporting normal force is nearly zero."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-10",
+    "heading": "Solid mechanics for TG EAPCET",
+    "title": "TG EAPCET Solid mechanics | Physics Concepts and Example",
+    "description": "Revise solid mechanics for TG EAPCET Physics: What does a larger Young’s modulus mean? Study a worked example and key principles.",
+    "answer": "Elasticity describes reversible deformation under applied forces within a material’s elastic range.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Stress=force/area, longitudinal strain=ΔL/L, and Young’s modulus Y=stress/strain in the linear range. Bulk modulus describes volume change; shear modulus describes angular deformation."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A wire 2 m long with area 1 mm² extends 1 mm under 100 N. Stress=10⁸ Pa, strain=5×10⁻⁴, so Y=2×10¹¹ Pa."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Stress has pressure units; strain is dimensionless. Hooke’s proportionality applies only in the linear elastic range."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does a larger Young’s modulus mean?",
+        "answer": "For the same longitudinal stress, the material experiences a smaller longitudinal strain."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-11",
+    "heading": "Fluid mechanics for TG EAPCET",
+    "title": "TG EAPCET Fluid mechanics | Physics Concepts and Example",
+    "description": "Revise fluid mechanics for TG EAPCET Physics: Why do small liquid drops tend to be spherical? Study a worked example and key principles.",
+    "answer": "Fluid mechanics studies pressure in resting fluids and conservation laws in flowing fluids, including viscosity and surface effects.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "At depth h, gauge pressure=ρgh. For steady incompressible flow Av is constant; ideal streamline flow satisfies P+ρv²/2+ρgh=constant. Capillary rise h=2γ cos θ/(ρgr)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Water flows steadily through a pipe with cross-sectional area reduced from 4 cm² to 2 cm². If upstream speed is 1 m/s, downstream speed is 2 m/s by continuity."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Bernoulli’s simple relation assumes steady, incompressible, nonviscous flow along a streamline; do not apply it blindly to turbulent losses."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why do small liquid drops tend to be spherical?",
+        "answer": "Surface tension favours minimum surface area for a given volume."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-12",
+    "heading": "Thermal properties for TG EAPCET",
+    "title": "TG EAPCET Thermal properties | Physics Concepts and Example",
+    "description": "Revise thermal properties for TG EAPCET Physics: Which heat-transfer mode needs no material medium? Study a worked example and key principles.",
+    "answer": "Thermal properties describe how matter changes temperature, dimensions and phase, and how thermal energy moves.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Q=mcΔT when there is no phase change; Q=mL during a phase change. Linear expansion ΔL=αLΔT for small changes. Steady conduction through a slab has rate kAΔT/L."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Heating 0.5 kg of water by 10 K requires 0.5×4200×10=21,000 J, neglecting losses and using c≈4200 J/(kg K)."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Heat and temperature are distinct quantities; temperature does not necessarily rise during a phase change."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which heat-transfer mode needs no material medium?",
+        "answer": "Thermal radiation transfers energy by electromagnetic waves, including through vacuum."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-13",
+    "heading": "Thermodynamics for TG EAPCET",
+    "title": "TG EAPCET Thermodynamics | Physics Concepts and Example",
+    "description": "Revise thermodynamics for TG EAPCET Physics: Can a cyclic heat engine convert all absorbed heat into work? Study a worked example and key principles.",
+    "answer": "Thermodynamics tracks energy exchange through heat and work and constrains the direction and efficiency of thermal processes.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Using work done by the system W, ΔU=Q−W. For an ideal gas, isothermal ΔU=0; reversible adiabatic PVᵞ is constant. Carnot efficiency is 1−Tc/Th using absolute temperatures."
+      },
+      {
+        "heading": "Worked example",
+        "text": "An ideal gas absorbs 500 J of heat and expands doing 200 J of work. Its internal energy increases by 300 J under the stated convention."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not substitute Celsius temperatures into a Carnot efficiency ratio; use kelvin."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can a cyclic heat engine convert all absorbed heat into work?",
+        "answer": "Not when operating between reservoirs at positive temperatures; the second law requires heat rejection."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-14",
+    "heading": "Kinetic theory for TG EAPCET",
+    "title": "TG EAPCET Kinetic theory | Physics Concepts and Example",
+    "description": "Revise kinetic theory for TG EAPCET Physics: What is mean free path? Study a worked example and key principles.",
+    "answer": "Kinetic theory explains macroscopic pressure and temperature using molecular motion in an idealised gas.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "PV=nRT; mean translational kinetic energy per molecule is 3kBT/2. For f active quadratic degrees of freedom, molar Cv=fR/2 and Cp=Cv+R for an ideal gas."
+      },
+      {
+        "heading": "Worked example",
+        "text": "If a gas temperature increases from 300 K to 600 K, mean translational kinetic energy doubles and rms molecular speed increases by √2."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Molecular rms speed is proportional to √T, not T; temperature must be absolute."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is mean free path?",
+        "answer": "It is the average distance a molecule travels between successive collisions."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-15",
+    "heading": "Waves for TG EAPCET",
+    "title": "TG EAPCET Waves | Physics Concepts and Example",
+    "description": "Revise waves for TG EAPCET Physics: Where are nodes in a standing wave? Study a worked example and key principles.",
+    "answer": "A mechanical wave transfers disturbances and energy through a medium; superposition produces interference, beats and standing waves.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "v=fλ. For a string fixed at both ends, fn=nv/(2L). Beat frequency is |f₁−f₂|; Doppler shift depends on relative motion along the propagation direction."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A string of length 0.75 m has wave speed 150 m/s. Its fundamental frequency is 100 Hz and second harmonic is 200 Hz."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Wave speed describes propagation, not the oscillatory speed of a medium particle."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Where are nodes in a standing wave?",
+        "answer": "At positions where the displacement amplitude is zero because opposing waves cancel."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-16",
+    "heading": "Ray optics for TG EAPCET",
+    "title": "TG EAPCET Ray optics | Physics Concepts and Example",
+    "description": "Revise ray optics for TG EAPCET Physics: When does total internal reflection occur at a glass-air boundary? Study a worked example and key principles.",
+    "answer": "Ray optics models light by straight rays in uniform media, using reflection, refraction and image formation at boundaries.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Snell’s law n₁sin i=n₂sin r. Total internal reflection requires travel from higher to lower refractive index and incidence beyond critical angle. With Cartesian lens sign convention, 1/f=1/v−1/u."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A converging thin lens has f=10 cm and an object at u=−15 cm. Then 1/v=1/10−1/15=1/30, giving v=30 cm and magnification v/u=−2."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Keep the chosen sign convention consistent for object distance, image distance and focal length."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When does total internal reflection occur at a glass-air boundary?",
+        "answer": "When light travels in glass toward air and its incidence angle exceeds arcsin(n_air/n_glass)."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-17",
+    "heading": "Wave optics for TG EAPCET",
+    "title": "TG EAPCET Wave optics | Physics Concepts and Example",
+    "description": "Revise wave optics for TG EAPCET Physics: Why does diffraction become more conspicuous for a narrow aperture? Study a worked example and key principles.",
+    "answer": "Wave optics explains interference, diffraction and polarisation through light’s wave properties and superposition.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For Young’s double slit in the small-angle approximation, fringe spacing β=λD/d. Single-slit first minima satisfy a sin θ=±λ. Polarisation demonstrates transverse oscillation."
+      },
+      {
+        "heading": "Worked example",
+        "text": "With λ=600 nm, screen distance 2 m and slit separation 0.5 mm, β=(600×10⁻⁹×2)/(5×10⁻⁴)=2.4 mm."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Stable interference requires adequate coherence; simply adding two independent lamp beams does not usually give stable fringes."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does diffraction become more conspicuous for a narrow aperture?",
+        "answer": "The angular spread grows as the aperture width becomes comparable to the wavelength."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-18",
+    "heading": "Electric charges and fields for TG EAPCET",
+    "title": "TG EAPCET Electric charges and fields | Physics Concepts and Example",
+    "description": "Revise electric charges and fields for TG EAPCET Physics: Why is Gauss’s law especially useful for a uniform spherical shell? Study a worked example and key principles.",
+    "answer": "Electric charges produce electric fields and experience forces from other charges; field superposition and Gauss’s law simplify symmetric distributions.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Coulomb force magnitude k|q₁q₂|/r²; point-charge field magnitude k|q|/r². Electric flux through a closed surface is Qenclosed/ε₀ by Gauss’s law."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A +2 μC charge in vacuum produces a field at 0.3 m of approximately 9×10⁹×2×10⁻⁶/0.09=2×10⁵ N/C, directed radially outward."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Zero net flux does not imply zero electric field at every point on the surface."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is Gauss’s law especially useful for a uniform spherical shell?",
+        "answer": "Spherical symmetry makes the field magnitude constant on a concentric spherical Gaussian surface."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-19",
+    "heading": "Electrostatic potential and capacitance for TG EAPCET",
+    "title": "TG EAPCET Electrostatic potential and capacitance | Physics Concepts and Example",
+    "description": "Revise electrostatic potential and capacitance for TG EAPCET Physics: What happens when a dielectric is inserted into an isolated ideal charged capacitor? Study a worked example and key principles.",
+    "answer": "Electric potential describes energy per unit charge; capacitance measures charge stored per potential difference.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For a point charge V=kq/r; E=−dV/dx in one dimension. C=Q/V; parallel-plate C=εA/d for ideal plates. Stored energy is CV²/2."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A 4 μF capacitor charged to 10 V stores Q=40 μC and U=4×10⁻⁶×100/2=2×10⁻⁴ J."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Electric potential is scalar; electric field is vector. Series capacitance is smaller than either of two positive component capacitances."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What happens when a dielectric is inserted into an isolated ideal charged capacitor?",
+        "answer": "Capacitance increases and, at fixed charge, voltage and stored energy decrease."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-20",
+    "heading": "Current electricity for TG EAPCET",
+    "title": "TG EAPCET Current electricity | Physics Concepts and Example",
+    "description": "Revise current electricity for TG EAPCET Physics: How does internal resistance affect a discharging cell’s terminal voltage? Study a worked example and key principles.",
+    "answer": "Current electricity connects charge flow, electrical potential differences and circuit conservation rules.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "I=dQ/dt; for an Ohmic resistor V=IR and R=ρL/A. Power P=VI=I²R. Kirchhoff junction rule conserves charge and loop rule tracks potential changes."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A 6 Ω and a 3 Ω resistor in parallel give equivalent resistance 2 Ω. Across a 12 V ideal supply, branch currents are 2 A and 4 A, total 6 A."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Resistances in series add directly; parallel branches share voltage, not necessarily current."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How does internal resistance affect a discharging cell’s terminal voltage?",
+        "answer": "For emf ε and internal resistance r, terminal voltage is ε−Ir."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-21",
+    "heading": "Moving charges and magnetism for TG EAPCET",
+    "title": "TG EAPCET Moving charges and magnetism | Physics Concepts and Example",
+    "description": "Revise moving charges and magnetism for TG EAPCET Physics: How can a galvanometer be converted to an ammeter? Study a worked example and key principles.",
+    "answer": "Moving charge and electric current produce and experience magnetic fields; the magnetic part of Lorentz force changes motion direction.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "F=q(v×B); perpendicular uniform-field motion has r=mv/(|q|B) in the nonrelativistic limit. For a long straight wire, B=μ₀I/(2πr)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A singly charged ion with mass 2×10⁻²⁶ kg moves perpendicular to a 0.5 T field at 4×10⁵ m/s. Using |q|=1.6×10⁻¹⁹ C, r=0.1 m."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A magnetic field alone does no work on a moving point charge because magnetic force is perpendicular to velocity."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How can a galvanometer be converted to an ammeter?",
+        "answer": "Connect an appropriate low-resistance shunt in parallel so most current bypasses the coil."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-22",
+    "heading": "Magnetism and matter for TG EAPCET",
+    "title": "TG EAPCET Magnetism and matter | Physics Concepts and Example",
+    "description": "Revise magnetism and matter for TG EAPCET Physics: Why is soft iron useful for electromagnet cores? Study a worked example and key principles.",
+    "answer": "Magnetism in matter describes dipole response, magnetic domains and the interaction of materials with external magnetic fields.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Torque on a dipole is m×B. Diamagnetic materials have small negative susceptibility, paramagnetic materials small positive susceptibility, and ferromagnets exhibit strong domain-dependent response."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A magnetic dipole with moment 0.2 A m² at 90° to a 0.5 T field experiences torque 0.1 N m; aligned with the field, torque is zero."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A bar magnet has two poles; cutting it ordinarily produces smaller dipole magnets rather than isolated poles."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is soft iron useful for electromagnet cores?",
+        "answer": "It is readily magnetised and demagnetised, with comparatively low coercivity."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-23",
+    "heading": "Electromagnetic induction for TG EAPCET",
+    "title": "TG EAPCET Electromagnetic induction | Physics Concepts and Example",
+    "description": "Revise electromagnetic induction for TG EAPCET Physics: What does Lenz’s law determine? Study a worked example and key principles.",
+    "answer": "Electromagnetic induction occurs when magnetic flux linkage through a circuit changes, generating an electromotive force.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Flux Φ=BA cos θ for uniform field and planar loop. Faraday’s law ε=−N dΦ/dt includes Lenz’s sign. For perpendicular motion of an ideal rod, motional emf magnitude is Blv."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A 100-turn coil has flux per turn changing uniformly from 0.02 Wb to 0.005 Wb in 0.5 s. Average induced emf magnitude is 100×0.015/0.5=3 V."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Flux change, not magnetic field strength alone, determines induced emf."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does Lenz’s law determine?",
+        "answer": "The induced current’s direction is such that its magnetic effect opposes the change in flux that produced it."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-24",
+    "heading": "Alternating current for TG EAPCET",
+    "title": "TG EAPCET Alternating current | Physics Concepts and Example",
+    "description": "Revise alternating current for TG EAPCET Physics: What is the power factor of a series RLC circuit at resonance? Study a worked example and key principles.",
+    "answer": "Alternating current changes periodically; resistance, inductance and capacitance determine amplitude, phase and power.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For sinusoidal AC, Vrms=Vpeak/√2, XL=ωL, XC=1/(ωC), and series RLC impedance Z=√[R²+(XL−XC)²]. Resonance occurs at ω₀=1/√(LC)."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A series RLC circuit has R=6 Ω, XL=8 Ω and XC=0 Ω as an ideal limiting calculation. Impedance=10 Ω; at 20 V rms current=2 A."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not add AC reactances and resistance as ordinary unsigned scalars; phase determines the impedance relation."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the power factor of a series RLC circuit at resonance?",
+        "answer": "For R>0 in the ideal model, it is 1 because net reactance is zero."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-25",
+    "heading": "Electromagnetic waves for TG EAPCET",
+    "title": "TG EAPCET Electromagnetic waves | Physics Concepts and Example",
+    "description": "Revise electromagnetic waves for TG EAPCET Physics: How do radio waves and X-rays differ in vacuum? Study a worked example and key principles.",
+    "answer": "Electromagnetic waves consist of coupled changing electric and magnetic fields and travel through vacuum at the speed of light.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "In vacuum c=1/√(μ₀ε₀)=fλ, and field magnitudes satisfy E₀=cB₀. Displacement current accounts for changing electric flux in Maxwell’s equations."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A 100 MHz radio signal in vacuum has wavelength approximately 3×10⁸/10⁸=3 m."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Electromagnetic waves do not require a material medium; their fields are transverse in a plane wave in vacuum."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do radio waves and X-rays differ in vacuum?",
+        "answer": "They share speed c but differ in frequency, wavelength and photon energy."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-26",
+    "heading": "Dual nature for TG EAPCET",
+    "title": "TG EAPCET Dual nature | Physics Concepts and Example",
+    "description": "Revise dual nature for TG EAPCET Physics: What determines threshold frequency? Study a worked example and key principles.",
+    "answer": "The dual nature of radiation and matter appears through photon energy in light interactions and wave behaviour in matter diffraction.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "E=hf; maximum photoelectron kinetic energy Kmax=hf−φ, and eVs=Kmax for stopping potential magnitude. A nonrelativistic particle has de Broglie wavelength h/p."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Photons of energy 5 eV strike a metal of work function 2 eV. Maximum photoelectron kinetic energy is 3 eV and stopping potential magnitude is 3 V."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Increasing intensity at fixed above-threshold frequency usually increases photoelectron rate, not maximum kinetic energy."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What determines threshold frequency?",
+        "answer": "The work function divided by Planck’s constant: f₀=φ/h."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-27",
+    "heading": "Atoms for TG EAPCET",
+    "title": "TG EAPCET Atoms | Physics Concepts and Example",
+    "description": "Revise atoms for TG EAPCET Physics: Why are atomic emission spectra discrete? Study a worked example and key principles.",
+    "answer": "Atomic models connect scattering observations with discrete energy levels and spectral lines.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "For hydrogen in the Bohr approximation, En=−13.6/n² eV. Emission from higher to lower n releases photon energy Ei−Ef."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For hydrogen n=3 to n=2, energy released is 13.6(1/4−1/9)≈1.89 eV, a Balmer-series line."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The Bohr model describes hydrogen-like atoms approximately; it is not a general exact model of multi-electron atoms."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why are atomic emission spectra discrete?",
+        "answer": "Transitions occur between quantised energy levels, yielding specific photon energies."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-28",
+    "heading": "Nuclei for TG EAPCET",
+    "title": "TG EAPCET Nuclei | Physics Concepts and Example",
+    "description": "Revise nuclei for TG EAPCET Physics: Why can both fission and fusion release energy? Study a worked example and key principles.",
+    "answer": "Nuclear physics studies the nucleus, nuclear binding, radioactive decay and energy from nuclear transformations.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "Binding energy is Δmc²; with masses in atomic mass units, 1 u c²≈931.5 MeV. Decay N=N₀e^(−λt), half-life ln 2/λ."
+      },
+      {
+        "heading": "Worked example",
+        "text": "If an isotope has half-life 4 hours, after 12 hours it has passed three half-lives, so the expected undecayed fraction is 1/8."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Half-life is a statistical property of a population, not a fixed lifetime for each nucleus."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why can both fission and fusion release energy?",
+        "answer": "Their products can have greater binding energy per nucleon, reducing total rest mass and releasing energy."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-29",
+    "heading": "Semiconductor electronics for TG EAPCET",
+    "title": "TG EAPCET Semiconductor electronics | Physics Concepts and Example",
+    "description": "Revise semiconductor electronics for TG EAPCET Physics: How does a Zener diode regulate voltage? Study a worked example and key principles.",
+    "answer": "Semiconductors have energy bands that permit controllable conduction; doping and junctions underpin diodes, transistors and logic devices.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "n-type majority carriers are electrons; p-type majority carriers are holes. Forward bias reduces the junction barrier. Rectification uses asymmetric diode conduction; a transistor can operate as switch or amplifier."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For ideal logic inputs A=1 and B=0, AND gives 0, OR gives 1 and NAND gives 1. NAND is the negation of AND."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "n-type material is ordinarily electrically neutral overall; it does not mean the entire material carries net negative charge."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How does a Zener diode regulate voltage?",
+        "answer": "In its designed reverse-breakdown region it holds approximately constant voltage over a permitted current range, with current limiting."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-physics-30",
+    "heading": "Communication systems for TG EAPCET",
+    "title": "TG EAPCET Communication systems | Physics Concepts and Example",
+    "description": "Revise communication systems for TG EAPCET Physics: Why use a high-frequency carrier for radio transmission? Study a worked example and key principles.",
+    "answer": "Communication systems transfer information by converting messages to signals, transmitting them through a channel and recovering them at a receiver.",
+    "sections": [
+      {
+        "heading": "Key concepts and formulas",
+        "text": "A carrier may be amplitude-modulated by a message. For conventional single-tone AM, sideband frequencies are fc±fm and occupied bandwidth is 2fm. Antenna scale is related to carrier wavelength."
+      },
+      {
+        "heading": "Worked example",
+        "text": "An AM carrier of 1 MHz is modulated by a 5 kHz tone. The two sidebands occur at 995 kHz and 1005 kHz; their separation is 10 kHz."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A carrier frequency is not the same as the information bandwidth; identify which quantity a question requests."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why use a high-frequency carrier for radio transmission?",
+        "answer": "It permits practical antenna sizes and supports channel separation and suitable propagation characteristics."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
   }
 ]
