@@ -29,15 +29,15 @@ test('selected ambiguity and distractor fixes remain in actual learner content',
  assert.match(q('stem-scenario-g6-science-6-2').prompt,/equal volume/);
  assert.match(q('stem-completion-mcq-g7-science-8-2').prompt,/no additional pause/);
 });
-test('independent bank AI review closes without promoting remaining academic or release gates',()=>{
+test('complete AI item review does not promote faculty or release gates',()=>{
  const six=academicQualityStatus(6),seven=academicQualityStatus(7);
- assert.equal(six.independentlyChecked+seven.independentlyChecked,422);
+ assert.equal(six.independentlyChecked+seven.independentlyChecked,888);
  assert.equal(six.writtenReviewed+seven.writtenReviewed,98);
- assert.equal(six.remainingObjective+seven.remainingObjective,466);
+ assert.equal(six.remainingObjective+seven.remainingObjective,0);
  assert.equal(six.writtenPending+seven.writtenPending,0);
  const result=stemReleaseReadiness();
  assert.equal(result.eligible,false);assert.equal(result.publicRoute,false);
  assert.equal(result.gates.find(x=>x.id==='written').status,'passed');
- assert.equal(result.gates.find(x=>x.id==='objective').status,'blocked');
+ assert.equal(result.gates.find(x=>x.id==='objective').status,'passed');
  assert.equal(result.gates.find(x=>x.id==='faculty').status,'pending');
 });
