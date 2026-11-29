@@ -1,0 +1,1795 @@
+[
+  {
+    "id": "tg-bot-057",
+    "chapterId": "tg-botany-01",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-01-c1"
+    ],
+    "stem": "Which two organisms must share the same genus?",
+    "choices": [
+      "Mangifera indica and Azadirachta indica",
+      "Solanum tuberosum and Ipomoea batatas",
+      "Mangifera indica and Mangifera sylvatica",
+      "Zea mays and Oryza sativa"
+    ],
+    "correctIndex": 2,
+    "solution": "First word identifies genus, second specific epithet.",
+    "optionRationales": [
+      "Shared epithet not genus",
+      "Different genera",
+      "First word identifies genus, second specific epithet.",
+      "Different genera"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-058",
+    "chapterId": "tg-botany-01",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-01-c2"
+    ],
+    "stem": "In Whittaker classification which feature distinguishes fungi from plants most directly?",
+    "choices": [
+      "Multicellularity alone",
+      "Absorptive heterotrophy",
+      "Presence of nuclei",
+      "Presence of cell walls alone"
+    ],
+    "correctIndex": 1,
+    "solution": "Fungi absorb organic nutrients, unlike typical photoautotrophic plants.",
+    "optionRationales": [
+      "Both may be multicellular",
+      "Fungi absorb organic nutrients, unlike typical photoautotrophic plants.",
+      "Both eukaryotic",
+      "Both have walls"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-059",
+    "chapterId": "tg-botany-01",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-01-c3"
+    ],
+    "stem": "Which group has naked ovules rather than ovules enclosed in an ovary?",
+    "choices": [
+      "Gymnosperms",
+      "Angiosperms",
+      "Bryophytes",
+      "Ferns"
+    ],
+    "correctIndex": 0,
+    "solution": "Gymnosperm ovules are not enclosed in an ovary.",
+    "optionRationales": [
+      "Gymnosperm ovules are not enclosed in an ovary.",
+      "Enclosed ovules",
+      "No ovules",
+      "No ovules"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-060",
+    "chapterId": "tg-botany-01",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-01-c3"
+    ],
+    "stem": "A vascular plant reproduces by spores and has independent dominant sporophyte. Best match?",
+    "choices": [
+      "Moss",
+      "Flowering plant",
+      "Yeast",
+      "Fern"
+    ],
+    "correctIndex": 3,
+    "solution": "Ferns possess vascular tissue and spore-based reproduction.",
+    "optionRationales": [
+      "Gametophyte dominant",
+      "Seed plant",
+      "Fungus",
+      "Ferns possess vascular tissue and spore-based reproduction."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-061",
+    "chapterId": "tg-botany-01",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-01-c4"
+    ],
+    "stem": "Why is a prion unlike a conventional virus?",
+    "choices": [
+      "Contains both DNA and RNA always",
+      "Lacks a nucleic acid genome",
+      "Has a bacterial cell wall",
+      "Has photosynthetic organelles"
+    ],
+    "correctIndex": 1,
+    "solution": "Prion infectivity arises from abnormal protein conformation.",
+    "optionRationales": [
+      "No nucleic acid genome",
+      "Prion infectivity arises from abnormal protein conformation.",
+      "Not a cell",
+      "No organelles"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-062",
+    "chapterId": "tg-botany-02",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-02-c1"
+    ],
+    "stem": "Sweet potato stores food mainly in which modified organ?",
+    "choices": [
+      "Root",
+      "Stem tuber",
+      "Leaf",
+      "Flower stalk"
+    ],
+    "correctIndex": 0,
+    "solution": "Sweet potato is a tuberous storage root.",
+    "optionRationales": [
+      "Sweet potato is a tuberous storage root.",
+      "Potato is stem tuber",
+      "Not leaf",
+      "Not reproductive stalk"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-063",
+    "chapterId": "tg-botany-02",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-02-c1"
+    ],
+    "stem": "Which observation identifies potato tuber as modified stem?",
+    "choices": [
+      "It absorbs water only",
+      "It has no nodes",
+      "It lacks storage tissue",
+      "Eyes are axillary buds"
+    ],
+    "correctIndex": 3,
+    "solution": "Buds and nodes are stem characteristics.",
+    "optionRationales": [
+      "Not identifying feature",
+      "Actually has nodes",
+      "Stores food",
+      "Buds and nodes are stem characteristics."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-064",
+    "chapterId": "tg-botany-02",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-02-c2"
+    ],
+    "stem": "In cymose inflorescence, main axis ends in a flower. Which flower generally opens first?",
+    "choices": [
+      "Youngest basal flower always",
+      "All simultaneously",
+      "Terminal flower",
+      "No flower opens"
+    ],
+    "correctIndex": 2,
+    "solution": "Terminal flower is formed first and restricts further axial growth.",
+    "optionRationales": [
+      "Wrong developmental order",
+      "Not necessarily simultaneous",
+      "Terminal flower is formed first and restricts further axial growth.",
+      "Flowering occurs"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-065",
+    "chapterId": "tg-botany-02",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-02-c3"
+    ],
+    "stem": "An ovary with ovules attached to a central axis and septa dividing locules shows which placentation?",
+    "choices": [
+      "Axile",
+      "Marginal",
+      "Free-central",
+      "Basal"
+    ],
+    "correctIndex": 0,
+    "solution": "Axile placentation places ovules centrally within septate ovary.",
+    "optionRationales": [
+      "Axile placentation places ovules centrally within septate ovary.",
+      "One margin",
+      "Central without septa",
+      "At base"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-066",
+    "chapterId": "tg-plant-reproduction",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-plant-reproduction-c1"
+    ],
+    "stem": "Why does propagation by stem cutting preserve a desirable genotype better than ordinary seed propagation?",
+    "choices": [
+      "Requires random fertilisation",
+      "Always creates tetraploids",
+      "Changes every allele",
+      "Usually involves mitosis without meiotic recombination"
+    ],
+    "correctIndex": 3,
+    "solution": "Vegetative offspring are generally clonal barring mutation.",
+    "optionRationales": [
+      "Sexual propagation",
+      "Ploidy not necessarily changed",
+      "Alleles largely preserved",
+      "Vegetative offspring are generally clonal barring mutation."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-067",
+    "chapterId": "tg-plant-reproduction",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-plant-reproduction-c2"
+    ],
+    "stem": "In a typical diploid angiosperm, megaspore mother cell has 24 chromosomes. Number in functional megaspore and egg?",
+    "choices": [
+      "24 and 12",
+      "12 and 24",
+      "12 and 12",
+      "24 and 24"
+    ],
+    "correctIndex": 2,
+    "solution": "Meiosis halves chromosome number; gametophyte develops by mitosis.",
+    "optionRationales": [
+      "Megaspore haploid",
+      "Egg haploid",
+      "Meiosis halves chromosome number; gametophyte develops by mitosis.",
+      "Both haploid"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-068",
+    "chapterId": "tg-plant-reproduction",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-plant-reproduction-c3"
+    ],
+    "stem": "Pollen from an anther reaches stigma of another flower on same plant. Term?",
+    "choices": [
+      "Autogamy",
+      "Geitonogamy",
+      "Xenogamy",
+      "Apomixis"
+    ],
+    "correctIndex": 1,
+    "solution": "Geitonogamy occurs between flowers of same individual.",
+    "optionRationales": [
+      "Same flower",
+      "Geitonogamy occurs between flowers of same individual.",
+      "Different individuals",
+      "Seed without fertilisation"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-069",
+    "chapterId": "tg-plant-reproduction",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-plant-reproduction-c4"
+    ],
+    "stem": "Diploid angiosperm has 2n=18. Typical embryo and primary endosperm nuclear chromosome counts after double fertilisation?",
+    "choices": [
+      "9 and 18",
+      "18 and 18",
+      "27 and 18",
+      "18 and 27"
+    ],
+    "correctIndex": 3,
+    "solution": "Egg+n sperm yields 2n=18, two polar nuclei+n sperm yields 3n=27.",
+    "optionRationales": [
+      "Embryo diploid",
+      "Endosperm triploid",
+      "Reversed",
+      "Egg+n sperm yields 2n=18, two polar nuclei+n sperm yields 3n=27."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-070",
+    "chapterId": "tg-plant-reproduction",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-plant-reproduction-c5"
+    ],
+    "stem": "Following fertilisation, ovule integuments usually develop into what?",
+    "choices": [
+      "Pericarp",
+      "Cotyledons",
+      "Seed coat",
+      "Pollen tube"
+    ],
+    "correctIndex": 2,
+    "solution": "Integuments form protective seed coverings.",
+    "optionRationales": [
+      "Ovary wall",
+      "Embryo tissue",
+      "Integuments form protective seed coverings.",
+      "Male gametophyte structure"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-071",
+    "chapterId": "tg-botany-04",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-04-c1"
+    ],
+    "stem": "A classification based on common ancestry rather than a few convenient characters is called?",
+    "choices": [
+      "Artificial",
+      "Phylogenetic",
+      "Alphabetical",
+      "Habit-only"
+    ],
+    "correctIndex": 1,
+    "solution": "Phylogenetic classification seeks evolutionary relationships.",
+    "optionRationales": [
+      "Few selected traits",
+      "Phylogenetic classification seeks evolutionary relationships.",
+      "Not biological ancestry",
+      "Too narrow"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-072",
+    "chapterId": "tg-botany-04",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-04-c2"
+    ],
+    "stem": "Pea flower has nine stamens fused and one free. Term for this arrangement?",
+    "choices": [
+      "Diadelphous",
+      "Monadelphous",
+      "Polyandrous",
+      "Epipetalous only"
+    ],
+    "correctIndex": 0,
+    "solution": "Stamen filaments arranged in two bundles, 9+1.",
+    "optionRationales": [
+      "Stamen filaments arranged in two bundles, 9+1.",
+      "One bundle",
+      "Free stamens",
+      "Attachment to petals"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-073",
+    "chapterId": "tg-botany-04",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-04-c2"
+    ],
+    "stem": "A typical Solanaceae flower has epipetalous stamens. Meaning?",
+    "choices": [
+      "Stamens fused with sepals only",
+      "Stamens absent",
+      "Stamens attached to petals",
+      "Petals attached to ovules"
+    ],
+    "correctIndex": 2,
+    "solution": "Epipetalous means stamens borne on corolla.",
+    "optionRationales": [
+      "Wrong floral whorl",
+      "Stamens present",
+      "Epipetalous means stamens borne on corolla.",
+      "Ovules unrelated"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-074",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c1"
+    ],
+    "stem": "Which structure is directly responsible for translation of mRNA?",
+    "choices": [
+      "Golgi apparatus",
+      "Ribosome",
+      "Lysosome",
+      "Nucleolus only"
+    ],
+    "correctIndex": 1,
+    "solution": "Ribosome catalyses polypeptide synthesis.",
+    "optionRationales": [
+      "Modifies packages",
+      "Ribosome catalyses polypeptide synthesis.",
+      "Degrades material",
+      "Makes ribosomal components"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-075",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c1"
+    ],
+    "stem": "A plant cell secretes polysaccharides for cell wall. Which organelle sorts and packages many of them?",
+    "choices": [
+      "Golgi apparatus",
+      "Centromere",
+      "Nucleoid",
+      "Centriole"
+    ],
+    "correctIndex": 0,
+    "solution": "Golgi modifies and packages wall components in vesicles.",
+    "optionRationales": [
+      "Golgi modifies and packages wall components in vesicles.",
+      "Chromosome region",
+      "Prokaryotic DNA region",
+      "Not packaging"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-076",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c2"
+    ],
+    "stem": "Diploid cell has 2n=10. After S phase before mitosis, chromosome and chromatid counts?",
+    "choices": [
+      "20 and 20",
+      "10 and 10",
+      "5 and 10",
+      "10 and 20"
+    ],
+    "correctIndex": 3,
+    "solution": "DNA replication doubles chromatids but chromosome count by centromeres remains 10.",
+    "optionRationales": [
+      "Counts chromatids as chromosomes",
+      "Ignores replication",
+      "Not meiotic reduction",
+      "DNA replication doubles chromatids but chromosome count by centromeres remains 10."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-077",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c3"
+    ],
+    "stem": "Why can humans digest starch more readily than cellulose?",
+    "choices": [
+      "Cellulose has no glucose",
+      "Digestive enzymes hydrolyse α linkages but lack cellulase for β(1→4) linkages",
+      "Starch has peptide bonds",
+      "Cellulose is a lipid"
+    ],
+    "correctIndex": 1,
+    "solution": "Both glucose polymers differ in glycosidic bonds.",
+    "optionRationales": [
+      "Contains glucose",
+      "Both glucose polymers differ in glycosidic bonds.",
+      "Glycosidic bonds",
+      "Polysaccharide"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-078",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c4"
+    ],
+    "stem": "Cell 2n=16 undergoes normal meiosis. Chromosomes per product after meiosis II?",
+    "choices": [
+      "8",
+      "16",
+      "32",
+      "4"
+    ],
+    "correctIndex": 0,
+    "solution": "Meiosis I separates homologues, meiosis II chromatids, final haploid n=8.",
+    "optionRationales": [
+      "Meiosis I separates homologues, meiosis II chromatids, final haploid n=8.",
+      "Diploid",
+      "Doubles incorrectly",
+      "Halves twice"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-079",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c4"
+    ],
+    "stem": "Crossing over between homologous chromosomes occurs mainly during which stage?",
+    "choices": [
+      "Metaphase II",
+      "Anaphase II",
+      "Telophase I",
+      "Pachytene of prophase I"
+    ],
+    "correctIndex": 3,
+    "solution": "Synapsed homologues exchange segments in pachytene.",
+    "optionRationales": [
+      "Later alignment",
+      "Later separation",
+      "Later nuclear division",
+      "Synapsed homologues exchange segments in pachytene."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-080",
+    "chapterId": "tg-botany-06",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-06-c1"
+    ],
+    "stem": "Which tissue contains sieve tube elements and companion cells in angiosperms?",
+    "choices": [
+      "Xylem",
+      "Collenchyma",
+      "Phloem",
+      "Epidermis"
+    ],
+    "correctIndex": 2,
+    "solution": "These living transport cells translocate assimilates.",
+    "optionRationales": [
+      "Water transport",
+      "Support tissue",
+      "These living transport cells translocate assimilates.",
+      "Surface protection"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-081",
+    "chapterId": "tg-botany-06",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-06-c2"
+    ],
+    "stem": "A typical dorsiventral dicot leaf has tightly packed elongated chloroplast-rich cells beneath upper epidermis. Which tissue?",
+    "choices": [
+      "Palisade mesophyll",
+      "Spongy mesophyll",
+      "Xylem vessel",
+      "Cork"
+    ],
+    "correctIndex": 0,
+    "solution": "Palisade layer specialises in photosynthesis.",
+    "optionRationales": [
+      "Palisade layer specialises in photosynthesis.",
+      "Loosely arranged",
+      "Transport",
+      "Protective secondary tissue"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-082",
+    "chapterId": "tg-botany-06",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-06-c2"
+    ],
+    "stem": "Radial vascular bundles with alternating xylem and phloem are typical of which organ?",
+    "choices": [
+      "Dicot stem only",
+      "Leaf blade only",
+      "Petal only",
+      "Root"
+    ],
+    "correctIndex": 3,
+    "solution": "In roots xylem and phloem lie on alternating radii.",
+    "optionRationales": [
+      "Usually conjoint bundles",
+      "Veins",
+      "Not typical",
+      "In roots xylem and phloem lie on alternating radii."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-083",
+    "chapterId": "tg-botany-06",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-06-c3"
+    ],
+    "stem": "Which meristem forms cork outward and phelloderm inward?",
+    "choices": [
+      "Apical meristem",
+      "Vascular cambium",
+      "Cork cambium",
+      "Intercalary meristem"
+    ],
+    "correctIndex": 2,
+    "solution": "Phellogen produces periderm derivatives.",
+    "optionRationales": [
+      "Primary elongation",
+      "Secondary vascular tissues",
+      "Phellogen produces periderm derivatives.",
+      "Growth between mature tissues"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-084",
+    "chapterId": "tg-botany-07",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-07-c1"
+    ],
+    "stem": "Which adaptation helps floating aquatic plants exchange gases with atmosphere?",
+    "choices": [
+      "Stomata restricted to submerged lower surface",
+      "Stomata on upper leaf surface",
+      "No air spaces ever",
+      "Thick woody bark on leaf"
+    ],
+    "correctIndex": 1,
+    "solution": "Upper surface contacts air in floating leaves.",
+    "optionRationales": [
+      "Submerged gas exchange limited",
+      "Upper surface contacts air in floating leaves.",
+      "Aerenchyma common",
+      "Not leaf adaptation"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-085",
+    "chapterId": "tg-botany-07",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-07-c2"
+    ],
+    "stem": "Lichens colonising bare rock after formation of new volcanic substrate represent which succession?",
+    "choices": [
+      "Secondary only",
+      "Cyclic flowering",
+      "No succession",
+      "Primary"
+    ],
+    "correctIndex": 3,
+    "solution": "Colonisation starts on substrate without developed soil.",
+    "optionRationales": [
+      "Secondary follows disturbance with soil",
+      "Not flowering cycle",
+      "Community development",
+      "Colonisation starts on substrate without developed soil."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-086",
+    "chapterId": "tg-botany-07",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-07-c3"
+    ],
+    "stem": "Why can vegetation along a stream reduce sediment entry?",
+    "choices": [
+      "Plants eliminate gravity",
+      "Leaves dissolve all sediment",
+      "Roots stabilise soil and vegetation slows runoff",
+      "Water flow always stops"
+    ],
+    "correctIndex": 2,
+    "solution": "Root networks and surface cover reduce erosion and trap particles.",
+    "optionRationales": [
+      "Gravity unchanged",
+      "No universal dissolution",
+      "Root networks and surface cover reduce erosion and trap particles.",
+      "Flow not necessarily stopped"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-087",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c1"
+    ],
+    "stem": "Cell Ψs=−0.9 MPa, Ψp=0.4 MPa. External solution Ψw=−0.3 MPa. Initial water movement?",
+    "choices": [
+      "Out of cell",
+      "Into cell",
+      "No net flow",
+      "Cannot compare potentials"
+    ],
+    "correctIndex": 1,
+    "solution": "Cell Ψw=−0.5; higher external potential −0.3 drives inward movement.",
+    "optionRationales": [
+      "Wrong gradient",
+      "Cell Ψw=−0.5; higher external potential −0.3 drives inward movement.",
+      "Potentials differ",
+      "Values sufficient"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026,
+    "stimulusId": "tg-bot-087"
+  },
+  {
+    "id": "tg-bot-088",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c1"
+    ],
+    "stem": "When an initially turgid plant cell is placed in sufficiently hypertonic solution, what may happen?",
+    "choices": [
+      "Plasmolysis",
+      "Increased turgor indefinitely",
+      "Cell wall dissolves",
+      "Chloroplasts become bacteria"
+    ],
+    "correctIndex": 0,
+    "solution": "Water leaves and protoplast may retract from wall.",
+    "optionRationales": [
+      "Water leaves and protoplast may retract from wall.",
+      "Turgor decreases",
+      "Wall remains",
+      "Organelles unchanged"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-089",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c2"
+    ],
+    "stem": "Chlorosis appears first on older leaves when nitrogen deficient. Why?",
+    "choices": [
+      "Nitrogen cannot move in plant",
+      "Older leaves have no chlorophyll normally",
+      "Nitrogen can be remobilised to younger tissues",
+      "Nitrogen is produced by roots from light"
+    ],
+    "correctIndex": 2,
+    "solution": "Mobile nitrogen is redistributed to growing tissues.",
+    "optionRationales": [
+      "Mobile nutrient",
+      "Normally photosynthetic",
+      "Mobile nitrogen is redistributed to growing tissues.",
+      "No photosynthetic nitrogen creation"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-090",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c2"
+    ],
+    "stem": "Which element is central to chlorophyll molecule?",
+    "choices": [
+      "Iron",
+      "Magnesium",
+      "Sodium",
+      "Calcium"
+    ],
+    "correctIndex": 1,
+    "solution": "Mg²⁺ lies at centre of chlorophyll porphyrin-like ring.",
+    "optionRationales": [
+      "Important for other processes",
+      "Mg²⁺ lies at centre of chlorophyll porphyrin-like ring.",
+      "Not central",
+      "Not central"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-091",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c3"
+    ],
+    "stem": "Competitive inhibitor concentration rises at fixed enzyme and substrate levels. What can overcome its effect in simple Michaelis-Menten model?",
+    "choices": [
+      "Increasing substrate concentration sufficiently",
+      "Removing all substrate",
+      "Cooling to absolute zero",
+      "Removing enzyme"
+    ],
+    "correctIndex": 0,
+    "solution": "Substrate competes for active site; Vmax attainable in limit.",
+    "optionRationales": [
+      "Substrate competes for active site; Vmax attainable in limit.",
+      "No reaction",
+      "No physiological reaction",
+      "No catalyst"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-092",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c3"
+    ],
+    "stem": "Why does very high temperature often decrease enzyme activity after initial rise?",
+    "choices": [
+      "Activation energy becomes zero",
+      "All substrates become enzymes",
+      "DNA replication always stops reaction",
+      "Protein folding may be disrupted"
+    ],
+    "correctIndex": 3,
+    "solution": "Heat can denature enzymes and alter active site.",
+    "optionRationales": [
+      "Incorrect kinetic claim",
+      "Substrates remain substrates",
+      "Not general cause",
+      "Heat can denature enzymes and alter active site."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-093",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c4"
+    ],
+    "stem": "Which molecule supplies electrons during oxygenic photosynthesis, releasing O₂?",
+    "choices": [
+      "Carbon dioxide",
+      "Water",
+      "Glucose directly",
+      "NADPH alone"
+    ],
+    "correctIndex": 1,
+    "solution": "Photosystem II water oxidation produces oxygen.",
+    "optionRationales": [
+      "Carbon source",
+      "Photosystem II water oxidation produces oxygen.",
+      "Product",
+      "Electron carrier downstream"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-094",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c4"
+    ],
+    "stem": "Calvin cycle net production of one triose phosphate requires fixation of how many CO₂ molecules?",
+    "choices": [
+      "3",
+      "1",
+      "2",
+      "6"
+    ],
+    "correctIndex": 0,
+    "solution": "Triose phosphate contains three carbons and net fixation is three CO₂.",
+    "optionRationales": [
+      "Triose phosphate contains three carbons and net fixation is three CO₂.",
+      "One carbon",
+      "Two carbons",
+      "For hexose equivalent"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-095",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c4"
+    ],
+    "stem": "Why do C4 plants often show lower photorespiration in hot conditions?",
+    "choices": [
+      "Rubisco absent entirely",
+      "No stomata ever",
+      "They do not use Calvin cycle",
+      "CO₂ concentrated near Rubisco in bundle sheath"
+    ],
+    "correctIndex": 3,
+    "solution": "C4 carbon-concentrating pathway increases CO₂ around Rubisco.",
+    "optionRationales": [
+      "Rubisco required",
+      "Stomata present",
+      "Calvin cycle operates",
+      "C4 carbon-concentrating pathway increases CO₂ around Rubisco."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-096",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c5"
+    ],
+    "stem": "During aerobic respiration in plant mitochondria, final electron acceptor in electron transport chain?",
+    "choices": [
+      "Glucose",
+      "Pyruvate",
+      "Oxygen",
+      "Carbon dioxide"
+    ],
+    "correctIndex": 2,
+    "solution": "Oxygen reduced to water at terminal oxidase.",
+    "optionRationales": [
+      "Fuel",
+      "Intermediate",
+      "Oxygen reduced to water at terminal oxidase.",
+      "Oxidation product"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-097",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c5"
+    ],
+    "stem": "Complete oxidation of glucose has respiratory quotient approximately 1. Why?",
+    "choices": [
+      "Equal molar CO₂ released and O₂ consumed",
+      "No oxygen consumed",
+      "Twice as much CO₂ released",
+      "No carbon dioxide produced"
+    ],
+    "correctIndex": 0,
+    "solution": "C₆H₁₂O₆+6O₂→6CO₂+6H₂O.",
+    "optionRationales": [
+      "C₆H₁₂O₆+6O₂→6CO₂+6H₂O.",
+      "Aerobic reaction consumes O₂",
+      "Ratio would be 2",
+      "CO₂ produced"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-098",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c6"
+    ],
+    "stem": "A seedling bends toward unilateral light. Which explanation fits typical shoot phototropism?",
+    "choices": [
+      "Equal elongation on both sides",
+      "Shaded side stops growing entirely",
+      "Roots convert to flowers",
+      "More auxin-driven elongation on shaded side"
+    ],
+    "correctIndex": 3,
+    "solution": "Differential elongation bends shoot toward light.",
+    "optionRationales": [
+      "No bending",
+      "Opposite response",
+      "Unrelated",
+      "Differential elongation bends shoot toward light."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-099",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c6"
+    ],
+    "stem": "Which plant hormone commonly helps break dormancy and promote germination in many seeds?",
+    "choices": [
+      "Abscisic acid only",
+      "Ethylene never",
+      "Gibberellin",
+      "Cytokinin as only universal cause"
+    ],
+    "correctIndex": 2,
+    "solution": "Gibberellins can promote reserve mobilisation and germination.",
+    "optionRationales": [
+      "ABA promotes dormancy",
+      "Not an appropriate hormone answer",
+      "Gibberellins can promote reserve mobilisation and germination.",
+      "Not universal"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-100",
+    "chapterId": "tg-botany-09",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-09-c1"
+    ],
+    "stem": "Why do antibiotics targeting bacterial peptidoglycan not directly target plant cell walls?",
+    "choices": [
+      "Plants lack cell walls",
+      "Plant walls mainly contain cellulose, not peptidoglycan",
+      "Plant cells contain no carbon",
+      "All antibiotics target chlorophyll"
+    ],
+    "correctIndex": 1,
+    "solution": "Wall polymer chemistry differs.",
+    "optionRationales": [
+      "Plant walls present",
+      "Wall polymer chemistry differs.",
+      "Organic cells contain carbon",
+      "Wrong drug target"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-101",
+    "chapterId": "tg-botany-09",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-09-c2"
+    ],
+    "stem": "Bacterial DNA transfer through direct contact via conjugative plasmid is termed?",
+    "choices": [
+      "Transduction",
+      "Transformation",
+      "Binary fission",
+      "Conjugation"
+    ],
+    "correctIndex": 3,
+    "solution": "Conjugation transfers DNA through cell contact.",
+    "optionRationales": [
+      "Phage mediated",
+      "Uptake free DNA",
+      "Cell division",
+      "Conjugation transfers DNA through cell contact."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-102",
+    "chapterId": "tg-botany-09",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-09-c3"
+    ],
+    "stem": "Lytic bacteriophage releases progeny by what process in typical lytic cycle?",
+    "choices": [
+      "Plant meiosis",
+      "Spore germination only",
+      "Host lysis",
+      "Mitochondrial division"
+    ],
+    "correctIndex": 2,
+    "solution": "Phage replication culminates in disruption of host.",
+    "optionRationales": [
+      "Unrelated",
+      "Unrelated",
+      "Phage replication culminates in disruption of host.",
+      "Unrelated"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-103",
+    "chapterId": "tg-botany-10",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-10-c1"
+    ],
+    "stem": "Aa×aa testcross with complete dominance. Expected dominant phenotype proportion?",
+    "choices": [
+      "3/4",
+      "1/2",
+      "1/4",
+      "1"
+    ],
+    "correctIndex": 1,
+    "solution": "Aa parent gives A or a equally, other gives a.",
+    "optionRationales": [
+      "Self-cross ratio",
+      "Aa parent gives A or a equally, other gives a.",
+      "Self-cross recessive",
+      "Both outcomes"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-104",
+    "chapterId": "tg-botany-10",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-10-c2"
+    ],
+    "stem": "Testcross of coupling-phase AB/ab with ab/ab yields 10% total recombinants. Frequency of Ab offspring class?",
+    "choices": [
+      "5%",
+      "10%",
+      "45%",
+      "90%"
+    ],
+    "correctIndex": 0,
+    "solution": "Reciprocal recombinant gametes Ab and aB each half of 10%.",
+    "optionRationales": [
+      "Reciprocal recombinant gametes Ab and aB each half of 10%.",
+      "Both recombinant classes",
+      "One parental class",
+      "Both parental classes"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-105",
+    "chapterId": "tg-botany-10",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-10-c3"
+    ],
+    "stem": "Insertion of one nucleotide within protein-coding reading frame generally causes?",
+    "choices": [
+      "No change in reading frame always",
+      "Only chromosome-number doubling",
+      "Frameshift downstream",
+      "Deletion of whole chromosome"
+    ],
+    "correctIndex": 2,
+    "solution": "Single-base insertion shifts triplet reading frame.",
+    "optionRationales": [
+      "Not multiple of three",
+      "Sequence mutation",
+      "Single-base insertion shifts triplet reading frame.",
+      "Not chromosome loss"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-106",
+    "chapterId": "tg-botany-11",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-11-c1"
+    ],
+    "stem": "DNA template strand 3′-TACGGA-5′. Complementary newly synthesised DNA 5′ to 3′?",
+    "choices": [
+      "AUGCCU",
+      "ATGCCT",
+      "TACGGA",
+      "TCCGTA"
+    ],
+    "correctIndex": 1,
+    "solution": "Complementary antiparallel DNA pairs A–T,G–C.",
+    "optionRationales": [
+      "RNA sequence",
+      "Complementary antiparallel DNA pairs A–T,G–C.",
+      "Same strand",
+      "Reversed order"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-107",
+    "chapterId": "tg-botany-11",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-11-c2"
+    ],
+    "stem": "Which RNA sequence is transcribed from DNA template 3′-TAC-5′?",
+    "choices": [
+      "5′-AUG-3′",
+      "5′-ATG-3′",
+      "5′-UAC-3′",
+      "5′-GUA-3′"
+    ],
+    "correctIndex": 0,
+    "solution": "RNA complements template using U instead of T.",
+    "optionRationales": [
+      "RNA complements template using U instead of T.",
+      "DNA not RNA",
+      "Wrong complement",
+      "Wrong orientation"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-108",
+    "chapterId": "tg-botany-11",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-11-c3"
+    ],
+    "stem": "What signals termination of translation at UAA, UAG or UGA?",
+    "choices": [
+      "Aminoacyl tRNA carrying common amino acid at every stop",
+      "DNA polymerase",
+      "Cellulose synthase",
+      "Release factors"
+    ],
+    "correctIndex": 3,
+    "solution": "Stop codons recruit release factors in standard translation.",
+    "optionRationales": [
+      "No ordinary cognate aminoacyl tRNA",
+      "Replication enzyme",
+      "Cell wall enzyme",
+      "Stop codons recruit release factors in standard translation."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-109",
+    "chapterId": "tg-botany-11",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-11-c4"
+    ],
+    "stem": "Classic lac operon: lactose present and glucose low. Expected transcription compared with no lactose?",
+    "choices": [
+      "Absent because allolactose strengthens repressor binding",
+      "High, because repression relieved and CAP activation favoured",
+      "High only if glucose also high",
+      "Unchanged regardless of sugars"
+    ],
+    "correctIndex": 1,
+    "solution": "Inducer releases repression and low glucose raises cAMP-CAP activation.",
+    "optionRationales": [
+      "Opposite inducer effect",
+      "Inducer releases repression and low glucose raises cAMP-CAP activation.",
+      "High glucose reduces CAP activation",
+      "Regulated by both sugars"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-110",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-12-c1"
+    ],
+    "stem": "Why use restriction enzymes and DNA ligase together in cloning?",
+    "choices": [
+      "Cut DNA and join compatible fragments",
+      "Both only copy RNA",
+      "Both destroy all DNA indiscriminately",
+      "Ligase separates chromosomes"
+    ],
+    "correctIndex": 0,
+    "solution": "Restriction enzymes recognise sites; ligase seals backbone.",
+    "optionRationales": [
+      "Restriction enzymes recognise sites; ligase seals backbone.",
+      "Not RNA synthesis",
+      "Site-specific",
+      "Ligase joins"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-111",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-12-c2"
+    ],
+    "stem": "Starting with one double-stranded target DNA molecule, ideal PCR after five cycles yields how many copies assuming perfect doubling?",
+    "choices": [
+      "10",
+      "25",
+      "5",
+      "32"
+    ],
+    "correctIndex": 3,
+    "solution": "2⁵=32.",
+    "optionRationales": [
+      "Linear count",
+      "Squares cycles",
+      "No doubling",
+      "2⁵=32."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-112",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-12-c3"
+    ],
+    "stem": "Why are Bt Cry proteins effective against susceptible insect larvae?",
+    "choices": [
+      "They cause all organisms to stop photosynthesis",
+      "They target plant ribosomes exclusively",
+      "Activated toxin can disrupt midgut epithelial cells",
+      "They act as fertiliser only"
+    ],
+    "correctIndex": 2,
+    "solution": "Specific susceptible insect gut conditions and receptors mediate toxicity.",
+    "optionRationales": [
+      "Not universal",
+      "Not plant target",
+      "Specific susceptible insect gut conditions and receptors mediate toxicity.",
+      "Not nutrient"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-113",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-12-c4"
+    ],
+    "stem": "Which study is particularly relevant to assessing gene flow risk from transgenic crop?",
+    "choices": [
+      "Cross-pollination with compatible nearby relatives",
+      "Counting only package labels",
+      "Measuring unrelated ocean depth",
+      "Ignoring wild relatives"
+    ],
+    "correctIndex": 0,
+    "solution": "Pollen-mediated gene flow may transfer trait to compatible plants.",
+    "optionRationales": [
+      "Pollen-mediated gene flow may transfer trait to compatible plants.",
+      "Not gene flow data",
+      "Unrelated",
+      "Misses risk"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-114",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-13-c1"
+    ],
+    "stem": "What is a main purpose of backcrossing selected hybrid with recurrent parent?",
+    "choices": [
+      "Eliminate all genes of recurrent parent",
+      "Prevent all inheritance",
+      "Make every offspring unrelated",
+      "Recover recurrent-parent genetic background while retaining selected trait"
+    ],
+    "correctIndex": 3,
+    "solution": "Repeated backcrossing enriches recurrent-parent genome with selection.",
+    "optionRationales": [
+      "Opposite goal",
+      "Inheritance occurs",
+      "Related by crossing",
+      "Repeated backcrossing enriches recurrent-parent genome with selection."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-115",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-13-c2"
+    ],
+    "stem": "Why maintain aseptic conditions during plant tissue culture?",
+    "choices": [
+      "Eliminate plant cell mitosis",
+      "Remove all water from medium",
+      "Prevent microbial contamination competing for nutrients",
+      "Prevent uptake of minerals"
+    ],
+    "correctIndex": 2,
+    "solution": "Contaminants can overgrow cultures.",
+    "optionRationales": [
+      "Cell division required",
+      "Water essential",
+      "Contaminants can overgrow cultures.",
+      "Mineral uptake required"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-116",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-13-c3"
+    ],
+    "stem": "What is role of yeast in bread dough rising?",
+    "choices": [
+      "Creates oxygen by photosynthesis",
+      "Ferments sugars to release CO₂",
+      "Converts starch directly into nitrogen",
+      "Removes all gas"
+    ],
+    "correctIndex": 1,
+    "solution": "CO₂ bubbles expand dough.",
+    "optionRationales": [
+      "Yeast not photosynthetic",
+      "CO₂ bubbles expand dough.",
+      "No nitrogen creation",
+      "Gas produced"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-117",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-13-c4"
+    ],
+    "stem": "A fall in biochemical oxygen demand during secondary sewage treatment indicates what generally?",
+    "choices": [
+      "More oxygen required for decomposition",
+      "More untreated waste necessarily",
+      "No change in organic load",
+      "Reduced biodegradable organic load"
+    ],
+    "correctIndex": 3,
+    "solution": "Microbes degrade organics, reducing oxygen demand.",
+    "optionRationales": [
+      "Opposite trend",
+      "Not supported",
+      "BOD reflects biodegradable load",
+      "Microbes degrade organics, reducing oxygen demand."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-118",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-13-c5"
+    ],
+    "stem": "Which association can improve phosphorus uptake by plant roots?",
+    "choices": [
+      "Malaria parasite",
+      "Tobacco mosaic virus",
+      "Mycorrhiza",
+      "Yeast in bread"
+    ],
+    "correctIndex": 2,
+    "solution": "Fungal hyphae extend soil exploration and improve phosphate acquisition.",
+    "optionRationales": [
+      "Pathogen",
+      "Plant pathogen",
+      "Fungal hyphae extend soil exploration and improve phosphate acquisition.",
+      "Unrelated fermentation"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-119",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c1"
+    ],
+    "stem": "Which plant cell compartment maintains turgor through accumulation of water and solutes?",
+    "choices": [
+      "Nucleolus",
+      "Central vacuole",
+      "Ribosome",
+      "Centromere"
+    ],
+    "correctIndex": 1,
+    "solution": "Large vacuole contributes osmotic potential and pressure.",
+    "optionRationales": [
+      "rRNA production",
+      "Large vacuole contributes osmotic potential and pressure.",
+      "Translation",
+      "Chromosome region"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-120",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c4"
+    ],
+    "stem": "If light reactions cease but CO₂ remains available, why does Calvin cycle eventually slow?",
+    "choices": [
+      "ATP and NADPH supplies fall",
+      "Rubisco instantly becomes oxygen gas",
+      "Carbon dioxide becomes nitrogen",
+      "Cell wall vanishes"
+    ],
+    "correctIndex": 0,
+    "solution": "Carbon fixation depends on energy and reducing power from light reactions.",
+    "optionRationales": [
+      "Carbon fixation depends on energy and reducing power from light reactions.",
+      "Incorrect transformation",
+      "Element cannot change chemically",
+      "Not causal"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  }
+]

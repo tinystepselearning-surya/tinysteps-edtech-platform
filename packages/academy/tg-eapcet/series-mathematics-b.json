@@ -1,0 +1,1683 @@
+[
+  {
+    "id": "tg-math-181",
+    "chapterId": "tg-mathematics-24",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-24-c3"
+    ],
+    "stem": "Distance between lines y²−6y+5=0?",
+    "choices": [
+      "4",
+      "6",
+      "5",
+      "2"
+    ],
+    "correctIndex": 0,
+    "solution": "Factor to y=1,5; distance 4.",
+    "optionRationales": [
+      "Factor to y=1,5; distance 4.",
+      "Sum of roots",
+      "Product",
+      "Half separation"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-182",
+    "chapterId": "tg-mathematics-25",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-25-c1"
+    ],
+    "stem": "Radius of x²+y²−6x+8y=0?",
+    "choices": [
+      "25",
+      "3",
+      "4",
+      "5"
+    ],
+    "correctIndex": 3,
+    "solution": "Complete squares: (x−3)²+(y+4)²=25.",
+    "optionRationales": [
+      "Radius squared",
+      "Centre x",
+      "Centre y magnitude",
+      "Complete squares: (x−3)²+(y+4)²=25."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-183",
+    "chapterId": "tg-mathematics-25",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-25-c2"
+    ],
+    "stem": "Length of tangent from (5,0) to x²+y²=9?",
+    "choices": [
+      "5",
+      "3",
+      "4",
+      "16"
+    ],
+    "correctIndex": 2,
+    "solution": "Tangent²=25−9=16.",
+    "optionRationales": [
+      "Centre distance",
+      "Radius",
+      "Tangent²=25−9=16.",
+      "Squared length"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026,
+    "stimulusId": "tg-math-183"
+  },
+  {
+    "id": "tg-math-184",
+    "chapterId": "tg-mathematics-25",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-25-c3"
+    ],
+    "stem": "Chord of contact from (0,5) to x²+y²=9 lies on?",
+    "choices": [
+      "x=9/5",
+      "y=9/5",
+      "y=5",
+      "y=3"
+    ],
+    "correctIndex": 1,
+    "solution": "Polar equation 5y=9.",
+    "optionRationales": [
+      "Wrong axis",
+      "Polar equation 5y=9.",
+      "Exterior point",
+      "Not polar"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-185",
+    "chapterId": "tg-mathematics-26",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-26-c1"
+    ],
+    "stem": "Radical axis of x²+y²=16 and (x−4)²+y²=4?",
+    "choices": [
+      "y=7/2",
+      "x=2",
+      "x=4",
+      "x=7/2"
+    ],
+    "correctIndex": 3,
+    "solution": "Subtract expanded equations: 8x=28.",
+    "optionRationales": [
+      "Wrong axis",
+      "Equal radius assumption",
+      "Second centre",
+      "Subtract expanded equations: 8x=28."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-186",
+    "chapterId": "tg-mathematics-26",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-26-c2"
+    ],
+    "stem": "Circles with radii 5 and 12 intersect orthogonally. Centre distance?",
+    "choices": [
+      "17",
+      "7",
+      "13",
+      "169"
+    ],
+    "correctIndex": 2,
+    "solution": "Right triangle of radii: √(25+144)=13.",
+    "optionRationales": [
+      "External tangency",
+      "Internal tangency",
+      "Right triangle of radii: √(25+144)=13.",
+      "Squared distance"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-187",
+    "chapterId": "tg-mathematics-27",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-27-c1"
+    ],
+    "stem": "Length of latus rectum of x²=20y?",
+    "choices": [
+      "5",
+      "20",
+      "10",
+      "40"
+    ],
+    "correctIndex": 1,
+    "solution": "Standard x²=4ay, length 4a.",
+    "optionRationales": [
+      "Focus distance",
+      "Standard x²=4ay, length 4a.",
+      "Half length",
+      "Double"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-188",
+    "chapterId": "tg-mathematics-27",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-27-c2"
+    ],
+    "stem": "For y²=12x, slope of normal at (3,6)?",
+    "choices": [
+      "−1",
+      "1",
+      "−2",
+      "2"
+    ],
+    "correctIndex": 0,
+    "solution": "y′=6/y=1, normal slope −1.",
+    "optionRationales": [
+      "y′=6/y=1, normal slope −1.",
+      "Tangent slope",
+      "Wrong reciprocal",
+      "Wrong tangent"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-189",
+    "chapterId": "tg-mathematics-28",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-28-c2"
+    ],
+    "stem": "Tangent to x²/25+y²/16=1 at (3,16/5)?",
+    "choices": [
+      "3x+4y=25",
+      "5x+3y=25",
+      "3x+5y=25",
+      "3x−5y=25"
+    ],
+    "correctIndex": 2,
+    "solution": "xx₁/25+yy₁/16=1; simplify.",
+    "optionRationales": [
+      "Wrong y coefficient",
+      "Swapped",
+      "xx₁/25+yy₁/16=1; simplify.",
+      "Wrong sign"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-190",
+    "chapterId": "tg-mathematics-29",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-29-c1"
+    ],
+    "stem": "Asymptotes of x²/16−y²/9=1?",
+    "choices": [
+      "y=±4x/3",
+      "y=±3x/4",
+      "y=±x",
+      "y=±3"
+    ],
+    "correctIndex": 1,
+    "solution": "Set homogeneous quadratic equal to zero.",
+    "optionRationales": [
+      "Inverts ratio",
+      "Set homogeneous quadratic equal to zero.",
+      "Assumes equal axes",
+      "Horizontal"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-191",
+    "chapterId": "tg-mathematics-29",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-29-c2"
+    ],
+    "stem": "Tangent to x²/9−y²/4=1 at (5,8/3)?",
+    "choices": [
+      "5x−6y=9",
+      "5x+6y=9",
+      "5x−8y=9",
+      "6x−5y=9"
+    ],
+    "correctIndex": 0,
+    "solution": "Use xx₁/9−yy₁/4=1, multiply by 9.",
+    "optionRationales": [
+      "Use xx₁/9−yy₁/4=1, multiply by 9.",
+      "Wrong sign",
+      "Wrong coefficient",
+      "Swapped coefficients"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-192",
+    "chapterId": "tg-mathematics-30",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-30-c1"
+    ],
+    "stem": "Point dividing (1,2,3) to (7,8,9) internally in ratio 1:2?",
+    "choices": [
+      "(5,6,7)",
+      "(4,5,6)",
+      "(2,3,4)",
+      "(3,4,5)"
+    ],
+    "correctIndex": 3,
+    "solution": "One-third along segment adds (2,2,2).",
+    "optionRationales": [
+      "Reverse ratio",
+      "Midpoint",
+      "Wrong fraction",
+      "One-third along segment adds (2,2,2)."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-193",
+    "chapterId": "tg-mathematics-30",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-30-c2"
+    ],
+    "stem": "Distance from (2,−3,6) to xy-plane?",
+    "choices": [
+      "3",
+      "6",
+      "7",
+      "2"
+    ],
+    "correctIndex": 1,
+    "solution": "Absolute z-coordinate.",
+    "optionRationales": [
+      "To xz-plane",
+      "Absolute z-coordinate.",
+      "To origin",
+      "To yz-plane"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-194",
+    "chapterId": "tg-mathematics-31",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-31-c1"
+    ],
+    "stem": "Direction cosines for direction ratios 2,−3,6?",
+    "choices": [
+      "2/7,−3/7,6/7",
+      "2/11,−3/11,6/11",
+      "2,−3,6",
+      "2/7,3/7,6/7"
+    ],
+    "correctIndex": 0,
+    "solution": "Norm √49=7, divide each.",
+    "optionRationales": [
+      "Norm √49=7, divide each.",
+      "Uses sum",
+      "Not normalized",
+      "Wrong sign"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-195",
+    "chapterId": "tg-mathematics-31",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-31-c2"
+    ],
+    "stem": "Angle between vectors (1,1,0) and (1,0,1)?",
+    "choices": [
+      "45°",
+      "90°",
+      "30°",
+      "60°"
+    ],
+    "correctIndex": 3,
+    "solution": "Dot=1, norms √2, cosθ=1/2.",
+    "optionRationales": [
+      "Wrong cosine",
+      "Dot nonzero",
+      "Wrong cosine",
+      "Dot=1, norms √2, cosθ=1/2."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-196",
+    "chapterId": "tg-mathematics-32",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-32-c1"
+    ],
+    "stem": "Plane through (1,2,3) normal (2,−1,1)?",
+    "choices": [
+      "2x+y+z=7",
+      "2x−y+z=0",
+      "2x−y+z=3",
+      "x+2y+3z=14"
+    ],
+    "correctIndex": 2,
+    "solution": "Normal coefficients and constant 2−2+3=3.",
+    "optionRationales": [
+      "Wrong normal",
+      "Fails point",
+      "Normal coefficients and constant 2−2+3=3.",
+      "Uses point as normal"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-197",
+    "chapterId": "tg-mathematics-32",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-32-c2"
+    ],
+    "stem": "Normal to x−4y+2z=7?",
+    "choices": [
+      "(1,−4,2)",
+      "(1,4,2)",
+      "(7,−4,2)",
+      "(4,1,0)"
+    ],
+    "correctIndex": 0,
+    "solution": "Coefficients define normal.",
+    "optionRationales": [
+      "Coefficients define normal.",
+      "Wrong sign",
+      "Includes constant",
+      "Not normal"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-198",
+    "chapterId": "tg-mathematics-33",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-33-c1"
+    ],
+    "stem": "Limit (1−cos x)/x² as x→0, radians?",
+    "choices": [
+      "1",
+      "0",
+      "2",
+      "1/2"
+    ],
+    "correctIndex": 3,
+    "solution": "Use 2sin²(x/2), standard sine limit.",
+    "optionRationales": [
+      "Missing half",
+      "Indeterminate",
+      "Wrong factor",
+      "Use 2sin²(x/2), standard sine limit."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-199",
+    "chapterId": "tg-mathematics-33",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-33-c2"
+    ],
+    "stem": "f(x)=ax+1 for x<2 and x² for x≥2. Continuity at 2 requires a=?",
+    "choices": [
+      "2",
+      "1",
+      "3/2",
+      "3"
+    ],
+    "correctIndex": 2,
+    "solution": "Match left limit 2a+1 to 4.",
+    "optionRationales": [
+      "Ignores intercept",
+      "Wrong value",
+      "Match left limit 2a+1 to 4.",
+      "Fails divide"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-200",
+    "chapterId": "tg-mathematics-34",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-34-c1"
+    ],
+    "stem": "Derivative of ln(1+x²)?",
+    "choices": [
+      "1/(1+x²)",
+      "2x/(1+x²)",
+      "2x ln(1+x²)",
+      "2/(1+x²)"
+    ],
+    "correctIndex": 1,
+    "solution": "Chain rule: inner derivative 2x divided by inner expression.",
+    "optionRationales": [
+      "Omits inner derivative",
+      "Chain rule: inner derivative 2x divided by inner expression.",
+      "Wrong rule",
+      "Missing x"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-201",
+    "chapterId": "tg-mathematics-34",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-34-c2"
+    ],
+    "stem": "Second derivative of sin(2x)?",
+    "choices": [
+      "2cos(2x)",
+      "−2sin(2x)",
+      "4sin(2x)",
+      "−4sin(2x)"
+    ],
+    "correctIndex": 3,
+    "solution": "Differentiate 2cos(2x) again.",
+    "optionRationales": [
+      "First derivative",
+      "Omits chain factor",
+      "Wrong sign",
+      "Differentiate 2cos(2x) again."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-202",
+    "chapterId": "tg-mathematics-34",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-34-c3"
+    ],
+    "stem": "Derivative of cosh(3x)?",
+    "choices": [
+      "−3sinh(3x)",
+      "sinh(3x)",
+      "3sinh(3x)",
+      "3cosh(3x)"
+    ],
+    "correctIndex": 2,
+    "solution": "Derivative cosh is sinh, apply chain rule.",
+    "optionRationales": [
+      "Circular cosine rule",
+      "Omits 3",
+      "Derivative cosh is sinh, apply chain rule.",
+      "Wrong function"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-203",
+    "chapterId": "tg-mathematics-35",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-35-c1"
+    ],
+    "stem": "Tangent to y=x³ at x=2 intersects y-axis at?",
+    "choices": [
+      "8",
+      "−16",
+      "16",
+      "−8"
+    ],
+    "correctIndex": 1,
+    "solution": "Slope 12, point (2,8); y=12x−16.",
+    "optionRationales": [
+      "Point y",
+      "Slope 12, point (2,8); y=12x−16.",
+      "Wrong sign",
+      "Wrong intercept"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-204",
+    "chapterId": "tg-mathematics-35",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-35-c2"
+    ],
+    "stem": "Sphere radius 2 cm expands at 0.5 cm/s. Volume rate?",
+    "choices": [
+      "8π cm³/s",
+      "4π cm³/s",
+      "16π cm³/s",
+      "2π cm³/s"
+    ],
+    "correctIndex": 0,
+    "solution": "4πr² dr/dt=4π×4×0.5.",
+    "optionRationales": [
+      "4πr² dr/dt=4π×4×0.5.",
+      "Omits factor",
+      "Ignores dr/dt",
+      "Wrong radius power"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-205",
+    "chapterId": "tg-mathematics-35",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-35-c3"
+    ],
+    "stem": "Rolle's theorem for x²−4x+3 on [1,3]. Find c.",
+    "choices": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "correctIndex": 2,
+    "solution": "Endpoints zero; derivative 2x−4 zero at 2.",
+    "optionRationales": [
+      "Endpoint",
+      "Endpoint",
+      "Endpoints zero; derivative 2x−4 zero at 2.",
+      "Nonzero derivative"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-206",
+    "chapterId": "tg-mathematics-35",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-35-c4"
+    ],
+    "stem": "Minimum of x+4/x for x>0?",
+    "choices": [
+      "2",
+      "4",
+      "0",
+      "8"
+    ],
+    "correctIndex": 1,
+    "solution": "AM-GM gives ≥2√4=4, equality x=2.",
+    "optionRationales": [
+      "Minimizer",
+      "AM-GM gives ≥2√4=4, equality x=2.",
+      "Function positive",
+      "Wrong sum"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-207",
+    "chapterId": "tg-mathematics-36",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-36-c1"
+    ],
+    "stem": "Integral of cos(5x) dx?",
+    "choices": [
+      "sin(5x)/5+C",
+      "5sin(5x)+C",
+      "−sin(5x)/5+C",
+      "sin x+C"
+    ],
+    "correctIndex": 0,
+    "solution": "Chain rule check gives cos(5x).",
+    "optionRationales": [
+      "Chain rule check gives cos(5x).",
+      "Multiplies",
+      "Wrong sign",
+      "Wrong argument"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-208",
+    "chapterId": "tg-mathematics-36",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-36-c2"
+    ],
+    "stem": "Integral of x cos x dx?",
+    "choices": [
+      "x sin x−cos x+C",
+      "x cos x+sin x+C",
+      "sin x+C",
+      "x sin x+cos x+C"
+    ],
+    "correctIndex": 3,
+    "solution": "Parts gives x sin x−∫sin x dx.",
+    "optionRationales": [
+      "Wrong sign",
+      "Wrong derivative",
+      "Omits x",
+      "Parts gives x sin x−∫sin x dx."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-209",
+    "chapterId": "tg-mathematics-36",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-36-c3"
+    ],
+    "stem": "Integral of 1/(x²−4) on x>2?",
+    "choices": [
+      "½ ln((x−2)/(x+2))+C",
+      "¼ ln((x−2)/(x+2))+C",
+      "¼ ln((x+2)/(x−2))+C",
+      "arctan(x/2)+C"
+    ],
+    "correctIndex": 1,
+    "solution": "Partial fraction coefficients 1/4 and −1/4.",
+    "optionRationales": [
+      "Wrong coefficient",
+      "Partial fraction coefficients 1/4 and −1/4.",
+      "Wrong sign",
+      "Different denominator"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-210",
+    "chapterId": "tg-mathematics-36",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-36-c4"
+    ],
+    "stem": "Iₙ=∫₀^(π/2) cosⁿx dx. I₃=?",
+    "choices": [
+      "2/3",
+      "1/3",
+      "π/4",
+      "3/4"
+    ],
+    "correctIndex": 0,
+    "solution": "I₃=(2/3)I₁ and I₁=1.",
+    "optionRationales": [
+      "I₃=(2/3)I₁ and I₁=1.",
+      "Wrong multiplier",
+      "I₂",
+      "Wrong ratio"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-211",
+    "chapterId": "tg-mathematics-37",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-37-c1"
+    ],
+    "stem": "F(x)=∫₁^(x²) ln t dt for x>0. F′(x)?",
+    "choices": [
+      "ln(x²)",
+      "2x ln x",
+      "ln x",
+      "2x ln(x²)"
+    ],
+    "correctIndex": 3,
+    "solution": "FTC and chain rule.",
+    "optionRationales": [
+      "Omits chain factor",
+      "Half correct",
+      "Wrong argument",
+      "FTC and chain rule."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-212",
+    "chapterId": "tg-mathematics-37",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-37-c2"
+    ],
+    "stem": "Integral from 4 to 1 of continuous f equals?",
+    "choices": [
+      "Integral from 1 to 4",
+      "Zero always",
+      "Negative integral from 1 to 4",
+      "3f(4) always"
+    ],
+    "correctIndex": 2,
+    "solution": "Reversal changes sign.",
+    "optionRationales": [
+      "Wrong orientation",
+      "Not always zero",
+      "Reversal changes sign.",
+      "Only special cases"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-213",
+    "chapterId": "tg-mathematics-37",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-37-c3"
+    ],
+    "stem": "Area between y=x and y=x² on [0,1]?",
+    "choices": [
+      "1/6",
+      "1/2",
+      "1/3",
+      "5/6"
+    ],
+    "correctIndex": 0,
+    "solution": "Integral of x−x² is 1/2−1/3.",
+    "optionRationales": [
+      "Integral of x−x² is 1/2−1/3.",
+      "Under line",
+      "Under parabola",
+      "Adds areas"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-214",
+    "chapterId": "tg-mathematics-38",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-38-c1"
+    ],
+    "stem": "Order of y′+(y‴)²=0?",
+    "choices": [
+      "2",
+      "1",
+      "6",
+      "3"
+    ],
+    "correctIndex": 3,
+    "solution": "Highest derivative third order.",
+    "optionRationales": [
+      "Degree",
+      "Not highest",
+      "Order times degree",
+      "Highest derivative third order."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-215",
+    "chapterId": "tg-mathematics-38",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-38-c2"
+    ],
+    "stem": "Solve y′=3y, y(0)=2. Value at x=ln 2?",
+    "choices": [
+      "8",
+      "6",
+      "16",
+      "2"
+    ],
+    "correctIndex": 2,
+    "solution": "y=2e^(3x); evaluate 2×8.",
+    "optionRationales": [
+      "Omits initial value",
+      "Wrong exponent",
+      "y=2e^(3x); evaluate 2×8.",
+      "No growth"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-216",
+    "chapterId": "tg-mathematics-38",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-38-c3"
+    ],
+    "stem": "For x,y≠0, y′=y/x+x/y. Substitute y=vx. Result?",
+    "choices": [
+      "x dv/dx=v+1/v",
+      "x dv/dx=1/v",
+      "dv/dx=1",
+      "v dv/dx=x"
+    ],
+    "correctIndex": 1,
+    "solution": "v+xv′=v+1/v; cancel v.",
+    "optionRationales": [
+      "Fails cancellation",
+      "v+xv′=v+1/v; cancel v.",
+      "Wrong variables",
+      "Reverses x"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-217",
+    "chapterId": "tg-mathematics-38",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-38-c4"
+    ],
+    "stem": "Solve y′+2y=0, y(0)=3.",
+    "choices": [
+      "3e^(2x)",
+      "e^(−2x)+3",
+      "3−2x",
+      "3e^(−2x)"
+    ],
+    "correctIndex": 3,
+    "solution": "Integrate y′/y=−2, fix constant.",
+    "optionRationales": [
+      "Wrong sign",
+      "Fails initial condition",
+      "Linear",
+      "Integrate y′/y=−2, fix constant."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-218",
+    "chapterId": "tg-functions",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-functions-c1"
+    ],
+    "stem": "Domain of √(x−2)/(x−4) over reals?",
+    "choices": [
+      "[2,∞)",
+      "(2,4)",
+      "[2,4)∪(4,∞)",
+      "(−∞,4)"
+    ],
+    "correctIndex": 2,
+    "solution": "Need x≥2 and x≠4.",
+    "optionRationales": [
+      "Includes pole",
+      "Excludes valid values",
+      "Need x≥2 and x≠4.",
+      "Invalid radicand"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-219",
+    "chapterId": "tg-functions",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-functions-c2"
+    ],
+    "stem": "f(x)=3x+2, g(x)=(x−2)/3. g(f(x))=?",
+    "choices": [
+      "3x",
+      "x",
+      "x+2",
+      "9x+8"
+    ],
+    "correctIndex": 1,
+    "solution": "Substitute and simplify.",
+    "optionRationales": [
+      "Fails division",
+      "Substitute and simplify.",
+      "Fails subtraction",
+      "Wrong composition"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-220",
+    "chapterId": "tg-mathematics-03",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-03-c4"
+    ],
+    "stem": "Solve x+y=7, 2x−y=5. Find x−y.",
+    "choices": [
+      "1",
+      "−1",
+      "4",
+      "3"
+    ],
+    "correctIndex": 0,
+    "solution": "Add equations: x=4, y=3.",
+    "optionRationales": [
+      "Add equations: x=4, y=3.",
+      "Reverses",
+      "Only x",
+      "Only y"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-221",
+    "chapterId": "tg-mathematics-05",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-05-c2"
+    ],
+    "stem": "If ω is a nonreal cube root of unity, 1+ω+ω²=?",
+    "choices": [
+      "1",
+      "3",
+      "0",
+      "−1"
+    ],
+    "correctIndex": 2,
+    "solution": "Factor ω³−1 and divide by ω−1.",
+    "optionRationales": [
+      "Wrong sum",
+      "All roots not 1",
+      "Factor ω³−1 and divide by ω−1.",
+      "Omits 1"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-222",
+    "chapterId": "tg-mathematics-07",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-07-c2"
+    ],
+    "stem": "Monic real quadratic with root 1+2i?",
+    "choices": [
+      "x²+2x+5",
+      "x²−2x+5",
+      "x²−2x−3",
+      "x²−x+2"
+    ],
+    "correctIndex": 1,
+    "solution": "Conjugate root, sum 2 product 5.",
+    "optionRationales": [
+      "Wrong sum",
+      "Conjugate root, sum 2 product 5.",
+      "Wrong product",
+      "Uses real and imaginary as roots"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-223",
+    "chapterId": "tg-mathematics-08",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-08-c1"
+    ],
+    "stem": "Number of diagonals in convex hexagon?",
+    "choices": [
+      "9",
+      "15",
+      "6",
+      "12"
+    ],
+    "correctIndex": 0,
+    "solution": "C(6,2)−6=9.",
+    "optionRationales": [
+      "C(6,2)−6=9.",
+      "Includes sides",
+      "Sides only",
+      "Wrong subtraction"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-224",
+    "chapterId": "tg-mathematics-09",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-09-c1"
+    ],
+    "stem": "Coefficient of x² in (2−x)⁵?",
+    "choices": [
+      "−80",
+      "40",
+      "10",
+      "80"
+    ],
+    "correctIndex": 3,
+    "solution": "C(5,2)2³(−1)²=80.",
+    "optionRationales": [
+      "Wrong sign",
+      "Wrong power",
+      "Omits 2³",
+      "C(5,2)2³(−1)²=80."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-225",
+    "chapterId": "tg-mathematics-10",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-10-c1"
+    ],
+    "stem": "Find A in 7/((x−2)(x+5))=A/(x−2)+B/(x+5).",
+    "choices": [
+      "7",
+      "1",
+      "−1",
+      "1/7"
+    ],
+    "correctIndex": 1,
+    "solution": "Multiply denominator, set x=2: 7=7A.",
+    "optionRationales": [
+      "Omits factor",
+      "Multiply denominator, set x=2: 7=7A.",
+      "Wrong sign",
+      "Inverts"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-226",
+    "chapterId": "tg-mathematics-11",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-11-c1"
+    ],
+    "stem": "tan A=1/2, tan B=1/3. tan(A+B)?",
+    "choices": [
+      "1",
+      "5/6",
+      "1/6",
+      "5/7"
+    ],
+    "correctIndex": 0,
+    "solution": "Sum divided by 1−product: (5/6)/(5/6).",
+    "optionRationales": [
+      "Sum divided by 1−product: (5/6)/(5/6).",
+      "Omits denominator",
+      "Product",
+      "Uses plus"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-227",
+    "chapterId": "tg-mathematics-12",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-12-c2"
+    ],
+    "stem": "General real solution sin x=sin(π/6), n integer?",
+    "choices": [
+      "x=π/6+nπ",
+      "x=nπ−π/6",
+      "x=π/6+2nπ",
+      "x=nπ+(−1)ⁿπ/6"
+    ],
+    "correctIndex": 3,
+    "solution": "Two branches π/6,5π/6 modulo 2π.",
+    "optionRationales": [
+      "Wrong alternate branch",
+      "Wrong branch",
+      "Misses second",
+      "Two branches π/6,5π/6 modulo 2π."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-228",
+    "chapterId": "tg-mathematics-14",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-14-c2"
+    ],
+    "stem": "Real solution to cosh x=1?",
+    "choices": [
+      "x=1 only",
+      "x=±1",
+      "x=0 only",
+      "All x"
+    ],
+    "correctIndex": 2,
+    "solution": "cosh has unique minimum 1 at zero.",
+    "optionRationales": [
+      "cosh1>1",
+      "Both >1",
+      "cosh has unique minimum 1 at zero.",
+      "Not constant"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-229",
+    "chapterId": "tg-mathematics-15",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-15-c2"
+    ],
+    "stem": "Area of triangle sides 13,14,15?",
+    "choices": [
+      "84",
+      "42",
+      "168",
+      "21"
+    ],
+    "correctIndex": 0,
+    "solution": "Heron s=21, √(21×8×7×6)=84.",
+    "optionRationales": [
+      "Heron s=21, √(21×8×7×6)=84.",
+      "Half area",
+      "Double",
+      "Semiperimeter"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-230",
+    "chapterId": "tg-mathematics-17",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-17-c4"
+    ],
+    "stem": "Parallel lines through (0,0,0) and (0,3,4), direction (1,0,0). Distance?",
+    "choices": [
+      "7",
+      "4",
+      "0",
+      "5"
+    ],
+    "correctIndex": 3,
+    "solution": "Perpendicular offset norm √(9+16)=5.",
+    "optionRationales": [
+      "Adds",
+      "Omits y",
+      "Distinct",
+      "Perpendicular offset norm √(9+16)=5."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-231",
+    "chapterId": "tg-mathematics-19",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-19-c1"
+    ],
+    "stem": "Two fair dice, given sum 7, probability first is 2?",
+    "choices": [
+      "1/36",
+      "1/2",
+      "1/6",
+      "1/7"
+    ],
+    "correctIndex": 2,
+    "solution": "Six ordered outcomes, only (2,5).",
+    "optionRationales": [
+      "Unconditional",
+      "Wrong count",
+      "Six ordered outcomes, only (2,5).",
+      "Sum not count"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-232",
+    "chapterId": "tg-mathematics-20",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-20-c2"
+    ],
+    "stem": "X~Binomial(4,1/2). P(X=2)?",
+    "choices": [
+      "1/16",
+      "3/8",
+      "1/4",
+      "1/2"
+    ],
+    "correctIndex": 1,
+    "solution": "C(4,2)/16=6/16.",
+    "optionRationales": [
+      "One order",
+      "C(4,2)/16=6/16.",
+      "Wrong count",
+      "Wrong probability"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-233",
+    "chapterId": "tg-mathematics-22",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-22-c2"
+    ],
+    "stem": "Axes rotate anticlockwise 90°. Old equation x=3 becomes?",
+    "choices": [
+      "X=3",
+      "Y=3",
+      "X=−3",
+      "Y=−3"
+    ],
+    "correctIndex": 3,
+    "solution": "Old x=−Y.",
+    "optionRationales": [
+      "No rotation",
+      "Wrong sign",
+      "Wrong axis",
+      "Old x=−Y."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-234",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-23-c4"
+    ],
+    "stem": "For x+y=4, x−y=2, kx+y=7 concurrent, k=?",
+    "choices": [
+      "3",
+      "1",
+      "2",
+      "−2"
+    ],
+    "correctIndex": 2,
+    "solution": "First two meet (3,1), 3k+1=7.",
+    "optionRationales": [
+      "Wrong division",
+      "Parallel",
+      "First two meet (3,1), 3k+1=7.",
+      "Wrong sign"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-235",
+    "chapterId": "tg-mathematics-25",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-25-c1"
+    ],
+    "stem": "Circle diameter endpoints (−2,0),(4,0), equation?",
+    "choices": [
+      "(x+1)²+y²=9",
+      "(x−1)²+y²=9",
+      "(x−1)²+y²=36",
+      "x²+y²=9"
+    ],
+    "correctIndex": 1,
+    "solution": "Centre (1,0), radius 3.",
+    "optionRationales": [
+      "Wrong centre",
+      "Centre (1,0), radius 3.",
+      "Diameter squared",
+      "Wrong centre"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-236",
+    "chapterId": "tg-mathematics-27",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-27-c1"
+    ],
+    "stem": "Directrix of y²=−8x?",
+    "choices": [
+      "x=2",
+      "x=−2",
+      "y=2",
+      "x=8"
+    ],
+    "correctIndex": 0,
+    "solution": "Left-opening, focus x=−2, directrix x=2.",
+    "optionRationales": [
+      "Left-opening, focus x=−2, directrix x=2.",
+      "Focus",
+      "Wrong axis",
+      "Wrong distance"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-237",
+    "chapterId": "tg-mathematics-28",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-28-c1"
+    ],
+    "stem": "Distance between foci of x²/36+y²/20=1?",
+    "choices": [
+      "4",
+      "12",
+      "8",
+      "16"
+    ],
+    "correctIndex": 2,
+    "solution": "c=√16=4, separation 2c=8.",
+    "optionRationales": [
+      "Half distance",
+      "Major axis",
+      "c=√16=4, separation 2c=8.",
+      "Squared c"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-238",
+    "chapterId": "tg-mathematics-29",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-29-c1"
+    ],
+    "stem": "Eccentricity of x²/9−y²/16=1?",
+    "choices": [
+      "4/3",
+      "5/3",
+      "3/5",
+      "1"
+    ],
+    "correctIndex": 1,
+    "solution": "c=5, a=3, e=c/a.",
+    "optionRationales": [
+      "b/a",
+      "c=5, a=3, e=c/a.",
+      "Reciprocal",
+      "Parabola"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-239",
+    "chapterId": "tg-mathematics-32",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-32-c1"
+    ],
+    "stem": "Origin distance to plane 2x−2y+z=9?",
+    "choices": [
+      "3",
+      "9",
+      "1",
+      "81"
+    ],
+    "correctIndex": 0,
+    "solution": "9 divided by normal norm 3.",
+    "optionRationales": [
+      "9 divided by normal norm 3.",
+      "Omits norm",
+      "Wrong division",
+      "Squares"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-240",
+    "chapterId": "tg-mathematics-33",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-33-c1"
+    ],
+    "stem": "Limit (e^(3x)−1)/x as x→0?",
+    "choices": [
+      "1",
+      "0",
+      "1/3",
+      "3"
+    ],
+    "correctIndex": 3,
+    "solution": "Standard exponential limit multiplied by 3.",
+    "optionRationales": [
+      "Omits factor",
+      "Indeterminate",
+      "Inverts",
+      "Standard exponential limit multiplied by 3."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  }
+]

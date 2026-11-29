@@ -1,0 +1,788 @@
+[
+  {
+    "id": "tg-phys-111",
+    "chapterId": "tg-physics-02",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-02-c2"
+    ],
+    "stem": "Rectangle sides 20±0.1 cm and 10±0.2 cm. First-order maximum percentage uncertainty in area?",
+    "choices": [
+      "1.5%",
+      "0.5%",
+      "2.5%",
+      "0.02%"
+    ],
+    "correctIndex": 2,
+    "solution": "Add relative uncertainties 0.1/20+0.2/10=0.025.",
+    "optionRationales": [
+      "Subtracts uncertainties",
+      "Only first side",
+      "Add relative uncertainties 0.1/20+0.2/10=0.025.",
+      "Wrong percentage conversion"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-112",
+    "chapterId": "tg-physics-05",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-05-c3"
+    ],
+    "stem": "2 kg block pulled horizontally by 12 N on level ground, kinetic friction coefficient 0.25, g=10 m/s². Acceleration?",
+    "choices": [
+      "6 m/s²",
+      "3.5 m/s²",
+      "2.5 m/s²",
+      "8.5 m/s²"
+    ],
+    "correctIndex": 1,
+    "solution": "Friction=5 N, net force 7 N, divide by mass.",
+    "optionRationales": [
+      "Ignores friction",
+      "Friction=5 N, net force 7 N, divide by mass.",
+      "Friction acceleration only",
+      "Adds friction"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-113",
+    "chapterId": "tg-physics-07",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-07-c1"
+    ],
+    "stem": "1 kg mass at x=0 and 3 kg mass at x=8 m on a light horizontal rod, pivot at x=6 m. Net gravitational torque about pivot?",
+    "choices": [
+      "Zero",
+      "60 N m",
+      "80 N m",
+      "20 N m"
+    ],
+    "correctIndex": 0,
+    "solution": "Centre of mass is 6 m, directly over pivot.",
+    "optionRationales": [
+      "Centre of mass is 6 m, directly over pivot.",
+      "Ignores opposing torques",
+      "Wrong lever arm",
+      "Ignores both weights"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-114",
+    "chapterId": "tg-physics-08",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-08-c1"
+    ],
+    "stem": "Ideal spring oscillator at displacement A/2 from equilibrium. Fraction of total energy kinetic?",
+    "choices": [
+      "1/4",
+      "1/2",
+      "1",
+      "3/4"
+    ],
+    "correctIndex": 3,
+    "solution": "Potential fraction x²/A²=1/4, leaving 3/4 kinetic.",
+    "optionRationales": [
+      "Potential fraction",
+      "Uses linear displacement",
+      "Only at equilibrium",
+      "Potential fraction x²/A²=1/4, leaving 3/4 kinetic."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-115",
+    "chapterId": "tg-physics-13",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-13-c1"
+    ],
+    "stem": "Gas completes cycle absorbing 900 J and releasing 600 J heat. Net work done by gas?",
+    "choices": [
+      "1500 J",
+      "300 J",
+      "−300 J",
+      "0 J"
+    ],
+    "correctIndex": 1,
+    "solution": "ΔU=0 for cycle, W=net heat=300 J.",
+    "optionRationales": [
+      "Adds magnitudes",
+      "ΔU=0 for cycle, W=net heat=300 J.",
+      "Wrong sign",
+      "Zero ΔU not zero W"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-116",
+    "chapterId": "tg-physics-17",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-17-c2"
+    ],
+    "stem": "In Young's experiment one slit is closed. What happens to interference fringes?",
+    "choices": [
+      "Two-slit interference disappears",
+      "Spacing doubles",
+      "Spacing halves",
+      "Dark fringes become permanently black"
+    ],
+    "correctIndex": 0,
+    "solution": "Two coherent contributions needed; single-slit diffraction can remain.",
+    "optionRationales": [
+      "Two coherent contributions needed; single-slit diffraction can remain.",
+      "No two-slit spacing",
+      "No two-slit spacing",
+      "Confuses diffraction with interference"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-117",
+    "chapterId": "tg-physics-19",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-19-c3"
+    ],
+    "stem": "Charged capacitor disconnected from battery, plate separation doubles, area fixed. Stored energy factor?",
+    "choices": [
+      "1/2",
+      "4",
+      "1",
+      "2"
+    ],
+    "correctIndex": 3,
+    "solution": "Q fixed, C halves, U=Q²/(2C) doubles.",
+    "optionRationales": [
+      "Assumes fixed voltage",
+      "Wrong power",
+      "Capacitance changes",
+      "Q fixed, C halves, U=Q²/(2C) doubles."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-118",
+    "chapterId": "tg-physics-20",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-20-c3"
+    ],
+    "stem": "12 V ideal battery feeds 2 Ω in series with parallel 6 Ω and 3 Ω. Current drawn?",
+    "choices": [
+      "1 A",
+      "2 A",
+      "3 A",
+      "6 A"
+    ],
+    "correctIndex": 2,
+    "solution": "Parallel equivalent 2 Ω, total 4 Ω, I=3 A.",
+    "optionRationales": [
+      "Treats all as series",
+      "Wrong total",
+      "Parallel equivalent 2 Ω, total 4 Ω, I=3 A.",
+      "Omits series resistor"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026,
+    "stimulusId": "tg-phys-118"
+  },
+  {
+    "id": "tg-phys-119",
+    "chapterId": "tg-physics-24",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-24-c1"
+    ],
+    "stem": "Series RL circuit R=6 Ω, XL=8 Ω, supply 20 V RMS. Average power?",
+    "choices": [
+      "24 W",
+      "40 W",
+      "80 W",
+      "32 W"
+    ],
+    "correctIndex": 0,
+    "solution": "Z=10 Ω, I=2 A, P=I²R=24 W.",
+    "optionRationales": [
+      "Z=10 Ω, I=2 A, P=I²R=24 W.",
+      "Apparent power",
+      "Wrong current",
+      "Uses reactance for real power"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-120",
+    "chapterId": "tg-physics-26",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-26-c1"
+    ],
+    "stem": "Stopping potential 2 V for photon energy 5 eV. Work function?",
+    "choices": [
+      "2 eV",
+      "7 eV",
+      "5 eV",
+      "3 eV"
+    ],
+    "correctIndex": 3,
+    "solution": "Maximum KE 2 eV; subtract from 5 eV.",
+    "optionRationales": [
+      "Kinetic energy",
+      "Adds energies",
+      "Photon energy",
+      "Maximum KE 2 eV; subtract from 5 eV."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-103",
+    "chapterId": "tg-chemistry-03",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-03-c4"
+    ],
+    "stem": "Which ground-state molecule is paramagnetic?",
+    "choices": [
+      "N₂",
+      "F₂",
+      "O₂",
+      "H₂"
+    ],
+    "correctIndex": 2,
+    "solution": "O₂ has two unpaired π* electrons.",
+    "optionRationales": [
+      "Paired electrons",
+      "Paired electrons",
+      "O₂ has two unpaired π* electrons.",
+      "Paired electrons"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-104",
+    "chapterId": "tg-chemistry-04",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-04-c1"
+    ],
+    "stem": "Ideal gases at same temperature occupy 2 L at 3 atm and 3 L at 2 atm. Combined in evacuated 6 L vessel at same T. Pressure?",
+    "choices": [
+      "5 atm",
+      "2 atm",
+      "1 atm",
+      "2.5 atm"
+    ],
+    "correctIndex": 1,
+    "solution": "Total nRT=6+6=12 L atm; divide by 6.",
+    "optionRationales": [
+      "Adds pressures",
+      "Total nRT=6+6=12 L atm; divide by 6.",
+      "One sample",
+      "Unweighted average"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-105",
+    "chapterId": "tg-chemistry-05",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-05-c3"
+    ],
+    "stem": "10 g impure CaCO₃ yields 1.76 g CO₂ with excess acid. Molar masses 100 and 44 g/mol. CaCO₃ mass percentage?",
+    "choices": [
+      "17.6%",
+      "44%",
+      "80%",
+      "40%"
+    ],
+    "correctIndex": 3,
+    "solution": "CO₂=0.04 mol, CaCO₃=4 g; 40%.",
+    "optionRationales": [
+      "CO₂ percentage",
+      "CO₂ molar mass",
+      "Doubles amount",
+      "CO₂=0.04 mol, CaCO₃=4 g; 40%."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-106",
+    "chapterId": "tg-chemistry-06",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-06-c2"
+    ],
+    "stem": "C+O₂→CO₂ ΔH=−394 kJ/mol; CO+½O₂→CO₂ ΔH=−283 kJ/mol. ΔH for C+½O₂→CO?",
+    "choices": [
+      "−677 kJ/mol",
+      "+111 kJ/mol",
+      "−111 kJ/mol",
+      "+283 kJ/mol"
+    ],
+    "correctIndex": 2,
+    "solution": "Subtract second reaction from first.",
+    "optionRationales": [
+      "Adds",
+      "Wrong sign",
+      "Subtract second reaction from first.",
+      "Unrelated reverse"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-107",
+    "chapterId": "tg-chemistry-06",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-06-c4"
+    ],
+    "stem": "For ΔH>0 and ΔS>0, when is ΔG negative under constant ΔH and ΔS approximation?",
+    "choices": [
+      "Every positive T",
+      "T>ΔH/ΔS",
+      "T<ΔH/ΔS",
+      "Never"
+    ],
+    "correctIndex": 1,
+    "solution": "ΔG=ΔH−TΔS.",
+    "optionRationales": [
+      "Low T can give positive ΔG",
+      "ΔG=ΔH−TΔS.",
+      "Wrong inequality",
+      "High T favours reaction"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-108",
+    "chapterId": "tg-chemistry-07",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-07-c1"
+    ],
+    "stem": "For exothermic equilibrium, increasing temperature affects equilibrium constant how?",
+    "choices": [
+      "Decreases",
+      "Increases",
+      "Always unchanged",
+      "Becomes zero"
+    ],
+    "correctIndex": 0,
+    "solution": "Favours endothermic reverse reaction, K falls.",
+    "optionRationales": [
+      "Favours endothermic reverse reaction, K falls.",
+      "Endothermic trend",
+      "Temperature affects K",
+      "K positive"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-109",
+    "chapterId": "tg-chemistry-07",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-07-c3"
+    ],
+    "stem": "Buffer has equal concentrations of HA and A⁻, pKa=4.8. Approximate pH?",
+    "choices": [
+      "2.4",
+      "9.2",
+      "4.8",
+      "7.0"
+    ],
+    "correctIndex": 2,
+    "solution": "pH=pKa+log(1)=4.8.",
+    "optionRationales": [
+      "Halves pKa",
+      "Complementary pH",
+      "pH=pKa+log(1)=4.8.",
+      "Not necessarily neutral"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-110",
+    "chapterId": "tg-chemistry-07",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-07-c4"
+    ],
+    "stem": "Adding NaCl to saturated AgCl at fixed T in ideal dilute solution generally does what?",
+    "choices": [
+      "Increases Ksp",
+      "Reduces AgCl molar solubility",
+      "Raises solubility by common-ion effect",
+      "Makes Ksp zero"
+    ],
+    "correctIndex": 1,
+    "solution": "Added chloride favours precipitation.",
+    "optionRationales": [
+      "Ksp fixed at T",
+      "Added chloride favours precipitation.",
+      "Opposite effect",
+      "Ksp positive"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-111",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-13-c2"
+    ],
+    "stem": "Which alkene shows geometrical isomerism?",
+    "choices": [
+      "But-2-ene",
+      "But-1-ene",
+      "2-methylpropene",
+      "Ethene"
+    ],
+    "correctIndex": 0,
+    "solution": "Each double-bond carbon of but-2-ene has H and CH₃.",
+    "optionRationales": [
+      "Each double-bond carbon of but-2-ene has H and CH₃.",
+      "Terminal CH₂",
+      "Identical methyls",
+      "Identical hydrogens"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-112",
+    "chapterId": "tg-chemistry-14",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-14-c1"
+    ],
+    "stem": "In ideal BCC lattice, touching atoms lie along which line?",
+    "choices": [
+      "Face diagonal only",
+      "Cube edges",
+      "No diagonal",
+      "Body diagonal"
+    ],
+    "correctIndex": 3,
+    "solution": "Corner-centre-corner contact along body diagonal.",
+    "optionRationales": [
+      "FCC relation",
+      "SC relation",
+      "Contact exists",
+      "Corner-centre-corner contact along body diagonal."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026,
+    "stimulusId": "tg-chem-112"
+  },
+  {
+    "id": "tg-chem-113",
+    "chapterId": "tg-chemistry-15",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-15-c3"
+    ],
+    "stem": "Ideal dilute 0.1 molal CaCl₂ fully dissociates. Freezing depression relative to 0.1 molal glucose?",
+    "choices": [
+      "1",
+      "3",
+      "2",
+      "1/3"
+    ],
+    "correctIndex": 1,
+    "solution": "i=3 for CaCl₂, i=1 for glucose.",
+    "optionRationales": [
+      "Ignores dissociation",
+      "i=3 for CaCl₂, i=1 for glucose.",
+      "Counts ion types only",
+      "Inverts ratio"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-114",
+    "chapterId": "tg-chemistry-16",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-16-c1"
+    ],
+    "stem": "E° Cu²⁺/Cu=+0.34 V and Zn²⁺/Zn=−0.76 V. Metal oxidised and spontaneous E°cell?",
+    "choices": [
+      "Zn, 1.10 V",
+      "Cu, 1.10 V",
+      "Zn, −0.42 V",
+      "Cu, −1.10 V"
+    ],
+    "correctIndex": 0,
+    "solution": "Zn oxidised; 0.34−(−0.76)=1.10.",
+    "optionRationales": [
+      "Zn oxidised; 0.34−(−0.76)=1.10.",
+      "Wrong anode",
+      "Adds potentials",
+      "Nonspontaneous direction"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-115",
+    "chapterId": "tg-chemistry-16",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-16-c3"
+    ],
+    "stem": "Unit of first-order rate constant when time measured in seconds?",
+    "choices": [
+      "mol L⁻¹ s⁻¹",
+      "L mol⁻¹ s⁻¹",
+      "s",
+      "s⁻¹"
+    ],
+    "correctIndex": 3,
+    "solution": "r=k[A]; k has reciprocal time unit.",
+    "optionRationales": [
+      "Rate unit",
+      "Second-order unit",
+      "Inverse needed",
+      "r=k[A]; k has reciprocal time unit."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-116",
+    "chapterId": "tg-chemistry-17",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-17-c1"
+    ],
+    "stem": "At fixed T, physical adsorption of gas on solid typically increases when what changes?",
+    "choices": [
+      "Gas pressure decreases",
+      "Surface area becomes zero",
+      "Gas pressure increases",
+      "Adsorbent removed"
+    ],
+    "correctIndex": 2,
+    "solution": "Greater pressure increases occupancy until saturation.",
+    "optionRationales": [
+      "Opposite trend",
+      "No sites",
+      "Greater pressure increases occupancy until saturation.",
+      "No adsorbent"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-117",
+    "chapterId": "tg-chemistry-20",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-20-c2"
+    ],
+    "stem": "Coordination number of Co in [Co(en)₃]³⁺, en bidentate?",
+    "choices": [
+      "6",
+      "3",
+      "9",
+      "2"
+    ],
+    "correctIndex": 0,
+    "solution": "Three ligands each supply two donor atoms.",
+    "optionRationales": [
+      "Three ligands each supply two donor atoms.",
+      "Counts ligands",
+      "Wrong product",
+      "One ligand"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-118",
+    "chapterId": "tg-chemistry-22",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-22-c2"
+    ],
+    "stem": "Heating a protein to denature it typically disrupts what?",
+    "choices": [
+      "All peptide bonds necessarily",
+      "All amino acid atoms",
+      "Atomic nuclei",
+      "Higher-order folding"
+    ],
+    "correctIndex": 3,
+    "solution": "Denaturation disrupts folding without necessarily cleaving backbone.",
+    "optionRationales": [
+      "Hydrolysis not necessary",
+      "Atoms remain",
+      "Not nuclear process",
+      "Denaturation disrupts folding without necessarily cleaving backbone."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-119",
+    "chapterId": "tg-chemistry-24",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-24-c2"
+    ],
+    "stem": "Typical SN2 reaction at a stereogenic carbon gives what geometric outcome?",
+    "choices": [
+      "Retention necessarily",
+      "Complete racemisation necessarily",
+      "Inversion",
+      "No change ever"
+    ],
+    "correctIndex": 2,
+    "solution": "Backside attack inverts tetrahedral geometry.",
+    "optionRationales": [
+      "Not typical SN2",
+      "Often SN1",
+      "Backside attack inverts tetrahedral geometry.",
+      "Geometry changes"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-120",
+    "chapterId": "tg-chemistry-25",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-25-c2"
+    ],
+    "stem": "Which reagent distinguishes ethanal from propanone in usual qualitative testing?",
+    "choices": [
+      "Water alone",
+      "Tollens reagent",
+      "NaCl solution",
+      "Universal indicator alone"
+    ],
+    "correctIndex": 1,
+    "solution": "Ethanal reduces Tollens reagent to silver; propanone normally does not.",
+    "optionRationales": [
+      "No selective test",
+      "Ethanal reduces Tollens reagent to silver; propanone normally does not.",
+      "No selective redox",
+      "Not diagnostic"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  }
+]
