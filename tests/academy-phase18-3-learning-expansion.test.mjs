@@ -84,7 +84,7 @@ test('expanded content improves actual mapped unit and concept depth without new
  for(const q of questions)assert.ok(plans.some(p=>p.practice.some(g=>g.questionIds.includes(q.id))),q.id);
  for(const l of lessons)assert.ok(plans.some(p=>p.steps.some(s=>s.lessons.some(x=>x.id===l.id))),l.id);
  assert.equal(conceptPages.length,110);
- const audit=auditAcademic();assert.equal(audit.summary.lessons,180);assert.equal(audit.summary.questions,556);
+ const audit=auditAcademic();assert.equal(audit.summary.lessons,180);assert.equal(audit.summary.questions,624);
  assert.equal(audit.summary.shortSolutionScreen,0);assert.equal(audit.summary.exactStemGroups,0);assert.equal(audit.summary.exactSolutionGroups,0);
  assert.equal(audit.currentCycleVerified,false);assert.equal(audit.publicationReady,false);
 });
