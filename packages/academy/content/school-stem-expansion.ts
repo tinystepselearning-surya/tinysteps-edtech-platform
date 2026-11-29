@@ -6,7 +6,7 @@ export const chapterSources={
  grade7:'https://ciet.ncert.gov.in/activity/grade7?lang=en',
  grade7Part2:'https://ciet.ncert.gov.in/audio-book/137'
 } as const;
-export type ChapterMapping={lessonId:string;grade:6|7;book:'Ganita Prakash'|'Curiosity';chapter:number;topic:string;source:string;scope:'chapter-reference-checked'};
+export type ChapterMapping={lessonId:string;grade:6|7;book:'Ganita Prakash'|'Curiosity';chapter:number;topic:string;source:string;scope:'chapter-reference-checked'|'extension-reference'};
 const map=(lessonId:string,grade:6|7,book:ChapterMapping['book'],chapter:number,topic:string):ChapterMapping=>({lessonId,grade,book,chapter,topic,source:grade===6?chapterSources.grade6:chapterSources.grade7,scope:'chapter-reference-checked'});
 export const chapterMappings=[
  map('stem-fractions',6,'Ganita Prakash',7,'Fractions'),
@@ -17,7 +17,7 @@ export const chapterMappings=[
  map('stem-magnets',6,'Curiosity',4,'Magnets'),
  map('stem-water',6,'Curiosity',8,'States of water'),
  map('stem-germination',6,'Curiosity',2,'Seed germination'),
- map('stem-decimals',7,'Ganita Prakash',3,'Decimal numbers'),
+ {...map('stem-decimals',7,'Ganita Prakash',3,'Decimal numbers'),scope:'extension-reference' as const},
  map('stem-circuit',7,'Curiosity',3,'Electric circuits'),
  map('stem-indicators',7,'Curiosity',2,'Acidic, basic and neutral substances'),
  map('stem-plant-food',7,'Curiosity',10,'Plant life processes')
@@ -80,4 +80,14 @@ export const chapterChecks=[
  q('stem-check-circuit-2','A working lamp is connected to both cell terminals through wires and a closed switch. What does the ideal model predict?',['Lamp off','Cell disappears','Lamp on','No possible path'],2,'The source and complete conducting path allow current through the lamp.','apply'),
  q('stem-check-circuit-3','A wire breaks in the only path while the switch stays closed. What changes?',['The path is interrupted and the lamp goes off','The lamp gets brighter','The cell gains energy','The current doubles'],0,'A single break opens the simple series loop.','apply'),
  q('stem-check-circuit-4','A lamp does not glow despite a closed switch. Which is a reasonable next explanation to check?',['All electric cells are broken','Switches never work','Current cannot travel in wires','The cell, lamp or another connection may be faulty'],3,'A closed switch is not sufficient if another component or connection fails.','reason')]}
+,{id:'stem-check-g6-angles',grade:6,lessonId:'stem-angle-turn',title:'Lines and angles: concept checkpoint',questions:[
+ q('stem-check-angle-1','What is the common endpoint of the two rays of an angle called?',['Centre of mass','Vertex','Diameter','Parallel line'],1,'The rays share a vertex.','understand'),
+ q('stem-check-angle-2','Which turn is greater than a right angle but less than a straight angle?',['30 degrees','90 degrees','150 degrees','180 degrees'],2,'150 degrees is between 90 and 180.','apply'),
+ q('stem-check-angle-3','A turn of 45 degrees followed by another 45 degrees in the same direction gives what angle?',['90 degrees','45 degrees','180 degrees','135 degrees'],0,'The turns add to 90 degrees.','apply'),
+ q('stem-check-angle-4','Two drawings show rays pointing in identical directions, but one pair of rays is drawn twice as long. What changes?',['The angle doubles','The angle halves','The vertex disappears','The angle remains the same'],3,'The directions, rather than the drawn ray lengths, determine angle size.','reason')]},
+ {id:'stem-check-g7-heat',grade:7,lessonId:'stem-heat',title:'Heat transfer: concept checkpoint',questions:[
+ q('stem-check-heat-1','Between a hotter object and a colder object, which way does net thermal energy transfer spontaneously?',['Cold to hot','Hot to cold','Neither way','Always upwards'],1,'Net spontaneous transfer occurs from hotter to colder.','understand'),
+ q('stem-check-heat-2','Warm water circulates inside a container. Which transfer mode involves this bulk movement?',['Radiation','Reflection','Convection','Freezing'],2,'Convection involves fluid movement.','apply'),
+ q('stem-check-heat-3','Sunlight reaches Earth through space. Which process transfers energy through this nearly empty region?',['Radiation','Conduction','Convection','Condensation'],0,'Electromagnetic radiation can travel through a vacuum.','apply'),
+ q('stem-check-heat-4','Why does adding an insulating handle to a metal utensil help reduce energy transfer to a hand?',['The handle creates cold energy','It stops all radiation everywhere','It removes the temperature difference instantly','It reduces conduction along the path to the hand'],3,'An insulating material conducts thermal energy poorly compared with metal.','reason')]}
 ] as const;
