@@ -16,3 +16,14 @@ test('P07A academic and commercial review preserves source pathways, registry an
  assert.equal(m.programmeCourseRelationship.canonicalFieldAllocated,false);assert.equal(m.programmeCourseRelationship.reviewStorageOnly,true);
  assert.deepEqual(m.commercialPolicy,{physicalBillingBasis:'annual-obligation',collectionReporting:'monthwise-payment-receipts',monthlyRecurringBilling:false,feeAmountsApproved:false,financeWrites:false,onlinePricing:'separate-unapproved'});
 });
+
+test('P07B planning never approves capacity, allocates seats or publishes offerings',()=>{
+ const m=JSON.parse(read('../infrastructure/admissions/production/academic-planning-review.proposed.json'));
+ const b=JSON.parse(read('../infrastructure/admissions/production/academic-commercial-binding.proposed.json'));
+ const c=JSON.parse(read('../docs/architecture/EDX_ADMISSIONS_A05_G1_OS_RECORD_CROSSWALK.json'));
+ assert.equal(m.source.osCommit,b.source.osCommit);assert.equal(m.status,'review-only');assert.equal(m.productionAuthorized,false);assert.equal(m.productionEndpoint,null);assert.equal(m.extensionAllocation,null);
+ assert.ok(m.canonicalFamilies.every(code=>c.records.some(r=>r.code===code)));assert.deepEqual(m.reviewKinds,['year','offering','intake']);
+ assert.equal(m.authority.requiresCurrentCatalogueGrant,true);assert.equal(m.authority.grantIssuerEnabled,false);assert.notEqual(m.authority.physical,b.authority.physical);assert.notEqual(m.authority.online,b.authority.online);
+ assert.equal(m.yearPolicy.overlapAllowed,false);assert.equal(m.yearPolicy.archiveReleasesDates,false);assert.equal(m.deliveryPolicy.onlineCampusAllowed,false);assert.equal(m.deliveryPolicy.physicalCampusRequired,true);assert.equal(m.deliveryPolicy.sessionSizeIsIntakeCapacity,false);assert.equal(m.deliveryPolicy.formatAvailabilityVerified,false);
+ assert.equal(m.intakePolicy.capacityHistoryRetained,true);assert.equal(m.intakePolicy.proposedCapacityOnly,true);assert.equal(m.intakePolicy.confirmedCapacity,null);assert.equal(m.intakePolicy.availableSeats,null);assert.equal(m.intakePolicy.admissionsOpen,false);assert.equal(m.intakePolicy.aggregateCapacityApproved,false);assert.equal(m.intakePolicy.seatReservationsEnabled,false);assert.equal(m.canonicalWrites,false);assert.equal(m.financeWrites,false);
+});
