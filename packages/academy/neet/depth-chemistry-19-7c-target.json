@@ -1008,8 +1008,8 @@
           "rationale": "A species is not smaller than itself."
         },
         {
-          "text": "A neutral sodium atom with same electron count and nucleus",
-          "rationale": "Its radius would not be reduced by the stated ionisation."
+          "text": "A sodium atom with an electron excited to a higher shell",
+          "rationale": "Excitation to a higher shell does not produce the compact closed-shell cation."
         }
       ],
       "correct": 0,
