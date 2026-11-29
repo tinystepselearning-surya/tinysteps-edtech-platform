@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "notes": "Original offline explanatory cards, not validated lab procedures or evidence that prior resources fully cover the activities.",
+  "activities": [
+    {
+      "id": "physics-exp-01",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 1,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-dimensions",
+      "topic": "Instrument: vernier caliper",
+      "explanation": "Recognise outside jaws, inside jaws and depth rod; combine main-scale reading with coincident vernier division and subtract signed zero error.",
+      "workedExample": "Main scale 2.4 cm; fourth coincidence, least count 0.01 cm; zero error +0.02 cm. Corrected reading = 2.4+0.04−0.02=2.42 cm.",
+      "searchTerms": [
+        "vernier",
+        "caliper"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-02",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 2,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-dimensions",
+      "topic": "Instrument: screw gauge",
+      "explanation": "Use pitch divided by circular divisions as least count; correct the main-plus-circular reading for signed zero error.",
+      "workedExample": "Pitch 0.5 mm and 50 divisions give 0.01 mm least count. A reading of 1.25 mm with −0.03 mm zero error becomes 1.28 mm.",
+      "searchTerms": [
+        "screw gauge"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-03",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 3,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-mechanics",
+      "topic": "Damped pendulum",
+      "explanation": "Plot amplitude squared versus elapsed time; for small angular displacement the turning-point mechanical energy is proportional to amplitude squared.",
+      "workedExample": "If amplitude decreases from 6 cm to 3 cm, the turning-point energy falls to (3/6)²=1/4 of its initial value.",
+      "searchTerms": [
+        "amplitude",
+        "pendulum"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-04",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 4,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-mechanics",
+      "topic": "Metre rule and moments",
+      "explanation": "At balance, clockwise and anticlockwise moments about the pivot are equal; account for the rule's own weight if its centre of mass is not at the pivot.",
+      "workedExample": "A 60 g mass at 20 cm from the pivot balances an unknown mass 30 cm on the other side. For a balanced rule itself, unknown = 60×20/30=40 g.",
+      "searchTerms": [
+        "metre scale",
+        "principle of moments",
+        "metre rule"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-05",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 5,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-mechanics",
+      "topic": "Young modulus of a wire",
+      "explanation": "Compare axial stress and longitudinal strain in the elastic region; measure original length, cross-section and extension.",
+      "workedExample": "For L=2 m, A=1 mm², F=50 N and extension 0.5 mm, Y=FL/(AΔL)=2×10¹¹ Pa.",
+      "searchTerms": [
+        "young",
+        "modulus"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-06",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 6,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-fluids",
+      "topic": "Capillarity and detergents",
+      "explanation": "For a thin cylindrical tube, h=2γ cosθ/(ρgr). A detergent can reduce surface tension; contact angle may also change, so isolate it when comparing.",
+      "workedExample": "If γ falls to half with density, wetting angle and radius fixed, the magnitude of rise halves.",
+      "searchTerms": [
+        "capillary",
+        "detergent"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-07",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 7,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-fluids",
+      "topic": "Viscosity from a falling sphere",
+      "explanation": "At low Reynolds number and terminal speed, viscous drag balances buoyancy-corrected weight; v=2r²(ρsphere−ρliquid)g/(9η).",
+      "workedExample": "For the same liquid and sphere density, doubling sphere radius quadruples predicted terminal speed only within the Stokes regime.",
+      "searchTerms": [
+        "terminal velocity",
+        "viscosity",
+        "stokes"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-08",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 8,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-thermal-sound",
+      "topic": "Air-column resonance",
+      "explanation": "For successive resonances in a closed-open column at fixed frequency, their length difference is λ/2; approximately constant end correction cancels.",
+      "workedExample": "Adjacent resonances differ by 0.34 m at 500 Hz. λ=0.68 m, hence sound speed=340 m/s.",
+      "searchTerms": [
+        "resonance tube",
+        "resonance length"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-09",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 9,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-thermal-sound",
+      "topic": "Mixture calorimetry",
+      "explanation": "Use heat lost = heat gained when the system is effectively insulated; include calorimeter heat capacity if significant.",
+      "workedExample": "A 100 g solid at 80°C warms 100 g water from 20°C to 25°C. Ignoring losses and vessel heat capacity, csolid=4.2×5/55≈0.382 J g⁻¹ K⁻¹.",
+      "searchTerms": [
+        "method of mixtures",
+        "calorimetry"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-10",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 10,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-electric",
+      "topic": "Wire resistivity by bridge",
+      "explanation": "At balance the resistance ratio equals the ratio of uniform bridge-wire lengths. Obtain material resistivity from ρ=RA/L.",
+      "workedExample": "An unknown in the left gap balances 4 Ω on the right at 60 cm. R=6 Ω. For L=2 m and A=0.5 mm², ρ=1.5×10⁻⁶ Ω m.",
+      "searchTerms": [
+        "metre bridge",
+        "meter bridge",
+        "resistivity"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-11",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 11,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-electric",
+      "topic": "Resistance by Ohm plot",
+      "explanation": "At fixed temperature, V plotted against I has slope R for an ohmic component; a graph with I vertical has slope conductance.",
+      "workedExample": "Voltage changes from 2 V to 6 V as current changes from 0.2 A to 0.6 A. R=4/0.4=10 Ω.",
+      "searchTerms": [
+        "ohm",
+        "voltage-current",
+        "current-voltage"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-12",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 12,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-electric",
+      "topic": "Galvanometer half-deflection",
+      "explanation": "A shunt diverts current from the galvanometer. With a large series resistance compared with galvanometer resistance, the half-deflection shunt approximately equals galvanometer resistance; figure of merit is current per division.",
+      "workedExample": "For 30 divisions at 60 μA, figure of merit=2 μA/division. The shunt approximation depends on the series resistance.",
+      "searchTerms": [
+        "half deflection",
+        "half-deflection",
+        "figure of merit"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-13",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 13,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-optics",
+      "topic": "Focal lengths by parallax",
+      "explanation": "Remove relative apparent motion of a reference pin and an image by matching their apparent positions. Use the correct real/virtual image arrangement for convex mirror, concave mirror and convex lens.",
+      "workedExample": "For a convex lens, an object and real image each 30 cm away give f=uv/(u+v)=15 cm using positive distance magnitudes. Mirror arrangements require their appropriate signed relations.",
+      "searchTerms": [
+        "parallax",
+        "focal length"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-14",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 14,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-experiment-optics",
+      "topic": "Prism deviation curve",
+      "explanation": "At minimum deviation in symmetric passage, angle of incidence equals emergence; for a prism in air n=sin((A+δmin)/2)/sin(A/2).",
+      "workedExample": "For A=60° and minimum deviation 30°, n=sin45°/sin30°=√2≈1.414.",
+      "searchTerms": [
+        "prism",
+        "minimum deviation"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-15",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 15,
+      "pdfPages": [
+        7,
+        7
+      ],
+      "conceptId": "physics-experiment-optics",
+      "topic": "Glass slab apparent depth",
+      "explanation": "For normal viewing through a plane parallel slab, refractive index relative to air is approximately real thickness divided by apparent thickness; travelling microscope readings locate the two planes.",
+      "workedExample": "A slab 9 mm thick appears 6 mm thick under near-normal viewing. n≈9/6=1.5.",
+      "searchTerms": [
+        "travelling microscope",
+        "traveling microscope",
+        "apparent depth"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-16",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 16,
+      "pdfPages": [
+        7,
+        7
+      ],
+      "conceptId": "physics-experiment-electronics",
+      "topic": "p–n junction characteristics",
+      "explanation": "Compare forward current after the turn-on region with small reverse current before breakdown; the response is nonlinear and temperature dependent.",
+      "workedExample": "An ordinary forward-biased junction changes current substantially for small voltage changes; it is not an ohmic resistor.",
+      "searchTerms": [
+        "diode",
+        "reverse bias"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-17",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 17,
+      "pdfPages": [
+        7,
+        7
+      ],
+      "conceptId": "physics-experiment-electronics",
+      "topic": "Zener reverse characteristic",
+      "explanation": "Identify the reverse-breakdown knee; with suitable current limiting and within rating, voltage remains approximately constant as current varies.",
+      "workedExample": "If reverse voltage changes little near 5.1 V as current increases within the rated operating region, the nominal breakdown voltage is about 5.1 V.",
+      "searchTerms": [
+        "zener",
+        "breakdown"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "physics-exp-18",
+      "unitId": "neet26-physics-20",
+      "officialActivity": 18,
+      "pdfPages": [
+        7,
+        7
+      ],
+      "conceptId": "physics-experiment-electronics",
+      "topic": "Component recognition",
+      "explanation": "Distinguish diodes and LEDs by polarity markings and typical electrical behaviour, resistors by resistance, and capacitors by charge storage and transient response. Markings vary by package.",
+      "workedExample": "A component marked 104 in a common capacitor marking convention is 10×10⁴ pF=100 nF; verify package conventions instead of identifying by appearance alone.",
+      "searchTerms": [
+        "component identification",
+        "capacitor",
+        "led"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    }
+  ]
+}
