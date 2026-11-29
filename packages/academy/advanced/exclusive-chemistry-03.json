@@ -109,9 +109,9 @@
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
-      "stem": "An ideal buffer contains 0.020 M HA and 0.080 M A⁻, with Ka=10⁻⁵. A sparingly soluble salt MA (M⁺ and A⁻) has Ksp=4×10⁻⁹. Neglect changes in buffer composition at precipitation onset. Find 10⁸ times the free M⁺ concentration in mol/L at onset.",
+      "stem": "At pH=6 an ideal buffer has total analytical HA plus A⁻ concentration 0.11 M, with Ka=10⁻⁵. A sparingly soluble salt MA has Ksp=5×10⁻⁹. Neglect changes in buffer composition at precipitation onset. Find 10⁸ times the free M⁺ concentration in mol/L at onset.",
       "correct": "5",
-      "solution": "Onset requires [M⁺][A⁻]=Ksp; [M⁺]=4×10⁻⁹/.080=5×10⁻⁸ M. Buffer pH is 5+log₁₀4; free anion concentration, not total acid, enters Ksp.",
+      "solution": "At pH 6, [A⁻]/[HA]=Ka/[H⁺]=10. Mass balance gives [A⁻]=.11×10/11=.10 M. At onset [M⁺][A⁻]=Ksp, so [M⁺]=5×10⁻⁸ M.",
       "calibrationStatus": "pending-independent-review"
     },
     {

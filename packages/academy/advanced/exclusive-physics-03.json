@@ -780,9 +780,9 @@
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
-      "stem": "A thin converging lens of focal length 15 cm forms an image of an object 30 cm to its left. A second converging lens of focal length 10 cm lies 50 cm to the right of the first. Find final image distance from the second lens, positive rightward, in cm.",
-      "correct": "20",
-      "solution": "First image v₁=1/(1/15−1/30)=30 cm right. It is 20 cm left of lens two, giving v₂=1/(1/10−1/20)=20 cm.",
+      "stem": "A thick biconvex glass lens (index 1.5) in air has first and second spherical radii +10 cm and −10 cm in a left-to-right Cartesian convention, with vertex separation 4 cm. Parallel paraxial rays enter from the left. Find the image distance from the second vertex in cm, positive rightward. Round to six decimals.",
+      "correct": "9.285714",
+      "solution": "Refraction formula n₂/v−n₁/u=(n₂−n₁)/R. First surface forms a converging bundle aimed 30 cm to its right inside glass. At the second surface that point is a virtual object with u=+26 cm. Hence 1/v−1.5/26=(1−1.5)/(−10)=.05, so v=65/7 cm.",
       "calibrationStatus": "pending-independent-review"
     },
     {

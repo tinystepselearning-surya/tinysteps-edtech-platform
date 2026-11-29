@@ -91,30 +91,10 @@
       "review": "pending",
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
-      "format": "single-choice",
-      "stem": "A complex number z=x+iy satisfies |z−3|=2|z|. What is the square of the radius of its locus?",
-      "options": [
-        {
-          "id": "a",
-          "text": "16"
-        },
-        {
-          "id": "b",
-          "text": "9"
-        },
-        {
-          "id": "c",
-          "text": "1"
-        },
-        {
-          "id": "d",
-          "text": "4"
-        }
-      ],
-      "correct": [
-        "d"
-      ],
-      "solution": "Square: (x−3)²+y²=4(x²+y²), or x²+y²+2x−3=0. Complete square to obtain (x+1)²+y²=4.",
+      "format": "numeric",
+      "stem": "A complex number z not equal to −2 or 4 satisfies arg((z+2)/(z−4))=π/2, using the principal argument. Find the maximum possible magnitude of its imaginary part.",
+      "correct": "3",
+      "solution": "The angle between vectors z+2 and z−4 is a right angle. Equivalently Re((z+2)overline(z−4))=0 gives (x−1)²+y²=9. Positive imaginary part of the ratio selects the lower semicircle; at (1,−3) the ratio is +i. Thus |Im z|=3 at the lowest point.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -773,9 +753,9 @@
       "provenance": "original-draft",
       "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
-      "stem": "A point on y²=12x lies at distance 12 from the focus and has positive y. Find its y-coordinate squared.",
-      "correct": "108",
-      "solution": "Focus (3,0), directrix x=−3. Focal distance equals x+3=12, so x=9 and y²=108.",
+      "stem": "On the right branch of hyperbola x²/16−y²/9=1 a point has x=8. Find its distance from the right focus.",
+      "correct": "6",
+      "solution": "Here a=4,c=5,e=5/4; right directrix x=16/5. Distance to right focus is e(8−16/5)=6. Check y²=27, so distance √((8−5)²+27)=6.",
       "calibrationStatus": "pending-independent-review"
     },
     {
