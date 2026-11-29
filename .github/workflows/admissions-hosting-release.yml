@@ -2,6 +2,8 @@ name: Admissions informational Hosting release verification (no deployment)
 on:
   pull_request:
     paths:
+      - 'scripts/search-release.mjs'
+      - 'tests/search-release.test.mjs'
       - 'scripts/admissions-institutional-experience.mjs'
       - 'scripts/admissions-multibrand-enrichment.css'
       - 'scripts/verify-admissions-multibrand.mjs'
@@ -28,9 +30,14 @@ jobs:
       - run: node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs
+      - run: node --test tests/search-release.test.mjs
+      - name: Validate final Admissions search artifact
+        run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
       - name: Capture candidate manifest (not deployment approval)
         uses: actions/upload-artifact@v4
         with:
           name: admissions-hosting-release-candidate
-          path: release-evidence/admissions-hosting-release/manifest.json
+          path: |
+            release-evidence/admissions-hosting-release/manifest.json
+            release-evidence/admissions-hosting-release/search-report.json
           if-no-files-found: error
