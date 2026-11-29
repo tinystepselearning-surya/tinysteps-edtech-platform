@@ -1232,8 +1232,8 @@
           "rationale": "This has greater torsional strain."
         },
         {
-          "text": "A planar carbon skeleton with all hydrogens eclipsed",
-          "rationale": "Eclipsing raises energy."
+          "text": "Partially eclipsed during rotation",
+          "rationale": "Moving away from staggered geometry toward eclipsing increases torsional strain."
         },
         {
           "text": "Staggered",
