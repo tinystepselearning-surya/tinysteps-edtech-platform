@@ -339,7 +339,7 @@
     "optionRationales": [
       "Omits Z.",
       "Correct mass per volume.",
-      "Doubles Z.",
+      "Would require twice the actual cell mass.",
       "Not the quotient."
     ],
     "proposedConceptId": null,
@@ -1244,7 +1244,7 @@
     "expectedSubject": "physics",
     "reason": "μmg≥mv²/r gives μmin=100/(40×10)=.25.",
     "optionRationales": [
-      "Inverse of neither correct expression.",
+      "This is larger than the minimum required; the minimum is .25.",
       "Too small.",
       "Tenfold too large.",
       "Correct centripetal condition."
@@ -1320,7 +1320,7 @@
     "optionRationales": [
       "Position of heavier mass.",
       "Correct weighted mean.",
-      "Uses opposite weight assignment.",
+      "Uses the lighter mass as the weight at x=5.",
       "Correct only for equal masses."
     ],
     "proposedConceptId": null,
@@ -2265,7 +2265,7 @@
   },
   {
     "id": "ap26-revision-q-044",
-    "expectedStem": "A coil of 100 turns and area 0.01 m² rotates at 20 rad/s in a 0.5 T field. Find peak generated emf.",
+    "expectedStem": "A coil of 100 turns and area 0.01 m² rotates at 20 rad/s about an axis in its plane perpendicular to a uniform 0.5 T field. Find the peak generated emf.",
     "expectedOptions": [
       "5 V",
       "20 V",
@@ -2273,12 +2273,12 @@
       "10 V"
     ],
     "expectedAnswer": 3,
-    "expectedSolution": "The ideal rotating-coil peak emf is NBAω=100×0.5×0.01×20=10 V.",
+    "expectedSolution": "For rotation about an in-plane axis perpendicular to B, flux linkage is NBA cos(ωt+φ), so peak emf is NBAω=100×0.5×0.01×20=10 V.",
     "expectedChapterId": "ap26-physics-induction",
     "expectedConceptId": "ap26-physics-induction-topic-3",
     "expectedDifficulty": "application",
     "expectedSubject": "physics",
-    "reason": "Assume rotation axis perpendicular to field: Emax=NBAω=100×.01×.5×20=10 V.",
+    "reason": "For rotation about an in-plane axis perpendicular to B, flux linkage is NBA cos(ωt+φ), so peak emf is NBAω=100×0.5×0.01×20=10 V.",
     "optionRationales": [
       "Half peak value.",
       "Omits .5 field factor.",
