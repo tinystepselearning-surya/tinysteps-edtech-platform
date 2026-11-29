@@ -22,7 +22,8 @@ test('shared worked-answer catalogue retains source solutions and option rationa
  const collision=cards.find(c=>c.id==='q-gap-collision-inelastic');assert.equal(collision.answer,'24 J');assert.match(collision.workedExplanation,/36 J/);
 });
 test('cross-programme overlaps and conditional clarifications are non-destructive and publication stays locked',()=>{
- const r=crossProgrammeReview(shared);assert.equal(r.sharedCount,151);assert.equal(r.unitCoverage.length,40);assert.equal(r.registeredUnits,50);assert.equal(r.overlapReview.length,11);assert.equal(r.biologyOverlapReview.length,5);assert.equal(r.wordingProposals.length,2);
+ const r=crossProgrammeReview(shared);assert.equal(r.sharedCount,151);assert.equal(r.unitCoverage.length,40);assert.equal(r.registeredUnits,50);assert.equal(r.overlapReview.length,11);
+ const cross=r.overlapReview.filter(x=>x.crossSubject);assert.equal(cross.length,1);assert.equal(cross[0].left,'question-matter-wave-ratio');assert.equal(cross[0].right,'q-matter-wave-momentum');assert.equal(cross[0].leftSubject,'chemistry');assert.equal(cross[0].rightSubject,'physics');assert.ok(r.overlapReview.filter(x=>!x.crossSubject).every(x=>x.leftSubject===x.rightSubject));assert.equal(r.biologyOverlapReview.length,5);assert.equal(r.wordingProposals.length,2);
  assert.equal(Object.values(r.sourceDifficulty).reduce((x,y)=>x+y,0),151);
  assert.ok(r.overlapReview.every(x=>!x.autoExcluded&&x.status==='manual-semantic-review-required'&&/^[a-f0-9]{64}$/.test(x.leftFingerprint)&&/^[a-f0-9]{64}$/.test(x.rightFingerprint)));
  assert.ok(r.wordingProposals.every(x=>!x.sourceModified&&x.proposedStem!==x.sourceStem));
