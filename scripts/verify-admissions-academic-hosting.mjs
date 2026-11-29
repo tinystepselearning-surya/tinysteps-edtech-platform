@@ -29,7 +29,7 @@ try{
    assert.ok(await block.getByRole('heading',{level:2}).isVisible(),path);
    const sizes=await block.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,viewport:document.documentElement.clientWidth,documentScroll:document.documentElement.scrollWidth}));
    assert.ok(sizes.scroll<=sizes.width+2,path+' academic overflow');assert.ok(sizes.documentScroll<=sizes.viewport+2,path+' viewport overflow');
-   if(path===primary){assert.equal(await block.getByRole('link',{name:'Download structured academic results (JSON)'}).getAttribute('href'),datasetPath);const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];assert.deepEqual(graph.filter(x=>x['@type']==='Dataset'),[datasetSchema()]);}
+   if(path===primary){assert.equal(await page.locator('a[href="'+datasetPath+'"]').count(),0);assert.ok(await block.locator('summary').isVisible());const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];assert.deepEqual(graph.filter(x=>x['@type']==='Dataset'),[datasetSchema()]);}
    else{assert.equal(await block.locator('article').count(),insightCards(path).length);assert.equal(await block.getByRole('link',{name:'Explore the complete historical achievements'}).getAttribute('href'),primary);}
    rows.push({path,width,staticContentVisible:true});
   }

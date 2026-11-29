@@ -361,3 +361,18 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 
 /* AR13: source-labelled, responsive comparisons; no inferred annual trends. */
 .sr-compare-intro{max-width:76ch}.sr-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}.sr-compare-card{min-width:0;border:1px solid #d9e4ef;border-radius:14px;background:#f4f8fc;padding:clamp(14px,2vw,24px)}.sr-compare-card h4{color:#12365e;font-size:1.05rem;margin:0 0 14px}.sr-compare-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}.sr-compare-card dl>div{min-width:0}.sr-compare-card dt{font-size:.78rem;color:#435a72}.sr-compare-card dd{margin:6px 0 0;font:700 clamp(1.4rem,2.6vw,2.1rem)/1.15 var(--display);color:#12365e;overflow-wrap:anywhere}.sr-compare-card dd span{font-size:.58em;color:#435a72;font-weight:500}@media(max-width:640px){.sr-compare-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* AR13B — achievement-only colour and finite, reduced-motion-safe polish. */
+.sr-inner-achievements .sr-result-metrics article{--sr-score-ink:#174e75;--sr-score-bg:#edf6fc;--sr-score-edge:#a8cee3;background:var(--sr-score-bg);color:var(--sr-score-ink);border:1px solid var(--sr-score-edge);border-top:3px solid var(--sr-score-ink);box-shadow:0 3px 12px #1027440a;position:relative;overflow:hidden}
+.sr-inner-achievements .sr-result-metrics article:nth-child(4n+2){--sr-score-ink:#17604f;--sr-score-bg:#eaf6ef;--sr-score-edge:#a6d4bf}
+.sr-inner-achievements .sr-result-metrics article:nth-child(4n+3){--sr-score-ink:#805219;--sr-score-bg:#fff5df;--sr-score-edge:#e6c58a}
+.sr-inner-achievements .sr-result-metrics article:nth-child(4n+4){--sr-score-ink:#79364e;--sr-score-bg:#fbecf1;--sr-score-edge:#e5b6c5}
+.sr-inner-achievements .sr-result-streams article:nth-child(6n+5){--sr-score-ink:#594380;--sr-score-bg:#f2eef9;--sr-score-edge:#cbbce7}
+.sr-inner-achievements .sr-result-streams article:nth-child(6n+6){--sr-score-ink:#245b60;--sr-score-bg:#e9f5f6;--sr-score-edge:#a9d3d5}
+.sr-inner-achievements .sr-result-metrics strong,.sr-inner-achievements .sr-result-metrics h3{color:var(--sr-score-ink)}
+.sr-inner-achievements .sr-result-metrics p{color:#405469}
+.sr-score-meter{display:block;width:100%;height:7px;margin-top:16px;overflow:visible}.sr-score-track{fill:var(--sr-score-edge)}.sr-score-fill{fill:var(--sr-score-ink);transform-origin:left center;transform-box:fill-box}
+@keyframes sr-score-arrive{from{transform:translateY(6px)}to{transform:translateY(0)}}
+@keyframes sr-score-fill-in{from{transform:scaleX(.55)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){.sr-inner-achievements .sr-result-metrics article{animation:sr-score-arrive .5s ease-out both;transition:box-shadow .22s,border-color .22s}.sr-inner-achievements .sr-result-metrics article:nth-child(2n){animation-delay:80ms}.sr-inner-achievements .sr-result-metrics article:nth-child(3n){animation-delay:140ms}.sr-score-fill{animation:sr-score-fill-in .85s ease-out both}@media(hover:hover){.sr-inner-achievements .sr-result-metrics article:hover{box-shadow:0 8px 20px #10274422;border-color:var(--sr-score-ink)}}}
+@media(prefers-reduced-motion:reduce){.sr-inner-achievements .sr-result-metrics article,.sr-score-fill{animation:none;transition:none}}

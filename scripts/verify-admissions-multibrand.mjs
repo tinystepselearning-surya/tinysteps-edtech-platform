@@ -118,6 +118,12 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
    for(const href of await tab.locator('.sr-editorial-panel a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))))assert.equal(await tab.locator(href).count(),1,p.path+' missing '+href);
    if(p.kind==='achievements'){
     assert.deepEqual(await tab.locator('#section-1 .sr-result-metrics strong').allTextContents(),['43','42','34','13']);
+    assert.match(await tab.locator('#section-1').innerText(),/43 individual exam score records published/);
+    assert.doesNotMatch(await tab.locator('#section-1').innerText(),/showcased entries/i);
+    assert.equal(await tab.locator('#section-1 .sr-result-metrics article').evaluateAll(es=>new Set(es.map(e=>getComputedStyle(e).backgroundColor)).size),4);
+    assert.equal(await tab.locator('#section-2 .sr-score-fill').count(),6);
+    assert.deepEqual(await tab.locator('#section-2 .sr-score-fill').evaluateAll(es=>es.map(e=>e.getAttribute('width'))),ipeResults.find(r=>r.edition===2025).rows.map(([,score,max])=>(100*score/max).toFixed(3)));
+    assert.ok(await tab.locator('.sr-result-metrics article,.sr-score-fill').evaluateAll(es=>es.every(e=>getComputedStyle(e).animationName==='none')));
     assert.deepEqual(await tab.locator('#section-2 .sr-result-metrics strong').allTextContents(),ipeResults.find(r=>r.edition===2025).rows.map(([,score,max])=>score+'/'+max));
     assert.equal(await tab.locator('main table').count(),2);
     assert.equal(await tab.locator('main a[href$=".pdf"]').count(),2);
@@ -130,6 +136,9 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
     await tab.locator('#section-5 summary').click();assert.ok(await tab.locator('#section-5 a').first().isVisible());
     assert.match(await tab.locator('#section-3').innerText(),/IIT Kharagpur/);
     assert.match(await tab.locator('#section-3').innerText(),/Gandhi Medical College/);
+    const engineering=await tab.locator('.sr-result-destinations article').nth(1).locator('li').allTextContents();
+    assert.equal(engineering.filter(x=>x==='JNTU Hyderabad').length,1);
+    assert.ok(!engineering.includes('JNTU')&&!engineering.includes('JNTU Sultanpur'));
     assert.doesNotMatch(await tab.locator('main').innerText(),/993\/1000|468\/470|All India Rank 55/);
    }
    if(p.kind==='methodology')assert.equal(await tab.locator('.sr-editorial-journey li').count(),5);
@@ -297,6 +306,18 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
   }
  }
  console.log('Programme hero motion: 4 animation, pause and reduced-motion cases plus 12 responsive checks.');
+ await motionTab.emulateMedia({reducedMotion:'no-preference'});
+ await motionTab.setViewportSize({width:1440,height:900});
+ await motionTab.goto(origin+'/sri-rama/achievements/');
+ const achievementTile=motionTab.locator('#section-1 .sr-result-metrics article').first(),scoreFill=motionTab.locator('#section-2 .sr-score-fill').first();
+ assert.equal(await achievementTile.evaluate(e=>getComputedStyle(e).animationName),'sr-score-arrive');
+ assert.equal(await scoreFill.evaluate(e=>getComputedStyle(e).animationName),'sr-score-fill-in');
+ assert.equal(await scoreFill.evaluate(e=>getComputedStyle(e).animationIterationCount),'1');
+ const restingShadow=await achievementTile.evaluate(e=>getComputedStyle(e).boxShadow);
+ await achievementTile.hover();await motionTab.waitForFunction(before=>getComputedStyle(document.querySelector('#section-1 .sr-result-metrics article')).boxShadow!==before,restingShadow);
+ await motionTab.emulateMedia({reducedMotion:'reduce'});
+ assert.equal(await scoreFill.evaluate(e=>getComputedStyle(e).animationName),'none');
+ assert.equal(await achievementTile.evaluate(e=>getComputedStyle(e).animationName),'none');
  await motionContext.close();
  // Compact overview only. Measure real layout with motion disabled, no screenshots.
  for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[1440,900]]){

@@ -86,7 +86,7 @@ assert.ok(academicChanged.includes(primary));
 const datasetFile=datasetPath.slice(1);
 writeFileSync(resolve(out,datasetFile),JSON.stringify(academicData,null,2)+'\n',{flag:'wx'});
 const academicHtml=readFileSync(resolve(out,primary.slice(1)+'index.html'),'utf8');
-assert.ok(academicHtml.includes('href="'+datasetPath+'"'));
+assert.ok(!academicHtml.includes('href="'+datasetPath+'"'),'Raw JSON must not appear as a visitor-facing download link');
 const academicGraph=JSON.parse(academicHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 assert.deepEqual(academicGraph.filter(x=>x['@type']==='Dataset'),[datasetSchema()]);
 assert.doesNotMatch(JSON.stringify(academicData),/student_name|hall_ticket|consent_verified|record_id/);

@@ -29,7 +29,7 @@ try{
  assert.match(readFileSync(join(out,'robots.txt'),'utf8'),/User-agent: \*\nAllow: \//);
  const html=readFileSync(join(out,primary.slice(1),'index.html'),'utf8');
  assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1);
- assert.ok(html.includes('href="'+datasetPath+'"'));
+ assert.ok(!html.includes('href="'+datasetPath+'"'));
  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  assert.deepEqual(graph['@graph'].find(x=>x['@type']==='Dataset'),datasetSchema());
  assert.equal(graph['@graph'].filter(x=>x['@type']==='Dataset').length,1);
