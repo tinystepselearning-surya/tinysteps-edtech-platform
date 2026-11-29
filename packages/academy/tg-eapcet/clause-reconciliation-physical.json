@@ -1,0 +1,1982 @@
+[
+  {
+    "questionId": "tg-phys-001",
+    "clauseId": "tg26-p3-03",
+    "expectedStem": "A particle starts at 4 m/s and accelerates uniformly at 3 m/s² for 2 s. What is its final speed?",
+    "expectedChoices": [
+      "10 m/s",
+      "7 m/s",
+      "14 m/s",
+      "6 m/s"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Apply v=u+at=4+3×2=10 m/s.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-002",
+    "clauseId": "tg26-p3-03",
+    "expectedStem": "A particle starts from rest and accelerates at 2 m/s² for 5 s. What distance does it cover?",
+    "expectedChoices": [
+      "5 m",
+      "10 m",
+      "50 m",
+      "25 m"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "With u=0 and constant acceleration, s=at²/2=2×25/2=25 m.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-003",
+    "clauseId": "tg26-p1-02",
+    "expectedStem": "Which fundamental interaction holds electrons in atoms?",
+    "expectedChoices": [
+      "Strong",
+      "Weak",
+      "Electromagnetic",
+      "Gravitational"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Attraction between negative electrons and the positive nucleus is electromagnetic.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-004",
+    "clauseId": "tg26-p1-02",
+    "expectedStem": "Which fundamental interaction primarily governs planetary orbits?",
+    "expectedChoices": [
+      "Strong",
+      "Gravitational",
+      "Weak",
+      "Electromagnetic"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Gravity dominates the large-scale motion of electrically near-neutral planets.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-005",
+    "clauseId": "tg26-p30-03",
+    "expectedStem": "An AM carrier at 1000 kHz has a single 4 kHz message. What is the upper sideband?",
+    "expectedChoices": [
+      "996 kHz",
+      "4 kHz",
+      "1008 kHz",
+      "1004 kHz"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Upper sideband equals carrier plus message frequency.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-006",
+    "clauseId": "tg26-p30-03",
+    "expectedStem": "A conventional AM signal has sidebands at 495 and 505 kHz. What is its bandwidth?",
+    "expectedChoices": [
+      "10 kHz",
+      "5 kHz",
+      "500 kHz",
+      "1000 kHz"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Bandwidth is the upper minus lower sideband, 505−495.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-007",
+    "clauseId": "tg26-p5-05",
+    "expectedStem": "A vehicle travels at the design speed on a frictionless banked circular road. At a fixed banking angle and fixed g, doubling the radius multiplies the design speed by?",
+    "expectedChoices": [
+      "2",
+      "4",
+      "1/2",
+      "√2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "For frictionless banking, tanθ=v²/(rg). Thus v=√(rg tanθ), so the ratio is √2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-008",
+    "clauseId": "tg26-p5-05",
+    "expectedStem": "A vehicle travels at the design speed on a frictionless banked circular road with v=20 m/s, r=80 m and g=10 m/s². Find tanθ.",
+    "expectedChoices": [
+      "2",
+      "1/4",
+      "1/2",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The horizontal normal-force component supplies centripetal acceleration; dividing by its vertical component gives tanθ=v²/(rg)=400/800=1/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-009",
+    "clauseId": "tg26-p7-06",
+    "expectedStem": "A uniform solid sphere of mass m and radius R rolls without slipping at centre-of-mass speed v on a stationary surface. Given I=2mR²/5 about its centre, find its total kinetic energy.",
+    "expectedChoices": [
+      "mv²/2",
+      "7mv²/10",
+      "3mv²/5",
+      "mv²"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "For no-slip rolling, ω=v/R. K=mv²/2+Iω²/2=mv²/2+mv²/5=7mv²/10.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-010",
+    "clauseId": "tg26-p7-06",
+    "expectedStem": "A wheel of radius 0.4 m rolls without slipping on a stationary surface at centre-of-mass speed 2 m/s. Find its angular speed.",
+    "expectedChoices": [
+      "5 rad/s",
+      "0.8 rad/s",
+      "2.4 rad/s",
+      "0.2 rad/s"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "No slip gives v=ωR, hence ω=2/0.4=5 rad/s.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-011",
+    "clauseId": "tg26-p12-05",
+    "expectedStem": "An object obeys Newton's cooling model with constant ambient temperature and constant cooling coefficient. Its excess temperature falls from 60 K to 30 K in 5 min. What is the excess after another 5 min?",
+    "expectedChoices": [
+      "0 K",
+      "20 K",
+      "15 K",
+      "25 K"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Excess temperature follows ΔT(t)=ΔT₀e^(−kt). Each equal 5-min interval multiplies excess by 1/2, giving 15 K.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-012",
+    "clauseId": "tg26-p12-05",
+    "expectedStem": "Ambient 20°C, excess 15 K. Object temperature?",
+    "expectedChoices": [
+      "15°C",
+      "35°C",
+      "20°C",
+      "30°C"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Add ambient and excess.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-013",
+    "clauseId": "tg26-p15-05",
+    "expectedStem": "400 Hz source approaches stationary observer at 20 m/s, v=340. Frequency?",
+    "expectedChoices": [
+      "425 Hz",
+      "375 Hz",
+      "400 Hz",
+      "450 Hz"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "400×340/320=425.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-014",
+    "clauseId": "tg26-p15-05",
+    "expectedStem": "Observer recedes from stationary 500 Hz source at 34 m/s, v=340. Frequency?",
+    "expectedChoices": [
+      "550 Hz",
+      "500 Hz",
+      "475 Hz",
+      "450 Hz"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "500×306/340=450.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-015",
+    "clauseId": "tg26-p1-02",
+    "expectedStem": "Interaction primarily binding quarks in protons?",
+    "expectedChoices": [
+      "Weak",
+      "Electromagnetic",
+      "Gravity",
+      "Strong"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Strong interaction confines quarks.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-016",
+    "clauseId": "tg26-p2-06",
+    "expectedStem": "Dimensions of pressure?",
+    "expectedChoices": [
+      "MLT⁻²",
+      "ML²T⁻²",
+      "ML⁻¹T⁻²",
+      "M⁻¹LT²"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Force divided by area.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-017",
+    "clauseId": "tg26-p3-01",
+    "expectedStem": "Runner moves 40 m east then 15 m west. Displacement?",
+    "expectedChoices": [
+      "25 m east",
+      "55 m east",
+      "25 m west",
+      "55 m west"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Signed sum 40−15 east.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-018",
+    "clauseId": "tg26-p4-03",
+    "expectedStem": "Horizontal launch at 6 m/s from height 20 m, g=10 m/s², no drag. Range?",
+    "expectedChoices": [
+      "6 m",
+      "20 m",
+      "24 m",
+      "12 m"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Fall time √(2h/g)=2 s; range 12 m.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-019",
+    "clauseId": "tg26-p5-04",
+    "expectedStem": "5 kg block slides on level surface, kinetic friction coefficient 0.2, g=10. Friction?",
+    "expectedChoices": [
+      "1 N",
+      "25 N",
+      "10 N",
+      "50 N"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "μmg=0.2×5×10.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-020",
+    "clauseId": "tg26-p6-06",
+    "expectedStem": "2 kg body at 6 m/s sticks to stationary 4 kg body. Frictionless track. KE lost?",
+    "expectedChoices": [
+      "12 J",
+      "24 J",
+      "36 J",
+      "0 J"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Momentum gives speed 2; initial 36 J, final 12 J, difference 24 J.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-021",
+    "clauseId": "tg26-p7-02",
+    "expectedStem": "Perpendicular 12 N force at distance 0.5 m from pivot. Torque?",
+    "expectedChoices": [
+      "24 N m",
+      "12 N m",
+      "0 N m",
+      "6 N m"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "rF=0.5×12.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-022",
+    "clauseId": "tg26-p8-03",
+    "expectedStem": "Ideal small-angle pendulum length quadruples at fixed g. Period factor?",
+    "expectedChoices": [
+      "4",
+      "1/2",
+      "2",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "T∝√L.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-023",
+    "clauseId": "tg26-p9-04",
+    "expectedStem": "Circular orbit radius quadruples at same central mass. Speed factor?",
+    "expectedChoices": [
+      "2",
+      "1/2",
+      "1/4",
+      "1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "v∝r⁻¹/².",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-024",
+    "clauseId": "tg26-p10-03",
+    "expectedStem": "Stress 2×10⁸ Pa, strain 0.001 in elastic region. Young modulus?",
+    "expectedChoices": [
+      "2×10¹¹ Pa",
+      "2×10⁵ Pa",
+      "2×10⁸ Pa",
+      "5×10⁻¹² Pa"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Stress divided by strain.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-025",
+    "clauseId": "tg26-p11-01",
+    "expectedStem": "Pressure increase 3 m below water surface, density 1000 kg/m³, g=10?",
+    "expectedChoices": [
+      "3000 Pa",
+      "10000 Pa",
+      "30000 Pa",
+      "300 Pa"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "ρgh=30000 Pa.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-026",
+    "clauseId": "tg26-p12-02",
+    "expectedStem": "Heat raises 0.5 kg water by 10 K, c=4200 J/kg/K. Amount?",
+    "expectedChoices": [
+      "42000 J",
+      "21000 J",
+      "2100 J",
+      "84000 J"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Q=mcΔT.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-027",
+    "clauseId": "tg26-p13-02",
+    "expectedStem": "Gas absorbs 500 J and does 200 J work. Change in internal energy?",
+    "expectedChoices": [
+      "+300 J",
+      "+700 J",
+      "−300 J",
+      "−700 J"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "ΔU=Q−W=300 J.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-028",
+    "clauseId": "tg26-p14-02",
+    "expectedStem": "Mean translational kinetic energy per ideal gas molecule?",
+    "expectedChoices": [
+      "kBT/2",
+      "3RT/2",
+      "3kBT",
+      "3kBT/2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Three translational degrees each kBT/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-029",
+    "clauseId": "tg26-p15-04",
+    "expectedStem": "Beat frequency of forks 256 Hz and 260 Hz?",
+    "expectedChoices": [
+      "258 Hz",
+      "4 Hz",
+      "516 Hz",
+      "2 Hz"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Absolute difference 4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-030",
+    "clauseId": "tg26-p16-03",
+    "expectedStem": "Thin converging lens f=10 cm, real object distance 20 cm. Image distance magnitude?",
+    "expectedChoices": [
+      "20 cm",
+      "10 cm",
+      "5 cm",
+      "40 cm"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "1/v=1/10−1/20=1/20.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-031",
+    "clauseId": "tg26-p17-03",
+    "expectedStem": "Young double-slit separation doubles, other parameters fixed. Fringe width factor?",
+    "expectedChoices": [
+      "2",
+      "4",
+      "1",
+      "1/2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "β=λD/d.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-032",
+    "clauseId": "tg26-p18-02",
+    "expectedStem": "Point charge separation triples, force magnitude factor?",
+    "expectedChoices": [
+      "1/3",
+      "9",
+      "1/9",
+      "3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Inverse square law.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-033",
+    "clauseId": "tg26-p19-05",
+    "expectedStem": "Two 6 μF capacitors in series. Equivalent?",
+    "expectedChoices": [
+      "3 μF",
+      "12 μF",
+      "6 μF",
+      "36 μF"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Reciprocal sum 1/3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-034",
+    "clauseId": "tg26-p20-03",
+    "expectedStem": "4 Ω resistor carries 3 A. Power?",
+    "expectedChoices": [
+      "12 W",
+      "48 W",
+      "9 W",
+      "36 W"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "I²R=9×4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-035",
+    "clauseId": "tg26-p21-01",
+    "expectedStem": "2 μC charge moves perpendicular to 0.5 T field at 3 m/s. Force magnitude?",
+    "expectedChoices": [
+      "6 μN",
+      "1 μN",
+      "3 μN",
+      "0 μN"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "qvB=2×3×0.5 μN.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-036",
+    "clauseId": "tg26-p22-04",
+    "expectedStem": "Which class is generally weakly repelled in a magnetic field gradient?",
+    "expectedChoices": [
+      "Paramagnetic",
+      "Diamagnetic",
+      "Ferromagnetic",
+      "Perfectly nonmagnetic"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Induced response opposes field.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-037",
+    "clauseId": "tg26-p23-02",
+    "expectedStem": "Flux linkage changes 0.12 Wb-turn in 0.04 s. Average emf magnitude?",
+    "expectedChoices": [
+      "0.0048 V",
+      "0.48 V",
+      "30 V",
+      "3 V"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Δ flux linkage / Δt.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-038",
+    "clauseId": "tg26-p24-06",
+    "expectedStem": "Ideal transformer N₁=500, N₂=100, V₁=240 V RMS. V₂?",
+    "expectedChoices": [
+      "1200 V",
+      "240 V",
+      "48 V",
+      "24 V"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Turns ratio 1/5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-039",
+    "clauseId": "tg26-p25-03",
+    "expectedStem": "Radiation with higher frequency than visible light?",
+    "expectedChoices": [
+      "Infrared",
+      "Ultraviolet",
+      "Microwaves",
+      "Radio waves"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "UV has shorter wavelength than visible.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-040",
+    "clauseId": "tg26-p26-03",
+    "expectedStem": "Frequency f above threshold doubles. Change in maximum photoelectron KE?",
+    "expectedChoices": [
+      "Increases by hf",
+      "Always exactly doubles",
+      "Unchanged",
+      "Becomes zero"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "K=hf−φ, difference hf.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-041",
+    "clauseId": "tg26-p27-03",
+    "expectedStem": "Which hydrogen transition emits Balmer photon?",
+    "expectedChoices": [
+      "n=2 to 1",
+      "n=2 to 3",
+      "n=3 to 2",
+      "n=4 to 3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Balmer transitions end at n=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-042",
+    "clauseId": "tg26-p28-03",
+    "expectedStem": "Half-life 6 h. Fraction remaining after 18 h?",
+    "expectedChoices": [
+      "1/3",
+      "1/8",
+      "1/6",
+      "1/2"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Three half-lives (1/2)³.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-043",
+    "clauseId": "tg26-p29-07",
+    "expectedStem": "NAND output for inputs 1,1?",
+    "expectedChoices": [
+      "0",
+      "1",
+      "2",
+      "Undefined"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Negation of AND gives zero.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-044",
+    "clauseId": "tg26-p30-03",
+    "expectedStem": "Quarter-wave antenna at 100 MHz, c=3×10⁸ m/s. Length?",
+    "expectedChoices": [
+      "3 m",
+      "1.5 m",
+      "0.3 m",
+      "0.75 m"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "λ=3 m, λ/4=0.75 m.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-045",
+    "clauseId": "tg26-p4-03",
+    "expectedStem": "Projectile at 20 m/s and 30° above level ground, g=10 m/s², no drag. Max height and flight time?",
+    "expectedChoices": [
+      "5 m and 2 s",
+      "10 m and 2 s",
+      "5 m and 1 s",
+      "20 m and 4 s"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Vertical speed=10; H=100/20=5, T=2×10/10=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-046",
+    "clauseId": "tg26-p8-02",
+    "expectedStem": "0.5 kg mass on spring k=200 N/m oscillates with amplitude 0.1 m. Max speed and energy?",
+    "expectedChoices": [
+      "4 m/s and 1 J",
+      "2 m/s and 2 J",
+      "20 m/s and 1 J",
+      "2 m/s and 1 J"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "ω=20 rad/s, vmax=ωA=2, E=kA²/2=1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-047",
+    "clauseId": "tg26-p19-05",
+    "expectedStem": "Two 4 μF capacitors in parallel across 12 V. Stored energy?",
+    "expectedChoices": [
+      "288 μJ",
+      "1152 μJ",
+      "576 μJ",
+      "48 μJ"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Ceq=8 μF; E=CV²/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-111",
+    "clauseId": "tg26-p2-04",
+    "expectedStem": "Rectangle sides 20±0.1 cm and 10±0.2 cm. First-order maximum percentage uncertainty in area?",
+    "expectedChoices": [
+      "1.5%",
+      "0.5%",
+      "2.5%",
+      "0.02%"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Add relative uncertainties 0.1/20+0.2/10=0.025.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-112",
+    "clauseId": "tg26-p5-04",
+    "expectedStem": "A 2 kg block is already sliding in the direction of a 12 N horizontal pull on level ground. The kinetic friction coefficient is 0.25 and g=10 m/s². What is its acceleration?",
+    "expectedChoices": [
+      "6 m/s²",
+      "3.5 m/s²",
+      "2.5 m/s²",
+      "8.5 m/s²"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Normal force=mg=20 N, kinetic friction=0.25×20=5 N opposite motion. Net force=7 N in pull direction; a=7/2=3.5 m/s².",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-113",
+    "clauseId": "tg26-p7-02",
+    "expectedStem": "1 kg mass at x=0 and 3 kg mass at x=8 m on a light horizontal rod, pivot at x=6 m. Net gravitational torque about pivot?",
+    "expectedChoices": [
+      "Zero",
+      "60 N m",
+      "80 N m",
+      "20 N m"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Centre of mass is 6 m, directly over pivot.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-114",
+    "clauseId": "tg26-p8-02",
+    "expectedStem": "Ideal spring oscillator at displacement A/2 from equilibrium. Fraction of total energy kinetic?",
+    "expectedChoices": [
+      "1/4",
+      "1/2",
+      "1",
+      "3/4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Potential fraction x²/A²=1/4, leaving 3/4 kinetic.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-115",
+    "clauseId": "tg26-p13-02",
+    "expectedStem": "Gas completes cycle absorbing 900 J and releasing 600 J heat. Net work done by gas?",
+    "expectedChoices": [
+      "1500 J",
+      "300 J",
+      "−300 J",
+      "0 J"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "ΔU=0 for cycle, W=net heat=300 J.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-116",
+    "clauseId": "tg26-p17-03",
+    "expectedStem": "In Young's experiment one slit is closed. What happens to interference fringes?",
+    "expectedChoices": [
+      "Two-slit interference disappears",
+      "Spacing doubles",
+      "Spacing halves",
+      "Dark fringes become permanently black"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Two coherent contributions needed; single-slit diffraction can remain.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-117",
+    "clauseId": "tg26-p19-05",
+    "expectedStem": "Charged capacitor disconnected from battery, plate separation doubles, area fixed. Stored energy factor?",
+    "expectedChoices": [
+      "1/2",
+      "4",
+      "1",
+      "2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Q fixed, C halves, U=Q²/(2C) doubles.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-118",
+    "clauseId": "tg26-p20-03",
+    "expectedStem": "12 V ideal battery feeds 2 Ω in series with parallel 6 Ω and 3 Ω. Current drawn?",
+    "expectedChoices": [
+      "1 A",
+      "2 A",
+      "3 A",
+      "6 A"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Parallel equivalent 2 Ω, total 4 Ω, I=3 A.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-119",
+    "clauseId": "tg26-p24-05",
+    "expectedStem": "Series RL circuit R=6 Ω, XL=8 Ω, supply 20 V RMS. Average power?",
+    "expectedChoices": [
+      "24 W",
+      "40 W",
+      "80 W",
+      "32 W"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Z=10 Ω, I=2 A, P=I²R=24 W.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-120",
+    "clauseId": "tg26-p26-03",
+    "expectedStem": "Stopping potential 2 V for photon energy 5 eV. Work function?",
+    "expectedChoices": [
+      "2 eV",
+      "7 eV",
+      "5 eV",
+      "3 eV"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Maximum KE 2 eV; subtract from 5 eV.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-001",
+    "clauseId": "tg26-c1-04",
+    "expectedStem": "How many orbitals are present in a d subshell?",
+    "expectedChoices": [
+      "3",
+      "5",
+      "7",
+      "10"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "For d, l=2. The number of orbitals is 2l+1=5; ten is the maximum electron count.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-002",
+    "clauseId": "tg26-c1-04",
+    "expectedStem": "What is the maximum number of electrons in the third principal shell?",
+    "expectedChoices": [
+      "8",
+      "10",
+      "18",
+      "32"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The shell capacity is 2n². For n=3, this is 2×9=18.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-003",
+    "clauseId": "tg26-c4-02",
+    "expectedStem": "At constant temperature, pressure triples for a fixed amount of ideal gas. Its volume becomes what?",
+    "expectedChoices": [
+      "One-third",
+      "Three times",
+      "Unchanged",
+      "Nine times"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Boyle's law gives P₁V₁=P₂V₂.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-004",
+    "clauseId": "tg26-c4-03",
+    "expectedStem": "Under which conditions are real-gas deviations generally greatest?",
+    "expectedChoices": [
+      "Low pressure and high temperature",
+      "Low pressure and low density",
+      "Very high temperature at low pressure",
+      "High pressure and low temperature"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Finite molecular volume and intermolecular attractions become more important.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-005",
+    "clauseId": "tg26-c8-04",
+    "expectedStem": "Which dissolved salt commonly causes temporary hardness?",
+    "expectedChoices": [
+      "NaCl",
+      "Ca(HCO₃)₂",
+      "KNO₃",
+      "Na₂SO₄"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Calcium hydrogencarbonate decomposes on boiling and contributes temporary hardness.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-006",
+    "clauseId": "tg26-c8-04",
+    "expectedStem": "Which precipitate forms when calcium hydrogencarbonate decomposes on boiling?",
+    "expectedChoices": [
+      "CaCl₂",
+      "CaSO₄",
+      "CaCO₃",
+      "Na₂CO₃"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The decomposition produces insoluble calcium carbonate, carbon dioxide and water.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-007",
+    "clauseId": "tg26-c9-01",
+    "expectedStem": "Which ion is usually formed by potassium?",
+    "expectedChoices": [
+      "K²⁺",
+      "K⁻",
+      "K³⁺",
+      "K⁺"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Potassium is a Group 1 metal with one valence electron.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-008",
+    "clauseId": "tg26-c9-01",
+    "expectedStem": "Which Group 1 element generally has the lower first ionisation energy?",
+    "expectedChoices": [
+      "Sodium",
+      "Lithium",
+      "Both are equal",
+      "Neither has a first ionisation energy"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Sodium's outer electron is farther from the nucleus and more shielded.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-009",
+    "clauseId": "tg26-c12-03",
+    "expectedStem": "Which atmospheric region contains the protective ozone layer?",
+    "expectedChoices": [
+      "Troposphere exclusively",
+      "Thermosphere exclusively",
+      "Stratosphere",
+      "Exosphere"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The stratospheric ozone layer absorbs much incoming UV.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-010",
+    "clauseId": "tg26-c12-03",
+    "expectedStem": "In Cl·+O₃→ClO·+O₂ and ClO·+O→Cl·+O₂, which species is regenerated?",
+    "expectedChoices": [
+      "O₃",
+      "Cl·",
+      "O",
+      "O₂"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Chlorine radical appears as a reactant in the first reaction and product in the second.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-011",
+    "clauseId": "tg26-c14-02",
+    "expectedStem": "How many atoms are present per simple cubic unit cell?",
+    "expectedChoices": [
+      "2",
+      "4",
+      "1",
+      "8"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Eight corners each contribute one eighth.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-012",
+    "clauseId": "tg26-c14-03",
+    "expectedStem": "For the same Z and molar mass, doubling the cubic unit-cell edge changes density by what factor?",
+    "expectedChoices": [
+      "1/2",
+      "2",
+      "8",
+      "1/8"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Density is inversely proportional to a³, so the factor is 1/2³.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-013",
+    "clauseId": "tg26-c17-01",
+    "expectedStem": "Which process is primarily surface accumulation?",
+    "expectedChoices": [
+      "Adsorption",
+      "Absorption",
+      "Evaporation",
+      "Osmosis"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Adsorption refers to accumulation at an interface.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-014",
+    "clauseId": "tg26-c17-03",
+    "expectedStem": "At fixed temperature, a catalyst directly changes which property of a reaction pathway?",
+    "expectedChoices": [
+      "Equilibrium constant",
+      "Activation energy",
+      "Overall reaction enthalpy",
+      "Equilibrium composition"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "An alternative pathway can have a lower activation barrier without changing thermodynamic equilibrium.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-015",
+    "clauseId": "tg26-c18-01",
+    "expectedStem": "What is the primary objective of ore concentration?",
+    "expectedChoices": [
+      "Convert every ore to pure metal",
+      "Remove gangue",
+      "Increase atomic number",
+      "Change metal into alloy"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Concentration separates useful ore components from unwanted material.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-016",
+    "clauseId": "tg26-c18-05",
+    "expectedStem": "Which operation primarily increases the purity of an already extracted metal?",
+    "expectedChoices": [
+      "Refining",
+      "Crushing",
+      "Froth flotation of raw ore",
+      "Calcination of raw ore"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Refining removes impurities from the extracted metal.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-017",
+    "clauseId": "tg26-c21-02",
+    "expectedStem": "Which monomer produces polyethylene?",
+    "expectedChoices": [
+      "Propene",
+      "Styrene",
+      "Chloroethene",
+      "Ethene"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Opening the ethene double bond produces the −CH₂−CH₂− repeat unit.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-018",
+    "clauseId": "tg26-c21-01",
+    "expectedStem": "Which polymer is commonly made from hexamethylenediamine and adipic acid?",
+    "expectedChoices": [
+      "Polyethylene",
+      "PVC",
+      "Nylon-6,6",
+      "Polystyrene"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Diamine and dicarboxylic acid form amide linkages through condensation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-019",
+    "clauseId": "tg26-c23-04",
+    "expectedStem": "Which ions are principally responsible for ordinary water hardness?",
+    "expectedChoices": [
+      "Ca²⁺ and Mg²⁺",
+      "Na⁺ and K⁺",
+      "Cl⁻ and Br⁻",
+      "H⁺ and OH⁻"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Calcium and magnesium ions form insoluble salts with many soaps.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-020",
+    "clauseId": "tg26-c23-04",
+    "expectedStem": "In a typical soap micelle in water, which direction do hydrophobic tails point?",
+    "expectedChoices": [
+      "Out towards water",
+      "Randomly with no preference",
+      "Inwards towards the nonpolar core",
+      "Towards the ionic heads outside"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Nonpolar tails cluster away from water and polar heads contact water.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-021",
+    "clauseId": "tg26-c10-03",
+    "expectedStem": "How many bridging H atoms in diborane?",
+    "expectedChoices": [
+      "1",
+      "2",
+      "4",
+      "6"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Two H atoms occupy bridging positions.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-022",
+    "clauseId": "tg26-c10-03",
+    "expectedStem": "Which bond model describes B–H–B?",
+    "expectedChoices": [
+      "Three-centre two-electron",
+      "Two-centre four-electron",
+      "Ionic only",
+      "Hydrogen bond only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "One electron pair is shared across three atoms.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-023",
+    "clauseId": "tg26-c11-03",
+    "expectedStem": "Two isolated silicate SiO₄⁴⁻ tetrahedra share one oxygen atom. What is the formula and charge of the resulting disilicate ion?",
+    "expectedChoices": [
+      "Si₂O₈⁸⁻",
+      "SiO₂",
+      "Si₂O₅²⁻",
+      "Si₂O₇⁶⁻"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Two Si and seven O remain. Formal total charge is 2(+4)+7(−2)=−6, giving Si₂O₇⁶⁻.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-024",
+    "clauseId": "tg26-c11-03",
+    "expectedStem": "Single-chain silicate Si:O ratio?",
+    "expectedChoices": [
+      "1:4",
+      "1:2",
+      "1:3",
+      "2:5"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Each tetrahedron effectively contributes three oxygens.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-025",
+    "clauseId": "tg26-c19-01",
+    "expectedStem": "Basicity of H₃PO₄?",
+    "expectedChoices": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Three ionisable P–OH hydrogens.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-026",
+    "clauseId": "tg26-c19-01",
+    "expectedStem": "Which is monoprotic?",
+    "expectedChoices": [
+      "H₃PO₄",
+      "H₃PO₃",
+      "H₄P₂O₇",
+      "H₃PO₂"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Only one P–OH group.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-027",
+    "clauseId": "tg26-c24-04",
+    "expectedStem": "Major organic product from bromoethane with aqueous KOH under substitution conditions?",
+    "expectedChoices": [
+      "Ethene",
+      "Ethane",
+      "Ethanol",
+      "Ethanal"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "OH replaces Br.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-028",
+    "clauseId": "tg26-c24-05",
+    "expectedStem": "Which cannot undergo ordinary beta elimination of HBr?",
+    "expectedChoices": [
+      "Bromoethane",
+      "Bromomethane",
+      "1-bromopropane",
+      "2-bromopropane"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Bromomethane has no beta carbon.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-029",
+    "clauseId": "tg26-c1-05",
+    "expectedStem": "Electron configuration of Mg, Z=12?",
+    "expectedChoices": [
+      "[Ne]3p²",
+      "[Ne]3s²",
+      "[Ar]3s²",
+      "[Ne]3s¹"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "10 core electrons, two in 3s.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-030",
+    "clauseId": "tg26-c2-04",
+    "expectedStem": "Effective nuclear charge on valence electrons generally does what across a period?",
+    "expectedChoices": [
+      "Increases",
+      "Decreases",
+      "Exactly constant",
+      "Becomes zero"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Rising nuclear charge partly shielded by same-shell electrons.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-031",
+    "clauseId": "tg26-c3-04",
+    "expectedStem": "Ideal isolated molecule with trigonal planar geometry?",
+    "expectedChoices": [
+      "NH₃",
+      "H₂O",
+      "CH₄",
+      "BF₃"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Three bonding domains, no central lone pair.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-032",
+    "clauseId": "tg26-c4-02",
+    "expectedStem": "Ideal gas at constant pressure occupies 6 L at 300 K. Volume at 400 K?",
+    "expectedChoices": [
+      "4.5 L",
+      "6 L",
+      "8 L",
+      "24 L"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "6×400/300.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-033",
+    "clauseId": "tg26-c5-02",
+    "expectedStem": "Moles in 36 g water, M=18 g/mol?",
+    "expectedChoices": [
+      "2 mol",
+      "18 mol",
+      "648 mol",
+      "0.5 mol"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "36/18=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-034",
+    "clauseId": "tg26-c6-03",
+    "expectedStem": "Reaction ΔH=−80 kJ/mol. Reverse reaction ΔH?",
+    "expectedChoices": [
+      "−80 kJ/mol",
+      "0 kJ/mol",
+      "+160 kJ/mol",
+      "+80 kJ/mol"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Reverse sign, same magnitude.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-035",
+    "clauseId": "tg26-c7-05",
+    "expectedStem": "pH of ideal dilute 0.001 M HCl at 25°C ignoring water autoionisation?",
+    "expectedChoices": [
+      "11",
+      "1",
+      "3",
+      "0.001"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "−log₁₀(10⁻³)=3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-036",
+    "clauseId": "tg26-c8-05",
+    "expectedStem": "Oxidation state of oxygen in H₂O₂?",
+    "expectedChoices": [
+      "−2",
+      "−1",
+      "0",
+      "+1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Two H contribute +2, so each O −1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-037",
+    "clauseId": "tg26-c9-04",
+    "expectedStem": "Which element forms typical alkaline-earth chloride MCl₂?",
+    "expectedChoices": [
+      "Sodium",
+      "Potassium",
+      "Lithium",
+      "Strontium"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Sr forms Sr²⁺.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-038",
+    "clauseId": "tg26-c10-01",
+    "expectedStem": "Which group 13 element is a metalloid?",
+    "expectedChoices": [
+      "Aluminium",
+      "Gallium",
+      "Boron",
+      "Indium"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Boron is a metalloid.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-039",
+    "clauseId": "tg26-c11-02",
+    "expectedStem": "Which carbon allotrope consists of layered sp² carbon?",
+    "expectedChoices": [
+      "Diamond",
+      "Graphite",
+      "Solid neon",
+      "Quartz"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Graphene-like sheets stack in graphite.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-040",
+    "clauseId": "tg26-c12-05",
+    "expectedStem": "Core principle of green chemistry?",
+    "expectedChoices": [
+      "Prevent waste at source",
+      "Maximise waste before treatment",
+      "Ignore solvent hazards",
+      "Default to energy-intensive processes"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Design processes to prevent waste and reduce hazards.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-041",
+    "clauseId": "tg26-c13-02",
+    "expectedStem": "Which pair are constitutional isomers?",
+    "expectedChoices": [
+      "Ethane and ethene",
+      "Methane and ethane",
+      "Ethanol and dimethyl ether",
+      "Propane and propene"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Both C₂H₆O with different connectivity.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-042",
+    "clauseId": "tg26-c14-02",
+    "expectedStem": "Ideal FCC equal-sphere packing efficiency approximately?",
+    "expectedChoices": [
+      "52%",
+      "74%",
+      "68%",
+      "100%"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "π/(3√2)≈0.74.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-043",
+    "clauseId": "tg26-c15-04",
+    "expectedStem": "Dilute ideal non-electrolyte molality doubles. Freezing depression factor?",
+    "expectedChoices": [
+      "2",
+      "4",
+      "1/2",
+      "1"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "ΔTf=Kf m.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-044",
+    "clauseId": "tg26-c16-01",
+    "expectedStem": "Cathode E°red=+0.80 V, anode E°red=−0.20 V. E°cell?",
+    "expectedChoices": [
+      "0.60 V",
+      "−1.00 V",
+      "−0.60 V",
+      "1.00 V"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Subtract anode potential.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-045",
+    "clauseId": "tg26-c17-05",
+    "expectedStem": "Characteristic observation of many colloidal dispersions?",
+    "expectedChoices": [
+      "Never interacts with light",
+      "Tyndall scattering",
+      "Instant complete sedimentation",
+      "All particles are individual ions"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Colloidal particles scatter light.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-046",
+    "clauseId": "tg26-c18-03",
+    "expectedStem": "What does a conventional Ellingham diagram plot?",
+    "expectedChoices": [
+      "Standard Gibbs energy of oxide formation versus temperature",
+      "Atomic mass versus atomic number",
+      "pH versus concentration",
+      "Current versus voltage"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Compares oxide thermodynamic stability with temperature.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-047",
+    "clauseId": "tg26-c20-05",
+    "expectedStem": "Co oxidation state in [Co(NH₃)₆]³⁺?",
+    "expectedChoices": [
+      "0",
+      "+6",
+      "+3",
+      "−3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "NH₃ neutral, charge +3 belongs to Co.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-048",
+    "clauseId": "tg26-c21-03",
+    "expectedStem": "Monomer of natural rubber?",
+    "expectedChoices": [
+      "Isoprene",
+      "Ethene",
+      "Styrene",
+      "Tetrafluoroethene"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Natural rubber is predominantly cis-1,4-polyisoprene.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-049",
+    "clauseId": "tg26-c22-02",
+    "expectedStem": "Linkage joining amino acids in protein?",
+    "expectedChoices": [
+      "Glycosidic",
+      "Phosphodiester",
+      "Metallic",
+      "Peptide"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Amide linkage between amino and carboxyl groups.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-050",
+    "clauseId": "tg26-c23-03",
+    "expectedStem": "Intended role of a food preservative?",
+    "expectedChoices": [
+      "Provide every essential nutrient",
+      "Sterilise every food instantly",
+      "Delay spoilage",
+      "Replace refrigeration in all cases"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Inhibits particular spoilage processes under intended conditions.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-051",
+    "clauseId": "tg26-c24-01",
+    "expectedStem": "Shortest C–halogen bond in methyl halides?",
+    "expectedChoices": [
+      "C–Cl",
+      "C–F",
+      "C–Br",
+      "C–I"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "F is smallest halogen.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-052",
+    "clauseId": "tg26-c25-03",
+    "expectedStem": "Functional group of ethanal?",
+    "expectedChoices": [
+      "Ketone",
+      "Carboxylic acid",
+      "Ether",
+      "Aldehyde"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "CH₃CHO has terminal –CHO.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-053",
+    "clauseId": "tg26-c26-01",
+    "expectedStem": "Primary amine?",
+    "expectedChoices": [
+      "(CH₃)₂NH",
+      "(CH₃)₃N",
+      "CH₃NH₂",
+      "CH₃CONH₂"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "One organic group on N, two H.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-054",
+    "clauseId": "tg26-c19-04",
+    "expectedStem": "Which listed gas is a noble gas?",
+    "expectedChoices": [
+      "Chlorine",
+      "Argon",
+      "Nitrogen",
+      "Oxygen"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Argon belongs to group 18.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-055",
+    "clauseId": "tg26-c5-04",
+    "expectedStem": "4 g H₂ and 16 g O₂ react to completion. Molar masses 2,32,18 g/mol respectively for H₂,O₂,H₂O. Water mass?",
+    "expectedChoices": [
+      "36 g",
+      "18 g",
+      "20 g",
+      "9 g"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "2 mol H₂ and 0.5 mol O₂; oxygen limits formation to 1 mol water.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-056",
+    "clauseId": "tg26-c7-05",
+    "expectedStem": "100 mL 0.10 M HCl mixed with 100 mL 0.08 M NaOH; ideal dilute solution at 25°C, additive volumes. pH?",
+    "expectedChoices": [
+      "1",
+      "7",
+      "12",
+      "2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "HCl supplies 0.010 mol H⁺ and NaOH 0.008 mol OH⁻. After neutralisation 0.002 mol H⁺ remains in 0.200 L, so [H⁺]=0.010 M and pH=−log₁₀(0.010)=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-057",
+    "clauseId": "tg26-c15-04",
+    "expectedStem": "18 g glucose (180 g/mol) in 0.5 kg water; Kf=1.86 K kg/mol, ideal dilute. Freezing depression?",
+    "expectedChoices": [
+      "0.186 K",
+      "1.86 K",
+      "0.372 K",
+      "3.72 K"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "0.1 mol / 0.5 kg=0.2 molal; multiply Kf.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-103",
+    "clauseId": "tg26-c3-07",
+    "expectedStem": "Which ground-state molecule is paramagnetic?",
+    "expectedChoices": [
+      "N₂",
+      "F₂",
+      "O₂",
+      "H₂"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "O₂ has two unpaired π* electrons.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-104",
+    "clauseId": "tg26-c4-02",
+    "expectedStem": "Ideal gases at same temperature occupy 2 L at 3 atm and 3 L at 2 atm. Combined in evacuated 6 L vessel at same T. Pressure?",
+    "expectedChoices": [
+      "5 atm",
+      "2 atm",
+      "1 atm",
+      "2.5 atm"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Total nRT=6+6=12 L atm; divide by 6.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-105",
+    "clauseId": "tg26-c5-04",
+    "expectedStem": "10 g impure CaCO₃ yields 1.76 g CO₂ with excess acid. Molar masses 100 and 44 g/mol. CaCO₃ mass percentage?",
+    "expectedChoices": [
+      "17.6%",
+      "44%",
+      "80%",
+      "40%"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "CO₂=0.04 mol, CaCO₃=4 g; 40%.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-106",
+    "clauseId": "tg26-c6-03",
+    "expectedStem": "C+O₂→CO₂ ΔH=−394 kJ/mol; CO+½O₂→CO₂ ΔH=−283 kJ/mol. ΔH for C+½O₂→CO?",
+    "expectedChoices": [
+      "−677 kJ/mol",
+      "+111 kJ/mol",
+      "−111 kJ/mol",
+      "+283 kJ/mol"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Subtract second reaction from first.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-107",
+    "clauseId": "tg26-c6-05",
+    "expectedStem": "For ΔH>0 and ΔS>0, when is ΔG negative under constant ΔH and ΔS approximation?",
+    "expectedChoices": [
+      "Every positive T",
+      "T>ΔH/ΔS",
+      "T<ΔH/ΔS",
+      "Never"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "ΔG=ΔH−TΔS.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-108",
+    "clauseId": "tg26-c7-03",
+    "expectedStem": "For exothermic equilibrium, increasing temperature affects equilibrium constant how?",
+    "expectedChoices": [
+      "Decreases",
+      "Increases",
+      "Always unchanged",
+      "Becomes zero"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Favours endothermic reverse reaction, K falls.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-109",
+    "clauseId": "tg26-c7-06",
+    "expectedStem": "Buffer has equal concentrations of HA and A⁻, pKa=4.8. Approximate pH?",
+    "expectedChoices": [
+      "2.4",
+      "9.2",
+      "4.8",
+      "7.0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "pH=pKa+log(1)=4.8.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-110",
+    "clauseId": "tg26-c7-05",
+    "expectedStem": "Adding NaCl to saturated AgCl at fixed T in ideal dilute solution generally does what?",
+    "expectedChoices": [
+      "Increases Ksp",
+      "Reduces AgCl molar solubility",
+      "Raises solubility by common-ion effect",
+      "Makes Ksp zero"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Added chloride favours precipitation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-111",
+    "clauseId": "tg26-c13-02",
+    "expectedStem": "Which alkene shows geometrical isomerism?",
+    "expectedChoices": [
+      "But-2-ene",
+      "But-1-ene",
+      "2-methylpropene",
+      "Ethene"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Each double-bond carbon of but-2-ene has H and CH₃.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-112",
+    "clauseId": "tg26-c14-02",
+    "expectedStem": "In ideal BCC lattice, touching atoms lie along which line?",
+    "expectedChoices": [
+      "Face diagonal only",
+      "Cube edges",
+      "No diagonal",
+      "Body diagonal"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Corner-centre-corner contact along body diagonal.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-113",
+    "clauseId": "tg26-c15-06",
+    "expectedStem": "Ideal dilute 0.1 molal CaCl₂ fully dissociates. Freezing depression relative to 0.1 molal glucose?",
+    "expectedChoices": [
+      "1",
+      "3",
+      "2",
+      "1/3"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "i=3 for CaCl₂, i=1 for glucose.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-114",
+    "clauseId": "tg26-c16-01",
+    "expectedStem": "E° Cu²⁺/Cu=+0.34 V and Zn²⁺/Zn=−0.76 V. Metal oxidised and spontaneous E°cell?",
+    "expectedChoices": [
+      "Zn, 1.10 V",
+      "Cu, 1.10 V",
+      "Zn, −0.42 V",
+      "Cu, −1.10 V"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Zn oxidised; 0.34−(−0.76)=1.10.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-115",
+    "clauseId": "tg26-c16-06",
+    "expectedStem": "Unit of first-order rate constant when time measured in seconds?",
+    "expectedChoices": [
+      "mol L⁻¹ s⁻¹",
+      "L mol⁻¹ s⁻¹",
+      "s",
+      "s⁻¹"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "r=k[A]; k has reciprocal time unit.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-116",
+    "clauseId": "tg26-c17-01",
+    "expectedStem": "At fixed T, physical adsorption of gas on solid typically increases when what changes?",
+    "expectedChoices": [
+      "Gas pressure decreases",
+      "Surface area becomes zero",
+      "Gas pressure increases",
+      "Adsorbent removed"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Greater pressure increases occupancy until saturation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-117",
+    "clauseId": "tg26-c20-05",
+    "expectedStem": "Coordination number of Co in [Co(en)₃]³⁺, en bidentate?",
+    "expectedChoices": [
+      "6",
+      "3",
+      "9",
+      "2"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Three ligands each supply two donor atoms.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-118",
+    "clauseId": "tg26-c22-02",
+    "expectedStem": "Heating a protein to denature it typically disrupts what?",
+    "expectedChoices": [
+      "All peptide bonds necessarily",
+      "All amino acid atoms",
+      "Atomic nuclei",
+      "Higher-order folding"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Denaturation disrupts folding without necessarily cleaving backbone.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-119",
+    "clauseId": "tg26-c24-04",
+    "expectedStem": "Typical SN2 reaction at a stereogenic carbon gives what geometric outcome?",
+    "expectedChoices": [
+      "Retention necessarily",
+      "Complete racemisation necessarily",
+      "Inversion",
+      "No change ever"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Backside attack inverts tetrahedral geometry.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-120",
+    "clauseId": "tg26-c25-05",
+    "expectedStem": "Which reagent distinguishes ethanal from propanone in usual qualitative testing?",
+    "expectedChoices": [
+      "Water alone",
+      "Tollens reagent",
+      "NaCl solution",
+      "Universal indicator alone"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Ethanal reduces Tollens reagent to silver; propanone normally does not.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  }
+]

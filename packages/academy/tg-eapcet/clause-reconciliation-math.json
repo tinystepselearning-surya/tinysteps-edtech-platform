@@ -1,0 +1,2867 @@
+[
+  {
+    "questionId": "tg-math-001",
+    "clauseId": "tg26-m1-04",
+    "expectedStem": "For f(x)=3x−7, what is f⁻¹(8)?",
+    "expectedChoices": [
+      "3",
+      "5",
+      "15",
+      "17"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Solve 3x−7=8, giving 3x=15 and x=5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-002",
+    "clauseId": "tg26-m1-03",
+    "expectedStem": "What is the real domain of f(x)=√(5−2x)?",
+    "expectedChoices": [
+      "x ≥ 5/2",
+      "All real x",
+      "x ≤ 5/2",
+      "x ≠ 5/2"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The radicand must be nonnegative: 5−2x ≥ 0, so x ≤ 5/2. Equality is allowed.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-003",
+    "clauseId": "tg26-m2-01",
+    "expectedStem": "Which statement must be established in the inductive step?",
+    "expectedChoices": [
+      "P(k+1) is assumed true without proof",
+      "P(1) implies P(100) immediately",
+      "P(k) implies P(k+1)",
+      "P(k) fails for every k"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "For arbitrary k in the domain, show that truth of P(k) forces truth of P(k+1).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-004",
+    "clauseId": "tg26-m2-01",
+    "expectedStem": "If the base case P(1) is true and P(k) implies P(k+2), what follows directly?",
+    "expectedChoices": [
+      "All positive odd integers",
+      "All integers",
+      "All positive even integers",
+      "No positive integers"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Repeatedly applying the implication yields 1,3,5,…; the even chain needs another base case.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-005",
+    "clauseId": "tg26-m5-01",
+    "expectedStem": "Evaluate (cos π/4+i sin π/4)^4.",
+    "expectedChoices": [
+      "i",
+      "1",
+      "−i",
+      "−1"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "De Moivre multiplies the angle by 4, giving cos π+i sin π=−1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-006",
+    "clauseId": "tg26-m5-01",
+    "expectedStem": "How many distinct complex fourth roots does 16 have?",
+    "expectedChoices": [
+      "1",
+      "4",
+      "2",
+      "3"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "A nonzero complex number has four distinct fourth roots, spaced by π/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-007",
+    "clauseId": "tg26-m10-02",
+    "expectedStem": "In 7/((x−1)(x+6))=A/(x−1)+B/(x+6), find A.",
+    "expectedChoices": [
+      "−1",
+      "1",
+      "7",
+      "1/7"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Multiply by the denominator and set x=1: 7=7A.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-008",
+    "clauseId": "tg26-m10-03",
+    "expectedStem": "Which terms are required for a proper fraction with denominator (x−2)²?",
+    "expectedChoices": [
+      "A/(x−2) only",
+      "Ax+B only",
+      "A/(x−2)³",
+      "A/(x−2)+B/(x−2)²"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Every power up to the multiplicity of the repeated linear factor requires a term.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-009",
+    "clauseId": "tg26-m14-01",
+    "expectedStem": "For real x, cosh²x−sinh²x equals what?",
+    "expectedChoices": [
+      "0",
+      "−1",
+      "1",
+      "2"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Expanding the exponential definitions leaves 4/4=1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-010",
+    "clauseId": "tg26-m14-01",
+    "expectedStem": "If sinh x=5/12, find tanh x.",
+    "expectedChoices": [
+      "5/13",
+      "12/13",
+      "13/5",
+      "5/12"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "cosh x=√(1+25/144)=13/12, so the ratio is 5/13.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-011",
+    "clauseId": "tg26-m15-01",
+    "expectedStem": "Sides 6 and 8 enclose a right angle. Find the opposite side.",
+    "expectedChoices": [
+      "14",
+      "2",
+      "√28",
+      "10"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "The cosine term is zero: c²=36+64=100.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-012",
+    "clauseId": "tg26-m15-01",
+    "expectedStem": "If a=6 and A=30°, what is the circumradius?",
+    "expectedChoices": [
+      "3",
+      "12",
+      "6",
+      "24"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "a/sin A=2R gives 6/(1/2)=12=2R.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-013",
+    "clauseId": "tg26-m22-01",
+    "expectedStem": "Shift the origin to (3,−2). What is the new coordinate of the old point (5,1)?",
+    "expectedChoices": [
+      "(2,3)",
+      "(8,−1)",
+      "(−2,−3)",
+      "(5,1)"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Subtract the new origin from the old coordinates: (5−3,1+2).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-014",
+    "clauseId": "tg26-m22-01",
+    "expectedStem": "Translate x−2y=4 to origin (2,1), axes parallel.",
+    "expectedChoices": [
+      "X−2Y=0",
+      "X−2Y=4",
+      "X−2Y=2",
+      "X−2Y=6"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Substitution x=X+2,y=Y+1 cancels the constants.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-015",
+    "clauseId": "tg26-m24-01",
+    "expectedStem": "Which equation gives the coordinate axes as a pair of lines?",
+    "expectedChoices": [
+      "xy=0",
+      "x²+y²=0",
+      "x²=0",
+      "x+y=0"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "The product vanishes when either x=0 or y=0.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-016",
+    "clauseId": "tg26-m24-01",
+    "expectedStem": "For x²−9y²=0, what are the slopes?",
+    "expectedChoices": [
+      "±3",
+      "0 and 3",
+      "±1/3",
+      "±9"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Factor (x−3y)(x+3y)=0 and express y in terms of x.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-017",
+    "clauseId": "tg26-m32-01",
+    "expectedStem": "Which is normal to 3x−2y+z=5?",
+    "expectedChoices": [
+      "(3,2,1)",
+      "(3,−2,1)",
+      "(5,0,0)",
+      "(1,−2,3)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "The coefficients of x,y,z are the components of a normal.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-018",
+    "clauseId": "tg26-m32-01",
+    "expectedStem": "Distance from the origin to 2x−2y+z=12 is what?",
+    "expectedChoices": [
+      "12",
+      "3",
+      "6",
+      "4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Distance=12/√(4+4+1)=4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-019",
+    "clauseId": "tg26-m3-06",
+    "expectedStem": "Rank of [[3,6],[1,2]]?",
+    "expectedChoices": [
+      "2",
+      "0",
+      "1",
+      "3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Rows are nonzero and proportional.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-020",
+    "clauseId": "tg26-m3-05",
+    "expectedStem": "Which condition guarantees a 3×3 matrix is invertible?",
+    "expectedChoices": [
+      "Trace nonzero",
+      "Determinant nonzero",
+      "Rank two",
+      "All entries positive"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Nonzero determinant implies full rank.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-021",
+    "clauseId": "tg26-m7-05",
+    "expectedStem": "If r is a root of x⁴−3x³+4x²−3x+1, which is also a root?",
+    "expectedChoices": [
+      "1/r",
+      "−r",
+      "r²",
+      "−1/r"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "The polynomial is reciprocal and has nonzero constant term.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-022",
+    "clauseId": "tg26-m7-05",
+    "expectedStem": "If x+1/x=3, find x²+1/x².",
+    "expectedChoices": [
+      "5",
+      "6",
+      "9",
+      "7"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Square and subtract 2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-023",
+    "clauseId": "tg26-m8-03",
+    "expectedStem": "Four distinct people sit at a round table, rotations equivalent only. How many orders?",
+    "expectedChoices": [
+      "24",
+      "6",
+      "12",
+      "4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "3!=6.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-024",
+    "clauseId": "tg26-m8-03",
+    "expectedStem": "Six people sit around a table, with two specified people adjacent; rotations equivalent only. Count orders.",
+    "expectedChoices": [
+      "48",
+      "24",
+      "120",
+      "240"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Treat the pair as one block: 4!×2=48.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-025",
+    "clauseId": "tg26-m9-02",
+    "expectedStem": "Coefficient of x in (1+x)^−3?",
+    "expectedChoices": [
+      "3",
+      "−1",
+      "1/3",
+      "−3"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "The linear coefficient is α.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-026",
+    "clauseId": "tg26-m9-02",
+    "expectedStem": "Coefficient of x² in (1+x)^−2?",
+    "expectedChoices": [
+      "−2",
+      "2",
+      "3",
+      "−3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "(-2)(-3)/2=3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-027",
+    "clauseId": "tg26-m20-03",
+    "expectedStem": "A Poisson variable has mean 4. Variance?",
+    "expectedChoices": [
+      "4",
+      "2",
+      "8",
+      "16"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Variance equals mean.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-028",
+    "clauseId": "tg26-m20-03",
+    "expectedStem": "For λ=2 find P(X=2).",
+    "expectedChoices": [
+      "e^(−2)",
+      "4e^(−2)",
+      "1−e^(−2)",
+      "2e^(−2)"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "2²e^(−2)/2!=2e^(−2).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-029",
+    "clauseId": "tg26-m25-03",
+    "expectedStem": "Find polar of (4,0) for x²+y²=16.",
+    "expectedChoices": [
+      "y=4",
+      "x=16",
+      "x=4",
+      "y=0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "4x=16.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-030",
+    "clauseId": "tg26-m25-03",
+    "expectedStem": "Find chord of contact from (3,4) to x²+y²=4.",
+    "expectedChoices": [
+      "3x+4y=25",
+      "3x+4y=4",
+      "4x+3y=4",
+      "x+y=4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Substitute point into the polar formula.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-031",
+    "clauseId": "tg26-m1-03",
+    "expectedStem": "Domain of 1/(x²−9) over real numbers?",
+    "expectedChoices": [
+      "R except 3",
+      "All real numbers",
+      "R except ±3",
+      "x>3 only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Denominator vanishes at both 3 and −3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-032",
+    "clauseId": "tg26-m2-03",
+    "expectedStem": "Which expression equals 8ᵏ⁺¹−1 and supports induction for divisibility by 7?",
+    "expectedChoices": [
+      "8(8ᵏ−1)−7",
+      "8(8ᵏ−1)+7",
+      "7(8ᵏ)+1",
+      "(8ᵏ−1)+8"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Expand first expression. Both terms are multiples of 7 if hypothesis holds.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-033",
+    "clauseId": "tg26-m3-07",
+    "expectedStem": "Solve 2x+y=7 and x−y=2. Find x.",
+    "expectedChoices": [
+      "3",
+      "5",
+      "2",
+      "7"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Adding gives 3x=9.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-034",
+    "clauseId": "tg26-m4-03",
+    "expectedStem": "Modulus of −5+12i?",
+    "expectedChoices": [
+      "17",
+      "7",
+      "169",
+      "13"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "√(25+144)=13.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-035",
+    "clauseId": "tg26-m5-02",
+    "expectedStem": "Sum of four distinct fourth roots of unity?",
+    "expectedChoices": [
+      "1",
+      "0",
+      "4",
+      "−1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "1+i−1−i=0.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-036",
+    "clauseId": "tg26-m6-03",
+    "expectedStem": "Minimum of x²−6x+11?",
+    "expectedChoices": [
+      "2",
+      "11",
+      "−9",
+      "3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Complete square (x−3)²+2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-037",
+    "clauseId": "tg26-m7-01",
+    "expectedStem": "Sum of roots of 2x²−5x+3=0?",
+    "expectedChoices": [
+      "3/2",
+      "−5/2",
+      "5",
+      "5/2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Vieta: −b/a=5/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-038",
+    "clauseId": "tg26-m8-04",
+    "expectedStem": "Three-character strings from A,B,C,D with repetition allowed?",
+    "expectedChoices": [
+      "24",
+      "12",
+      "64",
+      "81"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Four choices for each position: 4³.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-039",
+    "clauseId": "tg26-m9-01",
+    "expectedStem": "Coefficient of x³ in (1+2x)⁵?",
+    "expectedChoices": [
+      "80",
+      "10",
+      "40",
+      "160"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "C(5,3)2³=80.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-040",
+    "clauseId": "tg26-m10-04",
+    "expectedStem": "General partial-fraction numerator over x²+1?",
+    "expectedChoices": [
+      "A only",
+      "Ax²+B",
+      "A/(x+1)",
+      "Ax+B"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Degree must be less than 2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-041",
+    "clauseId": "tg26-m11-05",
+    "expectedStem": "Simplify sin75°+sin15°.",
+    "expectedChoices": [
+      "√2/2",
+      "√3",
+      "√6/2",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "2 sin45° cos30°=√6/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-042",
+    "clauseId": "tg26-m12-02",
+    "expectedStem": "Number of solutions sin x=1/2 in 0≤x<2π?",
+    "expectedChoices": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "π/6 and 5π/6 only.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-043",
+    "clauseId": "tg26-m13-02",
+    "expectedStem": "Principal arccos(−1/2)?",
+    "expectedChoices": [
+      "−2π/3",
+      "π/3",
+      "4π/3",
+      "2π/3"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Range [0,π], cosine −1/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-044",
+    "clauseId": "tg26-m14-02",
+    "expectedStem": "Real arsinh(0)?",
+    "expectedChoices": [
+      "1",
+      "−1",
+      "0",
+      "π/2"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "sinh 0=0 and sinh strictly increases.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-045",
+    "clauseId": "tg26-m15-04",
+    "expectedStem": "Triangle area with sides 5,8 enclosing 30°?",
+    "expectedChoices": [
+      "20",
+      "10",
+      "40",
+      "5"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "ab sin C/2=5×8×0.5/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-046",
+    "clauseId": "tg26-m16-02",
+    "expectedStem": "For a=(2,−1,3), b=(1,4,−2), find 2a+b.",
+    "expectedChoices": [
+      "(5,2,4)",
+      "(3,3,1)",
+      "(5,6,8)",
+      "(4,−2,6)"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "2a=(4,−2,6), add b.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-047",
+    "clauseId": "tg26-m17-04",
+    "expectedStem": "Scalar triple product i·(j×k)?",
+    "expectedChoices": [
+      "0",
+      "−1",
+      "1",
+      "3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "j×k=i, so dot product 1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-048",
+    "clauseId": "tg26-m18-02",
+    "expectedStem": "Population variance of 2,4,6?",
+    "expectedChoices": [
+      "4",
+      "8/3",
+      "2",
+      "8"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Mean 4, squared deviations sum 8, divide by 3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-049",
+    "clauseId": "tg26-m19-05",
+    "expectedStem": "Equally likely boxes A (3 red,1 blue) and B (1 red,3 blue). Given red, probability of A?",
+    "expectedChoices": [
+      "3/4",
+      "1/2",
+      "1/4",
+      "3/8"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Bayes: (0.5×0.75)/(0.5×0.75+0.5×0.25)=0.75.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-050",
+    "clauseId": "tg26-m20-02",
+    "expectedStem": "Variance of Binomial(5,0.2)?",
+    "expectedChoices": [
+      "1",
+      "4",
+      "0.2",
+      "0.8"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "np(1−p)=0.8.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-051",
+    "clauseId": "tg26-m21-02",
+    "expectedStem": "Locus equidistant from (−2,0),(2,0)?",
+    "expectedChoices": [
+      "y=0",
+      "x=0",
+      "x²+y²=4",
+      "x=2"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Equal squared distances imply x=0.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-052",
+    "clauseId": "tg26-m22-02",
+    "expectedStem": "Axes rotate anticlockwise 90° about origin. Old coordinates in terms of new X,Y?",
+    "expectedChoices": [
+      "x=−Y and y=X",
+      "x=Y and y=−X",
+      "x=X and y=Y",
+      "x=−X and y=−Y"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "New basis vectors are (0,1),(−1,0).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-053",
+    "clauseId": "tg26-m23-05",
+    "expectedStem": "Smaller angle between lines with slopes 1 and −1?",
+    "expectedChoices": [
+      "45°",
+      "0°",
+      "60°",
+      "90°"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Slope product −1 implies perpendicularity.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-054",
+    "clauseId": "tg26-m24-03",
+    "expectedStem": "Angle bisectors of coordinate axes?",
+    "expectedChoices": [
+      "x=1 and y=1",
+      "x=0 and y=0",
+      "y=±x",
+      "y=±2x"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Bisectors make ±45° with x-axis.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-055",
+    "clauseId": "tg26-m25-01",
+    "expectedStem": "Centre of x²+y²−8x+6y+9=0?",
+    "expectedChoices": [
+      "(4,−3)",
+      "(−4,3)",
+      "(8,−6)",
+      "(4,3)"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Complete squares (x−4)²+(y+3)²=16.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-056",
+    "clauseId": "tg26-m26-01",
+    "expectedStem": "Circles of radii 3,4 and centre separation 5 intersect. Angle between tangents at intersection?",
+    "expectedChoices": [
+      "30°",
+      "45°",
+      "0°",
+      "90°"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Radii form 3–4–5 right triangle, hence perpendicular tangents.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-057",
+    "clauseId": "tg26-m27-01",
+    "expectedStem": "Focus of y²=12x?",
+    "expectedChoices": [
+      "(0,3)",
+      "(12,0)",
+      "(3,0)",
+      "(−3,0)"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "4a=12 gives a=3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-058",
+    "clauseId": "tg26-m28-01",
+    "expectedStem": "Eccentricity of x²/25+y²/9=1?",
+    "expectedChoices": [
+      "3/5",
+      "4/5",
+      "5/4",
+      "16/25"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "c=√(25−9)=4; e=c/a.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-059",
+    "clauseId": "tg26-m29-01",
+    "expectedStem": "Eccentricity of x²/16−y²/9=1?",
+    "expectedChoices": [
+      "3/4",
+      "4/5",
+      "1",
+      "5/4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "c=√(16+9)=5, a=4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-060",
+    "clauseId": "tg26-m30-02",
+    "expectedStem": "Midpoint of (2,−4,6) and (8,2,0)?",
+    "expectedChoices": [
+      "(10,−2,6)",
+      "(3,3,−3)",
+      "(5,−1,3)",
+      "(5,1,3)"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Average corresponding coordinates.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-061",
+    "clauseId": "tg26-m31-01",
+    "expectedStem": "Direction cosines for vector (2,−2,1)?",
+    "expectedChoices": [
+      "(2,−2,1)",
+      "(2/3,−2/3,1/3)",
+      "(1/2,−1/2,1/4)",
+      "(2/5,−2/5,1/5)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Norm √(4+4+1)=3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-062",
+    "clauseId": "tg26-m32-01",
+    "expectedStem": "Vector parallel to plane 2x+y−z=4?",
+    "expectedChoices": [
+      "(1,0,2)",
+      "(2,1,−1)",
+      "(0,1,0)",
+      "(1,1,1)"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Dot with normal (2,1,−1) is zero.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-063",
+    "clauseId": "tg26-m33-02",
+    "expectedStem": "Limit sin(3x)/x as x→0 in radians?",
+    "expectedChoices": [
+      "1",
+      "0",
+      "3",
+      "1/3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "3 times standard sine limit.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-064",
+    "clauseId": "tg26-m34-03",
+    "expectedStem": "Derivative of sinh(2x)?",
+    "expectedChoices": [
+      "cosh(2x)",
+      "2cosh(2x)",
+      "2sinh(2x)",
+      "−2cosh(2x)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Chain rule gives factor 2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-065",
+    "clauseId": "tg26-m35-06",
+    "expectedStem": "Absolute maximum of x³−3x on [−2,2]?",
+    "expectedChoices": [
+      "2",
+      "−2",
+      "1",
+      "4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Check −2,−1,1,2; values −2,2,−2,2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-066",
+    "clauseId": "tg26-m36-02",
+    "expectedStem": "Integral of 2x/(1+x²) dx?",
+    "expectedChoices": [
+      "2ln(1+x²)+C",
+      "arctan x+C",
+      "x²/(1+x²)+C",
+      "ln(1+x²)+C"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "u=1+x², du=2x dx.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-067",
+    "clauseId": "tg26-m37-04",
+    "expectedStem": "Area under y=x² above x-axis from 0 to 3?",
+    "expectedChoices": [
+      "27",
+      "9",
+      "3",
+      "18"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Integral [x³/3]₀³=9.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-068",
+    "clauseId": "tg26-m38-02",
+    "expectedStem": "Solve dy/dx=2xy, y(0)=3.",
+    "expectedChoices": [
+      "y=3e^(x²)",
+      "y=3e^(2x)",
+      "y=3+x²",
+      "y=e^(x²)+2"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Separate variables and integrate ln y=x²+C.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-069",
+    "clauseId": "tg26-m15-05",
+    "expectedStem": "Triangle sides 5,5,6. Find inradius.",
+    "expectedChoices": [
+      "1.5",
+      "2",
+      "4",
+      "3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Altitude=4, area=12, semiperimeter=8, r=12/8.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-070",
+    "clauseId": "tg26-m20-01",
+    "expectedStem": "X takes 0,1,2 with probabilities 1/4,1/2,1/4. Variance?",
+    "expectedChoices": [
+      "1",
+      "3/2",
+      "1/4",
+      "1/2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Mean 1, second moment 1.5, variance 0.5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-071",
+    "clauseId": "tg26-m26-01",
+    "expectedStem": "Circles x²+y²=25 and (x−6)²+y²=25 intersect. Common chord length?",
+    "expectedChoices": [
+      "6",
+      "10",
+      "8",
+      "4"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Radical axis x=3; y=±4; length 8.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-121",
+    "clauseId": "tg26-m1-03",
+    "expectedStem": "Range of f(x)=2/(1+x²), x real?",
+    "expectedChoices": [
+      "[0,2]",
+      "(0,2]",
+      "(0,∞)",
+      "[2,∞)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Denominator ≥1, f positive, maximum 2 at x=0 and tends to zero without attaining it.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-122",
+    "clauseId": "tg26-m1-04",
+    "expectedStem": "For f(x)=(2x+3)/(x−1), x≠1, inverse at y=4?",
+    "expectedChoices": [
+      "7/2",
+      "−7/2",
+      "1/2",
+      "4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "4(x−1)=2x+3 gives x=7/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-123",
+    "clauseId": "tg26-m1-02",
+    "expectedStem": "Function f:R→R, f(x)=x²+1, is which?",
+    "expectedChoices": [
+      "Injective only",
+      "Surjective only",
+      "Bijective",
+      "Neither injective nor surjective"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "f(−x)=f(x), and values below 1 absent.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-124",
+    "clauseId": "tg26-m2-03",
+    "expectedStem": "If 5 divides 6ᵏ−1, which expression proves divisibility at k+1?",
+    "expectedChoices": [
+      "6(6ᵏ−1)−5",
+      "5(6ᵏ−1)+6",
+      "6(6ᵏ−1)+5",
+      "6ᵏ+5"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "6ᵏ⁺¹−1=6(6ᵏ−1)+5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-125",
+    "clauseId": "tg26-m2-01",
+    "expectedStem": "P(k) implies P(k+1) for k≥5 and P(5) is true. What is established?",
+    "expectedChoices": [
+      "P(n) for every integer n≥5",
+      "P(n) for all integers",
+      "Only P(6)",
+      "P(n) for n≥1"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Induction starts at 5, iterates upward.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-126",
+    "clauseId": "tg26-m3-02",
+    "expectedStem": "A=[[1,1],[0,1]]. Find A³.",
+    "expectedChoices": [
+      "[[1,1],[0,1]]",
+      "[[3,3],[0,3]]",
+      "[[1,4],[0,1]]",
+      "[[1,3],[0,1]]"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "A²=[[1,2],[0,1]], multiply by A adds 1 to upper-right.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-127",
+    "clauseId": "tg26-m3-04",
+    "expectedStem": "If det(A)=−2 for 3×3 matrix A, det(2A)?",
+    "expectedChoices": [
+      "−4",
+      "16",
+      "−16",
+      "−8"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Scaling three rows by 2 multiplies det by 2³.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-128",
+    "clauseId": "tg26-m3-05",
+    "expectedStem": "For invertible square A with A²=I, which is A⁻¹?",
+    "expectedChoices": [
+      "−A",
+      "A",
+      "I always",
+      "A²+I"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "A·A=I, so A is its own inverse.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-129",
+    "clauseId": "tg26-m4-03",
+    "expectedStem": "For z=−1+i√3, modulus and principal argument?",
+    "expectedChoices": [
+      "2 and π/3",
+      "4 and 2π/3",
+      "2 and −π/3",
+      "2 and 2π/3"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Magnitude √4=2; quadrant II, reference angle π/3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-130",
+    "clauseId": "tg26-m4-02",
+    "expectedStem": "Simplify 1/(1−i).",
+    "expectedChoices": [
+      "(1−i)/2",
+      "1+i",
+      "(1+i)/2",
+      "−i"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Multiply numerator and denominator by conjugate 1+i.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-131",
+    "clauseId": "tg26-m5-01",
+    "expectedStem": "Evaluate (1+i)⁸.",
+    "expectedChoices": [
+      "−16",
+      "16",
+      "8",
+      "16i"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Modulus √2 to eighth=16, angle 8π/4=2π.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-132",
+    "clauseId": "tg26-m5-02",
+    "expectedStem": "Product of all three distinct cube roots of unity?",
+    "expectedChoices": [
+      "1",
+      "−1",
+      "0",
+      "3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "1·ω·ω²=ω³=1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-133",
+    "clauseId": "tg26-m6-01",
+    "expectedStem": "For x²−4x+k=0 to have equal real roots, k=?",
+    "expectedChoices": [
+      "−4",
+      "16",
+      "4",
+      "0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Discriminant 16−4k=0.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-134",
+    "clauseId": "tg26-m6-02",
+    "expectedStem": "Solve x²−4x−5≥0 over reals.",
+    "expectedChoices": [
+      "−1≤x≤5",
+      "x≤−1 or x≥5",
+      "x≥−1",
+      "x≤5"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Factor (x+1)(x−5); upward quadratic nonnegative outside.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-135",
+    "clauseId": "tg26-m6-03",
+    "expectedStem": "Maximum of −2x²+8x−1 over real x?",
+    "expectedChoices": [
+      "7",
+      "2",
+      "−1",
+      "8"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Complete square −2(x−2)²+7.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-136",
+    "clauseId": "tg26-m7-01",
+    "expectedStem": "If roots of x²−5x+6=0 are α,β, find α²+β².",
+    "expectedChoices": [
+      "25",
+      "12",
+      "11",
+      "13"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Sum²−2product=25−12=13.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-137",
+    "clauseId": "tg26-m7-05",
+    "expectedStem": "For x⁴+2x³+3x²+2x+1=0, substitute t=x+1/x. Reduced equation?",
+    "expectedChoices": [
+      "t²+2t+3=0",
+      "t²+2t+1=0",
+      "t²−2t+1=0",
+      "t²+3t+2=0"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Divide by x² and use x²+1/x²=t²−2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-138",
+    "clauseId": "tg26-m8-05",
+    "expectedStem": "From 5 boys and 4 girls choose 3 students including exactly 2 girls. Ways?",
+    "expectedChoices": [
+      "30",
+      "60",
+      "20",
+      "9"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "C(4,2)×C(5,1)=6×5=30.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-139",
+    "clauseId": "tg26-m8-03",
+    "expectedStem": "Five people sit round table, rotations equivalent, reflections distinct. Two specified must not sit adjacent. Orders?",
+    "expectedChoices": [
+      "24",
+      "6",
+      "18",
+      "12"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "All 4!=24; adjacent block 3!×2=12; subtract.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-140",
+    "clauseId": "tg26-m8-04",
+    "expectedStem": "Distinct 3-digit numbers using digits 0,1,2,3 with repetition allowed?",
+    "expectedChoices": [
+      "64",
+      "36",
+      "48",
+      "27"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "First digit 3 choices, next two 4 each; 3×4².",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-141",
+    "clauseId": "tg26-m9-01",
+    "expectedStem": "Constant term in (x+2/x)⁴ for x≠0?",
+    "expectedChoices": [
+      "24",
+      "6",
+      "16",
+      "8"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Pick two reciprocal factors: C(4,2)×2²=24.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-142",
+    "clauseId": "tg26-m9-02",
+    "expectedStem": "Coefficient of x³ in (1+x)⁻¹ power series near zero?",
+    "expectedChoices": [
+      "1",
+      "−3",
+      "0",
+      "−1"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Geometric expansion 1−x+x²−x³+… for abs(x)<1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-143",
+    "clauseId": "tg26-m9-03",
+    "expectedStem": "First-order approximation of √(1.04) using binomial series?",
+    "expectedChoices": [
+      "1.04",
+      "1.08",
+      "1.02",
+      "0.98"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Exponent 1/2 gives 1+0.04/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-144",
+    "clauseId": "tg26-m10-02",
+    "expectedStem": "Decompose (3x+1)/((x−1)(x+2)).",
+    "expectedChoices": [
+      "1/(x−1)+2/(x+2)",
+      "(4/3)/(x−1)+(5/3)/(x+2)",
+      "(5/3)/(x−1)+(4/3)/(x+2)",
+      "3/(x−1)+1/(x+2)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "At x=1, A=4/3; at x=−2, B=5/3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-145",
+    "clauseId": "tg26-m10-03",
+    "expectedStem": "Write 1/(x(x−1)²) as A/x+B/(x−1)+C/(x−1)². Find C.",
+    "expectedChoices": [
+      "−1",
+      "0",
+      "2",
+      "1"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Multiply by x(x−1)² and set x=1: C=1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-146",
+    "clauseId": "tg26-m10-04",
+    "expectedStem": "For (2x+1)/(x(x²+1)), general decomposition form?",
+    "expectedChoices": [
+      "A/x+B/(x²+1) always sufficient",
+      "A/x²+B/x",
+      "A/x+(Bx+C)/(x²+1)",
+      "Ax+B only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Linear factor needs constant; irreducible quadratic needs general linear numerator.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-147",
+    "clauseId": "tg26-m11-03",
+    "expectedStem": "If sin A=3/5, cos B=12/13 and both acute, sin(A+B)?",
+    "expectedChoices": [
+      "16/65",
+      "56/65",
+      "33/65",
+      "63/65"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "cos A=4/5, sin B=5/13; 36/65+20/65=56/65.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-148",
+    "clauseId": "tg26-m11-02",
+    "expectedStem": "Least positive period of cos(2x)+sin(3x) in radians?",
+    "expectedChoices": [
+      "2π",
+      "π",
+      "2π/3",
+      "π/6"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Common period of π and 2π/3 is 2π, nonzero distinct harmonics.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-149",
+    "clauseId": "tg26-m11-05",
+    "expectedStem": "Simplify cos 75°−cos 15°.",
+    "expectedChoices": [
+      "√2/2",
+      "−√6/2",
+      "−√2/2",
+      "0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "−2sin45°sin30°=−√2/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-150",
+    "clauseId": "tg26-m12-02",
+    "expectedStem": "Solutions of 2cos²x−1=0 in [0,2π) count?",
+    "expectedChoices": [
+      "2",
+      "4",
+      "1",
+      "0"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "cos x=±1/√2 gives four quadrants.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-151",
+    "clauseId": "tg26-m12-01",
+    "expectedStem": "General solution of tan(2x)=1, n integer?",
+    "expectedChoices": [
+      "x=π/8+nπ/2",
+      "x=π/4+nπ",
+      "x=π/8+nπ",
+      "x=π/2+nπ"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "2x=π/4+nπ; divide all terms by 2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-152",
+    "clauseId": "tg26-m13-01",
+    "expectedStem": "Domain of real arccos(2x−1)?",
+    "expectedChoices": [
+      "[−1,1]",
+      "[1,2]",
+      "All real x",
+      "[0,1]"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Require −1≤2x−1≤1, hence 0≤x≤1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-153",
+    "clauseId": "tg26-m13-02",
+    "expectedStem": "Principal value arcsin(sin(5π/6))?",
+    "expectedChoices": [
+      "5π/6",
+      "π/6",
+      "−π/6",
+      "−5π/6"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "sin 5π/6=1/2, principal arcsin in [−π/2,π/2].",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-154",
+    "clauseId": "tg26-m13-03",
+    "expectedStem": "For all real x, arctan(−x) equals?",
+    "expectedChoices": [
+      "−arctan x",
+      "arctan x",
+      "π−arctan x",
+      "π/2−arctan x"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Tangent restricted to symmetric principal interval is odd.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-155",
+    "clauseId": "tg26-m14-01",
+    "expectedStem": "If sinh x=0 for real x, what is cosh x?",
+    "expectedChoices": [
+      "0",
+      "−1",
+      "2",
+      "1"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Identity cosh²x=1 and cosh x positive.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-156",
+    "clauseId": "tg26-m14-01",
+    "expectedStem": "For real x, simplify (cosh x+sinh x)(cosh x−sinh x).",
+    "expectedChoices": [
+      "0",
+      "cosh(2x)",
+      "1",
+      "−1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Difference of squares equals 1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-157",
+    "clauseId": "tg26-m15-01",
+    "expectedStem": "Triangle a=7,b=8,C=60°. Opposite c?",
+    "expectedChoices": [
+      "√57",
+      "√113",
+      "√15",
+      "√169"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "c²=49+64−2×7×8×0.5=57.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-158",
+    "clauseId": "tg26-m15-05",
+    "expectedStem": "Right triangle legs 6 and 8, hypotenuse 10. Inradius?",
+    "expectedChoices": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Area 24, semiperimeter 12, r=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-159",
+    "clauseId": "tg26-m16-01",
+    "expectedStem": "Unit vector along (0,3,4)?",
+    "expectedChoices": [
+      "(0,3,4)",
+      "(0,4/5,3/5)",
+      "(0,3/5,4/5)",
+      "(0,3/7,4/7)"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Magnitude 5; divide vector by 5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-160",
+    "clauseId": "tg26-m16-03",
+    "expectedStem": "If a+b=(4,2,0) and a−b=(2,0,4), find b.",
+    "expectedChoices": [
+      "(3,1,2)",
+      "(1,1,−2)",
+      "(2,2,−4)",
+      "(1,1,2)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Subtract equations, 2b=(2,2,−4).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-161",
+    "clauseId": "tg26-m17-03",
+    "expectedStem": "Cross product of a=(1,0,2) and b=(0,1,0)?",
+    "expectedChoices": [
+      "(2,0,−1)",
+      "(0,1,2)",
+      "(0,0,0)",
+      "(−2,0,1)"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Use determinant: a×b=(-2,0,1).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-162",
+    "clauseId": "tg26-m17-04",
+    "expectedStem": "If a,b,c have scalar triple product 5, find b·(c×a).",
+    "expectedChoices": [
+      "−5",
+      "0",
+      "5",
+      "15"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Cyclic permutation preserves orientation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-163",
+    "clauseId": "tg26-m17-04",
+    "expectedStem": "For a=(1,0,0), b=(0,1,0), c=(2,3,k) coplanar, k=?",
+    "expectedChoices": [
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "a·(b×c)=k; must vanish.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-164",
+    "clauseId": "tg26-m18-02",
+    "expectedStem": "If each observation increases by 10, population variance changes how?",
+    "expectedChoices": [
+      "Unchanged",
+      "Increases by 10",
+      "Increases by 100",
+      "Doubles"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Mean shifts equally; deviations unchanged.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-165",
+    "clauseId": "tg26-m18-02",
+    "expectedStem": "If standard deviation of X is 3, standard deviation of 2X−5?",
+    "expectedChoices": [
+      "1",
+      "9",
+      "6",
+      "−6"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "SD scales by absolute multiplier 2, shift irrelevant.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-166",
+    "clauseId": "tg26-m18-03",
+    "expectedStem": "Two sets: mean 20, SD 4 and mean 50, SD 5. Which has greater relative variability?",
+    "expectedChoices": [
+      "Second set",
+      "First set",
+      "Equal",
+      "Cannot compare by CV"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "CV values 20% and 10%.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-167",
+    "clauseId": "tg26-m19-04",
+    "expectedStem": "A fair die is rolled. Given result is even, probability result exceeds 3?",
+    "expectedChoices": [
+      "2/3",
+      "1/2",
+      "1/3",
+      "1/6"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Even outcomes 2,4,6; two exceed 3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-168",
+    "clauseId": "tg26-m19-05",
+    "expectedStem": "Independent A,B with P(A)=0.6,P(B)=0.5. Probability neither occurs?",
+    "expectedChoices": [
+      "0.3",
+      "0.1",
+      "0.7",
+      "0.2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Complements independent, 0.4×0.5=0.2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-169",
+    "clauseId": "tg26-m19-05",
+    "expectedStem": "Machine A makes 60% of parts with 1% defect rate; B makes 40% with 3% defect rate. Given defect, probability B?",
+    "expectedChoices": [
+      "2/5",
+      "2/3",
+      "1/3",
+      "3/4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "B joint=0.012, total defect=0.006+0.012=0.018.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-170",
+    "clauseId": "tg26-m20-01",
+    "expectedStem": "Random variable X has E(X)=4. Find E(3X−2).",
+    "expectedChoices": [
+      "10",
+      "12",
+      "6",
+      "−2"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Linearity: 3×4−2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-171",
+    "clauseId": "tg26-m20-02",
+    "expectedStem": "Three independent trials, success probability 1/2. Probability at least one success?",
+    "expectedChoices": [
+      "3/8",
+      "1/8",
+      "1/2",
+      "7/8"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Complement of no success is 1−(1/2)³.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-172",
+    "clauseId": "tg26-m20-03",
+    "expectedStem": "Poisson mean λ=2. Probability of at least one event?",
+    "expectedChoices": [
+      "e⁻²",
+      "2e⁻²",
+      "1−e⁻²",
+      "1−2e⁻²"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Complement zero-event probability e⁻².",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-173",
+    "clauseId": "tg26-m21-02",
+    "expectedStem": "A moving point has an x-coordinate twice its signed y-coordinate, and lies above the x-axis. Which describes its locus?",
+    "expectedChoices": [
+      "x=2y with y>0",
+      "x=2y for all real y",
+      "y=2x with x>0",
+      "x²+y²=4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "The signed relation is x=2y; above the x-axis imposes y>0. This selects only an open ray in the first quadrant.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-174",
+    "clauseId": "tg26-m21-02",
+    "expectedStem": "Point P(x,y) moves so distance to origin is twice distance to (3,0). Equation?",
+    "expectedChoices": [
+      "x²+y²−4x+6=0",
+      "x²+y²=9",
+      "x=2",
+      "x²+y²−8x+12=0"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Square distances: x²+y²=4[(x−3)²+y²], divide rearranged by 3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-175",
+    "clauseId": "tg26-m22-01",
+    "expectedStem": "Translate origin to (2,−1). Old curve y=x² becomes which new equation?",
+    "expectedChoices": [
+      "Y=(X−2)²−1",
+      "Y=(X+2)²−1",
+      "Y=(X+2)²+1",
+      "Y=X²"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "x=X+2,y=Y−1; substitute and solve.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-176",
+    "clauseId": "tg26-m22-02",
+    "expectedStem": "Axes rotated counterclockwise 45°, old point (√2,√2). New coordinates?",
+    "expectedChoices": [
+      "(0,2)",
+      "(2,0)",
+      "(√2,√2)",
+      "(−2,0)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Point lies along new x-axis, magnitude 2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-177",
+    "clauseId": "tg26-m23-02",
+    "expectedStem": "Line through (2,−1) with slope 3?",
+    "expectedChoices": [
+      "y=3x+7",
+      "y=−3x+5",
+      "y=3x−1",
+      "y=3x−7"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "y+1=3(x−2).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-178",
+    "clauseId": "tg26-m23-05",
+    "expectedStem": "Acute angle between horizontal line and slope √3 line?",
+    "expectedChoices": [
+      "30°",
+      "90°",
+      "60°",
+      "0°"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "tanθ=√3, acute angle π/3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-179",
+    "clauseId": "tg26-m23-05",
+    "expectedStem": "Parallel lines 3x+4y=5 and 3x+4y=15. Perpendicular distance?",
+    "expectedChoices": [
+      "10",
+      "2",
+      "5",
+      "1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Constant difference 10 divided by norm 5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-180",
+    "clauseId": "tg26-m24-02",
+    "expectedStem": "Angle between lines represented by x²−y²=0?",
+    "expectedChoices": [
+      "90°",
+      "45°",
+      "0°",
+      "60°"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Factors x−y and x+y have slopes ±1, perpendicular.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-181",
+    "clauseId": "tg26-m24-05",
+    "expectedStem": "Distance between lines y²−6y+5=0?",
+    "expectedChoices": [
+      "4",
+      "6",
+      "5",
+      "2"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Factor to y=1,5; distance 4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-182",
+    "clauseId": "tg26-m25-01",
+    "expectedStem": "Radius of x²+y²−6x+8y=0?",
+    "expectedChoices": [
+      "25",
+      "3",
+      "4",
+      "5"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Complete squares: (x−3)²+(y+4)²=25.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-183",
+    "clauseId": "tg26-m25-02",
+    "expectedStem": "Length of tangent from (5,0) to x²+y²=9?",
+    "expectedChoices": [
+      "5",
+      "3",
+      "4",
+      "16"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Tangent²=25−9=16.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-184",
+    "clauseId": "tg26-m25-03",
+    "expectedStem": "Chord of contact from (0,5) to x²+y²=9 lies on?",
+    "expectedChoices": [
+      "x=9/5",
+      "y=9/5",
+      "y=5",
+      "y=3"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Polar equation 5y=9.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-185",
+    "clauseId": "tg26-m26-02",
+    "expectedStem": "Radical axis of x²+y²=16 and (x−4)²+y²=4?",
+    "expectedChoices": [
+      "y=7/2",
+      "x=2",
+      "x=4",
+      "x=7/2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Subtract expanded equations: 8x=28.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-186",
+    "clauseId": "tg26-m26-01",
+    "expectedStem": "Circles with radii 5 and 12 intersect orthogonally. Centre distance?",
+    "expectedChoices": [
+      "17",
+      "7",
+      "13",
+      "169"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Right triangle of radii: √(25+144)=13.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-187",
+    "clauseId": "tg26-m27-01",
+    "expectedStem": "Length of latus rectum of x²=20y?",
+    "expectedChoices": [
+      "5",
+      "20",
+      "10",
+      "40"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Standard x²=4ay, length 4a.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-188",
+    "clauseId": "tg26-m27-02",
+    "expectedStem": "For y²=12x, slope of normal at (3,6)?",
+    "expectedChoices": [
+      "−1",
+      "1",
+      "−2",
+      "2"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "y′=6/y=1, normal slope −1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-189",
+    "clauseId": "tg26-m28-02",
+    "expectedStem": "Tangent to x²/25+y²/16=1 at (3,16/5)?",
+    "expectedChoices": [
+      "3x+4y=25",
+      "5x+3y=25",
+      "3x+5y=25",
+      "3x−5y=25"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "xx₁/25+yy₁/16=1; simplify.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-190",
+    "clauseId": "tg26-m29-01",
+    "expectedStem": "Asymptotes of x²/16−y²/9=1?",
+    "expectedChoices": [
+      "y=±4x/3",
+      "y=±3x/4",
+      "y=±x",
+      "y=±3"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Set homogeneous quadratic equal to zero.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-191",
+    "clauseId": "tg26-m29-02",
+    "expectedStem": "Tangent to x²/9−y²/4=1 at (5,8/3)?",
+    "expectedChoices": [
+      "5x−6y=9",
+      "5x+6y=9",
+      "5x−8y=9",
+      "6x−5y=9"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Use xx₁/9−yy₁/4=1, multiply by 9.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-192",
+    "clauseId": "tg26-m30-02",
+    "expectedStem": "Point dividing (1,2,3) to (7,8,9) internally in ratio 1:2?",
+    "expectedChoices": [
+      "(5,6,7)",
+      "(4,5,6)",
+      "(2,3,4)",
+      "(3,4,5)"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "One-third along segment adds (2,2,2).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-193",
+    "clauseId": "tg26-m30-01",
+    "expectedStem": "Distance from (2,−3,6) to xy-plane?",
+    "expectedChoices": [
+      "3",
+      "6",
+      "7",
+      "2"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Absolute z-coordinate.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-194",
+    "clauseId": "tg26-m31-01",
+    "expectedStem": "Direction cosines for direction ratios 2,−3,6?",
+    "expectedChoices": [
+      "2/7,−3/7,6/7",
+      "2/11,−3/11,6/11",
+      "2,−3,6",
+      "2/7,3/7,6/7"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Norm √49=7, divide each.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-195",
+    "clauseId": "tg26-m31-01",
+    "expectedStem": "Angle between vectors (1,1,0) and (1,0,1)?",
+    "expectedChoices": [
+      "45°",
+      "90°",
+      "30°",
+      "60°"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Dot=1, norms √2, cosθ=1/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-196",
+    "clauseId": "tg26-m32-01",
+    "expectedStem": "Plane through (1,2,3) normal (2,−1,1)?",
+    "expectedChoices": [
+      "2x+y+z=7",
+      "2x−y+z=0",
+      "2x−y+z=3",
+      "x+2y+3z=14"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Normal coefficients and constant 2−2+3=3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-197",
+    "clauseId": "tg26-m32-01",
+    "expectedStem": "Normal to x−4y+2z=7?",
+    "expectedChoices": [
+      "(1,−4,2)",
+      "(1,4,2)",
+      "(7,−4,2)",
+      "(4,1,0)"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Coefficients define normal.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-198",
+    "clauseId": "tg26-m33-02",
+    "expectedStem": "Limit (1−cos x)/x² as x→0, radians?",
+    "expectedChoices": [
+      "1",
+      "0",
+      "2",
+      "1/2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Use 2sin²(x/2), standard sine limit.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-199",
+    "clauseId": "tg26-m33-03",
+    "expectedStem": "f(x)=ax+1 for x<2 and x² for x≥2. Continuity at 2 requires a=?",
+    "expectedChoices": [
+      "2",
+      "1",
+      "3/2",
+      "3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Match left limit 2a+1 to 4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-200",
+    "clauseId": "tg26-m34-04",
+    "expectedStem": "Derivative of ln(1+x²)?",
+    "expectedChoices": [
+      "1/(1+x²)",
+      "2x/(1+x²)",
+      "2x ln(1+x²)",
+      "2/(1+x²)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Chain rule: inner derivative 2x divided by inner expression.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-201",
+    "clauseId": "tg26-m34-04",
+    "expectedStem": "Second derivative of sin(2x)?",
+    "expectedChoices": [
+      "2cos(2x)",
+      "−2sin(2x)",
+      "4sin(2x)",
+      "−4sin(2x)"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Differentiate 2cos(2x) again.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-202",
+    "clauseId": "tg26-m34-03",
+    "expectedStem": "Derivative of cosh(3x)?",
+    "expectedChoices": [
+      "−3sinh(3x)",
+      "sinh(3x)",
+      "3sinh(3x)",
+      "3cosh(3x)"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Derivative cosh is sinh, apply chain rule.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-203",
+    "clauseId": "tg26-m35-02",
+    "expectedStem": "Tangent to y=x³ at x=2 intersects y-axis at?",
+    "expectedChoices": [
+      "8",
+      "−16",
+      "16",
+      "−8"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Slope 12, point (2,8); y=12x−16.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-204",
+    "clauseId": "tg26-m35-04",
+    "expectedStem": "Sphere radius 2 cm expands at 0.5 cm/s. Volume rate?",
+    "expectedChoices": [
+      "8π cm³/s",
+      "4π cm³/s",
+      "16π cm³/s",
+      "2π cm³/s"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "4πr² dr/dt=4π×4×0.5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-205",
+    "clauseId": "tg26-m35-05",
+    "expectedStem": "Rolle's theorem for x²−4x+3 on [1,3]. Find c.",
+    "expectedChoices": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Endpoints zero; derivative 2x−4 zero at 2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-206",
+    "clauseId": "tg26-m35-06",
+    "expectedStem": "Minimum of x+4/x for x>0?",
+    "expectedChoices": [
+      "2",
+      "4",
+      "0",
+      "8"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "AM-GM gives ≥2√4=4, equality x=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-207",
+    "clauseId": "tg26-m36-02",
+    "expectedStem": "Integral of cos(5x) dx?",
+    "expectedChoices": [
+      "sin(5x)/5+C",
+      "5sin(5x)+C",
+      "−sin(5x)/5+C",
+      "sin x+C"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Chain rule check gives cos(5x).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-208",
+    "clauseId": "tg26-m36-04",
+    "expectedStem": "Integral of x cos x dx?",
+    "expectedChoices": [
+      "x sin x−cos x+C",
+      "x cos x+sin x+C",
+      "sin x+C",
+      "x sin x+cos x+C"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Parts gives x sin x−∫sin x dx.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-209",
+    "clauseId": "tg26-m36-05",
+    "expectedStem": "Integral of 1/(x²−4) on x>2?",
+    "expectedChoices": [
+      "½ ln((x−2)/(x+2))+C",
+      "¼ ln((x−2)/(x+2))+C",
+      "¼ ln((x+2)/(x−2))+C",
+      "arctan(x/2)+C"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Partial fraction coefficients 1/4 and −1/4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-210",
+    "clauseId": "tg26-m36-06",
+    "expectedStem": "Iₙ=∫₀^(π/2) cosⁿx dx. I₃=?",
+    "expectedChoices": [
+      "2/3",
+      "1/3",
+      "π/4",
+      "3/4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "I₃=(2/3)I₁ and I₁=1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-211",
+    "clauseId": "tg26-m37-02",
+    "expectedStem": "F(x)=∫₁^(x²) ln t dt for x>0. F′(x)?",
+    "expectedChoices": [
+      "ln(x²)",
+      "2x ln x",
+      "ln x",
+      "2x ln(x²)"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "FTC and chain rule.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-212",
+    "clauseId": "tg26-m37-03",
+    "expectedStem": "Integral from 4 to 1 of continuous f equals?",
+    "expectedChoices": [
+      "Integral from 1 to 4",
+      "Zero always",
+      "Negative integral from 1 to 4",
+      "3f(4) always"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Reversal changes sign.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-213",
+    "clauseId": "tg26-m37-04",
+    "expectedStem": "Area between y=x and y=x² on [0,1]?",
+    "expectedChoices": [
+      "1/6",
+      "1/2",
+      "1/3",
+      "5/6"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Integral of x−x² is 1/2−1/3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-214",
+    "clauseId": "tg26-m38-01",
+    "expectedStem": "Order of y′+(y‴)²=0?",
+    "expectedChoices": [
+      "2",
+      "1",
+      "6",
+      "3"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Highest derivative third order.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-215",
+    "clauseId": "tg26-m38-02",
+    "expectedStem": "Solve y′=3y, y(0)=2. Value at x=ln 2?",
+    "expectedChoices": [
+      "8",
+      "6",
+      "16",
+      "2"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "y=2e^(3x); evaluate 2×8.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-216",
+    "clauseId": "tg26-m38-03",
+    "expectedStem": "For x,y≠0, y′=y/x+x/y. Substitute y=vx. Result?",
+    "expectedChoices": [
+      "x dv/dx=v+1/v",
+      "x dv/dx=1/v",
+      "dv/dx=1",
+      "v dv/dx=x"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "v+xv′=v+1/v; cancel v.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-217",
+    "clauseId": "tg26-m38-04",
+    "expectedStem": "Solve y′+2y=0, y(0)=3.",
+    "expectedChoices": [
+      "3e^(2x)",
+      "e^(−2x)+3",
+      "3−2x",
+      "3e^(−2x)"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Integrate y′/y=−2, fix constant.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-218",
+    "clauseId": "tg26-m1-03",
+    "expectedStem": "Domain of √(x−2)/(x−4) over reals?",
+    "expectedChoices": [
+      "[2,∞)",
+      "(2,4)",
+      "[2,4)∪(4,∞)",
+      "(−∞,4)"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Need x≥2 and x≠4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-219",
+    "clauseId": "tg26-m1-04",
+    "expectedStem": "f(x)=3x+2, g(x)=(x−2)/3. g(f(x))=?",
+    "expectedChoices": [
+      "3x",
+      "x",
+      "x+2",
+      "9x+8"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Substitute and simplify.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-220",
+    "clauseId": "tg26-m3-07",
+    "expectedStem": "Solve x+y=7, 2x−y=5. Find x−y.",
+    "expectedChoices": [
+      "1",
+      "−1",
+      "4",
+      "3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Add equations: x=4, y=3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-221",
+    "clauseId": "tg26-m5-02",
+    "expectedStem": "If ω is a nonreal cube root of unity, 1+ω+ω²=?",
+    "expectedChoices": [
+      "1",
+      "3",
+      "0",
+      "−1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Factor ω³−1 and divide by ω−1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-222",
+    "clauseId": "tg26-m7-03",
+    "expectedStem": "Monic real quadratic with root 1+2i?",
+    "expectedChoices": [
+      "x²+2x+5",
+      "x²−2x+5",
+      "x²−2x−3",
+      "x²−x+2"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Conjugate root, sum 2 product 5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-223",
+    "clauseId": "tg26-m8-05",
+    "expectedStem": "Number of diagonals in convex hexagon?",
+    "expectedChoices": [
+      "9",
+      "15",
+      "6",
+      "12"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "C(6,2)−6=9.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-224",
+    "clauseId": "tg26-m9-01",
+    "expectedStem": "Coefficient of x² in (2−x)⁵?",
+    "expectedChoices": [
+      "−80",
+      "40",
+      "10",
+      "80"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "C(5,2)2³(−1)²=80.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-225",
+    "clauseId": "tg26-m10-02",
+    "expectedStem": "For x≠−2,1, the identity (2x+7)/((x−1)(x+2))=A/(x−1)+B/(x+2) holds. Find A−B.",
+    "expectedChoices": [
+      "2",
+      "4",
+      "3",
+      "−4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "At x=1 after clearing denominators, 9=3A so A=3. At x=−2, 3=−3B so B=−1. Therefore A−B=4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-226",
+    "clauseId": "tg26-m11-03",
+    "expectedStem": "tan A=1/2, tan B=1/3. tan(A+B)?",
+    "expectedChoices": [
+      "1",
+      "5/6",
+      "1/6",
+      "5/7"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Sum divided by 1−product: (5/6)/(5/6).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-227",
+    "clauseId": "tg26-m12-01",
+    "expectedStem": "General real solution sin x=sin(π/6), n integer?",
+    "expectedChoices": [
+      "x=π/6+nπ",
+      "x=nπ−π/6",
+      "x=π/6+2nπ",
+      "x=nπ+(−1)ⁿπ/6"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Two branches π/6,5π/6 modulo 2π.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-228",
+    "clauseId": "tg26-m14-01",
+    "expectedStem": "Real solution to cosh x=1?",
+    "expectedChoices": [
+      "x=1 only",
+      "x=±1",
+      "x=0 only",
+      "All x"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "cosh has unique minimum 1 at zero.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-229",
+    "clauseId": "tg26-m15-04",
+    "expectedStem": "Area of triangle sides 13,14,15?",
+    "expectedChoices": [
+      "84",
+      "42",
+      "168",
+      "21"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Heron s=21, √(21×8×7×6)=84.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-230",
+    "clauseId": "tg26-m17-05",
+    "expectedStem": "Parallel lines through (0,0,0) and (0,3,4), direction (1,0,0). Distance?",
+    "expectedChoices": [
+      "7",
+      "4",
+      "0",
+      "5"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Perpendicular offset norm √(9+16)=5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-231",
+    "clauseId": "tg26-m19-04",
+    "expectedStem": "Two fair dice, given sum 7, probability first is 2?",
+    "expectedChoices": [
+      "1/36",
+      "1/2",
+      "1/6",
+      "1/7"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Six ordered outcomes, only (2,5).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-232",
+    "clauseId": "tg26-m20-02",
+    "expectedStem": "X~Binomial(4,1/2). P(X=2)?",
+    "expectedChoices": [
+      "1/16",
+      "3/8",
+      "1/4",
+      "1/2"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "C(4,2)/16=6/16.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-233",
+    "clauseId": "tg26-m22-02",
+    "expectedStem": "Axes rotate anticlockwise 90°. Old equation x=3 becomes?",
+    "expectedChoices": [
+      "X=3",
+      "Y=3",
+      "X=−3",
+      "Y=−3"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Old x=−Y.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-234",
+    "clauseId": "tg26-m23-04",
+    "expectedStem": "For x+y=4, x−y=2, kx+y=7 concurrent, k=?",
+    "expectedChoices": [
+      "3",
+      "1",
+      "2",
+      "−2"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "First two meet (3,1), 3k+1=7.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-235",
+    "clauseId": "tg26-m25-01",
+    "expectedStem": "Circle diameter endpoints (−2,0),(4,0), equation?",
+    "expectedChoices": [
+      "(x+1)²+y²=9",
+      "(x−1)²+y²=9",
+      "(x−1)²+y²=36",
+      "x²+y²=9"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Centre (1,0), radius 3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-236",
+    "clauseId": "tg26-m27-01",
+    "expectedStem": "Directrix of y²=−8x?",
+    "expectedChoices": [
+      "x=2",
+      "x=−2",
+      "y=2",
+      "x=8"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Left-opening, focus x=−2, directrix x=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-237",
+    "clauseId": "tg26-m28-01",
+    "expectedStem": "Distance between foci of x²/36+y²/20=1?",
+    "expectedChoices": [
+      "4",
+      "12",
+      "8",
+      "16"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "c=√16=4, separation 2c=8.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-238",
+    "clauseId": "tg26-m29-01",
+    "expectedStem": "Eccentricity of x²/9−y²/16=1?",
+    "expectedChoices": [
+      "4/3",
+      "5/3",
+      "3/5",
+      "1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "c=5, a=3, e=c/a.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-239",
+    "clauseId": "tg26-m32-01",
+    "expectedStem": "Origin distance to plane 2x−2y+z=9?",
+    "expectedChoices": [
+      "3",
+      "9",
+      "1",
+      "81"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "9 divided by normal norm 3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-240",
+    "clauseId": "tg26-m33-02",
+    "expectedStem": "Limit (e^(3x)−1)/x as x→0?",
+    "expectedChoices": [
+      "1",
+      "0",
+      "1/3",
+      "3"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Standard exponential limit multiplied by 3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  }
+]

@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "tg-math-257",
+    "chapterId": "tg-mathematics-07",
+    "subject": "mathematics",
+    "clauseId": "tg26-m7-04",
+    "format": "application",
+    "stem": "If α,β are roots of x²−3x+2=0, which monic polynomial has roots α+2,β+2?",
+    "choices": [
+      "x²−7x+12",
+      "x²−3x+2",
+      "x²−7x+6",
+      "x²+x−2"
+    ],
+    "correctIndex": 0,
+    "solution": "Substitute x−2 into the old polynomial: (x−2)²−3(x−2)+2=x²−7x+12.",
+    "optionRationales": [
+      "Substitute x−2 into the old polynomial: (x−2)²−3(x−2)+2=x²−7x+12.",
+      "Original roots are unchanged",
+      "Product of new roots is 3×4=12, not 6",
+      "This uses the reverse translation"
+    ],
+    "revision": "To shift every root by h, replace x in the original polynomial by x−h.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-258",
+    "chapterId": "tg-mathematics-10",
+    "subject": "mathematics",
+    "clauseId": "tg26-m10-01",
+    "format": "statement-combination",
+    "stem": "I: (x²+1)/(x+1) is an improper rational fraction. II: Its polynomial quotient is x−1. Which statements hold?",
+    "choices": [
+      "I only",
+      "II only",
+      "Neither",
+      "Both I and II"
+    ],
+    "correctIndex": 3,
+    "solution": "Numerator degree exceeds denominator degree. Division gives (x+1)(x−1)+2=x²+1.",
+    "optionRationales": [
+      "II is established by division",
+      "I follows from the degrees",
+      "Both statements are true",
+      "Numerator degree exceeds denominator degree. Division gives (x+1)(x−1)+2=x²+1."
+    ],
+    "revision": "Divide improper rational fractions first; decompose only the proper remainder.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-259",
+    "chapterId": "tg-mathematics-05",
+    "subject": "mathematics",
+    "clauseId": "tg26-m5-03",
+    "format": "application",
+    "stem": "The roots of z³=8 lie on a circle. What is the area of the triangle formed by joining them?",
+    "choices": [
+      "4√3",
+      "6√3",
+      "3√3",
+      "12"
+    ],
+    "correctIndex": 2,
+    "solution": "Their modulus is 2 and arguments differ by 120°. The triangle has side 2√3, area (√3/4)×12=3√3.",
+    "optionRationales": [
+      "Uses the wrong side length",
+      "Doubles the triangle area",
+      "Their modulus is 2 and arguments differ by 120°. The triangle has side 2√3, area (√3/4)×12=3√3.",
+      "12 is the squared side, not area"
+    ],
+    "revision": "Complex nth roots of a nonzero number form equally spaced vertices on a circle.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-260",
+    "chapterId": "tg-mathematics-19",
+    "subject": "mathematics",
+    "clauseId": "tg26-m19-03",
+    "format": "application",
+    "stem": "A and B have probabilities 0.65 and 0.45, with P(A∩B)=0.20. Find P(A∪B).",
+    "choices": [
+      "1.10",
+      "0.90",
+      "0.20",
+      "0.70"
+    ],
+    "correctIndex": 1,
+    "solution": "P(A∪B)=0.65+0.45−0.20=0.90.",
+    "optionRationales": [
+      "Double-counts the intersection",
+      "P(A∪B)=0.65+0.45−0.20=0.90.",
+      "Intersection alone",
+      "Subtracts the intersection twice"
+    ],
+    "revision": "Use inclusion–exclusion, even when events are not independent.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-261",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "clauseId": "tg26-m23-03",
+    "format": "application",
+    "stem": "The lines x+y−3=0 and x−y−1=0 meet at P. Which line through P is perpendicular to 2x+y=0?",
+    "choices": [
+      "2x+y=5",
+      "x−2y=0",
+      "x−2y=2",
+      "x+y=0"
+    ],
+    "correctIndex": 1,
+    "solution": "Solve to obtain P=(2,1). The original slope is −2, so the perpendicular slope is 1/2, giving x−2y=0.",
+    "optionRationales": [
+      "Parallel rather than perpendicular",
+      "Solve to obtain P=(2,1). The original slope is −2, so the perpendicular slope is 1/2, giving x−2y=0.",
+      "Does not pass through P",
+      "Slope is −1 and P is not on it"
+    ],
+    "revision": "For a line through an intersection, first determine the point or use a line-family combination.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-262",
+    "chapterId": "tg-mathematics-25",
+    "subject": "mathematics",
+    "clauseId": "tg26-m25-04",
+    "format": "ordering",
+    "stem": "Circles with radii 5 and 2 have centre separation d. Arrange P: external tangency, Q: internal tangency, R: concentric placement, from least to greatest d.",
+    "choices": [
+      "R,Q,P",
+      "Q,R,P",
+      "R,P,Q",
+      "P,Q,R"
+    ],
+    "correctIndex": 0,
+    "solution": "Concentric circles have d=0, internal tangency d=3, external tangency d=7.",
+    "optionRationales": [
+      "Concentric circles have d=0, internal tangency d=3, external tangency d=7.",
+      "Internal tangency requires nonzero separation",
+      "External tangency is at sum of radii",
+      "Decreasing order"
+    ],
+    "revision": "Compare centre distance with the sum and absolute difference of radii.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-263",
+    "chapterId": "tg-mathematics-35",
+    "subject": "mathematics",
+    "clauseId": "tg26-m35-03",
+    "format": "application",
+    "stem": "The curves y=x² and y=−x/2 intersect at the origin and at x=−1/2. What is the acute angle between their tangents at the origin?",
+    "choices": [
+      "90°",
+      "arctan(2)",
+      "45°",
+      "arctan(1/2)"
+    ],
+    "correctIndex": 3,
+    "solution": "At x=0, slopes are 0 and −1/2. The acute angle has tangent magnitude 1/2.",
+    "optionRationales": [
+      "Slopes are not perpendicular",
+      "Reciprocal of the correct tangent",
+      "Requires tangent magnitude 1",
+      "At x=0, slopes are 0 and −1/2. The acute angle has tangent magnitude 1/2."
+    ],
+    "revision": "The angle between curves is the angle between their tangents at the specified intersection.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-264",
+    "chapterId": "tg-mathematics-37",
+    "subject": "mathematics",
+    "clauseId": "tg26-m37-01",
+    "format": "application",
+    "stem": "For f(x)=x on [0,2], split into n equal intervals and use right endpoints. Which is the exact right Riemann sum before taking the limit?",
+    "choices": [
+      "2−2/n",
+      "4/n",
+      "2+2/n",
+      "2n"
+    ],
+    "correctIndex": 2,
+    "solution": "Width=2/n and right endpoints 2k/n; sum=4/n² × n(n+1)/2=2+2/n.",
+    "optionRationales": [
+      "Left-endpoint sum",
+      "Omits the sum of k",
+      "Width=2/n and right endpoints 2k/n; sum=4/n² × n(n+1)/2=2+2/n.",
+      "Fails to account for width and endpoint positions"
+    ],
+    "revision": "A definite integral is the limit of sums of sampled heights times subinterval widths.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-126",
+    "chapterId": "tg-physics-02",
+    "subject": "physics",
+    "clauseId": "tg26-p2-02",
+    "format": "statement-combination",
+    "stem": "I: Repeated measurements close together can still be far from the true value. II: A constant zero offset can reduce accuracy without reducing repeatability. Which hold?",
+    "choices": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither"
+    ],
+    "correctIndex": 2,
+    "solution": "Precision describes repeatability; accuracy describes closeness to the accepted value. A constant bias can leave the spread small.",
+    "optionRationales": [
+      "A constant offset explains II",
+      "I distinguishes accuracy from precision",
+      "Precision describes repeatability; accuracy describes closeness to the accepted value. A constant bias can leave the spread small.",
+      "Both are valid"
+    ],
+    "revision": "Precision alone does not establish accuracy.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-127",
+    "chapterId": "tg-physics-07",
+    "subject": "physics",
+    "clauseId": "tg26-p7-05",
+    "format": "application",
+    "stem": "A uniform thin rod of mass 3 kg and length 2 m has centre-axis moment ML²/12. Find its moment about a parallel axis through an end.",
+    "choices": [
+      "1 kg m²",
+      "4 kg m²",
+      "3 kg m²",
+      "7 kg m²"
+    ],
+    "correctIndex": 1,
+    "solution": "Centre moment=1 kg m²; shift distance=1 m. Parallel-axis theorem gives 1+3×1²=4.",
+    "optionRationales": [
+      "Centre-axis moment only",
+      "Centre moment=1 kg m²; shift distance=1 m. Parallel-axis theorem gives 1+3×1²=4.",
+      "Shift contribution only",
+      "Uses incorrect shift distance or adds an extra term"
+    ],
+    "revision": "I=Icm+Md² for parallel axes, with d their perpendicular separation.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-128",
+    "chapterId": "tg-physics-09",
+    "subject": "physics",
+    "clauseId": "tg26-p9-02",
+    "format": "application",
+    "stem": "Assume a spherical Earth of radius R, uniform density, and ignore rotation. At depth R/4, what is g relative to surface g₀?",
+    "choices": [
+      "3g₀/4",
+      "g₀/4",
+      "16g₀/9",
+      "g₀"
+    ],
+    "correctIndex": 0,
+    "solution": "Inside uniform sphere g∝r, and r=3R/4.",
+    "optionRationales": [
+      "Inside uniform sphere g∝r, and r=3R/4.",
+      "Uses depth rather than distance from centre",
+      "Applies inverse-square law to full mass inside Earth",
+      "Ignores the depth effect"
+    ],
+    "revision": "Inside a uniform-density sphere only enclosed mass contributes to radial field.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-129",
+    "chapterId": "tg-physics-11",
+    "subject": "physics",
+    "clauseId": "tg26-p11-02",
+    "format": "application",
+    "stem": "An ideal hydraulic press has piston areas 5 cm² and 200 cm². A 30 N force is applied to the smaller piston. Find the output force, ignoring height difference.",
+    "choices": [
+      "0.75 N",
+      "30 N",
+      "6000 N",
+      "1200 N"
+    ],
+    "correctIndex": 3,
+    "solution": "Equal pressure implies F₂=F₁A₂/A₁=30×40=1200 N.",
+    "optionRationales": [
+      "Inverts area ratio",
+      "Equal force rather than pressure",
+      "Omits division by input area",
+      "Equal pressure implies F₂=F₁A₂/A₁=30×40=1200 N."
+    ],
+    "revision": "Pascal transmission gives equal pressure changes, not equal forces.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-130",
+    "chapterId": "tg-physics-16",
+    "subject": "physics",
+    "clauseId": "tg26-p16-02",
+    "format": "application",
+    "stem": "Light moves from glass of refractive index 1.5 to air of index 1. For incidence angle 60°, what occurs at a planar interface?",
+    "choices": [
+      "Refraction at 30°",
+      "Refraction at 90°",
+      "No reflection and no bending",
+      "Total internal reflection"
+    ],
+    "correctIndex": 3,
+    "solution": "Critical angle sin θc=1/1.5=2/3, θc≈41.8°. Incidence exceeds it.",
+    "optionRationales": [
+      "Snell's law would require sin θt>1",
+      "Grazing transmission occurs at the critical angle, not 60°",
+      "The indices differ",
+      "Critical angle sin θc=1/1.5=2/3, θc≈41.8°. Incidence exceeds it."
+    ],
+    "revision": "Total internal reflection requires higher-to-lower refractive index and angle beyond the critical angle.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-131",
+    "chapterId": "tg-physics-18",
+    "subject": "physics",
+    "clauseId": "tg26-p18-04",
+    "format": "application",
+    "stem": "A dipole of moment 4×10⁻⁸ C m is in uniform field 2×10⁵ N/C at 30° to the field. Torque magnitude?",
+    "choices": [
+      "8×10⁻³ N m",
+      "2×10⁻³ N m",
+      "4×10⁻³ N m",
+      "0"
+    ],
+    "correctIndex": 2,
+    "solution": "τ=pE sinθ=4×10⁻⁸×2×10⁵×0.5=4×10⁻³ N m.",
+    "optionRationales": [
+      "Maximum torque assumes 90°",
+      "Uses an extra factor 1/2",
+      "τ=pE sinθ=4×10⁻⁸×2×10⁵×0.5=4×10⁻³ N m.",
+      "Torque is zero only for parallel or antiparallel orientation"
+    ],
+    "revision": "Dipole torque depends on the cross product, not the dot product.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-132",
+    "chapterId": "tg-physics-20",
+    "subject": "physics",
+    "clauseId": "tg26-p20-05",
+    "format": "application",
+    "stem": "A Wheatstone bridge has arm ratios P/Q=2/3 and R/S=8/S. For balance, what is S?",
+    "choices": [
+      "16/3 Ω",
+      "12 Ω",
+      "5 Ω",
+      "6 Ω"
+    ],
+    "correctIndex": 1,
+    "solution": "At null galvanometer current P/Q=R/S, so 2S=24 and S=12 Ω.",
+    "optionRationales": [
+      "Inverts the balance ratio",
+      "At null galvanometer current P/Q=R/S, so 2S=24 and S=12 Ω.",
+      "Subtracts values instead of comparing ratios",
+      "Solves the ratio incorrectly"
+    ],
+    "revision": "At balance, the galvanometer junctions have equal potential.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-133",
+    "chapterId": "tg-physics-23",
+    "subject": "physics",
+    "clauseId": "tg26-p23-03",
+    "format": "application",
+    "stem": "A straight conducting rod 0.5 m long moves at 4 m/s perpendicular to both its length and a uniform 0.3 T magnetic field. Find motional emf.",
+    "choices": [
+      "0.6 V",
+      "6 V",
+      "0.15 V",
+      "2.4 V"
+    ],
+    "correctIndex": 0,
+    "solution": "For mutually perpendicular geometry, ε=Blv=0.3×0.5×4=0.6 V.",
+    "optionRationales": [
+      "For mutually perpendicular geometry, ε=Blv=0.3×0.5×4=0.6 V.",
+      "Decimal error",
+      "Omits velocity",
+      "Uses an incorrect length factor"
+    ],
+    "revision": "Motional emf follows magnetic force on charges moving with the conductor.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-126",
+    "chapterId": "tg-atomic-structure",
+    "subject": "chemistry",
+    "clauseId": "tg26-c1-03",
+    "format": "application",
+    "stem": "Two nonrelativistic electrons have kinetic energies K and 4K. What is the ratio of their de Broglie wavelengths λ(K):λ(4K)?",
+    "choices": [
+      "2:1",
+      "4:1",
+      "1:2",
+      "1:4"
+    ],
+    "correctIndex": 0,
+    "solution": "λ=h/p and p=√(2mK), so λ∝1/√K.",
+    "optionRationales": [
+      "λ=h/p and p=√(2mK), so λ∝1/√K.",
+      "Assumes inverse linear dependence",
+      "Reverses the ratio",
+      "Both reverses and uses linear dependence"
+    ],
+    "revision": "For equal mass, matter wavelength scales inversely with the square root of kinetic energy.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-127",
+    "chapterId": "tg-chemistry-03",
+    "subject": "chemistry",
+    "clauseId": "tg26-c3-05",
+    "format": "matching",
+    "stem": "Match bonds P: C–C in ethane, Q: C=C in ethene, R: C≡C in ethyne. Counts: 1: one σ and two π, 2: one σ only, 3: one σ and one π.",
+    "choices": [
+      "P–1,Q–3,R–2",
+      "P–2,Q–1,R–3",
+      "P–3,Q–2,R–1",
+      "P–2,Q–3,R–1"
+    ],
+    "correctIndex": 3,
+    "solution": "A single bond is σ, a double bond adds one π and a triple bond adds two π.",
+    "optionRationales": [
+      "Reverses single and triple descriptions",
+      "Swaps double and triple descriptions",
+      "Swaps single and double descriptions",
+      "A single bond is σ, a double bond adds one π and a triple bond adds two π."
+    ],
+    "revision": "Multiple bonds consist of one σ bond and additional π bonds.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-128",
+    "chapterId": "tg-chemistry-07",
+    "subject": "chemistry",
+    "clauseId": "tg26-c7-02",
+    "format": "application",
+    "stem": "For N₂(g)+3H₂(g)⇌2NH₃(g), assuming ideal gases and consistent textbook concentration/pressure units, what is Kp in terms of Kc?",
+    "choices": [
+      "Kc(RT)²",
+      "KcRT",
+      "Kc(RT)⁻²",
+      "Kc"
+    ],
+    "correctIndex": 2,
+    "solution": "Δn=2−(1+3)=−2, hence Kp=Kc(RT)^Δn.",
+    "optionRationales": [
+      "Reverses Δn",
+      "Wrong exponent",
+      "Δn=2−(1+3)=−2, hence Kp=Kc(RT)^Δn.",
+      "Only for Δn=0"
+    ],
+    "revision": "Count gaseous stoichiometric coefficients when relating Kp and Kc.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-129",
+    "chapterId": "tg-chemistry-15",
+    "subject": "chemistry",
+    "clauseId": "tg26-c15-02",
+    "format": "application",
+    "stem": "A dilute dissolved gas obeys p=kHx at fixed temperature. Increasing its partial pressure from 0.5 bar to 1.5 bar changes dissolved mole fraction how?",
+    "choices": [
+      "Reduces to one-third",
+      "Triples",
+      "Increases ninefold",
+      "Unchanged"
+    ],
+    "correctIndex": 1,
+    "solution": "At constant Henry constant x=p/kH, so x is directly proportional to pressure.",
+    "optionRationales": [
+      "Inverts proportionality",
+      "At constant Henry constant x=p/kH, so x is directly proportional to pressure.",
+      "Uses square dependence",
+      "Pressure changes solubility"
+    ],
+    "revision": "Henry's law in the p=kHx convention is linear at fixed temperature in the dilute regime.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-130",
+    "chapterId": "tg-chemistry-16",
+    "subject": "chemistry",
+    "clauseId": "tg26-c16-04",
+    "format": "application",
+    "stem": "For Cu²⁺+2e⁻→Cu at 100% current efficiency, what mass is deposited by 9650 C? Use F=96500 C/mol and Cu molar mass 63.5 g/mol.",
+    "choices": [
+      "6.35 g",
+      "3.175 g",
+      "31.75 g",
+      "0.3175 g"
+    ],
+    "correctIndex": 1,
+    "solution": "Charge is 0.1 mol electrons, giving 0.05 mol Cu; mass=0.05×63.5=3.175 g.",
+    "optionRationales": [
+      "Ignores two electrons per Cu",
+      "Charge is 0.1 mol electrons, giving 0.05 mol Cu; mass=0.05×63.5=3.175 g.",
+      "Uses ten times the amount",
+      "Decimal error"
+    ],
+    "revision": "Faraday's law converts charge to electron moles, then stoichiometry to product moles.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-131",
+    "chapterId": "tg-chemistry-20",
+    "subject": "chemistry",
+    "clauseId": "tg26-c20-04",
+    "format": "assertion-reason",
+    "stem": "A: Zr and Hf have unusually similar atomic radii for elements in successive transition series. R: Poor shielding by 4f electrons causes lanthanide contraction.",
+    "choices": [
+      "Both true and R explains A",
+      "Both true but R does not explain A",
+      "A true,R false",
+      "A false,R true"
+    ],
+    "correctIndex": 0,
+    "solution": "The lanthanide contraction offsets the expected increase in size from Zr to Hf, explaining their similarity.",
+    "optionRationales": [
+      "The lanthanide contraction offsets the expected increase in size from Zr to Hf, explaining their similarity.",
+      "Contraction directly explains the similarity",
+      "The shielding explanation is valid",
+      "The assertion is valid"
+    ],
+    "revision": "Lanthanide contraction affects the radii and chemistry of subsequent elements.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-132",
+    "chapterId": "tg-chemistry-24",
+    "subject": "chemistry",
+    "clauseId": "tg26-c24-02",
+    "format": "application",
+    "stem": "In the Finkelstein reaction, NaI in dry acetone converts a suitable primary alkyl chloride mainly into what?",
+    "choices": [
+      "Alkene only",
+      "Alcohol",
+      "Alkyl fluoride",
+      "Alkyl iodide"
+    ],
+    "correctIndex": 3,
+    "solution": "Iodide substitutes chloride by SN2; precipitation of NaCl in acetone favours exchange.",
+    "optionRationales": [
+      "Elimination is not the intended exchange",
+      "No hydroxide is supplied",
+      "No fluoride source is supplied",
+      "Iodide substitutes chloride by SN2; precipitation of NaCl in acetone favours exchange."
+    ],
+    "revision": "Halide exchange uses nucleophilic substitution and solvent-dependent salt solubility.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-133",
+    "chapterId": "tg-chemistry-26",
+    "subject": "chemistry",
+    "clauseId": "tg26-c26-02",
+    "format": "application",
+    "stem": "Why is aniline typically a weaker base than cyclohexylamine in aqueous solution?",
+    "choices": [
+      "Aniline contains no nitrogen lone pair",
+      "Cyclohexylamine is aromatic",
+      "The nitrogen lone pair in aniline is delocalised into the aromatic ring",
+      "Aniline is a permanently charged ammonium ion"
+    ],
+    "correctIndex": 2,
+    "solution": "Resonance delocalisation reduces availability of the aniline lone pair for protonation relative to an aliphatic amine.",
+    "optionRationales": [
+      "The lone pair exists",
+      "Cyclohexylamine is not aromatic",
+      "Resonance delocalisation reduces availability of the aniline lone pair for protonation relative to an aliphatic amine.",
+      "Neutral aniline can be protonated"
+    ],
+    "revision": "Basicity depends on lone-pair availability and solvation, not simply the presence of nitrogen.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-138",
+    "chapterId": "tg-plant-reproduction",
+    "subject": "botany",
+    "clauseId": "tg26-b3-06",
+    "format": "matching",
+    "stem": "Match seed structures P: scutellum, Q: coleoptile, R: coleorhiza. Functions: 1: protective sheath around radicle, 2: grass cotyledon, 3: protective sheath around plumule.",
+    "choices": [
+      "P–1,Q–3,R–2",
+      "P–2,Q–1,R–3",
+      "P–2,Q–3,R–1",
+      "P–3,Q–2,R–1"
+    ],
+    "correctIndex": 2,
+    "solution": "Scutellum is the grass embryo cotyledon, coleoptile protects the plumule and coleorhiza protects the radicle.",
+    "optionRationales": [
+      "Swaps scutellum and coleorhiza",
+      "Swaps shoot and root sheaths",
+      "Scutellum is the grass embryo cotyledon, coleoptile protects the plumule and coleorhiza protects the radicle.",
+      "Swaps scutellum and coleoptile"
+    ],
+    "revision": "In grasses distinguish the cotyledon from protective embryonic sheaths.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-139",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "clauseId": "tg26-b5-01",
+    "format": "statement-combination",
+    "stem": "I: Typical prokaryotic cells lack a membrane-bound nucleus. II: They lack ribosomes and therefore cannot synthesise proteins. Which hold?",
+    "choices": [
+      "II only",
+      "I only",
+      "Both",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "solution": "Prokaryotes lack a membrane-bound nucleus but possess ribosomes for translation.",
+    "optionRationales": [
+      "II is false",
+      "Prokaryotes lack a membrane-bound nucleus but possess ribosomes for translation.",
+      "II incorrectly excludes ribosomes",
+      "I correctly identifies nuclear organisation"
+    ],
+    "revision": "Prokaryotes have DNA and ribosomes despite lacking a membrane-bound nucleus.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-140",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "clauseId": "tg26-b5-02",
+    "format": "application",
+    "stem": "Which experimental observation best supports selective permeability of a plasma membrane?",
+    "choices": [
+      "Water crosses rapidly while a large charged solute requires a transporter",
+      "All solutes cross at identical rates",
+      "The membrane is impermeable to water under every condition",
+      "The cell wall alone determines all ion transport"
+    ],
+    "correctIndex": 0,
+    "solution": "Different membrane permeability and transport mechanisms depend on molecular properties and membrane proteins.",
+    "optionRationales": [
+      "Different membrane permeability and transport mechanisms depend on molecular properties and membrane proteins.",
+      "Not selective",
+      "Water can cross via lipid bilayer and aquaporins",
+      "The plasma membrane regulates ion transport"
+    ],
+    "revision": "The bilayer and membrane proteins jointly regulate passage of substances.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-141",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "clauseId": "tg26-b8-01",
+    "format": "matching",
+    "stem": "Match P: simple diffusion, Q: facilitated diffusion, R: primary active transport. Features: 1: energy from ATP hydrolysis, 2: down gradient through bilayer, 3: down gradient via membrane protein.",
+    "choices": [
+      "P–1,Q–3,R–2",
+      "P–2,Q–1,R–3",
+      "P–3,Q–2,R–1",
+      "P–2,Q–3,R–1"
+    ],
+    "correctIndex": 3,
+    "solution": "Simple diffusion uses the bilayer; facilitated diffusion uses a protein without direct metabolic energy; primary active transport uses energy directly.",
+    "optionRationales": [
+      "Confuses passive and active mechanisms",
+      "Swaps facilitated and active transport",
+      "Swaps protein-mediated and bilayer diffusion",
+      "Simple diffusion uses the bilayer; facilitated diffusion uses a protein without direct metabolic energy; primary active transport uses energy directly."
+    ],
+    "revision": "Distinguish transport by route, direction and energy coupling.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-142",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "clauseId": "tg26-b8-03",
+    "format": "application",
+    "stem": "A well-watered plant is placed under dry moving air rather than still humid air, with comparable stomatal opening. What generally happens to transpiration?",
+    "choices": [
+      "Stops because air moves",
+      "Decreases because water potential in air rises",
+      "Becomes independent of humidity",
+      "Increases as the external water-vapour gradient is maintained"
+    ],
+    "correctIndex": 3,
+    "solution": "Dry moving air maintains a vapour gradient and reduces boundary-layer resistance.",
+    "optionRationales": [
+      "Air movement can enhance vapour removal",
+      "Dry air has lower water-vapour availability",
+      "Humidity affects the gradient",
+      "Dry moving air maintains a vapour gradient and reduces boundary-layer resistance."
+    ],
+    "revision": "Transpiration depends on stomatal conductance, vapour gradient and boundary-layer resistance.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-143",
+    "chapterId": "tg-botany-10",
+    "subject": "botany",
+    "clauseId": "tg26-b10-02",
+    "format": "application",
+    "stem": "A red-flowered homozygote crossed with a white homozygote gives pink F₁ under incomplete dominance. On selfing F₁, expected red:pink:white ratio?",
+    "choices": [
+      "3:1:0",
+      "1:1:1",
+      "1:2:1",
+      "0:1:0"
+    ],
+    "correctIndex": 2,
+    "solution": "Rr×Rr yields RR:Rr:rr=1:2:1, and each genotype has a distinct phenotype.",
+    "optionRationales": [
+      "Complete dominance would merge phenotypes",
+      "Genotypes are not equally frequent",
+      "Rr×Rr yields RR:Rr:rr=1:2:1, and each genotype has a distinct phenotype.",
+      "Selfing produces both homozygotes"
+    ],
+    "revision": "Incomplete dominance produces an intermediate heterozygote phenotype without blending alleles.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-144",
+    "chapterId": "tg-botany-11",
+    "subject": "botany",
+    "clauseId": "tg26-b11-02",
+    "format": "statement-combination",
+    "stem": "I: In some viruses, RNA is the hereditary material. II: In typical cellular organisms, DNA stores hereditary information. Which statements hold?",
+    "choices": [
+      "I only",
+      "Both I and II",
+      "II only",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "solution": "RNA viruses use RNA genomes; cellular organisms use DNA as their genomic material.",
+    "optionRationales": [
+      "II is true for cellular life",
+      "RNA viruses use RNA genomes; cellular organisms use DNA as their genomic material.",
+      "I is true for RNA viruses",
+      "Both statements are true"
+    ],
+    "revision": "DNA and RNA can store sequence information; the genome type depends on the biological system.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-145",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "clauseId": "tg26-b13-06",
+    "format": "application",
+    "stem": "In an anaerobic biogas digester, which microbial group is directly responsible for much of the methane formation?",
+    "choices": [
+      "Methanogenic archaea",
+      "Oxygenic cyanobacteria",
+      "Nitrifying bacteria requiring oxygen",
+      "Aerobic moulds as the sole producers"
+    ],
+    "correctIndex": 0,
+    "solution": "Methanogens convert substrates such as CO₂ with H₂ or acetate to methane under anaerobic conditions.",
+    "optionRationales": [
+      "Methanogens convert substrates such as CO₂ with H₂ or acetate to methane under anaerobic conditions.",
+      "Oxygenic photosynthesis is not methanogenesis",
+      "Nitrification is not methane production",
+      "Aerobic moulds do not carry out archaeal methanogenesis"
+    ],
+    "revision": "Biogas production relies on cooperating anaerobic microbes, including methanogens.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-126",
+    "chapterId": "tg-zoology-01",
+    "subject": "zoology",
+    "clauseId": "tg26-z1-04",
+    "format": "matching",
+    "stem": "Match biodiversity levels P: genetic, Q: species, R: ecosystem. Examples: 1: forest and grassland habitats, 2: different alleles within a population, 3: different frog species in a region.",
+    "choices": [
+      "P–2,Q–3,R–1",
+      "P–3,Q–2,R–1",
+      "P–2,Q–1,R–3",
+      "P–1,Q–3,R–2"
+    ],
+    "correctIndex": 0,
+    "solution": "Genetic diversity is within-species variation, species diversity concerns species, and ecosystem diversity concerns habitat systems.",
+    "optionRationales": [
+      "Genetic diversity is within-species variation, species diversity concerns species, and ecosystem diversity concerns habitat systems.",
+      "Swaps genetic and species levels",
+      "Swaps species and ecosystem levels",
+      "Swaps ecosystem and genetic levels"
+    ],
+    "revision": "Biodiversity operates at multiple organisational scales.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-127",
+    "chapterId": "tg-zoology-04",
+    "subject": "zoology",
+    "clauseId": "tg26-z4-02",
+    "format": "statement-combination",
+    "stem": "I: Tunicate larvae typically possess chordate features including a notochord in the tail. II: Lancelets retain a notochord throughout life. Which hold?",
+    "choices": [
+      "I only",
+      "II only",
+      "Neither",
+      "Both I and II"
+    ],
+    "correctIndex": 3,
+    "solution": "Tunicate larvae bear the tail notochord; cephalochordate lancelets retain it in adults.",
+    "optionRationales": [
+      "II is true of lancelets",
+      "I is true of typical tunicate larvae",
+      "Both are true",
+      "Tunicate larvae bear the tail notochord; cephalochordate lancelets retain it in adults."
+    ],
+    "revision": "Chordate characters may be present only at some developmental stage.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-128",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "clauseId": "tg26-z8-05",
+    "format": "application",
+    "stem": "Why can a pyramid of standing biomass be inverted in an aquatic ecosystem without reversing the direction of energy flow?",
+    "choices": [
+      "Consumers create energy from nothing",
+      "Producers never photosynthesise",
+      "Rapid turnover of phytoplankton can support greater standing consumer biomass",
+      "Energy transfer efficiency exceeds 100%"
+    ],
+    "correctIndex": 2,
+    "solution": "A small standing producer biomass can renew rapidly. Energy still flows through trophic levels with losses.",
+    "optionRationales": [
+      "Violates conservation of energy",
+      "Phytoplankton photosynthesise",
+      "A small standing producer biomass can renew rapidly. Energy still flows through trophic levels with losses.",
+      "An inverted biomass pyramid does not imply greater than 100% energy transfer"
+    ],
+    "revision": "Distinguish standing biomass at a moment from productivity and energy flow over time.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-129",
+    "chapterId": "tg-zoology-09",
+    "subject": "zoology",
+    "clauseId": "tg26-z9-06",
+    "format": "application",
+    "stem": "Tidal volume is 500 mL, anatomical dead space 150 mL and breathing rate 12/min. Estimate alveolar ventilation.",
+    "choices": [
+      "6.0 L/min",
+      "4.2 L/min",
+      "1.8 L/min",
+      "7.8 L/min"
+    ],
+    "correctIndex": 1,
+    "solution": "Effective volume per breath=350 mL; ×12=4200 mL/min=4.2 L/min.",
+    "optionRationales": [
+      "Total minute ventilation ignores dead space",
+      "Effective volume per breath=350 mL; ×12=4200 mL/min=4.2 L/min.",
+      "Dead-space ventilation only",
+      "Adds dead space instead of subtracting it"
+    ],
+    "revision": "Alveolar ventilation=(tidal volume−dead space)×breathing frequency.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-130",
+    "chapterId": "tg-circulation",
+    "subject": "zoology",
+    "clauseId": "tg26-z10-07",
+    "format": "application",
+    "stem": "A person has severely impaired kidney filtration. Which principle explains haemodialysis removal of excess urea?",
+    "choices": [
+      "All blood cells cross freely into dialysate",
+      "Urea diffuses across a selectively permeable membrane down a concentration gradient",
+      "Urea is removed by converting it to haemoglobin",
+      "Dialysate must always have higher urea concentration than blood"
+    ],
+    "correctIndex": 1,
+    "solution": "A dialysis membrane permits exchange of small solutes while retaining cells and most large proteins; a low dialysate urea concentration promotes removal.",
+    "optionRationales": [
+      "Blood cells are retained",
+      "A dialysis membrane permits exchange of small solutes while retaining cells and most large proteins; a low dialysate urea concentration promotes removal.",
+      "No such conversion removes urea",
+      "That gradient would oppose removal"
+    ],
+    "revision": "Dialysis uses controlled solute and water exchange; it does not fully replace all kidney functions.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-131",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "clauseId": "tg26-z13-04",
+    "format": "matching",
+    "stem": "Match hormones P: oxytocin, Q: prolactin, R: progesterone. Roles: 1: milk synthesis, 2: uterine contraction and milk ejection, 3: support of endometrium during pregnancy.",
+    "choices": [
+      "P–2,Q–1,R–3",
+      "P–1,Q–2,R–3",
+      "P–2,Q–3,R–1",
+      "P–3,Q–1,R–2"
+    ],
+    "correctIndex": 0,
+    "solution": "Oxytocin supports contractions and milk ejection; prolactin promotes milk production; progesterone supports pregnancy.",
+    "optionRationales": [
+      "Oxytocin supports contractions and milk ejection; prolactin promotes milk production; progesterone supports pregnancy.",
+      "Swaps ejection and production",
+      "Swaps prolactin and progesterone",
+      "Swaps oxytocin and progesterone"
+    ],
+    "revision": "Milk production and milk ejection involve distinct hormonal mechanisms.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-132",
+    "chapterId": "tg-zoology-14",
+    "subject": "zoology",
+    "clauseId": "tg26-z14-04",
+    "format": "application",
+    "stem": "A trait is controlled by many loci with approximately additive effects and is also influenced by environment. What phenotype distribution is often expected in a large population?",
+    "choices": [
+      "Exactly two phenotypes regardless of environment",
+      "Only a 3:1 ratio",
+      "All individuals necessarily identical",
+      "A continuous range of values"
+    ],
+    "correctIndex": 3,
+    "solution": "Many additive contributions plus environment commonly yield quantitative variation across a range.",
+    "optionRationales": [
+      "Describes a simple discrete trait, not the stated model",
+      "Single-locus complete dominance pattern",
+      "Variation is expected",
+      "Many additive contributions plus environment commonly yield quantitative variation across a range."
+    ],
+    "revision": "Polygenic quantitative traits often exhibit continuous variation.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-133",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "clauseId": "tg26-z15-05",
+    "format": "statement-combination",
+    "stem": "I: Genetic drift is random change in allele frequency. II: Its effects are generally stronger in populations with small effective size. Which hold?",
+    "choices": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither"
+    ],
+    "correctIndex": 2,
+    "solution": "Random sampling causes drift; sampling variation is greater in smaller effective populations.",
+    "optionRationales": [
+      "II follows from sampling variation",
+      "I correctly defines drift",
+      "Random sampling causes drift; sampling variation is greater in smaller effective populations.",
+      "Both are valid"
+    ],
+    "revision": "Drift is distinct from selection and can alter allele frequencies without adaptive advantage.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  }
+]
