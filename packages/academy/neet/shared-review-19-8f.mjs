@@ -13,7 +13,7 @@ const clarifications=[
  {id:'q-depth-orbit-escape-speed',issue:'The point-mass gravitational formula requires a location outside or on the surface of the spherical planet.',proposedStem:'At the same radial distance r outside an isolated spherically symmetric planet, compare ideal escape speed with circular orbital speed.'}
 ];
 const overlapPairs=[
- ['question-matter-wave-ratio','q-matter-wave-momentum','Same tripling of momentum and one-third wavelength.'],
+ ['question-matter-wave-ratio','q-matter-wave-momentum','Same tripling of momentum and one-third wavelength.', ['chemistry','physics']],
  ['q-gap-collision-inelastic','neet19-7-physics-008','Same 2 kg and 4 kg perfectly inelastic collision, 6 m/s, 24 J energy loss.'],
  ['question-gravity-interior','neet19-7-physics-b021','Uniform-density interior field at half the radius.'],
  ['question-thermal-equilibrium-law','neet19-7-physics-b028','Identical zeroth-law inference.'],
@@ -52,9 +52,13 @@ export function sharedWorkedCards(shared){
 export function crossProgrammeReview(shared){
  const review=sharedBankReview(shared),bank=academicReviewBank(shared),byId=new Map(bank.map(q=>[q.id,q])),units=new Map(registry.units.map(u=>[u.id,u]));
  const cards=sharedWorkedCards(shared);
- const overlapReview=overlapPairs.map(([left,right,reason])=>{
-  const l=byId.get(left),r=byId.get(right);need(l&&r&&l.subject===r.subject,'Unknown overlap pair '+left);
-  return {left,right,leftFingerprint:l.fingerprint,rightFingerprint:r.fingerprint,reason,status:'manual-semantic-review-required',autoExcluded:false};
+ const overlapReview=overlapPairs.map(([left,right,reason,expectedSubjects])=>{
+  const l=byId.get(left),r=byId.get(right);need(l&&r&&left!==right,'Unknown or identical overlap pair '+left);
+  const subjectPair=[l.subject,r.subject];
+  if(expectedSubjects){
+   need(same(subjectPair,expectedSubjects)&&l.subject!==r.subject&&l.source==='shared-structural-candidate'&&r.source==='shared-structural-candidate','Unexpected declared cross-subject overlap '+left);
+  }else need(l.subject===r.subject,'Undeclared cross-subject overlap '+left);
+  return {left,right,leftSubject:l.subject,rightSubject:r.subject,crossSubject:l.subject!==r.subject,leftFingerprint:l.fingerprint,rightFingerprint:r.fingerprint,reason,status:'manual-semantic-review-required',autoExcluded:false};
  });
  const wordingProposals=clarifications.map(p=>{const q=byId.get(p.id);need(q?.source==='shared-structural-candidate','Unknown shared proposal');return {...p,fingerprint:q.fingerprint,sourceStem:q.stem,status:'pending-controlled-neet-review',sourceModified:false};});
  const chapterUnits=units.size;
