@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {inventory} from '../apps/ap-eapcet-review/src/data.mjs';
-import {buildApQualityRegister,apQualityBatch,apQualityChapterBatch,apQualityProgress,apQualityReviewCohorts,qualityGapCandidates,assistantReviewSamples,questionFingerprint} from '../packages/academy/assessment/ap-eapcet-quality.mjs';
+import {buildApQualityRegister,apQualityBatch,apQualityChapterBatch,apQualityProgress,apQualityReviewCohorts,apQualityMappingReview,qualityGapCandidates,assistantReviewSamples,questionFingerprint} from '../packages/academy/assessment/ap-eapcet-quality.mjs';
 import {apPublicationPlan} from '../packages/academy/site/ap-eapcet-search.mjs';
 const reg=buildApQualityRegister();
 const q=id=>inventory.config.questions.find(q=>q.id===id);
 test('quality queue accounts for all 495 baseline items and fifty new clause drafts, without approving any',()=>{
- assert.deepEqual(reg.summary,{baseline:495,newDrafts:50,total:545,structuralPass:545,assistantRederived:256,newAuthorChecked:50,existingAwaitingAnswerReview:239,withAllOptionRationales:306,exactHistoricalAnchors:293,remediated:10,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
+ assert.deepEqual(reg.summary,{baseline:495,newDrafts:50,total:545,structuralPass:545,assistantRederived:380,newAuthorChecked:50,existingAwaitingAnswerReview:115,withAllOptionRationales:430,exactHistoricalAnchors:417,remediated:14,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
  assert.equal(reg.byChapter.length,123);
  assert.equal(reg.byChapter.flatMap(u=>u.clusters).length,329);
  assert.ok(reg.rows.every(r=>r.faculty==='pending'&&!r.eligible));
@@ -65,8 +65,8 @@ test('batch 02 spans all five subjects, preserves current question scope, and va
 test('chapter-level progress and pending-only packets reconcile to the entire QA register',()=>{
  const p=apQualityProgress(reg);
  assert.equal(p.chapters.length,123);
- assert.equal(p.subjects.reduce((n,r)=>n+r.assistantRederived,0),256);
- assert.equal(p.subjects.reduce((n,r)=>n+r.existingAwaitingAnswerReview,0),239);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.assistantRederived,0),380);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.existingAwaitingAnswerReview,0),115);
  assert.equal(p.chapters.reduce((n,r)=>n+r.total,0),545);
  assert.ok(p.chapters.every(r=>!r.releaseEligible&&!r.exhaustiveClauseReview));
  const id='ap26-mathematics-functions';
@@ -101,10 +101,10 @@ test('40 targeted historical clauses preserve question linkage and explicit gaps
 test('batch 03 adds 68 distinct reviewed existing questions across five subjects',()=>{
  const reviewed=assistantReviewSamples.slice(85,153);
  assert.equal(reviewed.length,68);
- assert.equal(new Set(assistantReviewSamples.map(r=>r.id)).size,256);
+ assert.equal(new Set(assistantReviewSamples.map(r=>r.id)).size,380);
  assert.deepEqual(Object.fromEntries(['mathematics','physics','chemistry','botany','zoology'].map(s=>[s,reviewed.filter(r=>r.expectedSubject===s).length])),{mathematics:20,physics:12,chemistry:12,botany:12,zoology:12});
  assert.ok(reviewed.every(r=>r.historicalClause&&r.optionRationales.length===4));
- assert.equal(reg.rows.filter(r=>r.revision==='remediated-existing').length,10);
+ assert.equal(reg.rows.filter(r=>r.revision==='remediated-existing').length,14);
 });
 test('all 20 third-batch candidates have one exact target and selected independently recomputed answers',()=>{
  const a=qualityGapCandidates.slice(20,40);
@@ -133,7 +133,7 @@ test('exact clause target mutation fails closed without changing prior question 
 });
 
 test('batch 04 completes the original 240 subject-bank reviews, not the full 495 bank',()=>{
- const a=assistantReviewSamples.slice(153);
+ const a=assistantReviewSamples.slice(153,256);
  assert.equal(a.length,103);
  assert.deepEqual(Object.fromEntries(['mathematics','physics','chemistry','botany','zoology'].map(s=>[s,a.filter(r=>r.expectedSubject===s).length])),{mathematics:41,physics:15,chemistry:16,botany:15,zoology:16});
  const c=apQualityReviewCohorts(reg);
@@ -141,8 +141,8 @@ test('batch 04 completes the original 240 subject-bank reviews, not the full 495
  assert.equal(c.subjectBank.assistantRederived,240);
  assert.equal(c.subjectBank.existingAwaitingAnswerReview,0);
  assert.equal(c.otherExisting.existing,255);
- assert.equal(c.otherExisting.assistantRederived,16);
- assert.equal(c.otherExisting.existingAwaitingAnswerReview,239);
+ assert.equal(c.otherExisting.assistantRederived,140);
+ assert.equal(c.otherExisting.existingAwaitingAnswerReview,115);
  assert.equal(c.additionalDrafts.newAuthorChecked,50);
  assert.equal(c.deployAuthorized,false);
 });
@@ -159,4 +159,34 @@ test('ten new historical clause drafts have exact linkage and no release authori
  assert.equal(parseFloat(a[3].options[a[3].answer]),3e8/1e8/4);
  for(const q of a)assert.deepEqual(reg.clauses.find(c=>c.id===q.clauseTargetId).questionIds,[q.id]);
  assert.equal(apPublicationPlan().approvedCount,0);
+});
+
+test('batch 05 completes gap and revision cohorts, leaving only 115 mock items',()=>{
+ const a=assistantReviewSamples.slice(256);
+ assert.equal(a.length,124);
+ assert.equal(a.filter(r=>r.id.startsWith('ap26-gap-q-')).length,20);
+ assert.equal(a.filter(r=>r.id.startsWith('ap26-revision-q-')).length,104);
+ assert.equal(reg.rows.filter(r=>r.id.startsWith('ap26-revision-q-')&&r.assistantAnswerCheck==='rederived').length,106);
+ assert.equal(reg.rows.filter(r=>r.id.startsWith('ap26-gap-q-')&&r.assistantAnswerCheck==='rederived').length,20);
+ const pending=reg.rows.filter(r=>r.assistantAnswerCheck==='pending');
+ assert.equal(pending.length,115);
+ assert.ok(pending.every(r=>r.id.startsWith('ap26-mock-')));
+});
+test('starter mapping overlay covers all 13 without altering the original registry or inventory',()=>{
+ const m=apQualityMappingReview(reg);
+ assert.deepEqual(m.summary,{starterMapped:13,existingCluster:11,reviewOnlySubtopics:2,mappingRefinements:2,nearRepeatsRemediated:2});
+ assert.equal(m.operationalMappingChanged,false);
+ assert.equal(m.exhaustiveSemanticReview,false);
+ assert.ok(m.starterMappings.every(x=>x.faculty==='pending'&&!x.publicationEligible&&x.questionFingerprint===questionFingerprint(q(x.id))));
+ assert.equal(inventory.config.questions.filter(q=>!q.conceptId).length,13);
+ assert.equal(m.deployAuthorized,false);
+});
+test('remediated revision items are bound to snapshots and retain answer indices',()=>{
+ assert.equal(q('ap26-revision-q-044').options[q('ap26-revision-q-044').answer],'10 V');
+ assert.equal(q('ap26-revision-q-092').options[q('ap26-revision-q-092').answer],'6 L/min');
+ assert.equal(q('ap26-revision-q-094').options[q('ap26-revision-q-094').answer],'X');
+ assert.equal(q('ap26-revision-q-106').options[q('ap26-revision-q-106').answer],'Large volume of dilute urine');
+ assert.equal((120-45)*80/1000,6);
+ assert.equal(reg.findings.filter(f=>f.kind==='near-repeat').length,2);
+ assert.ok(reg.findings.every(f=>f.questionFingerprints.length===f.questionIds.length));
 });
