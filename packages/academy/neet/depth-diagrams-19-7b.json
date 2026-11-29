@@ -181,7 +181,7 @@
       "subject": "physics",
       "unitId": "neet26-physics-17",
       "conceptId": "physics-photoelectric",
-      "stem": "What physical quantity is proportional to the slope of this graph, with proportionality factor 1/e?",
+      "stem": "For the stopping-potential versus frequency graph shown, which physical constant equals the slope multiplied by the elementary charge e?",
       "choices": [
         {
           "text": "Planck constant h",
