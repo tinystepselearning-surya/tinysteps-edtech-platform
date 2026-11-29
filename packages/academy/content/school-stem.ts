@@ -7,6 +7,8 @@ import {deeperLessons} from './school-stem-advanced-depth.ts';
 import {completionLessons} from './school-stem-completion-depth.ts';
 import {qualityLessons} from './school-stem-quality-depth.ts';
 import {revisionDepthLessons} from './school-stem-revision-depth.ts';
+import {grade6Closure} from './school-stem-closure-grade6.ts';
+import {grade7Closure} from './school-stem-closure-grade7.ts';
 export const grades=[6,7,8,9,10] as const;
 export type Grade=typeof grades[number];
 export const subjects=['Mathematics','Physics','Chemistry','Biology','Scientific Reasoning','Logical Thinking'] as const;
@@ -54,7 +56,7 @@ export const lessons:readonly Lesson[]=[
  q('stem-patterns-1','Using the rule add 4, what follows 4, 8, 12?',['13','14','15','16'],3,'12 plus 4 gives 16.','understand'),
  q('stem-patterns-2','A pattern starts at 20 and subtracts 3 each time. What is its third term?',['14','17','11','23'],0,'20, 17, 14: subtract 3 twice.','apply'),
  q('stem-patterns-3','Why explain the rule rather than only state the next term?',['Because a term has no value','Because the rule shows your reasoning and can be checked','Because all patterns have one rule','Because checking is unnecessary'],1,'A proposed rule can be tested against the given terms and used for predictions.','reason')]}
- ,...expansionLessons,...depthLessons,...gapLessons,...additionalDepthLessons,...deeperLessons,...completionLessons,...qualityLessons,...revisionDepthLessons
+ ,...expansionLessons,...depthLessons,...gapLessons,...additionalDepthLessons,...deeperLessons,...completionLessons,...qualityLessons,...revisionDepthLessons,...grade6Closure.lessons,...grade7Closure.lessons
 ];
 export function fractionStrip(parts:number,selected:number){
  if(!Number.isInteger(parts)||parts<2||parts>12||!Number.isInteger(selected)||selected<0||selected>parts)throw Error('Invalid equal-part model input');
