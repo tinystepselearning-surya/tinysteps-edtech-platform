@@ -111,7 +111,7 @@ root.querySelectorAll('[data-stage]').forEach(stage=>{
  let index=0,timer=0,progress=null,transition=null,playing=false;
  stage.dataset.enhanced='true';stage.querySelector('.srvg-story-nav').hidden=false;
  function stop(){clearTimeout(timer);progress?.cancel();progress=null}
- function schedule(can){playing=can;stop();if(!can)return;progress=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:5200,fill:'forwards'});timer=setTimeout(()=>show(index+1),5200)}
+ function schedule(can){playing=can;stop();if(!can)return;cards[(index+1)%cards.length].querySelector('img').loading='eager';progress=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:5200,fill:'forwards'});timer=setTimeout(()=>show(index+1),5200)}
  function show(next,initial=false){
   index=(next+cards.length)%cards.length;transition?.cancel();
   cards.forEach((card,i)=>{card.toggleAttribute('data-active',i===index);card.inert=i!==index;card.setAttribute('aria-hidden',String(i!==index));buttons[i].toggleAttribute('data-selected',i===index);if(i===index)buttons[i].setAttribute('aria-current','true');else buttons[i].removeAttribute('aria-current')});
