@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "commonAncestor": "34eecaabff5d43dcf1118a879376aef837c1883d",
+  "asOf": "2026-11-29",
+  "purpose": "Pinned integration preparation only; no programme promotion, branch merge or deployment authorization",
+  "programmes": [
+    {
+      "id": "jee-main",
+      "phase": "18.10",
+      "branch": "dev/edx-18-10-jee-release-acceptance",
+      "sha": "3a553b77aa4f3ea863baf216defaf24527be4a39",
+      "changedFiles": 111,
+      "ci": [
+        {
+          "run": 46252980648,
+          "status": "in_progress"
+        }
+      ],
+      "surface": "existing public Academy candidate",
+      "publication": "existing JEE public scope only; promotion pending"
+    },
+    {
+      "id": "neet",
+      "phase": "19.8E",
+      "branch": "dev/edx-19-8e-neet-biology-review",
+      "sha": "38f07526042dbd4b51b36340116054ac433d4493",
+      "changedFiles": 116,
+      "ci": [],
+      "surface": "apps/neet-lab",
+      "publication": "isolated review only"
+    },
+    {
+      "id": "jee-advanced",
+      "phase": "20.10C.5",
+      "branch": "dev/edx-20-10c5-five-mock-depth",
+      "sha": "9a7c9d6bdb1a04a62f2b7ab0fb0e52095702c499",
+      "changedFiles": 93,
+      "ci": [],
+      "surface": "development-only /jee-advanced/ entry",
+      "publication": "candidate routes not indexable"
+    },
+    {
+      "id": "tg-eapcet",
+      "phase": "22A.4B stream",
+      "branch": "dev/edx-22a-tg-eapcet",
+      "sha": "b98b0a1eca72415c51430d81ffa890ffaf94e0b0",
+      "changedFiles": 108,
+      "ci": [
+        {
+          "run": 46253108558,
+          "status": "in_progress"
+        },
+        {
+          "run": 46253108525,
+          "status": "success"
+        },
+        {
+          "run": 46253108537,
+          "status": "success"
+        }
+      ],
+      "surface": "apps/tg-eapcet-lab and apps/tg-eapcet-test-centre",
+      "publication": "isolated review only"
+    },
+    {
+      "id": "ap-eapcet",
+      "phase": "22B stream",
+      "branch": "dev/edx-22b-ap-eapcet",
+      "sha": "b2052389fd6c3c07158ce69cf3fa6ac95189d586",
+      "changedFiles": 75,
+      "ci": [
+        {
+          "run": 46253168714,
+          "status": "in_progress"
+        }
+      ],
+      "surface": "apps/ap-eapcet-review",
+      "publication": "isolated review only"
+    },
+    {
+      "id": "school-stem",
+      "phase": "23B.10 stream",
+      "branch": "dev/edx-23b6-stem-completion",
+      "sha": "b53bd304ffe88866adbe70ed8386549e6becb0b6",
+      "changedFiles": 66,
+      "ci": [
+        {
+          "run": 46253201126,
+          "status": "in_progress"
+        }
+      ],
+      "surface": "master-data-lab review",
+      "publication": "not eligible; explicit release gates pending"
+    }
+  ],
+  "observedOverlap": [
+    {
+      "path": "apps/academy-public/src/AcademyHome.tsx",
+      "programmes": [
+        "jee-main",
+        "jee-advanced"
+      ]
+    },
+    {
+      "path": "scripts/build-academy-public-routes.mjs",
+      "programmes": [
+        "jee-main",
+        "jee-advanced"
+      ]
+    },
+    {
+      "path": "scripts/academy-lab-smoke.mjs",
+      "programmes": [
+        "jee-main",
+        "school-stem"
+      ]
+    }
+  ],
+  "distinctChangedPaths": 566,
+  "releaseAuthorized": false,
+  "deployAuthorized": false
+}
