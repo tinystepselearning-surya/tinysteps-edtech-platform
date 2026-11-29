@@ -30,40 +30,50 @@ const map=Object.freeze({
 });
 export const routes=Object.freeze(Object.keys(map));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-function track(cards,label,id,reverse=false){
- const items=cards.map((a,i)=>'<article class="srvg-card" id="srvg-'+a.id+'" data-gallery-card><a class="srvg-image" href="'+prefix+a.file+'" target="_blank" rel="noopener" aria-label="Open full image: '+esc(a.title)+' (new tab)"><img src="'+prefix+a.file+'" alt="'+esc(a.title+' — historical brochure achievement panel')+'" width="'+a.width+'" height="'+a.height+'" loading="lazy" decoding="async"><span class="srvg-expand" aria-hidden="true">↗</span></a><div class="srvg-copy"><h3>'+esc(a.title)+'</h3><p>'+esc(a.note)+'</p></div></article>').join('');
- const nav='<nav class="srvg-nav" aria-label="Choose an achievement slide">'+cards.map((a,i)=>'<a href="#srvg-'+a.id+'" data-slide="'+i+'" aria-label="'+esc('Slide '+(i+1)+': '+a.title)+'">'+(i+1)+'</a>').join('')+'</nav>';
- return '<div class="srvg-lane" data-gallery-lane data-reverse="'+reverse+'"><div class="srvg-lane-head"><h3>'+esc(label)+'</h3><div class="srvg-controls" hidden><button type="button" data-prev aria-label="Previous '+esc(label)+'">←</button><button type="button" data-pause aria-label="Pause automatic movement">Pause</button><button type="button" data-next aria-label="Next '+esc(label)+'">→</button></div></div><div class="srvg-carousel" id="'+id+'" tabindex="0" role="region" aria-label="'+esc(label)+'">'+items+'</div><div class="srvg-footer">'+nav+'<span class="srvg-position" aria-hidden="true"></span></div></div>';
+const shortTitles={'jee-rank':'JEE · All India Rank 55','eapcet-rank':'EAPCET · State Rank 174',engineering24:'Engineering · 2024',neet24:'Medical-related · 2024',ipe25:'Intermediate · 2025',ipe24:'Intermediate · 2024',engineering23:'Engineering · 2023 brochure',neet23:'Medical-related · 2023 brochure','eapcet-panel':'EAPCET · Brochure gallery'};
+const storyCopy={
+ '/sri-rama/':['A record of ambition.','Explore selected ranks and academic results from Sri Raama’s historical brochures.'],
+ '/sri-rama/programmes/jee/':['Engineering journeys.','Explore reported ranks and higher-education destinations.'],
+ '/sri-rama/programmes/neet/':['The next chapter in medicine.','Explore medical and related college destinations from the institutional brochures.'],
+ [canonical]:['Milestones worth exploring.','Explore selected entrance examination ranks and historical academic results.']
+};
+function photo(a){return '<a class="srvg-image" href="'+prefix+a.file+'" target="_blank" rel="noopener" data-image-id="'+a.id+'" aria-label="Enlarge '+esc(a.title)+'"><img src="'+prefix+a.file+'" alt="'+esc(a.title+' — historical brochure panel')+'" width="'+a.width+'" height="'+a.height+'" loading="lazy" decoding="async"><span class="srvg-expand" aria-hidden="true">↗</span></a>'}
+function controls(){return '<div class="srvg-controls" hidden><button type="button" data-prev aria-label="Previous achievement">←</button><button type="button" data-pause aria-label="Pause animation">Pause</button><button type="button" data-next aria-label="Next achievement">→</button></div>'}
+function stage(cards,path){
+ const items=cards.map((a,i)=>'<article class="srvg-story" data-gallery-card data-index="'+i+'">'+photo(a)+'<div class="srvg-story-label"><h3>'+esc(a.title)+'</h3><p>'+esc(a.note)+'</p></div></article>').join('');
+ const nav=cards.map((a,i)=>'<button type="button" data-slide="'+i+'" aria-label="Show '+esc(a.title)+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(shortTitles[a.id])+'</button>').join('');
+ return '<div class="srvg-stage" data-stage><div class="srvg-editorial"><p class="srvg-kicker">SELECTED ACHIEVEMENTS</p><h3>'+esc(storyCopy[path][0])+'</h3><p>'+esc(storyCopy[path][1])+'</p><div class="srvg-story-nav" hidden>'+nav+'</div>'+controls()+'<div class="srvg-progress" aria-hidden="true"><i></i></div></div><div class="srvg-stage-media">'+items+'</div></div>';
+}
+function rail(cards,label,reverse=false){
+ const items=cards.map(a=>'<article class="srvg-tile" data-gallery-card>'+photo(a)+'<div class="srvg-tile-label"><h3>'+esc(shortTitles[a.id])+'</h3><p>'+esc(a.note)+'</p></div></article>').join('');
+ return '<div class="srvg-lane" data-rail data-reverse="'+reverse+'"><div class="srvg-lane-head"><h3>'+esc(label)+'</h3>'+controls()+'</div><div class="srvg-window" tabindex="0" role="region" aria-label="'+esc(label)+'"><div class="srvg-belt"><div class="srvg-cycle">'+items+'</div></div></div></div>';
 }
 export function gallery(path){
  const entry=map[path];if(!entry)return '';
  const cards=entry.ids.map(id=>assets.find(a=>a.id===id));
- const content=entry.kind==='sheet'?track(cards.slice(0,2),'Rank spotlights','srvg-spotlights')+track(cards.slice(2),'Academic results and college destinations','srvg-archive',true):track(cards,'Featured achievements','srvg-featured');
- return '<section class="srvg" id="visual-achievements" aria-labelledby="srvg-heading"><div class="srvg-header"><div><p class="srvg-kicker">ACADEMIC LEGACY · LOCAL REVIEW</p><h2 id="srvg-heading">'+esc(entry.title)+'</h2></div>'+(path===canonical?'':'<a class="srvg-all" href="'+canonical+'">All achievements ↗</a>')+'</div><p class="srvg-intro">Historical Sri Raama brochure material, not Tiny Steps Academy course outcomes or guarantees. Publication consent and academic claim review remain subject to the release policy.</p>'+content+'<p class="srvg-hint">Select any image to view it at full resolution. Use the arrows, swipe, or pause automatic movement.</p><dialog class="srvg-dialog" aria-label="Full-resolution achievement image"><div class="srvg-dialog-head"><p data-dialog-title></p><a data-original target="_blank" rel="noopener">Open original ↗</a><button type="button" data-close aria-label="Close full image">Close ×</button></div><div class="srvg-dialog-body"><img data-full alt=""></div></dialog></section>';
+ const content=path===canonical?stage(cards.slice(0,2),path)+rail(cards.slice(2),'Academic results & college destinations',true):stage(cards,path);
+ return '<section class="srvg" id="visual-achievements" aria-labelledby="srvg-heading"><header class="srvg-header"><div><p class="srvg-kicker">SRI RAAMA / ACADEMIC LEGACY</p><h2 id="srvg-heading">'+esc(entry.title)+'</h2></div>'+(path===canonical?'':'<a class="srvg-all" href="'+canonical+'">Explore all achievements ↗</a>')+'</header>'+content+'<p class="srvg-intro">Historical institutional brochure material; not Tiny Steps Academy course outcomes or guarantees. Local review only. Select a panel to enlarge.</p><dialog class="srvg-dialog" aria-label="Achievement image viewer"><div class="srvg-dialog-head"><p data-dialog-title></p><a data-original target="_blank" rel="noopener">Open original ↗</a><button type="button" data-close aria-label="Close full image">Close ×</button></div><div class="srvg-dialog-body"><img data-full alt=""></div></dialog></section>';
 }
 export function enrich(path,html){
  const fragment=gallery(path);if(!fragment)return html;
  assert.equal(html.split('</main>').length,2,'Expected one main element: '+path);
- assert.ok(!html.includes('id="visual-achievements"'));
- assert.ok(html.includes('</head>'));
+ assert.ok(!html.includes('id="visual-achievements"'));assert.ok(html.includes('</head>'));
  return html.replace('</head>','<link rel="stylesheet" href="'+prefix+'gallery.css"><script defer src="'+prefix+'gallery.js"></script></head>').replace('</main>','<div class="wrap content">'+fragment+'</div></main>');
 }
 export const css=`
-.srvg{margin:clamp(28px,4vw,52px) auto;padding:clamp(16px,2.4vw,30px);border:1px solid #e0e3e6;border-radius:20px;background:linear-gradient(135deg,#faf9f6,#fff);min-width:0;max-width:100%;box-sizing:border-box;color:#172238;overflow:hidden}
-.srvg-header{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}.srvg h2{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2;margin:.25rem 0}.srvg-kicker{font-size:.7rem;letter-spacing:.13em;font-weight:800;color:#842032;margin:0}.srvg-all{font-size:.86rem;font-weight:750;color:#842032}.srvg-intro,.srvg-hint{font-size:.82rem;color:#526071;line-height:1.5;margin:.6rem 0}
-.srvg-lane{margin-top:20px;min-width:0}.srvg-lane+.srvg-lane{border-top:1px solid #e0e3e6;padding-top:18px}.srvg-lane-head,.srvg-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.srvg-lane-head h3{font-size:.95rem;margin:0;line-height:1.25}.srvg-controls{display:flex;gap:6px;align-items:center}.srvg-controls[hidden]{display:none}.srvg-controls button,.srvg-dialog button{font:inherit;font-size:.8rem;font-weight:700;min-height:44px;min-width:44px;padding:6px 11px;border:1px solid #d0d5dc;background:white;color:#842032;border-radius:999px;cursor:pointer}.srvg-controls button:disabled{opacity:.5;cursor:default}.srvg-controls button:hover:not(:disabled){background:#f3e9e9}
-.srvg-carousel{--card:clamp(240px,33vw,360px);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px 4px 16px;overscroll-behavior-inline:contain;max-width:100%;min-width:0;isolation:isolate}
-.srvg-carousel::before,.srvg-carousel::after{content:'';flex:0 0 max(0px,calc((100% - var(--card))/2 - 14px))}
-.srvg-card{flex:0 0 var(--card);scroll-snap-align:center;min-width:0;overflow:hidden;border-radius:12px;border:1px solid #e0e3e6;background:white;box-shadow:0 4px 12px #1722380c;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s,box-shadow .55s}
-.srvg-lane[data-enhanced] .srvg-carousel{scrollbar-width:none}.srvg-lane[data-enhanced] .srvg-carousel::-webkit-scrollbar{display:none}
-.srvg-lane[data-enhanced] .srvg-card{transform:scale(.93);opacity:.72}.srvg-lane[data-enhanced] .srvg-card[data-active],.srvg-lane[data-enhanced] .srvg-card:focus-within{transform:scale(1);opacity:1;box-shadow:0 9px 24px #17223819}
-.srvg-image{position:relative;display:block;background:#f4f4f5;overflow:hidden}.srvg-image img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block}.srvg-expand{position:absolute;right:8px;bottom:8px;border-radius:50%;display:grid;place-items:center;width:30px;height:30px;background:#fff;color:#842032;box-shadow:0 2px 8px #17223830;font-weight:800}
-.srvg-copy{padding:10px 13px 12px}.srvg-copy h3{font-size:.91rem;line-height:1.3;margin:0 0 4px}.srvg-copy p{font-size:.72rem;color:#526071;line-height:1.4;margin:0;overflow-wrap:anywhere}
-.srvg-nav{display:flex;flex-wrap:wrap;gap:4px}.srvg-nav a{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid transparent;border-radius:999px;color:#526071;text-decoration:none;font-size:.77rem;font-weight:700}.srvg-nav a[aria-current=true]{background:#842032;color:white}.srvg-position{font-size:.75rem;font-variant-numeric:tabular-nums;color:#526071}
-.srvg a:focus-visible,.srvg button:focus-visible,.srvg-carousel:focus-visible{outline:3px solid #842032;outline-offset:2px}
-.srvg-dialog{max-width:min(96vw,1400px);max-height:94vh;width:fit-content;padding:12px;border:0;border-radius:14px;color:#172238;background:white;box-sizing:border-box}.srvg-dialog::backdrop{background:#111d30d9}.srvg-dialog-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 4px 10px}.srvg-dialog-head p{flex:1;min-width:140px;font-weight:700;margin:0;font-size:.9rem}.srvg-dialog-head a{font-size:.8rem}.srvg-dialog-body{max-height:76vh;overflow:auto;overscroll-behavior:contain}.srvg-dialog-body img{display:block;width:auto;max-width:none;height:auto;max-height:none;min-width:min(1100px,85vw);width:min(1400px,140vw)}
-@media(max-width:700px){.srvg-carousel{--card:min(82vw,300px);--card:min(76cqw,300px)}.srvg-lane{container-type:inline-size}.srvg{padding:12px}.srvg-copy{padding:10px}.srvg-nav a{min-width:36px;min-height:44px}.srvg-header{align-items:start}.srvg-dialog{width:96vw}.srvg-dialog-body img{width:1100px}}
-@media(prefers-reduced-motion:reduce){.srvg-carousel{scroll-behavior:auto}.srvg-card{transition:none;transform:none!important}}
+.srvg{margin:clamp(30px,5vw,64px) auto;min-width:0;max-width:100%;color:#172238;box-sizing:border-box}
+.srvg-header{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:20px}.srvg h2{font-size:clamp(1.45rem,2.6vw,2.1rem);line-height:1.15;margin:5px 0 0;letter-spacing:-.035em}.srvg-kicker{font-size:.67rem;letter-spacing:.16em;font-weight:800;margin:0;color:#842032}.srvg-all{color:#842032;font-size:.85rem;font-weight:750}.srvg-intro{font-size:.75rem;color:#526071;margin:12px 0 0;line-height:1.5}
+.srvg-stage{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.5fr);align-items:center;gap:clamp(18px,4vw,48px);background:radial-gradient(ellipse at 85% 10%,#324158 0,transparent 48%),#14243a;border:1px solid #24364c;border-radius:24px;padding:clamp(20px,3.5vw,48px);color:#fff;overflow:hidden;min-width:0}
+.srvg-editorial{min-width:0}.srvg-editorial .srvg-kicker{color:#e3c9a1}.srvg-editorial>h3{font-size:clamp(1.65rem,3.1vw,3rem);line-height:1.05;letter-spacing:-.045em;color:white;margin:12px 0}.srvg-editorial>p:not(.srvg-kicker){color:#d2d9e2;font-size:.9rem;line-height:1.6;margin:0 0 16px}
+.srvg-story-nav{display:grid;gap:3px;margin:16px 0}.srvg-story-nav[hidden],.srvg-controls[hidden]{display:none}.srvg-story-nav button{display:flex;align-items:center;gap:10px;text-align:left;color:#d2d9e2;border:0;border-left:2px solid #617087;background:transparent;font:inherit;font-size:.8rem;padding:9px 12px;cursor:pointer;min-height:44px}.srvg-story-nav button span{font-size:.69rem;color:#e3c9a1;font-variant-numeric:tabular-nums}.srvg-story-nav button[aria-current=true]{border-color:#e3c9a1;color:white;background:#ffffff0b}
+.srvg-stage-media{min-width:0;display:grid;gap:12px}.srvg-story{min-width:0;background:#fff;color:#172238;border-radius:13px;overflow:hidden;box-shadow:0 16px 36px #0003}.srvg-stage[data-enhanced] .srvg-stage-media{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr}.srvg-stage[data-enhanced] .srvg-story{grid-area:1/1;visibility:hidden;opacity:0;pointer-events:none}.srvg-stage[data-enhanced] .srvg-story[data-active]{visibility:visible;opacity:1;pointer-events:auto;z-index:1}.srvg-story-label{padding:10px 14px 12px}.srvg-story-label h3,.srvg-tile-label h3{font-size:.88rem;line-height:1.3;margin:0 0 3px;color:#172238}.srvg-story-label p,.srvg-tile-label p{font-size:.7rem;line-height:1.4;color:#526071;margin:0;overflow-wrap:anywhere}
+.srvg-image{position:relative;display:block;overflow:hidden;background:#f5f6f7;min-width:0}.srvg-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}.srvg-expand{position:absolute;bottom:8px;right:8px;display:grid;place-items:center;width:32px;height:32px;background:#fff;color:#842032;border:1px solid #dce0e5;border-radius:50%;font-weight:800}
+.srvg-controls{display:flex;gap:6px;align-items:center}.srvg-controls button,.srvg-dialog button{font:inherit;font-size:.76rem;min-width:44px;min-height:44px;border:1px solid #d0d5dc;border-radius:999px;background:white;color:#172238;cursor:pointer;padding:6px 12px}.srvg-stage .srvg-controls button{color:#fff;background:#ffffff0a;border-color:#ffffff44}.srvg-controls button:disabled{opacity:.6;cursor:default}.srvg-progress{height:2px;background:#ffffff25;margin-top:12px;overflow:hidden}.srvg-progress i{display:block;height:100%;background:#e3c9a1;transform-origin:left;transform:scaleX(0)}
+.srvg-lane{margin-top:30px;min-width:0}.srvg-lane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.srvg-lane-head h3{font-size:1rem;margin:0}.srvg-window{overflow-x:auto;min-width:0;max-width:100%;overscroll-behavior-inline:contain}.srvg-belt,.srvg-cycle{display:flex;gap:14px;width:max-content;align-items:stretch}.srvg-belt{padding:4px 0 12px}.srvg-cycle{flex-shrink:0;padding-right:14px;gap:14px}.srvg-belt{gap:0}.srvg-tile{flex:0 0 clamp(240px,29vw,345px);width:clamp(240px,29vw,345px);background:white;border-radius:12px;border:1px solid #e0e3e6;overflow:hidden;box-sizing:border-box;box-shadow:0 5px 16px #1722380c}.srvg-tile-label{padding:10px 12px}
+.srvg-lane[data-enhanced] .srvg-window{overflow:hidden;touch-action:pan-y}.srvg-lane[data-enhanced] .srvg-belt{will-change:transform}.srvg-lane[data-enhanced] .srvg-window:focus-within{overflow-x:auto}.srvg a:focus-visible,.srvg button:focus-visible,.srvg-window:focus-visible{outline:3px solid #c69b58;outline-offset:-3px}
+.srvg-dialog{max-width:min(96vw,1400px);max-height:94vh;width:fit-content;padding:12px;border:0;border-radius:14px;color:#172238;background:white;box-sizing:border-box}.srvg-dialog::backdrop{background:#111d30d9}.srvg-dialog-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 4px 10px}.srvg-dialog-head p{flex:1;min-width:140px;font-weight:700;margin:0;font-size:.9rem}.srvg-dialog-head a{font-size:.8rem}.srvg-dialog-body{max-height:76vh;overflow:auto;overscroll-behavior:contain}.srvg-dialog-body img{display:block;max-width:none;height:auto;width:min(1400px,140vw);min-width:min(1100px,85vw)}
+@media(max-width:700px){.srvg-stage{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px;border-radius:16px}.srvg-stage-media{grid-row:1}.srvg-editorial>h3{font-size:1.5rem}.srvg-story-nav{display:flex;flex-wrap:wrap;margin:8px 0}.srvg-story-nav button{font-size:.7rem;flex:1;min-width:90px;padding:5px 8px}.srvg-tile{flex-basis:min(76vw,300px);width:min(76vw,300px)}.srvg-dialog{width:96vw}.srvg-dialog-body img{width:1100px}}
+@media(prefers-reduced-motion:reduce){.srvg-lane[data-enhanced] .srvg-window{overflow-x:auto;touch-action:auto}.srvg-belt{transform:none!important}}
 `;
 export const client=`
 (()=>{'use strict';
@@ -71,41 +81,78 @@ const root=document.querySelector('.srvg');if(!root)return;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const dialog=root.querySelector('.srvg-dialog');let returnFocus=null;
 if(dialog&&typeof dialog.showModal==='function'){
- root.querySelectorAll('.srvg-image').forEach(link=>link.addEventListener('click',e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
-  e.preventDefault();returnFocus=link;
+ root.addEventListener('click',e=>{
+  const link=e.target.closest('.srvg-image');if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();returnFocus=link.closest('[data-clone]')?root.querySelector('.srvg-cycle:not([data-clone]) [data-image-id="'+link.dataset.imageId+'"]'):link;
   const image=dialog.querySelector('[data-full]'),original=dialog.querySelector('[data-original]');
   image.src=link.href;image.alt=link.querySelector('img').alt;original.href=link.href;
-  dialog.querySelector('[data-dialog-title]').textContent=image.alt;dialog.showModal();
- }));
+  dialog.querySelector('[data-dialog-title]').textContent=image.alt;dialog.showModal();root.dispatchEvent(new Event('srvg-visibility'));
+ });
  dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
- dialog.addEventListener('close',()=>{dialog.querySelector('[data-full]').removeAttribute('src');returnFocus?.focus();returnFocus=null});
+ dialog.addEventListener('close',()=>{dialog.querySelector('[data-full]').removeAttribute('src');returnFocus?.focus({preventScroll:true});returnFocus=null;root.dispatchEvent(new Event('srvg-visibility'))});
 }
-root.querySelectorAll('[data-gallery-lane]').forEach(lane=>{
- const track=lane.querySelector('.srvg-carousel'),cards=[...lane.querySelectorAll('[data-gallery-card]')],dots=[...lane.querySelectorAll('[data-slide]')];
- const pause=lane.querySelector('[data-pause]'),position=lane.querySelector('.srvg-position');
- let active=0,userPaused=false,hover=false,focus=false,visible=false,touch=false,timer=0,settle=0,pending=false;
- const reverse=lane.dataset.reverse==='true';lane.dataset.enhanced='true';lane.querySelector('.srvg-controls').hidden=false;
- const mark=i=>{active=i;cards.forEach((card,n)=>card.toggleAttribute('data-active',n===i));dots.forEach((dot,n)=>n===i?dot.setAttribute('aria-current','true'):dot.removeAttribute('aria-current'));position.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');};
- const canPlay=()=>!userPaused&&!motion.matches&&!hover&&!focus&&!touch&&visible&&!document.hidden&&!dialog?.open;
- const schedule=()=>{clearTimeout(timer);if(canPlay()&&!pending)timer=setTimeout(()=>go(active+(reverse?-1:1)),5400)};
- const go=(i,instant=false)=>{clearTimeout(timer);const next=(i+cards.length)%cards.length;const wraps=Math.abs(next-active)>1;const card=cards[next];pending=true;mark(next);const t=track.getBoundingClientRect(),c=card.getBoundingClientRect();track.scrollTo({left:track.scrollLeft+c.left-t.left+(c.width-t.width)/2,behavior:instant||motion.matches||wraps?'instant':'smooth'});clearTimeout(settle);settle=setTimeout(()=>{pending=false;schedule()},850)};
- const nearest=()=>{const center=track.getBoundingClientRect().left+track.clientWidth/2;let best=0,dist=Infinity;cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-center);if(d<dist){dist=d;best=i}});mark(best)};
- track.addEventListener('scroll',()=>{clearTimeout(timer);clearTimeout(settle);settle=setTimeout(()=>{pending=false;nearest();schedule()},180)},{passive:true});
- dots.forEach((dot,i)=>dot.addEventListener('click',e=>{e.preventDefault();go(i)}));
- lane.querySelector('[data-prev]').addEventListener('click',()=>go(active-1));lane.querySelector('[data-next]').addEventListener('click',()=>go(active+1));
- const updatePause=()=>{pause.textContent=motion.matches?'Motion off':userPaused?'Play':'Pause';pause.setAttribute('aria-label',motion.matches?'Automatic movement disabled by reduced motion preference':userPaused?'Resume automatic movement':'Pause automatic movement');pause.disabled=motion.matches;};
- pause.addEventListener('click',()=>{userPaused=!userPaused;updatePause();schedule()});
- lane.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}});
- lane.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;schedule()}});
- lane.addEventListener('focusin',()=>{focus=true;schedule()});lane.addEventListener('focusout',()=>{queueMicrotask(()=>{focus=lane.contains(document.activeElement);schedule()})});
- track.addEventListener('pointerdown',()=>{touch=true;schedule()},{passive:true});
- for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{touch=false;schedule()},{passive:true});
- track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1))}});
- document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',()=>{updatePause();schedule()});dialog?.addEventListener('close',schedule);
- new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.25}).observe(lane);
- updatePause();mark(reverse?cards.length-1:0);requestAnimationFrame(()=>go(active,true));
+function visibility(el,update){
+ let visible=false,hover=false,focus=false,held=false,userPaused=false;
+ const pause=el.querySelector('[data-pause]'),controls=el.querySelector('.srvg-controls');controls.hidden=false;
+ const can=()=>visible&&!hover&&!focus&&!held&&!userPaused&&!motion.matches&&!document.hidden&&!dialog?.open;
+ const sync=()=>{pause.disabled=motion.matches;pause.textContent=motion.matches?'Motion off':userPaused?'Play':'Pause';pause.setAttribute('aria-label',motion.matches?'Reduced motion enabled':userPaused?'Resume animation':'Pause animation');update(can())};
+ pause.addEventListener('click',()=>{userPaused=!userPaused;sync()});
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;sync()}});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;sync()}});
+ el.addEventListener('focusin',()=>{focus=true;sync()});el.addEventListener('focusout',()=>queueMicrotask(()=>{focus=el.contains(document.activeElement);sync()}));
+ el.addEventListener('pointerdown',()=>{held=true;sync()});window.addEventListener('pointerup',()=>{held=false;sync()});window.addEventListener('pointercancel',()=>{held=false;sync()});
+ document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);root.addEventListener('srvg-visibility',sync);
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.2}).observe(el);
+ return {can,sync};
+}
+root.querySelectorAll('[data-stage]').forEach(stage=>{
+ const cards=[...stage.querySelectorAll('[data-gallery-card]')],buttons=[...stage.querySelectorAll('[data-slide]')],bar=stage.querySelector('.srvg-progress i');
+ if(!cards.length)return;
+ let index=0,timer=0,progress=null,transition=null,playing=false;
+ stage.dataset.enhanced='true';stage.querySelector('.srvg-story-nav').hidden=false;
+ function stop(){clearTimeout(timer);progress?.cancel();progress=null}
+ function schedule(can){playing=can;stop();if(!can)return;progress=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:5200,fill:'forwards'});timer=setTimeout(()=>show(index+1),5200)}
+ function show(next,initial=false){
+  index=(next+cards.length)%cards.length;transition?.cancel();
+  cards.forEach((card,i)=>{card.toggleAttribute('data-active',i===index);card.inert=i!==index;card.setAttribute('aria-hidden',String(i!==index));buttons[i].toggleAttribute('data-selected',i===index);if(i===index)buttons[i].setAttribute('aria-current','true');else buttons[i].removeAttribute('aria-current')});
+  if(!initial&&!motion.matches)transition=cards[index].animate([{opacity:0,transform:'translateY(9px) scale(.985)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'});
+  schedule(playing);
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+ stage.querySelector('[data-prev]').addEventListener('click',()=>show(index-1));stage.querySelector('[data-next]').addEventListener('click',()=>show(index+1));
+ show(0,true);visibility(stage,schedule);
+});
+root.querySelectorAll('[data-rail]').forEach(lane=>{
+ const win=lane.querySelector('.srvg-window'),belt=lane.querySelector('.srvg-belt'),cycle=lane.querySelector('.srvg-cycle'),cards=[...cycle.children];
+ if(!cards.length)return;
+ let animation=null,duration=0,distance=0,playing=false,drag=null,skipClick=false;
+ const reverse=lane.dataset.reverse==='true',mod=(n,m)=>((n%m)+m)%m;
+ const apply=can=>{playing=can;if(!animation)return;if(can)animation.play();else animation.pause()};
+ const setup=()=>{
+  const phase=animation&&duration?mod(Number(animation.currentTime)||0,duration)/duration:0;
+  animation?.cancel();animation=null;belt.querySelectorAll('[data-clone]').forEach(c=>c.remove());
+  delete lane.dataset.enhanced;
+  if(motion.matches){win.scrollLeft=0;return}
+  distance=cycle.getBoundingClientRect().width;if(!distance)return;
+  for(let i=0;i<Math.ceil(win.clientWidth/distance)+1;i++){
+   const clone=cycle.cloneNode(true);clone.dataset.clone='true';clone.setAttribute('aria-hidden','true');clone.querySelectorAll('a').forEach(a=>a.tabIndex=-1);belt.append(clone);
+  }
+  lane.dataset.enhanced='true';duration=distance/26*1000;
+  win.scrollLeft=0;
+  animation=belt.animate(reverse?[{transform:'translateX(-'+distance+'px)'},{transform:'translateX(0)'}]:[{transform:'translateX(0)'},{transform:'translateX(-'+distance+'px)'}],{duration,iterations:Infinity,easing:'linear'});
+  animation.pause();animation.currentTime=phase*duration;apply(playing);
+ };
+ const step=dir=>{if(animation){animation.currentTime=mod((Number(animation.currentTime)||0)+dir*(reverse?-1:1)*duration/cards.length,duration)}else win.scrollBy({left:dir*(cards[0].offsetWidth+14),behavior:motion.matches?'instant':'smooth'})};
+ lane.querySelector('[data-prev]').addEventListener('click',()=>step(-1));lane.querySelector('[data-next]').addEventListener('click',()=>step(1));
+ win.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}});
+ win.addEventListener('pointerdown',e=>{if(!animation||e.button!==0)return;drag={x:e.clientX,time:Number(animation.currentTime)||0,id:e.pointerId}});
+ win.addEventListener('pointermove',e=>{if(!drag||!animation)return;const delta=e.clientX-drag.x;if(Math.abs(delta)>6){skipClick=true;win.setPointerCapture(drag.id);animation.currentTime=mod(drag.time-delta*(reverse?-1:1)*duration/distance,duration)}});
+ for(const event of ['pointerup','pointercancel'])win.addEventListener(event,()=>{drag=null;if(skipClick)setTimeout(()=>{skipClick=false},100)});
+ win.addEventListener('click',e=>{if(skipClick){e.preventDefault();e.stopPropagation()}},true);
+ // Keyboard focus must land on the original visible item, not a duplicate.
+ cycle.addEventListener('focusin',e=>{if(!animation)return;const card=e.target.closest('[data-gallery-card]');if(!card)return;const x=card.offsetLeft;animation.currentTime=mod((reverse?distance-x:x)/distance*duration,duration);win.scrollLeft=0});
+ new ResizeObserver(setup).observe(win);motion.addEventListener('change',setup);
+ visibility(lane,apply);setup();
 });
 })();
 `;
