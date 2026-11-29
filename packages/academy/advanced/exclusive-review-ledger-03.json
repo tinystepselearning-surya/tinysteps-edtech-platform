@@ -1,0 +1,3979 @@
+{
+  "schemaVersion": 1,
+  "auditedBase": "b4f88aca253345755d07a3aad322902e221b4d9a",
+  "referenceCycle": 2026,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "baselineExcludesLegacyPilots": true,
+  "objectiveDepth": [
+    {
+      "id": "ja26-chemistry-stoichiometry-01",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "before": 4,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-stoichiometry-02",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "before": 5,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-stoichiometry-03",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "before": 4,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-gas-liquid-01",
+      "chapterId": "ja26-chemistry-gas-liquid",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-gas-liquid-02",
+      "chapterId": "ja26-chemistry-gas-liquid",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-gas-liquid-03",
+      "chapterId": "ja26-chemistry-gas-liquid",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-atomic-01",
+      "chapterId": "ja26-chemistry-atomic",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-atomic-02",
+      "chapterId": "ja26-chemistry-atomic",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-atomic-03",
+      "chapterId": "ja26-chemistry-atomic",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-bonding-01",
+      "chapterId": "ja26-chemistry-bonding",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-bonding-02",
+      "chapterId": "ja26-chemistry-bonding",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-bonding-03",
+      "chapterId": "ja26-chemistry-bonding",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-thermo-01",
+      "chapterId": "ja26-chemistry-thermo",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-thermo-02",
+      "chapterId": "ja26-chemistry-thermo",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-thermo-03",
+      "chapterId": "ja26-chemistry-thermo",
+      "before": 4,
+      "after": 4,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-equilibrium-01",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "before": 4,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-equilibrium-02",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "before": 4,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-equilibrium-03",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-electrochem-01",
+      "chapterId": "ja26-chemistry-electrochem",
+      "before": 4,
+      "after": 4,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-electrochem-02",
+      "chapterId": "ja26-chemistry-electrochem",
+      "before": 4,
+      "after": 4,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-electrochem-03",
+      "chapterId": "ja26-chemistry-electrochem",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-kinetics-01",
+      "chapterId": "ja26-chemistry-kinetics",
+      "before": 5,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-kinetics-02",
+      "chapterId": "ja26-chemistry-kinetics",
+      "before": 5,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-kinetics-03",
+      "chapterId": "ja26-chemistry-kinetics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-solids-01",
+      "chapterId": "ja26-chemistry-solids",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-solids-02",
+      "chapterId": "ja26-chemistry-solids",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-solids-03",
+      "chapterId": "ja26-chemistry-solids",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-solutions-01",
+      "chapterId": "ja26-chemistry-solutions",
+      "before": 4,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-solutions-02",
+      "chapterId": "ja26-chemistry-solutions",
+      "before": 4,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-solutions-03",
+      "chapterId": "ja26-chemistry-solutions",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-surfaces-01",
+      "chapterId": "ja26-chemistry-surfaces",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-surfaces-02",
+      "chapterId": "ja26-chemistry-surfaces",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-surfaces-03",
+      "chapterId": "ja26-chemistry-surfaces",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-periodicity-01",
+      "chapterId": "ja26-chemistry-periodicity",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-periodicity-02",
+      "chapterId": "ja26-chemistry-periodicity",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-periodicity-03",
+      "chapterId": "ja26-chemistry-periodicity",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-hydrogen-01",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-hydrogen-02",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-hydrogen-03",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 2,
+      "baseline": 3,
+      "baselineExclusive": 2
+    },
+    {
+      "id": "ja26-chemistry-s-block-01",
+      "chapterId": "ja26-chemistry-s-block",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-s-block-02",
+      "chapterId": "ja26-chemistry-s-block",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-s-block-03",
+      "chapterId": "ja26-chemistry-s-block",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-p-block-01",
+      "chapterId": "ja26-chemistry-p-block",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-p-block-02",
+      "chapterId": "ja26-chemistry-p-block",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-p-block-03",
+      "chapterId": "ja26-chemistry-p-block",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 2,
+      "baseline": 3,
+      "baselineExclusive": 2
+    },
+    {
+      "id": "ja26-chemistry-p-block-04",
+      "chapterId": "ja26-chemistry-p-block",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-p-block-05",
+      "chapterId": "ja26-chemistry-p-block",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-d-block-01",
+      "chapterId": "ja26-chemistry-d-block",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-d-block-02",
+      "chapterId": "ja26-chemistry-d-block",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-d-block-03",
+      "chapterId": "ja26-chemistry-d-block",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-f-block-01",
+      "chapterId": "ja26-chemistry-f-block",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-f-block-02",
+      "chapterId": "ja26-chemistry-f-block",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-coordination-01",
+      "chapterId": "ja26-chemistry-coordination",
+      "before": 3,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-coordination-02",
+      "chapterId": "ja26-chemistry-coordination",
+      "before": 5,
+      "after": 6,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-coordination-03",
+      "chapterId": "ja26-chemistry-coordination",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-coordination-04",
+      "chapterId": "ja26-chemistry-coordination",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-metallurgy-01",
+      "chapterId": "ja26-chemistry-metallurgy",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-metallurgy-02",
+      "chapterId": "ja26-chemistry-metallurgy",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-metallurgy-03",
+      "chapterId": "ja26-chemistry-metallurgy",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-qualitative-01",
+      "chapterId": "ja26-chemistry-qualitative",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-qualitative-02",
+      "chapterId": "ja26-chemistry-qualitative",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-qualitative-03",
+      "chapterId": "ja26-chemistry-qualitative",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-environment-01",
+      "chapterId": "ja26-chemistry-environment",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-environment-02",
+      "chapterId": "ja26-chemistry-environment",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-organic-basics-01",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-organic-basics-02",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-organic-basics-03",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-organic-basics-04",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-chemistry-organic-basics-05",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-alkanes-01",
+      "chapterId": "ja26-chemistry-alkanes",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-alkanes-02",
+      "chapterId": "ja26-chemistry-alkanes",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-alkanes-03",
+      "chapterId": "ja26-chemistry-alkanes",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-unsaturated-01",
+      "chapterId": "ja26-chemistry-unsaturated",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-unsaturated-02",
+      "chapterId": "ja26-chemistry-unsaturated",
+      "before": 4,
+      "after": 4,
+      "exactBefore": 2,
+      "exactAfter": 2,
+      "baseline": 4,
+      "baselineExclusive": 2
+    },
+    {
+      "id": "ja26-chemistry-unsaturated-03",
+      "chapterId": "ja26-chemistry-unsaturated",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-benzene-01",
+      "chapterId": "ja26-chemistry-benzene",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-benzene-02",
+      "chapterId": "ja26-chemistry-benzene",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-phenols-01",
+      "chapterId": "ja26-chemistry-phenols",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-phenols-02",
+      "chapterId": "ja26-chemistry-phenols",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-phenols-03",
+      "chapterId": "ja26-chemistry-phenols",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-alkyl-halides-01",
+      "chapterId": "ja26-chemistry-alkyl-halides",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-alkyl-halides-02",
+      "chapterId": "ja26-chemistry-alkyl-halides",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-alkyl-halides-03",
+      "chapterId": "ja26-chemistry-alkyl-halides",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-alcohols-01",
+      "chapterId": "ja26-chemistry-alcohols",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-alcohols-02",
+      "chapterId": "ja26-chemistry-alcohols",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-alcohols-03",
+      "chapterId": "ja26-chemistry-alcohols",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-ethers-01",
+      "chapterId": "ja26-chemistry-ethers",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-ethers-02",
+      "chapterId": "ja26-chemistry-ethers",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-carbonyls-01",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-carbonyls-02",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-carbonyls-03",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-carboxylic-01",
+      "chapterId": "ja26-chemistry-carboxylic",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-carboxylic-02",
+      "chapterId": "ja26-chemistry-carboxylic",
+      "before": 4,
+      "after": 4,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-carboxylic-03",
+      "chapterId": "ja26-chemistry-carboxylic",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-amines-01",
+      "chapterId": "ja26-chemistry-amines",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-amines-02",
+      "chapterId": "ja26-chemistry-amines",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-amines-03",
+      "chapterId": "ja26-chemistry-amines",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-haloarenes-01",
+      "chapterId": "ja26-chemistry-haloarenes",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-haloarenes-02",
+      "chapterId": "ja26-chemistry-haloarenes",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-biomolecules-01",
+      "chapterId": "ja26-chemistry-biomolecules",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-biomolecules-02",
+      "chapterId": "ja26-chemistry-biomolecules",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-biomolecules-03",
+      "chapterId": "ja26-chemistry-biomolecules",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-polymers-01",
+      "chapterId": "ja26-chemistry-polymers",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-polymers-02",
+      "chapterId": "ja26-chemistry-polymers",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-polymers-03",
+      "chapterId": "ja26-chemistry-polymers",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-everyday-01",
+      "chapterId": "ja26-chemistry-everyday",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-everyday-02",
+      "chapterId": "ja26-chemistry-everyday",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-everyday-03",
+      "chapterId": "ja26-chemistry-everyday",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-practical-organic-01",
+      "chapterId": "ja26-chemistry-practical-organic",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-chemistry-practical-organic-02",
+      "chapterId": "ja26-chemistry-practical-organic",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-chemistry-practical-organic-03",
+      "chapterId": "ja26-chemistry-practical-organic",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-sets-functions-01",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-sets-functions-02",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 2,
+      "baseline": 3,
+      "baselineExclusive": 2
+    },
+    {
+      "id": "ja26-mathematics-sets-functions-03",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-sets-functions-04",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-complex-01",
+      "chapterId": "ja26-mathematics-complex",
+      "before": 4,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-complex-02",
+      "chapterId": "ja26-mathematics-complex",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-complex-03",
+      "chapterId": "ja26-mathematics-complex",
+      "before": 5,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 7,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-quadratics-01",
+      "chapterId": "ja26-mathematics-quadratics",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-quadratics-02",
+      "chapterId": "ja26-mathematics-quadratics",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-quadratics-03",
+      "chapterId": "ja26-mathematics-quadratics",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-progressions-01",
+      "chapterId": "ja26-mathematics-progressions",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-progressions-02",
+      "chapterId": "ja26-mathematics-progressions",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-progressions-03",
+      "chapterId": "ja26-mathematics-progressions",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-logarithms-01",
+      "chapterId": "ja26-mathematics-logarithms",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-logarithms-02",
+      "chapterId": "ja26-mathematics-logarithms",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-counting-01",
+      "chapterId": "ja26-mathematics-counting",
+      "before": 5,
+      "after": 8,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 6,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-counting-02",
+      "chapterId": "ja26-mathematics-counting",
+      "before": 5,
+      "after": 8,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 7,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-binomial-01",
+      "chapterId": "ja26-mathematics-binomial",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-binomial-02",
+      "chapterId": "ja26-mathematics-binomial",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-matrices-01",
+      "chapterId": "ja26-mathematics-matrices",
+      "before": 5,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-matrices-02",
+      "chapterId": "ja26-mathematics-matrices",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-matrices-03",
+      "chapterId": "ja26-mathematics-matrices",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-probability-01",
+      "chapterId": "ja26-mathematics-probability",
+      "before": 5,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-probability-02",
+      "chapterId": "ja26-mathematics-probability",
+      "before": 5,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 6,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-probability-03",
+      "chapterId": "ja26-mathematics-probability",
+      "before": 2,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-statistics-01",
+      "chapterId": "ja26-mathematics-statistics",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-statistics-02",
+      "chapterId": "ja26-mathematics-statistics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-statistics-03",
+      "chapterId": "ja26-mathematics-statistics",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-trigonometry-01",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-trigonometry-02",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-trigonometry-03",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-lines-01",
+      "chapterId": "ja26-mathematics-lines",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-lines-02",
+      "chapterId": "ja26-mathematics-lines",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-lines-03",
+      "chapterId": "ja26-mathematics-lines",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-circles-01",
+      "chapterId": "ja26-mathematics-circles",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-circles-02",
+      "chapterId": "ja26-mathematics-circles",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-circles-03",
+      "chapterId": "ja26-mathematics-circles",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-conics-01",
+      "chapterId": "ja26-mathematics-conics",
+      "before": 5,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-conics-02",
+      "chapterId": "ja26-mathematics-conics",
+      "before": 5,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-conics-03",
+      "chapterId": "ja26-mathematics-conics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-spatial-01",
+      "chapterId": "ja26-mathematics-spatial",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-spatial-02",
+      "chapterId": "ja26-mathematics-spatial",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-spatial-03",
+      "chapterId": "ja26-mathematics-spatial",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-limits-01",
+      "chapterId": "ja26-mathematics-limits",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-limits-02",
+      "chapterId": "ja26-mathematics-limits",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-limits-03",
+      "chapterId": "ja26-mathematics-limits",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-differential-01",
+      "chapterId": "ja26-mathematics-differential",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-differential-02",
+      "chapterId": "ja26-mathematics-differential",
+      "before": 5,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-differential-03",
+      "chapterId": "ja26-mathematics-differential",
+      "before": 3,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-differential-04",
+      "chapterId": "ja26-mathematics-differential",
+      "before": 5,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-integral-01",
+      "chapterId": "ja26-mathematics-integral",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-integral-02",
+      "chapterId": "ja26-mathematics-integral",
+      "before": 3,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-integral-03",
+      "chapterId": "ja26-mathematics-integral",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-integral-04",
+      "chapterId": "ja26-mathematics-integral",
+      "before": 5,
+      "after": 7,
+      "exactBefore": 1,
+      "exactAfter": 2,
+      "baseline": 6,
+      "baselineExclusive": 2
+    },
+    {
+      "id": "ja26-mathematics-ode-01",
+      "chapterId": "ja26-mathematics-ode",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-mathematics-ode-02",
+      "chapterId": "ja26-mathematics-ode",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-ode-03",
+      "chapterId": "ja26-mathematics-ode",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-vectors-01",
+      "chapterId": "ja26-mathematics-vectors",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-mathematics-vectors-02",
+      "chapterId": "ja26-mathematics-vectors",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-measurement-01",
+      "chapterId": "ja26-physics-measurement",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-measurement-02",
+      "chapterId": "ja26-physics-measurement",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-measurement-03",
+      "chapterId": "ja26-physics-measurement",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-physics-measurement-04",
+      "chapterId": "ja26-physics-measurement",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-kinematics-01",
+      "chapterId": "ja26-physics-kinematics",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-kinematics-02",
+      "chapterId": "ja26-physics-kinematics",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-kinematics-03",
+      "chapterId": "ja26-physics-kinematics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-physics-dynamics-01",
+      "chapterId": "ja26-physics-dynamics",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-dynamics-02",
+      "chapterId": "ja26-physics-dynamics",
+      "before": 4,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-dynamics-03",
+      "chapterId": "ja26-physics-dynamics",
+      "before": 4,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-energy-01",
+      "chapterId": "ja26-physics-energy",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-energy-02",
+      "chapterId": "ja26-physics-energy",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-energy-03",
+      "chapterId": "ja26-physics-energy",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-collisions-01",
+      "chapterId": "ja26-physics-collisions",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-collisions-02",
+      "chapterId": "ja26-physics-collisions",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-collisions-03",
+      "chapterId": "ja26-physics-collisions",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-rotation-01",
+      "chapterId": "ja26-physics-rotation",
+      "before": 2,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-rotation-02",
+      "chapterId": "ja26-physics-rotation",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-rotation-03",
+      "chapterId": "ja26-physics-rotation",
+      "before": 5,
+      "after": 7,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-rotation-04",
+      "chapterId": "ja26-physics-rotation",
+      "before": 3,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-oscillations-01",
+      "chapterId": "ja26-physics-oscillations",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-oscillations-02",
+      "chapterId": "ja26-physics-oscillations",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-oscillations-03",
+      "chapterId": "ja26-physics-oscillations",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-elasticity-01",
+      "chapterId": "ja26-physics-elasticity",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-elasticity-02",
+      "chapterId": "ja26-physics-elasticity",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-gravitation-01",
+      "chapterId": "ja26-physics-gravitation",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-gravitation-02",
+      "chapterId": "ja26-physics-gravitation",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-gravitation-03",
+      "chapterId": "ja26-physics-gravitation",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-fluids-01",
+      "chapterId": "ja26-physics-fluids",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-fluids-02",
+      "chapterId": "ja26-physics-fluids",
+      "before": 1,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 2,
+      "baseline": 3,
+      "baselineExclusive": 2
+    },
+    {
+      "id": "ja26-physics-fluids-03",
+      "chapterId": "ja26-physics-fluids",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-fluids-04",
+      "chapterId": "ja26-physics-fluids",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-waves-01",
+      "chapterId": "ja26-physics-waves",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-waves-02",
+      "chapterId": "ja26-physics-waves",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-waves-03",
+      "chapterId": "ja26-physics-waves",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-thermal-01",
+      "chapterId": "ja26-physics-thermal",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-physics-thermal-02",
+      "chapterId": "ja26-physics-thermal",
+      "before": 2,
+      "after": 4,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-physics-thermal-03",
+      "chapterId": "ja26-physics-thermal",
+      "before": 5,
+      "after": 5,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-thermal-04",
+      "chapterId": "ja26-physics-thermal",
+      "before": 4,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-thermal-05",
+      "chapterId": "ja26-physics-thermal",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-physics-electrostatic-01",
+      "chapterId": "ja26-physics-electrostatic",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-electrostatic-02",
+      "chapterId": "ja26-physics-electrostatic",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-electrostatic-03",
+      "chapterId": "ja26-physics-electrostatic",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-capacitors-01",
+      "chapterId": "ja26-physics-capacitors",
+      "before": 5,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-capacitors-02",
+      "chapterId": "ja26-physics-capacitors",
+      "before": 5,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-capacitors-03",
+      "chapterId": "ja26-physics-capacitors",
+      "before": 5,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 5,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-current-01",
+      "chapterId": "ja26-physics-current",
+      "before": 3,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-current-02",
+      "chapterId": "ja26-physics-current",
+      "before": 3,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-current-03",
+      "chapterId": "ja26-physics-current",
+      "before": 3,
+      "after": 6,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-magnetism-01",
+      "chapterId": "ja26-physics-magnetism",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-magnetism-02",
+      "chapterId": "ja26-physics-magnetism",
+      "before": 4,
+      "after": 4,
+      "exactBefore": 2,
+      "exactAfter": 2,
+      "baseline": 4,
+      "baselineExclusive": 2
+    },
+    {
+      "id": "ja26-physics-magnetism-03",
+      "chapterId": "ja26-physics-magnetism",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-physics-induction-01",
+      "chapterId": "ja26-physics-induction",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-induction-02",
+      "chapterId": "ja26-physics-induction",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-induction-03",
+      "chapterId": "ja26-physics-induction",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-induction-04",
+      "chapterId": "ja26-physics-induction",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-physics-em-waves-01",
+      "chapterId": "ja26-physics-em-waves",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-em-waves-02",
+      "chapterId": "ja26-physics-em-waves",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-ray-optics-01",
+      "chapterId": "ja26-physics-ray-optics",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-ray-optics-02",
+      "chapterId": "ja26-physics-ray-optics",
+      "before": 4,
+      "after": 5,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-ray-optics-03",
+      "chapterId": "ja26-physics-ray-optics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-physics-ray-optics-04",
+      "chapterId": "ja26-physics-ray-optics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-wave-optics-01",
+      "chapterId": "ja26-physics-wave-optics",
+      "before": 4,
+      "after": 4,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 4,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-wave-optics-02",
+      "chapterId": "ja26-physics-wave-optics",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-wave-optics-03",
+      "chapterId": "ja26-physics-wave-optics",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-nuclear-01",
+      "chapterId": "ja26-physics-nuclear",
+      "before": 3,
+      "after": 3,
+      "exactBefore": 1,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-nuclear-02",
+      "chapterId": "ja26-physics-nuclear",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    },
+    {
+      "id": "ja26-physics-nuclear-03",
+      "chapterId": "ja26-physics-nuclear",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 2,
+      "exactAfter": 3,
+      "baseline": 3,
+      "baselineExclusive": 3
+    },
+    {
+      "id": "ja26-physics-quantum-01",
+      "chapterId": "ja26-physics-quantum",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-quantum-02",
+      "chapterId": "ja26-physics-quantum",
+      "before": 3,
+      "after": 4,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 0
+    },
+    {
+      "id": "ja26-physics-quantum-03",
+      "chapterId": "ja26-physics-quantum",
+      "before": 2,
+      "after": 3,
+      "exactBefore": 0,
+      "exactAfter": 1,
+      "baseline": 3,
+      "baselineExclusive": 1
+    }
+  ],
+  "exclusiveGapsClosed": 118,
+  "exactNormalizedDuplicateStems": 0,
+  "similarityScreen": {
+    "method": "Number-masked token-set Jaccard, threshold 0.65; rerun against 418 previous and 130 new items after revisions",
+    "pairs": [],
+    "semanticReview": "pending"
+  },
+  "numericChecks": [
+    {
+      "id": "ja-exclusive-c-stoichiometry-01",
+      "expected": 0.16,
+      "authored": "0.16",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-stoichiometry-02",
+      "expected": 0.048,
+      "authored": "0.048",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-thermo-01",
+      "expected": -55,
+      "authored": "-55",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-equilibrium-02",
+      "expected": 5,
+      "authored": "5",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-kinetics-02",
+      "expected": 4,
+      "authored": "4",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-solutions-01",
+      "expected": 0.666667,
+      "authored": "0.666667",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-solutions-02",
+      "expected": 60.00000000000001,
+      "authored": "60",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-s-block-02",
+      "expected": 20,
+      "authored": "20",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-d-block-03",
+      "expected": 140,
+      "authored": "140",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-alcohols-03",
+      "expected": 120.00000000000003,
+      "authored": "120",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-biomolecules-03",
+      "expected": 190,
+      "authored": "190",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-c-polymers-02",
+      "expected": 19,
+      "authored": "19",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-complex-01",
+      "expected": 3,
+      "authored": "3",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-quadratics-02",
+      "expected": 19,
+      "authored": "19",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-progressions-02",
+      "expected": 57,
+      "authored": "57",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-matrices-01",
+      "expected": -1,
+      "authored": "-1",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-lines-01",
+      "expected": 9,
+      "authored": "9",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-lines-03",
+      "expected": 4,
+      "authored": "4",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-circles-02",
+      "expected": 2.5,
+      "authored": "2.5",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-conics-01",
+      "expected": 6,
+      "authored": "6",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-conics-02",
+      "expected": 9,
+      "authored": "9",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-spatial-02",
+      "expected": 2,
+      "authored": "2",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-spatial-03",
+      "expected": 64,
+      "authored": "64",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-differential-02",
+      "expected": 2,
+      "authored": "2",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-differential-04",
+      "expected": 4,
+      "authored": "4",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-integral-03",
+      "expected": 8,
+      "authored": "8",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-ode-02",
+      "expected": 2.833333,
+      "authored": "2.833333",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-vectors-01",
+      "expected": 65,
+      "authored": "65",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-m-vectors-02",
+      "expected": 13,
+      "authored": "13",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-measurement-02",
+      "expected": 6,
+      "authored": "6",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-measurement-04",
+      "expected": 1.5,
+      "authored": "1.5",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-kinematics-01",
+      "expected": 12,
+      "authored": "12",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-kinematics-02",
+      "expected": 17,
+      "authored": "17",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-dynamics-03",
+      "expected": 0.909091,
+      "authored": "0.909091",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-energy-01",
+      "expected": 9,
+      "authored": "9",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-energy-03",
+      "expected": 12,
+      "authored": "12",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-collisions-02",
+      "expected": 1,
+      "authored": "1",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-collisions-03",
+      "expected": 13.5,
+      "authored": "13.5",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-rotation-03",
+      "expected": 9,
+      "authored": "9",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-rotation-04",
+      "expected": 106.666667,
+      "authored": "106.666667",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-oscillations-01",
+      "expected": 5,
+      "authored": "5",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-gravitation-01",
+      "expected": 1,
+      "authored": "1",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-fluids-03",
+      "expected": 2,
+      "authored": "2",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-waves-03",
+      "expected": 5,
+      "authored": "5",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-thermal-04",
+      "expected": 3000,
+      "authored": "3000",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-electrostatic-01",
+      "expected": 6,
+      "authored": "6",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-capacitors-02",
+      "expected": 3,
+      "authored": "3",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-capacitors-03",
+      "expected": 54,
+      "authored": "54",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-current-01",
+      "expected": 2,
+      "authored": "2",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-current-02",
+      "expected": 4.5,
+      "authored": "4.5",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-current-03",
+      "expected": 1,
+      "authored": "1",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-induction-02",
+      "expected": 0.0625,
+      "authored": "0.0625",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-ray-optics-01",
+      "expected": 9.285714,
+      "authored": "9.285714",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-wave-optics-02",
+      "expected": 3,
+      "authored": "3",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-p-quantum-02",
+      "expected": 2,
+      "authored": "2",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-challenge-p-dynamics-1",
+      "expected": 3,
+      "authored": "3",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-challenge-p-current-2",
+      "expected": 0.255319,
+      "authored": "0.255319",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-challenge-p-thermal-3",
+      "expected": 1800.0000000000002,
+      "authored": "1800",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-challenge-p-rotation-4",
+      "expected": 0.28,
+      "authored": "0.28",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-challenge-c-equilibrium-5",
+      "expected": 10.999999999999998,
+      "authored": "11",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-challenge-c-stoichiometry-7",
+      "expected": 40,
+      "authored": "40",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-challenge-m-probability-10",
+      "expected": 3,
+      "authored": "3",
+      "match": true
+    },
+    {
+      "id": "ja-exclusive-challenge-m-integral-12",
+      "expected": 6.75,
+      "authored": "6.75",
+      "match": true
+    }
+  ],
+  "records": [
+    {
+      "id": "ja-exclusive-c-stoichiometry-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-stoichiometry-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-thermo-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-equilibrium-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-equilibrium-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-kinetics-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-kinetics-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-solids-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-solids-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-solutions-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-solutions-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-periodicity-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-periodicity-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-hydrogen-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-s-block-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-s-block-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-p-block-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-p-block-04",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-d-block-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-d-block-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-coordination-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-environment-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-environment-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-benzene-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-benzene-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-phenols-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-phenols-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-alkyl-halides-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-alkyl-halides-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-alcohols-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-alcohols-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-carbonyls-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-carbonyls-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-carbonyls-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-carboxylic-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-amines-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-amines-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-amines-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-biomolecules-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-biomolecules-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-biomolecules-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-polymers-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-polymers-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-practical-organic-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-c-practical-organic-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-sets-functions-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-sets-functions-04",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-complex-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-complex-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-quadratics-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-quadratics-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-progressions-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-progressions-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-logarithms-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-logarithms-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-counting-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-binomial-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-matrices-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-matrices-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-probability-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-statistics-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-statistics-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-trigonometry-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-trigonometry-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-lines-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-lines-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-circles-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-circles-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-conics-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-conics-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-spatial-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-spatial-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-differential-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-differential-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-differential-04",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-integral-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-integral-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-ode-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-ode-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-vectors-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-m-vectors-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-measurement-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-measurement-04",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-kinematics-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-kinematics-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-dynamics-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-dynamics-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-dynamics-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-energy-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-energy-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-energy-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-collisions-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-collisions-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-rotation-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-rotation-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-rotation-04",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-oscillations-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-oscillations-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-gravitation-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-gravitation-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-fluids-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-waves-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-waves-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-thermal-04",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-electrostatic-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-capacitors-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-capacitors-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-capacitors-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-current-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-current-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-current-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-induction-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-induction-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-ray-optics-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-ray-optics-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-wave-optics-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-quantum-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-p-quantum-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-p-dynamics-1",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-p-current-2",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-p-thermal-3",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-p-rotation-4",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-c-equilibrium-5",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-c-solutions-6",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-c-stoichiometry-7",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-c-coordination-8",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-m-counting-9",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-m-probability-10",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-m-differential-11",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-exclusive-challenge-m-integral-12",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    }
+  ]
+}
