@@ -786,22 +786,22 @@
           {
             "id": "choice-a",
             "text": "200 K",
-            "rationale": "At 200 K, ΔG = +10 kJ mol⁻¹."
+            "rationale": "At 200 K, ΔG is +10 kJ/mol, so the specified forward reaction is not thermodynamically favoured under standard-state interpretation of the data."
           },
           {
             "id": "choice-b",
             "text": "400 K",
-            "rationale": "Correct: ΔG = −10 kJ mol⁻¹."
+            "rationale": "At 400 K, TΔS is 40 kJ/mol, greater than ΔH of 30 kJ/mol, giving negative ΔG."
           },
           {
             "id": "choice-c",
             "text": "300 K",
-            "rationale": "At 300 K, ΔG is zero rather than negative."
+            "rationale": "At 300 K, TΔS equals ΔH, so ΔG is zero rather than negative."
           },
           {
             "id": "choice-d",
             "text": "100 K",
-            "rationale": "At 100 K, ΔG = +20 kJ mol⁻¹."
+            "rationale": "At 100 K, TΔS is 10 kJ/mol, giving positive ΔG of 20 kJ/mol."
           }
         ]
       }
