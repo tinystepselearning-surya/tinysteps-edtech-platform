@@ -10,7 +10,9 @@ import thirdCandidates from '../content/ap-eapcet-quality-gap-batch-03.json' wit
 import thirdSamples from '../content/ap-eapcet-quality-review-batch-03.json' with {type:'json'};
 import fourthMath from '../content/ap-eapcet-quality-review-batch-04-mathematics.json' with {type:'json'};
 import fourthScience from '../content/ap-eapcet-quality-review-batch-04-sciences.json' with {type:'json'};
-const candidates=[...firstCandidates,...secondCandidates,...thirdCandidates];
+import fourthCandidates from '../content/ap-eapcet-quality-gap-batch-04.json' with {type:'json'};
+import fourthClauseTargets from '../knowledge/ap-eapcet-quality-clause-batch-04.json' with {type:'json'};
+const candidates=[...firstCandidates,...secondCandidates,...thirdCandidates,...fourthCandidates];
 const samples=[...firstSamples,...secondSamples,...thirdSamples,...fourthMath,...fourthScience];
 import {inventory} from '../../../apps/ap-eapcet-review/src/data.mjs';
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -38,7 +40,7 @@ function checkAnchor(q,a,u){
 }
 export function buildApQualityRegister({existing=inventory.config.questions,additional=candidates,reviewSamples=samples}={}){
  const units=new Map(cross.units.map(u=>[u.id,u]));
- need(existing.length===495&&additional.length===40,'Unexpected candidate inventory');
+ need(existing.length===495&&additional.length===50,'Unexpected candidate inventory');
  const all=[...existing,...additional];
  need(new Set(all.map(q=>q.id)).size===all.length&&new Set(all.map(q=>norm(q.stem))).size===all.length,'Duplicate question');
  const byId=new Map(all.map(q=>[q.id,q]));
@@ -60,7 +62,7 @@ export function buildApQualityRegister({existing=inventory.config.questions,addi
   return {id:q.id,subject:u.subject,chapterId:q.chapterId,conceptId:q.conceptId??null,proposedConceptId:r?.proposedConceptId??null,fingerprint:questionFingerprint(q),structural:'pass',assistantAnswerCheck:r?'rederived':fresh?'author-checked':'pending',optionRationale:r?.optionRationales??q.distractorRationales??null,answerReason:r?.reason??(fresh?q.solution:null),historicalClause:a,faculty:'pending',semanticReview:'pending',currentCycle:'unverified',eligible:false,revision:revisedIds.includes(q.id)?'remediated-existing':fresh?'new-clause-draft':'unchanged-existing'};
  });
  const byChapter=cross.units.map(u=>({unitId:u.id,subject:u.subject,sourceSections:u.sourceSections,review:'pending',clusters:u.conceptClusters.map(c=>({conceptId:c.id,title:c.title,questionIds:rows.filter(r=>r.conceptId===c.id).map(r=>r.id),exactAnchorQuestionIds:rows.filter(r=>r.conceptId===c.id&&r.historicalClause).map(r=>r.id),exhaustiveClauseReview:false}))}));
- const clauses=structuredClone(clauseTargets),linkedIds=new Set();
+ const clauses=structuredClone([...clauseTargets,...fourthClauseTargets]),linkedIds=new Set();
  need(new Set(clauses.map(x=>x.id)).size===clauses.length,'Duplicate clause target');
  for(const target of clauses){
   const unit=units.get(target.unitId);
@@ -100,4 +102,11 @@ export function apQualityChapterBatch(register,{unitId,pendingOnly=false}={}){
  const rows=register.rows.filter(r=>r.chapterId===unitId&&(!pendingOnly||r.assistantAnswerCheck==='pending'));
  if(!rows.length)return {subject:u.subject,unitId,items:[],batchFingerprint:hash([]),approvedCount:0,releaseEligible:false,deployAuthorized:false};
  return {...apQualityBatch(register,{subject:u.subject,ids:rows.map(r=>r.id)}),unitId};
+}
+
+export function apQualityReviewCohorts(register){
+ const bank=register.rows.filter(r=>r.id.startsWith('ap26-bank-'));
+ const other=register.rows.filter(r=>r.revision!=='new-clause-draft'&&!r.id.startsWith('ap26-bank-'));
+ const added=register.rows.filter(r=>r.revision==='new-clause-draft');
+ return {subjectBank:progress(bank),otherExisting:progress(other),additionalDrafts:progress(added),facultyApproved:0,deployAuthorized:false};
 }
