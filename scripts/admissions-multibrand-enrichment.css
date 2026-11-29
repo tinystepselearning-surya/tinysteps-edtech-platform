@@ -204,3 +204,34 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 
 /* W07.9B.2 — compact campus hero on mobile, preserving all sourced information. */
 @media(max-width:760px){.sr-inner-campus .hero{padding-block:22px 26px}.sr-inner-campus .hero-grid{gap:14px}.sr-inner-campus .hero h1{margin-bottom:10px}.sr-inner-campus .hero-copy>p:not(.eyebrow){line-height:1.5;margin-bottom:8px}.sr-inner-campus .hero-actions{margin-top:12px;gap:7px}.sr-campus-panel{padding:14px}.sr-campus-panel .sr-profile-art{height:64px}.sr-campus-panel .sr-schematic-label{margin-bottom:4px}.sr-campus-panel .sr-profile-facts{gap:6px;margin:7px 0 10px}.sr-campus-panel .sr-profile-fact{padding:7px 10px}.sr-campus-panel .sr-profile-actions a{min-height:44px}.sr-inner-directory .sr-inner-art{height:65px}}
+
+
+/* Sri Raama overview: decorative vector motion only; no runtime JavaScript. */
+.sr-hero-orbits .sr-orbit-track{color:#a5d9ff;stroke:currentColor;stroke-width:1.25}
+.sr-hero-orbits .sr-orbit-traveller{transform-box:view-box;transform-origin:0 0}
+.sr-hero-orbits .sr-orbit-traveller-jee{transform:rotate(216deg)}
+.sr-hero-orbits .sr-orbit-traveller-neet{transform:rotate(42deg)}
+.sr-hero-orbits .sr-orbit-traveller-eapcet{transform:rotate(180deg)}
+.sr-orbit-motion{display:none}
+.sr-hero-paths a:focus-visible{outline:2px solid #f7d79a;outline-offset:3px}
+@supports selector(:has(*)){
+ .sr-hero-graphic:has(.sr-hero-paths a:nth-child(1):is(:hover,:focus-visible)) .sr-orbit-jee,
+ .sr-hero-graphic:has(.sr-hero-paths a:nth-child(2):is(:hover,:focus-visible)) .sr-orbit-neet,
+ .sr-hero-graphic:has(.sr-hero-paths a:nth-child(3):is(:hover,:focus-visible)) .sr-orbit-eapcet{color:#f7d79a;stroke-width:2}
+ @media(prefers-reduced-motion:no-preference){
+  .sr-hero-orbits .sr-orbit-track{transition:color .25s ease,stroke-width .25s ease}
+  .sr-hero-orbits .sr-orbit-traveller-jee{animation:sr-jee-orbit 11s linear infinite}
+  .sr-hero-orbits .sr-orbit-traveller-neet{animation:sr-neet-orbit 14s linear infinite}
+  .sr-hero-orbits .sr-orbit-traveller-eapcet{animation:sr-eapcet-orbit 17s linear infinite}
+  .sr-hero-graphic:has(.sr-orbit-motion[open]) .sr-orbit-traveller{animation-play-state:paused}
+  .sr-orbit-motion{display:block;color:#dce8f7;font-size:.75rem;margin:0 0 10px}
+  .sr-orbit-motion summary{cursor:pointer;display:list-item;width:fit-content;padding:3px 0;color:inherit;font:inherit}
+  .sr-orbit-motion summary:focus-visible{outline:2px solid #f7d79a;outline-offset:3px}
+  .sr-orbit-motion p{font-size:inherit;color:inherit;margin:3px 0 0}
+ }
+}
+@keyframes sr-jee-orbit{from{transform:rotate(216deg)}to{transform:rotate(576deg)}}
+@keyframes sr-neet-orbit{from{transform:rotate(42deg)}to{transform:rotate(-318deg)}}
+@keyframes sr-eapcet-orbit{from{transform:rotate(180deg)}to{transform:rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.sr-hero-orbits .sr-orbit-traveller{animation:none!important}.sr-orbit-motion{display:none!important}}
+@media print{.sr-orbit-motion{display:none!important}.sr-hero-orbits .sr-orbit-traveller{animation:none!important}}
