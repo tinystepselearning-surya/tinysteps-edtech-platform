@@ -45,15 +45,15 @@
     "conceptId": "ap26-mathematics-induction-topic-2",
     "subject": "mathematics",
     "difficulty": "application",
-    "stem": "In an induction proof that 9 divides 10ⁿ−1, which expression gives the next step?",
+    "stem": "In an induction proof of 1+2+…+n=n(n+1)/2, which expression results from adding the next term to the induction hypothesis?",
     "options": [
-      "9(10ᵏ−1)",
-      "10ᵏ−1+9",
-      "10(10ᵏ−1)+9",
-      "10(10ᵏ−1)−9"
+      "k(k+1)/2+k",
+      "(k+1)²/2",
+      "(k+1)(k+2)/2",
+      "k(k+2)/2"
     ],
     "answer": 2,
-    "solution": "Expanding the first expression gives 10ᵏ⁺¹−1, a sum of multiples of 9.",
+    "solution": "Add k+1 to k(k+1)/2. Factoring gives (k+1)(k+2)/2, which is the required formula at n=k+1.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
