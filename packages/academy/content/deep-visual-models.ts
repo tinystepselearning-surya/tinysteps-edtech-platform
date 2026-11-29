@@ -2,8 +2,8 @@
 function finiteRange(n:number,min:number,max:number){if(!Number.isFinite(n)||n<min||n>max)throw Error('Input outside model bounds');}
 export function matrixTransform(a:number,b:number,c:number,d:number){
  for(const n of [a,b,c,d])finiteRange(n,-2,2);
- const map=(x:number,y:number)=>({x:a*x+b*y,y:c*x+d*y});
- const determinant=a*d-b*c;
+ const map=(x:number,y:number)=>({x:(a*x+b*y)||0,y:(c*x+d*y)||0});
+ const determinant=(a*d-b*c)||0;
  return {determinant,area:Math.abs(determinant),orientation:determinant===0?'collapsed':determinant>0?'preserved':'reversed',vertices:[map(0,0),map(1,0),map(1,1),map(0,1)],basisX:map(1,0),basisY:map(0,1)};
 }
 // Relative to circular radius R around the same dominant central mass.
