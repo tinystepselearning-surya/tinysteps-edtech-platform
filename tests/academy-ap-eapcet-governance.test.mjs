@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {mkdtempSync,readFileSync,rmSync,readdirSync} from 'node:fs';
+import {mkdtempSync,readFileSync,rmSync,readdirSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {facultyQueue,reconcileFacultyEvidence,calibrationReport,provisionalPracticeInventory} from '../packages/academy/assessment/ap-eapcet-governance.mjs';
 import {studentSnapshot,guideMarkup,buildApProvisional} from '../scripts/build-ap-eapcet-provisional.mjs';
+import {assembleApProvisional} from '../scripts/assemble-ap-eapcet-provisional.mjs';
 import {workbenchHtml} from '../scripts/ap-eapcet-faculty-workbench.mjs';
 import {apSearchRoutes,apPublicationPlan} from '../packages/academy/site/ap-eapcet-search.mjs';
 import {apMockCapacity,planApMockSeries} from '../packages/academy/assessment/ap-eapcet-mock-series.mjs';
@@ -53,6 +54,19 @@ test('provisional AP subtree builds real student bundle with no faculty evidence
   const html=readFileSync(join(dir,'ap-eapcet/practice/index.html'),'utf8');assert.match(html,/noindex,follow/);assert.match(html,/\/ap-eapcet\/practice\/assets\//);assert.doesNotMatch(html,/not a public release/);
   const js=readdirSync(join(dir,'ap-eapcet/practice/assets')).filter(x=>x.endsWith('.js')).map(x=>readFileSync(join(dir,'ap-eapcet/practice/assets',x),'utf8')).join('');
   assert.match(js,/Original practice resources/);assert.match(js,/ap26-quality-q-/);assert.doesNotMatch(js,/assistant-rederivation-not-independent-faculty|reviewMethod|expectedOptions|facultyQueue/);
+  const parent=mkdtempSync(join(tmpdir(),'ap-assembly-'));
+  try{
+   const base=join(parent,'base'),out=join(parent,'assembled');mkdirSync(base);
+   for(const [name,body] of Object.entries({'index.html':'<!doctype html><html><body><div id="root">Existing Academy</div></body></html>','404.html':'Not found','robots.txt':'User-agent: *\nAllow: /','sitemap.xml':'<urlset><url><loc>https://academy.tinystepslearning.com/</loc></url></urlset>','existing-resource.txt':'existing bytes'}))writeFileSync(join(base,name),body);
+   const assembled=assembleApProvisional(base,dir,out);assert.equal(assembled.indexableAdded,8);assert.equal(assembled.deployAuthorized,false);
+   assert.equal(readFileSync(join(out,'existing-resource.txt'),'utf8'),'existing bytes');
+   assert.match(readFileSync(join(out,'index.html'),'utf8'),/href="\/ap-eapcet\/"/);
+   assert.match(readFileSync(join(out,'sitemap.xml'),'utf8'),/ap-eapcet\//);
+   assert.doesNotMatch(readFileSync(join(base,'index.html'),'utf8'),/ap-eapcet/);
+   assert.throws(()=>assembleApProvisional(base,dir,out));
+   writeFileSync(join(dir,'ap-eapcet/guide.css'),'tampered');
+   assert.throws(()=>assembleApProvisional(base,dir,join(parent,'tampered')),/digests/);
+  }finally{rmSync(parent,{recursive:true,force:true});}
   for(const r of apSearchRoutes){const {html,indexable}=guideMarkup(r);assert.equal((html.match(/<h1>/g)||[]).length,1);assert.match(html,/Independent faculty review and 2027 syllabus verification are pending/);assert.match(html,/href="\/ap-eapcet\/practice\/"/);assert.equal(indexable,['programme','stream','guide'].includes(r.kind));}
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
