@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "scope": "UNIFIED_PROVISIONAL_RELEASE_REHEARSAL",
+  "foundation": "5cc2b13852b62725be1fcf787f7274e96d84545d",
+  "programmeOverrides": [
+    {
+      "id": "ap-eapcet",
+      "sha": "7fd0a212831b34b7ae9ba8420c37a157e007b14b",
+      "acceptedPredecessor": "ee2e3172e75b76cc20c20d5edbbad04bf0a23a5a",
+      "acceptedPredecessorCI": 46253524088,
+      "latestCI": [
+        {
+          "run": 46255009718,
+          "status": "failure",
+          "diagnostics": "unavailable"
+        },
+        {
+          "run": 46255009970,
+          "status": "failure",
+          "diagnostics": "unavailable"
+        }
+      ],
+      "access": "provisional-self-study-candidate",
+      "historicalCycle": 2026,
+      "currentCycleVerified": false,
+      "facultyApproved": false
+    }
+  ],
+  "expected": {
+    "baseRoutes": 184,
+    "baseIndexable": 177,
+    "apRoutes": 137,
+    "apIndexable": 8,
+    "combinedRoutes": 321,
+    "combinedIndexable": 185
+  },
+  "publicationAuthorized": false,
+  "deployAuthorized": false
+}
