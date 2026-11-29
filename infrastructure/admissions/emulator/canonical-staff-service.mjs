@@ -512,6 +512,14 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {personId:input.personId,revision:x.link.revision,role:definition.id,scope:definition.scope,funnel:input.funnel,campusId:input.campusId,candidateCommands:candidateCommands(input.role),assignmentStatus:'held',businessAccess:false,administrativeGrant:false,productionAuthorized:false};
   },{readOnly:true});
  }
+ // P05.13: authentication is independent of inventory and does not read staff records.
+ async function workspaceSession(token){
+  const t=await tokenClaims(token);
+  return db.runTransaction(async tx=>{
+   await actor(tx,t);
+   return {authenticated:true,activationReviewEnabled:enableActivationReview===true,invitationReviewEnabled:typeof deliverInvitation==='function',productionAuthorized:false};
+  },{readOnly:true});
+ }
  // P05.12: bounded workspace queries. Only the pilot's own reservation inventory.
  async function workspaceList(token,input){
   const t=await tokenClaims(token);need(exact(input,['limit','after'])&&Number.isInteger(input.limit)&&input.limit>=1&&input.limit<=8&&(input.after===null||/^[a-f0-9]{64}$/.test(input.after)));
@@ -536,7 +544,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   return db.runTransaction(async tx=>{
    const a=await actor(tx,t),x=await retainedTarget(tx,a,input.personId),v=await get(tx,reviewCollections.lifecycle,input.personId);
    need(!v||sameScope(v,a)&&v.personId===input.personId&&v.revision===x.l.revision);
-   return {personId:input.personId,displayName:x.p.displayName,profileStatus:x.p.status,identityStatus:x.i.status,membershipStatus:x.m.status,tenantMembershipStatus:x.t.status,revision:x.l.revision,state:v?.state??'provisioned-disabled',deliveryState:v?.deliveryState??null,operationId:v?.operationId??null,activationReviewEnabled:enableActivationReview===true,productionAuthorized:false};
+   return {personId:input.personId,displayName:x.p.displayName,profileStatus:x.p.status,identityStatus:x.i.status,membershipStatus:x.m.status,tenantMembershipStatus:x.t.status,revision:x.l.revision,state:v?.state??'provisioned-disabled',deliveryState:v?.deliveryState??null,operationId:v?.operationId??null,activationReviewEnabled:enableActivationReview===true,invitationReviewEnabled:typeof deliverInvitation==='function',productionAuthorized:false};
   },{readOnly:true});
  }
  async function workspaceAudit(token,input){
@@ -550,5 +558,5 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {events,nextCursor:rows.size>10?rows.docs[9].id:null,productionAuthorized:false};
   },{readOnly:true});
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceList,workspaceProfile,workspaceAudit});
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit});
 }
