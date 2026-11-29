@@ -23,7 +23,15 @@ fi
  --project demo-edx-ap-integrated --config "$work/candidate/firebase.integrated-emulator.json" \
  "node '$work/ap-integrated-hosting-smoke.mjs' '$work/candidate/release.json' '$work/candidate/hosting.json'" \
  2>&1 | tee "$work/hosting-smoke.log"
+"$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting \
+ --project demo-edx-academy-owner --config "$work/candidate/firebase.owner-review-emulator.json" \
+ "node scripts/academy-owner-preview-smoke.mjs '$work/candidate/owner-review-manifest.json' '$work/candidate/owner-review-hosting.json'" \
+ 2>&1 | tee "$work/owner-review-hosting.log"
 mkdir -p release-evidence
+cp "$work/candidate/owner-review-manifest.json" release-evidence/
+cp "$work/candidate/owner-review-hosting.json" release-evidence/
+# Artifact contains only review site, its preview config and exact file evidence.
+tar -czf release-evidence/academy-owner-review-preview.tar.gz -C "$work/candidate" owner-review firebase.owner-review-preview.json owner-review-manifest.json owner-review-hosting.json
 cp "$work/candidate/release.json" release-evidence/unified-provisional-release.json
 cp "$work/candidate/hosting.json" release-evidence/unified-provisional-hosting.json
 echo "Unified candidate passed local rehearsal; complete artifact: $work/candidate/combined"
