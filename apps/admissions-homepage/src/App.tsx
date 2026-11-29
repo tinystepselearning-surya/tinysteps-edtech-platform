@@ -39,7 +39,7 @@ export function App() {
   return <main className={paused?"ts-home ts-paused":"ts-home"} id="main">
     <a className="ts-skip" href="#pathways">Skip to learning pathways</a>
     <header className="ts-header">
-      <a className="ts-brand" href="/" aria-label="Tiny Steps Admissions home"><img className="ts-official-logo" src="/images/homepage/tiny-steps-logo.webp" alt="Tiny Steps Learning"/></a>
+      <a className="ts-brand" href="/" aria-label="Tiny Steps Admissions home"><span aria-hidden="true" className="ts-mark">◈</span><span>Tiny Steps <strong>Learning</strong></span></a>
       <button className="ts-menu" type="button" aria-controls="ts-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(v=>!v)}>{menuOpen?'Close':'Menu'}</button>
       <nav id="ts-nav" className={menuOpen?'ts-nav ts-open':'ts-nav'} aria-label="Main navigation"><a href="/">Home</a><a href={paths[0].href}>English Learning</a><a href={paths[1].href}>Academy</a><a href="#partners" onClick={()=>setMenuOpen(false)}>Admissions</a><a href="#about" onClick={()=>setMenuOpen(false)}>About</a><a href="#faq" onClick={()=>setMenuOpen(false)}>FAQs</a></nav>
     </header>

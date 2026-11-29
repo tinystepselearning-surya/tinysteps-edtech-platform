@@ -5,4 +5,4 @@
 
 .ts-partner-graphic img{max-width:82%;height:auto;object-fit:contain;background:white;border-radius:8px;padding:10px}.ts-partner-graphic{gap:10px}.ts-partner-graphic span{margin-top:0}
 
-.ts-official-logo{display:block;width:155px;height:47px;object-fit:contain;background:#fff;border-radius:8px;padding:5px 9px}.ts-partner-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:15px}.ts-partner-links a{font-size:13px;font-weight:650;color:#5143b2}.ts-partner-links a:hover{text-decoration-thickness:2px}@media(max-width:900px){.ts-official-logo{width:137px;height:43px}}
+.ts-partner-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:15px}.ts-partner-links a{font-size:13px;font-weight:650;color:#5143b2}.ts-partner-links a:hover{text-decoration-thickness:2px}

@@ -23,7 +23,7 @@ rmSync(new URL('sitemap.xml',out));
 writeFileSync(new URL('robots.txt',out),'User-agent: *\nDisallow: /\n');
 const brand='<a href="/" class="brand ts-return"><span class="brand-text">← Tiny Steps<span>Back to learning ecosystem</span></span></a>';
 const existingBrand='<a href="/" class="brand"><span class="brand-mark" aria-hidden="true">T<span>↗</span></span><span class="brand-text">tiny steps<span>ADMISSIONS</span></span></a>';
-const institutionalBrand='<a class="partner-logo sr-primary-brand" href="/sri-rama/"><img class="institution-logo" src="/assets/sri-raama-logo.jpg" alt="Sri Raama Educational Institutions"><span class="sr-brand-label">Sri Raama<small>In partnership with Tiny Steps</small></span></a>';
+const institutionalBrand='<a class="partner-logo sr-primary-brand" href="/sri-rama/"><img class="institution-logo" src="/assets/sri-raama-logo.jpg" alt="Sri Raama Educational Institutions"></a>';
 const existingLogo='<a class="partner-logo" href="/sri-rama/"><img class="institution-logo" src="/assets/sri-raama-logo.jpg" alt="Sri Raama Educational Institutions"></a>';
 const expected=[];
 for(const page of pages.filter(p=>p.path!=='/')){
@@ -39,7 +39,7 @@ for(const page of pages.filter(p=>p.path!=='/')){
  expected.push({path:page.path,productionIndexEligible:!heldLocations.includes(page.campus?.slug)});
 }
 const siteCss=new URL('assets/site.css',out);
-writeFileSync(siteCss,readFileSync(siteCss,'utf8')+'\n/* Multi-brand candidate */\n.sr-primary-brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}.sr-brand-label{font-size:16px;font-weight:800;line-height:1.1;color:inherit}.sr-brand-label small{display:block;font-size:9px;font-weight:600;margin-top:4px}.ts-return .brand-text{font-size:12px;letter-spacing:0;white-space:nowrap}.ts-return .brand-text span{font-size:9px;letter-spacing:0}.ts-return{flex-shrink:0}@media(max-width:1150px){.sr-brand-label{display:none}.ts-return .brand-text span{display:none}}@media(max-width:480px){.ts-return .brand-text{font-size:10px}.sr-primary-brand .institution-logo{max-width:68px}.ts-return{gap:0}}\n');
+writeFileSync(siteCss,readFileSync(siteCss,'utf8')+'\n/* Multi-brand candidate */\n.sr-primary-brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0}.sr-primary-brand .institution-logo{width:145px;height:44px;object-fit:contain}.ts-return .brand-text{font-size:12px;letter-spacing:0;white-space:nowrap}.ts-return .brand-text span{font-size:9px;letter-spacing:0}.ts-return{flex-shrink:0}@media(max-width:1150px){.ts-return .brand-text span{display:none}.sr-primary-brand .institution-logo{width:125px;height:40px}}@media(max-width:480px){.ts-return .brand-text{font-size:10px}.sr-primary-brand .institution-logo{width:100px;height:36px}.ts-return{gap:0}}\n');
 for(const folder of ['assets','images']){
  const src=new URL('dist/'+folder+'/',app),dest=new URL(folder+'/',out);
  if(!existsSync(src))continue;
