@@ -174,29 +174,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Six distinct books include A and B. How many arrangements place A and B together?",
-      "solution": "Treat A and B as one block: five objects can be arranged in 5! ways, and the block has two orders. Total=2×120=240.",
+      "solution": "Treat A and B as one block. Together with the other four books there are five objects, which can be ordered in 5! ways. Inside the block A and B can swap, so the total is 2×120=240.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "120",
-            "rationale": "Omits internal order."
+            "rationale": "This counts only one internal order of the A–B block."
           },
           {
             "id": "choice-2",
             "text": "240",
-            "rationale": "Correct."
+            "rationale": "Five objects can be arranged in 120 ways and the block in two ways."
           },
           {
             "id": "choice-3",
             "text": "360",
-            "rationale": "Does not model the adjacent block."
+            "rationale": "The block model has exactly five objects, not a factor yielding 360."
           },
           {
             "id": "choice-4",
             "text": "720",
-            "rationale": "Includes unrestricted arrangements."
+            "rationale": "This counts unrestricted arrangements of six books, including separated A and B."
           }
         ],
         "correctId": "choice-2"
@@ -218,7 +218,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "If (1+x)⁶=Σ aᵣxʳ for r=0 to 6, find Σ r aᵣ.",
-      "solution": "Differentiate and set x=1: P'(1)=6(2)⁵=192.",
+      "solution": "Differentiate P(x)=Σ aᵣxʳ to obtain P′(x)=Σ r aᵣx^(r−1). At x=1 the derivative equals the requested weighted sum. Since P′(1)=6(1+1)⁵=192, the sum is 192.",
       "answer": {
         "type": "numeric",
         "value": "192"
@@ -240,29 +240,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Three arithmetic means are inserted between 4 and 20 to form a five-term arithmetic progression. What is the product of the smallest and largest inserted means?",
-      "solution": "Common difference=(20−4)/4=4. Inserted means 8,12,16; product=128.",
+      "solution": "Five AP terms have four equal intervals, each (20−4)/4=4. The sequence is 4,8,12,16,20. The smallest and largest inserted means are 8 and 16, giving product 128.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "80",
-            "rationale": "Uses endpoints."
+            "rationale": "This uses endpoints or values that are not the two requested inserted means."
           },
           {
             "id": "choice-2",
             "text": "96",
-            "rationale": "Multiplies first two inserted terms."
+            "rationale": "The product must use 8 and 16, not 8 and 12."
           },
           {
             "id": "choice-3",
             "text": "128",
-            "rationale": "Correct."
+            "rationale": "The first and third inserted means are 8 and 16, yielding 128."
           },
           {
             "id": "choice-4",
             "text": "192",
-            "rationale": "Multiplies last two inserted terms."
+            "rationale": "This multiplies 12 by 16 rather than using the smallest mean."
           }
         ],
         "correctId": "choice-3"
@@ -284,29 +284,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A function satisfies y′+2y=4 with y(0)=5. Which is its solution?",
-      "solution": "Using integrating factor e^(2x), (ye^(2x))′=4e^(2x). Thus y=2+Ce^(−2x); C=3.",
+      "solution": "The integrating factor is e^(2x). Multiplication gives (ye^(2x))′=4e^(2x), hence y=2+Ce^(−2x). The condition y(0)=5 gives C=3, which produces the required solution.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2+5e^(−2x)",
-            "rationale": "Initial value would be 7."
+            "rationale": "This gives initial value seven rather than five."
           },
           {
             "id": "choice-2",
             "text": "5e^(−2x)",
-            "rationale": "Solves the homogeneous equation."
+            "rationale": "This satisfies the homogeneous equation, not the inhomogeneous equation."
           },
           {
             "id": "choice-3",
             "text": "2+3e^(2x)",
-            "rationale": "Exponent sign wrong."
+            "rationale": "The exponential must decay with exponent −2x."
           },
           {
             "id": "choice-4",
             "text": "2+3e^(−2x)",
-            "rationale": "Correct."
+            "rationale": "The expression satisfies the differential equation and initial value five."
           }
         ],
         "correctId": "choice-4"
@@ -328,7 +328,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A triangle has vertices (0,0), (6,0), (0,9). Find the perpendicular distance from its centroid to the line 3x+4y=3.",
-      "solution": "Centroid=(2,3); distance=|6+12−3|/5=3.",
+      "solution": "Average the three vertex coordinates to get centroid (2,3). Its perpendicular distance from 3x+4y−3=0 is |3×2+4×3−3|/√(9+16)=15/5=3 units.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -350,29 +350,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Evaluate arcsin(2 sin(5π/12) cos(5π/12)).",
-      "solution": "The argument equals sin(5π/6)=1/2. The arcsine principal value is π/6.",
+      "solution": "Use 2 sin θ cos θ=sin 2θ with θ=5π/12. The argument of arcsin is sin(5π/6)=1/2. The principal value lies in [−π/2,π/2], so the result is π/6.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "π/6",
-            "rationale": "Correct."
+            "rationale": "This lies in the principal range and has sine one half."
           },
           {
             "id": "choice-2",
             "text": "5π/6",
-            "rationale": "Outside arcsine principal range."
+            "rationale": "This angle has the right sine but is outside the principal range."
           },
           {
             "id": "choice-3",
             "text": "π/3",
-            "rationale": "Sine value differs."
+            "rationale": "Its sine is √3/2 rather than the required one half."
           },
           {
             "id": "choice-4",
             "text": "−π/6",
-            "rationale": "Wrong sign."
+            "rationale": "Its sine is negative, whereas the argument is positive."
           }
         ],
         "correctId": "choice-1"
@@ -393,7 +393,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "In the Bohr approximation, find the hydrogen n=2 energy in eV, taking E₁=−13.6 eV.",
-      "solution": "E₂=−13.6/4=−3.4 eV.",
+      "solution": "In the hydrogen Bohr model En=E₁/n². For n=2 the energy is −13.6/4=−3.4 eV. The negative sign reflects the bound state relative to a free electron at infinity.",
       "answer": {
         "type": "numeric",
         "value": "-3.4"
@@ -414,29 +414,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which observation in Rutherford scattering supported a small concentrated positive nucleus?",
-      "solution": "Rare large-angle alpha scattering implies a strong localized repulsive interaction.",
+      "solution": "Most alpha particles passed through with little deflection, but rare large-angle deflections indicated a concentrated positive charge capable of strongly repelling them. This supports a small nucleus and largely empty atomic volume.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Every alpha particle stopped",
-            "rationale": "Not observed."
+            "rationale": "Most particles did not stop; widespread stopping was not the observation."
           },
           {
             "id": "choice-2",
             "text": "A small fraction underwent large deflection",
-            "rationale": "Correct."
+            "rationale": "Rare large deflections support a concentrated positive scattering centre."
           },
           {
             "id": "choice-3",
             "text": "All particles passed without deflection",
-            "rationale": "Does not explain the rare large deflections."
+            "rationale": "Some particles were strongly deflected, so this excludes key evidence."
           },
           {
             "id": "choice-4",
             "text": "The foil emitted only visible light",
-            "rationale": "Not the scattering observation."
+            "rationale": "Visible light emission is not the scattering evidence for the nucleus."
           }
         ],
         "correctId": "choice-2"
@@ -457,29 +457,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which hydrogen emission transition has the greater photon energy: n=3 to n=2 or n=2 to n=1?",
-      "solution": "The energy gaps are approximately 1.89 eV and 10.2 eV respectively.",
+      "solution": "Photon energy is the magnitude of the level energy difference. In hydrogen Eₙ=−13.6/n² eV, so 3→2 releases 13.6(1/4−1/9)≈1.89 eV while 2→1 releases 13.6(1−1/4)=10.2 eV.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "3 to 2",
-            "rationale": "Smaller energy gap."
+            "rationale": "The transition to level two has the smaller energy gap."
           },
           {
             "id": "choice-2",
             "text": "Both equal",
-            "rationale": "Level spacing is not uniform."
+            "rationale": "The differences of inverse squared principal quantum numbers are unequal."
           },
           {
             "id": "choice-3",
             "text": "2 to 1",
-            "rationale": "Correct."
+            "rationale": "The 2→1 transition releases 10.2 eV, greater than 1.89 eV."
           },
           {
             "id": "choice-4",
             "text": "Neither emits",
-            "rationale": "Both end at lower energy levels."
+            "rationale": "Both transitions move downward in energy and can emit photons."
           }
         ],
         "correctId": "choice-3"
@@ -500,29 +500,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Nucleus A has total binding energy 80 MeV and mass number 10; B has 140 MeV and mass number 20. Which has greater binding energy per nucleon?",
-      "solution": "A has 8 MeV per nucleon, B has 7 MeV per nucleon.",
+      "solution": "Binding energy per nucleon divides total binding energy by mass number. A gives 80/10=8 MeV per nucleon; B gives 140/20=7 MeV per nucleon. A has the larger value.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "B",
-            "rationale": "Uses total binding energy."
+            "rationale": "B has greater total binding energy but a smaller value per nucleon."
           },
           {
             "id": "choice-2",
             "text": "Equal",
-            "rationale": "Ratios differ."
+            "rationale": "Eight and seven MeV per nucleon are not equal."
           },
           {
             "id": "choice-3",
             "text": "Cannot calculate",
-            "rationale": "Both mass numbers are given."
+            "rationale": "Both binding energies and mass numbers are supplied."
           },
           {
             "id": "choice-4",
             "text": "A",
-            "rationale": "Correct."
+            "rationale": "A gives eight MeV per nucleon, exceeding B's seven."
           }
         ],
         "correctId": "choice-4"
@@ -543,7 +543,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A nucleus has mass defect 0.040 u. Using 1 u c²=931.5 MeV, find its binding energy in MeV.",
-      "solution": "0.040×931.5=37.26 MeV.",
+      "solution": "Binding energy equals the mass defect multiplied by c². Using the stated conversion, B=0.040×931.5=37.26 MeV. The mass defect is converted once; do not multiply by c² again.",
       "answer": {
         "type": "numeric",
         "value": "37.26"
@@ -564,29 +564,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Using R=R₀A^(1/3), compare radii of nuclei with mass numbers 64 and 8. What is the ratio of the first to the second?",
-      "solution": "(64/8)^(1/3)=2.",
+      "solution": "The model R=R₀A^(1/3) implies radius ratio (64/8)^(1/3)=8^(1/3)=2. The common constant R₀ cancels, so the radius grows with the cube root rather than directly with mass number.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2",
-            "rationale": "Correct."
+            "rationale": "The cube root of the mass-number ratio eight is two."
           },
           {
             "id": "choice-2",
             "text": "8",
-            "rationale": "Radius does not scale linearly with mass number."
+            "rationale": "Eight is the mass-number ratio rather than the radius ratio."
           },
           {
             "id": "choice-3",
             "text": "4",
-            "rationale": "Not a square-root dependence."
+            "rationale": "Four does not equal the cube root of the mass-number ratio."
           },
           {
             "id": "choice-4",
             "text": "1/2",
-            "rationale": "Ratio reversed."
+            "rationale": "This reverses the requested first-to-second radius ratio."
           }
         ],
         "correctId": "choice-1"
@@ -607,29 +607,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which is a secondary amine?",
-      "solution": "CH₃NHCH₂CH₃ has two carbon groups directly bonded to nitrogen.",
+      "solution": "A secondary amine has two organic groups and one hydrogen bonded to nitrogen. CH₃NHCH₂CH₃ has methyl and ethyl groups attached to nitrogen, so it is secondary.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "CH₃NH₂",
-            "rationale": "Primary."
+            "rationale": "Methylamine has one organic group and is primary."
           },
           {
             "id": "choice-2",
             "text": "CH₃NHCH₂CH₃",
-            "rationale": "Correct."
+            "rationale": "The nitrogen bears two organic groups and one hydrogen."
           },
           {
             "id": "choice-3",
             "text": "(CH₃)₃N",
-            "rationale": "Tertiary."
+            "rationale": "Trimethylamine has three organic groups and is tertiary."
           },
           {
             "id": "choice-4",
             "text": "NH₃",
-            "rationale": "No carbon groups."
+            "rationale": "Ammonia has no organic groups attached to nitrogen."
           }
         ],
         "correctId": "choice-2"
@@ -650,7 +650,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "How many N–H bonds are present in neutral trimethylamine (CH₃)₃N?",
-      "solution": "All three ammonia hydrogens are replaced by methyl groups, leaving zero N–H bonds.",
+      "solution": "Trimethylamine has three methyl groups bonded to its neutral nitrogen. These replace all three hydrogens of ammonia, leaving a nitrogen lone pair but no N–H bonds.",
       "answer": {
         "type": "numeric",
         "value": "0"
@@ -671,29 +671,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Why is aniline generally less basic than methylamine under comparable aqueous conditions?",
-      "solution": "Aniline's nitrogen lone pair participates in resonance with the aromatic ring, reducing its availability for protonation.",
+      "solution": "In aniline the nitrogen lone pair participates in resonance with the benzene ring, reducing its availability to bind a proton compared with methylamine. This helps explain the observed relative basicities under comparable aqueous conditions.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Aniline has no nitrogen",
-            "rationale": "It contains nitrogen."
+            "rationale": "Aniline contains an amino nitrogen bonded to benzene."
           },
           {
             "id": "choice-2",
             "text": "Aniline cannot form a conjugate acid",
-            "rationale": "It can accept a proton."
+            "rationale": "Aniline can accept a proton and form an anilinium ion."
           },
           {
             "id": "choice-3",
             "text": "Its nitrogen lone pair is delocalised into the ring",
-            "rationale": "Correct."
+            "rationale": "Delocalisation makes the nitrogen lone pair less available for protonation."
           },
           {
             "id": "choice-4",
             "text": "Methylamine has three nitrogen atoms",
-            "rationale": "It has one."
+            "rationale": "Methylamine contains only one nitrogen atom."
           }
         ],
         "correctId": "choice-3"
@@ -714,29 +714,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which linkage identifies an azo compound formed through representative aromatic diazonium coupling?",
-      "solution": "An azo linkage contains two nitrogen atoms connected by a double bond.",
+      "solution": "Azo coupling of an arenediazonium ion with an activated aromatic partner retains the two nitrogen atoms as a double-bonded bridge between organic groups, represented by Ar–N=N–Ar′.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "–O–",
-            "rationale": "Ether linkage."
+            "rationale": "An oxygen bridge describes an ether rather than an azo group."
           },
           {
             "id": "choice-2",
             "text": "–NH–",
-            "rationale": "Single nitrogen linkage."
+            "rationale": "An NH bridge contains one nitrogen, not the azo nitrogen pair."
           },
           {
             "id": "choice-3",
             "text": "–CO–",
-            "rationale": "Carbonyl group."
+            "rationale": "A carbonyl bridge contains carbon and oxygen rather than two nitrogen atoms."
           },
           {
             "id": "choice-4",
             "text": "–N=N–",
-            "rationale": "Correct."
+            "rationale": "The characteristic azo linkage is a nitrogen–nitrogen double bond."
           }
         ],
         "correctId": "choice-4"
@@ -757,7 +757,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "How many nitrogen atoms in the azo linkage of one molecule represented by Ar–N=N–Ar′?",
-      "solution": "The azo linkage has two nitrogen atoms.",
+      "solution": "The structural formula Ar–N=N–Ar′ explicitly contains two nitrogen atoms in the azo linkage. The double bond joins these two atoms; it does not add further nitrogen atoms.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -778,29 +778,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which distinction correctly compares representative diazonium substitution with azo coupling?",
-      "solution": "Representative substitution replaces the diazonium group with loss of N₂, whereas azo coupling retains the nitrogen pair in the azo product.",
+      "solution": "In representative substitution reactions the diazonium group is replaced and nitrogen gas may leave. In azo coupling the nitrogen pair is retained as the N=N bridge linking organic groups. These are distinct reaction outcomes.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Substitution may release N₂; coupling retains the nitrogen pair",
-            "rationale": "Correct."
+            "rationale": "Representative substitution may release nitrogen gas while coupling preserves the pair."
           },
           {
             "id": "choice-2",
             "text": "Both necessarily release all nitrogen atoms",
-            "rationale": "Coupling retains them."
+            "rationale": "Azo coupling retains the two nitrogen atoms in the product."
           },
           {
             "id": "choice-3",
             "text": "Both necessarily retain a terminal diazonium group",
-            "rationale": "The product connectivity changes."
+            "rationale": "Azo coupling forms an azo bridge rather than retaining a terminal diazonium group."
           },
           {
             "id": "choice-4",
             "text": "Azo coupling produces an ether linkage",
-            "rationale": "The characteristic linkage is –N=N–."
+            "rationale": "An ether linkage contains oxygen, not the characteristic azo nitrogen pair."
           }
         ],
         "correctId": "choice-1"
