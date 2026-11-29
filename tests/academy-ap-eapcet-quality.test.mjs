@@ -6,7 +6,7 @@ import {apPublicationPlan} from '../packages/academy/site/ap-eapcet-search.mjs';
 const reg=buildApQualityRegister();
 const q=id=>inventory.config.questions.find(q=>q.id===id);
 test('quality queue accounts for all 495 baseline items and fifty new clause drafts, without approving any',()=>{
- assert.deepEqual(reg.summary,{baseline:495,newDrafts:50,total:545,structuralPass:545,assistantRederived:380,newAuthorChecked:50,existingAwaitingAnswerReview:115,withAllOptionRationales:430,exactHistoricalAnchors:417,remediated:14,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
+ assert.deepEqual(reg.summary,{baseline:495,newDrafts:50,total:545,structuralPass:545,assistantRederived:495,newAuthorChecked:50,existingAwaitingAnswerReview:0,withAllOptionRationales:545,exactHistoricalAnchors:532,remediated:16,untaggedExisting:13,proposedStarterMappings:11,facultyApproved:0,publicationEligible:0});
  assert.equal(reg.byChapter.length,123);
  assert.equal(reg.byChapter.flatMap(u=>u.clusters).length,329);
  assert.ok(reg.rows.every(r=>r.faculty==='pending'&&!r.eligible));
@@ -65,8 +65,8 @@ test('batch 02 spans all five subjects, preserves current question scope, and va
 test('chapter-level progress and pending-only packets reconcile to the entire QA register',()=>{
  const p=apQualityProgress(reg);
  assert.equal(p.chapters.length,123);
- assert.equal(p.subjects.reduce((n,r)=>n+r.assistantRederived,0),380);
- assert.equal(p.subjects.reduce((n,r)=>n+r.existingAwaitingAnswerReview,0),115);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.assistantRederived,0),495);
+ assert.equal(p.subjects.reduce((n,r)=>n+r.existingAwaitingAnswerReview,0),0);
  assert.equal(p.chapters.reduce((n,r)=>n+r.total,0),545);
  assert.ok(p.chapters.every(r=>!r.releaseEligible&&!r.exhaustiveClauseReview));
  const id='ap26-mathematics-functions';
@@ -101,10 +101,10 @@ test('40 targeted historical clauses preserve question linkage and explicit gaps
 test('batch 03 adds 68 distinct reviewed existing questions across five subjects',()=>{
  const reviewed=assistantReviewSamples.slice(85,153);
  assert.equal(reviewed.length,68);
- assert.equal(new Set(assistantReviewSamples.map(r=>r.id)).size,380);
+ assert.equal(new Set(assistantReviewSamples.map(r=>r.id)).size,495);
  assert.deepEqual(Object.fromEntries(['mathematics','physics','chemistry','botany','zoology'].map(s=>[s,reviewed.filter(r=>r.expectedSubject===s).length])),{mathematics:20,physics:12,chemistry:12,botany:12,zoology:12});
  assert.ok(reviewed.every(r=>r.historicalClause&&r.optionRationales.length===4));
- assert.equal(reg.rows.filter(r=>r.revision==='remediated-existing').length,14);
+ assert.equal(reg.rows.filter(r=>r.revision==='remediated-existing').length,16);
 });
 test('all 20 third-batch candidates have one exact target and selected independently recomputed answers',()=>{
  const a=qualityGapCandidates.slice(20,40);
@@ -141,8 +141,8 @@ test('batch 04 completes the original 240 subject-bank reviews, not the full 495
  assert.equal(c.subjectBank.assistantRederived,240);
  assert.equal(c.subjectBank.existingAwaitingAnswerReview,0);
  assert.equal(c.otherExisting.existing,255);
- assert.equal(c.otherExisting.assistantRederived,140);
- assert.equal(c.otherExisting.existingAwaitingAnswerReview,115);
+ assert.equal(c.otherExisting.assistantRederived,255);
+ assert.equal(c.otherExisting.existingAwaitingAnswerReview,0);
  assert.equal(c.additionalDrafts.newAuthorChecked,50);
  assert.equal(c.deployAuthorized,false);
 });
@@ -161,16 +161,16 @@ test('ten new historical clause drafts have exact linkage and no release authori
  assert.equal(apPublicationPlan().approvedCount,0);
 });
 
-test('batch 05 completes gap and revision cohorts, leaving only 115 mock items',()=>{
- const a=assistantReviewSamples.slice(256);
+test('batch 05 completed gap and revision cohorts before final mock review',()=>{
+ const a=assistantReviewSamples.slice(256,380);
  assert.equal(a.length,124);
  assert.equal(a.filter(r=>r.id.startsWith('ap26-gap-q-')).length,20);
  assert.equal(a.filter(r=>r.id.startsWith('ap26-revision-q-')).length,104);
  assert.equal(reg.rows.filter(r=>r.id.startsWith('ap26-revision-q-')&&r.assistantAnswerCheck==='rederived').length,106);
  assert.equal(reg.rows.filter(r=>r.id.startsWith('ap26-gap-q-')&&r.assistantAnswerCheck==='rederived').length,20);
- const pending=reg.rows.filter(r=>r.assistantAnswerCheck==='pending');
- assert.equal(pending.length,115);
- assert.ok(pending.every(r=>r.id.startsWith('ap26-mock-')));
+ const previouslyPending=reg.rows.filter(r=>r.id.startsWith('ap26-mock-')&&!assistantReviewSamples.slice(0,380).some(s=>s.id===r.id));
+ assert.equal(previouslyPending.length,115);
+ assert.ok(previouslyPending.every(r=>r.assistantAnswerCheck==='rederived'));
 });
 test('starter mapping overlay covers all 13 without altering the original registry or inventory',()=>{
  const m=apQualityMappingReview(reg);
@@ -189,4 +189,34 @@ test('remediated revision items are bound to snapshots and retain answer indices
  assert.equal((120-45)*80/1000,6);
  assert.equal(reg.findings.filter(f=>f.kind==='near-repeat').length,2);
  assert.ok(reg.findings.every(f=>f.questionFingerprints.length===f.questionIds.length));
+});
+
+test('batch 06 closes all existing answer review cohorts and leaves publication fail-closed',()=>{
+ const batch=assistantReviewSamples.slice(380);
+ assert.equal(batch.length,115);
+ assert.deepEqual(Object.fromEntries(['mathematics','botany','zoology'].map(subject=>[subject,batch.filter(r=>r.expectedSubject===subject).length])),{mathematics:59,botany:32,zoology:24});
+ assert.ok(batch.every(r=>r.id.startsWith('ap26-mock-')&&r.historicalClause&&r.optionRationales.length===4));
+ assert.equal(new Set(assistantReviewSamples.map(r=>r.id)).size,495);
+ assert.ok(reg.rows.every(r=>r.assistantAnswerCheck!=='pending'&&r.optionRationale.length===4&&r.faculty==='pending'&&!r.eligible));
+ assert.ok(apQualityProgress(reg).chapters.every(r=>r.existingAwaitingAnswerReview===0&&!r.releaseEligible));
+ assert.ok(reg.byChapter.every(u=>apQualityChapterBatch(reg,{unitId:u.unitId,pendingOnly:true}).items.length===0));
+ assert.equal(apPublicationPlan().approvedCount,0);
+});
+test('final mock remediation keys and selected calculations are correct',()=>{
+ const a=q('ap26-mock-math-003'),b=q('ap26-mock-zoo-007');
+ assert.equal(a.options[a.answer],'(k+1)(k+2)/2');
+ for(const k of [0,1,4,10])assert.equal(k*(k+1)/2+k+1,(k+1)*(k+2)/2);
+ assert.equal(a.conceptId,'ap26-mathematics-induction-topic-1');
+ assert.equal(b.options[b.answer],'The extended cilium sweeps against the surrounding fluid');
+ assert.equal(q('ap26-mock-math-004').options[q('ap26-mock-math-004').answer],String(2*2+1*3+3*1));
+ assert.equal(q('ap26-mock-math-010').options[q('ap26-mock-math-010').answer],'37/4');
+ assert.equal((7/2)**2-2*(3/2),37/4);
+ assert.equal(q('ap26-mock-math-054').options[q('ap26-mock-math-054').answer],String(Math.sqrt(13**2-5**2)));
+ assert.equal(q('ap26-mock-bot-007').options[q('ap26-mock-bot-007').answer],String(24/2*3));
+ assert.equal(q('ap26-mock-zoo-016').options[q('ap26-mock-zoo-016').answer],'Increase of 0.6 L/min');
+ assert.equal((90*60-60*80)/1000,.6);
+ for(const item of [a,b])assert.equal(reg.rows.find(r=>r.id===item.id).revision,'remediated-existing');
+ const existing=structuredClone(inventory.config.questions);
+ existing.find(q=>q.id===a.id).options[0]='changed';
+ assert.throws(()=>buildApQualityRegister({existing}),/Stale assistant review/);
 });
