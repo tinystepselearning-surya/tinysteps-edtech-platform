@@ -1,0 +1,1734 @@
+{
+  "schemaVersion": 1,
+  "scope": "72 original questions; no answer material",
+  "items": [
+    {
+      "id": "ja-complex-p-dynamics-01",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A 2 kg block is placed on a 6 kg plank resting on a frictionless horizontal floor. A horizontal force of 32 N acts on the plank. The coefficients between block and plank are μs=0.3, μk=0.2, and g=10 m/s². A second horizontal force F acts on the block in the same direction. What is the minimum F for which both can accelerate together from rest without slipping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "16 N"
+        },
+        {
+          "id": "b",
+          "text": "8/3 N"
+        },
+        {
+          "id": "c",
+          "text": "20 N"
+        },
+        {
+          "id": "d",
+          "text": "8 N"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-energy-02",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A particle of mass 1 kg slides from rest down a smooth incline with vertical drop 5 m, enters a rough horizontal strip of length 4 m and μk=1/4, then climbs a smooth circular track. Take g=10. What maximum height above the strip can it reach if the track maintains contact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 m"
+        },
+        {
+          "id": "b",
+          "text": "2 m"
+        },
+        {
+          "id": "c",
+          "text": "4 m"
+        },
+        {
+          "id": "d",
+          "text": "5 m"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-collisions-03",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "Two equal masses move on a smooth line with velocities +6 and −2 m/s. After a collision with restitution 1/2, the second mass travels onto a rough horizontal surface with μk=0.2. With g=10, how far does the second mass travel before stopping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "16 m"
+        },
+        {
+          "id": "b",
+          "text": "8 m"
+        },
+        {
+          "id": "c",
+          "text": "1 m"
+        },
+        {
+          "id": "d",
+          "text": "4 m"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-rotation-04",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A uniform solid cylinder of mass M and radius R rolls without slipping at speed v on a horizontal floor. A tangential impulse at its top is directed forward. Immediately after the impulse, the floor delivers no horizontal impulse. What tangential impulse J would leave it rolling without slipping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No nonzero J satisfies the condition"
+        },
+        {
+          "id": "b",
+          "text": "Mv"
+        },
+        {
+          "id": "c",
+          "text": "Mv/2"
+        },
+        {
+          "id": "d",
+          "text": "2Mv"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-oscillations-05",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A block of mass m oscillates on a frictionless horizontal spring k with amplitude A. When it passes equilibrium a second stationary mass m falls vertically onto it and sticks. Ignore horizontal external impulse during sticking. What is the subsequent amplitude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A/2"
+        },
+        {
+          "id": "b",
+          "text": "A/√2"
+        },
+        {
+          "id": "c",
+          "text": "√2 A"
+        },
+        {
+          "id": "d",
+          "text": "A"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-gravitation-06",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A satellite in an initially circular orbit of radius r receives an instantaneous tangential retrograde impulse so its new speed is half the circular speed. Find the new periapsis radius divided by r (assume no planetary surface intervenes).",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "1/7"
+        },
+        {
+          "id": "d",
+          "text": "1/4"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-fluids-07",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A large water tank is open to air. A horizontal jet exits an opening 1 m below the free surface and 3 m above ground. A second opening can be located below the same surface, still above ground. Where must it be placed to give the same ideal horizontal range, but with larger exit speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.5 m below the free surface"
+        },
+        {
+          "id": "b",
+          "text": "3 m below the free surface"
+        },
+        {
+          "id": "c",
+          "text": "0.5 m below the free surface"
+        },
+        {
+          "id": "d",
+          "text": "2 m below the free surface"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-thermal-08",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "One mole of a monatomic ideal gas is expanded reversibly from (P,V) to (P/2,2V) along a straight line in a PV plot. Which value equals heat absorbed along this process?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PV/2"
+        },
+        {
+          "id": "b",
+          "text": "5PV/4"
+        },
+        {
+          "id": "c",
+          "text": "3PV/4"
+        },
+        {
+          "id": "d",
+          "text": "PV"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-electrostatic-09",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "Charges +q at (−a,0) and +q at (a,0) are fixed. A particle of charge −Q and mass m starts from rest at (0,a) and is constrained to move on the y-axis. What is its speed at the origin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "√[4kqQ/(ma)]"
+        },
+        {
+          "id": "c",
+          "text": "√[2kqQ/(ma)]"
+        },
+        {
+          "id": "d",
+          "text": "√[4kqQ(1−1/√2)/(ma)]"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-capacitors-10",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A capacitor C is charged to V and isolated. An uncharged capacitor 2C is connected in parallel, then disconnected after charge sharing. The original capacitor is completely filled with dielectric κ=2 while isolated. Find final energy of the original capacitor divided by its initial energy.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/18"
+        },
+        {
+          "id": "b",
+          "text": "1/6"
+        },
+        {
+          "id": "c",
+          "text": "1/9"
+        },
+        {
+          "id": "d",
+          "text": "1/3"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-current-11",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "An ideal 12 V source supplies a series resistor of 2 Ω and a parallel pair of 3 Ω and 6 Ω. If the 6 Ω branch fails open, which is the ratio of power in the surviving 3 Ω resistor after failure to before?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25/36"
+        },
+        {
+          "id": "b",
+          "text": "36/25"
+        },
+        {
+          "id": "c",
+          "text": "4/9"
+        },
+        {
+          "id": "d",
+          "text": "9/4"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-induction-12",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A coil with L=2 H and R=4 Ω is connected to a 12 V DC source for time (ln2)/2 seconds. The source is removed and coil immediately closed through an external 4 Ω resistor in series with its own resistance. What total energy is eventually dissipated in the external resistor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.5 J"
+        },
+        {
+          "id": "b",
+          "text": "0.5625 J"
+        },
+        {
+          "id": "c",
+          "text": "1.125 J"
+        },
+        {
+          "id": "d",
+          "text": "2.25 J"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-measurement-13",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A wire is stretched uniformly to twice its original length with volume and resistivity conserved. Its resistance is initially 5 Ω. It is then cut into two equal lengths and these connected in parallel. Find equivalent resistance in Ω.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-kinematics-14",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "From the same point, projectile A is launched at velocity (12,18) m/s. Projectile B is launched 1 s later from the same point with velocity (u,14.5) m/s. At t=3 s after A's launch they meet. Take g=10. Find u in m/s.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-rotation-15",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A uniform disk of mass 2 kg and radius 0.5 m rotates freely about its central axis at 8 rad/s. A stationary point mass 1 kg is gently dropped onto the rim and sticks; no external axial torque. The disk then experiences constant opposing torque 0.5 N m. Find the angle turned before stopping in radians.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-elasticity-16",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "Two uniform wires of equal initial length L and cross-section A have moduli Y and 2Y. They are joined in series, stretched by total extension δ within elastic limit, then held at fixed ends. Find the fraction of total elastic energy stored in the stiffer wire. Round to six decimals.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-waves-17",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A string of length 1 m fixed at both ends has tension T and mass per unit length μ. Its third harmonic is 180 Hz. Tension is increased by a factor 9/4 and length is reduced to 0.75 m while μ remains unchanged. Find the new fundamental in Hz.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-thermal-18",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "An insulated vessel has 0.3 kg water at 40°C and 0.1 kg ice at −20°C. Use c_water=4200, c_ice=2100 J/(kg K), L=336000 J/kg. After equilibrium, the mixture is heated by a 100 W heater for 84 s with no loss. Find final temperature in °C.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-magnetism-19",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A nonrelativistic ion is accelerated from rest through potential V, then enters a uniform magnetic field perpendicular to velocity and follows radius r. A second ion has twice its mass, three times its charge magnitude, and is accelerated through twice V. Find 3 times the ratio of second orbital radius squared to first.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-ray-optics-20",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A converging thin lens of focal length 10 cm is 25 cm in front of a plane mirror perpendicular to its axis. A small axial object sits 20 cm on the incident side of the lens. After reflection and a second pass through the lens, find the final real image distance in cm to the left of the lens.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-wave-optics-21",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A two-slit interference pattern uses two wavelengths, 600 nm and 450 nm, in the same apparatus with slit separation 0.60 mm and screen distance 1.2 m. Find distance in mm from central maximum to the first positive location where both wavelengths have nominal maxima, using the paraxial approximation.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-quantum-22",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A metal with work function 2 eV is illuminated by photons of energy 8 eV. The emitted maximum-energy electrons pass through a retarding potential of 2 V, then enter a perpendicular magnetic field. Their radius is r. If photon energy doubles while all other conditions remain unchanged, find the square of the new radius divided by r².",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-electrostatic-23",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A conducting spherical shell with inner radius a and outer radius 2a is initially neutral. A point charge +q is held at the centre. The shell is grounded and subsequently disconnected from ground before the central charge is removed without touching the shell. Find final net shell charge divided by q.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-p-nuclear-24",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A parent radioactive species has half-life 2 h and decays only to a stable daughter. Initially there are 800 parent nuclei and 200 daughter nuclei. Treat populations as expected values. Find the ratio of daughter to parent after 6 h.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-sets-functions-01",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "On S={1,2,3,4,5,6}, let f(x)=7−x and g(x)=x if x is odd, 7−x if x is even. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The range of g has three elements"
+        },
+        {
+          "id": "b",
+          "text": "f∘f is the identity"
+        },
+        {
+          "id": "c",
+          "text": "g is injective"
+        },
+        {
+          "id": "d",
+          "text": "g∘g=g"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-complex-02",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "For complex z satisfying |z−2|≤2 and |z+2|≤4, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The point z=2 is feasible"
+        },
+        {
+          "id": "b",
+          "text": "The maximum of |Im z| is 4"
+        },
+        {
+          "id": "c",
+          "text": "The maximum of Re z is 2"
+        },
+        {
+          "id": "d",
+          "text": "The minimum of Re z is 0"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-quadratics-03",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "For real t, both distinct roots of x²−tx+2=0 lie in (1,3). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t=3 is admissible"
+        },
+        {
+          "id": "b",
+          "text": "The product of the roots is independent of t"
+        },
+        {
+          "id": "c",
+          "text": "t must be less than 3"
+        },
+        {
+          "id": "d",
+          "text": "t must exceed 2√2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-progressions-04",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A positive geometric sequence has first term a, ratio 0<r<1, sum S and sum of squares Q. Suppose Q/S²=1/5. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "r=2/3"
+        },
+        {
+          "id": "b",
+          "text": "Q=S²/3"
+        },
+        {
+          "id": "c",
+          "text": "a=S/3"
+        },
+        {
+          "id": "d",
+          "text": "The sum of cubes is S³/9"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-counting-05",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Six distinct letters A,B,C,D,E,F are arranged in a row. A precedes B; C and D must be adjacent. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly 12 valid arrangements have C first"
+        },
+        {
+          "id": "b",
+          "text": "There are 120 valid arrangements"
+        },
+        {
+          "id": "c",
+          "text": "Exactly 120 valid arrangements have C preceding D"
+        },
+        {
+          "id": "d",
+          "text": "Exactly 60 valid arrangements have C preceding D"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-binomial-06",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Let P(x)=(1+x)^6(1−x)^4. Which statements about coefficients c_k of x^k hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "c₁₀=1"
+        },
+        {
+          "id": "b",
+          "text": "c₃=+8"
+        },
+        {
+          "id": "c",
+          "text": "c₁=2"
+        },
+        {
+          "id": "d",
+          "text": "c₂=−3"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-matrices-07",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Let A be a real 2×2 skew-symmetric matrix with A₁₂=3 and let B=I+A. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For every real vector v, |Bv|=√10|v|"
+        },
+        {
+          "id": "b",
+          "text": "BᵀB=10I"
+        },
+        {
+          "id": "c",
+          "text": "B⁻¹=Bᵀ"
+        },
+        {
+          "id": "d",
+          "text": "det B=10"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-probability-08",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A box is selected uniformly from A (3 red,1 blue) and B (1 red,3 blue). Two balls are drawn without replacement. Given exactly one red, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The chance that the next draw is red is 1/2"
+        },
+        {
+          "id": "b",
+          "text": "The first two colours are independent conditional on a fixed box"
+        },
+        {
+          "id": "c",
+          "text": "Posterior probabilities of A and B remain equal"
+        },
+        {
+          "id": "d",
+          "text": "The chance the next draw is red is 3/4"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-trigonometry-09",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "For x∈[0,2π), consider sin 2x=cos x. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All solutions have sin x=1/2"
+        },
+        {
+          "id": "b",
+          "text": "There are exactly four solutions"
+        },
+        {
+          "id": "c",
+          "text": "x=π/6 and 5π/6 are solutions"
+        },
+        {
+          "id": "d",
+          "text": "x=π/2 and 3π/2 are solutions"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-conics-10",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "For ellipse x²/16+y²/7=1, let P be a first-quadrant point with distance 5/2 from the right focus. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P has x-coordinate 2"
+        },
+        {
+          "id": "b",
+          "text": "The slope of its tangent is −7x/(16y)"
+        },
+        {
+          "id": "c",
+          "text": "P has y-coordinate √21/2"
+        },
+        {
+          "id": "d",
+          "text": "Its distance from the left focus is 5/2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-differential-11",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A continuous quartic y=x⁴−4x² is restricted to the closed interval from −3 to 3. Evaluate its absolute extrema and stationary-point classification. Which assertions are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The global maximum is 45"
+        },
+        {
+          "id": "b",
+          "text": "The global minimum is −4"
+        },
+        {
+          "id": "c",
+          "text": "The origin is a local minimum"
+        },
+        {
+          "id": "d",
+          "text": "There are three interior stationary points"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-integral-12",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "The curve y=x²−x crosses the horizontal axis twice within the interval from −1 to 2. Compare its signed accumulation with the total unsigned area on that interval. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The portion below the axis has area 1/6"
+        },
+        {
+          "id": "b",
+          "text": "The geometric area equals the signed integral"
+        },
+        {
+          "id": "c",
+          "text": "The signed integral is 3/2"
+        },
+        {
+          "id": "d",
+          "text": "The geometric area between the graph and axis is 11/6"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-sets-functions-13",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "On the integers 1 through 12, define x~y iff x−y is divisible by 4. How many ordered pairs (x,y) satisfy x~y and x≠y?",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-complex-14",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "The complex roots of z³=8 form an equilateral triangle. Find the squared distance between its circumcentre and the midpoint of any side.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-quadratics-15",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Let positive roots α,β of x²−sx+1=0 satisfy α²+β²=7. Find (α−β)^4.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-logarithms-16",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Find the sum of all real x>1 satisfying log₂(x−1)+log₂(x+2)=log₂(2x+4).",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-counting-17",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Five distinct people sit in a row. A and B must not be adjacent, while C must sit to the left of D. How many arrangements satisfy both?",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-matrices-18",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A symmetric 3×3 matrix has diagonal entries 4 and off-diagonal entries −1. Find the determinant of its inverse multiplied by 100.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-probability-19",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A fair coin is tossed four times. Given the number of heads is even, find twice the conditional expectation of the number of heads.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-lines-20",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Triangle vertices are A=(0,0), B=(8,0), C=(3,6). Let H be its orthocentre and G its centroid. Find 36 times |HG|².",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-circles-21",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Two circles x²+y²=25 and (x−6)²+y²=25 intersect at P,Q. Find the area of triangle formed by their common chord and the origin.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-spatial-22",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Lines L₁=(1,0,0)+s(1,1,0) and L₂=(0,0,2)+t(1,−1,0) are given. Find squared shortest distance.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-integral-23",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "The line y=x+2 intersects the parabola y=x² at two points. A vertical line x=0 splits their bounded region into two parts. Find six times the area of the smaller part.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-m-ode-24",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A differentiable positive function y obeys dy/dx=−2xy for real x, with y(0)=8. Find the ratio y(1)²/y(√2).",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-stoichiometry-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A 10 g solid contains only CaCO₃ (100 g/mol) and MgCO₃ (84 g/mol). Complete theoretical conversion to oxides releases 0.11 mol CO₂. Subsequently 80% of the calcium oxide and 60% of the magnesium oxide are separately converted back to their carbonates. Find combined recovered carbonate mass in grams.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-gas-liquid-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "Two chambers at the same temperature contain ideal gases X and Y, of molar masses 4 and 16 respectively, and equal volume. X initially has twice the pressure of Y. Both effuse through identical tiny orifices into vacuum. What is the ratio of their initial molecular effusion rates?",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-atomic-03",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A hydrogen-like ion has nuclear charge Z=2. Two photons are emitted in a cascade n=4→3→2. Using E_n=−13.6 Z²/n² eV, find the ratio of the second photon energy to the total cascade energy, multiplied by 27.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-thermo-04",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A hypothetical reaction has ΔH°=−40 kJ/mol and ΔS°=−100 J/(mol K), treated as temperature-independent. At 500 K the reaction quotient Q is chosen so that RT ln Q=−15 kJ/mol. Find actual ΔG in kJ/mol.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-equilibrium-05",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A monoprotic acid HA with Ka=10⁻⁵ and its sodium salt are mixed to form an ideal buffer containing 0.030 mol HA and 0.020 mol A⁻ in 1 L. Add 0.010 mol strong base without changing volume. Neglect water autoionization and buffer depletion at saturation. Salt MA has Ksp=6×10⁻⁹. Find 10⁸ times free [M⁺] at precipitation onset.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-electrochem-06",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "At 298 K a two-electron cell has E°=0.118 V. Use E=E°−(0.059/n)log₁₀Q. During discharge, Q grows from 1 to 100. Find decrease in the maximum reversible electrical work per mole of reaction in J, using F=96500 C/mol.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-kinetics-07",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "Two irreversible first-order paths A→B and A→C have rate constants k and 2k. Initially 0.90 mol A is present. At time t=ln(3)/(3k), the B-forming path is selectively stopped while the C-forming path continues at rate 2k until all A is consumed. Find final moles of C.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-solids-08",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A monatomic BCC metal expands isotropically so edge length increases by 10%. Simultaneously 12% of lattice sites become vacant; mass per occupied atom stays constant. Find defective density divided by original density, rounded to six decimals.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-solutions-09",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "In an ideal dilute solution a solute forms trimers. At fixed analytical molality its freezing depression is 60% of the hypothetical undissociated monomer result. Find percentage of monomer units present in trimers.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-coordination-10",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "In the ideal spin-only model, an octahedral complex of a d⁴ ion has magnetic moment squared 24 BM², while a second d⁴ complex has moment squared 8 BM². If orbital energies are −0.4Δ and +0.6Δ and each electron pair costs P, find (E_high−E_low)/Δ when P=0.75Δ.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-organic-basics-11",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "An acyclic saturated neutral compound has formula C₅H₁₂O and is a primary alcohol. Count constitutional isomers only.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-carbonyls-12",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "An idealized mixture of propanal and butan-2-one has mass 13.0 g. Complete selective reduction of both carbonyl groups consumes 0.20 mol H₂ (one per carbonyl). Assume no other reactions. Find mmol of propanal, using molar masses 58 and 72 g/mol.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-bonding-13",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In the elementary Lewis and VSEPR model, compare isolated NO₂⁺, NO₂⁻ and CO₂. Which statements follow from their electron-domain structures?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NO₂⁺ and CO₂ are both linear"
+        },
+        {
+          "id": "b",
+          "text": "NO₂⁻ is bent due to a lone pair on nitrogen"
+        },
+        {
+          "id": "c",
+          "text": "NO₂⁻ has a trigonal planar molecular shape"
+        },
+        {
+          "id": "d",
+          "text": "NO₂⁺ and CO₂ are isoelectronic"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-thermo-14",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "An ideal monatomic gas follows two paths between the same equilibrium states at T₁ and T₂>T₁. One is constant-volume heating followed by isothermal expansion at T₂; the other is isothermal expansion at T₁ followed by constant-volume heating. Both expand from V to 2V reversibly. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first path does more work"
+        },
+        {
+          "id": "b",
+          "text": "The two paths have identical work"
+        },
+        {
+          "id": "c",
+          "text": "Both paths have the same ΔU"
+        },
+        {
+          "id": "d",
+          "text": "The first path absorbs more net heat"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-equilibrium-15",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "An ideal gaseous reaction A(g)⇌2B(g) is at equilibrium at fixed T. Volume doubles instantaneously, then the system relaxes. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Immediately after expansion Q=2K"
+        },
+        {
+          "id": "b",
+          "text": "K doubles at fixed temperature"
+        },
+        {
+          "id": "c",
+          "text": "Forward reaction is initially favoured"
+        },
+        {
+          "id": "d",
+          "text": "Immediately after expansion Q=K/2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-electrochem-16",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Two ideal cells are connected electrically in series and pass the same charge. One cathode deposits Ag from Ag⁺, the other deposits Cu from Cu²⁺. Assume 100% current efficiency. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Silver atom moles deposited are twice copper atom moles"
+        },
+        {
+          "id": "b",
+          "text": "Copper deposited has twice silver's mass for any molar masses"
+        },
+        {
+          "id": "c",
+          "text": "Both cells transfer the same electron moles"
+        },
+        {
+          "id": "d",
+          "text": "Doubling charge halves both deposits"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-kinetics-17",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For parallel irreversible first-order A→B and A→C with rate constants k and 3k, initially only A is present. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The B:C molar ratio is 1:3 for all positive times"
+        },
+        {
+          "id": "b",
+          "text": "A decays with overall rate constant 4k"
+        },
+        {
+          "id": "c",
+          "text": "At long times all A becomes C"
+        },
+        {
+          "id": "d",
+          "text": "A half-life is ln2/k"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-coordination-18",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Consider ideal octahedral [M(en)₂Cl₂]⁺ with two identical symmetric bidentate ethylenediamine ligands and two chlorido ligands. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The metal coordination number is four"
+        },
+        {
+          "id": "b",
+          "text": "The trans form necessarily has the same enantiomeric pair as cis"
+        },
+        {
+          "id": "c",
+          "text": "Cis and trans geometries are possible"
+        },
+        {
+          "id": "d",
+          "text": "The cis form can occur as an enantiomeric pair"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-organic-basics-19",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare idealized reaction intermediates and constitutional structures. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resonance contributors are not distinct constitutional isomers of the molecule"
+        },
+        {
+          "id": "b",
+          "text": "A benzyl cation permits resonance delocalisation into an aromatic ring"
+        },
+        {
+          "id": "c",
+          "text": "All carbocations necessarily have identical stability"
+        },
+        {
+          "id": "d",
+          "text": "Homolytic cleavage yields radical fragments"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-alkyl-halides-20",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In conceptual carbon-skeleton transformations, consider methylmagnesium halide addition followed by protonation to ethanal or propanone, and ordinary SN2 substitution at a stereogenic carbon. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The propanone route gives a four-carbon tertiary alcohol"
+        },
+        {
+          "id": "b",
+          "text": "SN2 necessarily retains the original spatial arrangement"
+        },
+        {
+          "id": "c",
+          "text": "The ethanal route gives a three-carbon secondary alcohol"
+        },
+        {
+          "id": "d",
+          "text": "SN2 involves geometric inversion at the reacting stereocentre"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-unsaturated-21",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "An acyclic monoalkene gives methanal and butan-2-one in a hypothetical reductive ozonolysis. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Complete hydrogenation gives straight-chain pentane"
+        },
+        {
+          "id": "b",
+          "text": "The parent has an E/Z pair"
+        },
+        {
+          "id": "c",
+          "text": "Its structure is CH₂=C(CH₃)CH₂CH₃"
+        },
+        {
+          "id": "d",
+          "text": "The parent contains five carbons"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-carboxylic-22",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare a theoretical sequence starting with propanenitrile, hydrolysing to acid, then converting that acid to amide. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The carboxylic acid contains three carbons"
+        },
+        {
+          "id": "b",
+          "text": "Nitrile hydrolysis necessarily removes one carbon"
+        },
+        {
+          "id": "c",
+          "text": "The amide retains the nitrile carbon as its carbonyl carbon"
+        },
+        {
+          "id": "d",
+          "text": "The final amide is ethanamide"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-amines-23",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare idealized Hofmann degradation of butanamide and reduction of propanenitrile, then possible acylation of the amine products. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Acylation of either product can give the same secondary amide if the same acetyl donor is used"
+        },
+        {
+          "id": "b",
+          "text": "Both initial pathways give propan-1-amine"
+        },
+        {
+          "id": "c",
+          "text": "Hofmann degradation gives butan-1-amine"
+        },
+        {
+          "id": "d",
+          "text": "Both initial transformations retain every starting carbon"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-complex-c-practical-organic-24",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "An idealized unknown is one of ethanal, propanone, propan-2-ol and benzaldehyde. It is iodoform-positive but aldehyde-selective-negative. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Benzaldehyde remains possible"
+        },
+        {
+          "id": "b",
+          "text": "These observations uniquely identify propanone"
+        },
+        {
+          "id": "c",
+          "text": "Propanone remains possible"
+        },
+        {
+          "id": "d",
+          "text": "Propan-2-ol remains possible"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    }
+  ]
+}
