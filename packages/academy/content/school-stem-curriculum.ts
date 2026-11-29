@@ -4,6 +4,7 @@ import {gapLinks} from './school-stem-gap-closure.ts';
 import {additionalDepthLinks,additionalDepthPrerequisites} from './school-stem-assessment-depth.ts';
 import {deeperLinks,deeperPrerequisites} from './school-stem-advanced-depth.ts';
 import {completionLinks,completionPrerequisites} from './school-stem-completion-depth.ts';
+import {qualityLinks,qualityPrerequisites} from './school-stem-quality-depth.ts';
 type BookId='g6-math'|'g6-science'|'g7-math-1'|'g7-math-2'|'g7-science';
 type Book={id:BookId;grade:6|7;title:string;source:string;corroboration:string;edition:string;topics:readonly string[];officialChapterNumbers:readonly number[]};
 export const books:readonly Book[]=[
@@ -37,7 +38,7 @@ export const links:readonly {chapterId:string;lessonId:string;kind:'selected-con
  {chapterId:'g7-math-1-4',lessonId:'stem-expression',kind:'selected-concept'},
  {chapterId:'g7-science-7',lessonId:'stem-heat',kind:'selected-concept'},
  {chapterId:'g7-science-9',lessonId:'stem-breathing',kind:'selected-concept'},
- ...gapLinks,...additionalDepthLinks,...deeperLinks,...completionLinks
+ ...gapLinks,...additionalDepthLinks,...deeperLinks,...completionLinks,...qualityLinks
 ];
 export const prerequisites:readonly {lessonId:string;requires:readonly string[]}[]=[
  {lessonId:'stem-decimals',requires:['stem-fractions']},
@@ -54,7 +55,7 @@ export const prerequisites:readonly {lessonId:string;requires:readonly string[]}
  {lessonId:'stem-gap-balance-equation',requires:['stem-expression']},
  {lessonId:'stem-gap-light-reflection',requires:['stem-angle-turn']},
  {lessonId:'stem-gap-fraction-product',requires:['stem-fractions']},
- ...additionalDepthPrerequisites,...deeperPrerequisites,...completionPrerequisites
+ ...additionalDepthPrerequisites,...deeperPrerequisites,...completionPrerequisites,...qualityPrerequisites
 ];
 export function chapterInventory(grade:6|7){
  return chapters.filter(c=>c.grade===grade).map(c=>({...c,lessonIds:links.filter(l=>l.chapterId===c.id&&l.kind==='selected-concept').map(l=>l.lessonId),extensionIds:links.filter(l=>l.chapterId===c.id&&l.kind==='extension').map(l=>l.lessonId)}));
