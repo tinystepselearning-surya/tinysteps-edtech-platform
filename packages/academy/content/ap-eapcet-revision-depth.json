@@ -1,0 +1,202 @@
+[
+  {
+    "id": "ap26-revision-q-097",
+    "chapterId": "ap26-mathematics-probability",
+    "conceptId": "ap26-mathematics-probability-topic-2",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "A factory has machines A and B producing 60% and 40% of items, with defect rates 2% and 5%. Given a defective item, what is P(B)?",
+    "options": [
+      "2/5",
+      "1/2",
+      "5/8",
+      "3/8"
+    ],
+    "answer": 2,
+    "solution": "The joint defective probabilities are .6×.02=.012 and .4×.05=.020. Bayes gives .020/.032=5/8.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-098",
+    "chapterId": "ap26-mathematics-derivative-applications",
+    "conceptId": "ap26-mathematics-derivative-applications-topic-3",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "A rectangle has perimeter 40 cm. What is its maximum area?",
+    "options": [
+      "80 cm²",
+      "120 cm²",
+      "200 cm²",
+      "100 cm²"
+    ],
+    "answer": 3,
+    "solution": "Let sides x and 20−x. Area=20x−x²=100−(x−10)², maximized at x=10.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-099",
+    "chapterId": "ap26-physics-work-energy",
+    "conceptId": "ap26-physics-work-energy-topic-2",
+    "subject": "physics",
+    "difficulty": "challenge",
+    "stem": "A 2 kg block at rest slides down a frictionless track from height 5 m, then crosses a rough horizontal surface with μk=.25. Use g=10 m/s². Find stopping distance.",
+    "options": [
+      "20 m",
+      "5 m",
+      "10 m",
+      "40 m"
+    ],
+    "answer": 0,
+    "solution": "The descent supplies mgh=100 J. Friction is μmg=5 N. Equate friction work to 100 J, giving 20 m.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-100",
+    "chapterId": "ap26-physics-capacitors",
+    "conceptId": "ap26-physics-capacitors-topic-3",
+    "subject": "physics",
+    "difficulty": "challenge",
+    "stem": "A 6 μF capacitor is in series with a parallel pair of 3 μF and 9 μF. Find total capacitance.",
+    "options": [
+      "8 μF",
+      "4 μF",
+      "18 μF",
+      "2 μF"
+    ],
+    "answer": 1,
+    "solution": "The parallel pair gives 12 μF. Series combination gives 6×12/(6+12)=4 μF.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-101",
+    "chapterId": "ap26-chemistry-solutions",
+    "conceptId": "ap26-chemistry-solutions-topic-3",
+    "subject": "chemistry",
+    "difficulty": "challenge",
+    "stem": "Equal masses of glucose and urea dissolve separately in equal masses of water. Their molar masses are 180 and 60 g/mol. Find ratio ΔTf(urea)/ΔTf(glucose) for ideal dilute solutions.",
+    "options": [
+      "1",
+      "9",
+      "3",
+      "1/3"
+    ],
+    "answer": 2,
+    "solution": "Both are nonelectrolytes. With equal solute masses, urea provides three times as many moles. Molality and freezing depression triple.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-102",
+    "chapterId": "ap26-chemistry-stoichiometry",
+    "conceptId": "ap26-chemistry-stoichiometry-topic-2",
+    "subject": "chemistry",
+    "difficulty": "challenge",
+    "stem": "10 g of an impure CaCO₃ sample of 80% purity decomposes completely. Find CO₂ mass assuming inert impurities and molar masses 100 and 44 g/mol.",
+    "options": [
+      "4.40 g",
+      "8.00 g",
+      "2.20 g",
+      "3.52 g"
+    ],
+    "answer": 3,
+    "solution": "Pure carbonate mass is 8 g, or .08 mol. CaCO₃ gives one mole CO₂ per mole; .08×44=3.52 g.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-103",
+    "chapterId": "ap26-botany-inheritance",
+    "conceptId": "ap26-botany-inheritance-topic-1",
+    "subject": "botany",
+    "difficulty": "challenge",
+    "stem": "In AaBb×aabb, with independent assortment and complete dominance, what fraction expresses both dominant traits?",
+    "options": [
+      "1/4",
+      "1/2",
+      "3/4",
+      "1/16"
+    ],
+    "answer": 0,
+    "solution": "The heterozygote produces AB, Ab, aB and ab equally; only AB gives AaBb with the tester.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-104",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-3",
+    "subject": "botany",
+    "difficulty": "application",
+    "stem": "Why does concentrating CO₂ near Rubisco benefit a C₄ plant under hot conditions?",
+    "options": [
+      "It converts Rubisco to nitrogenase",
+      "It reduces Rubisco oxygenation and photorespiration",
+      "It eliminates the need for ATP",
+      "It stops all stomatal gas exchange"
+    ],
+    "answer": 1,
+    "solution": "Higher local CO₂ favours Rubisco carboxylation relative to oxygenation, limiting photorespiration.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-105",
+    "chapterId": "ap26-zoology-evolution",
+    "conceptId": "ap26-zoology-evolution-topic-2",
+    "subject": "zoology",
+    "difficulty": "challenge",
+    "stem": "Under Hardy–Weinberg assumptions, an autosomal recessive phenotype occurs in 4% of a population. What fraction are heterozygous carriers?",
+    "options": [
+      "4%",
+      "64%",
+      "32%",
+      "16%"
+    ],
+    "answer": 2,
+    "solution": "q²=.04, so q=.2 and p=.8. Carrier frequency=2pq=2×.8×.2=.32.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-106",
+    "chapterId": "ap26-zoology-physiology-2",
+    "conceptId": "ap26-zoology-physiology-2-topic-3",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "If ADH secretion falls while other factors are unchanged, how does collecting-duct water reabsorption generally change?",
+    "options": [
+      "It increases and urine becomes concentrated",
+      "It is unchanged in every case",
+      "Glucose filtration stops",
+      "It decreases and urine becomes more dilute"
+    ],
+    "answer": 3,
+    "solution": "Lower ADH reduces aquaporin insertion, decreasing water permeability and reabsorption.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]
