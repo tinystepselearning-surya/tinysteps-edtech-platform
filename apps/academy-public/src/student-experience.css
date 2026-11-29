@@ -27,10 +27,15 @@
 .academy-public .student-directory .practice-controls,.academy-public [aria-label="Question bank"] .practice-controls,.academy-public .practice-workspace .practice-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;align-items:end;background:#fff;border:1px solid var(--ac-line);border-radius:16px;padding:20px;min-width:0}
 .academy-public .practice-controls label{min-width:0}
 .academy-public .practice-controls input:not([type=checkbox]),.academy-public .practice-controls select{width:100%;min-width:0;min-height:44px}
-.academy-public .directory-results{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}
+.academy-public .directory-results,.academy-public .bank-selection-summary{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}
 .academy-public .directory-card{display:flex;flex-direction:column;gap:5px;border-top:3px solid #075c9c;min-width:0}
 .academy-public .directory-physics{border-top-color:#6043a0}
 .academy-public .directory-chemistry{border-top-color:#00746e}
+.academy-public .bank-card{border-top:3px solid #075c9c;min-width:0}
+.academy-public .bank-physics{border-top-color:#6043a0}
+.academy-public .bank-chemistry{border-top-color:#00746e}
+.academy-public .bank-card h2{font-size:1.15rem;line-height:1.4}
+.academy-public .student-bank>.inst-primary{margin-bottom:16px}
 .academy-public .directory-card h2{font-size:1.25rem;margin:6px 0}
 .academy-public .directory-card p{margin:6px 0;line-height:1.55}
 .academy-public .directory-card .inst-primary{white-space:normal;min-height:44px;max-width:100%}
@@ -50,7 +55,8 @@
 .academy-public .test-setup>button{justify-self:start}
 .academy-public .test-question>p:not(.eyebrow){font-size:1.03rem;line-height:1.65}
 .academy-public .test-question fieldset{border:0;padding:0;margin:16px 0}
-.academy-public .test-numbers button[data-answered=true]::after{content:" ✓";font-weight:700}
+.academy-public .test-numbers button[data-answered=true]{position:relative;padding-bottom:13px}
+.academy-public .test-numbers button[data-answered=true]::after{content:"✓";position:absolute;font-size:.7rem;line-height:1;bottom:2px;left:50%;transform:translateX(-50%);font-weight:700}
 .academy-public .test-palette .inst-primary{width:100%;margin-top:12px}
 .academy-public .test-confirm{border:2px solid #075c9c;padding:20px}
 .academy-public .recall-card{background:#f8fbff;border-top:3px solid #075c9c;padding:clamp(20px,4vw,34px)}
