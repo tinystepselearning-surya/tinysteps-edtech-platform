@@ -1,0 +1,802 @@
+[
+  {
+    "id": "ap26-bank-chem-001",
+    "chapterId": "ap26-chemistry-atomic",
+    "conceptId": "ap26-chemistry-atomic-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "How many orbitals are present in a subshell with l=2?",
+    "options": [
+      "5",
+      "3",
+      "7",
+      "2"
+    ],
+    "answer": 0,
+    "solution": "For a given l, ml ranges from −l to +l, giving 2l+1=5 orbitals.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-002",
+    "chapterId": "ap26-chemistry-periodic",
+    "conceptId": "ap26-chemistry-periodic-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Among Na, Mg, Al and Si, which has the largest atomic radius under the usual period trend?",
+    "options": [
+      "Si",
+      "Na",
+      "Mg",
+      "Al"
+    ],
+    "answer": 1,
+    "solution": "Across period 3, effective nuclear charge increases and radius generally decreases.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-003",
+    "chapterId": "ap26-chemistry-bonding",
+    "conceptId": "ap26-chemistry-bonding-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "What is the molecular geometry of BF₃ in the isolated molecule?",
+    "options": [
+      "Tetrahedral",
+      "Bent",
+      "Trigonal planar",
+      "Trigonal pyramidal"
+    ],
+    "answer": 2,
+    "solution": "Boron has three bonding domains and no lone pair; the ideal arrangement is planar at 120°.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-004",
+    "chapterId": "ap26-chemistry-gases-liquids",
+    "conceptId": "ap26-chemistry-gases-liquids-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "An ideal gas occupies 2 L at 300 K. At constant pressure, what volume does it occupy at 450 K?",
+    "options": [
+      "1.33 L",
+      "4 L",
+      "2 L",
+      "3 L"
+    ],
+    "answer": 3,
+    "solution": "Charles' law gives V₂=V₁T₂/T₁=2×450/300=3 L.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-005",
+    "chapterId": "ap26-chemistry-stoichiometry",
+    "conceptId": "ap26-chemistry-stoichiometry-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "How many moles of CO₂ are present in 22 g? Use molar mass 44 g/mol.",
+    "options": [
+      "0.5 mol",
+      "2 mol",
+      "1 mol",
+      "0.25 mol"
+    ],
+    "answer": 0,
+    "solution": "Amount equals mass divided by molar mass: 22/44=0.5 mol.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-006",
+    "chapterId": "ap26-chemistry-thermodynamics",
+    "conceptId": "ap26-chemistry-thermodynamics-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "At 300 K, ΔH=−20 kJ/mol and ΔS=−50 J/(mol K). Find ΔG.",
+    "options": [
+      "−20 kJ/mol",
+      "−5 kJ/mol",
+      "−35 kJ/mol",
+      "+5 kJ/mol"
+    ],
+    "answer": 1,
+    "solution": "Convert ΔS to −0.05 kJ/(mol K); ΔG=−20−300(−.05)=−5 kJ/mol.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-007",
+    "chapterId": "ap26-chemistry-equilibrium",
+    "conceptId": "ap26-chemistry-equilibrium-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Find the pH of a fully dissociated 10⁻³ M HCl solution at 25°C, neglecting water autoionization.",
+    "options": [
+      "7",
+      "1",
+      "3",
+      "11"
+    ],
+    "answer": 2,
+    "solution": "[H⁺]=10⁻³ M; pH=−log₁₀[H⁺]=3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-008",
+    "chapterId": "ap26-chemistry-hydrogen",
+    "conceptId": "ap26-chemistry-hydrogen-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Temporary hardness of water is mainly caused by dissolved salts of which type?",
+    "options": [
+      "Sodium chlorides",
+      "Potassium nitrates",
+      "Calcium sulfates only",
+      "Calcium and magnesium bicarbonates"
+    ],
+    "answer": 3,
+    "solution": "Heating decomposes bicarbonates, allowing precipitates to form and removing temporary hardness.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-009",
+    "chapterId": "ap26-chemistry-s-block",
+    "conceptId": "ap26-chemistry-s-block-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What is the chemical formula of washing soda crystals?",
+    "options": [
+      "Na₂CO₃·10H₂O",
+      "NaHCO₃",
+      "Na₂SO₄·10H₂O",
+      "CaCO₃"
+    ],
+    "answer": 0,
+    "solution": "Washing soda is sodium carbonate decahydrate.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-010",
+    "chapterId": "ap26-chemistry-boron",
+    "conceptId": "ap26-chemistry-boron-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What kind of bonds occur in the two B–H–B bridges of diborane?",
+    "options": [
+      "Hydrogen bonds between molecules",
+      "Three-centre two-electron bonds",
+      "Two-centre four-electron bonds",
+      "Ionic bonds"
+    ],
+    "answer": 1,
+    "solution": "Each bridging hydrogen shares one electron pair with two boron atoms in a three-centre bond.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-011",
+    "chapterId": "ap26-chemistry-carbon",
+    "conceptId": "ap26-chemistry-carbon-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which carbon allotrope conducts electricity readily along its layers?",
+    "options": [
+      "Fullerene isolated neutral molecules",
+      "Amorphous carbon always equally in all directions",
+      "Graphite",
+      "Diamond"
+    ],
+    "answer": 2,
+    "solution": "Graphite has delocalised π electrons that move along its sp² carbon layers.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-012",
+    "chapterId": "ap26-chemistry-environment",
+    "conceptId": "ap26-chemistry-environment-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which pair of gases principally forms strong acids associated with acid rain?",
+    "options": [
+      "O₂ and N₂",
+      "He and Ne",
+      "H₂ and CH₄",
+      "SO₂ and nitrogen oxides"
+    ],
+    "answer": 3,
+    "solution": "Oxidation and atmospheric reactions of sulfur dioxide and nitrogen oxides yield sulfuric and nitric acids.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-013",
+    "chapterId": "ap26-chemistry-organic",
+    "conceptId": "ap26-chemistry-organic-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "What is the IUPAC name of CH₃CH(CH₃)CH₂CH₃?",
+    "options": [
+      "2-Methylbutane",
+      "3-Methylbutane",
+      "2-Ethylpropane",
+      "Pent-1-ene"
+    ],
+    "answer": 0,
+    "solution": "The longest chain has four carbons, numbered from the nearer branch to give methyl at C2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-014",
+    "chapterId": "ap26-chemistry-solid-state",
+    "conceptId": "ap26-chemistry-solid-state-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "How many atoms contribute to a conventional face-centred cubic unit cell?",
+    "options": [
+      "8",
+      "4",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "solution": "Eight corners contribute 8/8=1; six face centres contribute 6/2=3; total 4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-015",
+    "chapterId": "ap26-chemistry-solutions",
+    "conceptId": "ap26-chemistry-solutions-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Find molarity when 0.20 mol solute is dissolved to make 500 mL solution.",
+    "options": [
+      "2.5 M",
+      "0.20 M",
+      "0.40 M",
+      "0.10 M"
+    ],
+    "answer": 2,
+    "solution": "M=0.20/0.500=0.40 mol/L.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-016",
+    "chapterId": "ap26-chemistry-electro-kinetics",
+    "conceptId": "ap26-chemistry-electro-kinetics-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "A first-order reaction has rate constant 0.10 s⁻¹. Find its half-life approximately.",
+    "options": [
+      "10 s",
+      "0.0693 s",
+      "13.86 s",
+      "6.93 s"
+    ],
+    "answer": 3,
+    "solution": "For first order, t½=ln2/k=0.693/0.10=6.93 s.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-017",
+    "chapterId": "ap26-chemistry-surface",
+    "conceptId": "ap26-chemistry-surface-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "The scattering of light by colloidal particles is called what?",
+    "options": [
+      "Tyndall effect",
+      "Brownian motion",
+      "Osmosis",
+      "Electrolysis"
+    ],
+    "answer": 0,
+    "solution": "Colloidal particles scatter a beam of light, producing the Tyndall effect.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-018",
+    "chapterId": "ap26-chemistry-metallurgy",
+    "conceptId": "ap26-chemistry-metallurgy-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which concentration method is commonly used for sulfide ores?",
+    "options": [
+      "Crystallisation of metal vapour",
+      "Froth flotation",
+      "Simple distillation",
+      "Sublimation"
+    ],
+    "answer": 1,
+    "solution": "Collectors make sulfide particles preferentially attach to air bubbles and separate in froth.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-019",
+    "chapterId": "ap26-chemistry-p-block",
+    "conceptId": "ap26-chemistry-p-block-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which phosphorus allotrope consists of discrete P₄ molecules?",
+    "options": [
+      "Red phosphorus polymer only",
+      "Metallic phosphorus ions",
+      "White phosphorus",
+      "Black phosphorus"
+    ],
+    "answer": 2,
+    "solution": "White phosphorus contains tetrahedral P₄ molecules.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-020",
+    "chapterId": "ap26-chemistry-transition",
+    "conceptId": "ap26-chemistry-transition-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "What is the oxidation state of Co in [Co(NH₃)₆]Cl₃?",
+    "options": [
+      "+2",
+      "0",
+      "+6",
+      "+3"
+    ],
+    "answer": 3,
+    "solution": "Three Cl⁻ ions balance the complex's +3 charge; ammonia is neutral.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-021",
+    "chapterId": "ap26-chemistry-polymers",
+    "conceptId": "ap26-chemistry-polymers-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which monomer forms polyethene by addition polymerisation?",
+    "options": [
+      "Ethene",
+      "Ethanol",
+      "Ethanoic acid",
+      "Ethanal"
+    ],
+    "answer": 0,
+    "solution": "Ethene double bonds open to form repeating –CH₂–CH₂– units.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-022",
+    "chapterId": "ap26-chemistry-biomolecules",
+    "conceptId": "ap26-chemistry-biomolecules-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which bond links two amino acid residues in a protein chain?",
+    "options": [
+      "Disulfide bond in every linkage",
+      "Peptide bond",
+      "Glycosidic bond",
+      "Phosphodiester bond"
+    ],
+    "answer": 1,
+    "solution": "The carboxyl group and amino group form an amide linkage, called a peptide bond.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-023",
+    "chapterId": "ap26-chemistry-everyday",
+    "conceptId": "ap26-chemistry-everyday-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Why do ordinary soaps form scum in hard water?",
+    "options": [
+      "Water becomes a nonpolar solvent",
+      "Soap decomposes to carbon dioxide",
+      "Calcium and magnesium ions form insoluble salts of fatty acids",
+      "Sodium ions precipitate chloride"
+    ],
+    "answer": 2,
+    "solution": "Divalent metal ions form poorly soluble carboxylates, decreasing available soap.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-024",
+    "chapterId": "ap26-chemistry-halo",
+    "conceptId": "ap26-chemistry-halo-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Which substrate generally undergoes SN2 substitution fastest with the same nucleophile in a suitable solvent?",
+    "options": [
+      "(CH₃)₃CBr",
+      "(CH₃)₂CHBr",
+      "CH₃CH₂CHBrCH₃",
+      "CH₃Br"
+    ],
+    "answer": 3,
+    "solution": "SN2 requires backside attack; methyl bromide has the least steric hindrance.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-025",
+    "chapterId": "ap26-chemistry-oxygen",
+    "conceptId": "ap26-chemistry-oxygen-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which functional group is detected by a positive Tollens test for ethanal?",
+    "options": [
+      "Aldehyde",
+      "Ether",
+      "Alkane",
+      "Ketone only"
+    ],
+    "answer": 0,
+    "solution": "Ethanal is oxidised while silver(I) is reduced to metallic silver.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-026",
+    "chapterId": "ap26-chemistry-nitrogen",
+    "conceptId": "ap26-chemistry-nitrogen-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Why is aniline less basic than methylamine in water under comparable conditions?",
+    "options": [
+      "Aniline contains a permanent positive charge",
+      "The nitrogen lone pair is delocalised into the aromatic ring",
+      "Aniline has no nitrogen lone pair",
+      "Methylamine is an acid only"
+    ],
+    "answer": 1,
+    "solution": "Resonance makes the aniline lone pair less available for protonation.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-027",
+    "chapterId": "ap26-chemistry-atomic",
+    "conceptId": "ap26-chemistry-atomic-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Which ground-state electronic configuration belongs to Mg (Z=12)?",
+    "options": [
+      "[Ar]3s²",
+      "[He]2s²2p⁶3p²",
+      "[Ne]3s²",
+      "[Ne]3p²"
+    ],
+    "answer": 2,
+    "solution": "After filling the ten-electron neon core, the next two electrons occupy 3s.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-028",
+    "chapterId": "ap26-chemistry-periodic",
+    "conceptId": "ap26-chemistry-periodic-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "For the isoelectronic ions O²⁻, F⁻, Na⁺ and Mg²⁺, which has the smallest radius?",
+    "options": [
+      "O²⁻",
+      "F⁻",
+      "Na⁺",
+      "Mg²⁺"
+    ],
+    "answer": 3,
+    "solution": "All have ten electrons; Mg has the greatest nuclear charge, pulling them closer.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-029",
+    "chapterId": "ap26-chemistry-bonding",
+    "conceptId": "ap26-chemistry-bonding-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Using elementary MO theory, what is the bond order of O₂?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+    ],
+    "answer": 0,
+    "solution": "There are two more pairs of bonding than antibonding electrons in the valence MO count: (8−4)/2=2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-030",
+    "chapterId": "ap26-chemistry-gases-liquids",
+    "conceptId": "ap26-chemistry-gases-liquids-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Equal-temperature H₂ and O₂ effuse through a pinhole. Using molar masses 2 and 32, what is r(H₂)/r(O₂)?",
+    "options": [
+      "2",
+      "4",
+      "16",
+      "1/4"
+    ],
+    "answer": 1,
+    "solution": "Graham's law gives √(32/2)=4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-031",
+    "chapterId": "ap26-chemistry-stoichiometry",
+    "conceptId": "ap26-chemistry-stoichiometry-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Find the oxidation number of sulfur in SO₄²⁻.",
+    "options": [
+      "−2",
+      "+2",
+      "+6",
+      "+4"
+    ],
+    "answer": 2,
+    "solution": "Let x be sulfur oxidation number. x+4(−2)=−2, so x=+6.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-032",
+    "chapterId": "ap26-chemistry-thermodynamics",
+    "conceptId": "ap26-chemistry-thermodynamics-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "C+O₂→CO₂ has ΔH=−394 kJ/mol; CO+½O₂→CO₂ has ΔH=−283 kJ/mol. Find ΔH for C+½O₂→CO.",
+    "options": [
+      "−677 kJ/mol",
+      "+111 kJ/mol",
+      "+677 kJ/mol",
+      "−111 kJ/mol"
+    ],
+    "answer": 3,
+    "solution": "Subtract the second reaction from the first using Hess's law: −394−(−283)=−111.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-033",
+    "chapterId": "ap26-chemistry-equilibrium",
+    "conceptId": "ap26-chemistry-equilibrium-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "For AgCl(s) ⇌ Ag⁺+Cl⁻ in pure water, Ksp=1.6×10⁻¹⁰. Find molar solubility neglecting other equilibria.",
+    "options": [
+      "1.26×10⁻⁵ M",
+      "1.6×10⁻¹⁰ M",
+      "3.2×10⁻¹⁰ M",
+      "1.6×10⁻⁵ M"
+    ],
+    "answer": 0,
+    "solution": "Ksp=s²; taking its square root gives √1.6×10⁻⁵≈1.26×10⁻⁵.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-034",
+    "chapterId": "ap26-chemistry-hydrogen",
+    "conceptId": "ap26-chemistry-hydrogen-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What is the oxidation state of oxygen in hydrogen peroxide?",
+    "options": [
+      "+1",
+      "−1",
+      "−2",
+      "0"
+    ],
+    "answer": 1,
+    "solution": "Hydrogen contributes +2 in H₂O₂; the two equivalent oxygens must total −2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-035",
+    "chapterId": "ap26-chemistry-solid-state",
+    "conceptId": "ap26-chemistry-solid-state-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which defect involves paired cation and anion vacancies that preserve stoichiometry?",
+    "options": [
+      "Metal excess from anion vacancies only",
+      "Interstitial impurity only",
+      "Schottky defect",
+      "Frenkel defect"
+    ],
+    "answer": 2,
+    "solution": "Equal stoichiometric numbers of ions are absent, maintaining electrical neutrality.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-036",
+    "chapterId": "ap26-chemistry-solutions",
+    "conceptId": "ap26-chemistry-solutions-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "For a non-electrolyte aqueous solution of molality .50 mol/kg, Kf=1.86 K kg/mol. Find freezing point depression.",
+    "options": [
+      "3.72 K",
+      "1.86 K",
+      "0.50 K",
+      "0.93 K"
+    ],
+    "answer": 3,
+    "solution": "ΔTf=iKfm=1×1.86×.50=.93 K.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-037",
+    "chapterId": "ap26-chemistry-electro-kinetics",
+    "conceptId": "ap26-chemistry-electro-kinetics-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "A galvanic cell has E°cathode=+0.34 V and E°anode(reduction)=−0.76 V. Find E°cell.",
+    "options": [
+      "1.10 V",
+      "−0.42 V",
+      "0.42 V",
+      "−1.10 V"
+    ],
+    "answer": 0,
+    "solution": "Subtract anode reduction potential from cathode reduction potential: .34−(−.76)=1.10 V.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-038",
+    "chapterId": "ap26-chemistry-transition",
+    "conceptId": "ap26-chemistry-transition-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "What is the coordination number of Fe in [Fe(CN)₆]⁴⁻?",
+    "options": [
+      "8",
+      "6",
+      "4",
+      "2"
+    ],
+    "answer": 1,
+    "solution": "Each of six cyanide ligands is monodentate, donating through one atom.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-039",
+    "chapterId": "ap26-chemistry-polymers",
+    "conceptId": "ap26-chemistry-polymers-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which polymer is produced by copolymerising butadiene and styrene?",
+    "options": [
+      "Teflon",
+      "Polyvinyl chloride",
+      "Buna-S",
+      "Nylon-6,6"
+    ],
+    "answer": 2,
+    "solution": "Buna-S is a synthetic rubber made from 1,3-butadiene and styrene.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-chem-040",
+    "chapterId": "ap26-chemistry-oxygen",
+    "conceptId": "ap26-chemistry-oxygen-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Which compound reacts with aqueous sodium bicarbonate to release CO₂ readily?",
+    "options": [
+      "Ethanol",
+      "Diethyl ether",
+      "Propanone",
+      "Ethanoic acid"
+    ],
+    "answer": 3,
+    "solution": "A carboxylic acid protonates bicarbonate to carbonic acid, which decomposes to CO₂ and water.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]
