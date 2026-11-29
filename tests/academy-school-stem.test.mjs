@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {grades,subjects,pathways,lessons,lessonsFor,curriculumSources,fractionStrip} from '../packages/academy/content/school-stem.ts';
-import {chapterMappings,chapterSources,simpleCircuit} from '../packages/academy/content/school-stem-expansion.ts';
+import {chapterMappings,chapterSources,simpleCircuit,chapterChecks} from '../packages/academy/content/school-stem-expansion.ts';
 import {isPublicRoute} from '../packages/academy/site/public-routes.ts';
 test('all five grades have six isolated proposed pathways',()=>{
  assert.equal(pathways.length,30);assert.equal(new Set(pathways.map(p=>p.id)).size,30);
@@ -29,4 +29,9 @@ test('selected chapter mappings resolve to the correct grade and official refere
 test('circuit requires both a closed switch and connected wire',()=>{
  for(const closed of [true,false])for(const connected of [true,false])assert.deepEqual(simpleCircuit(closed,connected),{lampOn:closed&&connected,complete:closed&&connected});
  assert.throws(()=>simpleCircuit(null,true));assert.throws(()=>simpleCircuit(true,1));
+});
+test('concept checkpoints have original non-overlapping practice items and mapped lessons',()=>{
+ assert.equal(chapterChecks.length,2);const lessonIds=new Set(lessons.flatMap(l=>l.questions.map(q=>q.id)));
+ const ids=chapterChecks.flatMap(c=>c.questions.map(q=>q.id));assert.equal(ids.length,8);assert.equal(new Set(ids).size,8);
+ for(const c of chapterChecks){assert.ok(lessonsFor(c.grade).some(l=>l.id===c.lessonId));assert.ok(chapterMappings.some(m=>m.lessonId===c.lessonId));for(const q of c.questions){assert.ok(!lessonIds.has(q.id));assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert.ok(q.correct>=0&&q.correct<4&&q.explanation);}}
 });
