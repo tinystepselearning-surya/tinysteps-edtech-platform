@@ -938,30 +938,30 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "Unknown X in left gap balances a known 8 Ω right gap at 60 cm from the left end. Find X.",
-      "solution": "X/8=60/40=1.5; X=12 Ω.",
+      "stem": "In an ideal metre bridge with a uniform 100 cm wire, an unknown resistance X in the left gap balances a known 8 Ω resistance in the right gap at 60 cm from the left end. Find X.",
+      "solution": "At balance, no current passes through the galvanometer. For a uniform wire the resistance ratio equals the ratio of wire lengths, so X/8=60/(100−60)=60/40=1.5. Therefore X=12 Ω. Keep the left-gap resistance paired with the left segment.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "8 Ω",
-            "rationale": "Equal balance would be at centre."
+            "rationale": "Equal resistances would balance at the midpoint, not at 60 cm."
           },
           {
             "id": "choice-2",
             "text": "16 Ω",
-            "rationale": "Wrong ratio."
+            "rationale": "This value would require a left-to-right wire length ratio of 2, not 1.5."
           },
           {
             "id": "choice-3",
             "text": "4 Ω",
-            "rationale": "Wrong ratio."
+            "rationale": "This value would require the left segment to have half the resistance of the right segment."
           },
           {
             "id": "choice-4",
             "text": "12 Ω",
-            "rationale": "Correct."
+            "rationale": "The balance ratio is 60/40=1.5, giving 8×1.5=12 Ω."
           }
         ],
         "correctId": "choice-4"
