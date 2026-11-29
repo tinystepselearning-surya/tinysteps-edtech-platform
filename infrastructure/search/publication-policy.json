@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scope": [
+    "academy",
+    "admissions"
+  ],
+  "searchCrawlers": [
+    "Googlebot",
+    "Bingbot",
+    "OAI-SearchBot",
+    "Claude-SearchBot",
+    "PerplexityBot"
+  ],
+  "userRetrievalAgents": [
+    "ChatGPT-User",
+    "Claude-User",
+    "Perplexity-User"
+  ],
+  "trainingCrawlerPolicy": "preserve-existing; explicit owner decision required for changes",
+  "publicQuality": {
+    "requireTitle": true,
+    "requireDescription": true,
+    "requireSingleH1": true,
+    "requireCanonical": true,
+    "requireStaticText": true,
+    "reportDuplicateTitles": true,
+    "reportDuplicateDescriptions": true,
+    "reportMissingStructuredData": true
+  },
+  "privateRoutes": "exclude from sitemap; preserve noindex and authentication; robots.txt is not security",
+  "sourceReferences": [
+    "https://developers.openai.com/api/docs/bots",
+    "https://privacy.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "https://www.perplexity.ai/perplexitybot.json"
+  ]
+}

@@ -6,7 +6,10 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 
 export const origin='https://academy.tinystepslearning.com';
-export const accepted='8319dfa3ed457b82fbbabf0b9233c9f10c58c5c8';
+// Pin to the independently CI-verified premium landing release now observed on Hosting.
+export const accepted='711fb9b5a502de6a2c8b664576f2312138d66c2a';
+export const acceptedRun=46291007069;
+export function integrityGate(summary,expectedFiles){return summary.fetchFailures===0&&summary.critical===0&&summary.matchingFiles===expectedFiles;}
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const attr=(tag,key)=>{const m=tag.match(new RegExp('\\b'+key+'\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27|([^\\s>]+))','i'));return m?(m[1]??m[2]??m[3]):null;};
@@ -73,7 +76,7 @@ export async function audit(release,out){
  const indexed=new Set(sitemap(readFileSync(join(root,'sitemap.xml'),'utf8')));
  assert.equal(indexed.size,185);
  const paths=new Set(manifest.files.map(f=>route(f.path)));
- const report={mode:'READ_ONLY_PRODUCTION_OBSERVATION',origin,acceptedSource:accepted,observedAt:new Date().toISOString(),expected:{files:831,routes:786,indexable:185},rows:[],findings:[],academicApproval:false,automaticIndexPromotion:false,deployAuthorized:false};
+ const report={mode:'READ_ONLY_PRODUCTION_OBSERVATION',origin,acceptedSource:accepted,acceptedWorkflowRun:acceptedRun,observedAt:new Date().toISOString(),expected:{files:831,routes:786,indexable:185},rows:[],findings:[],academicApproval:false,automaticIndexPromotion:false,deployAuthorized:false};
  const add=(row,code,severity)=>row.findings.push({code,severity});
  const queue=manifest.files.map(f=>({...f,requestPath:route(f.path),kind:f.path.endsWith('index.html')?'page':'file'}));
  // Isolate known excluded namespaces and fail-closed behavior.
@@ -89,7 +92,7 @@ export async function audit(release,out){
     const expectedStatus=expectedProductionStatus(f.kind);
     if(res.status!==expectedStatus)add(row,'HTTP_STATUS_MISMATCH','critical');
     if(res.csp!==policy)add(row,'SECURITY_POLICY_DRIFT','critical');
-    if(f.sha256){row.hashMatches=sha(res.body)===f.sha256;if(!row.hashMatches)add(row,'DEPLOYED_BYTES_DIFFER_FROM_ACCEPTED_BASELINE','high');}
+    if(f.sha256){row.observedSha256=sha(res.body);row.expectedSha256=f.sha256;row.hashMatches=row.observedSha256===f.sha256;if(!row.hashMatches)add(row,'DEPLOYED_BYTES_DIFFER_FROM_ACCEPTED_BASELINE','high');}
     if(f.kind==='page'&&res.status===200){
      row.indexed=indexed.has(origin+p);
      const observed=evaluatePage({path:p,html:res.body.toString('utf8'),header:res.header,indexed:row.indexed});
@@ -112,6 +115,7 @@ export async function audit(release,out){
  report.heldReviewCount=heldReview.length;
  report.findingCounts=Object.fromEntries([...new Set(report.findings.map(f=>f.code.split(':')[0]))].map(code=>[code,report.findings.filter(f=>f.code.split(':')[0]===code).length]));
  report.summary={requests:report.rows.length,successfulResponses:report.rows.filter(r=>r.status!==null).length,fetchFailures:report.rows.filter(r=>r.status===null).length,matchingFiles:report.rows.filter(r=>r.hashMatches===true).length,findings:report.findings.length,critical:report.findings.filter(f=>f.severity==='critical').length};
+ report.integrityAccepted=integrityGate(report.summary,manifest.files.length);
  mkdirSync(out,{recursive:true});writeFileSync(join(out,'production-audit.json'),JSON.stringify(report,null,2)+'\n');
  writeFileSync(join(out,'held-route-review.json'),JSON.stringify({mode:'PENDING_REVIEW_ONLY',sourceHead:accepted,publicationAuthorized:false,rows:heldReview},null,2)+'\n');
  console.log('Finding counts: '+JSON.stringify(report.findingCounts));
@@ -121,7 +125,7 @@ export async function audit(release,out){
  return report;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
- assert.ok(process.argv[2],'Usage: node scripts/academy-r05-production-audit.mjs <verified R04 package directory> [report directory]');
+ assert.ok(process.argv[2],'Usage: node scripts/academy-r05-production-audit.mjs <verified production baseline package directory> [report directory]');
  const r=await audit(resolve(process.argv[2]),resolve(process.argv[3]??'release-evidence/academy-r05-production-audit'));
- if(r.summary.fetchFailures||r.summary.critical)process.exitCode=2;
+ if(!r.integrityAccepted)process.exitCode=2;
 }

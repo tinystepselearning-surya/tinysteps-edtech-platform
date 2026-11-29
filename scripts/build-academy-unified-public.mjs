@@ -13,6 +13,7 @@ import {programmeRegistry} from '../packages/academy/site/programme-registry.ts'
 import {candidateRoutes,routeById,children} from '../packages/academy/advanced/programme-routes.ts';
 import {publishStudentPage,verifyIndexablePage} from './academy-public-indexing.mjs';
 import {writeAcademicEvidence} from './academy-r05-academic-evidence.mjs';
+import {writeIndexNowKey} from './indexnow-key.mjs';
 const root=process.cwd(),out=resolve(process.argv[2]??'release-evidence/academy-unified-public'),site=join(out,'site');
 assert.ok(out!==root&&!existsSync(out),'Use a new output directory');
 const scratch=mkdtempSync(join(tmpdir(),'academy-unified-'));
@@ -102,6 +103,7 @@ try{
  }
  writeFileSync(join(site,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexable.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n');
  assert.match(read(join(site,'404.html')),/noindex/,'404 document must not be indexed');
+ const indexNowKeyFile=writeIndexNowKey('academy',site);
  const files=scan(site),paths=new Set(files.map(f=>f.path)),routes=files.filter(f=>f.path.endsWith('index.html')).map(f=>route(f.path));
  const routeSet=new Set(routes);assert.equal(routes.length,786);assert.equal(routeSet.size,routes.length);
  for(const p of programmeRegistry)assert.ok(routeSet.has(p.entry),p.id+' missing programme');
@@ -131,7 +133,7 @@ try{
  writeFileSync(join(out,'firebase.unified-public.json'),JSON.stringify({hosting},null,2)+'\n');
  const {site:ignored,...local}=hosting;
  writeFileSync(join(out,'firebase.unified-emulator.json'),JSON.stringify({hosting:local,emulators:{hosting:{host:'127.0.0.1',port:5097},ui:{enabled:false},singleProjectMode:true}},null,2)+'\n');
- const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,ownerRequestedAllPublicRoutesIndexable:true,previousIndexable:185,newlyIndexable:601,staticFallbacks,academicReviewStatus:'pending-independent-review',programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,productionBaselineVerified:false,deployAuthorized:false};
+ const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,ownerRequestedAllPublicRoutesIndexable:true,previousIndexable:185,newlyIndexable:601,staticFallbacks,academicReviewStatus:'pending-independent-review',programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
  writeAcademicEvidence(root,out,report.sourceHead);
  writeFileSync(join(out,'manifest.json'),JSON.stringify(report,null,2)+'\n');
  console.log('Unified student candidate: '+routes.length+' routes; '+indexable.length+' sitemap entries; '+guideCount+' TG guides; six programmes. No deployment.');

@@ -25,13 +25,13 @@ jobs:
         with:
           github-token: ${{ github.token }}
           repository: tinystepselearning-surya/tinysteps-edtech-platform
-          run-id: 46283017871
+          run-id: 46291007069
           name: academy-unified-public-candidate
-          path: ${{ runner.temp }}/academy-r04
+          path: ${{ runner.temp }}/academy-production-baseline
       - name: Unpack accepted release
-        run: tar -xzf "$RUNNER_TEMP/academy-r04/academy-unified-public.tar.gz" -C "$RUNNER_TEMP/academy-r04"
+        run: tar -xzf "$RUNNER_TEMP/academy-production-baseline/academy-unified-public.tar.gz" -C "$RUNNER_TEMP/academy-production-baseline"
       - name: Observe permanent public Hosting without writing to it
-        run: node scripts/academy-r05-production-audit.mjs "$RUNNER_TEMP/academy-r04"
+        run: node scripts/academy-r05-production-audit.mjs "$RUNNER_TEMP/academy-production-baseline"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

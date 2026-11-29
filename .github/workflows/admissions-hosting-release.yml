@@ -2,16 +2,19 @@ name: Admissions informational Hosting release verification (no deployment)
 on:
   pull_request:
     paths:
-      - 'apps/admissions-homepage/**'
-      - 'scripts/admissions-institutional-experience.mjs'
-      - 'scripts/admissions-multibrand-enrichment.css'
-      - 'scripts/verify-admissions-multibrand.mjs'
-      - 'scripts/build-admissions-hosting-release.mjs'
-      - 'scripts/admissions-academic-*.mjs'
-      - 'scripts/verify-admissions-academic-hosting.mjs'
-      - 'content/admissions/**'
-      - 'firebase.admissions-multibrand-public.json'
-      - '.github/workflows/admissions-hosting-release.yml'
+      - 'apps/**'
+      - 'packages/**'
+      - 'content/**'
+      - 'infrastructure/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'firebase.*.json'
+      - 'package*.json'
+      - 'tsconfig.json'
+      - '.nvmrc'
+      - 'AGENTS.md'
+      - 'docs/architecture/EDX_ENGINEERING_SEARCH_PUBLICATION_STANDARD.md'
+      - '.github/workflows/**'
 permissions:
   contents: read
 jobs:
@@ -32,6 +35,9 @@ jobs:
       - run: node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs
+      - run: node --test tests/search-release.test.mjs
+      - name: Validate final Admissions search artifact
+        run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
       - run: node scripts/verify-admissions-academic-hosting.mjs
       - name: Capture candidate manifest (not deployment approval)
         uses: actions/upload-artifact@v4
@@ -40,4 +46,5 @@ jobs:
           path: |
             release-evidence/admissions-hosting-release/manifest.json
             release-evidence/admissions-hosting-release/academic-browser-acceptance.json
+            release-evidence/admissions-hosting-release/search-report.json
           if-no-files-found: error
