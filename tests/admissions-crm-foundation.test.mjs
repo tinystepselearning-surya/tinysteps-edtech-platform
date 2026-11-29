@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+test('P08A CRM foundation preserves shared registry, existing roles, metric grain and unresolved privacy gates',()=>{
+ const m=read('../infrastructure/admissions/production/crm-foundation-review.proposed.json'),c=read('../docs/architecture/EDX_ADMISSIONS_A05_G1_OS_RECORD_CROSSWALK.json'),v=read('../docs/architecture/EDX_ADMISSIONS_A05_G1C_CONTRACT_MANIFEST.json');
+ assert.equal(m.source.osCommit,c.source.commit);assert.equal(m.source.registryManifestBlob,c.source.manifestBlob);
+ assert.equal(m.status,'review-only');assert.equal(m.productionAuthorized,false);assert.equal(m.extensionAllocation,null);assert.equal(m.productionEndpoint,null);
+ assert.deepEqual(m.coreFamilies,['INQ','LED','ADC']);assert.equal(m.canonicalFamilies.length,15);assert.equal(m.canonicalFamilies.reduce((n,x)=>n+x.itemRefs.length,0),98);
+ for(const x of m.canonicalFamilies){const r=c.records.find(y=>y.code===x.code);assert.equal(x.collectionCandidate,r.storageCandidate.collectionCandidate);assert.deepEqual(x.itemRefs,r.items.map(i=>i.itemId));assert.equal(x.approved,false);}
+ assert.deepEqual(m.commandReferences,v.commands.filter(x=>['intakeInquiry','qualifyLead','openCase'].includes(x.name)).map(x=>({name:x.name,roleIds:x.roleIds,gapRefs:x.gapRefs,availability:'held'})));
+ assert.deepEqual(m.heldGaps,v.gaps.map(x=>x.id));assert.deepEqual(m.metrics,v.metrics);
+ assert.equal(new Set([...m.reviewAuthority.acquisition,...m.reviewAuthority.case]).size,4);assert.equal(m.reviewAuthority.grantIssuerEnabled,false);assert.equal(m.reviewAuthority.businessRoleGranted,false);
+ for(const k of ['contactCapture','consentCapture','automaticIdentityMerge','actualQualification','actualAdmission','canonicalWrites','financialWrites','publicIntake','appendAfterQualification','conversionMetricEnabled'])assert.equal(m.reviewPolicy[k],false);
+ for(const k of ['syntheticOnly','explicitLeadLinkOnly','oneCasePerLead','canonicalAuditEvidence'])assert.equal(m.reviewPolicy[k],true);
+});
