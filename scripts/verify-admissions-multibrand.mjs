@@ -125,7 +125,7 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
    for(const href of await tab.locator('.sr-inner-panel a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))){
     assert.equal(await tab.locator(href).count(),1,path+' missing section '+href);
    }
-   if(path.endsWith('/programmes/')){assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-pathway').count(),3);assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-stream-links a').count(),4);}
+   if(path.endsWith('/programmes/')){assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-pathway').count(),3);assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-stream-links a').count(),4);assert.equal(await tab.locator('#section-2 article').count(),0);assert.equal(await tab.locator('#section-2 a[href="/sri-rama/special-programmes/"]').count(),1);}
   }
   for(const path of ['/sri-rama/campuses/']){
    await tab.goto(origin+path);assert.equal(await tab.locator('.sr-campus-tile').count(),9);
