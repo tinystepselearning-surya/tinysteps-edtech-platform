@@ -5,7 +5,7 @@ P04.1 baseline 4cd3536af9b50c70dc7120c96a0fdab35c77639c. OS V2 PR #968 rechecked
 
 ## Candidate deliverables
 - Project the 11 existing held commands onto four operational screen candidates, including owner domain, record/gap references, role references, typed inputs, revision mode, audit/idempotency and event evidence.
-- Project six scoped query contracts onto five distinct screen candidates (queue and case also contain commands); three are current and three are T-1. Bounded pages, no raw fallback, missing projection unavailable or last verified where allowed. Preserve four existing metric definitions; referral-ready is not conversion.
+- Project six scoped query contracts onto six distinct screen candidates (queue and case also contain commands); three are current and three are T-1. Bounded pages, no raw fallback, missing projection unavailable or last verified where allowed. Preserve four existing metric definitions; referral-ready is not conversion.
 - Fifteen proposed screen metadata entries; local navigation keys only, not allocated identifiers, routes or access grants. Unimplemented staff, finance, campus and family screens remain held without executable bindings. Screen role references describe review workflow only; no query entitlement inferred.
 - Route ten unresolved schema gaps to their target delivery phases while preserving original owners, reasons, hold conditions and null allocations. Application remains separate from ARQ, prospect contact and consent remain restricted and referral does not imply enrollment.
 - Existing verifyContracts checks reused; regression tests check command/typed draft parity, source scope, relationship/query drift, held state, immutable metadata and screen coverage.
