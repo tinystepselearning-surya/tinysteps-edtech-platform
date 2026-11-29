@@ -1,6 +1,7 @@
 import registry from './registry.json' with {type:'json'};
 import clauses from './official-clause-index.json' with {type:'json'};
 import editorial from './search-editorial.json' with {type:'json'};
+import {chapterTeachingBlocks} from './search-depth.ts';
 import {academyOrigin} from '../site/metadata.ts';
 const prefix='/tg-eapcet/';
 export const sourceRecord={officialPortal:'https://eapcet.tgche.ac.in/',checkedOn:'2026-11-29',observedCycle:2026,currentCycleVerified:false,referenceCycle:2026,targetCycle:2027,sourceStatus:'Official portal displayed 2026; historical syllabus mirrors require exact clause and page reconciliation.'} as const;
@@ -50,7 +51,7 @@ export function authoredSearchPages(){
   const related=available.filter(p=>p.id!==r.id&&(r.id==='overview'||p.parentId===r.id||p.id===r.parentId||(r.kind==='stream'&&p.kind==='subject'&&(r.id==='engineering'?['mathematics','physics','chemistry'].includes(p.id):['physics','chemistry','botany','zoology'].includes(p.id)))||(p.kind==='exam-guide'&&r.id!=='overview')));
   const breadcrumb={'@type':'BreadcrumbList',itemListElement:trail.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.heading,item:academyOrigin+p.path}))};
   const schema={'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':m.canonical+'#webpage',url:m.canonical,name:e.heading,description:e.description,inLanguage:'en-IN',publisher:{'@type':'Organization',name:'Tiny Steps Academy',url:academyOrigin},about:{'@type':'Thing',name:'TG EAPCET'},breadcrumb:{'@id':m.canonical+'#breadcrumb'}},{...breadcrumb,'@id':m.canonical+'#breadcrumb'}]};
-  return {route:r,metadata:m,editorial:structuredClone(e),trail,related,schema,source:sourceRecord,chapterReference:r.kind==='chapter'?chapterSearchReference(r.id):null};
+  return {route:r,metadata:m,editorial:structuredClone(e),trail,related,schema,source:sourceRecord,chapterReference:r.kind==='chapter'?chapterSearchReference(r.id):null,teachingBlocks:r.kind==='chapter'?chapterTeachingBlocks(r.id):[]};
  });
 }
 // Evidence is planning input only, never publication authority. There is intentionally no deploy or index switch.

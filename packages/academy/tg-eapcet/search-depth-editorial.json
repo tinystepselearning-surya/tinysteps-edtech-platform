@@ -1,0 +1,992 @@
+[
+  {
+    "id": "tg-search-depth-m1-03",
+    "chapterId": "tg-functions",
+    "clauseId": "tg26-m1-03",
+    "title": "Composite function domains",
+    "explanation": "For f(g(x)), require x to be in the domain of g and g(x) to lie in the domain of f. The inner function alone does not determine the final domain.",
+    "workedExample": "For f(t)=√t and g(x)=9−x², the composite is √(9−x²). Nonnegative radicand gives −3≤x≤3.",
+    "misconception": "Checking only the domain of the polynomial g would incorrectly admit every real number.",
+    "faq": {
+      "question": "How do you find the range of this composite?",
+      "answer": "Its radicand varies from 0 to 9, so the range is [0,3]."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m4-03",
+    "chapterId": "tg-mathematics-04",
+    "clauseId": "tg26-m4-03",
+    "title": "Modulus and argument",
+    "explanation": "For z=a+ib, modulus is √(a²+b²); argument is measured from the positive real axis with the quadrant taken into account.",
+    "workedExample": "For −1+i√3, modulus is 2 and a principal argument is 2π/3, not −π/3.",
+    "misconception": "The inverse tangent of b/a alone cannot identify the quadrant.",
+    "faq": {
+      "question": "Does zero have an argument?",
+      "answer": "No; zero has no well-defined direction."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m6-03",
+    "chapterId": "tg-mathematics-06",
+    "clauseId": "tg26-m6-03",
+    "title": "Completing the square",
+    "explanation": "For a≠0, ax²+bx+c=a(x+b/(2a))²+c−b²/(4a). This reveals the vertex and whether it is a minimum or maximum.",
+    "workedExample": "2x²−12x+7=2(x−3)²−11, so its minimum over the reals is −11 at x=3.",
+    "misconception": "A negative leading coefficient gives a maximum, not a minimum.",
+    "faq": {
+      "question": "What if the domain excludes the vertex?",
+      "answer": "Compare the function on the permitted domain; the unrestricted vertex may not be attainable."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m11-05",
+    "chapterId": "tg-mathematics-11",
+    "clauseId": "tg26-m11-05",
+    "title": "Product-to-sum transformations",
+    "explanation": "Use 2sin A cos B=sin(A+B)+sin(A−B) and 2cos A cos B=cos(A+B)+cos(A−B) to simplify products.",
+    "workedExample": "2sin 75° cos 15°=sin 90°+sin 60°=1+√3/2.",
+    "misconception": "The sine of a negative angle is negative, but cosine is even.",
+    "faq": {
+      "question": "When is product-to-sum useful?",
+      "answer": "When evaluating products at angles with simpler sums or differences, or simplifying trigonometric integrals."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m12-01",
+    "chapterId": "tg-mathematics-12",
+    "clauseId": "tg26-m12-01",
+    "title": "General and restricted solutions",
+    "explanation": "For sin x=sin α, the real solutions are x=nπ+(−1)ⁿα, n an integer. Restrict them to the requested interval only after finding the full family.",
+    "workedExample": "For cos x=−1/2, x=2πn±2π/3. On [0,2π), this gives 2π/3 and 4π/3.",
+    "misconception": "Returning only the inverse sine misses the second solution family.",
+    "faq": {
+      "question": "How do tangent equations differ?",
+      "answer": "tan x=tan α gives x=α+nπ wherever tangent is defined."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m13-02",
+    "chapterId": "tg-mathematics-13",
+    "clauseId": "tg26-m13-02",
+    "title": "Principal inverse branches",
+    "explanation": "Inverse sine takes values in [−π/2,π/2], inverse cosine in [0,π], and inverse tangent in (−π/2,π/2). These restrictions make each inverse single-valued.",
+    "workedExample": "arccos(cos 7π/6)=5π/6 because the principal cosine interval is [0,π] and both angles have cosine −√3/2.",
+    "misconception": "An inverse cancels a function only on the chosen one-to-one branch.",
+    "faq": {
+      "question": "Is sin⁻¹ x the reciprocal of sin x?",
+      "answer": "No. It is an inverse function; cosecant is the reciprocal."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m16-04",
+    "chapterId": "tg-mathematics-16",
+    "clauseId": "tg26-m16-04",
+    "title": "Vector equation of a line",
+    "explanation": "A line through position vector a parallel to a nonzero vector d has equation r=a+td, with real parameter t.",
+    "workedExample": "Through (1,−2,3) parallel to (2,1,−1), the point at t=2 is (5,0,1).",
+    "misconception": "The position vector of a point and a direction vector serve different roles.",
+    "faq": {
+      "question": "Can a direction vector be scaled?",
+      "answer": "Yes, any nonzero scalar multiple describes the same line direction."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m18-02",
+    "chapterId": "tg-mathematics-18",
+    "clauseId": "tg26-m18-02",
+    "title": "Weighted population variance",
+    "explanation": "For values x with frequencies f, mean μ=Σfx/Σf and population variance=Σf(x−μ)²/Σf. Standard deviation is its square root.",
+    "workedExample": "Values 2 and 6 with frequencies 3 and 1 have mean 3 and variance [3(1)+1(9)]/4=3.",
+    "misconception": "Do not average distinct values without accounting for their frequencies.",
+    "faq": {
+      "question": "What are variance units?",
+      "answer": "Squared data units; standard deviation has the original data units."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m19-05",
+    "chapterId": "tg-mathematics-19",
+    "clauseId": "tg26-m19-05",
+    "title": "Bayes and conditional direction",
+    "explanation": "Bayes' rule reverses a conditional probability using P(A|B)=P(B|A)P(A)/P(B), when P(B)>0.",
+    "workedExample": "Two equally likely boxes contain red-ball proportions 3/4 and 1/4. Given a red draw, probability it came from the first is (3/4)/(3/4+1/4)=3/4.",
+    "misconception": "P(A|B) need not equal P(B|A).",
+    "faq": {
+      "question": "What supplies the denominator?",
+      "answer": "The total probability of the observed event, summed over mutually exclusive and exhaustive cases."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m21-02",
+    "chapterId": "tg-mathematics-21",
+    "clauseId": "tg26-m21-02",
+    "title": "Translating distance constraints into loci",
+    "explanation": "Write the geometric condition using coordinates, square only where justified, and simplify while checking any restrictions introduced.",
+    "workedExample": "A point P=(x,y) is equally distant from (0,2) and the line y=−2. Squaring √(x²+(y−2)²)=|y+2| gives x²=8y, a parabola.",
+    "misconception": "A locus is the entire set satisfying the condition, not a single solved point.",
+    "faq": {
+      "question": "Why does distance to a horizontal line use absolute value?",
+      "answer": "The coordinate difference can be negative but perpendicular distance is nonnegative."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m26-02",
+    "chapterId": "tg-mathematics-26",
+    "clauseId": "tg26-m26-02",
+    "title": "Radical axis by equal powers",
+    "explanation": "Subtract normalized circle equations with identical x²+y² coefficients. Their common-power locus is a straight line when the centers differ.",
+    "workedExample": "For x²+y²−4=0 and x²+y²−6x+5=0, subtraction gives −6x+9=0, so x=3/2.",
+    "misconception": "The radical axis exists even for nonintersecting circles with distinct centers.",
+    "faq": {
+      "question": "Why is it perpendicular to the line of centers?",
+      "answer": "The difference of the linear coefficients is proportional to the vector between centers."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m27-02",
+    "chapterId": "tg-mathematics-27",
+    "clauseId": "tg26-m27-02",
+    "title": "Tangent to a standard parabola",
+    "explanation": "For y²=4ax, the tangent at (at²,2at) has equation ty=x+at². For t=0 it becomes the vertical tangent x=0.",
+    "workedExample": "On y²=12x, a=3 and t=2 gives (12,12). The tangent is 2y=x+12; substitution confirms 24=24.",
+    "misconception": "A tangent at the vertex need not have a finite slope.",
+    "faq": {
+      "question": "How do you check the contact point?",
+      "answer": "Its coordinates satisfy 12²=12×12."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m28-02",
+    "chapterId": "tg-mathematics-28",
+    "clauseId": "tg26-m28-02",
+    "title": "Ellipse tangent from a point",
+    "explanation": "For x²/a²+y²/b²=1 and a point (x₁,y₁) on it, the tangent is xx₁/a²+yy₁/b²=1.",
+    "workedExample": "For x²/25+y²/9=1, (3,12/5) is on the ellipse and the tangent is 3x/25+4y/15=1.",
+    "misconception": "The point must satisfy the ellipse equation before using the point-tangent formula.",
+    "faq": {
+      "question": "What is the tangent at (a,0)?",
+      "answer": "The vertical line x=a."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m29-02",
+    "chapterId": "tg-mathematics-29",
+    "clauseId": "tg26-m29-02",
+    "title": "Hyperbola tangent",
+    "explanation": "For x²/a²−y²/b²=1, the tangent at an on-curve point (x₁,y₁) is xx₁/a²−yy₁/b²=1.",
+    "workedExample": "For x²/4−y²/9=1, (4,3√3) lies on the curve; its tangent is x−√3y/3=1.",
+    "misconception": "Do not change the minus sign to plus as in the ellipse formula.",
+    "faq": {
+      "question": "How can you find the tangent at a vertex?",
+      "answer": "Substitute (±a,0) to obtain x=±a."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m30-02",
+    "chapterId": "tg-mathematics-30",
+    "clauseId": "tg26-m30-02",
+    "title": "External section in space",
+    "explanation": "If P divides AB externally in ratio m:n with m≠n, P=(mB−nA)/(m−n). Apply the formula to all three coordinates.",
+    "workedExample": "A=(1,2,3), B=(4,5,6), ratio 2:1 gives P=2B−A=(7,8,9). AP=2BP.",
+    "misconception": "Using m+n in the denominator gives internal rather than external division.",
+    "faq": {
+      "question": "Why is equal external division impossible?",
+      "answer": "A finite point outside a segment cannot be equidistant from both distinct endpoints."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m31-01",
+    "chapterId": "tg-mathematics-31",
+    "clauseId": "tg26-m31-01",
+    "title": "Direction cosines and normalization",
+    "explanation": "For a nonzero direction vector (a,b,c), divide each component by √(a²+b²+c²) to obtain direction cosines l,m,n, satisfying l²+m²+n²=1.",
+    "workedExample": "Direction ratios (1,2,2) have norm 3. Direction cosines are 1/3, 2/3 and 2/3; their squared sum is 1.",
+    "misconception": "Direction ratios need not be unit length or all positive.",
+    "faq": {
+      "question": "What happens when the direction is reversed?",
+      "answer": "All three direction cosines change sign."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m33-03",
+    "chapterId": "tg-mathematics-33",
+    "clauseId": "tg26-m33-03",
+    "title": "Continuity at a joining point",
+    "explanation": "A function is continuous at a point if the two-sided limit exists and equals its defined value. For piecewise expressions, compare both one-sided limits.",
+    "workedExample": "Let f(x)=x² for x<2 and kx for x≥2. Continuity at 2 gives 4=2k, so k=2.",
+    "misconception": "Equal one-sided limits do not suffice if the function value is different.",
+    "faq": {
+      "question": "Does continuity imply differentiability?",
+      "answer": "No; |x| is continuous at zero but its one-sided slopes disagree."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m34-04",
+    "chapterId": "tg-mathematics-34",
+    "clauseId": "tg26-m34-04",
+    "title": "Implicit differentiation",
+    "explanation": "Differentiate each side with respect to x and apply the chain rule to y as a function of x. Solve for dy/dx where its coefficient is nonzero.",
+    "workedExample": "For x²+xy+y²=7, 2x+y+(x+2y)y′=0, so y′=−(2x+y)/(x+2y).",
+    "misconception": "The derivative of xy is y+xy′, not simply y.",
+    "faq": {
+      "question": "When may the solved slope be undefined?",
+      "answer": "When the coefficient of y′ vanishes; further analysis of the curve is then required."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m35-04",
+    "chapterId": "tg-mathematics-35",
+    "clauseId": "tg26-m35-04",
+    "title": "Related rates",
+    "explanation": "Relate changing quantities by an equation, differentiate with respect to time, and only then substitute the instantaneous values.",
+    "workedExample": "For a circle A=πr², if r=5 cm and dr/dt=2 cm/s, dA/dt=2πr dr/dt=20π cm²/s.",
+    "misconception": "Substituting a changing radius as a constant before differentiation loses its rate.",
+    "faq": {
+      "question": "Why include units?",
+      "answer": "They distinguish the rate of area, volume or length change and help detect algebraic errors."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m36-04",
+    "chapterId": "tg-mathematics-36",
+    "clauseId": "tg26-m36-04",
+    "title": "Integration by parts",
+    "explanation": "From the product rule, ∫u dv=uv−∫v du. Choose u so its derivative simplifies the integrand.",
+    "workedExample": "∫xeˣ dx=xeˣ−∫eˣ dx=eˣ(x−1)+C. Differentiation returns xeˣ.",
+    "misconception": "Do not omit the second integral or the final integration constant.",
+    "faq": {
+      "question": "How do you verify an indefinite integral?",
+      "answer": "Differentiate the result and compare it to the original integrand on its domain."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m37-04",
+    "chapterId": "tg-mathematics-37",
+    "clauseId": "tg26-m37-04",
+    "title": "Area and signed integral",
+    "explanation": "The area between a graph and the x-axis is ∫|f(x)|dx. Split at zeros where the sign changes rather than allowing cancellation.",
+    "workedExample": "For y=x on [−2,2], the signed integral is zero but the geometric area is two triangles of area 2 each, total 4.",
+    "misconception": "A zero definite integral does not imply zero geometric area.",
+    "faq": {
+      "question": "How do you find area between two graphs?",
+      "answer": "Integrate the absolute difference, splitting at intersections where the ordering changes."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-m38-04",
+    "chapterId": "tg-mathematics-38",
+    "clauseId": "tg26-m38-04",
+    "title": "Integrating factor for linear ODEs",
+    "explanation": "For y′+P(x)y=Q(x), multiply by I=e^(∫P dx). The left side becomes (Iy)′, so Iy=∫IQ dx+C.",
+    "workedExample": "For y′+2y=4, I=e^(2x), giving e^(2x)y=2e^(2x)+C and y=2+Ce^(−2x).",
+    "misconception": "First divide by the coefficient of y′ when it is nonzero to get standard form.",
+    "faq": {
+      "question": "Can an initial condition fix C?",
+      "answer": "Yes, substitute the specified x and y into the general solution."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p2-04",
+    "chapterId": "tg-physics-02",
+    "clauseId": "tg26-p2-04",
+    "title": "Propagation of measurement uncertainty",
+    "explanation": "For small absolute errors in products and powers, the worst-case relative uncertainty of xᵃyᵇ is approximately |a|Δx/|x|+|b|Δy/|y|.",
+    "workedExample": "For A=πr² with r=5.0±0.1 cm, relative uncertainty is about 2×0.1/5.0=4%.",
+    "misconception": "Adding absolute errors with different units is invalid.",
+    "faq": {
+      "question": "Is this the same as a standard uncertainty calculation?",
+      "answer": "No; independent statistical uncertainties are commonly combined in quadrature rather than worst-case addition."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p3-04",
+    "chapterId": "tg-linear-motion",
+    "clauseId": "tg26-p3-04",
+    "title": "Relative velocity along a line",
+    "explanation": "With a shared positive direction, velocity of A relative to B is vA−vB. Signs determine whether separation increases or decreases.",
+    "workedExample": "Cars at +18 m/s and −12 m/s have relative velocity +30 m/s for the first with respect to the second.",
+    "misconception": "Subtract signed velocities, not just speed magnitudes.",
+    "faq": {
+      "question": "When do two objects have zero relative velocity?",
+      "answer": "When their velocities are identical, even if both are moving."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p4-03",
+    "chapterId": "tg-physics-04",
+    "clauseId": "tg26-p4-03",
+    "title": "Projectile components and range",
+    "explanation": "Neglecting drag, horizontal velocity is constant and vertical acceleration is −g. For equal launch and landing heights, T=2u sinθ/g and R=u²sin2θ/g.",
+    "workedExample": "For a level-ground launch at 25 m/s with sinθ=3/5, cosθ=4/5 and g=10 m/s², flight time is 3 s and range is 20×3=60 m.",
+    "misconception": "At the highest point vertical velocity is zero, but acceleration remains downward.",
+    "faq": {
+      "question": "Does the equal-height range formula apply to a cliff launch?",
+      "answer": "No; determine the actual flight time from the vertical displacement equation."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p6-06",
+    "chapterId": "tg-physics-06",
+    "clauseId": "tg26-p6-06",
+    "title": "Momentum in inelastic collisions",
+    "explanation": "Total momentum is conserved for an isolated system. In a perfectly inelastic collision the bodies stick, with a common final velocity determined by initial momentum.",
+    "workedExample": "A 2 kg body at 6 m/s sticks to a stationary 4 kg body. Final speed is 2 m/s; kinetic energy falls from 36 J to 12 J.",
+    "misconception": "Momentum conservation does not guarantee kinetic energy conservation.",
+    "faq": {
+      "question": "Where does the missing kinetic energy go?",
+      "answer": "It becomes internal energy, deformation, sound or other energy forms."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p8-02",
+    "chapterId": "tg-physics-08",
+    "clauseId": "tg26-p8-02",
+    "title": "Energy exchange in SHM",
+    "explanation": "For ideal spring SHM, total energy is ½kA². At displacement x, potential energy is ½kx² and kinetic energy is ½k(A²−x²).",
+    "workedExample": "At x=A/2, potential energy is one-quarter of total and kinetic energy is three-quarters.",
+    "misconception": "At maximum displacement speed is zero, not acceleration.",
+    "faq": {
+      "question": "Where is the speed greatest?",
+      "answer": "At equilibrium, where the spring potential energy relative to equilibrium is minimum."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p9-04",
+    "chapterId": "tg-physics-09",
+    "clauseId": "tg26-p9-04",
+    "title": "Circular orbital energy",
+    "explanation": "For a mass m in a circular orbit of radius r about M, speed is √(GM/r), kinetic energy GMm/(2r), and total mechanical energy −GMm/(2r).",
+    "workedExample": "Doubling orbital radius halves kinetic energy and halves the magnitude of total binding energy.",
+    "misconception": "Use distance from the central mass's center, not altitude alone.",
+    "faq": {
+      "question": "Why is total orbital energy negative?",
+      "answer": "A bound orbit has less mechanical energy than a particle at rest infinitely far away under the conventional zero."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p11-03",
+    "chapterId": "tg-physics-11",
+    "clauseId": "tg26-p11-03",
+    "title": "Continuity and Bernoulli",
+    "explanation": "For steady incompressible flow, Av is constant. Along a streamline of ideal nonviscous flow, p+ρv²/2+ρgh is constant.",
+    "workedExample": "For ideal level water flow with density 1000 kg/m³, speed increases from 2 to 4 m/s. Static pressure decreases by ½×1000×(16−4)=6000 Pa.",
+    "misconception": "Continuity alone predicts speed, not the pressure difference in a real dissipative pipe.",
+    "faq": {
+      "question": "When does Bernoulli require caution?",
+      "answer": "With large viscous losses, pumps, turbines, or compressibility effects, additional energy terms may be needed."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p13-05",
+    "chapterId": "tg-physics-13",
+    "clauseId": "tg26-p13-05",
+    "title": "Carnot efficiency",
+    "explanation": "A reversible engine between absolute temperatures TH and TC has efficiency 1−TC/TH, with TH>TC>0.",
+    "workedExample": "For reservoirs 600 K and 300 K, maximum reversible efficiency is 50%. Receiving 800 J per cycle allows at most 400 J of work.",
+    "misconception": "Never substitute Celsius temperatures directly into the ratio.",
+    "faq": {
+      "question": "Can a real engine exceed this efficiency?",
+      "answer": "No, for the same two thermal reservoirs."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p14-03",
+    "chapterId": "tg-physics-14",
+    "clauseId": "tg26-p14-03",
+    "title": "Equipartition and internal energy",
+    "explanation": "For an ideal gas in the classical equipartition regime, each active quadratic degree of freedom contributes ½kBT per molecule. U=(f/2)nRT.",
+    "workedExample": "For a monatomic ideal gas f=3; two moles at 300 K have U=3RT, about 7.48 kJ.",
+    "misconception": "Vibrational modes may be inactive at lower temperatures; do not count every mode automatically.",
+    "faq": {
+      "question": "What is CV for a classical monatomic ideal gas?",
+      "answer": "The molar constant-volume heat capacity is 3R/2."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p16-02",
+    "chapterId": "tg-physics-16",
+    "clauseId": "tg26-p16-02",
+    "title": "Critical angle and total internal reflection",
+    "explanation": "From a denser optical medium to a rarer one, the critical angle satisfies sin C=n₂/n₁, with n₁>n₂. Total internal reflection occurs above C.",
+    "workedExample": "For glass n=1.5 to air n≈1, C≈41.8°. An incidence angle of 50° gives total internal reflection.",
+    "misconception": "There is no critical angle for propagation from lower to higher refractive index.",
+    "faq": {
+      "question": "What happens at exactly the critical angle?",
+      "answer": "The refracted ray travels along the interface in the geometrical-optics model."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p17-04",
+    "chapterId": "tg-physics-17",
+    "clauseId": "tg26-p17-04",
+    "title": "Single-slit diffraction minima",
+    "explanation": "For Fraunhofer diffraction at a slit of width a, dark minima satisfy a sinθ=mλ for nonzero integers m. Smaller slits produce a wider central maximum.",
+    "workedExample": "With a=0.20 mm and λ=500 nm, first minimum has sinθ=0.0025, approximately 0.143°.",
+    "misconception": "Do not use the double-slit fringe-spacing rule for single-slit minima.",
+    "faq": {
+      "question": "What happens when the slit width doubles?",
+      "answer": "For small angles the angular width of the central maximum halves."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p19-05",
+    "chapterId": "tg-physics-19",
+    "clauseId": "tg26-p19-05",
+    "title": "Capacitors in series and parallel",
+    "explanation": "Parallel capacitors have common voltage and capacitances add. Series capacitors have equal charge magnitude when initially uncharged intermediate nodes are isolated; reciprocals add.",
+    "workedExample": "3 μF and 6 μF in series have equivalent capacitance 2 μF; in parallel they have 9 μF.",
+    "misconception": "The series equivalent is smaller than either positive component capacitance.",
+    "faq": {
+      "question": "What is stored electrostatic energy?",
+      "answer": "U=½CV²=Q²/(2C)=½QV for a linear capacitor."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p21-01",
+    "chapterId": "tg-physics-21",
+    "clauseId": "tg26-p21-01",
+    "title": "Charged-particle circular motion",
+    "explanation": "A charge moving perpendicular to a uniform magnetic field experiences force magnitude |q|vB. Balancing with mv²/r gives r=mv/(|q|B) in the nonrelativistic regime.",
+    "workedExample": "At fixed particle mass, charge magnitude and field, doubling speed doubles orbit radius.",
+    "misconception": "Magnetic force changes direction of velocity but does no work.",
+    "faq": {
+      "question": "What if the velocity also has a parallel component?",
+      "answer": "The perpendicular component circles while the parallel component produces helical motion."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p22-04",
+    "chapterId": "tg-physics-22",
+    "clauseId": "tg26-p22-04",
+    "title": "Magnetic material response",
+    "explanation": "Diamagnetic materials have weak negative susceptibility; paramagnetic materials weak positive susceptibility; ferromagnets may show strong response and hysteresis.",
+    "workedExample": "Removing the external field from a typical paramagnetic sample removes most induced magnetization, while a ferromagnet may retain remanent magnetization.",
+    "misconception": "Not all metals are ferromagnetic.",
+    "faq": {
+      "question": "What is coercivity?",
+      "answer": "The reverse field magnitude needed to bring magnetization or flux density to zero under the specified hysteresis convention."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p23-02",
+    "chapterId": "tg-physics-23",
+    "clauseId": "tg26-p23-02",
+    "title": "Faraday and Lenz",
+    "explanation": "Induced emf equals the negative rate of change of magnetic flux linkage, ε=−N dΦ/dt for N identical linked turns.",
+    "workedExample": "A 50-turn coil has flux per turn decrease by 0.04 Wb in 0.2 s. Average emf magnitude is 10 V.",
+    "misconception": "Use flux per turn or total flux linkage consistently; do not count N twice.",
+    "faq": {
+      "question": "What determines the induced current direction?",
+      "answer": "Lenz's law: its magnetic effect opposes the change producing it."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p25-01",
+    "chapterId": "tg-physics-25",
+    "clauseId": "tg26-p25-01",
+    "title": "Displacement current",
+    "explanation": "Maxwell's displacement-current term in vacuum is ε₀ dΦE/dt, accounting for changing electric flux even where conduction current is absent.",
+    "workedExample": "In an ideal charging parallel-plate capacitor, changing electric flux between plates gives a displacement current equal in magnitude to the wire conduction current.",
+    "misconception": "Displacement current does not mean charges physically cross the vacuum gap.",
+    "faq": {
+      "question": "Why is it important?",
+      "answer": "It makes the magnetic-field law consistent with charge conservation for time-varying fields."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p26-04",
+    "chapterId": "tg-physics-26",
+    "clauseId": "tg26-p26-04",
+    "title": "Matter wavelength",
+    "explanation": "The de Broglie wavelength is h/p. A nonrelativistic particle accelerated from rest through potential magnitude V has p=√(2m|q|V).",
+    "workedExample": "Increasing an electron's accelerating voltage from V to 4V halves its de Broglie wavelength.",
+    "misconception": "The square-root voltage relation assumes nonrelativistic motion.",
+    "faq": {
+      "question": "Can neutral particles have a matter wavelength?",
+      "answer": "Yes, any particle with momentum has a de Broglie wavelength."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p27-03",
+    "chapterId": "tg-physics-27",
+    "clauseId": "tg26-p27-03",
+    "title": "Hydrogen spectral transitions",
+    "explanation": "For hydrogen in the Bohr model, En=−13.6/n² eV. Emission energy is the positive difference between initial and final levels.",
+    "workedExample": "A hydrogen transition from n=2 to n=1 releases 13.6(1−1/4)=10.2 eV, the first Lyman-series line.",
+    "misconception": "An emitted photon energy is positive even though both bound-state energies are negative.",
+    "faq": {
+      "question": "Which transitions form the Balmer series?",
+      "answer": "Transitions ending at n=2."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p28-03",
+    "chapterId": "tg-physics-28",
+    "clauseId": "tg26-p28-03",
+    "title": "Radioactive decay and half-life",
+    "explanation": "For a constant decay probability, N=N₀e^(−λt) and T½=ln2/λ. Activity magnitude is λN.",
+    "workedExample": "If initial activity is 800 Bq and half-life 5 h, after 20 h four half-lives have elapsed, giving expected activity 800/16=50 Bq.",
+    "misconception": "Half-life is not the time for every nucleus to decay.",
+    "faq": {
+      "question": "Can individual decay times be predicted exactly?",
+      "answer": "No; the decay law describes statistical behavior of a population."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-p29-07",
+    "chapterId": "tg-physics-29",
+    "clauseId": "tg26-p29-07",
+    "title": "Logic gates and truth tables",
+    "explanation": "AND gives 1 only when both inputs are 1; OR gives 1 when either input is 1; NOT reverses the input. NAND is the complement of AND.",
+    "workedExample": "For A=0 and B=0, NOR gives 1 because OR gives 0. If either input becomes 1, NOR gives 0.",
+    "misconception": "A logic truth table describes logical states, not exact circuit voltages.",
+    "faq": {
+      "question": "Why is NAND called universal?",
+      "answer": "NOT, AND and OR can each be constructed from NAND gates, allowing arbitrary Boolean logic."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-c1-05",
+    "chapterId": "tg-atomic-structure",
+    "clauseId": "tg26-c1-05",
+    "title": "Electron configuration rules",
+    "explanation": "Aufbau is a useful orbital-filling ordering, Pauli limits an orbital to two opposite-spin electrons, and Hund favors singly occupying degenerate orbitals before pairing.",
+    "workedExample": "Nitrogen has 1s²2s²2p³. Its three 2p electrons occupy separate orbitals with parallel spins in the ground-state orbital picture.",
+    "misconception": "Orbital filling order has exceptions; distinguish a neutral atom from its ion.",
+    "faq": {
+      "question": "How many unpaired electrons does ground-state nitrogen have?",
+      "answer": "Three."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-c2-03",
+    "chapterId": "tg-chemistry-02",
+    "clauseId": "tg26-c2-03",
+    "title": "Isoelectronic ionic radii",
+    "explanation": "Isoelectronic species have equal electron counts. For comparable ions, increasing nuclear charge generally contracts the electron cloud.",
+    "workedExample": "S²⁻, Cl⁻, K⁺ and Ca²⁺ each contain 18 electrons. Nuclear charges increase from 16 to 20, so this is also the order of decreasing ionic size.",
+    "misconception": "Do not compare isoelectronic ionic radii solely by atomic number without checking electron count.",
+    "faq": {
+      "question": "Why compare species with the same electron count?",
+      "answer": "Holding electron count constant helps isolate the effect of nuclear charge."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-c5-04",
+    "chapterId": "tg-chemistry-05",
+    "clauseId": "tg26-c5-04",
+    "title": "Limiting reagent",
+    "explanation": "Divide each reactant's available moles by its stoichiometric coefficient. The smallest ratio sets the reaction extent for complete ideal conversion.",
+    "workedExample": "For N₂+3H₂→2NH₃, 2 mol N₂ and 3 mol H₂ permit reaction extents 2 and 1 mol respectively. Hydrogen limits; 2 mol NH₃ forms and 1 mol N₂ remains.",
+    "misconception": "Compare mole-to-coefficient ratios, not raw masses or mole counts.",
+    "faq": {
+      "question": "What determines maximum product amount?",
+      "answer": "The limiting reagent's available moles divided by its coefficient, multiplied by the product coefficient."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-c7-06",
+    "chapterId": "tg-chemistry-07",
+    "clauseId": "tg26-c7-06",
+    "title": "Buffer capacity and pH",
+    "explanation": "For an ideal dilute weak-acid buffer, pH=pKa+log([A⁻]/[HA]). Added small amounts of acid or base are consumed by the conjugate components.",
+    "workedExample": "For acetic acid/acetate with pKa≈4.76 and ratio [A⁻]/[HA]=10, approximate pH is 5.76.",
+    "misconception": "A buffer resists pH changes within its capacity; it does not hold pH perfectly constant.",
+    "faq": {
+      "question": "When is pH approximately pKa?",
+      "answer": "When the conjugate acid and base activities are approximately equal."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-c13-04",
+    "chapterId": "tg-chemistry-13",
+    "clauseId": "tg26-c13-04",
+    "title": "Resonance and inductive effects",
+    "explanation": "Resonance delocalizes electrons through connected orbitals; the inductive effect is polarization transmitted through sigma bonds. They are distinct contributions to reactivity.",
+    "workedExample": "Acetate's negative charge is delocalized across two equivalent oxygen atoms, stabilizing it relative to a localized alkoxide charge.",
+    "misconception": "Resonance contributors do not represent molecules rapidly switching between structures.",
+    "faq": {
+      "question": "Why is acetic acid more acidic than ethanol?",
+      "answer": "Its conjugate base is stabilized by resonance across two oxygen atoms."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-c15-04",
+    "chapterId": "tg-chemistry-15",
+    "clauseId": "tg26-c15-04",
+    "title": "Colligative properties",
+    "explanation": "For ideal dilute solutions, freezing-point depression ΔTf=iKf m and boiling-point elevation ΔTb=iKb m depend on effective solute-particle concentration.",
+    "workedExample": "A dilute aqueous 0.20 molal nonelectrolyte solution with Kb=0.512 K kg/mol has boiling-point elevation 0.1024 K under the ideal model.",
+    "misconception": "Use molality, not molarity, in these standard expressions.",
+    "faq": {
+      "question": "Why may electrolyte solutions deviate from integer i?",
+      "answer": "Ion interactions and incomplete dissociation can alter the effective particle response."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-c22-03",
+    "chapterId": "tg-chemistry-22",
+    "clauseId": "tg26-c22-03",
+    "title": "Enzyme specificity",
+    "explanation": "Enzymes increase reaction rate by lowering activation free energy along an alternative pathway. Substrate recognition and catalytic residues contribute to specificity.",
+    "workedExample": "An enzyme that hydrolyzes a particular glycosidic linkage may not hydrolyze its stereochemical alternative because the substrate fits differently.",
+    "misconception": "Enzymes do not change equilibrium free-energy differences or equilibrium constants.",
+    "faq": {
+      "question": "Why can extreme pH lower enzyme activity?",
+      "answer": "It can change ionization of catalytic groups and disrupt protein structure."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-c25-05",
+    "chapterId": "tg-chemistry-25",
+    "clauseId": "tg26-c25-05",
+    "title": "Aldehyde and ketone identification",
+    "explanation": "Tollens' reagent typically oxidizes aldehydes to carboxylates while reducing silver ions. Ordinary ketones generally do not give that response; some reducing compounds are exceptions.",
+    "workedExample": "Ethanal usually gives a positive silver-mirror test, whereas propanone ordinarily does not.",
+    "misconception": "A positive test alone is not unique proof of an aldehyde in every possible mixture.",
+    "faq": {
+      "question": "What structural condition supports aldol reactions?",
+      "answer": "An enolizable carbonyl compound needs at least one suitable alpha hydrogen to act as the enolate donor."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-c26-02",
+    "chapterId": "tg-chemistry-26",
+    "clauseId": "tg26-c26-02",
+    "title": "Amine basicity",
+    "explanation": "Basicity depends on availability of the nitrogen lone pair and stabilization of the conjugate acid. Resonance, induction and solvation all matter.",
+    "workedExample": "Aniline is generally less basic than methylamine in water because its lone pair participates in aromatic conjugation.",
+    "misconception": "A universal ordering of alkylamines across all solvents is unreliable.",
+    "faq": {
+      "question": "Why does protonation reduce lone-pair availability?",
+      "answer": "The lone pair forms a bond to H⁺, producing the conjugate acid."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-b1-06",
+    "chapterId": "tg-botany-01",
+    "clauseId": "tg26-b1-06",
+    "title": "Alternation of generations",
+    "explanation": "Plant life cycles alternate a haploid gametophyte producing gametes and a diploid sporophyte producing spores by meiosis.",
+    "workedExample": "A fern sporophyte produces haploid spores; a spore grows into a gametophyte that produces gametes. Fertilization restores the diploid sporophyte stage.",
+    "misconception": "Spores are not gametes; spores can develop without fusing with another cell.",
+    "faq": {
+      "question": "Which phase is dominant in flowering plants?",
+      "answer": "The diploid sporophyte; gametophytes are highly reduced."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-b2-04",
+    "chapterId": "tg-botany-02",
+    "clauseId": "tg26-b2-04",
+    "title": "Placentation and ovary structure",
+    "explanation": "Placentation describes ovule arrangement within the ovary. Axile placentation has ovules attached to a central axis in a partitioned ovary; parietal placentation places them on the inner wall.",
+    "workedExample": "A tomato ovary with locules surrounding a central placenta illustrates axile placentation.",
+    "misconception": "Do not confuse placentation with aestivation, which describes arrangement of floral parts in a bud.",
+    "faq": {
+      "question": "What is marginal placentation?",
+      "answer": "Ovules occur along the fused margin of a single carpel, as in pea."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-b3-04",
+    "chapterId": "tg-plant-reproduction",
+    "clauseId": "tg26-b3-04",
+    "title": "Double fertilization in angiosperms",
+    "explanation": "One sperm nucleus fuses with the egg to form a diploid zygote. Another fuses with the central cell containing the polar nuclei, commonly producing a triploid primary endosperm nucleus.",
+    "workedExample": "In a typical flowering plant with somatic chromosome number 2n=24, sperm and egg each have 12 chromosomes. The zygote has 24 and the primary endosperm nucleus typically 36.",
+    "misconception": "Pollen transfer is pollination; fusion of gametes is fertilization.",
+    "faq": {
+      "question": "What develops into the seed?",
+      "answer": "The ovule after fertilization in the usual sexual reproductive pathway."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-b5-07",
+    "chapterId": "tg-botany-05",
+    "clauseId": "tg26-b5-07",
+    "title": "Meiosis and chromosome number",
+    "explanation": "Meiosis has one round of DNA replication followed by two divisions. Homologs separate in meiosis I, and sister chromatids generally separate in meiosis II.",
+    "workedExample": "A cell with 2n=8 has 8 chromosomes and 16 chromatids after replication; each final product generally contains 4 chromosomes.",
+    "misconception": "DNA replication doubles DNA content but does not double chromosome number measured by centromeres.",
+    "faq": {
+      "question": "Why does crossing over matter?",
+      "answer": "Exchange between homologous chromatids can create new combinations of alleles."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-b10-04",
+    "chapterId": "tg-botany-10",
+    "clauseId": "tg26-b10-04",
+    "title": "Linkage and recombination",
+    "explanation": "Genes on the same chromosome may be inherited together. Crossing over can separate linked alleles; recombination frequency estimates map distance for relatively short intervals.",
+    "workedExample": "If 80 of 1,000 testcross offspring are recombinant, the observed recombination frequency is 8%, corresponding approximately to 8 cM for a short interval.",
+    "misconception": "Recombination frequency does not exceed 50% in the standard two-locus analysis.",
+    "faq": {
+      "question": "Does 50% prove loci lie on different chromosomes?",
+      "answer": "No; distant loci on the same chromosome can also behave as unlinked."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-b11-06",
+    "chapterId": "tg-botany-11",
+    "clauseId": "tg26-b11-06",
+    "title": "Lac operon regulation",
+    "explanation": "In the standard E. coli model, allolactose reduces repressor binding to the operator, while low glucose promotes cAMP–CAP activation. Strong expression generally requires lactose availability and low glucose.",
+    "workedExample": "Without lactose, the repressor blocks transcription substantially even if glucose is low.",
+    "misconception": "An inducer relieves repression; it does not automatically ensure maximum transcription in every nutrient condition.",
+    "faq": {
+      "question": "What do the structural genes encode?",
+      "answer": "Proteins involved in lactose utilization, including β-galactosidase and permease."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-b12-03",
+    "chapterId": "tg-botany-12",
+    "clauseId": "tg26-b12-03",
+    "title": "PCR and separation principles",
+    "explanation": "PCR amplifies a selected DNA region using primers and repeated denaturation, annealing and extension. Gel electrophoresis separates DNA fragments primarily by size under typical conditions.",
+    "workedExample": "Starting with two target DNA molecules and ideal doubling over six PCR cycles gives 2×2⁶=128 molecules. A DNA ladder provides size references for a gel.",
+    "misconception": "Real PCR efficiency may fall below 100%; amplification is not limitless.",
+    "faq": {
+      "question": "Why are primers required in PCR?",
+      "answer": "They define target boundaries and supply starting points for polymerase extension."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-b13-03",
+    "chapterId": "tg-botany-13",
+    "clauseId": "tg26-b13-03",
+    "title": "Plant tissue culture",
+    "explanation": "Totipotency is the developmental potential of a cell to regenerate a complete organism under suitable conditions. Plant tissue culture uses sterile media and growth-regulator control.",
+    "workedExample": "A shoot-tip explant can be propagated into multiple shoots and rooted plantlets under suitable culture conditions.",
+    "misconception": "Totipotency is a potential, not a guarantee that any cell regenerates in any medium.",
+    "faq": {
+      "question": "Why is asepsis important?",
+      "answer": "Microbial contamination competes for nutrients and can damage the cultured tissue."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-z1-04",
+    "chapterId": "tg-zoology-01",
+    "clauseId": "tg26-z1-04",
+    "title": "Levels of biodiversity",
+    "explanation": "Genetic diversity is variation within species; species diversity concerns the variety and relative abundance of species; ecosystem diversity concerns habitats and ecological systems.",
+    "workedExample": "Two genetically distinct rice varieties illustrate genetic diversity, while a wetland containing many animal species illustrates species diversity.",
+    "misconception": "A large population of a single species does not necessarily indicate high species diversity.",
+    "faq": {
+      "question": "What does species richness count?",
+      "answer": "The number of species present, without directly measuring their relative abundance."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-z4-01",
+    "chapterId": "tg-zoology-04",
+    "clauseId": "tg26-z4-01",
+    "title": "Diagnostic chordate features",
+    "explanation": "Chordates possess a notochord, dorsal hollow nerve cord, pharyngeal slits, post-anal tail and endostyle or thyroid homolog at some stage of development.",
+    "workedExample": "An adult tunicate may lose conspicuous larval notochord and tail, yet its tadpole-like larva displays chordate traits.",
+    "misconception": "A vertebral column is not required of every chordate.",
+    "faq": {
+      "question": "How are vertebrates related to chordates?",
+      "answer": "Vertebrates form a subgroup within Chordata."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-z6-01",
+    "chapterId": "tg-zoology-06",
+    "clauseId": "tg26-z6-01",
+    "title": "Host and vector relationships",
+    "explanation": "A definitive host is where a parasite undergoes sexual reproduction or reaches sexual maturity; an intermediate host supports other developmental stages. A vector transmits an infectious agent.",
+    "workedExample": "For Plasmodium, the female Anopheles mosquito supports sexual reproduction and transmits the parasite; humans support asexual stages.",
+    "misconception": "The host with the most obvious disease symptoms is not necessarily the definitive host.",
+    "faq": {
+      "question": "Why is the mosquito a vector in malaria?",
+      "answer": "It transmits the parasite between susceptible hosts during blood feeding."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-z8-07",
+    "chapterId": "tg-zoology-08",
+    "clauseId": "tg26-z8-07",
+    "title": "Logistic population growth",
+    "explanation": "The logistic model dN/dt=rN(1−N/K) includes carrying capacity K. Growth slows as N approaches K under fixed model assumptions.",
+    "workedExample": "At N=K/2, the instantaneous increase is rK/4, the maximum of the ideal logistic curve.",
+    "misconception": "Carrying capacity can change with environment and resource availability.",
+    "faq": {
+      "question": "How does exponential growth differ?",
+      "answer": "It uses dN/dt=rN without a limiting carrying-capacity term."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-z13-02",
+    "chapterId": "tg-zoology-13",
+    "clauseId": "tg26-z13-02",
+    "title": "Hormonal regulation of ovulation",
+    "explanation": "In a typical ovarian cycle, rising estradiol from the dominant follicle can trigger positive feedback and the LH surge, which precedes ovulation. The corpus luteum then produces progesterone.",
+    "workedExample": "A sustained preovulatory estradiol rise is followed by an LH surge; progesterone generally increases in the luteal phase.",
+    "misconception": "The LH surge is not the same as menstrual bleeding, and timing varies among individuals.",
+    "faq": {
+      "question": "What is the role of luteal progesterone?",
+      "answer": "It supports the secretory endometrium for possible implantation."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-z15-04",
+    "chapterId": "tg-zoology-15",
+    "clauseId": "tg26-z15-04",
+    "title": "Hardy–Weinberg equilibrium",
+    "explanation": "For a two-allele locus with frequencies p and q, p+q=1; under ideal Hardy–Weinberg conditions, genotype frequencies are p², 2pq and q².",
+    "workedExample": "Under Hardy–Weinberg assumptions, recessive homozygote frequency 0.16 gives q=0.4 and p=0.6; heterozygote frequency is 0.48.",
+    "misconception": "The recessive phenotype frequency is not the recessive allele frequency.",
+    "faq": {
+      "question": "What can disturb the ideal equilibrium?",
+      "answer": "Selection, migration, mutation, genetic drift and nonrandom mating can alter relevant frequencies or assumptions."
+    },
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-search-depth-z16-03",
+    "chapterId": "tg-zoology-16",
+    "clauseId": "tg26-z16-03",
+    "title": "ECG and EEG distinction",
+    "explanation": "An ECG records electrical activity associated with the heart through surface electrodes; an EEG records electrical potential patterns associated with brain activity.",
+    "workedExample": "In a standard ECG, QRS chiefly represents ventricular depolarization, while an EEG can show rhythmic patterns of cerebral electrical activity.",
+    "misconception": "An electrical recording is not a direct image of anatomical structure.",
+    "faq": {
+      "question": "Which instrument measures blood pressure?",
+      "answer": "A sphygmomanometer or another validated blood-pressure monitor, not an ECG or EEG alone."
+    },
+    "review": "draft",
+    "publicationReady": false
+  }
+]
