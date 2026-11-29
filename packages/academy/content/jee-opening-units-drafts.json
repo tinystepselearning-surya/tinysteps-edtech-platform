@@ -123,6 +123,30 @@
         {
           "kind": "retrieval",
           "text": "State all three equivalence properties, explain how a codomain affects surjectivity, and describe the order of operations in g∘f."
+        },
+        {
+          "kind": "explanation",
+          "text": "Relation types. Reflexivity, symmetry and transitivity are independent properties of relations on a set. An empty relation on a nonempty set is symmetric and transitive vacuously but not reflexive. The identity relation has exactly the diagonal pairs and satisfies all three properties. The universal relation includes every ordered pair and also satisfies all three. An equivalence relation partitions the set into disjoint classes."
+        },
+        {
+          "kind": "worked-example",
+          "text": "On A = {1,2,3}, let aRb mean a divides b. Every element divides itself, and divisibility chains, so R is reflexive and transitive. It is not symmetric because 1 divides 2 but 2 does not divide 1."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "On {1,2}, classify R = {(1,1),(2,2),(1,2)}. Check: it is reflexive and transitive, but not symmetric since (2,1) is missing."
+        },
+        {
+          "kind": "explanation",
+          "text": "Into and onto functions. The range is the set of actual output values; the codomain is specified as part of the function. An onto function has range equal to its codomain. An into function is not onto: at least one codomain value is missed. Into does not imply one-to-one; a function may be into and injective, or into and many-to-one."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For f from {1,2} to {a,b,c} with f(1)=a and f(2)=b, the range is {a,b}. The function is one-to-one and into, because c is missed. If both inputs map to a, the function is many-to-one and into."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify f(x)=x²+1 from real numbers to real numbers, and again from nonnegative real numbers to [1,∞). Check: first is many-to-one and into; second is one-to-one and onto."
         }
       ]
     }
