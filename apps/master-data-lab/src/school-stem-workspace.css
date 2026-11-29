@@ -70,3 +70,8 @@
  .stem-workspace .stem-lesson svg[role="img"] { max-height:210px; max-width:95%; break-inside:avoid; }
  .stem-workspace .stem-example,.stem-workspace .stem-investigation,.stem-workspace fieldset { break-inside:avoid; }
 }
+
+.stem-workspace .stem-concept-illustration { margin:1rem 0; padding:1rem; border:1px solid var(--stem-line); border-radius:.9rem; background:#f7fbfb; }
+.stem-workspace .stem-concept-illustration figcaption { font-size:.95rem; line-height:1.5; color:var(--stem-ink); }
+.stem-workspace .stem-practice-step { font-weight:700; color:var(--stem-accent); font-size:.9rem; }
+@media print { .stem-workspace .stem-concept-illustration { break-inside:avoid; } }
