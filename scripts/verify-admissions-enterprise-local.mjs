@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {resolve,extname} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {createReviewSessionGateway} from './admissions-enterprise-local-session.mjs';
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root);
 const pin=JSON.parse(readFileSync(new URL('infrastructure/admissions/w079c-integration-pin.json',root),'utf8'));
 const [mode,adminArg]=process.argv.slice(2);
@@ -21,7 +22,7 @@ assert.equal(git(['rev-parse','HEAD']),pin.adminRef,'Wrong administration commit
 assert.equal(git(['status','--porcelain','--untracked-files=no']),'','Administration tracked files modified');
 const load=path=>import(pathToFileURL(resolve(admin,'infrastructure/admissions/emulator',path)).href);
 const {openStaffEmulator,assertEmulatorEnvironment}=await load('staff-service.mjs');
-const {createCanonicalStaffService}=await load('canonical-staff-service.mjs');
+const {createCanonicalStaffService,reviewCollections,reviewGrantKey}=await load('canonical-staff-service.mjs');
 const {createCanonicalPortalServer}=await load('canonical-portal-server.mjs');
 const {seedAcademicPilot}=await load('seed-academic-pilot.mjs');
 assertEmulatorEnvironment();
@@ -41,18 +42,19 @@ assert.equal(config.hosting.site,'tiny-steps-admissions-preview');
 const publicHeaders=Object.fromEntries(config.hosting.headers[0].headers.map(x=>[x.key,x.value]));
 assert.match(publicHeaders['Content-Security-Policy'],/connect-src 'none'/);
 assert.match(publicHeaders['X-Robots-Tag'],/noindex/);
-const env=openStaffEmulator();let server,browser;
+const env=openStaffEmulator();let server,browser,gateway;
 const origin=pin.origin;
 try{
  const svc=createCanonicalStaffService({...env,deliverInvitation:null,enableActivationReview:false});
  server=createCanonicalPortalServer(svc,{mailbox:null});
  const handlers=server.listeners('request');assert.equal(handlers.length,1);
  const canonical=handlers[0];server.removeListener('request',canonical);
+ gateway=createReviewSessionGateway({canonical,server,service:svc,admin,assertEmulatorEnvironment});
  // Public static file allowlist only; no reverse proxy or rewritten origin.
  // Original canonical handler keeps its exact host, auth, scope and body checks.
  server.on('request',(req,res)=>{
   if(req.headers.host!=='127.0.0.1:4178'||req.socket.remoteAddress!=='127.0.0.1'){res.writeHead(403,publicHeaders);return res.end();}
-  if(req.url==='/surya'||req.url?.startsWith('/surya/'))return canonical.call(server,req,res);
+  if(req.url==='/surya'||req.url?.startsWith('/surya/'))return void gateway.handle(req,res);
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,publicHeaders);return res.end();}
   const f=files.get(req.url);
   if(!f){res.writeHead(404,{...publicHeaders,'Content-Type':mime['.html']});return res.end(req.method==='HEAD'?undefined:files.get('/404.html').bytes);}
@@ -66,7 +68,7 @@ try{
   await new Promise(ok=>{for(const s of ['SIGINT','SIGTERM'])process.once(s,ok);});
  }else{
   const password=randomUUID(),fixture=await seedAcademicPilot(env,{password});
-  const post=(name,body,token=null,from=origin)=>fetch(origin+'/surya/api/'+name,{method:'POST',headers:{origin:from,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),redirect:'manual'});
+  const post=(name,body,cookie=null,from=origin,authorization=null)=>fetch(origin+'/surya/api/'+name,{method:'POST',headers:{origin:from,'Content-Type':'application/json',...(cookie?{Cookie:cookie}:{}),...(authorization?{Authorization:authorization}:{})},body:JSON.stringify(body),redirect:'manual'});
   for(const path of manifest.routes){
    const r=await fetch(origin+path);assert.equal(r.status,200);assert.match(r.headers.get('content-security-policy'),/connect-src 'none'/);assert.match(r.headers.get('x-robots-tag'),/noindex/);
    assert.equal(sha(Buffer.from(await r.arrayBuffer())),sha(files.get(path).bytes));
@@ -75,16 +77,20 @@ try{
    const r=await fetch(origin+path);assert.equal(r.status,200);assert.match(r.headers.get('content-security-policy'),/connect-src 'self'/);assert.equal(r.headers.get('cache-control'),'no-store');assert.match(r.headers.get('x-robots-tag'),/noindex/);
   }
   for(const op of ['list','institution-context','academic-context']){
-   assert.equal((await post(op,{})).status,403);
-   assert.equal((await post(op,{},fixture.idToken,'https://example.invalid')).status,403);
+   assert.equal((await post(op,{})).status,401);
+   assert.equal((await post(op,{},null,'https://example.invalid')).status,403);assert.equal((await post(op,{},null,origin,'Bearer '+fixture.idToken)).status,403);
   }
   const login=await post('login',{email:'sample-canonical-owner@example.invalid',password});assert.equal(login.status,200);
-  const session=await login.json();assert.equal(session.productionAuthorized,false);assert.equal(typeof session.token,'string');
-  const staff=await post('list',{limit:8,after:null},session.token);assert.equal(staff.status,200);assert.ok(Array.isArray((await staff.json()).people));
-  const institutions=await post('institution-context',{},session.token);assert.equal(institutions.status,200);assert.ok((await institutions.json()).campusScopes.length>0);
-  const academic=await post('academic-context',{},session.token);assert.equal(academic.status,200);const scopes=(await academic.json()).scopes;assert.deepEqual(new Set(scopes.map(x=>x.channel)),new Set(['physical','online']));
+  const session=await login.json();assert.deepEqual(session,{authenticated:true,productionAuthorized:false});const setCookie=login.headers.get('set-cookie');assert.match(setCookie,/HttpOnly; SameSite=Strict; Max-Age=1800/);assert.match(setCookie,/Path=\/surya\//);const handle=setCookie.split(';')[0];assert.equal((await post('review-session-status',{},handle)).status,200);assert.equal((await post('review-session-status',{},handle,'https://example.invalid')).status,403);
+  const staff=await post('list',{limit:8,after:null},handle);assert.equal(staff.status,200);assert.ok(Array.isArray((await staff.json()).people));
+  const institutions=await post('institution-context',{},handle);assert.equal(institutions.status,200);assert.ok((await institutions.json()).campusScopes.length>0);
+  const academic=await post('academic-context',{},handle);assert.equal(academic.status,200);const scopes=(await academic.json()).scopes;assert.deepEqual(new Set(scopes.map(x=>x.channel)),new Set(['physical','online']));
   for(const path of ['/surya/api/session','/surya/api/crm-intake','/surya/crm/','/sitemap.xml','/__/firebase/init.json','/not-a-route/'])assert.equal((await fetch(origin+path)).status,404,path);
-  assert.equal((await post('crm-intake',{},session.token)).status,404);
+  assert.equal((await post('crm-intake',{},handle)).status,404);
+  assert.equal((await post('review-session-logout',{},handle,'https://example.invalid')).status,403);
+  assert.equal((await post('review-session-logout',{},handle)).status,200);
+  assert.equal((await post('review-session-status',{},handle)).status,401);
+  assert.equal((await post('list',{limit:8,after:null},handle)).status,401);
   assert.equal((await fetch(origin+'/sri-rama/apply/',{method:'POST'})).status,405);
   const {chromium}=await import('playwright');browser=await chromium.launch({headless:true});
   const observations=[];
@@ -94,18 +100,28 @@ try{
    const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(origin+'/');assert.match(await page.locator('h1').innerText(),/Big ambitions/);
    await page.goto(origin+'/sri-rama/');assert.equal(await page.locator('#admissions-enquiry').count(),1);
+   await page.goto(origin+pin.adminPages[0]);await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.ok(await page.locator('#login').isVisible());
+   await page.locator('#email').fill('sample-canonical-owner@example.invalid');await page.locator('#password').fill(password);
+   await page.locator('#signin').click();await page.locator('#workspace').waitFor({state:'visible'});
+   const cookies=await ctx.cookies(origin+'/surya/');assert.equal(cookies.length,1);assert.equal(cookies[0].httpOnly,true);assert.equal(cookies[0].sameSite,'Strict');assert.equal(cookies[0].path,'/surya/');
    for(const path of pin.adminPages){
-    await page.goto(origin+path);assert.ok(await page.locator('#login').isVisible());
-    await page.locator('#email').fill('sample-canonical-owner@example.invalid');await page.locator('#password').fill(password);
-    await page.locator('#signin').click();await page.locator('#workspace').waitFor({state:'visible'});
+    await page.goto(origin+path);await page.locator('#workspace').waitFor({state:'visible'});assert.ok(!(await page.locator('#login').isVisible()));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow '+width);
+    assert.deepEqual(await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length,visibleCookie:document.cookie})),{local:0,session:0,visibleCookie:''});
    }
+   await page.locator('#logout').click();await page.locator('#login').waitFor({state:'visible'});
+   await page.goto(origin+pin.adminPages[0]);await page.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false');assert.ok(await page.locator('#login').isVisible());assert.ok(!(await page.locator('#workspace').isVisible()));
    assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);
-   observations.push({width,public:true,staff:true,institutions:true,academicCommercial:true});
+   observations.push({width,public:true,staff:true,institutions:true,academicCommercial:true,singleLogin:true,sharedLogout:true,noBrowserTokenStorage:true});
    await ctx.close();
   }
-  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmAndProductionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
+  // Fresh synthetic fixture only: revoke canonical actor grant and prove current authority wins over an existing session.
+  const again=await post('login',{email:'sample-canonical-owner@example.invalid',password});assert.equal(again.status,200);const active=again.headers.get('set-cookie').split(';')[0];
+  const user=await env.auth.getUserByEmail('sample-canonical-owner@example.invalid');const grant=env.db.collection(reviewCollections.grant).doc(reviewGrantKey(user.uid));
+  await grant.update({status:'revoked'});
+  assert.equal((await post('list',{limit:8,after:null},active)).status,403);assert.equal((await post('review-session-status',{},active)).status,401);assert.equal((await post('list',{limit:8,after:null},active)).status,401);
+  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmAndProductionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
   writeFileSync(new URL('enterprise-integration.json',evidence),JSON.stringify(result,null,2)+'\n');
   console.log('W07.9C verified '+JSON.stringify(result));
  }
-}finally{if(browser)await browser.close();if(server?.listening)await new Promise(ok=>server.close(ok));await env.close();}
+}finally{gateway?.close();if(browser)await browser.close();if(server?.listening)await new Promise(ok=>server.close(ok));await env.close();}
