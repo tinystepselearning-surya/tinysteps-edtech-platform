@@ -7,6 +7,7 @@ const need=x=>{if(!x)throw Error('Staff operation unavailable');};
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const revision=x=>Number.isSafeInteger(x)&&x>=1&&x<Number.MAX_SAFE_INTEGER;
 const snapshot=s=>s.exists?s.data():null;
+const currentStart=x=>{const ms=x instanceof Date?x.getTime():typeof x?.toMillis==='function'?x.toMillis():NaN;return Number.isFinite(ms)&&ms<=Date.now();};
 // The three review-only extensions are deliberately NOT allocated canonical record families.
 export const reviewCollections=Object.freeze({grant:'reviewCanonicalStaffGrants',link:'reviewCanonicalStaffLinks',receipt:'reviewCanonicalStaffReceipts'});
 export const reviewGrantKey=uid=>hash(uid);
@@ -26,8 +27,8 @@ export function createCanonicalStaffService({auth,db}){
   const [p,i,m,t]=await Promise.all([get(tx,'people',link.personId),get(tx,'authIdentities',link.authIdentityId),get(tx,'organisationMemberships',link.organisationMembershipId),get(tx,'tenantMemberships',link.tenantMembershipId)]);
   need(p?.personId===link.personId&&p.kind==='adult'&&p.status==='active'&&typeof p.displayName==='string'&&p.displayName.length>0&&p.displayName.length<=100);
   need(i?.authIdentityId===link.authIdentityId&&i.personId===p.personId&&i.provider==='firebase'&&typeof i.providerSubject==='string'&&i.providerSubject.length>0&&i.status==='active');
-  need(m?.organisationMembershipId===link.organisationMembershipId&&m.personId===p.personId&&m.organisationId===scope.organisationId&&m.status==='active'&&m.role==='member'&&m.effectiveEndAt===null);
-  need(t?.tenantMembershipId===link.tenantMembershipId&&t.personId===p.personId&&t.tenantId===scope.tenantId&&t.status==='active'&&t.effectiveEndAt===null);
+  need(m?.organisationMembershipId===link.organisationMembershipId&&m.personId===p.personId&&m.organisationId===scope.organisationId&&m.status==='active'&&m.role==='member'&&m.effectiveEndAt===null&&currentStart(m.effectiveStartAt));
+  need(t?.tenantMembershipId===link.tenantMembershipId&&t.personId===p.personId&&t.tenantId===scope.tenantId&&t.status==='active'&&t.effectiveEndAt===null&&currentStart(t.effectiveStartAt));
   return {p,i,m,t};
  }
  async function actor(tx,t){
@@ -37,6 +38,8 @@ export function createCanonicalStaffService({auth,db}){
   const [tenant,org]=await Promise.all([get(tx,'tenants',a.tenantId),get(tx,'organisations',a.organisationId)]);
   need(tenant?.tenantId===a.tenantId&&tenant.status==='active'&&org?.organisationId===a.organisationId&&org.tenantId===a.tenantId&&org.status==='active');
   const {i}=await linked(tx,a,a);need(i.providerSubject===t.uid);
+  const aliases=await tx.get(db.collection('authIdentities').where('providerSubject','==',t.uid).limit(2));
+  need(aliases.size===1&&aliases.docs[0].id===a.authIdentityId);
   return a;
  }
  async function target(tx,a,personId){
