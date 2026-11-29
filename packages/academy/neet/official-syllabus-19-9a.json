@@ -1,0 +1,1040 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "checkedOn": "2026-11-29",
+  "currentCycleVerified": false,
+  "publicationReady": false,
+  "source": {
+    "authority": "NMC UGMEB",
+    "noticeDate": "2025-12-22",
+    "noticeUrl": "https://nmc.org.in/whats-new/download/920",
+    "indexUrl": "https://neet.nta.nic.in/document/syllabus-for-neet-ug-2026-examination/",
+    "pdfUrl": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/01/202601081066816297.pdf",
+    "pageConvention": "One-based physical PDF page labels P3–P17, not printed syllabus page numbers",
+    "targetCycleStatus": "No official 2027 syllabus located on NMC/NTA as of check date; recheck before release"
+  },
+  "method": "Original unit scope summaries reconciled to registry; registered concept mapping is not proof of complete instructional or assessment coverage. Individual clause/resource audit and faculty approval remain required.",
+  "units": [
+    {
+      "unitId": "neet26-physics-01",
+      "subject": "physics",
+      "ordinal": 1,
+      "pdfPages": [
+        3,
+        3
+      ],
+      "scope": "Measurement, SI, resolution, precision, error propagation and dimensional reasoning",
+      "registeredConceptIds": [
+        "physics-measurement-units",
+        "physics-dimensional-check",
+        "physics-si-units",
+        "physics-least-count",
+        "physics-significant-figures",
+        "physics-measurement-error",
+        "physics-dimensional-formula",
+        "physics-dimensional-scaling"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-02",
+      "subject": "physics",
+      "ordinal": 2,
+      "pdfPages": [
+        3,
+        3
+      ],
+      "scope": "Reference frames, straight-line and planar motion, graphs, acceleration, vector algebra, relative motion, projectiles and circular motion",
+      "registeredConceptIds": [
+        "physics-motion-reference",
+        "physics-motion-graphs",
+        "physics-constant-acceleration",
+        "physics-projectile",
+        "physics-relative-circular-motion"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-03",
+      "subject": "physics",
+      "ordinal": 3,
+      "pdfPages": [
+        3,
+        3
+      ],
+      "scope": "Newtonian laws, impulse, momentum conservation, force equilibrium, friction and circular-road dynamics",
+      "registeredConceptIds": [
+        "physics-force-diagrams",
+        "physics-newton-dynamics",
+        "physics-momentum-impulse",
+        "physics-friction",
+        "physics-centripetal-dynamics"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-04",
+      "subject": "physics",
+      "ordinal": 4,
+      "pdfPages": [
+        3,
+        3
+      ],
+      "scope": "Constant and variable-force work, power, mechanical energy, spring energy, vertical loops and collisions in one or two dimensions",
+      "registeredConceptIds": [
+        "physics-work-power",
+        "physics-energy-balance",
+        "physics-spring-vertical-energy",
+        "physics-collisions"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-05",
+      "subject": "physics",
+      "ordinal": 5,
+      "pdfPages": [
+        3,
+        3
+      ],
+      "scope": "Centre of mass, torque, angular momentum, inertia and gyration, axis theorems, equilibrium and rotational kinematics",
+      "registeredConceptIds": [
+        "physics-centre-mass",
+        "physics-torque",
+        "physics-rotational-inertia",
+        "physics-angular-motion"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-06",
+      "subject": "physics",
+      "ordinal": 6,
+      "pdfPages": [
+        4,
+        4
+      ],
+      "scope": "Gravitational force, variation of g, Kepler relations, potential and orbital/escape energetics",
+      "registeredConceptIds": [
+        "physics-gravity-field",
+        "physics-gravity-potential",
+        "physics-orbits"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-07",
+      "subject": "physics",
+      "ordinal": 7,
+      "pdfPages": [
+        4,
+        4
+      ],
+      "scope": "Elastic moduli, hydrostatics, Pascal principle, viscosity, flow, surface phenomena, calorimetry, expansion and heat transport",
+      "registeredConceptIds": [
+        "physics-elasticity",
+        "physics-fluid-pressure",
+        "physics-fluid-flow",
+        "physics-surface-tension",
+        "physics-thermal-transfer"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-08",
+      "subject": "physics",
+      "ordinal": 8,
+      "pdfPages": [
+        4,
+        4
+      ],
+      "scope": "Thermal equilibrium, first and second laws, state variables, heat/work, isothermal and adiabatic change, reversibility",
+      "registeredConceptIds": [
+        "physics-thermal-equilibrium",
+        "physics-first-law",
+        "physics-thermo-processes"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-09",
+      "subject": "physics",
+      "ordinal": 9,
+      "pdfPages": [
+        4,
+        4
+      ],
+      "scope": "Ideal gas equation, compression, microscopic pressure and temperature, rms speed, degrees of freedom, equipartition, mean free path and particle count",
+      "registeredConceptIds": [
+        "physics-ideal-gas",
+        "physics-molecular-motion",
+        "physics-equipartition"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-10",
+      "subject": "physics",
+      "ordinal": 10,
+      "pdfPages": [
+        4,
+        4
+      ],
+      "scope": "Periodic motion, SHM, phase and energy, pendulum, travelling waves, superposition, reflection, standing modes and beats",
+      "registeredConceptIds": [
+        "physics-shm",
+        "physics-shm-energy",
+        "physics-traveling-waves",
+        "physics-standing-waves"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-11",
+      "subject": "physics",
+      "ordinal": 11,
+      "pdfPages": [
+        4,
+        5
+      ],
+      "scope": "Charge, Coulomb interactions, fields, dipoles, flux and Gauss applications, potential, dielectrics, capacitors and stored energy",
+      "registeredConceptIds": [
+        "physics-electric-force",
+        "physics-electric-field",
+        "physics-electric-potential",
+        "physics-capacitance"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-12",
+      "subject": "physics",
+      "ordinal": 12,
+      "pdfPages": [
+        5,
+        5
+      ],
+      "scope": "Drift, mobility, resistance, conductivity, heating and power, temperature effects, cells, Kirchhoff laws and bridge networks",
+      "registeredConceptIds": [
+        "physics-current-resistance",
+        "physics-dc-networks",
+        "physics-electrical-power"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-13",
+      "subject": "physics",
+      "ordinal": 13,
+      "pdfPages": [
+        5,
+        5
+      ],
+      "scope": "Fields of currents, force on charges and conductors, parallel currents, torque and galvanometers, dipoles and magnetic materials",
+      "registeredConceptIds": [
+        "physics-magnetic-fields",
+        "physics-magnetic-force",
+        "physics-magnetic-materials",
+        "physics-meter-conversion"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-14",
+      "subject": "physics",
+      "ordinal": 14,
+      "pdfPages": [
+        5,
+        5
+      ],
+      "scope": "Induction, eddy currents, inductance, AC impedance and resonance, average power, generator and transformer",
+      "registeredConceptIds": [
+        "physics-induction",
+        "physics-ac-circuit",
+        "physics-transformer"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-15",
+      "subject": "physics",
+      "ordinal": 15,
+      "pdfPages": [
+        5,
+        5
+      ],
+      "scope": "Displacement current, transverse EM propagation, spectrum and applications",
+      "registeredConceptIds": [
+        "physics-em-spectrum",
+        "physics-em-propagation"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-16",
+      "subject": "physics",
+      "ordinal": 16,
+      "pdfPages": [
+        5,
+        6
+      ],
+      "scope": "Reflection, refraction, lenses and mirrors, total internal reflection, prism, optical instruments, wavefronts, interference, diffraction and polarisation",
+      "registeredConceptIds": [
+        "physics-ray-optics",
+        "physics-optical-instruments",
+        "physics-wave-optics",
+        "physics-polarization"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-17",
+      "subject": "physics",
+      "ordinal": 17,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "scope": "Photoelectric observations, photon model and matter waves",
+      "registeredConceptIds": [
+        "physics-photoelectric",
+        "physics-matter-waves"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-18",
+      "subject": "physics",
+      "ordinal": 18,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "scope": "Scattering and atomic models, hydrogen levels, nuclear size, mass defect, binding and fission/fusion",
+      "registeredConceptIds": [
+        "physics-atomic-model",
+        "physics-nuclear-binding"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-19",
+      "subject": "physics",
+      "ordinal": 19,
+      "pdfPages": [
+        6,
+        6
+      ],
+      "scope": "Semiconductors, junction and special diode characteristics, rectification, regulation, prescribed logic gates",
+      "registeredConceptIds": [
+        "physics-semiconductor-diode",
+        "physics-semiconductor-devices",
+        "physics-logic-gates"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-20",
+      "subject": "physics",
+      "ordinal": 20,
+      "pdfPages": [
+        6,
+        7
+      ],
+      "scope": "Eighteen named experimental activities; tracked individually in experimental checklist",
+      "registeredConceptIds": [
+        "physics-experiment-dimensions",
+        "physics-experiment-mechanics",
+        "physics-experiment-fluids",
+        "physics-experiment-thermal-sound",
+        "physics-experiment-electric",
+        "physics-experiment-optics",
+        "physics-experiment-electronics"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-01",
+      "subject": "chemistry",
+      "ordinal": 1,
+      "pdfPages": [
+        8,
+        8
+      ],
+      "scope": "Matter, atomic theory, composition laws, particle and molar quantities, formulae and stoichiometry",
+      "registeredConceptIds": [
+        "chem-amount-substance",
+        "chem-stoichiometry",
+        "chem-matter-classification",
+        "chem-particle-model",
+        "chem-combination-laws",
+        "chem-relative-mass",
+        "chem-percent-composition",
+        "chem-empirical-formula",
+        "chem-molecular-formula",
+        "chem-balanced-equation"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-02",
+      "subject": "chemistry",
+      "ordinal": 2,
+      "pdfPages": [
+        8,
+        8
+      ],
+      "scope": "Radiation and atomic spectra, Bohr model, matter waves, uncertainty, orbitals, quantum numbers and electronic configurations",
+      "registeredConceptIds": [
+        "chem-atomic-spectra",
+        "chem-quantum-orbitals",
+        "chem-electron-configuration",
+        "chem-atomic-wave-model"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-03",
+      "subject": "chemistry",
+      "ordinal": 3,
+      "pdfPages": [
+        8,
+        8
+      ],
+      "scope": "Ionic and covalent bonding, lattice energy, polarisation, geometry, valence-bond and molecular-orbital models, metallic and hydrogen bonding",
+      "registeredConceptIds": [
+        "chem-lewis-bonding",
+        "chem-molecular-shape",
+        "chem-bond-orbitals",
+        "chem-intermolecular-bonding"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-04",
+      "subject": "chemistry",
+      "ordinal": 4,
+      "pdfPages": [
+        8,
+        9
+      ],
+      "scope": "Thermodynamic definitions, first law, heat capacities, Hess cycles, reaction enthalpies, entropy and Gibbs criteria",
+      "registeredConceptIds": [
+        "chem-thermo-state",
+        "chem-enthalpy",
+        "chem-gibbs-energy"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-05",
+      "subject": "chemistry",
+      "ordinal": 5,
+      "pdfPages": [
+        9,
+        9
+      ],
+      "scope": "Concentration units, vapour pressure and ideal/nonideal mixtures, colligative effects and molar-mass estimation",
+      "registeredConceptIds": [
+        "chem-concentration",
+        "chem-vapour-pressure",
+        "chem-colligative-properties"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-06",
+      "subject": "chemistry",
+      "ordinal": 6,
+      "pdfPages": [
+        9,
+        9
+      ],
+      "scope": "Physical and chemical equilibria, Henry relation, equilibrium constants, perturbations, acid/base equilibria, hydrolysis, buffers and solubility",
+      "registeredConceptIds": [
+        "chem-dynamic-equilibrium",
+        "chem-equilibrium-constant",
+        "chem-acid-base",
+        "chem-buffers-solubility"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-07",
+      "subject": "chemistry",
+      "ordinal": 7,
+      "pdfPages": [
+        9,
+        9
+      ],
+      "scope": "Redox balancing, conduction, ionic mobility, cell potentials, Nernst and Gibbs relations, batteries and fuel cells",
+      "registeredConceptIds": [
+        "chem-redox",
+        "chem-electrochemical-cell",
+        "chem-electrolyte-conduction"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-08",
+      "subject": "chemistry",
+      "ordinal": 8,
+      "pdfPages": [
+        9,
+        10
+      ],
+      "scope": "Rates, order/molecularity, zero/first-order kinetics, temperature effects, Arrhenius and elementary collision model",
+      "registeredConceptIds": [
+        "chem-rate-law",
+        "chem-integrated-rate",
+        "chem-activation-energy"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-09",
+      "subject": "chemistry",
+      "ordinal": 9,
+      "pdfPages": [
+        10,
+        10
+      ],
+      "scope": "Modern periodic organisation and trends across element blocks",
+      "registeredConceptIds": [
+        "chem-periodic-table",
+        "chem-periodic-trends"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-10",
+      "subject": "chemistry",
+      "ordinal": 10,
+      "pdfPages": [
+        10,
+        10
+      ],
+      "scope": "Groups 13–18: configurations, trends and distinctive first members",
+      "registeredConceptIds": [
+        "chem-p-block",
+        "chem-p-block-anomalies"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-11",
+      "subject": "chemistry",
+      "ordinal": 11,
+      "pdfPages": [
+        10,
+        10
+      ],
+      "scope": "Transition metal trends and compounds, dichromate/permanganate, lanthanoid and actinoid properties",
+      "registeredConceptIds": [
+        "chem-transition-metals",
+        "chem-transition-oxidants",
+        "chem-inner-transition"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-12",
+      "subject": "chemistry",
+      "ordinal": 12,
+      "pdfPages": [
+        10,
+        10
+      ],
+      "scope": "Coordination terminology, Werner model, naming, isomerism, bonding, colour, magnetism and applications",
+      "registeredConceptIds": [
+        "chem-coordination-names",
+        "chem-coordination-isomers",
+        "chem-crystal-field"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-13",
+      "subject": "chemistry",
+      "ordinal": 13,
+      "pdfPages": [
+        10,
+        11
+      ],
+      "scope": "Organic separation, qualitative elemental detection and quantitative elemental/formula analysis",
+      "registeredConceptIds": [
+        "chem-organic-purification",
+        "chem-organic-analysis"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-14",
+      "subject": "chemistry",
+      "ordinal": 14,
+      "pdfPages": [
+        11,
+        11
+      ],
+      "scope": "Carbon bonding, nomenclature, homologous series, isomers, intermediates, electron effects and reaction classes",
+      "registeredConceptIds": [
+        "chem-organic-names",
+        "chem-organic-isomerism",
+        "chem-organic-electron-effects",
+        "chem-organic-reaction-types"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-15",
+      "subject": "chemistry",
+      "ordinal": 15,
+      "pdfPages": [
+        11,
+        11
+      ],
+      "scope": "Alkanes and conformations, alkene/alkyne preparation and reactions, aromatic structure and substitution",
+      "registeredConceptIds": [
+        "chem-alkane-conformations",
+        "chem-alkene-alkyne",
+        "chem-aromaticity"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-16",
+      "subject": "chemistry",
+      "ordinal": 16,
+      "pdfPages": [
+        11,
+        11
+      ],
+      "scope": "Halo-compound structure, preparation, substitution, uses and environmental consequences",
+      "registeredConceptIds": [
+        "chem-halogen-bond",
+        "chem-substitution-mechanisms"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-17",
+      "subject": "chemistry",
+      "ordinal": 17,
+      "pdfPages": [
+        11,
+        12
+      ],
+      "scope": "Alcohols, phenols, ethers, carbonyl compounds and carboxylic acidity; named transformations and identification",
+      "registeredConceptIds": [
+        "chem-alcohol-phenol",
+        "chem-ether-structure",
+        "chem-carbonyl-reactivity",
+        "chem-carboxylic-acidity"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-18",
+      "subject": "chemistry",
+      "ordinal": 18,
+      "pdfPages": [
+        12,
+        12
+      ],
+      "scope": "Amines and diazonium chemistry, preparation, properties, classification and uses",
+      "registeredConceptIds": [
+        "chem-amine-basicity",
+        "chem-diazonium"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-19",
+      "subject": "chemistry",
+      "ordinal": 19,
+      "pdfPages": [
+        12,
+        12
+      ],
+      "scope": "Carbohydrates, proteins, enzymes, vitamins, nucleic acids and hormones",
+      "registeredConceptIds": [
+        "chem-carbohydrates",
+        "chem-proteins",
+        "chem-nucleic-acids",
+        "chem-vitamins-hormones"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-20",
+      "subject": "chemistry",
+      "ordinal": 20,
+      "pdfPages": [
+        12,
+        13
+      ],
+      "scope": "Organic tests, named preparations, titrations, prescribed ions and four practical experiment groups",
+      "registeredConceptIds": [
+        "chem-practical-organic",
+        "chem-practical-preparation",
+        "chem-practical-titration",
+        "chem-practical-salts",
+        "chem-practical-energetics",
+        "chem-practical-colloids-kinetics"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-01",
+      "subject": "biology",
+      "ordinal": 1,
+      "pdfPages": [
+        14,
+        14
+      ],
+      "scope": "Life and classification, microbial groups, lichens and acellular agents, major plant groups and animal taxa; required features and examples",
+      "registeredConceptIds": [
+        "neet-bio-living-world-01",
+        "neet-bio-living-world-02",
+        "neet-bio-living-world-03",
+        "neet-bio-living-world-04",
+        "neet-bio-biological-classification-01",
+        "neet-bio-biological-classification-02",
+        "neet-bio-biological-classification-03",
+        "neet-bio-biological-classification-04",
+        "neet-bio-plant-kingdom-01",
+        "neet-bio-plant-kingdom-02",
+        "neet-bio-plant-kingdom-03",
+        "neet-bio-plant-kingdom-04",
+        "neet-bio-plant-kingdom-05",
+        "neet-bio-animal-kingdom-01",
+        "neet-bio-animal-kingdom-02",
+        "neet-bio-animal-kingdom-03",
+        "neet-bio-animal-kingdom-04"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-02",
+      "subject": "biology",
+      "ordinal": 2,
+      "pdfPages": [
+        14,
+        14
+      ],
+      "scope": "Plant organs, anatomy, tissues, families and practical identification; animal tissues and frog systems, with source wording ambiguity",
+      "registeredConceptIds": [
+        "neet-bio-flowering-plant-morphology-01",
+        "neet-bio-flowering-plant-morphology-02",
+        "neet-bio-flowering-plant-morphology-03",
+        "neet-bio-flowering-plant-morphology-04",
+        "neet-bio-flowering-plant-anatomy-01",
+        "neet-bio-flowering-plant-anatomy-02",
+        "neet-bio-flowering-plant-anatomy-03",
+        "neet-bio-flowering-plant-anatomy-04",
+        "neet-bio-animal-structure-01",
+        "neet-bio-animal-structure-02",
+        "neet-bio-animal-structure-03",
+        "neet-bio-animal-structure-04"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-03",
+      "subject": "biology",
+      "ordinal": 3,
+      "pdfPages": [
+        14,
+        14
+      ],
+      "scope": "Cell organisation and organelles, biomolecules, enzyme classification, mitosis and meiosis",
+      "registeredConceptIds": [
+        "neet-bio-cell-01",
+        "neet-bio-cell-02",
+        "neet-bio-cell-03",
+        "neet-bio-cell-04",
+        "neet-bio-cell-05",
+        "neet-bio-cell-06",
+        "neet-bio-cell-07",
+        "neet-bio-cell-08",
+        "neet-bio-cell-09",
+        "neet-bio-biomolecules-01",
+        "neet-bio-biomolecules-02",
+        "neet-bio-biomolecules-03",
+        "neet-bio-biomolecules-04",
+        "neet-bio-biomolecules-05",
+        "neet-bio-cell-division-01",
+        "neet-bio-cell-division-02",
+        "neet-bio-cell-division-03",
+        "neet-bio-cell-division-04"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-04",
+      "subject": "biology",
+      "ordinal": 4,
+      "pdfPages": [
+        14,
+        15
+      ],
+      "scope": "Photosynthetic mechanisms, respiration and ATP, plant growth and regulators",
+      "registeredConceptIds": [
+        "neet-bio-photosynthesis-01",
+        "neet-bio-photosynthesis-02",
+        "neet-bio-photosynthesis-03",
+        "neet-bio-photosynthesis-04",
+        "neet-bio-photosynthesis-05",
+        "neet-bio-photosynthesis-06",
+        "neet-bio-photosynthesis-07",
+        "neet-bio-photosynthesis-08",
+        "neet-bio-plant-respiration-01",
+        "neet-bio-plant-respiration-02",
+        "neet-bio-plant-respiration-03",
+        "neet-bio-plant-respiration-04",
+        "neet-bio-plant-respiration-05",
+        "neet-bio-plant-respiration-06",
+        "neet-bio-plant-respiration-07",
+        "neet-bio-plant-development-01",
+        "neet-bio-plant-development-02",
+        "neet-bio-plant-development-03",
+        "neet-bio-plant-development-04",
+        "neet-bio-plant-development-05"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-05",
+      "subject": "biology",
+      "ordinal": 5,
+      "pdfPages": [
+        15,
+        15
+      ],
+      "scope": "Respiration, circulation, excretion, locomotion, nervous and endocrine systems; named disorders and practical skeleton work",
+      "registeredConceptIds": [
+        "neet-bio-breathing-01",
+        "neet-bio-breathing-02",
+        "neet-bio-breathing-03",
+        "neet-bio-breathing-04",
+        "neet-bio-breathing-05",
+        "neet-bio-breathing-06",
+        "neet-bio-circulation-01",
+        "neet-bio-circulation-02",
+        "neet-bio-circulation-03",
+        "neet-bio-circulation-04",
+        "neet-bio-circulation-05",
+        "neet-bio-circulation-06",
+        "neet-bio-circulation-07",
+        "neet-bio-excretion-01",
+        "neet-bio-excretion-02",
+        "neet-bio-excretion-03",
+        "neet-bio-excretion-04",
+        "neet-bio-excretion-05",
+        "neet-bio-excretion-06",
+        "neet-bio-excretion-07",
+        "neet-bio-movement-01",
+        "neet-bio-movement-02",
+        "neet-bio-movement-03",
+        "neet-bio-movement-04",
+        "neet-bio-movement-05",
+        "neet-bio-neural-control-01",
+        "neet-bio-neural-control-02",
+        "neet-bio-neural-control-03",
+        "neet-bio-endocrine-control-01",
+        "neet-bio-endocrine-control-02",
+        "neet-bio-endocrine-control-03",
+        "neet-bio-endocrine-control-04",
+        "neet-bio-endocrine-control-05"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-06",
+      "subject": "biology",
+      "ordinal": 6,
+      "pdfPages": [
+        16,
+        16
+      ],
+      "scope": "Flowering plant reproduction, human reproduction and reproductive health",
+      "registeredConceptIds": [
+        "neet-bio-plant-reproduction-01",
+        "neet-bio-plant-reproduction-02",
+        "neet-bio-plant-reproduction-03",
+        "neet-bio-plant-reproduction-04",
+        "neet-bio-plant-reproduction-05",
+        "neet-bio-plant-reproduction-06",
+        "neet-bio-plant-reproduction-07",
+        "neet-bio-human-reproduction-01",
+        "neet-bio-human-reproduction-02",
+        "neet-bio-human-reproduction-03",
+        "neet-bio-human-reproduction-04",
+        "neet-bio-human-reproduction-05",
+        "neet-bio-human-reproduction-06",
+        "neet-bio-reproductive-health-01",
+        "neet-bio-reproductive-health-02",
+        "neet-bio-reproductive-health-03",
+        "neet-bio-reproductive-health-04"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-07",
+      "subject": "biology",
+      "ordinal": 7,
+      "pdfPages": [
+        16,
+        16
+      ],
+      "scope": "Mendelian and non-Mendelian genetics, chromosomal and molecular inheritance, evolution",
+      "registeredConceptIds": [
+        "neet-bio-inheritance-01",
+        "neet-bio-inheritance-02",
+        "neet-bio-inheritance-03",
+        "neet-bio-inheritance-04",
+        "neet-bio-inheritance-05",
+        "neet-bio-inheritance-06",
+        "neet-bio-inheritance-07",
+        "neet-bio-inheritance-08",
+        "neet-bio-molecular-inheritance-01",
+        "neet-bio-molecular-inheritance-02",
+        "neet-bio-molecular-inheritance-03",
+        "neet-bio-molecular-inheritance-04",
+        "neet-bio-molecular-inheritance-05",
+        "neet-bio-molecular-inheritance-06",
+        "neet-bio-molecular-inheritance-07",
+        "neet-bio-molecular-inheritance-08",
+        "neet-bio-evolution-01",
+        "neet-bio-evolution-02",
+        "neet-bio-evolution-03",
+        "neet-bio-evolution-04",
+        "neet-bio-evolution-05",
+        "neet-bio-evolution-06",
+        "neet-bio-evolution-07",
+        "neet-bio-evolution-08"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-08",
+      "subject": "biology",
+      "ordinal": 8,
+      "pdfPages": [
+        16,
+        17
+      ],
+      "scope": "Named diseases, immunity and vaccination, cancer/HIV, substance misuse and useful microbes",
+      "registeredConceptIds": [
+        "neet-bio-health-disease-01",
+        "neet-bio-health-disease-02",
+        "neet-bio-health-disease-03",
+        "neet-bio-health-disease-04",
+        "neet-bio-health-disease-05",
+        "neet-bio-microbes-01",
+        "neet-bio-microbes-02",
+        "neet-bio-microbes-03",
+        "neet-bio-microbes-04"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-09",
+      "subject": "biology",
+      "ordinal": 9,
+      "pdfPages": [
+        17,
+        17
+      ],
+      "scope": "Recombinant DNA principles, medical and agricultural applications, biosafety and intellectual property",
+      "registeredConceptIds": [
+        "neet-bio-biotech-principles-01",
+        "neet-bio-biotech-principles-02",
+        "neet-bio-biotech-principles-03",
+        "neet-bio-biotech-applications-01",
+        "neet-bio-biotech-applications-02",
+        "neet-bio-biotech-applications-03",
+        "neet-bio-biotech-applications-04",
+        "neet-bio-biotech-applications-05"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-10",
+      "subject": "biology",
+      "ordinal": 10,
+      "pdfPages": [
+        17,
+        17
+      ],
+      "scope": "Interactions and demographics, ecosystem processes, energy pyramids, biodiversity and conservation",
+      "registeredConceptIds": [
+        "neet-bio-populations-01",
+        "neet-bio-populations-02",
+        "neet-bio-populations-03",
+        "neet-bio-populations-04",
+        "neet-bio-ecosystems-01",
+        "neet-bio-ecosystems-02",
+        "neet-bio-ecosystems-03",
+        "neet-bio-ecosystems-04",
+        "neet-bio-ecosystems-05",
+        "neet-bio-biodiversity-01",
+        "neet-bio-biodiversity-02",
+        "neet-bio-biodiversity-03",
+        "neet-bio-biodiversity-04"
+      ],
+      "status": "unit-scope-reconciled-clause-content-review-pending",
+      "publicationReady": false
+    }
+  ]
+}
