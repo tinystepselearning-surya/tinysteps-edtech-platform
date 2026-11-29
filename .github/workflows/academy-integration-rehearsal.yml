@@ -1,0 +1,29 @@
+name: Academy integration rehearsal (no merge or deployment)
+on:
+  pull_request:
+    paths:
+      - 'docs/architecture/evidence/EDX_18_11_ACADEMY_INTEGRATION_INPUTS.json'
+      - 'scripts/academy-integration-rehearsal.mjs'
+      - '.github/workflows/academy-integration-rehearsal.yml'
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Rehearse all fifteen pairs at pinned commits
+        run: node scripts/academy-integration-rehearsal.mjs
+      - name: Capture conflict inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-integration-rehearsal
+          path: release-evidence/academy-integration-rehearsal.json
+          if-no-files-found: error
