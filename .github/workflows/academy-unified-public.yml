@@ -2,6 +2,8 @@ name: Unified Academy student Hosting verification (no deployment)
 on:
   pull_request:
     paths:
+      - 'scripts/search-release.mjs'
+      - 'tests/search-release.test.mjs'
       - 'apps/academy-public/**'
       - 'scripts/build-academy-unified-public.mjs'
       - 'scripts/academy-unified-public-smoke.mjs'
@@ -23,6 +25,9 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node scripts/build-academy-unified-public.mjs
+      - run: node --test tests/search-release.test.mjs
+      - name: Validate final Academy search artifact
+        run: node scripts/search-release.mjs validate academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/search-report.json
       - run: |
           mkdir -p "$RUNNER_TEMP/edx-tools"
           npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
@@ -41,6 +46,7 @@ jobs:
           name: academy-unified-public-verification
           path: |
             release-evidence/academy-unified-public/manifest.json
+            release-evidence/academy-unified-public/search-report.json
             release-evidence/academy-unified-public/hosting-verification.json
             release-evidence/academy-unified-public/csp-diagnostics.json
             release-evidence/academy-unified-public/screenshots/
