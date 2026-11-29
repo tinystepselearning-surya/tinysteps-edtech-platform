@@ -11,7 +11,7 @@ const digest=b=>createHash('sha256').update(b).digest('hex');
 const route=p=>p==='index.html'?'/':p.endsWith('/index.html')?'/'+p.slice(0,-10):'/'+p;
 for(const f of manifest.files){
  const r=await fetch(origin+route(f.path),{redirect:'manual'});
- assert.equal(r.status,200,f.path);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i);
+ assert.equal(r.status,f.path==='404.html'?404:200,f.path);assert.match(r.headers.get('x-robots-tag')??'',/noindex/i);
  assert.equal(digest(Buffer.from(await r.arrayBuffer())),f.sha256,f.path);
 }
 for(const p of ['/review/academic/','/ap-eapcet/faculty/','/sitemap.xml','/unrecognised-owner-route/'])assert.equal((await fetch(origin+p,{redirect:'manual'})).status,404,p);
