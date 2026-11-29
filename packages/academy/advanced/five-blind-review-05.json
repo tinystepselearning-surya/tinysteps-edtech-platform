@@ -1,0 +1,1974 @@
+{
+  "schemaVersion": 1,
+  "scope": "76 original candidate questions; no answer material",
+  "items": [
+    {
+      "id": "ja-five-p-dynamics-01",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A 2 kg block is on a 4 kg plank on a frictionless horizontal floor. A constant 18 N force pulls the block to the right for 2 s, then reverses to 18 N leftward. Between block and plank μs=0.4 and μk=0.25; g=10 m/s². Both start from rest, and the block stays on the plank. How long after reversal do their velocities first coincide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14/13 s"
+        },
+        {
+          "id": "b",
+          "text": "14/17 s"
+        },
+        {
+          "id": "c",
+          "text": "17/14 s"
+        },
+        {
+          "id": "d",
+          "text": "2 s"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-rotation-02",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A solid cylinder of mass M and radius R initially rests on a rough horizontal floor. A brief horizontal impulse J passes through its centre. Assume the floor delivers negligible impulse during application; subsequently kinetic friction makes it roll without slipping. What fraction of the initial post-impulse kinetic energy remains when rolling begins?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "3/4"
+        },
+        {
+          "id": "c",
+          "text": "2/3"
+        },
+        {
+          "id": "d",
+          "text": "4/9"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-gravitation-03",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A satellite is at periapsis r in an elliptical orbit whose apoapsis is 3r. At periapsis a tangential impulse reduces its speed to the circular speed at r. What is the ratio of kinetic energy removed by the impulse to the pre-impulse kinetic energy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2/3"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "1/4"
+        },
+        {
+          "id": "d",
+          "text": "1/3"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-oscillations-04",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A vertical spring of stiffness k holds mass m at its equilibrium. A second mass m is attached gently so that immediately after attachment both masses are stationary at the original equilibrium. What is the maximum additional downward displacement measured from the original equilibrium, ignoring damping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2mg/k"
+        },
+        {
+          "id": "b",
+          "text": "√2 mg/k"
+        },
+        {
+          "id": "c",
+          "text": "mg/k"
+        },
+        {
+          "id": "d",
+          "text": "4mg/k"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-capacitors-05",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "Two capacitors C and 2C are connected in series across an ideal voltage V. The source is disconnected while their series connection remains intact and the intermediate node remains electrically isolated. The smaller capacitor is filled completely with dielectric κ=3. What is the new voltage across the entire pair divided by V?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "5/9"
+        },
+        {
+          "id": "c",
+          "text": "3/5"
+        },
+        {
+          "id": "d",
+          "text": "2/3"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-current-06",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "An ideal 12 V source is connected across nodes A and D. Between A and B is 2 Ω, B and D 4 Ω, A and C 4 Ω, C and D 2 Ω. A 3 Ω resistor is connected between B and C. What power is dissipated in the 3 Ω resistor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "48/17 W"
+        },
+        {
+          "id": "b",
+          "text": "144/289 W"
+        },
+        {
+          "id": "c",
+          "text": "432/289 W"
+        },
+        {
+          "id": "d",
+          "text": "16/3 W"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-induction-07",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "An ideal inductor L carries current I₀. It is switched into a closed circuit containing an initially uncharged ideal capacitor C and no resistor. At the first instant when inductor current equals I₀/2 and remains positive, the capacitor is disconnected and replaced by an identical initially uncharged capacitor without interrupting inductor current (idealized instantaneous switching). What is the maximum voltage subsequently reached by the replacement capacitor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(√3 I₀/2)√(L/C)"
+        },
+        {
+          "id": "b",
+          "text": "(I₀/2)√(L/C)"
+        },
+        {
+          "id": "c",
+          "text": "I₀√(2L/C)"
+        },
+        {
+          "id": "d",
+          "text": "I₀√(L/C)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-ray-optics-08",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A small object lies 30 cm left of a converging lens of focal length 20 cm. A plane mirror is placed 10 cm to the right of the lens. After reflection, light passes through the lens again. Where is the final paraxial image measured from the lens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40 cm to the left of the lens"
+        },
+        {
+          "id": "b",
+          "text": "At infinity"
+        },
+        {
+          "id": "c",
+          "text": "40/3 cm to the left of the lens"
+        },
+        {
+          "id": "d",
+          "text": "20 cm to the right of the lens"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-energy-09",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A 1 kg particle moves in one dimension under F(x)=6−2x N for x≥0. It starts at x=0 with kinetic energy 4 J. Which statements are correct before its first turning point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The force does positive work for every x between 0 and the turning point"
+        },
+        {
+          "id": "b",
+          "text": "At x=6 m its kinetic energy equals its initial value"
+        },
+        {
+          "id": "c",
+          "text": "The first turning point is at x=3+√13 m"
+        },
+        {
+          "id": "d",
+          "text": "Its kinetic energy is greatest at x=3 m"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-dynamics-10",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A smooth wedge fixed in a vehicle has inclination θ with tanθ=3/4; its surface rises to the right. A block rests relative to the wedge while vehicle accelerates leftward at 7.5 m/s² (g=10). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The effective gravitational acceleration in the vehicle has magnitude 12.5 m/s²"
+        },
+        {
+          "id": "b",
+          "text": "The normal force is mg cosθ"
+        },
+        {
+          "id": "c",
+          "text": "The normal reaction is 12.5 times the block mass in newtons (mass in kg)"
+        },
+        {
+          "id": "d",
+          "text": "The block is at rest in the inertial ground frame for all time"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-rotation-11",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A solid cylinder rolls without slipping on a horizontal surface at speed v. Via an ideal smooth transition without energy loss it then climbs a fixed rough incline, still rolling without slipping until its first turning point. Compare its motion with a point mass launched at speed v up a frictionless incline of the same slope.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cylinder reaches height 3v²/(4g)"
+        },
+        {
+          "id": "b",
+          "text": "The cylinder's angular speed remains constant throughout the climb"
+        },
+        {
+          "id": "c",
+          "text": "The cylinder reaches 1.5 times the point mass's maximum height"
+        },
+        {
+          "id": "d",
+          "text": "Ideal static friction does no work on the rolling cylinder on the fixed incline"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-thermal-12",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "One mole of monatomic ideal gas undergoes A→B at constant pressure P₀ with volume V₀→2V₀, then B→C at constant volume 2V₀ with pressure P₀→P₀/2, then C→A reversibly isothermally. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cycle has clockwise orientation in the PV plane"
+        },
+        {
+          "id": "b",
+          "text": "Net internal-energy change over the cycle is negative"
+        },
+        {
+          "id": "c",
+          "text": "Net work by the gas is P₀V₀(1−ln2)"
+        },
+        {
+          "id": "d",
+          "text": "Heat input occurs on A→B"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-electrostatic-13",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A spherical conductor of radius R carries nonzero charge Q and is centred within a concentric conducting shell of inner radius 2R and outer radius 3R, initially neutral and isolated. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The field between R and 2R is the same as that of a point charge Q at the centre"
+        },
+        {
+          "id": "b",
+          "text": "The inner surface of the shell carries −Q"
+        },
+        {
+          "id": "c",
+          "text": "The potential of the shell relative to infinity is zero"
+        },
+        {
+          "id": "d",
+          "text": "The outer surface carries +Q"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-magnetism-14",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A positive ion with speed v travels perpendicular to uniform magnetic field B in a circle of radius r. At one point its speed is doubled instantly without changing its direction, and field magnitude is simultaneously halved. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The new angular frequency is half the original"
+        },
+        {
+          "id": "b",
+          "text": "The new centripetal acceleration is four times the original"
+        },
+        {
+          "id": "c",
+          "text": "The new radius is 4r"
+        },
+        {
+          "id": "d",
+          "text": "The new kinetic energy is four times the original"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-induction-15",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "At fixed angular frequency an ideal series RLC circuit has X_L=8 Ω, X_C=2 Ω and R=8 Ω. The rms source voltage is 20 V. A capacitor is substituted so its reactance becomes 8 Ω at the same frequency. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The initial power factor is 0.6"
+        },
+        {
+          "id": "b",
+          "text": "Average power increases from 32 W to 50 W"
+        },
+        {
+          "id": "c",
+          "text": "Final rms current is 2.5 A"
+        },
+        {
+          "id": "d",
+          "text": "Initial rms current is 2 A"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-wave-optics-16",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A double-slit system has centre spacing d and each slit width d/3. Light of wavelength λ is used in the Fraunhofer regime. Which statements hold for nominal interference maxima within the central diffraction lobe (small-angle approximation)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The third-order interference maximum coincides with the first single-slit minimum"
+        },
+        {
+          "id": "b",
+          "text": "The second-order maximum is missing"
+        },
+        {
+          "id": "c",
+          "text": "There are five nominal maxima strictly inside the central lobe"
+        },
+        {
+          "id": "d",
+          "text": "The sixth-order maximum is inside the central lobe"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-measurement-17",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A potentiometer wire has uniform potential gradient k. An unknown cell balances at 80 cm without load and 60 cm when connected across a 6 Ω resistor. Find its internal resistance in Ω.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-fluids-18",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "Water flows steadily through a horizontal pipe of area 4 cm² into a section of area 2 cm². The pressure difference is 6000 Pa, density 1000 kg/m³. The smaller section then discharges horizontally from height 1.25 m above ground at the same speed, with g=10. Find horizontal range in metres in the ideal flow model.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-collisions-19",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A 2 kg cart moving at 6 m/s collides elastically with a stationary 4 kg cart on a smooth track. The latter then collides perfectly inelastically with another stationary 4 kg cart. Find total kinetic energy lost in joules across both collisions.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-waves-20",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "Two identical strings initially have fundamental frequency 200 Hz. One has its length reduced by 10% and tension decreased by 19%, with linear density unchanged. The other tension rises by 21% at fixed length. Find beat frequency in Hz when both vibrate in their fundamentals.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-capacitors-21",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A 6 μF capacitor is divided into two equal plate-area regions, one completely filled through the gap by dielectric κ=5 and one empty. It is charged to 8 V and isolated. The dielectric is then removed. Find final energy in μJ, treating 6 μF as the vacuum capacitance of the whole capacitor.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-thermal-22",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "An ideal black sphere has radius R and temperature 600 K in large surroundings at 300 K. A second sphere has radius 2R and is maintained at temperature T such that net radiative power equals the first. Find 4(T/300)^4.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-magnetism-23",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A particle of charge q and mass m initially has perpendicular velocity components v_x=v and v_y=0 in a uniform magnetic field B along z. A short electric impulse adds velocity component 2v along z without changing the perpendicular component. Find the squared ratio of the helix pitch to its radius, divided by π².",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-p-quantum-24",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A hydrogen atom transition n=3→2 emits a photon incident on a hypothetical metal of work function 1.00 eV. Use hydrogen ground-state binding energy 13.6 eV. The fastest emitted electrons enter a retarding potential of 0.50 V. Find remaining maximum kinetic energy in eV, rounded to six decimals.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-stoichiometry-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A 12 g mixture of Na₂CO₃ and NaHCO₃ requires 0.20 mol H⁺ for complete conversion to CO₂ and water. Using molar masses 106 and 84 respectively, find total moles of CO₂ formed multiplied by 3100.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-equilibrium-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "Two hypothetical monovalent ions M⁺ and N⁺ each have total dissolved concentration 0.010 M before any precipitation. Only M⁺ complexes with a neutral ligand L, with formation constant β=900 M⁻¹ and fixed free [L]=0.010 M. The salts MX and NX have Ksp 2×10⁻⁸ and 1×10⁻⁷, respectively. At the onset of the first precipitate, find 10⁶ times the free [X⁻] in M.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-electrochem-03",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "Two ideal galvanic cells at 298 K are connected in opposing series. Cell A transfers two electrons per reaction and has E°=.236 V, Q=100. Cell B transfers one electron and has E°=.177 V, Q=10. Use the Nernst coefficient .059 V. Find net emf in millivolts in the direction driven by A.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-kinetics-04",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A first-order reaction has a half-life of 30 min at T₁ and 10 min at T₂. A sample initially containing 0.96 mol A spends 60 min at T₁, then 20 min at T₂. Find millimoles of unreacted A, assuming abrupt temperature changes and no volume effects.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-thermo-05",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "For a hypothetical reversible phase transition at 400 K, ΔH=20 kJ/mol and ΔS=50 J/(mol K). Assume these remain constant over a narrow temperature range. At 450 K, a pressure-dependent contribution raises ΔG by 1.0 kJ/mol relative to the value at the reference pressure. Find ΔG in kJ/mol.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-solutions-06",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A monomeric nonelectrolyte X associates into dimers, while salt Y dissociates into three ions per formula unit. In one ideal dilute solution, analytical amounts are 0.10 mol X and 0.05 mol Y. The observed total effective particle amount is 0.19 mol. Exactly 40% of X monomer units are incorporated in dimers. Find percentage dissociation of Y.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-solids-07",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "An ideal FCC crystal has four atoms per conventional cell. A defect removes 1/8 of occupied sites and a substitution replaces 1/4 of the remaining atoms of mass m by atoms of mass 2m. Cell volume is unchanged. Find density ratio defective/original multiplied by 32.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-coordination-08",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A mixture contains 0.20 mol of octahedral high-spin d⁵ complexes and 0.30 mol of low-spin d⁶ complexes, each with one metal centre. In the spin-only approximation, find the mole-weighted mean of squared magnetic moments in BM².",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-unsaturated-09",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "An acyclic monoalkene C₇H₁₄ gives methanal and a methyl ketone on ideal reductive ozonolysis. The methyl ketone has six carbons. Count possible constitutional isomers of the parent alkene (ignore stereoisomers).",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-carbonyls-10",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "An idealized mixture of ethanal and cyclohexanone contains 0.25 mol total carbonyl compounds. Complete carbonyl reduction consumes one mole H₂ per mole of either. A separate equivalent sample gives 0.09 mol iodoform, with one mole per mole ethanal and none from cyclohexanone. Using molar masses 44 and 98, find mass in grams.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-organic-basics-11",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "For molecular formula C₅H₁₂O, count acyclic saturated ether constitutional isomers, excluding alcohols and stereoisomers.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-c-electrochem-12",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "An ideal current of 2 A passes for 9650 s through a cell where 75% of charge deposits Cu from Cu²⁺ and the rest reduces Ag⁺ to Ag. Assume the stated current efficiencies and no other reactions. Using F=96500 C/mol, Cu=64 and Ag=108 g/mol, find total mass of deposited metals in grams.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-sets-functions-01",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "On S={0,1,2,3,4,5,6,7}, define f(x) as the least nonnegative remainder of 3x modulo 8. Define g(x) as the remainder of x modulo 4. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "g(f(x))=g(x) whenever x is even"
+        },
+        {
+          "id": "b",
+          "text": "f is a bijection on S"
+        },
+        {
+          "id": "c",
+          "text": "g is injective on S"
+        },
+        {
+          "id": "d",
+          "text": "f(f(x))=x for every x∈S"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-complex-02",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A complex number z satisfies |z−1|=|z+1| and |z−2i|≤3. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The maximum of |z| is 5"
+        },
+        {
+          "id": "b",
+          "text": "Every point satisfying these constraints has positive imaginary part"
+        },
+        {
+          "id": "c",
+          "text": "Re z=0"
+        },
+        {
+          "id": "d",
+          "text": "The minimum of |z+2i| is 1"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-quadratics-03",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "For positive real a, consider x²−ax+4=0. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At a=4 the equation has no real roots"
+        },
+        {
+          "id": "b",
+          "text": "At a=5 the roots are 1 and 4"
+        },
+        {
+          "id": "c",
+          "text": "If both roots lie in [1,4], then a≤5"
+        },
+        {
+          "id": "d",
+          "text": "There are distinct positive real roots iff a>4"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-progressions-04",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Let a,b,c be successive positive terms of a nonconstant geometric progression with a<c. Suppose a+b+c=21 and ac=36. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "b=6"
+        },
+        {
+          "id": "b",
+          "text": "The common ratio is 2"
+        },
+        {
+          "id": "c",
+          "text": "a+c=15"
+        },
+        {
+          "id": "d",
+          "text": "a²+c²=189"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-counting-05",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Seven distinct people A,B,C,D,E,F,G sit in a row. A and B must occupy nonadjacent positions and C must sit between A and B (not necessarily immediately). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Without the nonadjacency restriction there are 1680 valid arrangements"
+        },
+        {
+          "id": "b",
+          "text": "There are only 840 arrangements with C between A and B"
+        },
+        {
+          "id": "c",
+          "text": "The nonadjacency restriction is automatically satisfied when C is between A and B"
+        },
+        {
+          "id": "d",
+          "text": "Exactly half of valid arrangements have A before B"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-binomial-06",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Let P(x)=(1+x)^8 and let S be the sum of coefficients of even powers, weighted by their exponents. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The unweighted sum of even coefficients is 128"
+        },
+        {
+          "id": "b",
+          "text": "The sum of all coefficients is 128"
+        },
+        {
+          "id": "c",
+          "text": "S=512"
+        },
+        {
+          "id": "d",
+          "text": "The weighted sum of odd coefficients is also 512"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-matrices-07",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A symmetric matrix A has rows (2,1),(1,2). Define B=A−I. Compare the solution sets of Bx=u for u=(1,1)ᵀ and u=(1,−1)ᵀ.",
+      "options": [
+        {
+          "id": "a",
+          "text": "det A=3"
+        },
+        {
+          "id": "b",
+          "text": "For u=(1,−1)ᵀ there is a unique solution"
+        },
+        {
+          "id": "c",
+          "text": "B is singular"
+        },
+        {
+          "id": "d",
+          "text": "For u=(1,1)ᵀ there are infinitely many solutions"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-probability-08",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A fair die is rolled twice. Let X be the number of even outcomes and Y the number of outcomes divisible by 3. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "E[Y]=2/3"
+        },
+        {
+          "id": "b",
+          "text": "X+Y can never exceed 2"
+        },
+        {
+          "id": "c",
+          "text": "E[X]=1"
+        },
+        {
+          "id": "d",
+          "text": "X and Y are independent"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-statistics-09",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A data set of five values has mean 4 and population variance 6. Append two values 1 and 7. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The new population variance is 6"
+        },
+        {
+          "id": "b",
+          "text": "The new population variance is 48/7"
+        },
+        {
+          "id": "c",
+          "text": "The original sum of squared deviations from 4 is 30"
+        },
+        {
+          "id": "d",
+          "text": "The new mean is 4"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-trigonometry-10",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A periodic function h(x)=sin x+cos x is sampled over one period [0,2π). Compare the levels h=1 and h=√2 and the sign of h.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The equation h(x)=1 has exactly two distinct solutions"
+        },
+        {
+          "id": "b",
+          "text": "h(x)=1 has exactly four distinct solutions"
+        },
+        {
+          "id": "c",
+          "text": "h(x)=√2 occurs at x=π/4 only"
+        },
+        {
+          "id": "d",
+          "text": "h(x)<0 on the interval (3π/4,7π/4)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-circles-11",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A circle passes through (0,0), (4,0), and (0,6). A tangent at (4,0) intersects the y-axis at T. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The radius squared is 13"
+        },
+        {
+          "id": "b",
+          "text": "The centre is (2,3)"
+        },
+        {
+          "id": "c",
+          "text": "The tangent is horizontal"
+        },
+        {
+          "id": "d",
+          "text": "T=(0,−8/3)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-conics-12",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "On parabola y²=4x, the points corresponding to parameters t=1 and t=3 are P and Q, where (x,y)=(t²,2t). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The midpoint of PQ is (5,4)"
+        },
+        {
+          "id": "b",
+          "text": "PQ passes through the focus (1,0)"
+        },
+        {
+          "id": "c",
+          "text": "The chord PQ has slope 1/2"
+        },
+        {
+          "id": "d",
+          "text": "Tangents at P and Q meet at (3,4)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-differential-13",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A cubic y=x³−3x²+2 is restricted to 0≤x≤4. Determine its number of interior zeros and its absolute extrema. Which assertions are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The maximum on the interval is 18"
+        },
+        {
+          "id": "b",
+          "text": "There are exactly two interior zeros"
+        },
+        {
+          "id": "c",
+          "text": "f is increasing throughout [0,4]"
+        },
+        {
+          "id": "d",
+          "text": "Its minimum on the interval is −2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-integral-14",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Translate the parabola y=(x−1)²−1 to its vertex and compare signed accumulation and unsigned area on the interval from −1 to 3. Which assertions are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The region below the axis has area 4/3"
+        },
+        {
+          "id": "b",
+          "text": "The signed integral vanishes by symmetry"
+        },
+        {
+          "id": "c",
+          "text": "The signed integral equals 4/3"
+        },
+        {
+          "id": "d",
+          "text": "The total unsigned area equals 4"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-counting-15",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Seven distinct students include A,B,C. How many linear arrangements have A and B adjacent, but C not adjacent to either A or B?",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-probability-16",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "A box has 3 red and 2 blue balls; another has 1 red and 4 blue balls. One box is selected uniformly, two balls are drawn without replacement, and both are red. Find the probability the next ball drawn from that box is red.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "1/5"
+        },
+        {
+          "id": "d",
+          "text": "3/5"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-spatial-17",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "The line through (1,0,0) in direction (1,2,2) meets plane x+y+z=6. What is the squared distance of the intersection from (1,0,0)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "9"
+        },
+        {
+          "id": "c",
+          "text": "25"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-differential-18",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "For positive a, the equation x³−12x=a has exactly two distinct real solutions. What is a?",
+      "options": [
+        {
+          "id": "a",
+          "text": "12"
+        },
+        {
+          "id": "b",
+          "text": "24"
+        },
+        {
+          "id": "c",
+          "text": "16"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-ode-19",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A differentiable function satisfies y′=2x(1+y²), y(0)=0. Find y(√(π/4)), assuming the solution remains finite on this interval.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-integral-20",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "For a>0, y=a²−x² and the x-axis enclose a region. A vertical line x=a/2 cuts off a right-hand cap. Find 32 times the ratio of the cap area to the whole area.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-matrices-21",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "For a 3×3 matrix A with diagonal entries 2 and all off-diagonal entries −1, find the sum of all entries of A².",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-complex-22",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Let z satisfy z⁴=−16. The four roots form a square. Find squared area of the square.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-quadratics-23",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Positive roots α,β of x²−sx+9=0 have ratio 4:1. What is s²?",
+      "options": [
+        {
+          "id": "a",
+          "text": "45"
+        },
+        {
+          "id": "b",
+          "text": "225/4"
+        },
+        {
+          "id": "c",
+          "text": "144/5"
+        },
+        {
+          "id": "d",
+          "text": "81/4"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-lines-24",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Triangle vertices A=(0,0), B=(6,0), C=(2,8). Find 36 times the squared separation between its circumcentre and centroid.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-sets-functions-01",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Define f(x)=x²−4x on the restricted domain x≥2. Define g(x)=√(x+1) on its natural real domain. What is the domain of g∘f⁻¹, with f⁻¹ the inverse of the restricted f?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[2,∞)"
+        },
+        {
+          "id": "b",
+          "text": "[−4,∞)"
+        },
+        {
+          "id": "c",
+          "text": "(−4,∞)"
+        },
+        {
+          "id": "d",
+          "text": "[−1,∞)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-complex-02",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "The complex numbers z with |z−2|+|z+2|=6 trace a locus. What is the greatest possible value of |z−2|·|z+2| on this locus?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "12"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-quadratics-03",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "For real t, the equation x²−tx+t−1=0 has two distinct roots. For how many integer values t do both roots belong to [0,3] and have product strictly greater than 1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-counting-04",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Seven distinct letters include A,B,C,D. In a row arrangement, A and B are adjacent, C is before D, and neither C nor D is adjacent to the AB block. How many arrangements are possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "288"
+        },
+        {
+          "id": "b",
+          "text": "360"
+        },
+        {
+          "id": "c",
+          "text": "144"
+        },
+        {
+          "id": "d",
+          "text": "480"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-binomial-05",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "A product of five identical polynomials (1+x+x²) is expanded. Each term is formed by choosing one monomial from each factor. What is the coefficient attached to x⁵?",
+      "options": [
+        {
+          "id": "a",
+          "text": "31"
+        },
+        {
+          "id": "b",
+          "text": "51"
+        },
+        {
+          "id": "c",
+          "text": "40"
+        },
+        {
+          "id": "d",
+          "text": "61"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-matrices-06",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Let A be a 3×3 matrix with diagonal entries t and all off-diagonal entries 1. Suppose the system Ax=(1,1,1)ᵀ has infinitely many solutions. What is the sum of the components of every solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "−1"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-probability-07",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "A fair coin is tossed until the first head or until four tosses have occurred, whichever happens earlier. Given at least one head occurs, find the conditional expected number of tosses.",
+      "options": [
+        {
+          "id": "a",
+          "text": "15/8"
+        },
+        {
+          "id": "b",
+          "text": "26/15"
+        },
+        {
+          "id": "c",
+          "text": "13/8"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-conics-08",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "A chord of parabola y²=4x has endpoints at parameters t and −2t, t>0. Its line passes through the focus (1,0). What is the squared length of the chord?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9"
+        },
+        {
+          "id": "b",
+          "text": "81/2"
+        },
+        {
+          "id": "c",
+          "text": "81/4"
+        },
+        {
+          "id": "d",
+          "text": "25"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-differential-09",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A rectangle with sides parallel to the axes lies beneath y=9−x² in the first quadrant, with lower left vertex at the origin. A constraint requires its width x≥2. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The constrained maximum area is 18"
+        },
+        {
+          "id": "b",
+          "text": "The constrained maximum is at x=√3"
+        },
+        {
+          "id": "c",
+          "text": "The constrained maximum is at x=2"
+        },
+        {
+          "id": "d",
+          "text": "The unconstrained maximum is at x=√3"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-integral-10",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Let a>0. The signed integral ∫₀²(x²−a)dx equals half the magnitude of its negative-area contribution on [0,2]. Which statements must hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a<4/3"
+        },
+        {
+          "id": "b",
+          "text": "The signed integral is positive"
+        },
+        {
+          "id": "c",
+          "text": "The curve crosses the x-axis inside (0,2)"
+        },
+        {
+          "id": "d",
+          "text": "a=4/3"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-spatial-11",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Planes x+y+z=3 and x−y=1 intersect in a line L. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The point (1,0,2) lies on L"
+        },
+        {
+          "id": "b",
+          "text": "A direction vector for L is (1,1,−2)"
+        },
+        {
+          "id": "c",
+          "text": "L is parallel to the x-axis"
+        },
+        {
+          "id": "d",
+          "text": "L is perpendicular to the vector (1,1,1)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-vectors-12",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Vectors a,b have |a|=2, |b|=3 and a·b=3. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "|a+b|²=13"
+        },
+        {
+          "id": "b",
+          "text": "a×(a×b) is parallel to a"
+        },
+        {
+          "id": "c",
+          "text": "|a×b|²=27"
+        },
+        {
+          "id": "d",
+          "text": "(a+b)·(a−b)=−5"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-counting-13",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A lattice path from (0,0) to (4,4) uses only unit steps right and up. It must pass through exactly one of A=(1,2) and B=(3,2). Find the number of such paths.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-probability-14",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Choose uniformly one of three coins with head probabilities 1/4, 1/2 and 3/4. Toss it twice and observe one head and one tail. Find 34 times the conditional probability of heads on the third toss.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-ode-15",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "On x>0 a function solves xy′−y=x² with y(1)=2. Find the unique positive x for which y(x)/x=5.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-five-m-extra-integral-16",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "For a>0, the curve y=x(a−x) on [0,a] has total area 36. A vertical line at x=a/3 cuts off a left portion. Find the left portion's area multiplied by 27.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    }
+  ]
+}
