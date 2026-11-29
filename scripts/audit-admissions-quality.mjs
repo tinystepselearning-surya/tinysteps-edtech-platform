@@ -96,13 +96,15 @@ try{
    // Lighthouse findings are separate from axe findings and must not disappear
    // behind a green summary. Preserve measured thresholds and detailed audits.
    row.followup=[];
+   // Lighthouse details.items may be an array, a structured object, or absent.
+   const auditItems=a=>Array.isArray(a?.details?.items)?a.details.items:[];
    const actionableItem=item=>({url:typeof item.url==='string'&&!item.url.startsWith('data:')?item.url.slice(0,1000):undefined,selector:item.node?.selector??undefined,snippet:item.node?.snippet?.slice(0,240)??undefined,label:item.node?.nodeLabel??undefined,explanation:item.node?.explanation?.slice(0,500)??undefined,description:typeof item.description==='string'?item.description.slice(0,500):undefined,source:item.source?.url??undefined,wastedBytes:item.wastedBytes??undefined,wastedMs:item.wastedMs??undefined});
    if(row.lcpMs>2500)row.followup.push({id:'LAB_LCP_ABOVE_REFERENCE',value:row.lcpMs});
    if(row.cls>0.1)row.followup.push({id:'LAB_CLS_ABOVE_REFERENCE',value:row.cls});
    for(const id of ['errors-in-console','label-content-name-mismatch','unsized-images']){
-    const a=lhr.audits[id];if(a?.score!==null&&a?.score<1)row.followup.push({id,score:a.score,items:(a.details?.items??[]).map(actionableItem)});
+    const a=lhr.audits[id];if(a?.score!==null&&a?.score<1)row.followup.push({id,score:a.score,items:auditItems(a).map(actionableItem)});
    }
-   row.actionableAudits=Object.entries(lhr.audits).filter(([id,a])=>a.score!==null&&a.score<1&&a.scoreDisplayMode!=='informative'&&!['is-crawlable','robots-txt','canonical','screenshot-thumbnails','final-screenshot','full-page-screenshot'].includes(id)).map(([id,a])=>({id,score:a.score,title:a.title,displayValue:a.displayValue??null,numericValue:a.numericValue??null,items:(a.details?.items??[]).slice(0,12).map(actionableItem)}));
+   row.actionableAudits=Object.entries(lhr.audits).filter(([id,a])=>a.score!==null&&a.score<1&&a.scoreDisplayMode!=='informative'&&!['is-crawlable','robots-txt','canonical','screenshot-thumbnails','final-screenshot','full-page-screenshot'].includes(id)).map(([id,a])=>({id,score:a.score,title:a.title,displayValue:a.displayValue??null,numericValue:a.numericValue??null,items:auditItems(a).slice(0,12).map(actionableItem)}));
    result.lighthouse.push(row);write();
    console.log('W07.9B.3 LAB '+JSON.stringify({path,device,scores:row.scores,lcpMs:row.lcpMs,cls:row.cls,tbtMs:row.tbtMs,totalBytes:row.totalBytes,followup:row.followup.map(x=>x.id)}));
   }finally{await chrome.kill();chrome=null;}

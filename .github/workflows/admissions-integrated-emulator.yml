@@ -1,0 +1,60 @@
+name: Admissions integrated emulator verification
+on:
+  pull_request:
+    paths:
+      - 'scripts/*admissions-multibrand*'
+      - 'scripts/*admissions-enterprise-local*'
+      - 'scripts/*admissions-permanent-review*'
+      - 'apps/admissions-homepage/**'
+      - 'infrastructure/admissions/w079c-integration-pin.json'
+      - '.github/workflows/admissions-integrated-emulator.yml'
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: public
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0daebcd105af4bc041de5846516460b2d85e7d31
+          path: admin
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: public/.nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build and verify public candidate
+        working-directory: public
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          node scripts/build-admissions-multibrand.mjs
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          node_modules/.bin/playwright install --with-deps chromium
+          node scripts/verify-admissions-multibrand.mjs
+          node scripts/prepare-admissions-permanent-review.mjs
+      - name: Install pinned emulator tools
+        working-directory: admin
+        run: npm install --prefix infrastructure/admissions/emulator --ignore-scripts --no-audit --no-fund --no-package-lock
+      - name: Verify same-origin public and canonical enterprise paths
+        working-directory: admin
+        env:
+          GCLOUD_PROJECT: demo-tiny-steps-admissions
+          FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
+          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT ADMISSIONS_DEMO_ACTIVATION ADMISSIONS_DEMO_MAILBOX_KEY
+          infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node ../public/scripts/verify-admissions-enterprise-local.mjs --verify ."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admissions-w079c-enterprise-integration
+          path: public/release-evidence/admissions-multibrand/enterprise-integration.json
+          retention-days: 7
