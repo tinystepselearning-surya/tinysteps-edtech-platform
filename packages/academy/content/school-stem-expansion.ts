@@ -17,7 +17,7 @@ export const chapterMappings=[
  map('stem-magnets',6,'Curiosity',4,'Magnets'),
  map('stem-water',6,'Curiosity',8,'States of water'),
  map('stem-germination',6,'Curiosity',2,'Seed germination'),
- {...map('stem-decimals',7,'Ganita Prakash',3,'Decimal numbers'),scope:'extension-reference' as const},
+ map('stem-decimals',7,'Ganita Prakash',3,'Decimal multiplication'),
  map('stem-circuit',7,'Curiosity',3,'Electric circuits'),
  map('stem-indicators',7,'Curiosity',2,'Acidic, basic and neutral substances'),
  map('stem-plant-food',7,'Curiosity',10,'Plant life processes')
