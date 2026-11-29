@@ -48,8 +48,7 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-atomic",
       "conceptIds": [
-        "ja26-chemistry-atomic-01",
-        "ja26-chemistry-atomic-02"
+        "ja26-chemistry-atomic-01"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -68,8 +67,7 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-bonding",
       "conceptIds": [
-        "ja26-chemistry-bonding-01",
-        "ja26-chemistry-bonding-02"
+        "ja26-chemistry-bonding-01"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -93,15 +91,14 @@
         },
         {
           "id": "d",
-          "text": "O₂ and O₂⁻ are paramagnetic."
+          "text": "O₂ and O₂⁻ are both diamagnetic."
         }
       ],
       "correct": [
         "a",
-        "c",
-        "d"
+        "c"
       ],
-      "solution": "O₂ has two unpaired π* electrons and order 2. Removing one gives order 2.5 and one unpaired electron; adding one gives order 1.5 and one unpaired; adding two gives order 1 and none.",
+      "solution": "O₂ has two unpaired π* electrons and order 2. Removing one gives order 2.5 and one unpaired electron; adding one gives order 1.5 and one unpaired; adding two gives order 1 and none. Both contain unpaired electrons and are paramagnetic.",
       "alternativeSolution": "Count π* electrons as 1,2,3,4 for O₂⁺, O₂, O₂⁻, O₂²⁻; apply Hund's rule.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -110,7 +107,6 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-thermo",
       "conceptIds": [
-        "ja26-chemistry-thermo-01",
         "ja26-chemistry-thermo-03"
       ],
       "referenceCycle": 2026,
@@ -127,7 +123,7 @@
         },
         {
           "id": "b",
-          "text": "At 400 K, ΔG=+12 kJ/mol."
+          "text": "At 400 K, ΔG=−12 kJ/mol."
         },
         {
           "id": "c",
@@ -139,11 +135,10 @@
         }
       ],
       "correct": [
-        "b",
         "c",
         "d"
       ],
-      "solution": "ΔG=−36+0.12T kJ/mol: 0 at 300, −12 at 200, +12 at 400. Negative standard Gibbs energy favours the forward direction in the standard-state comparison.",
+      "solution": "ΔG=−36+0.12T kJ/mol: 0 at 300, −12 at 200, +12 at 400. Negative standard Gibbs energy favours the forward direction in the standard-state comparison. At 400 K ΔG=+12, not −12 kJ/mol.",
       "alternativeSolution": "The crossover is ΔH/ΔS=300 K; the positive slope makes ΔG positive above it.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -172,7 +167,6 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-electrochem",
       "conceptIds": [
-        "ja26-chemistry-electrochem-01",
         "ja26-chemistry-electrochem-02"
       ],
       "referenceCycle": 2026,
@@ -249,7 +243,7 @@
         },
         {
           "id": "b",
-          "text": "Both colligative changes depend on the number of dissolved particles."
+          "text": "Colligative changes depend only on solute molar mass, not particle concentration."
         },
         {
           "id": "c",
@@ -262,10 +256,9 @@
       ],
       "correct": [
         "a",
-        "b",
         "c"
       ],
-      "solution": "Complete 1→2 dissociation gives i=2, versus i=1 for the undissociated solute. ΔTf and ΔTb scale with im; at equal formula-unit molarity osmotic pressure is doubled, not equal.",
+      "solution": "Complete 1→2 dissociation gives i=2, versus i=1 for the undissociated solute. ΔTf and ΔTb scale with im; at equal formula-unit molarity osmotic pressure is doubled, not equal. The dilute colligative changes depend on effective particle concentration.",
       "alternativeSolution": "The effective particle concentration is doubled under the ideal model.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -274,8 +267,7 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-surfaces",
       "conceptIds": [
-        "ja26-chemistry-surfaces-01",
-        "ja26-chemistry-surfaces-02"
+        "ja26-chemistry-surfaces-01"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -412,7 +404,7 @@
       "options": [
         {
           "id": "a",
-          "text": "H₃PO₄ has three acidic O–H groups."
+          "text": "H₃PO₄ has only one acidic O–H group."
         },
         {
           "id": "b",
@@ -428,11 +420,10 @@
         }
       ],
       "correct": [
-        "a",
         "b",
         "d"
       ],
-      "solution": "H₃PO₂ has one OH and two P–H bonds; H₃PO₄ has three OH groups. SO₂ is bent; XeF₄ has six electron domains with two opposite lone pairs, giving square planar shape.",
+      "solution": "H₃PO₂ has one OH and two P–H bonds; H₃PO₄ has three OH groups. SO₂ is bent; XeF₄ has six electron domains with two opposite lone pairs, giving square planar shape. H₃PO₄ has three O–H groups.",
       "alternativeSolution": "Count ionizable O–H bonds for acidity and bonding/lone-pair domains for geometry.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -461,7 +452,6 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-f-block",
       "conceptIds": [
-        "ja26-chemistry-f-block-01",
         "ja26-chemistry-f-block-02"
       ],
       "referenceCycle": 2026,
@@ -503,7 +493,6 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-coordination",
       "conceptIds": [
-        "ja26-chemistry-coordination-01",
         "ja26-chemistry-coordination-02",
         "ja26-chemistry-coordination-03"
       ],
@@ -521,7 +510,7 @@
         },
         {
           "id": "b",
-          "text": "The spin-only squared magnetic moment of the aqua complex is 24 BM²."
+          "text": "The spin-only squared magnetic moment of the aqua complex is 8 BM²."
         },
         {
           "id": "c",
@@ -534,10 +523,9 @@
       ],
       "correct": [
         "a",
-        "b",
         "c"
       ],
-      "solution": "Charge balance gives Fe²⁺, d⁶. Low spin t₂g⁶ is paired; high spin t₂g⁴eg² has four unpaired electrons. μ²=n(n+2)=24.",
+      "solution": "Charge balance gives Fe²⁺, d⁶. Low spin t₂g⁶ is paired; high spin t₂g⁴eg² has four unpaired electrons. μ²=n(n+2)=24. Four unpaired electrons give μ²=24 BM², not 8.",
       "alternativeSolution": "Compare electron occupancy under strong and weak field assumptions.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -546,8 +534,7 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-metallurgy",
       "conceptIds": [
-        "ja26-chemistry-metallurgy-02",
-        "ja26-chemistry-metallurgy-03"
+        "ja26-chemistry-metallurgy-02"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -566,8 +553,7 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-qualitative",
       "conceptIds": [
-        "ja26-chemistry-qualitative-01",
-        "ja26-chemistry-qualitative-03"
+        "ja26-chemistry-qualitative-01"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -628,8 +614,7 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-organic-basics",
       "conceptIds": [
-        "ja26-chemistry-organic-basics-02",
-        "ja26-chemistry-organic-basics-04"
+        "ja26-chemistry-organic-basics-02"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -648,7 +633,6 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-alkanes",
       "conceptIds": [
-        "ja26-chemistry-alkanes-02",
         "ja26-chemistry-alkanes-03"
       ],
       "referenceCycle": 2026,
@@ -668,7 +652,6 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-unsaturated",
       "conceptIds": [
-        "ja26-chemistry-unsaturated-01",
         "ja26-chemistry-unsaturated-02"
       ],
       "referenceCycle": 2026,
@@ -729,7 +712,7 @@
         },
         {
           "id": "c",
-          "text": "Chlorobenzene generally directs ortho/para despite deactivation."
+          "text": "Chlorobenzene generally directs meta because it is deactivated."
         },
         {
           "id": "d",
@@ -738,10 +721,9 @@
       ],
       "correct": [
         "b",
-        "c",
         "d"
       ],
-      "solution": "Methyl activates and directs ortho/para. Nitro withdraws and directs meta. Chlorine withdraws inductively, deactivating, but donates lone pairs by resonance to ortho/para intermediates.",
+      "solution": "Methyl activates and directs ortho/para. Nitro withdraws and directs meta. Chlorine withdraws inductively, deactivating, but donates lone pairs by resonance to ortho/para intermediates. Halogen deactivation does not imply meta direction; it directs ortho/para.",
       "alternativeSolution": "Compare relative stabilization of sigma complexes separately from overall activation.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -793,7 +775,6 @@
       "chapterId": "ja26-chemistry-alkyl-halides",
       "conceptIds": [
         "ja26-chemistry-alkyl-halides-01",
-        "ja26-chemistry-alkyl-halides-02",
         "ja26-chemistry-alkyl-halides-03"
       ],
       "referenceCycle": 2026,
@@ -806,7 +787,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Carbocation rearrangements can occur in suitable substrates."
+          "text": "Carbocation rearrangements are impossible in every substrate."
         },
         {
           "id": "b",
@@ -822,11 +803,10 @@
         }
       ],
       "correct": [
-        "a",
         "c",
         "d"
       ],
-      "solution": "Backside attack inverts geometry, but R/S labels depend on priorities and may not flip. Planar carbocations permit both-face attack and possible rearrangement.",
+      "solution": "Backside attack inverts geometry, but R/S labels depend on priorities and may not flip. Planar carbocations permit both-face attack and possible rearrangement. Rearrangements are possible for suitable carbocations.",
       "alternativeSolution": "Distinguish geometry of substitution from CIP descriptors; the latter must be reassigned after substitution.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -855,8 +835,7 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-ethers",
       "conceptIds": [
-        "ja26-chemistry-ethers-01",
-        "ja26-chemistry-ethers-02"
+        "ja26-chemistry-ethers-01"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -917,7 +896,7 @@
         },
         {
           "id": "c",
-          "text": "Acetone has a methyl ketone group and gives the haloform reaction under suitable conditions."
+          "text": "Acetone cannot give the haloform reaction under suitable conditions."
         },
         {
           "id": "d",
@@ -926,10 +905,9 @@
       ],
       "correct": [
         "a",
-        "b",
-        "c"
+        "b"
       ],
-      "solution": "Aldol donor requires α-hydrogen; acetaldehyde and acetone have it. Benzaldehyde lacks it and is a suitable Cannizzaro substrate. Acetone is a methyl ketone.",
+      "solution": "Aldol donor requires α-hydrogen; acetaldehyde and acetone have it. Benzaldehyde lacks it and is a suitable Cannizzaro substrate. Acetone is a methyl ketone. Acetone contains the required methyl ketone group and can give haloform.",
       "alternativeSolution": "Inspect the carbonyl-adjacent carbon and the CH₃CO structural motif.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -1009,30 +987,30 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "single-choice",
-      "stem": "Which comparison is correct for the addition–elimination model of nucleophilic aromatic substitution?",
+      "stem": "Compare two aryl fluorides bearing a single nitro group: one para to fluorine and one meta. For the elementary addition–elimination substitution model, which statement explains their expected difference in reactivity?",
       "options": [
         {
           "id": "a",
-          "text": "An unactivated aryl chloride necessarily reacts by the same SN2 mechanism as methyl chloride."
+          "text": "The meta nitro group directly delocalizes the negative charge at the ipso position through the same resonance contributors as para nitro."
         },
         {
           "id": "b",
-          "text": "A para nitro group can activate aryl fluoride toward nucleophilic substitution."
+          "text": "The para nitro group can accept negative charge by resonance from the anionic addition intermediate."
         },
         {
           "id": "c",
-          "text": "A nitro group meta to the leaving group always stabilizes the anionic intermediate by the same direct resonance as para nitro."
+          "text": "Both undergo an ordinary concerted SN2 displacement at the sp² carbon, so nitro position is irrelevant."
         },
         {
           "id": "d",
-          "text": "A para methyl group stabilizes the anionic addition intermediate by strong resonance withdrawal."
+          "text": "The para nitro group activates solely by steric crowding of the fluorine atom."
         }
       ],
       "correct": [
         "b"
       ],
-      "solution": "A para nitro group delocalizes negative charge in the anionic intermediate. Methyl does not withdraw strongly; ordinary alkyl SN2 at an sp² aryl carbon is disfavoured. Meta nitro lacks the same direct resonance pathway.",
-      "alternativeSolution": "Draw resonance contributors of the addition intermediate; negative charge is delocalized to ortho/para ring positions.",
+      "solution": "The anionic intermediate has resonance contributors with negative charge at ortho and para positions to the leaving group. Para nitro can delocalize it onto oxygen; meta nitro lacks this direct conjugative stabilization. Inductive effects may still matter.",
+      "alternativeSolution": "Compare resonance connectivity in the intermediate rather than only counting electron-withdrawing substituents.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -1058,7 +1036,7 @@
         },
         {
           "id": "b",
-          "text": "Complete hydrolysis of one mole of linear tripeptide consumes two moles of water for peptide-bond cleavage."
+          "text": "Complete hydrolysis of one mole of linear tripeptide consumes three moles of water solely for peptide-bond cleavage."
         },
         {
           "id": "c",
@@ -1071,10 +1049,9 @@
       ],
       "correct": [
         "a",
-        "b",
         "c"
       ],
-      "solution": "Sucrose gives glucose and fructose. Three amino-acid residues are connected by two peptide bonds, each hydrolyzed using one water. RNA normally contains ribose.",
+      "solution": "Sucrose gives glucose and fructose. Three amino-acid residues are connected by two peptide bonds, each hydrolyzed using one water. RNA normally contains ribose. There are two peptide bonds, requiring two moles of water for their cleavage.",
       "alternativeSolution": "For a linear chain of n residues there are n−1 peptide linkages.",
       "calibrationStatus": "pending-independent-review"
     },

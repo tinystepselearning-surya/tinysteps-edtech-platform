@@ -82,7 +82,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The friction force on the table block is 6 N."
+          "text": "The friction force on the table block is 12 N."
         },
         {
           "id": "b",
@@ -98,11 +98,10 @@
         }
       ],
       "correct": [
-        "a",
         "c",
         "d"
       ],
-      "solution": "Maximum static friction is 12 N, less than hanging weight 20 N. Kinetic friction is 6 N; a=(20−6)/5=2.8. Hanging block gives T=20−2×2.8=14.4 N, not 20.",
+      "solution": "Maximum static friction is 12 N, less than hanging weight 20 N. Kinetic friction is 6 N; a=(20−6)/5=2.8. Hanging block gives T=20−2×2.8=14.4 N, not 20. After motion starts the kinetic friction is 6 N, not its static maximum 12 N.",
       "alternativeSolution": "Check tension from the table block: T=3×2.8+6=14.4 N.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -152,8 +151,7 @@
       "chapterId": "ja26-physics-rotation",
       "conceptIds": [
         "ja26-physics-rotation-01",
-        "ja26-physics-rotation-03",
-        "ja26-physics-rotation-04"
+        "ja26-physics-rotation-03"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -161,10 +159,10 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "numeric",
-      "stem": "A uniform rod of mass 3 kg and length 2 m pivots frictionlessly at one end on a horizontal plane. A 1 kg particle moving at 12 m/s perpendicular to the stationary rod hits it at 1 m from the pivot and sticks. A constant opposing torque of 3 N m then stops the composite. Find angular displacement before stopping in radians.",
-      "correct": "4.8",
-      "solution": "Rod inertia=3×4/3=4; particle contributes 1, total=5. Angular momentum=12, so ω=2.4. Kinetic energy=14.4 J. Torque work=3θ=14.4, hence θ=4.8.",
-      "alternativeSolution": "Using angular deceleration 3/5 rad/s², θ=ω²/(2α)=4.8.",
+      "stem": "An isolated rotating platform has moment of inertia 2 kg m² excluding two attached masses of 1 kg each, initially 1 m from its vertical axis. It rotates at 3 rad/s. The masses are slowly pulled radially inward to 0.5 m from the axis without external torque. Find the increase in rotational kinetic energy in joules.",
+      "correct": "10.8",
+      "solution": "Initial I=2+2×1²=4; final I=2+2×0.5²=2.5. Angular momentum=12, so initial energy=18 and final=144/(2×2.5)=28.8 J. Increase=10.8 J; work is supplied by the inward-pulling mechanism.",
+      "alternativeSolution": "With L fixed, ΔK=L²(1/I_f−1/I_i)/2=72(0.4−0.25)=10.8 J.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -278,15 +276,14 @@
         },
         {
           "id": "d",
-          "text": "Its immediate radial acceleration magnitude is unchanged."
+          "text": "Its immediate radial acceleration magnitude doubles."
         }
       ],
       "correct": [
         "b",
-        "c",
-        "d"
+        "c"
       ],
-      "solution": "At radius r, v²=GM/r; new KE=mGM/r cancels potential. Gravitational acceleration GM/r² unchanged at the impulse location. Circular motion requires v, not √2v. KE doubles.",
+      "solution": "At radius r, v²=GM/r; new KE=mGM/r cancels potential. Gravitational acceleration GM/r² unchanged at the impulse location. Circular motion requires v, not √2v. KE doubles. Gravity depends on position, not instantaneous speed; the acceleration does not double.",
       "alternativeSolution": "Compare new speed with escape speed √(2GM/r).",
       "calibrationStatus": "pending-independent-review"
     },
@@ -295,7 +292,6 @@
       "subject": "physics",
       "chapterId": "ja26-physics-fluids",
       "conceptIds": [
-        "ja26-physics-fluids-01",
         "ja26-physics-fluids-04"
       ],
       "referenceCycle": 2026,
@@ -304,10 +300,10 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "numeric",
-      "stem": "An ideal incompressible liquid of density 1000 kg/m³ flows steadily through a horizontal pipe. Cross-sectional area decreases from 12 cm² to 4 cm²; upstream speed is 2 m/s. Find the pressure drop in pascals.",
-      "correct": "16000",
-      "solution": "Continuity gives v₂=6 m/s. Bernoulli gives ΔP=½ρ(v₂²−v₁²)=500(36−4)=16000 Pa.",
-      "alternativeSolution": "Flow rate is fixed; substitute Q/A in Bernoulli and evaluate.",
+      "stem": "An ideal liquid exits horizontally through a small opening in a large open tank. The free surface is 5 m above the opening, which itself is 1.25 m above horizontal ground. Assume negligible free-surface speed, atmospheric pressure at surface and opening, and g=10 m/s². Find the horizontal distance in metres before the jet first meets the ground.",
+      "correct": "5",
+      "solution": "Bernoulli gives exit speed √(2gh)=10 m/s. Free fall through 1.25 m takes √(2×1.25/10)=0.5 s. Range=5 m.",
+      "alternativeSolution": "Range=√(2gh)√(2H/g)=2√(hH)=2√(5×1.25)=5.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -335,8 +331,7 @@
       "subject": "physics",
       "chapterId": "ja26-physics-thermal",
       "conceptIds": [
-        "ja26-physics-thermal-03",
-        "ja26-physics-thermal-04"
+        "ja26-physics-thermal-03"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
@@ -432,7 +427,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Total current drawn from the source decreases."
+          "text": "Total current drawn from the source increases."
         },
         {
           "id": "b",
@@ -448,11 +443,10 @@
         }
       ],
       "correct": [
-        "a",
         "b",
         "d"
       ],
-      "solution": "Initial load=2 Ω, I=4 A, terminal=8 V. Final load=6 Ω, I=12/7 A, terminal=72/7 V. P₆=V²/6 increases, not decreases.",
+      "solution": "Initial load=2 Ω, I=4 A, terminal=8 V. Final load=6 Ω, I=12/7 A, terminal=72/7 V. P₆=V²/6 increases, not decreases. The effective load resistance rises, so total current decreases.",
       "alternativeSolution": "Use voltage divider V=12R_L/(1+R_L), which rises with R_L.",
       "calibrationStatus": "pending-independent-review"
     },
@@ -461,7 +455,6 @@
       "subject": "physics",
       "chapterId": "ja26-physics-magnetism",
       "conceptIds": [
-        "ja26-physics-magnetism-01",
         "ja26-physics-magnetism-02"
       ],
       "referenceCycle": 2026,
@@ -481,7 +474,7 @@
       "subject": "physics",
       "chapterId": "ja26-physics-induction",
       "conceptIds": [
-        "ja26-physics-induction-01",
+        "ja26-physics-induction-02",
         "ja26-physics-induction-03"
       ],
       "referenceCycle": 2026,
@@ -490,10 +483,10 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "numeric",
-      "stem": "An ideal LC circuit has capacitance 8 μF and inductance 2 mH. Initially the capacitor voltage is 10 V and current zero. Find maximum current in amperes, rounded to three decimals.",
-      "correct": "0.632",
-      "solution": "At maximum current all energy is magnetic: LI²/2=CV²/2. I=10√(8×10⁻⁶/(2×10⁻³))=0.632455… A.",
-      "alternativeSolution": "ω=1/√LC; I_max=ωQ_max with Q_max=CV.",
+      "stem": "A 3 H inductor and 6 Ω resistor are in series with a 12 V DC source. Initially current is zero. After 0.5 ln 2 seconds the source is disconnected and the inductor is immediately closed through the same resistor. Find energy dissipated in this resistor during the next 0.5 ln 2 seconds, in joules.",
+      "correct": "1.125",
+      "solution": "Time constant L/R=0.5 s. Current at switching is (12/6)(1−e^(−ln2))=1 A; after equal discharge interval it is 0.5 A. Energy dissipated during discharge is (L/2)(1²−0.5²)=1.125 J.",
+      "alternativeSolution": "Integrate R I₀² e^(−2Rt/L) over the stated discharge interval to obtain (LI₀²/2)(1−1/4)=1.125.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -551,10 +544,10 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "numeric",
-      "stem": "Two thin converging lenses of focal lengths 12 cm and 8 cm are separated by 30 cm. A real object is 18 cm left of the first lens. Light travels left to right. Find final image distance from the second lens in cm, measured positive to the right; round to three decimals.",
-      "correct": "3.429",
-      "solution": "First image v₁=1/(1/12−1/18)=36 cm. It is a virtual object 6 cm right of lens 2, so 1/v₂=1/8+1/6=7/24; v₂=24/7 cm.",
-      "alternativeSolution": "Use converging incident vergence +1/6 and lens power +1/8; outgoing vergence=7/24.",
+      "stem": "A converging thin lens of focal length 10 cm forms an image of a real object 15 cm to its left. A diverging thin lens of focal length −5 cm is inserted to the right of the first lens, before its image, so the emerging rays from an axial object point are parallel. Find the lens separation in cm.",
+      "correct": "25",
+      "solution": "The first lens alone forms an image at v=1/(1/10−1/15)=30 cm. The second lens has f=−5 cm; to collimate it needs a virtual object 5 cm to its right. Thus separation=30−5=25 cm.",
+      "alternativeSolution": "Incoming vergence at the second lens must be +1/5 cm⁻¹ to cancel the diverging lens power −1/5 cm⁻¹.",
       "calibrationStatus": "pending-independent-review"
     },
     {
