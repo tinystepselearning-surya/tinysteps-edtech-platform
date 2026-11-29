@@ -114,7 +114,10 @@ try{
   await page.getByRole('button',{name:'Open full review catalogue',exact:true}).click();
   assert.equal(await page.locator('.stem-lesson').count(),70);
   assert.equal(await page.locator('#stem-evidence').isVisible(),true);
-  assert.equal(await page.locator('.stem-visual-example').count(),6);
+  assert.equal(await page.locator('.stem-visual-example').count(),22);
+  assert.equal(await page.locator('.stem-concept-figure').count(),16);
+  await page.getByRole('img',{name:/A circle with radius six centimetres/}).waitFor();
+  await page.getByRole('img',{name:/Water evaporates, condenses into cloud droplets/}).waitFor();
   await page.getByRole('img',{name:/Factor tree: sixty splits/}).waitFor();
   await page.getByRole('img',{name:/Number line from zero to three in quarter steps/}).waitFor();
   await page.getByRole('img',{name:/Temperature scale from twenty to thirty/}).waitFor();
@@ -139,7 +142,11 @@ try{
   await angle.getByRole('slider',{name:'Turn in degrees',exact:true}).fill('0');
   await angle.getByRole('img',{name:'0 degree zero angle',exact:true}).waitFor();
   await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('7');
-  assert.equal(await page.locator('.stem-visual-example').count(),6);
+  assert.equal(await page.locator('.stem-visual-example').count(),27);
+  assert.equal(await page.locator('.stem-concept-figure').count(),21);
+  await page.getByRole('img',{name:/Three regular hexagons meet at a common vertex/}).waitFor();
+  await page.getByRole('img',{name:/Plane mirror with perpendicular normal/}).waitFor();
+  await page.getByRole('img',{name:/Illustrative graph of photosynthesis rate/}).waitFor();
   await page.getByRole('img',{name:/Forward number machine/}).waitFor();
   await page.getByRole('img',{name:/Two timelines from zero to forty-eight/}).waitFor();
   await page.getByRole('img',{name:/Schematic lung air sac above a blood vessel/}).waitFor();
