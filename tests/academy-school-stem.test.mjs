@@ -3,16 +3,17 @@ import assert from 'node:assert/strict';
 import {grades,subjects,pathways,lessons,lessonsFor,curriculumSources,fractionStrip} from '../packages/academy/content/school-stem.ts';
 import {chapterMappings,chapterSources,simpleCircuit,chapterChecks} from '../packages/academy/content/school-stem-expansion.ts';
 import {books,chapters,links,prerequisites,chapterInventory,angleTurn} from '../packages/academy/content/school-stem-curriculum.ts';
+import {gapLessons,gapLinks,equationBalance,reflectionRay} from '../packages/academy/content/school-stem-gap-closure.ts';
 import {isPublicRoute} from '../packages/academy/site/public-routes.ts';
 test('all five grades have six isolated proposed pathways',()=>{
  assert.equal(pathways.length,30);assert.equal(new Set(pathways.map(p=>p.id)).size,30);
  for(const g of grades)assert.deepEqual(pathways.filter(p=>p.grade===g).map(p=>p.subject),[...subjects]);
  for(const p of pathways){assert.ok(curriculumSources.some(s=>s.id===p.sourceId));assert.equal(p.mappingStatus,'proposed');}
 });
-test('twenty-two Grade 6–7 lessons have unique practice identifiers and progressive levels',()=>{
- assert.equal(lessonsFor(6).length,13);assert.equal(lessonsFor(7).length,9);for(const g of [8,9,10])assert.equal(lessonsFor(g).length,0);
- assert.equal(new Set(lessons.map(l=>l.id)).size,22);const questions=lessons.flatMap(l=>l.questions);
- assert.equal(questions.length,66);assert.equal(new Set(questions.map(q=>q.id)).size,66);
+test('fifty Grade 6–7 lessons have unique practice identifiers and progressive levels',()=>{
+ assert.equal(lessonsFor(6).length,23);assert.equal(lessonsFor(7).length,27);for(const g of [8,9,10])assert.equal(lessonsFor(g).length,0);
+ assert.equal(new Set(lessons.map(l=>l.id)).size,50);const questions=lessons.flatMap(l=>l.questions);
+ assert.equal(questions.length,150);assert.equal(new Set(questions.map(q=>q.id)).size,150);
  for(const l of lessons){assert.ok(pathways.some(p=>p.id===l.pathwayId));assert.ok(l.explanation&&l.example&&l.investigate&&l.misconception);assert.deepEqual(l.questions.map(q=>q.level),['understand','apply','reason']);}
  for(const q of questions){assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.explanation);}
 });
@@ -24,7 +25,7 @@ test('equal-part teaching model handles extremes and rejects invalid inputs',()=
 test('unapproved STEM foundation route stays outside public release allowlist',()=>assert.equal(isPublicRoute('foundation'),false));
 test('selected chapter mappings resolve to the correct grade and official reference, not full approval',()=>{
  assert.equal(chapterMappings.length,12);assert.equal(new Set(chapterMappings.map(m=>m.lessonId)).size,12);
- for(const m of chapterMappings){assert.ok(lessonsFor(m.grade).some(l=>l.id===m.lessonId));assert.equal(m.scope,m.lessonId==='stem-decimals'?'extension-reference':'chapter-reference-checked');assert.equal(m.source,m.grade===6?chapterSources.grade6:chapterSources.grade7);assert.ok(Number.isInteger(m.chapter)&&m.chapter>0);}
+ for(const m of chapterMappings){assert.ok(lessonsFor(m.grade).some(l=>l.id===m.lessonId));assert.equal(m.scope,'chapter-reference-checked');assert.equal(m.source,m.grade===6?chapterSources.grade6:chapterSources.grade7);assert.ok(Number.isInteger(m.chapter)&&m.chapter>0);}
  assert.ok(chapterSources.grade7Part2.includes('ciet.ncert.gov.in'));
 });
 test('circuit requires both a closed switch and connected wire',()=>{
@@ -44,10 +45,10 @@ test('all 49 chapter slots have unique book identities and explicit source confi
  assert.equal(chapters.filter(c=>c.bookId==='g7-math-2'&&c.sourceStatus==='catalogue-provisional').length,7);
  for(const l of links){const c=chapters.find(c=>c.id===l.chapterId);assert.ok(c);assert.ok(lessonsFor(c.grade).some(x=>x.id===l.lessonId));}
  assert.equal(new Set(links.map(l=>l.lessonId)).size,lessons.length);
- assert.equal(chapterInventory(7).find(c=>c.id==='g7-math-1-3').lessonIds.length,0);
- assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').extensionIds,['stem-decimals']);
- assert.equal(chapterInventory(6).filter(c=>c.lessonIds.length).length,12);
- assert.equal(chapterInventory(7).filter(c=>c.lessonIds.length).length,8);
+ assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').lessonIds,['stem-decimals']);
+ assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').extensionIds,[]);
+ assert.equal(chapterInventory(6).filter(c=>c.lessonIds.length).length,22);
+ assert.equal(chapterInventory(7).filter(c=>c.lessonIds.length).length,27);
 });
 test('prerequisite graph contains valid nodes and no cycles',()=>{
  const ids=new Set(lessons.map(l=>l.id));const graph=new Map(prerequisites.map(p=>[p.lessonId,p.requires]));
@@ -59,4 +60,18 @@ test('angle model classifies boundary cases and rejects invalid values',()=>{
  for(const [n,kind] of [[0,'zero'],[45,'acute'],[90,'right'],[135,'obtuse'],[180,'straight']])assert.equal(angleTurn(n).kind,kind);
  assert.ok(Math.abs(angleTurn(90).x-150)<1e-9);assert.ok(Math.abs(angleTurn(90).y-30)<1e-9);
  for(const n of [-1,181,45.5,NaN,Infinity])assert.throws(()=>angleTurn(n));
+});
+test('gap closure adds exactly one original lesson per formerly empty slot, without silently upgrading source confidence',()=>{
+ assert.equal(gapLessons.length,28);assert.equal(gapLinks.length,28);assert.equal(new Set(gapLinks.map(l=>l.chapterId)).size,28);
+ for(const c of [...chapterInventory(6),...chapterInventory(7)])assert.ok(c.lessonIds.length>0,c.id);
+ assert.equal(chapters.find(c=>c.id==='g7-math-2-5').topic,'Data and averages');
+ assert.equal(chapters.find(c=>c.id==='g7-math-2-5').sourceStatus,'catalogue-provisional');
+});
+test('equation balance preserves equality and reflection angles match at bounded inputs',()=>{
+ assert.deepEqual(equationBalance(5,3,0),{leftKnown:3,right:8,solved:false});
+ assert.deepEqual(equationBalance(5,3,3),{leftKnown:0,right:5,solved:true});
+ assert.throws(()=>equationBalance(5,3,4));assert.throws(()=>equationBalance(NaN,3,1));
+ for(const n of [0,35,80])assert.equal(reflectionRay(n).reflection,n);
+ assert.equal(reflectionRay(0).x,0);assert.equal(reflectionRay(0).y,100);
+ assert.throws(()=>reflectionRay(81));assert.throws(()=>reflectionRay(NaN));
 });
