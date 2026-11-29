@@ -28,18 +28,33 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
   const tab=await context.newPage();tab.on('pageerror',e=>errors.push(e.message));tab.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   await tab.goto(origin+'/');assert.match(await tab.locator('h1').innerText(),/Big ambitions/);assert.ok(await tab.locator('.ts-scene img').evaluate(el=>el.complete&&el.naturalWidth>0));assert.equal(await tab.locator('.ts-brand .ts-mark').textContent(),'◈');assert.match(await tab.locator('.ts-brand').innerText(),/Tiny Steps Learning/);assert.equal(await tab.locator('.ts-brand img').count(),0);assert.equal(await tab.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-core').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-orbit').isVisible(),false);
   await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.match(await tab.locator('main').innerText(),/In partnership with Tiny Steps Learning/i);
+  const heroTitle=tab.locator('h1.w77-institution-title');
+  assert.equal(await heroTitle.locator('.w77-title-main').innerText(),'Sri Raama');
+  assert.equal(await heroTitle.locator('.w77-title-sub').innerText(),'Educational Institutions');
+  assert.ok(await heroTitle.evaluate(el=>{const a=el.querySelector('.w77-title-main'),b=el.querySelector('.w77-title-sub');return b.getBoundingClientRect().top>=a.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(b).fontSize)<parseFloat(getComputedStyle(a).fontSize)&&b.scrollWidth<=b.clientWidth+1;}),'Two-line institutional heading '+width);
   for(const p of previewPages){await tab.goto(origin+p.path);assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.path+' overflow at '+width);if(p.path!=='/'){assert.equal(await tab.locator('.institution-logo').evaluate(el=>el.complete&&el.naturalWidth>0),true);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.doesNotMatch(await tab.locator('header.top').innerText(),/In partnership with Tiny Steps/i);}}
   for(const path of ['/sri-rama/','/sri-rama/about-us/']){
    await tab.goto(origin+path);
    const founder=tab.locator('[data-leader="founder"]'),director=tab.locator('[data-leader="academic-director"]');
    assert.equal(await founder.count(),1);assert.equal(await director.count(),1);
+   assert.equal(await founder.locator('h3').innerText(),'V. Vijay Vardhan');
+   assert.equal(await director.locator('h3').innerText(),'K. Hari Prasad');
+   assert.equal(await tab.locator('.w77-leader-profile figcaption').count(),0);
+   assert.equal(await founder.locator('.portrait-photo').evaluate(el=>getComputedStyle(el).animationName),'none');
    const f=await founder.boundingBox(),d=await director.boundingBox();assert.ok(f&&d&&d.y>=f.y+f.height,'Leader profiles must stack at '+width);
    assert.match(await founder.innerText(),/A vision that puts students first/);
    assert.match(await director.innerText(),/academic mission is to cultivate/i);
    if(newPortraits){
     for(const [profile,name] of [[founder,'founder-vijay-vardhan.webp'],[director,'academic-director-hari-prasad.webp']]){
      const image=profile.locator('img');assert.equal(await image.getAttribute('src'),'/assets/'+name);
-     await image.scrollIntoViewIfNeeded();assert.ok(await image.evaluate(async img=>{await img.decode();return img.naturalWidth>0;}));
+     const response=await fetch(origin+'/assets/'+name);
+     assert.equal(response.status,200,name);assert.match(response.headers.get('content-type'),/image\/webp/);
+     await image.scrollIntoViewIfNeeded();
+     // Lazy decode can run before Chromium starts loading the image. Wait for the
+     // actual decoded dimensions; still fail on missing or invalid image bytes.
+     await image.evaluate(img=>{img.loading='eager';});
+     await tab.waitForFunction(src=>{const img=document.querySelector('img[src="'+src+'"]');return img?.complete&&img.naturalWidth>0&&img.naturalHeight>0;},'/assets/'+name,{timeout:10000});
+     assert.ok(await image.evaluate(async img=>{await img.decode();return img.naturalWidth>0&&img.naturalHeight>0;}),name);
     }
     assert.equal(await tab.locator('img[src="/assets/founder-vijay-vardhan.jpeg"], [data-photo-slot="academic-director-hari-prasad"].photo-placeholder').count(),0);
    }

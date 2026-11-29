@@ -3,3 +3,60 @@
 
 /* Owner-directed editorial leadership: founder first, academic director next. */
 .w77-leadership-stack{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,52px)}.w77-leader-profile{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(22px,4vw,56px);padding:clamp(18px,3.5vw,44px);border-top:1px solid var(--line)}.w77-leader-profile .portrait-photo,.w77-leader-profile .photo-placeholder{margin:0;min-width:0}.w77-leader-profile .portrait-photo img{aspect-ratio:auto;width:100%;height:auto;max-height:530px;object-fit:contain;background:#f4f2f9}.w77-leader-copy{min-width:0}.w77-leader-copy h3{font-size:clamp(1.75rem,3vw,2.7rem);margin-bottom:12px}.w77-leader-copy h4{font-family:var(--display);font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.35;margin:0 0 16px;color:var(--violet-dark)}.w77-leader-copy p:last-of-type{margin-bottom:18px}@media(max-width:760px){.w77-leader-profile{grid-template-columns:minmax(0,1fr);gap:20px}.w77-leader-profile .portrait-photo img{max-height:420px}}
+
+/* W07.7B — restrained institutional design, separate from the Tiny Steps cinematic homepage.
+   This stylesheet is included only in the institutional static shell. */
+:root{--ink:#172238;--muted:#526071;--night:#111d30;--night2:#1d3049;--violet:#9b2436;--violet-dark:#842032;--lime:#efdbc2;--lavender:#f3e9e9;--pink:#f3e9e9;--surface:#f8f7f4;--line:#e0e3e6;--radius:16px;--shadow:0 6px 22px #17223808}
+body{line-height:1.65}
+a:focus-visible,summary:focus-visible{outline-color:#9b2436}
+.top{background:#fff;box-shadow:0 2px 12px #17223808}.breadcrumbs{background:#f4f2ef}
+.hero{background:radial-gradient(ellipse at 88% 12%,#5269813b,transparent 57%),linear-gradient(125deg,#101c30,#223851 100%);padding:clamp(36px,5vw,70px) 0}.hero::before{opacity:.08}
+.page-institution .hero{padding:clamp(40px,5vw,72px) 0 clamp(46px,6vw,86px)}
+.page-institution .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,60px)}
+.w77-institution-title{margin:0 0 22px;letter-spacing:-.045em;line-height:1.04}.w77-title-main,.w77-title-sub{display:block;white-space:nowrap;overflow-wrap:normal}
+.w77-title-main{font-size:clamp(3.1rem,6vw,5.6rem);font-weight:700}
+.w77-title-sub{font-size:clamp(1.32rem,2.65vw,2.65rem);font-weight:500;letter-spacing:-.032em;color:#e8edf4;margin-top:12px}
+.hero .eyebrow,.pathway-kicker{color:#d9e0e9}.hero-copy>p:not(.eyebrow),.hero .partnership{color:#e0e7ef!important}
+.hero .partnership{font-weight:500}.hero .action{background:#a52c3f;color:#fff;border-color:#c35967}.hero .action:hover{background:#842032;color:#fff}.hero .action.secondary{background:transparent;border-color:#aebbc8;color:#fff}.hero .action.secondary:hover{background:#ffffff12}
+.hero-visual{gap:11px;background:linear-gradient(145deg,#ffffff0e,#ffffff04);border-color:#b8c7db39;border-radius:18px;box-shadow:0 12px 42px #07132328}
+.visual-top{color:#edf1f6}.visual-signal{background:#e5c6a5;box-shadow:0 0 0 4px #e5c6a520}.pathway-feature strong{font-size:clamp(1.45rem,2.5vw,2.15rem);letter-spacing:-.035em}
+.pathway-tile,.visual-data>div,.leader-hero-list>div,.learning-flow>div{background:#101d2f8c;border-color:#acbfd52b;border-radius:11px;padding:11px 14px}
+.pathway-tile small,.visual-data small,.leader-hero-list small,.explore-disclosure summary{color:#d5e0ec}
+.pathway-tile:hover{background:#30465d;border-color:#e5c6a5}.explore-disclosure{border-color:#b8c7db39;border-radius:11px}
+.course-display,.campus-emblem,.year-display{background:radial-gradient(ellipse at 80% 5%,#8298b655,transparent 70%),#273c56;border-color:#b8c7db39}
+.course-display small{color:#e8edf4}.leader-monogram{background:#344d69}
+.quick-explore{gap:10px}.quick-explore>a{border-radius:12px;padding:13px 15px;box-shadow:0 4px 18px #17223809}
+.quick-mark,.quick-explore>a:nth-child(2n) .quick-mark{background:#f4e8e9;color:#842032;border-radius:9px}
+.section-nav{margin-top:10px}.section-links{flex-wrap:wrap;overflow-x:visible;gap:6px}.section-links a{font-size:.75rem;border-radius:8px;padding:5px 9px}
+.content{padding-block:clamp(24px,3.5vw,46px)}.content-section{margin-bottom:clamp(32px,4vw,58px)}
+h2{font-size:clamp(1.6rem,2.7vw,2.45rem);letter-spacing:-.035em}
+.section-heading{gap:11px;margin-bottom:18px}.section-marker{width:3px;height:25px;border-radius:2px;transform:none}
+.cards{gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.cards article,.cards article:nth-child(4n+1),.cards article:nth-child(4n+2),.cards article:nth-child(4n+3),.milestones article,.result-evidence article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,1.9vw,24px);box-shadow:none}
+.cards article h3,.w77-grid article h3{font-size:1.16rem;line-height:1.27;letter-spacing:-.025em}.cards article p,.w77-grid article p{font-size:.93rem;line-height:1.55}
+.card-index{color:#842032;background:#f8f1f1;border:0;border-radius:7px;height:27px;min-width:29px;font-size:.73rem;margin-bottom:12px}
+.cards article a,.w77-link{font-weight:750}.photo-placeholder{background:#f4f3f1;border-color:#e4e1dd;padding:9px 11px;gap:9px;border-radius:10px}.photo-placeholder figcaption{color:#526071}.photo-shape{background:#30465d;width:35px;height:35px;font-size:.76rem;border-radius:8px}
+.w77-grid{gap:12px}.w77-grid article{padding:18px 22px;border-radius:14px}.w77-faq details{border-radius:10px;padding:12px 16px}.w77-extra{padding-top:0}
+.w77-leadership-stack{gap:clamp(25px,3.5vw,46px);margin:0 0 20px}
+.w77-leader-profile{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(24px,4vw,60px);padding:clamp(18px,3vw,38px);border:1px solid var(--line);border-left:3px solid #9b2436;border-radius:16px;box-shadow:0 10px 34px #17223808;background:#fff}
+.w77-leader-profile .portrait-photo{background:transparent;border:none;border-radius:12px;justify-self:center;width:100%;overflow:hidden}
+.w77-leader-profile .portrait-photo img{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent}
+.w77-leader-profile[data-leader="academic-director"]{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);border-left-color:#30465d}
+.w77-leader-profile[data-leader="academic-director"] .portrait-photo{grid-column:2;grid-row:1;max-width:340px}.w77-leader-profile[data-leader="academic-director"] .w77-leader-copy{grid-column:1;grid-row:1}
+.w77-leader-copy .eyebrow{color:#842032;font-size:.71rem;letter-spacing:.105em;margin:0 0 10px}
+.w77-leader-copy h3{font-size:clamp(1.65rem,2.65vw,2.4rem);line-height:1.12;letter-spacing:-.04em;margin:0 0 12px}
+.w77-leader-copy h4{font-size:clamp(1.02rem,1.5vw,1.26rem);color:#30465d;border-bottom:1px solid #e1e5e9;padding-bottom:13px;margin-bottom:15px;font-weight:650}
+.w77-leader-copy p:not(.eyebrow){font-size:clamp(.91rem,1.08vw,1rem);line-height:1.68;margin-bottom:13px}
+.w77-leader-copy a{font-size:.86rem;text-decoration:none;border-bottom:1px solid #b87d86;padding-bottom:2px}
+tbody tr:nth-child(even){background:#f7f7f5}.scroll-progress{background:linear-gradient(90deg,#9b2436,#cbb18f)}
+footer{color:#dce3eb}footer a{color:#edf1f6}
+@media(min-width:1100px){.page-institution .cards:has(>article:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.page-institution .hero-grid{grid-template-columns:minmax(0,1fr)}.w77-leader-profile,.w77-leader-profile[data-leader="academic-director"]{grid-template-columns:minmax(0,1fr);gap:19px;padding:18px}.w77-leader-profile[data-leader="academic-director"] .portrait-photo,.w77-leader-profile[data-leader="academic-director"] .w77-leader-copy{grid-column:auto;grid-row:auto}.w77-leader-profile[data-leader="academic-director"] .portrait-photo{max-width:260px}.w77-grid article{padding:16px}.section-links{gap:5px}}
+@media(max-width:420px){.w77-title-main{font-size:clamp(2.5rem,11vw,3.1rem)}.w77-title-sub{font-size:clamp(1.05rem,5.3vw,1.32rem)}.quick-explore>a{padding:9px}.section-links a{font-size:.7rem}}
+/* Progressive, non-essential reveal. Never hide the text or change layout. */
+@media(prefers-reduced-motion:no-preference){
+ @media(hover:hover){.w77-leader-profile .portrait-photo img{transition:filter .35s ease}.w77-leader-profile:hover .portrait-photo img{filter:brightness(1.035)}}
+ @supports(animation-timeline:view()){.w77-leader-profile .portrait-photo{animation:w77-portrait-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
+}
+@keyframes w77-portrait-arrival{from{transform:translateY(9px);opacity:.92}to{transform:translateY(0);opacity:1}}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}.top{position:static}.hero{padding-block:24px!important}.content{padding-block:18px}.content-section{margin-bottom:24px}.w77-leader-profile{box-shadow:none;break-inside:avoid-page}.scroll-progress{display:none!important}}

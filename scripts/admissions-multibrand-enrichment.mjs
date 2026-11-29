@@ -35,7 +35,7 @@ function preparePortraits(out){
  if(!present[0])return false;
  for(let i=0;i<portraitSources.length;i++){
   const bytes=readFileSync(portraitSources[i]);
-  assert.ok(bytes.length>16&&bytes.length<=2*1024*1024&&bytes.subarray(0,4).toString()==='RIFF'&&bytes.subarray(8,12).toString()==='WEBP','Invalid portrait WebP: '+portraitNames[i]);
+  assert.ok(bytes.length>16&&bytes.length<=2*1024*1024&&bytes.subarray(0,4).toString()==='RIFF'&&bytes.subarray(8,12).toString()==='WEBP'&&bytes.readUInt32LE(4)+8===bytes.length,'Invalid portrait WebP: '+portraitNames[i]);
   writeFileSync(new URL('assets/'+portraitNames[i],out),bytes);
  }
  return true;
@@ -51,7 +51,7 @@ function leadershipLayout(html,hasPortraits){
    const slot=i===0?'founder-vijay-vardhan':'academic-director-hari-prasad';
    const oldFigure=articles[i][1].match(/<figure\b[\s\S]*?<\/figure>/)?.[0];
    assert.ok(oldFigure,'Missing original portrait slot '+slot);
-   const figure=hasPortraits?'<figure class="portrait-photo" data-photo-slot="'+slot+'"><img src="/assets/'+portraitNames[i]+'" alt="'+esc(l.name+', '+l.role)+'" loading="lazy" decoding="async"><figcaption>'+esc(l.name)+'</figcaption></figure>':oldFigure;
+   const figure=hasPortraits?'<figure class="portrait-photo" data-photo-slot="'+slot+'"><img src="/assets/'+portraitNames[i]+'" alt="'+esc(l.name+', '+l.role)+'" loading="lazy" decoding="async"></figure>':oldFigure.replace(/<figcaption>[\s\S]*?<\/figcaption>/,'');
    return '<article class="leader w77-leader-profile" data-leader="'+(i===0?'founder':'academic-director')+'">'+figure+'<div class="w77-leader-copy"><p class="eyebrow">'+esc(l.role)+'</p><h3>'+esc(l.name)+'</h3><h4>'+esc(l.heading)+'</h4>'+p(l.summary)+p(l.detail)+a(authoritySources.about,'Read the institutional leadership profile','w77-link')+'</div></article>';
   }).join('')+'</div>';
  });
@@ -79,6 +79,8 @@ export function enrichMultibrand(out){
   let html=enrichNav(readFileSync(target,'utf8'));
   if(page.kind==='institution'||page.kind==='leadership')html=leadershipLayout(html,hasPortraits);
   if(page.kind==='institution'){
+   assert.ok(html.includes('<h1>Sri Raama Educational Institutions</h1>'),'Institution hero title changed');
+   html=html.replace('<h1>Sri Raama Educational Institutions</h1>','<h1 class="w77-institution-title"><span class="w77-title-main">Sri Raama</span> <span class="w77-title-sub">Educational Institutions</span></h1>');
    const fragment=section('admission-start','Plan your next chapter',cards([
     ['Choose your programme','Compare intermediate streams and entrance preparation pathways.',base+'programmes/','Explore programmes'],
     ['Find a suitable study location','Compare day and residential campus profiles.',base+'campuses/','Explore campuses'],
@@ -89,7 +91,10 @@ export function enrichMultibrand(out){
     ['Does Sri Raama offer residential study options?','The published profiles include day, semi-residential and residential formats. Confirm room arrangements and eligibility with the institution.'],
     ['How do I get the current fee structure?','Ask the admissions team for a written, campus- and programme-specific quotation for the intended academic year.']
    ]));
-   html=html.replace('<div class="wrap content">','<div class="wrap content">'+fragment);
+   const faqStart=fragment.indexOf('<section id="institution-faq"');
+   assert.ok(faqStart>0,'Missing FAQ section');
+   html=html.replace('<div class="wrap content">','<div class="wrap content">'+fragment.slice(0,faqStart));
+   html=addSection(html,fragment.slice(faqStart));
    html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(_,raw)=>{const g=JSON.parse(raw);g['@graph'][0].about={'@id':institution['@id']};return '<script type="application/ld+json">'+json([...g['@graph'],institution])+'</script>';});
   }
   if(page.campus){
