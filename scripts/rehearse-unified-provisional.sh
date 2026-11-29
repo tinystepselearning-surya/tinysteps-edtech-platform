@@ -9,7 +9,11 @@ echo "Unified release rehearsal: $work"
 trap 'echo "Rehearsal stopped; retain logs under $work and release-evidence/. No production changes." >&2' ERR
 unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT EDX_HOSTING_ACCESS_TOKEN
 export CI=true FIREBASE_CLI_DISABLE_UPDATE_CHECK=true
-node scripts/academy-combined-rehearsal.mjs --provisional-ap "$work/candidate" 2>&1 | tee "$work/combined-build.log"
+if [ -f docs/architecture/evidence/EDX_24_4_CONSOLIDATED_SOURCE_INPUTS.json ]; then
+ node scripts/academy-materialized-release.mjs "$work/candidate" 2>&1 | tee "$work/combined-build.log"
+else
+ node scripts/academy-combined-rehearsal.mjs --provisional-ap "$work/candidate" 2>&1 | tee "$work/combined-build.log"
+fi
 ap_sha="$(node -p "require('./docs/architecture/evidence/EDX_24_2_PROVISIONAL_RELEASE_INPUTS.json').programmeOverrides[0].sha")"
 git show "$ap_sha:scripts/ap-integrated-hosting-smoke.mjs" > "$work/ap-integrated-hosting-smoke.mjs"
 npm install --prefix "$work/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0

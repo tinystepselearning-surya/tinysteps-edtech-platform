@@ -91,6 +91,10 @@ jobs:
           name: edx-academy-seo-regression
           path: release-evidence/academy-seo-regression.json
           if-no-files-found: ignore
+      - name: Verify R01 isolated review interface (no deployment)
+        env:
+          EDX_TOOL_DIR: ${{ runner.temp }}/edx-tools
+        run: node scripts/browser-admissions-r01-review.mjs
       - name: Capture browser evidence
         if: always()
         uses: actions/upload-artifact@v4
