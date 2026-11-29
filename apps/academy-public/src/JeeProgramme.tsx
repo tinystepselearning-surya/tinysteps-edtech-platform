@@ -2,6 +2,7 @@ import type {ReviewView} from '../../../packages/academy/site/review-routes';
 import {SiteLink} from './PublicLinks';
 import {SubjectDeck,StemPreview} from './AcademyHome';
 import {counts} from './public-catalogue';
+import {InstitutionalAchievementsLink} from './InstitutionalAchievementsLink';
 type Go=(id:ReviewView)=>void;
 const stages=[
  {id:'resources',title:'1. Learn a concept',text:'Start with chapter notes, formula conditions and a worked example. Explore the interactive model where available.',symbol:'∫'},
@@ -18,5 +19,6 @@ export function JeeProgramme({go}:{go:Go}){
  <section className="inst-section premium-section"><div className="premium-section-heading"><p className="eyebrow">02 / BUILD YOUR STUDY ROUTINE</p><h2>How to prepare with Tiny Steps Academy</h2><p>Understand the principle first. Attempt questions independently, then use feedback to decide what to revisit.</p></div><ol className="programme-pathway">{stages.map(s=><li key={s.id}><span className="programme-symbol" aria-hidden="true">{s.symbol}</span><div><h3><SiteLink to={s.id} go={go}>{s.title}</SiteLink></h3><p>{s.text}</p></div><span className="programme-arrow" aria-hidden="true">↗</span></li>)}</ol></section>
  <section className="inst-section premium-section"><div className="premium-section-heading"><p className="eyebrow">03 / EXAMINATION PRACTICE</p><h2>Make time your ally.</h2><p>Choose a format that suits your preparation. The full-paper practice uses the 2027 Paper 1 response quotas and marking pattern.</p></div><div className="programme-exam"><div><p className="eyebrow">FULL-PAPER FORMAT</p><h3>Original 2027-pattern practice</h3><div className="programme-exam-metrics"><div><strong>75</strong><span>Questions</span></div><div><strong>180</strong><span>Minutes</span></div><div><strong>300</strong><span>Maximum marks</span></div></div><p>20 MCQs and 5 integer-answer questions per subject. Compensatory-time practice is available in the test centre.</p><SiteLink to="test-centre" go={go} className="inst-primary">Open timed test centre</SiteLink></div><div className="programme-exam-aside"><h3>Build up to a full paper</h3><p>Use chapter, concept, subject or part-syllabus tests before attempting a full-length paper.</p><SiteLink to="daily-practice" go={go}>Try today's practice</SiteLink><SiteLink to="exam-guide" go={go}>Check official exam resources</SiteLink></div></div></section>
  <section className="inst-section premium-section"><h2>What is available?</h2><p>Study original resources mapped to the historical 2026 Paper 1 syllabus. The 2027 paper format does not establish complete current syllabus coverage. These resources supplement regular preparation and are not official NTA questions, calibrated mock papers or rank predictions.</p><p>Learning history is local to this browser session and resets on reload. No paid enrolment or persistent account is offered here.</p></section>
+ <InstitutionalAchievementsLink/>
  </section>;
 }

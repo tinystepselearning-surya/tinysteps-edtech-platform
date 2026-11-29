@@ -1,0 +1,28 @@
+name: Admissions academic publication rehearsal (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'content/admissions/**'
+      - 'scripts/*academic*'
+      - 'scripts/build-admissions-public.mjs'
+      - 'scripts/verify-admissions-public.mjs'
+      - 'tests/admissions-academic-*.test.mjs'
+      - '.github/workflows/admissions-academic-publication.yml'
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node --test tests/admissions-academic-knowledge.test.mjs tests/admissions-academic-distribution.test.mjs tests/admissions-academic-catalogue.test.mjs tests/admissions-academic-publication.test.mjs
+      - run: node scripts/rehearse-admissions-academic-publication.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: admissions-academic-publication-evidence
+          path: release-evidence/admissions-academic-publication-rehearsal.json

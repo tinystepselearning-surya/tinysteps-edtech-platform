@@ -6,6 +6,7 @@ import {InteractiveLab} from './InteractiveLab';
 import {AdvancedLabPreview} from './AdvancedLabPreview';
 import {AdvancedAssessmentPreview} from './AdvancedAssessmentPreview';
 import {counts} from './public-catalogue';
+import {InstitutionalAchievementsLink} from './InstitutionalAchievementsLink';
 type Go=(id:ReviewView)=>void;
 const subjects=[{id:'subject-mathematics',number:'01',name:'Mathematics',description:'Patterns, functions, calculus and mathematical reasoning.',symbol:'∫',theme:'math'},{id:'subject-physics',number:'02',name:'Physics',description:'Motion, energy, fields and the laws behind them.',symbol:'ψ',theme:'physics'},{id:'subject-chemistry',number:'03',name:'Chemistry',description:'Structure, reactions, equilibrium and molecular reasoning.',symbol:'σ',theme:'chemistry'}] as const;
 export function StemPreview(){
@@ -27,5 +28,6 @@ export function AcademyHome({go}:{go:Go}){
  <InteractiveLab go={go}/>
  {import.meta.env.DEV&&<p className="inst-note"><a href="/jee-advanced/">Open JEE Advanced programme development preview</a></p>}{import.meta.env.DEV&&<><AdvancedLabPreview/><AdvancedAssessmentPreview/></>}
  <section className="inst-section premium-section"><div className="premium-section-heading"><p className="eyebrow">02 / YOUR STUDY WORKSPACE</p><h2>Learn, apply and revise</h2><p>Make every study session intentional.</p></div><div className="premium-tool-grid">{[{id:'learn',n:'01',title:'Concept learning',text:'Study explanations and worked examples.',symbol:'∑'},{id:'practice',n:'02',title:'Practice and feedback',text:'Attempt problems and inspect explained solutions.',symbol:'✓'},{id:'test-centre',n:'03',title:'Timed assessments',text:'Build chapter or part-syllabus practice tests.',symbol:'◷'},{id:'revision',n:'04',title:'Formula revision',text:'Search and print revision aids.',symbol:'ƒ'}].map(x=><article key={x.id}><span className="tool-symbol" aria-hidden="true">{x.symbol}</span><span className="tool-number">{x.n}</span><h3><SiteLink to={x.id as ReviewView} go={go}>{x.title}</SiteLink></h3><p>{x.text}</p></article>)}</div><div className="premium-study-strip"><div><h3>Build a preparation routine</h3><p>Learn, practise, review mistakes and revisit concepts.</p></div><SiteLink to="jee" go={go} className="inst-primary">Explore the JEE pathway</SiteLink></div></section>
+ <InstitutionalAchievementsLink/>
  <p className="inst-note premium-scope">Original study materials based on the historical 2026 JEE Main Paper 1 reference. Current examination requirements: <SiteLink to="exam-guide" go={go}>official sources</SiteLink>.</p></section>;
 }
