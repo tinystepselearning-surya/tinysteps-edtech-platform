@@ -10,8 +10,8 @@ export function resolvePublicRoute(path:string){const normalized=path==='/'?'/':
 export function publicMetadata(id:ReviewView){
  if(!isPublicRoute(id))throw Error('Route is not released: '+id);
  const r=routeFor(id),indexable=isStaticReviewRoute(id);
- const description=r.description.replace(/\bdraft\s+/gi,'').replace(/\bplanned\s+/gi,'').replace('simulated feedback','practice feedback').replace('simulations','practice tests');
- return {title:id==='home'?'Tiny Steps Academy | JEE Main learning and practice':r.title+' | Tiny Steps Academy',description,canonical:academyOrigin+r.path,robots:indexable?'index,follow':'noindex,follow',indexable};
+ const description=id==='home'?'Explore original JEE Main study materials, Mathematics, Physics and Chemistry lessons, interactive models and independent practice with Tiny Steps Academy.':id==='jee'?'Plan your JEE Main self-study: choose chapters, practise original problems, review mistakes, take timed tests and revise formulas alongside regular preparation.':r.description.replace(/\bdraft\s+/gi,'').replace(/\bplanned\s+/gi,'').replace('simulated feedback','practice feedback').replace('simulations','practice tests');
+ return {title:id==='home'?'Tiny Steps Academy | JEE Main learning and practice':id==='jee'?'JEE Main Study and Practice | Tiny Steps Academy':r.title+' | Tiny Steps Academy',description,canonical:academyOrigin+r.path,robots:indexable?'index,follow':'noindex,follow',indexable};
 }
 export function publicStructuredData(id:ReviewView){if(!isPublicRoute(id))throw Error('Route is not released');const data=academicStructuredData(id);if(!data)return null;return JSON.stringify(data).replaceAll('original draft','original').replaceAll('Original draft','Original').replaceAll('<','\\u003c');}
 export function publicSitemap(){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+publicRoutes.filter(r=>publicMetadata(r.id).indexable).map(r=>'  <url><loc>'+publicMetadata(r.id).canonical+'</loc></url>').join('\n')+'\n</urlset>\n';}
