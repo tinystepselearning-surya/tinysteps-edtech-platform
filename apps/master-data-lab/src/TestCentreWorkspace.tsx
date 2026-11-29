@@ -8,7 +8,7 @@ import {planPartSyllabus,planConceptAssessment,difficulties,type Mix} from '../.
 import type {PracticeEngine} from '../../../packages/academy/assessment/engine';
 import {allDrafts} from './draft-inventory';
 import {integerAnswerIds,paper1Pattern,planPaperPattern} from '../../../packages/academy/assessment/paper-pattern';
-const integerIds=integerAnswerIds(allDrafts);
+const integerIds=integerAnswerIds(allDrafts as import('../../../packages/academy/content/library').DraftInput[]);
 type Attempt=ReturnType<PracticeEngine['start']>;
 type Result=ReturnType<PracticeEngine['submit']>;
 const learner='test-learner';
