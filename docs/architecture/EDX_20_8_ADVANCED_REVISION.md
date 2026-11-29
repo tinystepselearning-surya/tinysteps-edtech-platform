@@ -1,0 +1,11 @@
+# EDX 20.8 — Advanced revision and evidence-based pathways
+
+Stacked on exact Phase 20.7 commit c8e5e4d55d10ebc0fe6ea3ecd6447c66ee729820; its CI 46239095198 was still running at branch creation. Treat both milestones as unverified until their respective workflows pass. No merge or deployment.
+
+79 original pending-review active recall cards, one per historical chapter division; 79 formula/reasoning reference entries reuse existing lesson explanations, derivations, worked examples and misconception notes. Fifteen mapped scientific model titles appear in reference/pathway guidance. These are not full formula coverage or faculty-approved content.
+
+Completed single or dual-paper sessions record one bounded summary with question IDs, outcomes, marks and dwell time. Latest distinct question outcomes determine subject/chapter evidence and concept review priority; two distinct currently incorrect/partial questions flag recurring review. Blanks are separate from attempted errors; no mastery score. Targeted sets prefer unseen exact-tag matches, then unseen chapter matches, then missed repeats. Each uses the existing local engine on a subset of the draft bank. Same-chapter recommendations are not exact concept matches. History retains up to 30 completed sessions, not active attempts. Session scores are not normalized for changes in item mix or difficulty.
+
+Recall schedule is a simple heuristic: Again=10 minutes; Good=1,3,7,14,30 days. Self-rating is separate from assessment evidence. Optional device-only localStorage is off by default and can be cleared; stores bounded summaries and card schedule without raw answers, names or network transmission. On shared browsers other users may see progress. No accounts, cross-device sync, trusted exam records, server security, or background reminders. Revision UI hidden while a paper or dual-paper break is active, and under existing DEV-only assessment gate. Production exclusion, browser/mobile visual and accessibility tests remain pending.
+
+Preview: npm ci; npm run typecheck; npx vite apps/academy-public --host 127.0.0.1 --port 4176 --strictPort; http://127.0.0.1:4176/?advancedAssessment=1. No new public routes or SEO changes. Next: 20.9 premium programme architecture and SEO/AEO/GEO with review gates, then academic validation.
