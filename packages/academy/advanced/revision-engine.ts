@@ -1,3 +1,4 @@
+import registry from './syllabus-registry-2026.json' with {type:'json'};
 import type {Item,Outcome,Subject} from './assessment-types.ts';
 import type {Result} from './assessment-engine.ts';
 export type Entry={id:string;at:number;score:number;maximum:number;rows:{id:string;outcome:Outcome;points:number;maximum:number;seconds:number}[]};
@@ -38,17 +39,17 @@ export function analyse(h:History,bank:Item[]){
  const items=new Map(bank.map(q=>[q.id,q])),latest=new Map<string,Entry['rows'][number]>(),events=h.attempts.flatMap(a=>a.rows);
  for(const a of h.attempts)for(const q of a.rows)latest.set(q.id,q);
  const make=(id:string,rows:Entry['rows'])=>{const correct=rows.filter(q=>q.outcome==='correct').length,partial=rows.filter(q=>q.outcome==='partial').length,incorrect=rows.filter(q=>q.outcome==='incorrect').length,blank=rows.filter(q=>q.outcome==='blank').length;return {id,correct,partial,incorrect,blank,distinct:rows.length,attempted:correct+partial+incorrect,strictAccuracy:correct+partial+incorrect?correct/(correct+partial+incorrect):null,score:rows.reduce((n,q)=>n+q.points,0),maximum:rows.reduce((n,q)=>n+q.maximum,0),seconds:rows.reduce((n,q)=>n+q.seconds,0)};};
- const latestRows=[...latest.values()],conceptIds=[...new Set(bank.flatMap(q=>q.conceptIds))],chapterIds=[...new Set(bank.flatMap(q=>q.chapterId?[q.chapterId]:[]))];
+ const latestRows=[...latest.values()],conceptIds=registry.chapters.flatMap(c=>c.objectives.map(o=>o.id)),chapterIds=registry.chapters.map(c=>c.id);
  const subjects=(['physics','chemistry','mathematics'] as Subject[]).map(s=>make(s,latestRows.filter(q=>items.get(q.id)?.subject===s)));
  const chapters=chapterIds.map(id=>make(id,latestRows.filter(q=>items.get(q.id)?.chapterId===id)));
  const concepts=conceptIds.map(id=>{const q=make(id,latestRows.filter(q=>items.get(q.id)?.conceptIds.includes(id))),missed=q.incorrect+q.partial;return {...q,priority:missed>=2?'recurring-review':missed?'review':q.blank?'unanswered':q.distinct?'observed-correct':'unassessed',weight:3*q.incorrect+2*q.partial+q.blank};}).sort((a,b)=>b.weight-a.weight||a.id.localeCompare(b.id));
  const mistakes=latestRows.filter(q=>q.outcome!=='correct').map(q=>({...q,occurrences:events.filter(e=>e.id===q.id&&e.outcome!=='correct').length}));
- return {subjects,chapters,concepts,mistakes,attemptCount:h.attempts.length,distinctQuestions:latest.size,totalEvents:events.length,trend:h.attempts.map(a=>({id:a.id,at:a.at,score:a.score,maximum:a.maximum,ratio:a.score/a.maximum})),masteryEstablished:false as const};
+ return {evidenceWindowSessions:30,subjects,chapters,concepts,mistakes,attemptCount:h.attempts.length,distinctQuestions:latest.size,totalEvents:events.length,trend:h.attempts.map(a=>({id:a.id,at:a.at,score:a.score,maximum:a.maximum,ratio:a.score/a.maximum})),masteryEstablished:false as const};
 }
 export function targeted(h:History,bank:Item[],limit=12){
  if(!int(limit,1,30))throw Error('Invalid targeted limit');
  const a=analyse(h,bank),seen=new Set(h.attempts.flatMap(e=>e.rows.map(q=>q.id))),missed=new Set(a.mistakes.map(q=>q.id)),weights=new Map(a.concepts.filter(c=>c.weight>0).map(c=>[c.id,c.weight])),chapters=new Set(bank.filter(q=>missed.has(q.id)).map(q=>q.chapterId).filter(Boolean));
  return bank.map(q=>{const weight=q.conceptIds.reduce((n,id)=>n+(weights.get(id)??0),0),same=!!q.chapterId&&chapters.has(q.chapterId),fresh=!seen.has(q.id);
- const reason=fresh&&weight>0?'New question · matching concept':fresh&&same?'New question · same chapter':missed.has(q.id)?'Repeat missed question':null;
+ const reason=fresh&&weight>0?'Unseen in retained window · matching concept':fresh&&same?'Unseen in retained window · same chapter':missed.has(q.id)?'Repeat missed question':null;
  const tier=fresh&&weight>0?3:fresh&&same?2:missed.has(q.id)?1:0;return {id:q.id,reason,tier,weight};}).filter(q=>q.tier>0).sort((a,b)=>b.tier-a.tier||b.weight-a.weight||a.id.localeCompare(b.id)).slice(0,limit);
 }
