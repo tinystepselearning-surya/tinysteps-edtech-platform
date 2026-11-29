@@ -9,7 +9,9 @@ import {buildChapterPathways} from '../packages/academy/resources/chapter-pathwa
 import {auditAcademic} from '../scripts/academy-academic-inventory.mjs';
 import teaching from '../packages/academy/knowledge/jee-main-2027-subtopic-evidence.json' with {type:'json'};
 import evidence from '../packages/academy/knowledge/jee-main-2027-subtopic-assessment-evidence.json' with {type:'json'};
-const prefix=allDrafts.slice(0,allDrafts.length-phase183Drafts.length);
+const phase183Start=allDrafts.findIndex(d=>d.id===phase183Drafts[0].id);
+const prefix=allDrafts.slice(0,phase183Start);
+const phase183Catalogue=allDrafts.slice(0,phase183Start+phase183Drafts.length);
 const questions=phase183Drafts.filter(d=>d.body.kind==='question');
 const lessons=phase183Drafts.filter(d=>d.body.kind==='lesson');
 const numeric={
@@ -42,7 +44,7 @@ const correct={
 };
 test('Phase 18.3 has 24 original scored items and 3 application lessons with independent answer checks',()=>{
  assert.equal(questions.length,24);assert.equal(lessons.length,3);
- assert.deepEqual(allDrafts.slice(prefix.length),phase183Drafts);
+ assert.deepEqual(phase183Catalogue.slice(prefix.length),phase183Drafts);
  const library=new ContentLibrary(academicReference,validateReference);
  const actor={id:'p183-author',role:'author',subjects:['mathematics','physics','chemistry']};
  for(const d of allDrafts)library.create(d,actor);
@@ -70,7 +72,7 @@ test('all nine selected 2027 subtopics now have explicit scored question evidenc
  }
 });
 test('expanded content improves actual mapped unit and concept depth without new route proliferation',()=>{
- const before=inventoryCoverage(academicReference,prefix),after=inventoryCoverage(academicReference,allDrafts);
+ const before=inventoryCoverage(academicReference,prefix),after=inventoryCoverage(academicReference,phase183Catalogue);
  assert.equal(before.total.total,435);assert.equal(after.total.total,459);
  assert.equal(after.concepts.filter(c=>c.total>0).length,205);
  assert.ok(after.concepts.filter(c=>c.total<3).length<before.concepts.filter(c=>c.total<3).length);
@@ -82,7 +84,7 @@ test('expanded content improves actual mapped unit and concept depth without new
  for(const q of questions)assert.ok(plans.some(p=>p.practice.some(g=>g.questionIds.includes(q.id))),q.id);
  for(const l of lessons)assert.ok(plans.some(p=>p.steps.some(s=>s.lessons.some(x=>x.id===l.id))),l.id);
  assert.equal(conceptPages.length,110);
- const audit=auditAcademic();assert.equal(audit.summary.lessons,180);assert.equal(audit.summary.questions,459);
- assert.equal(audit.summary.shortSolutionScreen,105);assert.equal(audit.summary.exactStemGroups,0);assert.equal(audit.summary.exactSolutionGroups,0);
+ const audit=auditAcademic();assert.equal(audit.summary.lessons,180);assert.equal(audit.summary.questions,471);
+ assert.equal(audit.summary.shortSolutionScreen,0);assert.equal(audit.summary.exactStemGroups,0);assert.equal(audit.summary.exactSolutionGroups,0);
  assert.equal(audit.currentCycleVerified,false);assert.equal(audit.publicationReady,false);
 });
