@@ -8,7 +8,7 @@ import {isPublicRoute} from '../packages/academy/site/public-routes.ts';
 test('quality-depth increment preserves content identity, source confidence and review-only release',()=>{
  assert.equal(qualityLessons.length,14);assert.equal(qualityLinks.length,14);assert.equal(qualityPrerequisites.length,14);
  assert.equal(qualityPrerequisites.reduce((s,p)=>s+p.requires.length,0),20);
- assert.equal(lessonsFor(6).length,40);assert.equal(lessonsFor(7).length,46);
+ assert.equal(lessonsFor(6).length,48);assert.equal(lessonsFor(7).length,58);
  const models=lessons.filter(l=>l.model&&l.model!=='breathing-diagram');assert.equal(models.length,20);assert.equal(new Set(models.map(l=>l.model)).size,20);
  for(const l of qualityLessons){assert.ok(links.some(x=>x.lessonId===l.id));assert.ok(prerequisites.some(x=>x.lessonId===l.id));}
  assert.equal(chapters.filter(c=>c.sourceStatus==='official-topic-checked').length,35);
@@ -19,7 +19,7 @@ test('numerical reference calculations match all 30 independently checked stored
  const audit=numericAudit();assert.equal(audit.length,30);assert.equal(new Set(audit.map(q=>q.id)).size,30);
  for(const q of audit)assert.ok(q.match,q.id);
  const rows=[...qualityInventory(6),...qualityInventory(7)];assert.equal(rows.length,49);
- assert.equal(rows.reduce((s,c)=>s+c.lessonCount,0),86);assert.equal(rows.reduce((s,c)=>s+c.bankCount,0),520);
+ assert.equal(rows.reduce((s,c)=>s+c.lessonCount,0),106);assert.equal(rows.reduce((s,c)=>s+c.bankCount,0),520);
  assert.equal(rows.reduce((s,c)=>s+c.modelCount,0),20);assert.equal(rows.reduce((s,c)=>s+c.numericChecked,0),30);
  assert.ok(rows.every(c=>c.facultyStatus==='pending'));
  assert.equal(curriculumReviewNotes.filter(n=>n.status==='placement-conflict').length,2);
