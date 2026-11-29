@@ -1,0 +1,142 @@
+// Validate only final public Hosting artifacts. No deploy or cloud authentication.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,lstatSync} from 'node:fs';
+import {resolve,sep} from 'node:path';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+export const origins=Object.freeze({academy:'https://academy.tinystepslearning.com',admissions:'https://admissions.tinystepslearning.com'});
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const forbidden=p=>/(?:^|\/)(?:surya|admin|crm|review|preview|internal|owner|owner-portal|staff|dashboard|api|auth|login|private)(?:\/|$)/i.test(p);
+export function sitemapUrls(xml,origin){
+ assert.match(xml,/<urlset\b[^>]*xmlns=["']http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["'][^>]*>/);
+ assert.match(xml,/<\/urlset>\s*$/);
+ const urls=[...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g)].map(m=>m[1].trim());
+ assert.equal(urls.length,(xml.match(/<loc>/g)||[]).length,'Unexpected sitemap structure');
+ assert.ok(urls.length>0&&urls.length<=50000,'Sitemap count');
+ assert.equal(new Set(urls).size,urls.length,'Duplicate URLs');
+ for(const url of urls){
+  const u=new URL(url);
+  assert.equal(u.origin,origin,'Cross-host URL: '+url);
+  assert.equal(u.href,url,'Non-normalized URL: '+url);
+  assert.ok(!u.username&&!u.password&&!u.search&&!u.hash&&/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)&&!forbidden(u.pathname),'Ineligible URL: '+url);
+ }
+ assert.ok(urls.includes(origin+'/'),'Homepage missing');
+ return urls;
+}
+function attrs(tag){return Object.fromEntries([...tag.matchAll(/([a-zA-Z][\w:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(m=>[m[1].toLowerCase(),m[2]??m[3]]));}
+export function checkHtml(html,url){
+ const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+ assert.ok(head,'Missing head: '+url);
+ const robots=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).filter(a=>['robots','googlebot','bingbot','oai-searchbot'].includes(a.name?.toLowerCase()));
+ assert.ok(robots.some(a=>a.name.toLowerCase()==='robots'&&/\bindex\b/i.test(a.content??'')),'Missing index policy: '+url);
+ assert.ok(robots.every(a=>!/\b(?:noindex|none)\b/i.test(a.content??'')),'Noindex: '+url);
+ const canon=[...head.matchAll(/<link\b[^>]*>/gi)].map(m=>attrs(m[0])).filter(a=>a.rel?.toLowerCase()==='canonical');
+ assert.deepEqual(canon.map(a=>a.href),[url],'Canonical mismatch: '+url);
+}
+export function checkRobots(text,origin,urls){
+ const groups=[];let group=null;const maps=[];
+ for(const raw of text.split(/\r?\n/)){
+  const line=raw.split('#')[0].trim();if(!line)continue;
+  const m=line.match(/^([^:]+):\s*(.*)$/);if(!m)continue;
+  const k=m[1].toLowerCase(),v=m[2];
+  if(k==='sitemap'){maps.push(v);continue;}
+  if(k==='user-agent'){
+   if(!group||group.rules.length){group={agents:[],rules:[]};groups.push(group);}
+   group.agents.push(v.toLowerCase());
+  }else if((k==='allow'||k==='disallow')&&group&&v)group.rules.push({k,v});
+ }
+ assert.ok(maps.includes(origin+'/sitemap.xml'),'Missing sitemap declaration');
+ for(const bot of ['googlebot','bingbot','oai-searchbot']){
+  const exact=groups.filter(g=>g.agents.includes(bot));
+  const selected=exact.length?exact:groups.filter(g=>g.agents.includes('*'));
+  for(const url of urls){
+   const path=new URL(url).pathname;
+   const rules=selected.flatMap(g=>g.rules).filter(({v})=>{
+    const end=v.endsWith('$'),body=end?v.slice(0,-1):v;
+    const escaped=body.split('*').map(s=>[...s].map(c=>'\\.^$+?()[]{}|'.includes(c)?'\\'+c:c).join('')).join('.*');
+    return new RegExp('^'+escaped+(end?'$':'')).test(path);
+   }).sort((a,b)=>b.v.replace(/[*$]/g,'').length-a.v.replace(/[*$]/g,'').length||Number(b.k==='allow')-Number(a.k==='allow'));
+   assert.notEqual(rules[0]?.k,'disallow',bot+' blocked: '+url);
+  }
+ }
+}
+const pageFile=url=>new URL(url).pathname.slice(1)+'index.html';
+const safeRead=(dir,p)=>{
+ const root=resolve(dir),file=resolve(root,p);
+ assert.ok(file.startsWith(root+sep),'Artifact path escaped');
+ assert.ok(lstatSync(file).isFile()&&!lstatSync(file).isSymbolicLink(),'Not a regular artifact: '+p);
+ return readFileSync(file);
+};
+export function validateArtifact(site,dir,manifest,config){
+ const origin=origins[site];assert.ok(origin,'Unknown site');
+ const read=p=>safeRead(dir,p),xml=read('sitemap.xml').toString(),robots=read('robots.txt').toString();
+ const urls=sitemapUrls(xml,origin);checkRobots(robots,origin,urls);
+ assert.equal(urls.length,manifest.indexable,'Sitemap count differs from manifest');
+ assert.match(manifest.sourceHead,/^[a-f0-9]{40}$/);
+ const hashes=new Map(manifest.files.map(f=>[f.path,f.sha256]));
+ assert.equal(hashes.size,manifest.files.length,'Duplicate manifest paths');
+ assert.equal(config.hosting.site,site==='academy'?'tiny-steps-academy-7a886':'tiny-steps-admissions','Wrong Hosting site');
+ assert.ok(!(config.hosting.headers??[]).some(r=>['**','/**','/','*.html'].includes(r.source)&&r.headers.some(h=>h.key.toLowerCase()==='x-robots-tag'&&/\b(?:noindex|none)\b/i.test(h.value))),'Global production noindex');
+ if(site==='admissions')assert.ok((config.hosting.headers??[]).some(r=>r.source==='/surya/**'&&r.headers.some(h=>h.key.toLowerCase()==='x-robots-tag'&&/\bnoindex\b/i.test(h.value))),'Owner portal noindex missing');
+ for(const p of ['robots.txt','sitemap.xml'])assert.equal(digest(read(p)),hashes.get(p),'Manifest hash mismatch: '+p);
+ const pages=Object.fromEntries(urls.map(url=>{
+  const p=pageFile(url),bytes=read(p),hash=digest(bytes);
+  assert.equal(hash,hashes.get(p),'Manifest hash mismatch: '+p);
+  checkHtml(bytes.toString(),url);return [url,hash];
+ }));
+ return {site,origin,sourceHead:manifest.sourceHead,urls:pages,sitemapHash:digest(xml),robotsHash:digest(robots)};
+}
+export function delta(current,previous){
+ assert.equal(previous.site,current.site,'Previous report site mismatch');assert.equal(previous.origin,current.origin,'Previous report origin mismatch');
+ for(const report of [current,previous])for(const [u,h] of Object.entries(report.urls)){
+  const url=new URL(u);assert.equal(url.origin,report.origin);assert.ok(!forbidden(url.pathname)&&!url.search&&!url.hash&&!url.username&&!url.password);assert.match(h,/^[a-f0-9]{64}$/);
+ }
+ return {changed:Object.keys(current.urls).filter(u=>current.urls[u]!==previous.urls[u]),removed:Object.keys(previous.urls).filter(u=>!Object.hasOwn(current.urls,u))};
+}
+async function request(url){return fetch(url,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'User-Agent':'TinySteps-Release-Search-Audit/1.0'}});}
+export async function verifyLive(report,dir){
+ const origin=origins[report.site];assert.equal(report.origin,origin);
+ for(const name of ['sitemap.xml','robots.txt']){
+  const r=await request(origin+'/'+name);assert.equal(r.status,200,name);
+  assert.match(r.headers.get('content-type')??'',name.endsWith('.xml')?/xml/i:/text\/plain/i);
+  assert.equal(digest(Buffer.from(await r.arrayBuffer())),digest(safeRead(dir,name)),name+' differs from artifact');
+ }
+ const urls=Object.keys(report.urls);
+ for(let i=0;i<urls.length;i+=5)await Promise.all(urls.slice(i,i+5).map(async url=>{
+  const r=await request(url);assert.equal(r.status,200,url);
+  assert.match(r.headers.get('content-type')??'',/text\/html/i);
+  assert.doesNotMatch(r.headers.get('x-robots-tag')??'',/\b(?:noindex|none)\b/i,url);
+  const body=Buffer.from(await r.arrayBuffer());
+  assert.equal(digest(body),report.urls[url],'Live artifact differs: '+url);checkHtml(body.toString(),url);
+ }));
+ return urls.length;
+}
+async function cli(){
+ const [mode,site,dir,manifestPath,configPath,reportPath,baseline,flag]=process.argv.slice(2);
+ assert.ok(['validate','live','indexnow'].includes(mode),'Usage: search-release.mjs validate|live|indexnow SITE SITE_DIR MANIFEST CONFIG REPORT [PREVIOUS_REPORT|--bootstrap] [--submit]');
+ assert.ok(origins[site]&&dir&&manifestPath&&configPath&&reportPath,'Missing arguments');
+ const json=p=>JSON.parse(readFileSync(p,'utf8'));
+ const report=validateArtifact(site,dir,json(manifestPath),json(configPath));
+ if(mode==='validate'){writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');console.log(site+': '+Object.keys(report.urls).length+' sitemap URLs');return;}
+ if(mode==='live'){await verifyLive(report,dir);writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');console.log('Verified live '+site);return;}
+ assert.ok(baseline,'Provide previous accepted report or --bootstrap explicitly');
+ const changes=delta(report,baseline==='--bootstrap'?{site,origin:report.origin,urls:{}}:json(baseline));
+ if(flag!=='--submit'){assert.ok(!flag,'Unknown flag');console.log(JSON.stringify({mode:'DRY_RUN',site,...changes},null,2));return;}
+ await verifyLive(report,dir);
+ const removed=[];
+ for(const u of changes.removed){const r=await request(u);if([404,410].includes(r.status))removed.push(u);else console.warn('Removal withheld: '+u+' status '+r.status);}
+ const list=[...changes.changed,...removed];
+ if(!list.length){console.log('No eligible IndexNow changes');return;}
+ const key=process.env.INDEXNOW_KEY;assert.match(key??'',/^[A-Za-z0-9-]{8,128}$/,'Set host-specific INDEXNOW_KEY');
+ const keyLocation=report.origin+'/'+key+'.txt';
+ const keyResponse=await request(keyLocation);assert.equal(keyResponse.status,200,'Publish host root key file first');
+ assert.equal((await keyResponse.text()).trim(),key,'Key file mismatch');
+ for(let i=0;i<list.length;i+=10000){
+  const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({host:new URL(report.origin).host,key,keyLocation,urlList:list.slice(i,i+10000)})});
+  assert.ok([200,202].includes(r.status),'IndexNow rejected request: '+r.status);console.log('IndexNow accepted batch: '+r.status);
+ }
+ const next={...report,urls:{...report.urls}};
+ if(baseline!=='--bootstrap'){const previous=json(baseline);for(const u of changes.removed.filter(u=>!removed.includes(u)))next.urls[u]=previous.urls[u];}
+ writeFileSync(reportPath,JSON.stringify(next,null,2)+'\n');
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)await cli();
