@@ -67,14 +67,15 @@ export function refineEditorialPage(html,page,{campusDirectory,programmes}){
    const list=[...b.match(re)[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x=>x[1]);assert.equal(list.length,5);
    return '<ol class="sr-editorial-journey">'+list.map((x,i)=>'<li><span aria-hidden="true">0'+(i+1)+'</span><div><h3>'+['Understand','Apply','Resolve','Build fluency','Reflect'][i]+'</h3><p>'+x+'</p></div></li>').join('')+'</ol>';
   });
-  html=sectionBody(html,'Explore academic pathways',()=>programmes());
+  html=sectionBody(html,'Explore academic pathways',()=>p('Choose the intermediate subjects and entrance preparation that match your goals.')+a(base+'programmes/','Compare academic programmes','sr-text-link'));
  }else if(kind==='digital-learning'){
   html=sectionBody(html,'The tablet-based academic system',b=>cardClass(b,'sr-digital-library'));
   html=sectionBody(html,'A regular assessment rhythm',b=>cardClass(b,'sr-rhythm-grid'));
-  html=sectionBody(html,'Explore our academic programmes',()=>programmes());
+  html=sectionBody(html,'Explore our academic programmes',()=>p('Ask how digital resources complement your chosen course.')+a(base+'programmes/','Compare academic programmes','sr-text-link'));
  }else if(kind==='campus-life'){
   html=sectionBody(html,'Residential features described in the 2023 brochure',b=>cardClass(b,'sr-residential-grid'));
-  html=sectionBody(html,'Compare day and residential formats',()=>campusDirectory());
+  html=sectionBody(html,'Compare day and residential formats',()=>'<div class="cards sr-residential-grid"><article><h3>Day study</h3>'+p('Students commute between home and college. Ask about daily timings and the travel distance.')+'</article><article><h3>Semi-residential study</h3>'+p('Ask how the extended study routine, meals and return-home arrangements work at the selected campus.')+'</article><article><h3>Residential study</h3>'+p('Students live at the campus. Discuss room type, meals, supervision, health support and family contact.')+'</article></div><p>'+a(base+'campuses/','Compare all nine campus profiles','sr-text-link')+'</p>');
+  html=sectionBody(html,'Explore student support',()=>p('For academic support and study routines, explore our teaching approach.')+a(base+'learning-methodology/','Learning methodology','sr-text-link'));
  }else if(kind==='brochures'){
   for(const r of brochureCoverage)html=sectionBody(html,r.edition+' brochure',b=>'<div class="sr-brochure-edition"><div class="sr-brochure-cover" aria-hidden="true"><span>SRI RAAMA</span><strong>'+r.edition+'</strong><span>ACADEMIC PROSPECTUS</span></div><div>'+b+'</div></div>');
  }else if(kind==='special-programmes'){

@@ -59,7 +59,7 @@ try{
  const editorialPages=pages.filter(p=>['achievements','methodology','digital-learning','campus-life','brochures','special-programmes','guidance'].includes(p.kind));
  assert.equal(editorialPages.length,7);
  for(const p of editorialPages){const h=await (await fetch(origin+p.path)).text();assert.ok(h.includes('data-editorial="'+p.kind+'"'));assert.match(h,/sr-editorial-page/);}
- const feeHtml=await (await fetch(origin+'/sri-rama/fees/')).text();assert.match(feeHtml,/verified current fee schedule is not available/);assert.doesNotMatch(feeHtml,/₹\s*\d/);
+ const feeHtml=await (await fetch(origin+'/sri-rama/fees/')).text();assert.match(feeHtml,/Fees depend on your selected course, campus, course format and individual support requirements/);assert.doesNotMatch(feeHtml,/verified current fee schedule is not available|not been approved for this site/);assert.doesNotMatch(feeHtml,/₹\s*\d/);
 assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  browser=await chromium.launch({headless:true});
  for(const width of [390,768,1440]){
@@ -113,7 +113,7 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
    }
    if(p.kind==='methodology')assert.equal(await tab.locator('.sr-editorial-journey li').count(),5);
    if(p.kind==='digital-learning')assert.equal(await tab.locator('.sr-digital-library article').count(),7);
-   if(p.kind==='campus-life')assert.equal(await tab.locator('.sr-campus-tile').count(),9);
+   if(p.kind==='campus-life'){assert.equal(await tab.locator('.sr-campus-tile').count(),0);assert.equal(await tab.locator('#section-3 .sr-residential-grid article').count(),3);}
    if(p.kind==='brochures')assert.equal(await tab.locator('.sr-brochure-edition').count(),2);
    if(p.kind==='special-programmes')assert.equal(await tab.locator('.sr-integrated-grid article').count(),4);
    if(p.kind==='guidance')assert.equal(await tab.locator('.sr-editorial-journey li').count(),5);
@@ -125,15 +125,15 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
    for(const href of await tab.locator('.sr-inner-panel a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))){
     assert.equal(await tab.locator(href).count(),1,path+' missing section '+href);
    }
-   if(path.endsWith('/programmes/')){assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-pathway').count(),3);assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-stream-links a').count(),4);}
+   if(path.endsWith('/programmes/')){assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-pathway').count(),3);assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-stream-links a').count(),4);assert.equal(await tab.locator('#section-2 article').count(),0);assert.equal(await tab.locator('#section-2 a[href="/sri-rama/special-programmes/"]').count(),1);}
   }
-  for(const path of ['/sri-rama/','/sri-rama/campuses/']){
+  for(const path of ['/sri-rama/campuses/']){
    await tab.goto(origin+path);assert.equal(await tab.locator('.sr-campus-tile').count(),9);
    assert.equal(await tab.locator('.sr-campus-tile .sr-map-action').count(),9);
    assert.equal(await tab.locator('.sr-campus-directory .photo-placeholder').count(),0);
    assert.equal(await tab.locator('.sr-campus-tile .sr-map-action').filter({hasText:'Search published address'}).count(),5);
   }
-  for(const path of ['/sri-rama/','/sri-rama/about-us/']){
+  for(const path of ['/sri-rama/about-us/']){
    await tab.goto(origin+path);
    const founder=tab.locator('[data-leader="founder"]'),director=tab.locator('[data-leader="academic-director"]');
    assert.equal(await founder.count(),1);assert.equal(await director.count(),1);
@@ -220,13 +220,14 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  assert.equal(await motionTab.locator('.sr-hero-stats strong').innerText(),'9');
  assert.equal(await motionTab.locator('.sr-hero-campus-link span').innerText(),'Offline campuses across Hyderabad');
  assert.equal(await motionTab.locator('.sr-hero-campus-link').getAttribute('href'),'/sri-rama/campuses/');
- for(const path of ['/sri-rama/','/sri-rama/programmes/']){
+ for(const path of ['/sri-rama/programmes/']){
   await motionTab.goto(origin+path);const card=motionTab.locator('.sr-pathway-tg-eapcet');
   assert.equal(await card.count(),1);assert.equal(await card.locator('strong').innerText(),'EAPCET (TG & AP)');
   assert.equal(await card.locator('.sr-pathway-label').innerText(),'TELANGANA & ANDHRA PRADESH');
   assert.match(await card.innerText(),/ask our admissions team about AP EAPCET options/);
   assert.equal(await card.getAttribute('href'),'/sri-rama/programmes/tg-eapcet/');
  }
+ await motionTab.goto(origin+'/sri-rama/');assert.equal(await motionTab.locator('.sr-campus-tile,.w77-leader-profile,.sr-pathway').count(),0);assert.equal(await motionTab.locator('#leadership a[href="/sri-rama/about-us/"]').count(),1);assert.equal(await motionTab.locator('#campuses a[href="/sri-rama/campuses/"]').count(),1);assert.match(await motionTab.locator('#academic-pathways').innerText(),/EAPCET \(TG & AP\)/);
  await motionContext.close();
  // Compact overview only. Measure real layout with motion disabled, no screenshots.
  for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[1440,900]]){
