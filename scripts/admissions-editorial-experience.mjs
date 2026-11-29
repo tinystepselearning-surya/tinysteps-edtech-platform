@@ -72,7 +72,7 @@ function resultsFirst(html){
  ['section-5','Sources and result definitions','<details><summary>View original sources and how the results are counted</summary>'+p(panelNote)+'<p>'+a(brochureUrl(2023),'2023 academic prospectus (PDF)')+' · '+a(brochureUrl(2025),'2025 academic prospectus (PDF)')+'</p><p>Historical results do not guarantee future performance. These are Sri Raama institutional outcomes, not Tiny Steps Academy online course results.</p></details>'],
  ['section-6','Plan your academic journey','<p>Explore the preparation pathways that match your goals.</p><div class="w77-actions">'+a(base+'programmes/jee/','JEE preparation','action')+a(base+'programmes/neet/','NEET preparation','action secondary')+a(base+'programmes/','All programmes')+a(base+'apply/','Admission guidance')+'</div>']
  ];
- const old=/<div class="wrap content">([\s\S]*?)<\/section><\/div><\/main>/; // content boundary may include other enrichment; replace exact old numbered sections instead.
+ // Replace exact original numbered sections; preserve other enrichment.
  const blocks=[...html.matchAll(/<section class="content-section" id="section-\d+">[\s\S]*?<\/section>/g)];assert.equal(blocks.length,10,'Expected ten original achievement sections');
  const first=blocks[0].index,last=blocks.at(-1).index+blocks.at(-1)[0].length;
  assert.ok(blocks.every((b,i)=>i===0||html.slice(blocks[i-1].index+blocks[i-1][0].length,b.index).trim()===''),'Unexpected content between achievement sections');

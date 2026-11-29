@@ -79,7 +79,7 @@ function meta(html,intent,page,held){
 }
 function answer(html,intent,page){
  if(page.path==='/')return html; // Keep React hydration byte-compatible; existing root FAQs remain.
- const block='<section id="search-answer" class="sr-search-answer" aria-labelledby="sr-search-question"><p class="sr-kicker">QUICK GUIDE</p><h2 id="sr-search-question">'+esc(intent.question)+'</h2><p>'+esc(intent.answer)+'</p><p class="sr-search-source">'+a(intent.source,'Institution-published source')+'</p><nav aria-label="Related admission information">'+intent.links.map(([url,label])=>a(url,label)).join('')+'</nav></section>';
+ const block='<section id="search-answer" class="sr-search-answer" aria-labelledby="sr-search-question"><p class="sr-kicker">QUICK GUIDE</p><h2 id="sr-search-question">'+esc(intent.question)+'</h2><p>'+esc(intent.answer)+'</p><p class="sr-search-source">'+(page.kind==='achievements'?a('#section-5','Sources and result definitions'):a(intent.source,'Institution-published source'))+'</p><nav aria-label="Related admission information">'+intent.links.map(([url,label])=>a(url,label)).join('')+'</nav></section>';
  const marker='<div class="wrap sr-enquiry-wrap">';
  assert.equal(html.split(marker).length,2,page.path+' enquiry anchor');
  return html.replace(marker,()=>'<div class="wrap sr-search-wrap">'+block+'</div>'+marker);
