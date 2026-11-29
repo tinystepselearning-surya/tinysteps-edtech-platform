@@ -7,3 +7,5 @@ CSS/SVG motion and a single static photographic scene are implemented; there is 
 Local: npm ci --ignore-scripts; npm test; npm run build; npm run dev:admissions. Review http://127.0.0.1:4174/. CI checks the emulator at desktop and mobile sizes, the two hero CTAs, three ecosystem card destinations, absence of the redundant hero pathway selector, navigation and motion toggle, WebP responses, no-JS and network isolation. Do not deploy or merge without explicit approval and source reconciliation.
 
 Owner-directed refinement: removed the hero pathway selector entirely. Explore our programmes leads to the three ecosystem cards; Discover partnerships leads to the partner section. The cinematic scene and motion controls remain intact.
+
+W07.5B: moved motion control to footer, retains continuous hero animation and OS reduced-motion support. Added programme topic tags, learning principles and four visible, native HTML FAQ disclosures. Added browser assertions for the clean hero, footer preference, device reduced-motion and FAQ interaction. No new routes, assets, dependencies or publication changes.

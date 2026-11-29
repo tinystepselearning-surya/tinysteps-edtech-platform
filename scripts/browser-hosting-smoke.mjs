@@ -52,9 +52,19 @@ try {
    await page.getByRole('link',{name:'Discover partnerships',exact:true}).first().click();
    assert.equal(new URL(page.url()).hash,'#partners');
    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-   await page.getByRole('button',{name:'Pause motion'}).click();
-   assert.equal(await page.getByRole('button',{name:'Resume motion'}).getAttribute('aria-pressed'),'true');
-   await page.getByRole('button',{name:'Resume motion'}).click();
+   assert.equal(await page.locator('.ts-hero button').count(),0,'No redundant hero controls');
+   const motion=page.getByRole('button',{name:'Reduce motion',exact:true});
+   await motion.click();
+   assert.equal(await motion.getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
+   await motion.click();
+   assert.equal(await motion.getAttribute('aria-pressed'),'false');
+   const faq=page.locator('#faq details').first();
+   await faq.locator('summary').click();
+   assert.equal(await faq.getAttribute('open'),'');
+   assert.ok(await faq.locator('p').isVisible());
+   assert.equal(await page.locator('#pathways .ts-topics li').count(),9);
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
    if(width===390){await page.getByRole('button',{name:'Menu',exact:true}).click();assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).isVisible(),true);await page.getByRole('button',{name:'Close',exact:true}).click();}
    assert.ok(await page.locator('.ts-scene img').evaluate(img=>img.complete&&img.naturalWidth>0),'Hero missing');
    for(const image of ['hero-master','hero-mobile','english','academy','admissions']){const response=await fetch(origin+'/images/homepage/'+image+'.webp');assert.equal(response.status,200);assert.match(response.headers.get('content-type')||'',/image\/webp/);}
@@ -64,6 +74,14 @@ try {
   assert.deepEqual(failed,[],'Failed browser resources');
   await page.screenshot({path:'release-evidence/browser/'+division+'-'+width+'.png',fullPage:true});
   await context.close();
+ }
+ if(division==='admissions'){
+  const reduced=await browser.newContext({reducedMotion:'reduce'});
+  const page=await reduced.newPage();
+  await page.goto(origin+'/');
+  assert.equal(await page.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationName),'none');
+  assert.equal(await page.getByRole('button',{name:'Reduce motion',exact:true}).isVisible(),false);
+  await reduced.close();
  }
  const nojs=await browser.newContext({javaScriptEnabled:false});
  const page=await nojs.newPage();await page.goto(origin+'/');
