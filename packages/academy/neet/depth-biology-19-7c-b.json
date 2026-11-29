@@ -191,11 +191,11 @@
       "stem": "A tall pea plant with unknown genotype is crossed to a homozygous recessive dwarf. Half the offspring are dwarf under complete dominance. What is the tall parent's genotype?",
       "choices": [
         {
-          "text": "TT",
+          "text": "Homozygous dominant (TT)",
           "rationale": "All offspring would be tall in this cross."
         },
         {
-          "text": "tt",
+          "text": "Homozygous recessive (tt)",
           "rationale": "The parent is described as tall."
         },
         {
@@ -203,7 +203,7 @@
           "rationale": "TT would not produce dwarf offspring under the assumptions."
         },
         {
-          "text": "Tt",
+          "text": "Heterozygous (Tt)",
           "rationale": "A 1:1 tall-to-dwarf testcross ratio follows Tt × tt."
         }
       ],
