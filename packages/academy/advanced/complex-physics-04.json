@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-complex-p-dynamics-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-02",
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A 2 kg block is placed on a 6 kg plank resting on a frictionless horizontal floor. A horizontal force of 32 N acts on the plank. The coefficients between block and plank are μs=0.3, μk=0.2, and g=10 m/s². A second horizontal force F acts on the block in the same direction. What is the minimum F for which both can accelerate together from rest without slipping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "16 N"
+        },
+        {
+          "id": "b",
+          "text": "8/3 N"
+        },
+        {
+          "id": "c",
+          "text": "20 N"
+        },
+        {
+          "id": "d",
+          "text": "8 N"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Common acceleration=(32+F)/8. Required friction on the block=2(32+F)/8−F=8−3F/4. Static limit=6 N, hence |8−3F/4|≤6. Minimum nonnegative F=8/3 N; this satisfies both body equations.",
+      "alternativeSolution": "At the lower threshold, forward friction on the block is 6 N. Then F+6=2a and 32−6=6a, giving F=8/3 N.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-energy-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-01",
+        "ja26-physics-energy-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A particle of mass 1 kg slides from rest down a smooth incline with vertical drop 5 m, enters a rough horizontal strip of length 4 m and μk=1/4, then climbs a smooth circular track. Take g=10. What maximum height above the strip can it reach if the track maintains contact?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 m"
+        },
+        {
+          "id": "b",
+          "text": "2 m"
+        },
+        {
+          "id": "c",
+          "text": "4 m"
+        },
+        {
+          "id": "d",
+          "text": "5 m"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Initial potential energy=50 J. Friction loss=10 J. At the highest attainable point with zero speed, mgH=40 J, giving H=4 m.",
+      "alternativeSolution": "Use v² at strip exit=2g(5−μd)=80, and H=v²/(2g).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-collisions-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-collisions",
+      "conceptIds": [
+        "ja26-physics-collisions-02",
+        "ja26-physics-collisions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "Two equal masses move on a smooth line with velocities +6 and −2 m/s. After a collision with restitution 1/2, the second mass travels onto a rough horizontal surface with μk=0.2. With g=10, how far does the second mass travel before stopping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "16 m"
+        },
+        {
+          "id": "b",
+          "text": "8 m"
+        },
+        {
+          "id": "c",
+          "text": "1 m"
+        },
+        {
+          "id": "d",
+          "text": "4 m"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Centre-of-mass velocity=2; separation speed=4, hence final velocities 0 and 4 m/s. Frictional deceleration=2 m/s²; stopping distance=16/4=4 m.",
+      "alternativeSolution": "Momentum and restitution give v₁+v₂=4 and v₂−v₁=4, hence v₂=4.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-rotation-04",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-01",
+        "ja26-physics-rotation-02",
+        "ja26-physics-rotation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A uniform solid cylinder of mass M and radius R rolls without slipping at speed v on a horizontal floor. A tangential impulse at its top is directed forward. Immediately after the impulse, the floor delivers no horizontal impulse. What tangential impulse J would leave it rolling without slipping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No nonzero J satisfies the condition"
+        },
+        {
+          "id": "b",
+          "text": "Mv"
+        },
+        {
+          "id": "c",
+          "text": "Mv/2"
+        },
+        {
+          "id": "d",
+          "text": "2Mv"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Forward impulse changes centre speed by J/M and clockwise angular speed by JR/I=2J/(MR). Rolling requires Δv=RΔω; J/M=2J/M only if J=0. This differs from a suitably placed impulse at another height.",
+      "alternativeSolution": "The effective lever arm for an impulse without inducing slip is I/(MR)=R/2 above centre, not R.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-oscillations-05",
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-01",
+        "ja26-physics-oscillations-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A block of mass m oscillates on a frictionless horizontal spring k with amplitude A. When it passes equilibrium a second stationary mass m falls vertically onto it and sticks. Ignore horizontal external impulse during sticking. What is the subsequent amplitude?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A/2"
+        },
+        {
+          "id": "b",
+          "text": "A/√2"
+        },
+        {
+          "id": "c",
+          "text": "√2 A"
+        },
+        {
+          "id": "d",
+          "text": "A"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "At equilibrium initial speed=A√(k/m); momentum gives half that speed after sticking. New angular frequency √(k/(2m)); amplitude=v_new/ω_new=A/√2. Mechanical energy falls by half during impact.",
+      "alternativeSolution": "At the sticking point x=0, new kinetic energy=one half of original spring energy; k is unchanged, so amplitude square halves.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-gravitation-06",
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-01",
+        "ja26-physics-gravitation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A satellite in an initially circular orbit of radius r receives an instantaneous tangential retrograde impulse so its new speed is half the circular speed. Find the new periapsis radius divided by r (assume no planetary surface intervenes).",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "1/7"
+        },
+        {
+          "id": "d",
+          "text": "1/4"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "New specific energy GM/(8r)−GM/r=−7GM/(8r); semimajor axis 4r/7. Original point is apoapsis since speed below circular. Periapsis=2a−r=r/7.",
+      "alternativeSolution": "At turning radii x=R/r, energy with h²=GMr/4 gives 7x²−8x+1=0, roots 1 and 1/7.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-fluids-07",
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-01",
+        "ja26-physics-fluids-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A large water tank is open to air. A horizontal jet exits an opening 1 m below the free surface and 3 m above ground. A second opening can be located below the same surface, still above ground. Where must it be placed to give the same ideal horizontal range, but with larger exit speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1.5 m below the free surface"
+        },
+        {
+          "id": "b",
+          "text": "3 m below the free surface"
+        },
+        {
+          "id": "c",
+          "text": "0.5 m below the free surface"
+        },
+        {
+          "id": "d",
+          "text": "2 m below the free surface"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Total surface height 4 m. Range²=4h(4−h), so equal range requires h=1 or 3. Exit speed √(2gh) is greater at h=3.",
+      "alternativeSolution": "The product of depth and height above ground is symmetric under swapping the two.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-thermal-08",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-03",
+        "ja26-physics-thermal-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "One mole of a monatomic ideal gas is expanded reversibly from (P,V) to (P/2,2V) along a straight line in a PV plot. Which value equals heat absorbed along this process?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PV/2"
+        },
+        {
+          "id": "b",
+          "text": "5PV/4"
+        },
+        {
+          "id": "c",
+          "text": "3PV/4"
+        },
+        {
+          "id": "d",
+          "text": "PV"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Endpoints have equal PV, so ΔU=0. Work under linear pressure curve=(P+P/2)V/2=3PV/4. Net heat equals work.",
+      "alternativeSolution": "Do not assume isothermal merely from equal endpoint temperatures: interior PV changes. Trapezium area yields the correct path work.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-electrostatic-09",
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-01",
+        "ja26-physics-electrostatic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "Charges +q at (−a,0) and +q at (a,0) are fixed. A particle of charge −Q and mass m starts from rest at (0,a) and is constrained to move on the y-axis. What is its speed at the origin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "√[4kqQ/(ma)]"
+        },
+        {
+          "id": "c",
+          "text": "√[2kqQ/(ma)]"
+        },
+        {
+          "id": "d",
+          "text": "√[4kqQ(1−1/√2)/(ma)]"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Potential energy U(y)=−2kqQ/√(a²+y²). From y=a to 0, ΔK=2kqQ(1−1/√2)/a. Thus v²=4kqQ(1−1/√2)/(ma).",
+      "alternativeSolution": "The ideal constraint does no work along y; electrostatic force is conservative. The potential at origin is finite.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-capacitors-10",
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-01",
+        "ja26-physics-capacitors-02",
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A capacitor C is charged to V and isolated. An uncharged capacitor 2C is connected in parallel, then disconnected after charge sharing. The original capacitor is completely filled with dielectric κ=2 while isolated. Find final energy of the original capacitor divided by its initial energy.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/18"
+        },
+        {
+          "id": "b",
+          "text": "1/6"
+        },
+        {
+          "id": "c",
+          "text": "1/9"
+        },
+        {
+          "id": "d",
+          "text": "1/3"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Shared voltage V/3, original charge CV/3. After disconnecting and adding dielectric, capacitance=2C with charge unchanged. U_f/U_i=(CV/3)²/(2C)/(CV)²/C=1/18.",
+      "alternativeSolution": "At sharing the original energy is U_i/9; doubling C at constant Q halves that energy.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-current-11",
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-01",
+        "ja26-physics-current-02",
+        "ja26-physics-current-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "An ideal 12 V source supplies a series resistor of 2 Ω and a parallel pair of 3 Ω and 6 Ω. If the 6 Ω branch fails open, which is the ratio of power in the surviving 3 Ω resistor after failure to before?",
+      "options": [
+        {
+          "id": "a",
+          "text": "25/36"
+        },
+        {
+          "id": "b",
+          "text": "36/25"
+        },
+        {
+          "id": "c",
+          "text": "4/9"
+        },
+        {
+          "id": "d",
+          "text": "9/4"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Initial parallel equivalent 2 Ω, branch voltage 6 V. Final voltage across 3 Ω is 12×3/5=7.2 V. Power ratio=(7.2/6)²=36/25.",
+      "alternativeSolution": "Use voltage divider and P=V²/R; the source current falls but surviving branch power rises.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-induction-12",
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-01",
+        "ja26-physics-induction-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A coil with L=2 H and R=4 Ω is connected to a 12 V DC source for time (ln2)/2 seconds. The source is removed and coil immediately closed through an external 4 Ω resistor in series with its own resistance. What total energy is eventually dissipated in the external resistor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4.5 J"
+        },
+        {
+          "id": "b",
+          "text": "0.5625 J"
+        },
+        {
+          "id": "c",
+          "text": "1.125 J"
+        },
+        {
+          "id": "d",
+          "text": "2.25 J"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Charging time constant=.5 s, so switch current=(12/4)(1−1/2)=1.5 A. Magnetic energy=½×2×1.5²=2.25 J. Equal series resistances share dissipation equally, external heat=1.125 J.",
+      "alternativeSolution": "Integrate I²R_ext with I=1.5e^(−4t); integral=4×2.25/8=1.125 J.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-measurement-13",
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-02",
+        "ja26-physics-measurement-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A wire is stretched uniformly to twice its original length with volume and resistivity conserved. Its resistance is initially 5 Ω. It is then cut into two equal lengths and these connected in parallel. Find equivalent resistance in Ω.",
+      "correct": "5",
+      "solution": "Stretch doubles L and halves A, increasing R fourfold to 20 Ω. Cutting gives two 10 Ω resistors, parallel gives 5 Ω.",
+      "alternativeSolution": "Use R=ρL²/volume for the stretched wire; parallel equal halves divides total resistance by four.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-kinematics-14",
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-01",
+        "ja26-physics-kinematics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "From the same point, projectile A is launched at velocity (12,18) m/s. Projectile B is launched 1 s later from the same point with velocity (u,14.5) m/s. At t=3 s after A's launch they meet. Take g=10. Find u in m/s.",
+      "correct": "18",
+      "solution": "At t=3 A is at (36,9). B has flown 2 s; its height is 14.5×2−5×4=9. Its horizontal position 2u=36 gives u=18.",
+      "alternativeSolution": "The vertical equality is satisfied independently of u; solve horizontal equality for the remaining unknown.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-rotation-15",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-01",
+        "ja26-physics-rotation-03",
+        "ja26-physics-rotation-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A uniform disk of mass 2 kg and radius 0.5 m rotates freely about its central axis at 8 rad/s. A stationary point mass 1 kg is gently dropped onto the rim and sticks; no external axial torque. The disk then experiences constant opposing torque 0.5 N m. Find the angle turned before stopping in radians.",
+      "correct": "8",
+      "solution": "Initial I=.25, L=2. Final I=.5, ω=4, K=4 J. Opposing torque work .5θ=4 so θ=8.",
+      "alternativeSolution": "Use θ=ω²/(2α), with α=.5/.5=1.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-elasticity-16",
+      "subject": "physics",
+      "chapterId": "ja26-physics-elasticity",
+      "conceptIds": [
+        "ja26-physics-elasticity-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Two uniform wires of equal initial length L and cross-section A have moduli Y and 2Y. They are joined in series, stretched by total extension δ within elastic limit, then held at fixed ends. Find the fraction of total elastic energy stored in the stiffer wire. Round to six decimals.",
+      "correct": "0.333333",
+      "solution": "At common force extensions are proportional to 1/Y, hence soft:stiff=2:1. Energy at same force is proportional to extension; stiffer fraction 1/3, rounded to six decimals.",
+      "alternativeSolution": "Use U_i=F²L/(2AY_i), so ratio stiff to total=(1/2)/(1+1/2).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-waves-17",
+      "subject": "physics",
+      "chapterId": "ja26-physics-waves",
+      "conceptIds": [
+        "ja26-physics-waves-01",
+        "ja26-physics-waves-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A string of length 1 m fixed at both ends has tension T and mass per unit length μ. Its third harmonic is 180 Hz. Tension is increased by a factor 9/4 and length is reduced to 0.75 m while μ remains unchanged. Find the new fundamental in Hz.",
+      "correct": "120",
+      "solution": "Initial fundamental=60 Hz. Wave speed increases by 1.5; inverse length factor 4/3. New fundamental=60×1.5×4/3=120 Hz.",
+      "alternativeSolution": "v_initial=2Lf₁=120 m/s; new v=180; f=180/(1.5)=120.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-thermal-18",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-01",
+        "ja26-physics-thermal-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An insulated vessel has 0.3 kg water at 40°C and 0.1 kg ice at −20°C. Use c_water=4200, c_ice=2100 J/(kg K), L=336000 J/kg. After equilibrium, the mixture is heated by a 100 W heater for 84 s with no loss. Find final temperature in °C.",
+      "correct": "12.5",
+      "solution": "Initial water can lose 50400 J to 0. Ice warming+melting requires 4200+33600=37800 J. Remaining 12600 gives 7.5°C. Heater adds 8400 J, raising 0.4 kg water by 5°C; final 12.5°C.",
+      "alternativeSolution": "Total available energy after melting=50400+8400−37800=21000 J. Divide by 1680 J/K.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-magnetism-19",
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-01",
+        "ja26-physics-magnetism-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A nonrelativistic ion is accelerated from rest through potential V, then enters a uniform magnetic field perpendicular to velocity and follows radius r. A second ion has twice its mass, three times its charge magnitude, and is accelerated through twice V. Find 3 times the ratio of second orbital radius squared to first.",
+      "correct": "4",
+      "solution": "r²=2mV/(qB²). Ratio=2×2/3=4/3, scaled 4. Charge sign changes curvature direction, not radius magnitude.",
+      "alternativeSolution": "Energy gives v²=2qV/m; substitute r=mv/(qB).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-ray-optics-20",
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-01",
+        "ja26-physics-ray-optics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An object 20 cm left of a converging lens of focal length 12 cm has height 2 cm. A second converging lens of focal length 10 cm sits 50 cm right of first. Find final signed image height in cm.",
+      "correct": "3",
+      "solution": "First image distance=30 cm, magnification=−30/20=−1.5. It is 20 cm left of second lens; second image distance=20 cm, magnification=−1. Total magnification +1.5, final height +3 cm.",
+      "alternativeSolution": "Multiply transverse magnifications using each lens's own real object distance; two inversions produce erect image.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-wave-optics-21",
+      "subject": "physics",
+      "chapterId": "ja26-physics-wave-optics",
+      "conceptIds": [
+        "ja26-physics-wave-optics-01",
+        "ja26-physics-wave-optics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "In a double-slit experiment with slit separation 0.5 mm and screen distance 2 m, light has wavelength 500 nm. A transparent film of index 1.5 and thickness 5 μm covers one slit. Find magnitude of the shift of the central zero-path-difference fringe in mm.",
+      "correct": "10",
+      "solution": "Extra optical path=(1.5−1)5 μm=2.5 μm=5 wavelengths. Fringe width=λD/d=2 mm. Shift=5×2=10 mm.",
+      "alternativeSolution": "Balance d x/D against the added optical path.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-quantum-22",
+      "subject": "physics",
+      "chapterId": "ja26-physics-quantum",
+      "conceptIds": [
+        "ja26-physics-quantum-01",
+        "ja26-physics-quantum-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A metal with work function 2 eV is illuminated by photons of energy 8 eV. The emitted maximum-energy electrons pass through a retarding potential of 2 V, then enter a perpendicular magnetic field. Their radius is r. If photon energy doubles while all other conditions remain unchanged, find the square of the new radius divided by r².",
+      "correct": "3",
+      "solution": "Initial post-retardation K=8−2−2=4 eV. New K=16−2−2=12 eV. At fixed B and electron mass, r²∝K, ratio=3.",
+      "alternativeSolution": "Use r=p/(eB) and p²=2mK.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-electrostatic-23",
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-01",
+        "ja26-physics-electrostatic-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A conducting spherical shell with inner radius a and outer radius 2a is initially neutral. A point charge +q is held at the centre. The shell is grounded and subsequently disconnected from ground before the central charge is removed. Find final net shell charge divided by q.",
+      "correct": "-1",
+      "solution": "During grounding inner surface carries −q by Gauss law; outer surface charge is zero because outer potential is zero. Shell acquires net −q. Disconnecting traps charge; removing central charge transfers no charge to shell, leaving −q on outer surface.",
+      "alternativeSolution": "Use conductor equipotential and charge conservation after disconnecting; final empty cavity has zero field.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-p-nuclear-24",
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-01",
+        "ja26-physics-nuclear-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A parent radioactive species has half-life 2 h and decays only to a stable daughter. Initially there are 800 parent nuclei and 200 daughter nuclei. Treat populations as expected values. Find the ratio of daughter to parent after 6 h.",
+      "correct": "9",
+      "solution": "After three half-lives parent=800/8=100; 700 have decayed. Daughter=200+700=900; ratio 9.",
+      "alternativeSolution": "Conservation of the total number of parent plus daughter nuclei gives daughter=1000−100.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}
