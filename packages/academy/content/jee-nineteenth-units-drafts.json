@@ -294,29 +294,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Finite sets A and B have exactly three common elements. How many elements are in P(A)∩P(B), where P denotes the power set?",
-      "solution": "A subset belongs to both power sets exactly when it is contained in A∩B. The intersection has 2³=8 subsets.",
+      "solution": "A set belongs to P(A)∩P(B) precisely when it is a subset of both A and B, which is equivalent to being a subset of A∩B. With three shared elements there are 2³=8 such subsets.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "3",
-            "rationale": "Counts elements rather than subsets."
+            "rationale": "Three is the size of the shared set, not its power set."
           },
           {
             "id": "choice-2",
             "text": "8",
-            "rationale": "Correct."
+            "rationale": "Every subset of the three-element intersection is counted, giving eight."
           },
           {
             "id": "choice-3",
             "text": "6",
-            "rationale": "Not the power-set count."
+            "rationale": "Counting subsets requires two choices per element, not three times two."
           },
           {
             "id": "choice-4",
             "text": "9",
-            "rationale": "Does not use 2 to the third power."
+            "rationale": "The number of subsets is a power of two, not three squared."
           }
         ],
         "correctId": "choice-2"
@@ -338,7 +338,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For f(x)=2x+1 and g(x)=x² on the real numbers, how many distinct real solutions satisfy f(g(x))=g(f(x))?",
-      "solution": "2x²+1=(2x+1)² gives 2x²+4x=0, so x=0 or −2; two solutions.",
+      "solution": "Compute f(g(x))=2x²+1 and g(f(x))=(2x+1)². Equating them gives 2x²+4x=0, or 2x(x+2)=0. Both x=0 and x=−2 are real and distinct.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -360,29 +360,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Let f(x)=(x²−4)/(x−2) for x unequal to 2, and f(2)=k. Which k makes f continuous at 2?",
-      "solution": "For x unequal to 2 the quotient equals x+2. Its limit at 2 is 4, so k=4.",
+      "solution": "Away from x=2 the expression factors to x+2. Its two-sided limit at 2 is 4. Defining f(2)=4 makes the point value match that limit, so the function becomes continuous there.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "0",
-            "rationale": "Not the limit."
+            "rationale": "The numerator vanishes at two, but the limit is not zero."
           },
           {
             "id": "choice-2",
             "text": "2",
-            "rationale": "Misses the other factor."
+            "rationale": "The cancelled expression tends to four rather than two."
           },
           {
             "id": "choice-3",
             "text": "4",
-            "rationale": "Correct."
+            "rationale": "The point value must equal the two-sided limit of four."
           },
           {
             "id": "choice-4",
             "text": "Undefined for every k",
-            "rationale": "A removable discontinuity can be filled."
+            "rationale": "A removable discontinuity can be repaired by defining the missing value."
           }
         ],
         "correctId": "choice-3"
@@ -404,29 +404,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Evaluate the definite integral of 2x/(1+x²) from x=0 to x=1.",
-      "solution": "Set u=1+x²; du=2x dx. Bounds become 1 and 2; integral ln 2.",
+      "solution": "Let u=1+x², giving du=2x dx. At x=0 and x=1 the new bounds are 1 and 2. The integral is ∫du/u=ln 2−ln 1=ln 2.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "1/2",
-            "rationale": "Not the logarithmic integral."
+            "rationale": "The antiderivative of 1/u is ln u, not a reciprocal power."
           },
           {
             "id": "choice-2",
             "text": "2 ln 2",
-            "rationale": "Extra factor."
+            "rationale": "The factor 2x is already absorbed into du."
           },
           {
             "id": "choice-3",
             "text": "0",
-            "rationale": "Integrand is positive inside the interval."
+            "rationale": "The positive integrand over the interval has positive integral."
           },
           {
             "id": "choice-4",
             "text": "ln 2",
-            "rationale": "Correct."
+            "rationale": "The transformed logarithmic integral evaluates to ln two."
           }
         ],
         "correctId": "choice-4"
@@ -448,7 +448,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "X has values 0 and 2 with equal probability. Find variance of Y=3X+4.",
-      "solution": "E(X)=1; E(X²)=2; Var(X)=1. Var(Y)=9 Var(X)=9.",
+      "solution": "The mean of X is (0+2)/2=1. Its variance is [(0−1)²+(2−1)²]/2=1. Adding four does not change variance, while multiplying by three multiplies it by nine. Thus Var(Y)=9.",
       "answer": {
         "type": "numeric",
         "value": "9"
@@ -470,29 +470,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "On {1,2,3,4,5}, define a related to b when a−b is even. Which partition gives its equivalence classes?",
-      "solution": "Numbers of equal parity are related: odds {1,3,5}, evens {2,4}.",
+      "solution": "Two integers have even difference exactly when their parities agree. Hence every odd element is related to every other odd element, and similarly for evens. The two classes are the odd and even subsets.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "{1,3,5} and {2,4}",
-            "rationale": "Correct."
+            "rationale": "Odd elements form one class and even elements form the other."
           },
           {
             "id": "choice-2",
             "text": "{1,2} and {3,4,5}",
-            "rationale": "Mixes parities."
+            "rationale": "The proposed classes mix elements of opposite parity."
           },
           {
             "id": "choice-3",
             "text": "Five singleton classes",
-            "rationale": "Different odd numbers are related."
+            "rationale": "Distinct elements of the same parity are related, so singleton classes are too small."
           },
           {
             "id": "choice-4",
             "text": "One class containing all elements",
-            "rationale": "Odd and even numbers are not related."
+            "rationale": "Odd and even elements are not related to each other."
           }
         ],
         "correctId": "choice-1"
@@ -513,7 +513,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "An ideal full-wave rectifier receives AC at 50 Hz. Find output pulse repetition frequency in hertz.",
-      "solution": "Both half-cycles produce pulses, so 2×50=100 Hz.",
+      "solution": "An ideal full-wave rectifier maps both positive and negative input half-cycles to output pulses of the same polarity. Each input period therefore produces two pulses, giving 2×50=100 Hz.",
       "answer": {
         "type": "numeric",
         "value": "100"
@@ -534,29 +534,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which connection forward-biases a conventional p–n diode?",
-      "solution": "Connect p side to higher potential than n side to reduce junction barrier.",
+      "solution": "Forward bias connects the p-type side to a higher electric potential than the n-type side. The applied field reduces the junction barrier, allowing substantially greater current under suitable conditions.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "p side at lower potential",
-            "rationale": "Reverse bias."
+            "rationale": "A lower p-side potential corresponds to reverse bias."
           },
           {
             "id": "choice-2",
             "text": "p side at higher potential",
-            "rationale": "Correct."
+            "rationale": "A higher p-side potential reduces the junction barrier."
           },
           {
             "id": "choice-3",
             "text": "Both sides necessarily at zero potential",
-            "rationale": "No applied bias."
+            "rationale": "Equal zero potentials impose no external forward voltage."
           },
           {
             "id": "choice-4",
             "text": "Only connect one terminal",
-            "rationale": "No complete circuit."
+            "rationale": "Forward bias requires a potential difference between the two terminals."
           }
         ],
         "correctId": "choice-2"
@@ -577,29 +577,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which semiconductor device is commonly used to detect incident light through a light-dependent current?",
-      "solution": "A photodiode generates photocurrent in response to light.",
+      "solution": "A photodiode converts incident light into a light-dependent electrical current through photon-generated charge carriers. It is commonly used for optical sensing, rather than primarily for light emission or voltage regulation.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "LED used as ordinary emitter",
-            "rationale": "Primary function is emission."
+            "rationale": "An ordinary LED is primarily used to emit light."
           },
           {
             "id": "choice-2",
             "text": "Zener shunt regulator",
-            "rationale": "Primary function is voltage regulation."
+            "rationale": "A Zener shunt regulator is designed for voltage regulation."
           },
           {
             "id": "choice-3",
             "text": "Photodiode",
-            "rationale": "Correct."
+            "rationale": "A photodiode produces light-dependent current for sensing."
           },
           {
             "id": "choice-4",
             "text": "Ideal rectifier with no optical access",
-            "rationale": "Not designed for optical detection."
+            "rationale": "The stated rectifier has no intended optical sensing arrangement."
           }
         ],
         "correctId": "choice-3"
@@ -620,29 +620,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "In a suitable shunt regulator, which diode operating region gives approximately constant reverse voltage within its ratings?",
-      "solution": "Specified reverse-breakdown region of a Zener diode.",
+      "solution": "A Zener diode operated in its specified reverse-breakdown region can maintain approximately constant voltage over a rated current range. A shunt regulator must limit current and remain within power ratings.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Zero-bias region",
-            "rationale": "No regulation at the specified voltage."
+            "rationale": "Zero bias does not establish the rated reverse-breakdown voltage."
           },
           {
             "id": "choice-2",
             "text": "Uncontrolled destructive overheating",
-            "rationale": "Not an operating region for regulation."
+            "rationale": "Destructive overheating exceeds safe operating conditions."
           },
           {
             "id": "choice-3",
             "text": "Ordinary forward blocking region",
-            "rationale": "Does not give the specified reverse voltage."
+            "rationale": "The intended shunt operation uses reverse breakdown, not forward operation."
           },
           {
             "id": "choice-4",
             "text": "Rated Zener reverse-breakdown region",
-            "rationale": "Correct."
+            "rationale": "The rated breakdown region provides the approximately constant reverse voltage."
           }
         ],
         "correctId": "choice-4"
@@ -663,7 +663,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For all four two-input combinations of A and B, how many make NAND(A,B) equal to 1?",
-      "solution": "NAND is zero only for A=B=1; three combinations give 1.",
+      "solution": "NAND is the complement of AND. For input pairs (0,0), (0,1), (1,0) the AND output is zero, so NAND is one. Only (1,1) gives NAND zero. Three input combinations qualify.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -684,29 +684,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which Boolean function is equivalent to NAND(A,A)?",
-      "solution": "AND(A,A)=A; complement gives NOT A.",
+      "solution": "Tying both NAND inputs to A gives NAND(A,A)=NOT(A AND A). Since A AND A=A for either binary input, the output is NOT A, changing zero to one and one to zero.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "NOT A",
-            "rationale": "Correct."
+            "rationale": "The tied-input NAND implements inversion by Boolean idempotence."
           },
           {
             "id": "choice-2",
             "text": "A",
-            "rationale": "Would be AND(A,A)."
+            "rationale": "The gate complements A rather than reproducing it."
           },
           {
             "id": "choice-3",
             "text": "Constant 1",
-            "rationale": "Output is zero when A=1."
+            "rationale": "When A is one the output is zero, so it is not constant one."
           },
           {
             "id": "choice-4",
             "text": "Constant 0",
-            "rationale": "Output is one when A=0."
+            "rationale": "When A is zero the output is one, so it is not constant zero."
           }
         ],
         "correctId": "choice-1"
@@ -727,29 +727,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which monosaccharides result from complete hydrolysis of sucrose?",
-      "solution": "Sucrose contains glucose and fructose residues.",
+      "solution": "Sucrose is a disaccharide containing glucose and fructose residues joined by a glycosidic linkage. Complete hydrolysis cleaves that linkage with water and releases one molecule of each monosaccharide.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Two glucose",
-            "rationale": "Maltose gives two glucose."
+            "rationale": "Two glucose units would be associated with a different disaccharide."
           },
           {
             "id": "choice-2",
             "text": "Glucose and fructose",
-            "rationale": "Correct."
+            "rationale": "Sucrose contains one glucose residue and one fructose residue."
           },
           {
             "id": "choice-3",
             "text": "Glucose and galactose",
-            "rationale": "Lactose gives these."
+            "rationale": "Glucose and galactose are the hydrolysis products of lactose."
           },
           {
             "id": "choice-4",
             "text": "Two fructose",
-            "rationale": "Sucrose also contains glucose."
+            "rationale": "Sucrose has a glucose residue as well as a fructose residue."
           }
         ],
         "correctId": "choice-2"
@@ -770,7 +770,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "How many peptide bonds connect eight residues in one unbranched linear polypeptide?",
-      "solution": "One bond between each adjacent pair, 8−1=7.",
+      "solution": "Each peptide bond joins the carboxyl group of one residue to the amino group of the next. A single unbranched linear chain of n residues has n−1 connections. For eight residues this gives seven peptide bonds.",
       "answer": {
         "type": "numeric",
         "value": "7"
@@ -791,29 +791,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which change is typical of protein denaturation without backbone hydrolysis?",
-      "solution": "Native folding is disrupted while the amino acid sequence can remain intact.",
+      "solution": "Denaturation disrupts the interactions maintaining a protein's native secondary, tertiary or quaternary structure. Without backbone hydrolysis, the peptide-bond sequence can remain intact even when biological function is lost.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Every peptide bond is broken",
-            "rationale": "That is extensive hydrolysis."
+            "rationale": "Breaking every peptide bond would constitute backbone hydrolysis."
           },
           {
             "id": "choice-2",
             "text": "All amino acids become glucose",
-            "rationale": "Not denaturation."
+            "rationale": "Denaturation does not convert amino acids into carbohydrates."
           },
           {
             "id": "choice-3",
             "text": "Loss of native folding with primary sequence retained",
-            "rationale": "Correct."
+            "rationale": "Higher-order folding may be lost while the amino acid sequence remains."
           },
           {
             "id": "choice-4",
             "text": "DNA bases replace amino acids",
-            "rationale": "Unrelated process."
+            "rationale": "DNA bases do not replace the protein's amino acid residues."
           }
         ],
         "correctId": "choice-3"
@@ -834,29 +834,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which pair is characteristic of RNA rather than standard DNA?",
-      "solution": "RNA contains ribose and generally uracil instead of thymine.",
+      "solution": "Standard RNA nucleotides contain ribose sugar and use uracil among their canonical bases. Standard DNA instead contains deoxyribose and uses thymine. These are the characteristic textbook differences.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Deoxyribose and thymine",
-            "rationale": "Standard DNA."
+            "rationale": "Deoxyribose and thymine are characteristic of standard DNA."
           },
           {
             "id": "choice-2",
             "text": "Ribose and thymine as standard pair",
-            "rationale": "Uracil is characteristic of RNA."
+            "rationale": "RNA uses uracil rather than thymine as a canonical base."
           },
           {
             "id": "choice-3",
             "text": "Deoxyribose and uracil as standard pair",
-            "rationale": "RNA sugar is ribose."
+            "rationale": "Standard RNA contains ribose rather than deoxyribose."
           },
           {
             "id": "choice-4",
             "text": "Ribose and uracil",
-            "rationale": "Correct."
+            "rationale": "Ribose and uracil are characteristic components of standard RNA."
           }
         ],
         "correctId": "choice-4"
@@ -877,7 +877,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A conventional DNA duplex contains 1000 total nucleotides, of which 220 are adenine. How many are guanine?",
-      "solution": "Thymine=220, leaving 560 for G+C; guanine=280.",
+      "solution": "In a conventional complementary DNA duplex, A pairs with T and G pairs with C. With 220 adenines there are 220 thymines, leaving 1000−440=560 guanine-plus-cytosine nucleotides. Half are guanine, giving 280.",
       "answer": {
         "type": "numeric",
         "value": "280"
@@ -898,29 +898,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which classification is correct?",
-      "solution": "Vitamin K is fat-soluble, vitamin C water-soluble, and insulin is a peptide hormone.",
+      "solution": "Vitamin K belongs to the fat-soluble A, D, E and K group, whereas vitamin C is water-soluble. Insulin is a peptide hormone involved in glucose regulation, not a vitamin.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "K fat-soluble; C water-soluble; insulin hormone",
-            "rationale": "Correct."
+            "rationale": "The two vitamin solubility classes and insulin classification are correct."
           },
           {
             "id": "choice-2",
             "text": "K water-soluble; C fat-soluble; insulin vitamin",
-            "rationale": "All three classifications wrong."
+            "rationale": "The vitamin solubilities are reversed and insulin is not a vitamin."
           },
           {
             "id": "choice-3",
             "text": "K and C both fat-soluble; insulin vitamin",
-            "rationale": "C is water-soluble and insulin a hormone."
+            "rationale": "Vitamin C is water-soluble and insulin is a hormone."
           },
           {
             "id": "choice-4",
             "text": "K and C both hormones",
-            "rationale": "They are vitamins."
+            "rationale": "Both K and C are vitamins, not hormones."
           }
         ],
         "correctId": "choice-1"
