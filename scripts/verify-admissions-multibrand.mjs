@@ -22,11 +22,30 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
   const errors=[],external=[];await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():(external.push(r.request().url()),r.abort()));
   const tab=await context.newPage();tab.on('pageerror',e=>errors.push(e.message));tab.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-  await tab.goto(origin+'/');assert.match(await tab.locator('h1').innerText(),/Big ambitions/);assert.ok(await tab.locator('.ts-scene img').evaluate(el=>el.complete&&el.naturalWidth>0));assert.equal(await tab.locator('.ts-brand .ts-mark').textContent(),'◈');assert.match(await tab.locator('.ts-brand').innerText(),/Tiny Steps Learning/);assert.equal(await tab.locator('.ts-brand img').count(),0);assert.equal(await tab.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationName),'none');
+  await tab.goto(origin+'/');assert.match(await tab.locator('h1').innerText(),/Big ambitions/);assert.ok(await tab.locator('.ts-scene img').evaluate(el=>el.complete&&el.naturalWidth>0));assert.equal(await tab.locator('.ts-brand .ts-mark').textContent(),'◈');assert.match(await tab.locator('.ts-brand').innerText(),/Tiny Steps Learning/);assert.equal(await tab.locator('.ts-brand img').count(),0);assert.equal(await tab.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-core').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-orbit').isVisible(),false);
   await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.match(await tab.locator('main').innerText(),/In partnership with Tiny Steps Learning/i);
   for(const p of previewPages){await tab.goto(origin+p.path);assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.path+' overflow at '+width);if(p.path!=='/'){assert.equal(await tab.locator('.institution-logo').evaluate(el=>el.complete&&el.naturalWidth>0),true);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.doesNotMatch(await tab.locator('header.top').innerText(),/In partnership with Tiny Steps/i);}}
   await tab.goto(origin+'/sri-rama/fees/');const faq=tab.locator('.w77-faq details').first();await faq.locator('summary').click();assert.ok(await faq.locator('p').isVisible());
   await tab.goto(origin+'/sri-rama/');await tab.locator('.ts-return').click();await tab.waitForURL(origin+'/');assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await context.close();
  }
- console.log('Multi-brand candidate: all 29 route responses and 87 viewport checks passed.');
+ const motionContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference',serviceWorkers:'block'});
+ const motionTab=await motionContext.newPage();
+ await motionTab.goto(origin+'/');
+ const core=motionTab.locator('.ts-mark-core'),orbit=motionTab.locator('.ts-mark-orbit'),spark=motionTab.locator('.ts-mark-sparkle');
+ assert.equal(await core.evaluate(el=>getComputedStyle(el).animationName),'ts-mark-glow');
+ assert.equal(await orbit.evaluate(el=>getComputedStyle(el).animationDuration),'7s');
+ assert.equal(await spark.evaluate(el=>getComputedStyle(el).animationName),'ts-mark-twinkle');
+ assert.equal(await motionTab.locator('.ts-brand > span:last-child').evaluate(el=>getComputedStyle(el).animationName),'none');
+ const preference=motionTab.getByRole('button',{name:'Reduce motion',exact:true});
+ await preference.click();
+ assert.equal(await preference.getAttribute('aria-pressed'),'true');
+ assert.equal(await core.evaluate(el=>getComputedStyle(el).animationName),'none');
+ assert.equal(await orbit.isVisible(),false);
+ await preference.click();
+ assert.equal(await core.evaluate(el=>getComputedStyle(el).animationName),'ts-mark-glow');
+ await motionTab.goto(origin+'/sri-rama/');
+ assert.equal(await motionTab.locator('.ts-mark-orbit').count(),0);
+ assert.equal(await motionTab.locator('.institution-logo').evaluate(el=>getComputedStyle(el).animationName),'none');
+ await motionContext.close();
+ console.log('Multi-brand candidate: all 29 route responses and 87 viewport checks plus brand motion checks passed.');
 }finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}
