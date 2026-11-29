@@ -2311,6 +2311,186 @@
       "difficulty": "application",
       "status": "draft",
       "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c227",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-flowering-plant-anatomy",
+      "conceptId": "neet-bio-flowering-plant-anatomy-02",
+      "stem": "In a typical monocot root, how does the number of xylem poles compare with the usual dicot root pattern?",
+      "choices": [
+        {
+          "text": "Monocot roots always lack vascular tissue",
+          "rationale": "They contain xylem and phloem."
+        },
+        {
+          "text": "Dicot roots always possess hundreds of xylem poles",
+          "rationale": "Typical dicot roots have fewer poles."
+        },
+        {
+          "text": "Monocot roots commonly have many xylem poles and a prominent pith",
+          "rationale": "A polyarch arrangement is a typical monocot-root feature."
+        },
+        {
+          "text": "Monocot roots lack a cortex",
+          "rationale": "A cortex is generally present."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c228",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptId": "neet-bio-photosynthesis-08",
+      "stem": "In an experiment at low light intensity, increasing CO2 has little effect on photosynthetic rate until light is increased. Which inference is best?",
+      "choices": [
+        {
+          "text": "Carbon dioxide is never required for photosynthesis",
+          "rationale": "CO2 is a substrate for carbon fixation."
+        },
+        {
+          "text": "The plant must have no chloroplasts",
+          "rationale": "Photosynthetic activity was observed."
+        },
+        {
+          "text": "Every photosynthetic factor is always limiting equally",
+          "rationale": "Limitation changes with conditions."
+        },
+        {
+          "text": "Light was the limiting factor under the initial conditions",
+          "rationale": "Increasing a nonlimiting factor has little effect while another factor constrains the rate."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c229",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-plant-development",
+      "conceptId": "neet-bio-plant-development-05",
+      "stem": "Which plant hormone is commonly associated with delaying senescence of leaves in standard textbook examples?",
+      "choices": [
+        {
+          "text": "Cytokinin",
+          "rationale": "Cytokinins can promote nutrient mobilisation and delay leaf ageing."
+        },
+        {
+          "text": "Abscisic acid exclusively",
+          "rationale": "ABA is associated with stress responses and can promote senescence in some contexts."
+        },
+        {
+          "text": "Ethylene exclusively",
+          "rationale": "Ethylene often promotes senescence and ripening."
+        },
+        {
+          "text": "Auxin as the only possible hormone in every tissue",
+          "rationale": "Hormonal effects depend on tissue and context."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c230",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-excretion",
+      "conceptId": "neet-bio-excretion-07",
+      "stem": "What term refers to abnormally high accumulation of urea and other nitrogenous wastes in blood associated with renal dysfunction?",
+      "choices": [
+        {
+          "text": "Hypoglycaemia",
+          "rationale": "This means low blood glucose."
+        },
+        {
+          "text": "Uraemia",
+          "rationale": "Impaired renal clearance can cause retention of nitrogenous wastes."
+        },
+        {
+          "text": "Bradycardia",
+          "rationale": "This means abnormally slow heart rate."
+        },
+        {
+          "text": "Hyperventilation",
+          "rationale": "This refers to increased ventilation relative to metabolic need."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c231",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-01",
+      "stem": "Which structure carries sperm from the epididymis toward the ejaculatory duct?",
+      "choices": [
+        {
+          "text": "Oviduct",
+          "rationale": "This is part of the female reproductive tract."
+        },
+        {
+          "text": "Ureter",
+          "rationale": "It carries urine from kidney to bladder."
+        },
+        {
+          "text": "Vas deferens",
+          "rationale": "It transports sperm from the epididymis."
+        },
+        {
+          "text": "Seminiferous tubule directly to the urethral opening without ducts",
+          "rationale": "Sperm pass through intermediate ducts."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c232",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-07",
+      "stem": "In an informative testcross, 32 of 200 offspring are recombinants. What is the observed recombination frequency?",
+      "choices": [
+        {
+          "text": "32%",
+          "rationale": "The number of recombinant offspring is not itself a percentage."
+        },
+        {
+          "text": "84%",
+          "rationale": "This is the parental fraction."
+        },
+        {
+          "text": "6.25%",
+          "rationale": "This inverts the count ratio."
+        },
+        {
+          "text": "16%",
+          "rationale": "32/200×100=16%."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
     }
   ]
 }
