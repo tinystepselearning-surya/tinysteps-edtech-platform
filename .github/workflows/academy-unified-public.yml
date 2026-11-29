@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/search-release.mjs'
+      - 'scripts/indexnow-key.mjs'
       - 'tests/search-release.test.mjs'
       - 'apps/academy-public/**'
       - 'scripts/build-academy-unified-public.mjs'
