@@ -3,24 +3,20 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
-import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import {startPreview} from './serve-admissions-multibrand.mjs';
 const require=createRequire(import.meta.url);
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root);
 const output=new URL('quality-audit/',evidence);rmSync(output,{recursive:true,force:true});mkdirSync(output,{recursive:true});
-const screenshots=new URL('screenshots/',output);mkdirSync(screenshots);
 const inventory=JSON.parse(readFileSync(new URL('seo-audit.json',evidence),'utf8')).routes;
 assert.equal(inventory.length,29);
 const axeSource=readFileSync(require.resolve('axe-core/axe.min.js'),'utf8');
 const server=await startPreview(0),origin='http://127.0.0.1:'+server.address().port;
-const result={mode:'LOCAL_LAB_ONLY',commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),axeVersion:null,rows:[],keyboard:[],findings:[],lighthouse:[],limitations:['Automated WCAG-tagged tests are not WCAG certification; axe incomplete checks require human review','Screenshots are generated, not automatically visually accepted','Lighthouse simulated results on loopback, not field Core Web Vitals or production network data','No screen reader, real-device Safari, user acceptance or independent schema validation in this run'],productionAuthorized:false};
+const result={mode:'LOCAL_LAB_ONLY',commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),axeVersion:null,rows:[],keyboard:[],findings:[],lighthouse:[],limitations:['Automated WCAG-tagged tests are not WCAG certification; axe incomplete checks require human review','Visual acceptance is performed on localhost or dedicated Firebase review by the owner; no screenshot capture or storage','Lighthouse simulated results on loopback, not field Core Web Vitals or production network data','No screen reader, real-device Safari, user acceptance or independent schema validation in this run'],productionAuthorized:false};
 const write=()=>writeFileSync(new URL('quality-audit.json',output),JSON.stringify(result,null,2)+'\n');
 let browser;
 try{
  browser=await chromium.launch({headless:true});
- // Full-page screenshot only for representative pages; viewport evidence for every route.
- const representative=new Set(['/','/sri-rama/','/sri-rama/campuses/','/sri-rama/campuses/kukatpally/','/sri-rama/programmes/jee/','/sri-rama/achievements/','/sri-rama/apply/','/sri-rama/fees/']);
  const tags=['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'];
  const node=n=>({target:n.target,summary:n.failureSummary??null});
  const saveFinding=(path,width,type,detail)=>result.findings.push({path,width,type,detail});
@@ -35,7 +31,6 @@ try{
    external=[];errors=[];
    const response=await tab.goto(origin+path,{waitUntil:'load'});assert.equal(response.status(),200,path);
    await tab.evaluate(()=>document.fonts.ready);
-   const id=path==='/'?'root':path.split('/').filter(Boolean).join('--');
    const metrics=await tab.evaluate(()=>{
     const n=performance.getEntriesByType('navigation')[0],resources=performance.getEntriesByType('resource');
     const main=document.querySelector('main');
@@ -53,10 +48,7 @@ try{
    const violations=ax.violations.map(simplify),incomplete=ax.incomplete.map(simplify);
    for(const v of violations)saveFinding(path,width,'AXE_VIOLATION',v);
    if(external.length||errors.length)saveFinding(path,width,'RUNTIME_OR_EXTERNAL_REQUEST',{external:[...external],errors:[...errors]});
-   const screenshot=id+'--'+width+'.png';
-   await tab.screenshot({path:fileURLToPath(new URL(screenshot,screenshots)),animations:'disabled'});
-   if(representative.has(path)&&[390,1440].includes(width))await tab.screenshot({path:fileURLToPath(new URL(id+'--'+width+'--full.png',screenshots)),fullPage:true,animations:'disabled'});
-   result.rows.push({path,width,metrics,axe:{passes:ax.passes,violations,incomplete},screenshot});
+   result.rows.push({path,width,metrics,axe:{passes:ax.passes,violations,incomplete}});
    write();
   }
   // Real keyboard actions on the two distinct public shells.
@@ -97,22 +89,34 @@ try{
    assert.ok(run?.lhr&&!run.lhr.runtimeError,path+' Lighthouse runtime failure '+JSON.stringify(run?.lhr?.runtimeError));
    const lhr=run.lhr,actual=lhr.configSettings.formFactor;
    assert.equal(actual,device);
-   const id=(path==='/'?'root':path.split('/').filter(Boolean).join('--'))+'--'+device;
-   writeFileSync(new URL('lighthouse-'+id+'.json',output),JSON.stringify(lhr));
+   // Keep numerical results and actionable findings only. Never persist LHR
+   // filmstrips, final-screenshot, data URLs or large trace payloads.
    const number=id=>lhr.audits[id]?.numericValue??null;
-   const row={path,device,scores:Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,v.score])),lcpMs:number('largest-contentful-paint'),fcpMs:number('first-contentful-paint'),cls:number('cumulative-layout-shift'),tbtMs:number('total-blocking-time'),speedIndexMs:number('speed-index'),totalBytes:number('total-byte-weight'),report:'lighthouse-'+id+'.json'};
+   const row={path,device,scores:Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,v.score])),lcpMs:number('largest-contentful-paint'),fcpMs:number('first-contentful-paint'),cls:number('cumulative-layout-shift'),tbtMs:number('total-blocking-time'),speedIndexMs:number('speed-index'),totalBytes:number('total-byte-weight')};
    // Lighthouse findings are separate from axe findings and must not disappear
    // behind a green summary. Preserve measured thresholds and detailed audits.
    row.followup=[];
+   const actionableItem=item=>({url:typeof item.url==='string'&&!item.url.startsWith('data:')?item.url.slice(0,1000):undefined,selector:item.node?.selector??undefined,snippet:item.node?.snippet?.slice(0,240)??undefined,label:item.node?.nodeLabel??undefined,explanation:item.node?.explanation?.slice(0,500)??undefined,description:typeof item.description==='string'?item.description.slice(0,500):undefined,source:item.source?.url??undefined,wastedBytes:item.wastedBytes??undefined,wastedMs:item.wastedMs??undefined});
    if(row.lcpMs>2500)row.followup.push({id:'LAB_LCP_ABOVE_REFERENCE',value:row.lcpMs});
    if(row.cls>0.1)row.followup.push({id:'LAB_CLS_ABOVE_REFERENCE',value:row.cls});
    for(const id of ['errors-in-console','label-content-name-mismatch','unsized-images']){
-    const a=lhr.audits[id];if(a?.score!==null&&a?.score<1)row.followup.push({id,score:a.score,items:a.details?.items??[]});
+    const a=lhr.audits[id];if(a?.score!==null&&a?.score<1)row.followup.push({id,score:a.score,items:(a.details?.items??[]).map(actionableItem)});
    }
+   row.actionableAudits=Object.entries(lhr.audits).filter(([id,a])=>a.score!==null&&a.score<1&&a.scoreDisplayMode!=='informative'&&!['is-crawlable','robots-txt','canonical','screenshot-thumbnails','final-screenshot','full-page-screenshot'].includes(id)).map(([id,a])=>({id,score:a.score,title:a.title,displayValue:a.displayValue??null,numericValue:a.numericValue??null,items:(a.details?.items??[]).slice(0,12).map(actionableItem)}));
    result.lighthouse.push(row);write();
+   console.log('W07.9B.3 LAB '+JSON.stringify({path,device,scores:row.scores,lcpMs:row.lcpMs,cls:row.cls,tbtMs:row.tbtMs,totalBytes:row.totalBytes,followup:row.followup.map(x=>x.id)}));
   }finally{await chrome.kill();chrome=null;}
  }
 }finally{if(chrome)await chrome.kill();await new Promise(ok=>server.close(ok));write();}
 function* representativePaths(){for(const path of ['/','/sri-rama/','/sri-rama/campuses/','/sri-rama/campuses/kukatpally/','/sri-rama/programmes/jee/','/sri-rama/achievements/','/sri-rama/apply/','/sri-rama/fees/'])yield [path,'mobile'];}
+// This gate is for engineering triage only, not owner or production approval.
+const blocking=result.lighthouse.flatMap(r=>r.followup.filter(f=>['LAB_CLS_ABOVE_REFERENCE','errors-in-console','label-content-name-mismatch','unsized-images'].includes(f.id)).map(f=>({path:r.path,id:f.id})));
+result.disposition={automatedFindings:result.findings.length,blockingLabObservations:blocking,performanceFollowup:result.lighthouse.flatMap(r=>r.followup.filter(f=>f.id==='LAB_LCP_ABOVE_REFERENCE').map(f=>({path:r.path,lcpMs:f.value}))),humanVisualAcceptance:'PENDING_OWNER_REVIEW',productionAuthorized:false,screenshotFiles:0};
+assert.equal(result.lighthouse.length,8);
+write();
+console.log('W07.9B.3 quality disposition '+JSON.stringify(result.disposition));
 console.log('W07.9B.2 Lighthouse follow-up: '+result.lighthouse.reduce((n,r)=>n+r.followup.length,0)+' observations across '+result.lighthouse.length+' runs; lab thresholds not field acceptance.');
 console.log('W07.9B quality audit: '+result.rows.length+' route/viewport observations, '+result.lighthouse.length+' Lighthouse runs, '+result.findings.length+' recorded findings (repeated by viewport). No production acceptance.');
+
+// Report remaining performance targets without presenting them as field CWV.
+assert.equal(result.findings.length,0,'Automated quality regression; inspect compact report');

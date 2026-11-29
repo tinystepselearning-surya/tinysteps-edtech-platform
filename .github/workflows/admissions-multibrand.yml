@@ -46,8 +46,10 @@ jobs:
             release-evidence/admissions-multibrand/browser-lab.json
             release-evidence/admissions-multibrand/permanent-review-manifest.json
             release-evidence/admissions-multibrand/integration-local-evidence.json
+            release-evidence/admissions-multibrand/resource-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: admissions-w079-quality-audit
-          path: release-evidence/admissions-multibrand/quality-audit/
+          path: release-evidence/admissions-multibrand/quality-audit/quality-audit.json
+          retention-days: 7
