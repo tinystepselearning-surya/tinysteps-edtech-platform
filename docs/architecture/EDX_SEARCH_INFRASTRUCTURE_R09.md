@@ -41,3 +41,5 @@ AR12 merged to main at `0548f8f1661d498587cc6c2953a1894cfc85c693`. R09/R10 head 
 
 ## R12 permanent governance
 See root AGENTS.md, docs/architecture/EDX_ENGINEERING_SEARCH_PUBLICATION_STANDARD.md, infrastructure/search/publication-policy.json, and the PR checklist. Both final-artifact workflows use expanded source triggers and enforce structural search publication rules. Reconciled with results-first main ade393b8a7bac9294bb597354dc7a35414010a0b; preserve the PR #160 content and presentation. No production access or notification.
+
+R12 latest-main reconciliation: 9aa12fe573c9543aab93ce986ea7f4d95fdb52f0 adds homepage programme shortcuts and a specific Admissions homepage workflow trigger; the broader apps/** trigger includes it. All homepage source, verification changes and existing AR12/results-first presentation retained from main.

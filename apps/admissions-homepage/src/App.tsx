@@ -6,6 +6,8 @@ const paths = [
   { id: 'academy', name: 'Academy', icon: '∑', description: 'Explore concepts, develop problem-solving skills and prepare for future academic goals.', topics: ['Grades 6–10 STEM','JEE & NEET','Entrance preparation'], href: 'https://academy.tinystepslearning.com/', alt: 'Illustrative STEM learning experience', action: 'Explore Academy' },
   { id: 'admissions', name: 'Admissions', icon: '↗', description: 'Discover institutions, academic pathways and campus options for your next step.', topics: ['Intermediate pathways','Campus discovery','Admission guidance'], href: '#partners', alt: 'Illustrative educational campus', action: 'Discover partnerships' },
 ] as const;
+// Direct shortcuts to existing published programme entry points.
+const heroProgrammes = [["IIT-JEE Advanced","https://academy.tinystepslearning.com/jee-advanced/"],["JEE Main","https://academy.tinystepslearning.com/jee/"],["NEET","https://academy.tinystepslearning.com/neet/"],["TG EAPCET","https://academy.tinystepslearning.com/tg-eapcet/"],["AP EAPCET","https://academy.tinystepslearning.com/ap-eapcet/"],["STEM","https://academy.tinystepslearning.com/classes-6-10/"],["English Communication","https://tinystepslearning.com/speaking"]] as const;
 const imageRoot = '/images/homepage/';
 const partnerUrl = '/sri-rama/';
 const faqs = [
@@ -47,6 +49,7 @@ export function App() {
     <section className={'ts-hero ts-'+direction} aria-labelledby="ts-headline" onPointerMove={move} onPointerLeave={()=>setDirection('center')}>
       <div className="ts-scene" aria-hidden="true"><picture><source media="(max-width: 700px)" srcSet={imageRoot+'hero-mobile.webp'}/><img src={imageRoot+'hero-master.webp'} alt="" fetchPriority="high" width="1648" height="928"/></picture><div className="ts-shade"/><div className="ts-hologram"><Globe/></div><div className="ts-light"/><div className="ts-sparks"><i/><i/><i/><i/><i/></div></div>
       <div className="ts-hero-inner"><div className="ts-copy"><p className="ts-kicker">THE NEXT GENERATION OF LEARNING</p><h1 id="ts-headline">Big ambitions. <em>Limitless learning.</em></h1><p className="ts-lead">From strong English foundations to advanced academic pathways, discover learning experiences designed for every stage.</p><div className="ts-actions"><a className="ts-btn ts-primary" href="#pathways">Explore our programmes</a><a className="ts-btn ts-secondary" href="#partners">Discover partnerships</a></div>
+        <nav className="ts-hero-programmes" aria-label="Explore programmes directly">{heroProgrammes.map(([label,href])=><a key={href} href={href}>{label}</a>)}</nav>
       </div>
       </div>
     </section>

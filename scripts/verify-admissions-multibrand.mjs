@@ -67,6 +67,16 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
   const errors=[],external=[];await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():(external.push(r.request().url()),r.abort()));
   const tab=await context.newPage();tab.on('pageerror',e=>errors.push(e.message));tab.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   await tab.goto(origin+'/');assert.match(await tab.locator('h1').innerText(),/Big ambitions/);assert.ok(await tab.locator('.ts-scene img').evaluate(el=>el.complete&&el.naturalWidth>0));assert.equal(await tab.locator('.ts-brand .ts-mark').textContent(),'◈');assert.match(await tab.locator('.ts-brand').innerText(),/Tiny Steps Learning/);assert.equal(await tab.locator('.ts-brand img').count(),0);assert.equal(await tab.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-core').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-orbit').isVisible(),false);
+  // Direct programme shortcuts must be present in SSR and retain usable native anchor destinations.
+  const shortcut=tab.getByRole('navigation',{name:'Explore programmes directly'});
+  const expectedShortcuts=[["IIT-JEE Advanced","https://academy.tinystepslearning.com/jee-advanced/"],["JEE Main","https://academy.tinystepslearning.com/jee/"],["NEET","https://academy.tinystepslearning.com/neet/"],["TG EAPCET","https://academy.tinystepslearning.com/tg-eapcet/"],["AP EAPCET","https://academy.tinystepslearning.com/ap-eapcet/"],["STEM","https://academy.tinystepslearning.com/classes-6-10/"],["English Communication","https://tinystepslearning.com/speaking"]];
+  assert.deepEqual(await shortcut.locator('a').evaluateAll(els=>els.map(a=>[a.textContent,a.getAttribute('href')])),expectedShortcuts);
+  const rawHome=await(await fetch(origin+'/')).text();
+  for(const [label,href] of expectedShortcuts){assert.ok(rawHome.includes('href="'+href+'">'+label+'</a>'),'Missing SSR shortcut '+label);}
+  const shortcutGeometry=await shortcut.evaluate(el=>{const links=[...el.querySelectorAll('a')].map(a=>a.getBoundingClientRect());const cta=document.querySelector('.ts-actions').getBoundingClientRect();return {allBelow:links.every(r=>r.top>=cta.bottom),within:links.every(r=>r.left>=0&&r.right<=innerWidth+1&&r.height>=44),oneRow:Math.max(...links.map(r=>r.top))-Math.min(...links.map(r=>r.top))<1};});
+  assert.ok(shortcutGeometry.allBelow&&shortcutGeometry.within,'Shortcut geometry '+width);
+  if(width===1440)assert.ok(shortcutGeometry.oneRow,'Desktop shortcuts must remain in one row');
+  await shortcut.locator('a').first().focus();assert.ok(await shortcut.locator('a').first().evaluate(a=>a===document.activeElement));
   await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.match(await tab.locator('main').innerText(),/In partnership with Tiny Steps Learning/i);
   const heroTitle=tab.locator('h1.w77-institution-title');
   assert.equal(await heroTitle.locator('.w77-title-main').innerText(),'Sri Raama');
