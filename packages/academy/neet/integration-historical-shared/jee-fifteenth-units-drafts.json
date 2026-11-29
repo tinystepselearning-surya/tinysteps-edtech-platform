@@ -1,0 +1,844 @@
+[
+  {
+    "id": "lesson-em-spectrum",
+    "title": "Electromagnetic bands and applications",
+    "conceptIds": [
+      "physics-em-spectrum"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Electromagnetic waves are ordered by increasing frequency as radio, microwave, infrared, visible, ultraviolet, X-ray and gamma radiation. In vacuum all travel at speed c and obey c=fλ, so higher frequency means shorter wavelength. Photon energy increases with frequency, E=hf. Band boundaries are approximate and some naming conventions overlap; X-rays and gamma rays may also be distinguished by their origin. Representative applications include radio communication, infrared thermal imaging, visible imaging and X-ray radiography."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A vacuum wavelength of 600 nm gives f=3×10⁸/(600×10⁻⁹)=5×10¹⁴ Hz, in the visible range."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Compare the frequencies of 3 cm and 6 cm waves in vacuum."
+        },
+        {
+          "kind": "worked-example",
+          "text": "The 3 cm wave has twice the frequency of the 6 cm wave."
+        },
+        {
+          "kind": "misconception",
+          "text": "Higher frequency does not make electromagnetic waves travel faster in vacuum. Ionisation depends on photon energy and the material, not merely intensity."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why microwave wavelengths exceed visible wavelengths."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-em-propagation",
+    "title": "Transverse fields and displacement current",
+    "conceptIds": [
+      "physics-em-propagation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In an ideal plane electromagnetic wave in vacuum, electric field E and magnetic field B are perpendicular to each other and to the propagation direction. The fields oscillate in phase and their amplitudes satisfy E₀=cB₀. A changing electric flux contributes displacement current Id=ε₀ dΦE/dt in vacuum. Maxwell's correction makes the magnetic-field law consistent for a charging capacitor even between its plates, where no conduction current crosses the ideal gap. Electromagnetic waves transfer energy and momentum without requiring a material medium."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For propagation in the positive z direction and E along positive x, B is along positive y at that instant because E×B points along positive z. If E₀=300 V/m, B₀=1 μT using c=3×10⁸ m/s."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A plane wave travels along positive x with E instantaneously along positive y. Find B direction and amplitude if E₀=600 V/m."
+        },
+        {
+          "kind": "worked-example",
+          "text": "B along positive z; B₀=600/(3×10⁸)=2 μT."
+        },
+        {
+          "kind": "misconception",
+          "text": "A changing electric field can contribute to magnetic fields even without conduction current through a vacuum gap. The simple field ratio applies to a plane wave in vacuum, not arbitrary near fields."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is the displacement-current term important in the charging-capacitor example?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-alkane-conformations",
+    "title": "Ethane conformations and alkane substitution",
+    "conceptIds": [
+      "chem-alkane-conformations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Conformations arise through rotation around single bonds without changing atom connectivity. A Newman projection looks along a carbon–carbon bond. In ethane the staggered arrangement has a 60° dihedral angle between the nearest front and rear C–H bonds and is lower in energy than the eclipsed arrangement, whose nearest dihedral angle is zero. Alkanes are relatively unreactive, but representative halogenation under light can proceed by radical substitution: initiation forms radicals, propagation sustains the chain and termination consumes radicals."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Rotating one ethane carbon by 60° from an eclipsed arrangement reaches a staggered arrangement; another 60° reaches the next eclipsed arrangement. Replacement of one hydrogen by chlorine in methane gives chloromethane as a substitution product."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Identify the higher-energy conformation when front and rear C–H bonds line up in a Newman projection."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Eclipsed, because torsional strain is greater than in staggered ethane."
+        },
+        {
+          "kind": "misconception",
+          "text": "Conformers are not constitutional isomers. Radical substitution replaces a bond partner rather than adding across a multiple bond."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can ethane interconvert between conformations without breaking its carbon–carbon bond?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-alkene-alkyne",
+    "title": "Alkene and alkyne addition reactions",
+    "conceptIds": [
+      "chem-alkene-alkyne"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Alkenes and alkynes contain carbon–carbon π bonds that can participate in addition. Hydrogenation consumes hydrogen across a multiple bond. For ordinary electrophilic HX addition to an unsymmetrical alkene, Markovnikov orientation typically places H on the carbon already bearing more H atoms, consistent with the more stable intermediate in a simple carbocation pathway. HBr with radical initiators can show the opposite orientation; this is not a general rule for all hydrogen halides. Alkynes can undergo successive additions because they contain two π bonds."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Ordinary HBr addition to propene typically gives 2-bromopropane as the major product in the absence of radical conditions. One mole of ethene consumes one mole of H₂ for complete hydrogenation to ethane."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "How many moles of H₂ completely hydrogenate one mole of ethyne to ethane?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "Two moles of H₂, one for each π bond."
+        },
+        {
+          "kind": "misconception",
+          "text": "Markovnikov orientation is not universal for every addition mechanism. Hydrogenation and electrophilic addition are different processes."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can an alkyne consume twice as much hydrogen as an alkene with one multiple bond?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-aromatic-hydrocarbons",
+    "title": "Benzene aromaticity and substitution orientation",
+    "conceptIds": [
+      "chem-aromaticity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Benzene is planar and has a cyclic conjugated system of six delocalised π electrons. A planar cyclic fully conjugated system with 4n+2 π electrons satisfies the simple Hückel aromaticity criterion. Benzene's aromatic stabilisation helps explain why representative electrophilic aromatic substitutions replace a hydrogen and restore aromaticity. Electron-donating groups such as methyl generally direct subsequent electrophilic substitution to ortho and para positions; strongly withdrawing groups such as nitro generally direct meta. Halogens are important exceptions: deactivating yet usually ortho/para directing."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For toluene, ortho and para substitution products are favoured over meta in typical electrophilic aromatic substitution. In nitrobenzene, the meta product is typically favoured."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Predict the usual directing preference of chlorobenzene and whether it activates the ring."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Ortho/para directing but deactivating relative to benzene."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not treat benzene as three isolated double bonds, or assume every deactivating substituent is meta directing."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why restoration of the aromatic π system matters in electrophilic substitution."
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-set-nested-membership",
+    "title": "Nested set membership",
+    "conceptIds": [
+      "math-set-membership"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Let A={1,{1},2}. Which statement is correct?",
+      "solution": "Both 1 and the singleton {1} occur as elements of A.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Only 1 is an element of A",
+            "rationale": "The singleton is also listed."
+          },
+          {
+            "id": "choice-2",
+            "text": "Both 1 and {1} are elements of A",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "The empty set is an element of A",
+            "rationale": "It is not listed."
+          },
+          {
+            "id": "choice-4",
+            "text": "A has four elements",
+            "rationale": "There are three distinct elements."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-set-builder-square",
+    "title": "Set-builder representation",
+    "conceptIds": [
+      "math-set-representation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For integers x with x²=9 or x²=4, which roster represents the solution set?",
+      "solution": "Both positive and negative square roots satisfy the conditions.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "{2,3}",
+            "rationale": "Negative roots omitted."
+          },
+          {
+            "id": "choice-2",
+            "text": "{−3,3}",
+            "rationale": "Roots of x²=4 omitted."
+          },
+          {
+            "id": "choice-3",
+            "text": "{−3,−2,2,3}",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "{−2,0,2}",
+            "rationale": "Zero does not satisfy either equation."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-relation-divisibility-count",
+    "title": "Divisibility relation",
+    "conceptIds": [
+      "math-relations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "On A={1,2,3,4}, define R={(a,b): a divides b}. How many ordered pairs belong to R?",
+      "solution": "For a=1 there are 4 possible b; a=2 gives 2; a=3 and a=4 give 1 each. Total=8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "q-function-domain-fraction-root",
+    "title": "Domain of radical quotient",
+    "conceptIds": [
+      "math-functions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Which is the real domain of f(x)=√(x−1)/(x−3)?",
+      "solution": "The square root requires x at least 1 and the denominator excludes 3.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "All real x except 3",
+            "rationale": "Square-root restriction missing."
+          },
+          {
+            "id": "choice-2",
+            "text": "[1,∞)",
+            "rationale": "Denominator zero at 3."
+          },
+          {
+            "id": "choice-3",
+            "text": "(1,3)",
+            "rationale": "Includes neither endpoint 1 nor valid x beyond 3."
+          },
+          {
+            "id": "choice-4",
+            "text": "[1,3)∪(3,∞)",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-graph-absolute-intersections",
+    "title": "Absolute value graph",
+    "conceptIds": [
+      "math-function-graphs"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "How many distinct real solutions satisfy |x−2|=x/2+1?",
+      "solution": "For x at least 2, x−2=x/2+1 gives x=6. For x below 2, 2−x=x/2+1 gives x=2/3. Both satisfy their branch restrictions.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Two",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "One",
+            "rationale": "Both branches give valid solutions."
+          },
+          {
+            "id": "choice-3",
+            "text": "Zero",
+            "rationale": "The graphs intersect twice."
+          },
+          {
+            "id": "choice-4",
+            "text": "Three",
+            "rationale": "Each linear branch gives at most one solution."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-antiderivative-initial-value",
+    "title": "Antiderivative with condition",
+    "conceptIds": [
+      "math-antiderivatives"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "F'(x)=3x²−4x+2 and F(1)=5. Find F(2).",
+      "solution": "F=x³−2x²+2x+C; F(1)=1+C=5 gives C=4; F(2)=8−8+4+4=8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "q-em-wavelength-metre",
+    "title": "Wavelength from frequency",
+    "conceptIds": [
+      "physics-em-spectrum"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A vacuum electromagnetic wave has frequency 1.5×10⁸ Hz. Find its wavelength in metres using c=3×10⁸ m/s.",
+      "solution": "λ=c/f=2 m.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "q-em-band-order",
+    "title": "Spectrum order",
+    "conceptIds": [
+      "physics-em-spectrum"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which sequence is in increasing frequency?",
+      "solution": "Radio, infrared, visible, ultraviolet is an increasing-frequency subsequence.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Visible, infrared, radio, ultraviolet",
+            "rationale": "First three are decreasing."
+          },
+          {
+            "id": "choice-2",
+            "text": "Radio, infrared, visible, ultraviolet",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "Ultraviolet, visible, infrared, radio",
+            "rationale": "Decreasing frequency."
+          },
+          {
+            "id": "choice-4",
+            "text": "Infrared, radio, ultraviolet, visible",
+            "rationale": "Radio should precede infrared."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-em-field-direction",
+    "title": "Plane wave direction",
+    "conceptIds": [
+      "physics-em-propagation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In a vacuum plane wave, E points along positive y and B along positive z. What is the propagation direction?",
+      "solution": "E×B points along positive x.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Positive z",
+            "rationale": "Parallel to B, not perpendicular."
+          },
+          {
+            "id": "choice-2",
+            "text": "Negative x",
+            "rationale": "Cross product sign reversed."
+          },
+          {
+            "id": "choice-3",
+            "text": "Positive x",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Positive y",
+            "rationale": "Parallel to E."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-em-displacement",
+    "title": "Displacement current reasoning",
+    "conceptIds": [
+      "physics-em-propagation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Between the plates of an ideal charging capacitor with a vacuum gap, which quantity accounts for the magnetic-field contribution in Maxwell's law?",
+      "solution": "Changing electric flux gives displacement current ε₀ dΦE/dt.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Steady conduction of electrons across vacuum",
+            "rationale": "No such conduction in the ideal gap."
+          },
+          {
+            "id": "choice-2",
+            "text": "Constant magnetic flux alone",
+            "rationale": "Not Maxwell's correction."
+          },
+          {
+            "id": "choice-3",
+            "text": "Zero current term in every surface",
+            "rationale": "Inconsistent with charging circuit."
+          },
+          {
+            "id": "choice-4",
+            "text": "Displacement current from changing electric flux",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-em-magnetic-amplitude",
+    "title": "Magnetic field amplitude",
+    "conceptIds": [
+      "physics-em-propagation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An ideal plane wave in vacuum has electric field amplitude 900 V/m. Find magnetic amplitude in microtesla using c=3×10⁸ m/s.",
+      "solution": "B₀=900/(3×10⁸)=3×10⁻⁶ T=3 μT.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "q-em-photon-ratio",
+    "title": "Photon energy comparison",
+    "conceptIds": [
+      "physics-em-spectrum"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Two photons in vacuum have wavelengths 400 nm and 800 nm. Find the ratio of the first photon energy to the second.",
+      "solution": "E=hc/λ, so E₁/E₂=800/400=2.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "1/2",
+            "rationale": "Energy is inversely proportional to wavelength."
+          },
+          {
+            "id": "choice-3",
+            "text": "1",
+            "rationale": "Different wavelengths imply different energies."
+          },
+          {
+            "id": "choice-4",
+            "text": "4",
+            "rationale": "The dependence is inverse linear."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-ethane-stagger-angle",
+    "title": "Staggered ethane dihedral angle",
+    "conceptIds": [
+      "chem-alkane-conformations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "What is the smallest angle in degrees between a front C–H bond and the nearest rear C–H bond in staggered ethane viewed down C–C?",
+      "solution": "The nearest bonds differ by 60°.",
+      "answer": {
+        "type": "numeric",
+        "value": "60"
+      }
+    }
+  },
+  {
+    "id": "q-alkane-substitution-class",
+    "title": "Alkane substitution class",
+    "conceptIds": [
+      "chem-alkane-conformations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Replacement of a hydrogen atom in methane by chlorine is what net reaction class?",
+      "solution": "One atom replaces another; substitution.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Addition",
+            "rationale": "No multiple bond is consumed."
+          },
+          {
+            "id": "choice-2",
+            "text": "Substitution",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "Elimination",
+            "rationale": "No multiple bond is formed."
+          },
+          {
+            "id": "choice-4",
+            "text": "Polymerisation",
+            "rationale": "No polymer is produced."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-propene-hbr-orientation",
+    "title": "Ordinary propene addition",
+    "conceptIds": [
+      "chem-alkene-alkyne"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Under ordinary electrophilic addition conditions without radical initiators, which is the typical major product of propene with HBr?",
+      "solution": "Markovnikov orientation gives 2-bromopropane.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "1,2-dibromopropane",
+            "rationale": "Requires addition of two bromine atoms."
+          },
+          {
+            "id": "choice-2",
+            "text": "1-bromopropane",
+            "rationale": "Opposite orientation."
+          },
+          {
+            "id": "choice-3",
+            "text": "2-bromopropane",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Propane",
+            "rationale": "Bromine incorporation is missing."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-ethyne-hydrogen-count",
+    "title": "Alkyne hydrogen demand",
+    "conceptIds": [
+      "chem-alkene-alkyne"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "How many moles of H₂ are consumed in complete hydrogenation of 3 mol of ethyne to ethane?",
+      "solution": "Two moles H₂ per mole ethyne; 3×2=6 mol.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "q-aromatic-halogen-direction",
+    "title": "Halogen directing behaviour",
+    "conceptIds": [
+      "chem-aromaticity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Which describes chlorobenzene in typical electrophilic aromatic substitution relative to benzene?",
+      "solution": "Inductive withdrawal deactivates, while resonance donation favours ortho and para orientation.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Activating and meta directing",
+            "rationale": "Incorrect on both."
+          },
+          {
+            "id": "choice-2",
+            "text": "Activating and ortho/para directing",
+            "rationale": "Direction correct but activation wrong."
+          },
+          {
+            "id": "choice-3",
+            "text": "Deactivating and meta directing",
+            "rationale": "Direction wrong."
+          },
+          {
+            "id": "choice-4",
+            "text": "Deactivating and ortho/para directing",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-aromatic-electron-count",
+    "title": "Aromaticity criterion",
+    "conceptIds": [
+      "chem-aromaticity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Which π-electron count meets the 4n+2 criterion for a planar cyclic fully conjugated ring?",
+      "solution": "Six π electrons satisfy 4(1)+2.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "6",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "4",
+            "rationale": "4n, not 4n+2."
+          },
+          {
+            "id": "choice-3",
+            "text": "8",
+            "rationale": "4n, not 4n+2."
+          },
+          {
+            "id": "choice-4",
+            "text": "12",
+            "rationale": "4n, not 4n+2."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  }
+]

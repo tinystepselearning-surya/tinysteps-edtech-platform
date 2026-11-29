@@ -1,0 +1,859 @@
+[
+  {
+    "id": "lesson-integral-antiderivatives",
+    "title": "Antiderivatives and substitution",
+    "conceptIds": [
+      "math-antiderivatives",
+      "math-integration-methods"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "An antiderivative F satisfies F′=f on an interval. All antiderivatives there differ by a constant. The power rule gives ∫xⁿ dx=xⁿ⁺¹/(n+1)+C when n differs from −1; ∫dx/x=ln|x|+C on an interval excluding zero. Substitution reverses the chain rule: identify an inner function and its derivative, then integrate in the new variable."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For ∫2x(x²+3)⁴ dx, take u=x²+3 and du=2x dx. The result is (x²+3)⁵/5+C. Differentiate to check."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find ∫3x² cos(x³) dx and ∫(4x³−2x) dx."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Substitution u=x³ gives sin(x³)+C. Termwise integration gives x⁴−x²+C."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not omit the integration constant or substitute only part of the integrand."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why differentiating an antiderivative is a reliable check."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-integral-methods",
+    "title": "Integration by parts and partial fractions",
+    "conceptIds": [
+      "math-integration-methods",
+      "math-antiderivatives"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Integration by parts reverses the product rule: ∫u dv=uv−∫v du. Choose u so its derivative simplifies the remaining integral. For a proper rational function whose denominator factors, partial fractions can reduce it to standard forms. First divide if numerator degree is at least denominator degree; include repeated factors with all powers up to multiplicity."
+        },
+        {
+          "kind": "worked-example",
+          "text": "∫x eˣ dx: take u=x, dv=eˣ dx. Result x eˣ−eˣ+C. Also 1/[x(x+1)]=1/x−1/(x+1), so its antiderivative is ln|x|−ln|x+1|+C on an interval avoiding poles."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find ∫x cos x dx and decompose 3/[x(x+3)]."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Parts gives x sin x+cos x+C. Partial fractions give 1/x−1/(x+3)."
+        },
+        {
+          "kind": "misconception",
+          "text": "The choice of u is not arbitrary if the goal is simplification. Partial fractions must reproduce the original rational function."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive the parts identity from the product rule."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-integral-definite-area",
+    "title": "Definite integrals, symmetry and area",
+    "conceptIds": [
+      "math-definite-integrals",
+      "math-curve-area"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For continuous f, the fundamental theorem gives ∫ from a to b f(x) dx=F(b)−F(a). A definite integral measures signed accumulation. An odd integrand integrates to zero over symmetric bounds; an even integrand contributes twice the integral over the positive half. For geometric area between curves, integrate upper minus lower and split at intersections where order changes."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For y=x and y=x² on [0,1], x is the upper curve. Area=∫ from 0 to 1 (x−x²) dx=1/2−1/3=1/6. The signed integral of x over [−1,1] is zero, but the area between the graph and axis is 1."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the area under y=2x on [0,3]. Evaluate the definite integral of x³ on [−2,2]."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Area=[x²] from 0 to 3=9. The second integral is zero by odd symmetry."
+        },
+        {
+          "kind": "misconception",
+          "text": "Signed integral and geometric area are different. Reversing bounds reverses the integral sign."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why area calculations may need multiple intervals."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-thermal-equilibrium-first-law",
+    "title": "Thermal equilibrium and the first law",
+    "conceptIds": [
+      "physics-thermal-equilibrium",
+      "physics-first-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The zeroth law states that systems each in thermal equilibrium with a third are in thermal equilibrium with each other. It underpins temperature measurement. For a closed system use the physics convention ΔU=Q−W, with Q heat entering and W work done by the system. Internal energy is a state function; heat and work describe transfers along a path. For an ideal gas internal energy depends only on temperature."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A gas absorbs 500 J and does 180 J of work. ΔU=320 J. If it releases 100 J while 250 J work is done on it, Q=−100 J and W=−250 J, giving ΔU=150 J."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A gas loses 60 J of heat and does 40 J of work. Find its internal energy change."
+        },
+        {
+          "kind": "worked-example",
+          "text": "ΔU=−60−40=−100 J."
+        },
+        {
+          "kind": "misconception",
+          "text": "Chemistry often defines work on the system as positive. Both conventions agree if signs are translated consistently."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why heat is not a state function."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-thermo-gas-processes",
+    "title": "Isothermal, isochoric, isobaric and adiabatic processes",
+    "conceptIds": [
+      "physics-thermo-processes",
+      "physics-first-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For quasistatic pressure-volume work, W=∫p dV. Isochoric work is zero; isobaric work is pΔV. For a fixed amount of ideal gas at constant temperature, ΔU=0 and reversible isothermal work is nRT ln(V₂/V₁). Adiabatic means Q=0, not constant temperature. For a reversible adiabatic ideal-gas process with constant heat capacities, pVᵞ is constant, where γ=Cp/Cv."
+        },
+        {
+          "kind": "worked-example",
+          "text": "At constant pressure 200000 Pa, volume increases by 0.003 m³. Work=600 J. If Q=1000 J, ΔU=400 J. An adiabatic expansion doing 300 J work reduces internal energy by 300 J."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "An ideal gas expands reversibly isothermally, doing 240 J work. Find Q and ΔU. Then consider an isochoric heating with Q=120 J."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Isothermal: ΔU=0, Q=240 J. Isochoric: W=0, ΔU=120 J."
+        },
+        {
+          "kind": "misconception",
+          "text": "Adiabatic expansion is not generally isothermal. The pVᵞ relation is not valid for every irreversible adiabatic change."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Compare the energy transfers in an isothermal and adiabatic expansion."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-thermo-cycles",
+    "title": "Thermodynamic cycles and heat engines",
+    "conceptIds": [
+      "physics-thermo-processes",
+      "physics-first-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Over a complete thermodynamic cycle the internal energy returns to its initial value. Net heat input equals net work output. A heat engine absorbs heat QH from a hot reservoir, rejects heat of magnitude QC to a cold reservoir and delivers work QH−QC. Efficiency is W/QH. The second law limits efficiency; a reversible engine between reservoirs at absolute temperatures TH and TC has efficiency 1−TC/TH."
+        },
+        {
+          "kind": "worked-example",
+          "text": "An engine absorbs 800 J and rejects 500 J per cycle. Work=300 J and efficiency=0.375. A reversible engine between 600 K and 300 K has maximum efficiency 0.5."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "An engine receives 1000 J, rejects 650 J and completes a cycle. Calculate work and efficiency."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Work=350 J and efficiency=35%. Internal energy change over the cycle is zero."
+        },
+        {
+          "kind": "misconception",
+          "text": "Use absolute temperature for the reversible efficiency limit. A cycle with zero internal energy change can still transfer heat and work."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a real heat engine cannot convert all absorbed heat into work in a cycle."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-kinetics-rate-law",
+    "title": "Reaction rates, rate laws and order",
+    "conceptIds": [
+      "chem-rate-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a balanced reaction, divide concentration change rates by stoichiometric coefficients and use negative signs for reactant consumption. An empirical rate law may have form r=k[A]ᵐ[B]ⁿ; the total order is m+n. Orders are determined experimentally, not generally by overall equation coefficients. Holding one concentration fixed while varying another can isolate its exponent. Rate constant units depend on overall order."
+        },
+        {
+          "kind": "worked-example",
+          "text": "When [A] doubles at fixed [B], rate quadruples; when [B] doubles at fixed [A], rate doubles. Orders are 2 and 1. Rate law r=k[A]²[B]. If rate is 0.024 M/s at [A]=0.2 M and [B]=0.3 M, k=2 M⁻² s⁻¹."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "At fixed B, tripling A triples rate. At fixed A, doubling B leaves rate unchanged. Determine orders and overall order."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A is first order, B zero order, overall order one."
+        },
+        {
+          "kind": "misconception",
+          "text": "Order and molecularity are different: molecularity refers to an elementary step. The balanced overall equation cannot determine the empirical order."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how initial-rate experiments isolate individual concentration effects."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-kinetics-integrated",
+    "title": "Zero-order and first-order integrated rate laws",
+    "conceptIds": [
+      "chem-integrated-rate",
+      "chem-rate-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For disappearance of A with −d[A]/dt=k[A]ⁿ, zero order gives [A]t=[A]₀−kt until depletion, and first order gives [A]t=[A]₀e⁻ᵏᵗ. The zero-order half-life is [A]₀/(2k), while first-order half-life is ln2/k independent of initial concentration. Plot [A] versus time for zero order or ln([A]/[A]₀) versus time for first order; the corresponding straight line has slope −k."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A first-order reactant starts at 0.8 M with half-life 10 s. After 30 s, three half-lives have elapsed and concentration is 0.1 M. A zero-order reactant starts at 0.6 M with k=0.02 M/s; after 10 s it is 0.4 M."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For first-order half-life 5 min, what fraction remains after 15 min? For zero-order [A]₀=1 M and k=0.1 M/s, find depletion time."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Fraction=(1/2)³=1/8. Zero-order depletion time=1/0.1=10 s."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not extrapolate zero-order concentration to negative values. A constant half-life is characteristic of the simple first-order model."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Compare the concentration-time graph for both orders."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-kinetics-arrhenius",
+    "title": "Activation energy and temperature dependence",
+    "conceptIds": [
+      "chem-activation-energy",
+      "chem-rate-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Arrhenius relation k=Ae⁻ᴱᵃ/ᴿᵀ connects the rate constant to temperature, activation energy and pre-exponential factor. If A and Ea are approximately constant over an interval, ln k versus 1/T has slope −Ea/R. Two-temperature comparison gives ln(k₂/k₁)=Ea/R(1/T₁−1/T₂). A catalyst provides an alternative mechanism and can change the effective barrier; it does not change equilibrium thermodynamics."
+        },
+        {
+          "kind": "worked-example",
+          "text": "If Ea/R=6000 K and T rises from 300 K to 400 K, ln(k₂/k₁)=6000(1/300−1/400)=5. The rate-constant ratio is e⁵, about 148.4 under the stated approximation."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A straight Arrhenius plot has slope −5000 K. Using R=8 J/(mol K), find Ea in J/mol."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Ea=5000×8=40000 J/mol."
+        },
+        {
+          "kind": "misconception",
+          "text": "Use kelvin and consistent energy units. A faster reaction does not imply a more favourable equilibrium."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a positive activation energy generally gives a larger k at higher temperature in the Arrhenius model."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-integral-polynomial-value",
+    "title": "Definite polynomial integral",
+    "conceptIds": [
+      "math-definite-integrals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Evaluate the integral of 3x² from x=0 to x=2.",
+      "solution": "Antiderivative x³; 8−0=8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "question-integral-substitution-value",
+    "title": "Substitution with bounds",
+    "conceptIds": [
+      "math-integration-methods",
+      "math-definite-integrals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Evaluate the integral of 2x(x²+1) from 0 to 2.",
+      "solution": "Substitute u=x²+1, bounds 1 to 5. Integral=(25−1)/2=12.",
+      "answer": {
+        "type": "numeric",
+        "value": "12"
+      }
+    }
+  },
+  {
+    "id": "question-integral-parts-choice",
+    "title": "Integration by parts",
+    "conceptIds": [
+      "math-integration-methods"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which is an antiderivative of x eˣ?",
+      "solution": "Parts gives (x−1)eˣ+C.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "xeˣ+C",
+            "rationale": "Derivative includes extra eˣ."
+          },
+          {
+            "id": "choice-b",
+            "text": "(x−1)eˣ+C",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "x²eˣ+C",
+            "rationale": "Wrong derivative."
+          },
+          {
+            "id": "choice-d",
+            "text": "eˣ+C",
+            "rationale": "Derivative lacks x."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-integral-odd-symmetry",
+    "title": "Odd integrand symmetry",
+    "conceptIds": [
+      "math-definite-integrals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Evaluate the integral of x⁵ from −3 to 3.",
+      "solution": "Odd integrand on symmetric bounds gives zero.",
+      "answer": {
+        "type": "numeric",
+        "value": "0"
+      }
+    }
+  },
+  {
+    "id": "question-integral-area-lines",
+    "title": "Area between line and axis",
+    "conceptIds": [
+      "math-curve-area"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find geometric area between y=3x and the x-axis for x from 0 to 4.",
+      "solution": "Integral=3×16/2=24.",
+      "answer": {
+        "type": "numeric",
+        "value": "24"
+      }
+    }
+  },
+  {
+    "id": "question-integral-area-parabola",
+    "title": "Area between two curves",
+    "conceptIds": [
+      "math-curve-area"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find area between y=4 and y=x² on the interval from −2 to 2. Enter three times the area.",
+      "solution": "Integral of 4−x² is 16−16/3=32/3. Three times area=32.",
+      "answer": {
+        "type": "numeric",
+        "value": "32"
+      }
+    }
+  },
+  {
+    "id": "question-thermal-first-law",
+    "title": "First-law calculation",
+    "conceptIds": [
+      "physics-first-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A closed system absorbs 400 J heat and does 150 J work. Find change in internal energy in J.",
+      "solution": "Q−W=250.",
+      "answer": {
+        "type": "numeric",
+        "value": "250"
+      }
+    }
+  },
+  {
+    "id": "question-thermal-equilibrium-law",
+    "title": "Zeroth law",
+    "conceptIds": [
+      "physics-thermal-equilibrium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A and B are each in thermal equilibrium with C. What follows?",
+      "solution": "Zeroth law implies A and B are in thermal equilibrium.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Their masses are equal",
+            "rationale": "Mass need not agree."
+          },
+          {
+            "id": "choice-b",
+            "text": "Their volumes are equal",
+            "rationale": "Volume need not agree."
+          },
+          {
+            "id": "choice-c",
+            "text": "A and B are in thermal equilibrium",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "All contain equal internal energy",
+            "rationale": "Temperature equality does not imply equal energy."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-thermal-isobaric-work",
+    "title": "Constant-pressure work",
+    "conceptIds": [
+      "physics-thermo-processes"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At constant pressure 100000 Pa, volume increases by 0.002 m³. Find work in J.",
+      "solution": "pΔV=200.",
+      "answer": {
+        "type": "numeric",
+        "value": "200"
+      }
+    }
+  },
+  {
+    "id": "question-thermal-adiabatic-condition",
+    "title": "Adiabatic process",
+    "conceptIds": [
+      "physics-thermo-processes"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "What defines an adiabatic process?",
+      "solution": "No heat transfer across the system boundary.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Constant temperature",
+            "rationale": "This defines isothermal."
+          },
+          {
+            "id": "choice-b",
+            "text": "No heat transfer",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Zero pressure",
+            "rationale": "Not required."
+          },
+          {
+            "id": "choice-d",
+            "text": "No volume change",
+            "rationale": "This defines isochoric."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-thermal-engine-efficiency",
+    "title": "Heat engine efficiency",
+    "conceptIds": [
+      "physics-thermo-processes"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "An engine absorbs 500 J and rejects 300 J per cycle. Find efficiency as a percentage.",
+      "solution": "Work=200; efficiency=100×200/500=40.",
+      "answer": {
+        "type": "numeric",
+        "value": "40"
+      }
+    }
+  },
+  {
+    "id": "question-thermal-carnot-limit",
+    "title": "Reversible efficiency",
+    "conceptIds": [
+      "physics-thermo-processes"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A reversible engine operates between 800 K and 320 K. Find maximum efficiency as a percentage.",
+      "solution": "100(1−320/800)=60.",
+      "answer": {
+        "type": "numeric",
+        "value": "60"
+      }
+    }
+  },
+  {
+    "id": "question-kinetics-initial-order",
+    "title": "Order from initial rates",
+    "conceptIds": [
+      "chem-rate-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At fixed other conditions, doubling A makes the rate eight times larger. Find order in A.",
+      "solution": "2ᵐ=8 gives m=3.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "question-kinetics-order-units",
+    "title": "First-order rate constant units",
+    "conceptIds": [
+      "chem-rate-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For rate in mol L⁻¹ s⁻¹ and first-order concentration in mol L⁻¹, what are k units?",
+      "solution": "Rate divided by concentration gives s⁻¹.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "mol L⁻¹",
+            "rationale": "Concentration only."
+          },
+          {
+            "id": "choice-b",
+            "text": "s⁻¹",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "L mol⁻¹ s⁻¹",
+            "rationale": "Second-order units."
+          },
+          {
+            "id": "choice-d",
+            "text": "s",
+            "rationale": "Time, not reciprocal time."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-kinetics-zero-order-time",
+    "title": "Zero-order depletion",
+    "conceptIds": [
+      "chem-integrated-rate"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A zero-order reactant starts at 0.8 M and k=0.02 M/s. Find depletion time in seconds.",
+      "solution": "0.8/0.02=40.",
+      "answer": {
+        "type": "numeric",
+        "value": "40"
+      }
+    }
+  },
+  {
+    "id": "question-kinetics-half-lives",
+    "title": "First-order decay",
+    "conceptIds": [
+      "chem-integrated-rate"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A first-order reactant starts at 0.64 M. Find remaining concentration after four half-lives in mol/L.",
+      "solution": "0.64/16=0.04.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.04"
+      }
+    }
+  },
+  {
+    "id": "question-kinetics-first-order-graph",
+    "title": "First-order linear plot",
+    "conceptIds": [
+      "chem-integrated-rate"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which quantity plotted against time is linear for first-order disappearance?",
+      "solution": "ln([A]/[A]₀)=−kt.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "[A]",
+            "rationale": "Exponential decay."
+          },
+          {
+            "id": "choice-b",
+            "text": "[A]²",
+            "rationale": "Not linear in time."
+          },
+          {
+            "id": "choice-c",
+            "text": "ln([A]/[A]₀)",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "1/[A]",
+            "rationale": "Not first-order linearization."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-kinetics-arrhenius-slope",
+    "title": "Activation energy from slope",
+    "conceptIds": [
+      "chem-activation-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An Arrhenius plot of ln k versus 1/T has slope −7500 K. Use R=8 J/(mol K). Find activation energy in J/mol.",
+      "solution": "Ea=7500×8=60000.",
+      "answer": {
+        "type": "numeric",
+        "value": "60000"
+      }
+    }
+  }
+]

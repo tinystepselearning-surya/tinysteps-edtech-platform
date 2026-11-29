@@ -1,3 +1,4 @@
+import {historicalNeetSharedRecords} from './integration-shared-cohort.mjs';
 import registry from './registry.json' with {type:'json'};
 import physics from './depth-physics-19-7.json' with {type:'json'};
 import chemistry from './depth-chemistry-19-7.json' with {type:'json'};
@@ -42,6 +43,7 @@ export function newDepthFeedback(id,index){
  const q=authored.find(x=>x.id===id);need(q&&Number.isInteger(index)&&index>=0&&index<4,'Invalid response');return {correct:index===q.correct,correctIndex:q.correct,choices:structuredClone(q.choices),publicationReady:false}
 }
 export function mockReadinessAudit(sharedRecords,additionalBatches=[]){
+ sharedRecords=historicalNeetSharedRecords(sharedRecords);
  need(Array.isArray(additionalBatches),'Invalid additional batches');
  const expanded=additionalBatches.length?validateNewDepth([physics,chemistry,biology,...additionalBatches]):authored;
  const audit=auditSharedCandidates(sharedRecords),raw=new Map();

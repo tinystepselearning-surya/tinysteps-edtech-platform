@@ -1,3 +1,4 @@
+import {historicalNeetSharedRecords} from './integration-shared-cohort.mjs';
 import registry from './registry.json' with {type:'json'};
 import a from './shared-answer-review-19-8f-a.json' with {type:'json'};
 import b from './shared-answer-review-19-8f-b.json' with {type:'json'};
@@ -26,6 +27,7 @@ const overlapPairs=[
  ['question-hydrogen-bond-water','q-pblock-hydrogen-bond','Same water versus hydrogen sulfide boiling point explanation.']
 ];
 export function sharedBankReview(shared){
+ shared=historicalNeetSharedRecords(shared);
  const bank=academicReviewBank(shared),byId=new Map(bank.map(q=>[q.id,q])),prior=biologyBankReview(shared),seen=new Set(prior.results.map(e=>e.id));
  const expected=bank.filter(q=>q.source==='shared-structural-candidate'),ids=new Set(expected.map(q=>q.id));
  const mapped=new Map(auditSharedCandidates(shared).candidates.map(q=>[q.id,q])),conditionIds=new Set(clarifications.map(q=>q.id));

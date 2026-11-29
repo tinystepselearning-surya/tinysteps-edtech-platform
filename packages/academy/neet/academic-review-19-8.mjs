@@ -1,3 +1,4 @@
+import {historicalNeetSharedRecords} from './integration-shared-cohort.mjs';
 import {createHash} from 'node:crypto';
 import registry from './registry.json' with {type:'json'};
 import {biologyDraft} from './biology-inventory.mjs';
@@ -11,6 +12,7 @@ const chapters=new Map(registry.chapters.map(c=>[c.id,c]));
 const subjects=['physics','chemistry','biology'];
 const authored=()=>[...newDepthInventory(),...gapInventory(),...finalTargetInventory()];
 export function academicReviewBank(shared){
+ shared=historicalNeetSharedRecords(shared);
  const audit=finalTargetAudit(shared),raw=new Map();
  for(const q of biologyDraft.questions)raw.set(q.id,{stem:q.stem,choices:q.choices.map(text=>({text,rationale:null})),correct:q.correct,solution:q.solution??null,difficulty:q.difficulty,conceptIds:[q.concept]});
  for(const q of depthInventory())raw.set(q.id,{stem:q.stem,choices:q.choices.map(({text,rationale})=>({text,rationale})),correct:q.choices.findIndex(c=>c.correct),solution:null,difficulty:q.difficulty,conceptIds:[q.conceptId]});

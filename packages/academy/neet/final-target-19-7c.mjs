@@ -1,3 +1,4 @@
+import {historicalNeetSharedRecords} from './integration-shared-cohort.mjs';
 import registry from './registry.json' with {type:'json'};
 import p from './depth-physics-19-7c-target.json' with {type:'json'};
 import c from './depth-chemistry-19-7c-target.json' with {type:'json'};
@@ -35,6 +36,7 @@ export function allocateFinalBlueprints(records,count){return allocateOfflineBlu
 const stop=new Set(['the','a','an','of','in','to','is','are','for','and','which','what','with','does','how','at','by','as','from','its','it','on','this','that','be','can','would']);
 const words=s=>new Set(s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)?.filter(w=>!stop.has(w))??[]);
 export function finalLexicalReview(sharedRecords,threshold=.72){
+ sharedRecords=historicalNeetSharedRecords(sharedRecords);
  require(Number.isFinite(threshold)&&threshold>=.5&&threshold<=1,'Invalid lexical threshold');
  const audit=finalTargetAudit(sharedRecords),eligible=new Set(audit.rows.map(q=>q.id));
  const sharedAudit=auditSharedCandidates(sharedRecords),source=new Map();for(const r of sharedRecords)if(r?.body?.kind==='question'&&!source.has(r.id))source.set(r.id,r);

@@ -74,6 +74,112 @@
   "publicationAuthorized": false,
   "deployAuthorized": false,
   "acceptance": "pending-exact-combined-verification",
-  "neetHistoricalCohortReconciliation": "pending-materialized-patch",
+  "neetHistoricalCohortReconciliation": {
+    "status": "materialized-pending-CI",
+    "sourceSha": "3e7273533498f4554ce3880fe02ecf80b5a5cdc8",
+    "expectedHistorical": 151,
+    "expectedStructural": 228,
+    "expectedNewUnapproved": 77,
+    "exactSourceBlobs": [
+      {
+        "file": "sample-drafts.json",
+        "sha": "9c3c8abff5fdc03218e3def5c4ae0d2620b21234"
+      },
+      {
+        "file": "jee-opening-units-drafts.json",
+        "sha": "ed7f2508ea0fbd59a88a72f3071edaf64c376704"
+      },
+      {
+        "file": "jee-second-units-drafts.json",
+        "sha": "b8df181164b4e0205f5d33190e28727a05082d32"
+      },
+      {
+        "file": "jee-third-units-drafts.json",
+        "sha": "93a4c62343779d31aa44c30ce0df9b36c1525a88"
+      },
+      {
+        "file": "jee-fourth-units-drafts.json",
+        "sha": "faf857f2f8fdbda7d5ea72896d4956cfe7ad1c6e"
+      },
+      {
+        "file": "jee-fifth-units-drafts.json",
+        "sha": "0d4b17b9bc12e3385bc030dbca118f5655f3ee15"
+      },
+      {
+        "file": "jee-sixth-units-drafts.json",
+        "sha": "5dd6e0c23265b6815c685e077ea617b888d9f21e"
+      },
+      {
+        "file": "jee-seventh-units-drafts.json",
+        "sha": "3dd44ca5dc78a6c286e4536613fa1ea07d4d24e6"
+      },
+      {
+        "file": "jee-eighth-units-drafts.json",
+        "sha": "23988c72e74892febb016e72f6ee5ca141780b17"
+      },
+      {
+        "file": "jee-ninth-units-drafts.json",
+        "sha": "0024fcf5f4a3e03730be582f6ebe6c9cf517978b"
+      },
+      {
+        "file": "jee-tenth-units-drafts.json",
+        "sha": "05045d4754ef56872c976abd9df1ec6eab46593d"
+      },
+      {
+        "file": "jee-eleventh-units-drafts.json",
+        "sha": "6c2624b6bc71139ed79c954517fcf7780f774f57"
+      },
+      {
+        "file": "jee-twelfth-units-drafts.json",
+        "sha": "82054ff9bab3433a6c1033bc4481c2783d1d0e52"
+      },
+      {
+        "file": "jee-thirteenth-units-drafts.json",
+        "sha": "5b95668beb30145de4a3b74cb906978b7b93dff3"
+      },
+      {
+        "file": "jee-fourteenth-units-drafts.json",
+        "sha": "e092577cf7504e93d3478fed9472d5aac544021a"
+      },
+      {
+        "file": "jee-fifteenth-units-drafts.json",
+        "sha": "62acb2c5d0b04b7db6ec6003c6577243d9b262bd"
+      },
+      {
+        "file": "jee-sixteenth-units-drafts.json",
+        "sha": "4d54700ca485779e3b0aa11698b705f863e518f1"
+      },
+      {
+        "file": "jee-seventeenth-units-drafts.json",
+        "sha": "7854cab27654a7165e7f0b1253dd9fd203a68442"
+      },
+      {
+        "file": "jee-eighteenth-units-drafts.json",
+        "sha": "638221b39f5d078935f3cda28985d8d1bcd9cbe6"
+      },
+      {
+        "file": "jee-nineteenth-units-drafts.json",
+        "sha": "596046dbc7558239fc21029454c10b8c410bace3"
+      },
+      {
+        "file": "jee-twentieth-units-drafts.json",
+        "sha": "226e91015ec0bbf81bf08f3e5f7c9d03c8ab11f0"
+      },
+      {
+        "file": "jee-targeted-gap-drafts.json",
+        "sha": "48905493973909d0209b68f403f9fc211b3677b6"
+      },
+      {
+        "file": "jee-assessment-depth-drafts.json",
+        "sha": "5025895f9cee371428c919720bb7c50aafb80ced"
+      }
+    ],
+    "patchedModules": [
+      "packages/academy/neet/mock-readiness.mjs",
+      "packages/academy/neet/academic-review-19-8.mjs",
+      "packages/academy/neet/final-target-19-7c.mjs",
+      "packages/academy/neet/shared-review-19-8f.mjs"
+    ]
+  },
   "admissionsIndependentIntegration": "92f7bf62fd2e25d94e6f7573fe35385899b9660d"
 }
