@@ -11,9 +11,9 @@ const load=p=>JSON.parse(readFileSync(new URL('../packages/academy/advanced/'+p,
 const historical=load('release-audit-2026-11-29.json'),registry=load('syllabus-registry-2026.json'),gaps=load('gap-remediation-drafts.json'),slugs=load('objective-slugs.json');
 const missing=historical.objectiveRows.filter(x=>x.status==='unlinked').map(x=>x.id).sort();
 test('13 original gap-specific lessons and 26 questions; exact registry scope, no approval',()=>{
- assert.equal(draftBank.length,318);assert.equal(gapReferences.length,13);assert.equal(gaps.questions.length,26);assert.equal(gaps.facultyApproved,false);assert.equal(gaps.publicationReady,false);
+ assert.equal(draftBank.length,418);assert.equal(gapReferences.length,13);assert.equal(gaps.questions.length,26);assert.equal(gaps.facultyApproved,false);assert.equal(gaps.publicationReady,false);
  assert.deepEqual(gaps.lessons.flatMap(l=>l.conceptIds).sort(),missing);
- const ids=new Set(draftBank.map(q=>q.id));assert.equal(ids.size,318);
+ const ids=new Set(draftBank.map(q=>q.id));assert.equal(ids.size,418);
  for(const l of gapReferences){const chapter=registry.chapters.find(c=>c.id===l.chapterId);assert.ok(chapter);assert.deepEqual(l.sourcePages,chapter.pages);assert.equal(l.review,'pending');assert.ok(l.derivation.length>=3&&l.explanation&&l.workedExample&&l.misconception);assert.equal(l.practiceIds.length,2);for(const id of l.practiceIds){const q=draftBank.find(q=>q.id===id);assert.ok(q);assert.deepEqual(q.conceptIds,l.conceptIds);assert.equal(q.chapterId,l.chapterId);assert.equal(q.review,'pending');validateItem(q);assert.equal(scoreAdvanced(q,q.correct,{full:4,wrong:-1,blank:0,partialPerCorrect:0}).points,4);}}
  const universe=registry.chapters.flatMap(c=>c.objectives.map(o=>o.id));assert.ok(universe.every(id=>draftBank.some(q=>q.conceptIds.includes(id))));assert.ok(draftBank.every(q=>q.conceptIds.every(id=>universe.includes(id))));
 });
