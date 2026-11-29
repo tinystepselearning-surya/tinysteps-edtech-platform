@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/search-release.mjs'
+      - 'scripts/indexnow-key.mjs'
       - 'tests/search-release.test.mjs'
       - 'scripts/admissions-institutional-experience.mjs'
       - 'scripts/admissions-multibrand-enrichment.css'
