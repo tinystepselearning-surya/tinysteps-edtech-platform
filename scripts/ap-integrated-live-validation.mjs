@@ -49,8 +49,9 @@ export async function preflight(candidate,token){
  const sitemap=await get(origin+'/sitemap.xml').then(r=>r.text());
  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
  assert.ok(urls.length&&urls.every(u=>u.startsWith(origin+'/')),'Unverified current sitemap');
- const candidatePaths=new Set(candidate.files.map(f=>f.path));
- const missingSitemap=urls.filter(u=>{const p=new URL(u).pathname;return !candidatePaths.has(p==='/'?'index.html':p.slice(1).replace(/\/?$/,'/')+'index.html');});
+ assert.ok(Array.isArray(candidate.sitemapUrls)&&candidate.sitemapUrls.length===185,'Candidate sitemap evidence missing');
+ const candidateUrls=new Set(candidate.sitemapUrls);
+ const missingSitemap=urls.filter(u=>!candidateUrls.has(u));
  return {mode:'LIVE_READ_ONLY_PREFLIGHT',site,domain:origin,rollbackVersion:before.version,releaseName:before.releaseName,retainedReleaseCount:before.retainedReleaseCount,...comparison,missingSitemap,blocked:comparison.missingNonAssetFiles.length>0||missingSitemap.length>0||!(before.retainedReleaseCount>=2),deployAuthorized:false};
 }
 export async function validateLive(candidate){
