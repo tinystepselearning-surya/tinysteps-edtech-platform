@@ -225,15 +225,15 @@
     "conceptId": "ap26-chemistry-s-block-topic-3",
     "subject": "chemistry",
     "difficulty": "foundation",
-    "stem": "Which ion is the central metal ion in chlorophyll?",
+    "stem": "Which alkaline-earth metal ion is a major mineral constituent of hydroxyapatite in bones and teeth?",
     "options": [
-      "Mg²⁺",
       "Ca²⁺",
-      "Na⁺",
-      "K⁺"
+      "Mg²⁺",
+      "Sr²⁺",
+      "Ba²⁺"
     ],
     "answer": 0,
-    "solution": "Chlorophyll contains a magnesium ion coordinated by a tetrapyrrole-like ring.",
+    "solution": "Hydroxyapatite has ideal formula Ca₁₀(PO₄)₆(OH)₂; calcium is its principal metal ion.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
