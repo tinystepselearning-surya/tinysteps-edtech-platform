@@ -16,6 +16,7 @@ const link=(path,label)=>({path,label});
 const chapterPath=c=>prefix+'/biology/'+c.id.replace('neet-bio-','');
 const conceptPath=(c,k)=>chapterPath(c)+'/concepts/'+k.id.replace(c.id+'-','');
 const solvedPath=q=>prefix+'/solved/'+q.id;
+const excerpt=(s,max=155)=>s.length<=max?s:s.slice(0,max-1).trimEnd()+'…';
 const unitPath=u=>prefix+'/'+u.subject+'/'+u.id.split('-').at(-1);
 const block=(heading,text)=>({heading,text});
 const lessonsFor=c=>biologyDraft.lessons.filter(l=>l.chapter===c.id);
@@ -57,13 +58,13 @@ for(const c of chapters){
 }
 for(const q of questions){
  const c=chapters.find(c=>c.id===q.chapter);
- add(q.id,solvedPath(q),'NEET solved question: '+q.id,'Original draft Biology question on '+c.title+' with worked explanation.',[
+ add(q.id,solvedPath(q),'NEET '+c.title+' solved question '+q.id,excerpt(q.stem),[
  block('Question',q.stem),block('Options',q.choices.map((x,i)=>String.fromCharCode(65+i)+'. '+x).join('\n')),block('Correct answer',q.choices[q.correct]),block('Explanation',q.solution)
  ],[link(chapterPath(c),c.title)]);
 }
 for(const q of depth){
  const c=chapters.find(c=>c.id===q.chapterId);
- add(q.id,solvedPath(q),'NEET solved question: '+q.id,'Supplemental draft Biology question on '+c.title+' with per-option reasoning.',[
+ add(q.id,solvedPath(q),'NEET '+c.title+' solved question '+q.id,excerpt(q.stem),[
  block('Question',q.stem),block('Correct answer',q.choices.find(x=>x.correct).text),...q.choices.map((x,i)=>block(String.fromCharCode(65+i)+'. '+x.text,x.rationale))
  ],[link(chapterPath(c),c.title)]);
 }
