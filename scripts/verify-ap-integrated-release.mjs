@@ -58,7 +58,7 @@ export function verifyIntegrated(base,ap,combined,baseEvidence,baseConfig,expect
  assert.match(read(resolve(combined,'index.html')),/href="\/ap-eapcet\/"/);
  // Hosting config stays identical to the accepted JEE release except the artifact path.
  const hosting={...config.hosting,public:'combined'};
- return {mode:'INTEGRATED_CANDIDATE_NO_DEPLOYMENT',baseSha:expectedBaseSha,apSha,programmes:['jee-main','ap-eapcet'],routes:paths.size,indexable:urls.length,apRoutes:rows.length,apIndexable:indexableAp.size,hosting:{hosting},files:assembled.files,rows,deployAuthorized:false,productionBaselineVerified:false};
+ return {mode:'INTEGRATED_CANDIDATE_NO_DEPLOYMENT',baseSha:expectedBaseSha,apSha,programmes:['jee-main','ap-eapcet'],routes:paths.size,indexable:urls.length,apRoutes:rows.length,apIndexable:indexableAp.size,sitemapUrls:urls,hosting:{hosting},files:assembled.files,rows,deployAuthorized:false,productionBaselineVerified:false};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const [base,ap,combined,evidence,config,baseSha,apSha,out]=process.argv.slice(2);
