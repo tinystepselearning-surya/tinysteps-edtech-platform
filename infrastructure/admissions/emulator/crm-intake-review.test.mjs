@@ -55,6 +55,7 @@ test('P08B channel intake, distinct siblings, explicit matches, retained qualifi
   await assert.rejects(()=>receive(physical,{leadId:p.leadId,expectedRevision:3}),/unavailable/);
   const reopenCmd=reopen(physical,p.leadId,3,'jee','interest-changed'),reopened=await svc.reopenReviewLead(token,reopenCmd);assert.equal(reopened.revision,4);assert.deepEqual(await svc.reopenReviewLead(token,reopenCmd),reopened);
   assert.equal((await profile(physical,p.leadId)).interestTrack,'jee');
+  await assert.rejects(()=>qualify(physical,p.leadId,4),/unavailable/);
   const changed=await receive(physical,{leadId:p.leadId,expectedRevision:4,interestTrack:'jee',source:'digital-marketing',campaignReference:randomUUID()});
   assert.equal(changed.revision,5);assert.equal((await profile(physical,p.leadId)).campaignAttributed,true);
   const readyAgain=await qualify(physical,p.leadId,5);assert.equal(readyAgain.revision,6);
