@@ -160,6 +160,13 @@ try{
    assert.equal((await post('crm-list',{...base,channel:scope.channel==='online'?'physical':'online'},handle)).status,403);
    assert.equal((await post('crm-list',base,handle,'https://example.invalid')).status,403);
   }
+  const intake={organisationId:physical.organisationId,channel:'physical',version:2,requestId:randomUUID(),expectedGrantRevision:1,submissionReference:randomUUID(),source:'website',interestTrack:'mpc',familyReference:randomUUID(),prospectReference:randomUUID(),campusPreference:null,campaignReference:null,consentScenario:'not-captured',leadId:null,expectedRevision:null,separateReason:null};
+  // This is a fictional staff-initiated operation, not a public submission.
+  const receipt=await call('crm-intake',intake);assert.ok(receipt.leadId&&receipt.inquiryId);assert.notEqual(receipt.leadId,receipt.inquiryId);
+  assert.deepEqual(await call('crm-intake',intake),receipt);
+  assert.equal((await post('crm-intake',{...intake,source:'telephone'},handle)).status,403);
+  assert.equal((await post('crm-intake',intake,null)).status,401);
+  assert.equal((await post('crm-profile',{organisationId:online.organisationId,channel:'online',leadId:receipt.leadId},handle)).status,403);
   assert.equal((await raw('/surya/crm.js')).status,200);
   const crmScript=(await raw('/surya/crm.js')).body.toString();assert.doesNotMatch(crmScript,/\btoken\b|Authorization:/);
   assert.match(crmScript,/review-session-logout/);assert.match(crmScript,/retryPending/);
@@ -224,7 +231,7 @@ try{
   const securityEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,publicFilesVerified:manifest.entries.length,probes:securityChecks,scopedRevocationVerified:true,productionAuthorized:false,publicationEnabled:false,limitations:['Local HTTP and synthetic identity only','No independent penetration test','No production role or IAM validation','No live CRM or publisher','No TLS or distributed session verification']};
   writeFileSync(new URL('enterprise-security-acceptance.json',evidence),JSON.stringify(securityEvidence,null,2)+'\n');
   console.log('W07.9C.5 security '+JSON.stringify({publicFilesVerified:securityEvidence.publicFilesVerified,probes:securityChecks.length,scopedRevocationVerified:true,productionAuthorized:false}));
-  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,scopedRevocationVerified:true,routeSecurityProbes:securityChecks.length,configurationConnectivity:true,intakeConnectivity:true,crossChannelDependenciesDenied:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmReviewConnectivity:true,independentCrmGrantsVerified:true,productionSessionAbsent:true,publicCrmIntakeAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
+  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,scopedRevocationVerified:true,routeSecurityProbes:securityChecks.length,configurationConnectivity:true,intakeConnectivity:true,crossChannelDependenciesDenied:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmReviewConnectivity:true,syntheticCrmReplayVerified:true,independentCrmGrantsVerified:true,productionSessionAbsent:true,publicCrmIntakeAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
   writeFileSync(new URL('enterprise-integration.json',evidence),JSON.stringify(result,null,2)+'\n');
   console.log('W07.9C verified '+JSON.stringify(result));
  }
