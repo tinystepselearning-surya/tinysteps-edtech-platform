@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {complexPlane,capacitors,acidBaseTitration,advancedModelsFor} from '../packages/academy/content/advanced-visuals.ts';
+test('Argand modulus, conjugate, quadrants and zero',()=>{const m=complexPlane(3,4);assert.equal(m.modulus,5);assert.deepEqual(m.conjugate,{real:3,imaginary:-4});assert.equal(complexPlane(-1,1).argument,135);assert.equal(complexPlane(0,0).argument,null);});
+test('series and parallel conservation and energy',()=>{const s=capacitors(4,12,20,'series'),p=capacitors(4,12,20,'parallel');assert.equal(s.equivalent,3);assert.equal(s.energy,600);assert.equal(s.q1,s.q2);assert.equal(s.v1+s.v2,20);assert.equal(p.equivalent,16);assert.equal(p.energy,3200);assert.equal(p.v1,p.v2);assert.equal(p.q1+p.q2,p.charge);});
+test('titration equivalence and excess',()=>{assert.equal(acidBaseTitration(.1,25).state,'equivalence');assert.equal(acidBaseTitration(.1,25).equivalenceVolume,25);assert.equal(acidBaseTitration(.1,15).acidExcess,1);assert.equal(acidBaseTitration(.1,35).baseExcess,1);});
+test('models map to chapter and exact lesson',()=>{assert.equal(advancedModelsFor('jm26-physics-11')[0].id,'capacitor-network');assert.equal(advancedModelsFor(undefined,'lesson-complex-plane-polar')[0].id,'argand');assert.equal(advancedModelsFor('jm26-physics-11','unknown').length,0);assert.throws(()=>capacitors(0,1,5,'series'));});

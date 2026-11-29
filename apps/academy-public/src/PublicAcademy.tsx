@@ -4,6 +4,7 @@ import '../../master-data-lab/src/lab.css';
 import '../../master-data-lab/src/institutional.css';
 import './premium.css';
 import './immersive.css';
+import './science-visuals.css';
 import {AcademyHome,SubjectDeck} from './AcademyHome';
 import {SiteLink,KnowledgeLinks} from './PublicLinks';
 import {loadView,type LoadedViews} from './view-modules';
