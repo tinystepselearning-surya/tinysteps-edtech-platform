@@ -44,7 +44,7 @@ test('scoring distinguishes correct, incorrect and unanswered, and retry selects
 });
 test('additional lessons integrate without creating new public routes or abandoning existing mappings',()=>{
  assert.equal(additionalDepthLessons.length,8);assert.equal(additionalDepthLinks.length,8);assert.equal(additionalDepthPrerequisites.length,8);
- assert.equal(lessonsFor(6).length,34);assert.equal(lessonsFor(7).length,38);
+ assert.equal(lessonsFor(6).length,40);assert.equal(lessonsFor(7).length,46);
  for(const l of additionalDepthLessons){assert.ok(lessons.some(x=>x.id===l.id));assert.ok(links.some(x=>x.lessonId===l.id));assert.ok(prerequisites.some(x=>x.lessonId===l.id));}
  assert.equal(isPublicRoute('foundation'),false);
 });
