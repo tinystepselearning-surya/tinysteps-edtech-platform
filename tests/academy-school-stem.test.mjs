@@ -10,10 +10,10 @@ test('all five grades have six isolated proposed pathways',()=>{
  for(const g of grades)assert.deepEqual(pathways.filter(p=>p.grade===g).map(p=>p.subject),[...subjects]);
  for(const p of pathways){assert.ok(curriculumSources.some(s=>s.id===p.sourceId));assert.equal(p.mappingStatus,'proposed');}
 });
-test('seventy-two Grade 6–7 lessons have unique practice identifiers and progressive levels',()=>{
- assert.equal(lessonsFor(6).length,34);assert.equal(lessonsFor(7).length,38);for(const g of [8,9,10])assert.equal(lessonsFor(g).length,0);
- assert.equal(new Set(lessons.map(l=>l.id)).size,72);const questions=lessons.flatMap(l=>l.questions);
- assert.equal(questions.length,216);assert.equal(new Set(questions.map(q=>q.id)).size,216);
+test('eighty-six Grade 6–7 lessons have unique practice identifiers and progressive levels',()=>{
+ assert.equal(lessonsFor(6).length,40);assert.equal(lessonsFor(7).length,46);for(const g of [8,9,10])assert.equal(lessonsFor(g).length,0);
+ assert.equal(new Set(lessons.map(l=>l.id)).size,86);const questions=lessons.flatMap(l=>l.questions);
+ assert.equal(questions.length,258);assert.equal(new Set(questions.map(q=>q.id)).size,258);
  for(const l of lessons){assert.ok(pathways.some(p=>p.id===l.pathwayId));assert.ok(l.explanation&&l.example&&l.investigate&&l.misconception);assert.deepEqual(l.questions.map(q=>q.level),['understand','apply','reason']);}
  for(const q of questions){assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.explanation);}
 });
