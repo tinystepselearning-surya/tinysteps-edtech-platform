@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "exam": "JEE Main",
+  "paper": 1,
+  "cycle": 2027,
+  "sourceEvidence": "jee-main-2027-subtopic-evidence.json",
+  "status": "targeted-assessment-evidence-only",
+  "rows": [
+    {
+      "subtopicId": "math-relation-classification",
+      "questionIds": [
+        "p183-rel-symmetric",
+        "p183-rel-equivalence-count"
+      ]
+    },
+    {
+      "subtopicId": "math-into-functions",
+      "questionIds": [
+        "p183-function-into",
+        "p183-function-injective-count"
+      ]
+    },
+    {
+      "subtopicId": "math-matrix-classification",
+      "questionIds": [
+        "p183-matrix-skew"
+      ]
+    },
+    {
+      "subtopicId": "physics-concurrent-equilibrium",
+      "questionIds": [
+        "p183-equilibrium-components",
+        "p183-equilibrium-tension",
+        "p183-equilibrium-oblique"
+      ]
+    },
+    {
+      "subtopicId": "physics-rolling-friction",
+      "questionIds": [
+        "p183-rolling-model",
+        "p183-rolling-traction"
+      ]
+    },
+    {
+      "subtopicId": "chem-lattice-enthalpy",
+      "questionIds": [
+        "p183-lattice-cycle",
+        "p183-lattice-sign"
+      ]
+    },
+    {
+      "subtopicId": "chem-fajans-rule",
+      "questionIds": [
+        "p183-fajans-anion",
+        "p183-fajans-charge-density"
+      ]
+    },
+    {
+      "subtopicId": "chem-metallic-bonding",
+      "questionIds": [
+        "p183-metal-carriers"
+      ]
+    },
+    {
+      "subtopicId": "chem-homonuclear-mo",
+      "questionIds": [
+        "p183-mo-nitrogen-ion",
+        "p183-mo-oxygen-anion",
+        "p183-mo-boron-magnetism"
+      ]
+    }
+  ],
+  "currentCycleVerified": false,
+  "publicationReady": false
+}
