@@ -6,8 +6,10 @@ import secondCandidates from '../content/ap-eapcet-quality-gap-batch-02.json' wi
 import firstSamples from '../content/ap-eapcet-quality-review-samples.json' with {type:'json'};
 import secondSamples from '../content/ap-eapcet-quality-review-batch-02.json' with {type:'json'};
 import clauseTargets from '../knowledge/ap-eapcet-quality-clause-batch-02.json' with {type:'json'};
-const candidates=[...firstCandidates,...secondCandidates];
-const samples=[...firstSamples,...secondSamples];
+import thirdCandidates from '../content/ap-eapcet-quality-gap-batch-03.json' with {type:'json'};
+import thirdSamples from '../content/ap-eapcet-quality-review-batch-03.json' with {type:'json'};
+const candidates=[...firstCandidates,...secondCandidates,...thirdCandidates];
+const samples=[...firstSamples,...secondSamples,...thirdSamples];
 import {inventory} from '../../../apps/ap-eapcet-review/src/data.mjs';
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const norm=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase();
@@ -23,8 +25,8 @@ const exactAnchors={
  'ap26-bank-phys-003':{clause:'one-dimensional displacement and average velocity',sourcePages:{engineering:[4],'agriculture-pharmacy':[9]}},
  'ap26-revision-q-081':{clause:'number-average polymer molar mass',sourcePages:{engineering:[13],'agriculture-pharmacy':[18]}}
 };
-const revisedIds=['ap26-bank-math-019','ap26-mock-math-014','ap26-bank-bot-021','ap26-revision-q-065','ap26-bank-phys-003'];
-export function questionFingerprint(q){return hash([q.id,q.chapterId,q.conceptId??null,q.subject??null,q.difficulty??null,q.type,q.stem,q.options,q.answer,q.solution,q.distractorRationales??null,q.clause??null,q.sourcePages??null]);}
+const revisedIds=['ap26-bank-math-019','ap26-mock-math-014','ap26-bank-bot-021','ap26-revision-q-065','ap26-bank-phys-003','ap26-bank-zoo-014','ap26-bank-chem-018'];
+export function questionFingerprint(q){return hash([q.id,q.chapterId,q.conceptId??null,q.subject??null,q.difficulty??null,q.type,q.stem,q.options,q.answer,q.solution,q.distractorRationales??null,q.clause??null,q.sourcePages??null,...(q.clauseTargetId?[q.clauseTargetId]:[])]);}
 function checkAnchor(q,a,u){
  need(typeof a.clause==='string'&&a.clause.trim()&&Object.keys(a.sourcePages).sort().join()===Object.keys(u.sourceSections).sort().join(),'Invalid clause anchor '+q.id);
  for(const [stream,pages] of Object.entries(a.sourcePages)){
@@ -34,7 +36,7 @@ function checkAnchor(q,a,u){
 }
 export function buildApQualityRegister({existing=inventory.config.questions,additional=candidates,reviewSamples=samples}={}){
  const units=new Map(cross.units.map(u=>[u.id,u]));
- need(existing.length===495&&additional.length===20,'Unexpected candidate inventory');
+ need(existing.length===495&&additional.length===40,'Unexpected candidate inventory');
  const all=[...existing,...additional];
  need(new Set(all.map(q=>q.id)).size===all.length&&new Set(all.map(q=>norm(q.stem))).size===all.length,'Duplicate question');
  const byId=new Map(all.map(q=>[q.id,q]));
@@ -56,7 +58,7 @@ export function buildApQualityRegister({existing=inventory.config.questions,addi
   return {id:q.id,subject:u.subject,chapterId:q.chapterId,conceptId:q.conceptId??null,proposedConceptId:r?.proposedConceptId??null,fingerprint:questionFingerprint(q),structural:'pass',assistantAnswerCheck:r?'rederived':fresh?'author-checked':'pending',optionRationale:r?.optionRationales??q.distractorRationales??null,answerReason:r?.reason??(fresh?q.solution:null),historicalClause:a,faculty:'pending',semanticReview:'pending',currentCycle:'unverified',eligible:false,revision:revisedIds.includes(q.id)?'remediated-existing':fresh?'new-clause-draft':'unchanged-existing'};
  });
  const byChapter=cross.units.map(u=>({unitId:u.id,subject:u.subject,sourceSections:u.sourceSections,review:'pending',clusters:u.conceptClusters.map(c=>({conceptId:c.id,title:c.title,questionIds:rows.filter(r=>r.conceptId===c.id).map(r=>r.id),exactAnchorQuestionIds:rows.filter(r=>r.conceptId===c.id&&r.historicalClause).map(r=>r.id),exhaustiveClauseReview:false}))}));
- const clauses=structuredClone(clauseTargets);
+ const clauses=structuredClone(clauseTargets),linkedIds=new Set();
  need(new Set(clauses.map(x=>x.id)).size===clauses.length,'Duplicate clause target');
  for(const target of clauses){
   const unit=units.get(target.unitId);
@@ -65,9 +67,12 @@ export function buildApQualityRegister({existing=inventory.config.questions,addi
   need(target.status===(target.questionIds.length?'linked-to-new-draft':'targeted-gap-in-reviewed-unit-inventory'),'Invalid clause target status');
   for(const id of target.questionIds){
    const q=byId.get(id);
-   need(q?.chapterId===unit.id&&q.sourceStatus==='historical-clause-candidate'&&JSON.stringify(q.sourcePages)===JSON.stringify(target.sourcePages),'Invalid linked clause draft');
+   need(q?.chapterId===unit.id&&q.sourceStatus==='historical-clause-candidate'&&JSON.stringify(q.sourcePages)===JSON.stringify(target.sourcePages)&&!linkedIds.has(id),'Invalid or repeated linked clause draft');
+   if(q.clauseTargetId)need(q.clauseTargetId===target.id&&q.clause===target.clause,'Mismatched exact clause target');
+   linkedIds.add(id);
   }
  }
+ for(const q of additional)if(q.clauseTargetId)need(linkedIds.has(q.id),'Unlinked clause-specific question '+q.id);
  return {rows,byChapter,clauses,summary:{baseline:existing.length,newDrafts:additional.length,total:rows.length,structuralPass:rows.length,assistantRederived:rows.filter(r=>r.assistantAnswerCheck==='rederived').length,newAuthorChecked:rows.filter(r=>r.assistantAnswerCheck==='author-checked').length,existingAwaitingAnswerReview:existing.length-reviews.size,withAllOptionRationales:rows.filter(r=>r.optionRationale).length,exactHistoricalAnchors:rows.filter(r=>r.historicalClause).length,remediated:rows.filter(r=>r.revision==='remediated-existing').length,untaggedExisting:existing.filter(q=>!q.conceptId).length,proposedStarterMappings:rows.filter(r=>r.proposedConceptId).length,facultyApproved:0,publicationEligible:0},publicationReady:false};
 }
 // A batch is a review work packet, not a public release. Per-item gate is intentionally
