@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "status": "draft",
+  "publicationReady": false,
+  "lessons": [],
+  "questions": [
+    {
+      "id": "neet-bio-19-3-challenge-01",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-05",
+      "stem": "A pulse-labelled secretory protein has entered the rough ER lumen. Which ordered route best explains its appearance outside the cell?",
+      "choices": [
+        "Golgi → nucleus → lysosome → plasma membrane",
+        "ER → mitochondrion → nucleus → plasma membrane",
+        "ER → peroxisome → centriole → plasma membrane",
+        "ER → Golgi → secretory vesicle → plasma membrane"
+      ],
+      "correct": 3,
+      "solution": "Secretory proteins enter the ER lumen, then are transported to the Golgi for processing and sorting. Secretory vesicles fuse with the plasma membrane to release cargo.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-02",
+      "chapter": "neet-bio-biomolecules",
+      "concept": "neet-bio-biomolecules-05",
+      "stem": "A reversible competitive inhibitor is added to an enzyme reaction. Raising substrate concentration substantially restores the reaction rate. Which interpretation best fits?",
+      "choices": [
+        "Substrate competes with inhibitor for the active site",
+        "The inhibitor permanently destroys the enzyme",
+        "The inhibitor changes the reaction equilibrium",
+        "Substrate converts the inhibitor into a product in every reaction"
+      ],
+      "correct": 0,
+      "solution": "In the simple competitive model, substrate and inhibitor compete for access to the active site. High substrate concentration makes substrate binding more likely; the ideal maximum rate is unchanged.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-03",
+      "chapter": "neet-bio-cell-division",
+      "concept": "neet-bio-cell-division-03",
+      "stem": "A diploid cell with 2n = 12 undergoes normal meiosis. Immediately after meiosis I, what is the chromosome and chromatid count per daughter cell?",
+      "choices": [
+        "12 chromosomes and 12 chromatids",
+        "6 chromosomes and 12 chromatids",
+        "6 chromosomes and 6 chromatids",
+        "12 chromosomes and 24 chromatids"
+      ],
+      "correct": 1,
+      "solution": "Homologous chromosomes separate in meiosis I, halving chromosome number from 12 to 6. Sister chromatids remain joined, so six replicated chromosomes contain twelve chromatids.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-04",
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-06",
+      "stem": "A C4 plant and C3 plant are exposed to hot bright conditions with reduced internal CO2. Which mechanism can give the C4 plant an advantage?",
+      "choices": [
+        "Elimination of the Calvin cycle saves all ATP",
+        "Water oxidation occurs only in C3 plants",
+        "CO2 concentration near Rubisco reduces oxygenation",
+        "C4 leaves use no ATP for carbon fixation"
+      ],
+      "correct": 2,
+      "solution": "C4 plants use an additional carbon-concentrating pathway that raises CO2 near bundle-sheath Rubisco. This suppresses photorespiration, although the pathway consumes extra ATP.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-05",
+      "chapter": "neet-bio-plant-respiration",
+      "concept": "neet-bio-plant-respiration-07",
+      "stem": "During a respiratory measurement, a tissue consumes 24 micromoles of O2 and releases 18 micromoles of CO2. What is its respiratory quotient?",
+      "choices": [
+        "1.33",
+        "0.25",
+        "6",
+        "0.75"
+      ],
+      "correct": 3,
+      "solution": "RQ equals CO2 released divided by O2 consumed. The ratio is 18/24 = 0.75; the common units cancel. This does not by itself identify a unique substrate in mixed metabolism.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-06",
+      "chapter": "neet-bio-plant-development",
+      "concept": "neet-bio-plant-development-05",
+      "stem": "A shoot’s apical bud is removed and lateral buds begin growing more strongly. Which interpretation best explains this observation?",
+      "choices": [
+        "Removal reduces apical dominance, allowing lateral bud growth",
+        "Removal prevents all cytokinin production in roots",
+        "Removal forces every lateral bud into dormancy",
+        "Removal permanently stops all cell division"
+      ],
+      "correct": 0,
+      "solution": "Auxin produced near the shoot apex participates in apical dominance. Removing the apex alters hormonal signalling and may release lateral buds from growth inhibition.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-07",
+      "chapter": "neet-bio-breathing",
+      "concept": "neet-bio-breathing-04",
+      "stem": "A person’s tidal volume is 450 mL, inspiratory reserve 2500 mL, expiratory reserve 1100 mL and residual volume 1200 mL. What is total lung capacity?",
+      "choices": [
+        "4050 mL",
+        "5250 mL",
+        "4800 mL",
+        "3600 mL"
+      ],
+      "correct": 1,
+      "solution": "Vital capacity is 450 + 2500 + 1100 = 4050 mL. Total lung capacity also includes residual volume, giving 4050 + 1200 = 5250 mL.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-08",
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-04",
+      "stem": "Heart rate rises from 70 to 84 beats/min while stroke volume falls from 84 to 70 mL/beat. What happens to calculated cardiac output?",
+      "choices": [
+        "It rises to 7.056 L/min",
+        "It falls to 4.9 L/min",
+        "It remains 5.88 L/min",
+        "It falls to 0.588 L/min"
+      ],
+      "correct": 2,
+      "solution": "Initial output is 70 × 84 = 5880 mL/min. Final output is 84 × 70 = 5880 mL/min. Both are 5.88 L/min; this is an idealised steady-state calculation.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-09",
+      "chapter": "neet-bio-excretion",
+      "concept": "neet-bio-excretion-05",
+      "stem": "A model nephron has an intact medullary osmotic gradient but collecting ducts become less permeable to water. What is the direct consequence, all else equal?",
+      "choices": [
+        "Glomerular filtration necessarily stops",
+        "All plasma proteins enter Bowman’s capsule",
+        "Urea can no longer be filtered",
+        "Less water is reabsorbed from collecting ducts"
+      ],
+      "correct": 3,
+      "solution": "Collecting-duct water reabsorption depends on permeability and the osmotic gradient. Lower permeability reduces water movement into the surrounding interstitium, tending to increase dilute urine output.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-10",
+      "chapter": "neet-bio-movement",
+      "concept": "neet-bio-movement-02",
+      "stem": "A skeletal sarcomere shortens from 2.4 to 2.0 micrometres without changing thick-filament length. Which structural change is expected?",
+      "choices": [
+        "The Z lines approach each other while A-band length remains constant",
+        "The A band shortens by 0.4 micrometres",
+        "The Z lines move farther apart",
+        "All actin filaments become shorter"
+      ],
+      "correct": 0,
+      "solution": "Sliding increases actin-myosin overlap and reduces distance between Z lines. The A band reflects thick filament length and remains essentially unchanged; the I band and H zone narrow.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-11",
+      "chapter": "neet-bio-neural-control",
+      "concept": "neet-bio-neural-control-03",
+      "stem": "An experimental blocker prevents voltage-gated sodium channels from opening in an axon. Which phase is most directly impaired?",
+      "choices": [
+        "Passive resting potassium leak alone",
+        "Rapid depolarisation during the action potential",
+        "Neurotransmitter synthesis in the cell body",
+        "DNA replication in the nucleus"
+      ],
+      "correct": 1,
+      "solution": "Rapid depolarisation depends on inward sodium current through voltage-gated channels. Blocking that current directly impairs the rising phase and may prevent impulse propagation.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-challenge-12",
+      "chapter": "neet-bio-endocrine-control",
+      "concept": "neet-bio-endocrine-control-04",
+      "stem": "A target tissue loses functional receptors for a peptide hormone while the hormone concentration in blood is unchanged. What follows most directly?",
+      "choices": [
+        "Every tissue stops responding to all hormones",
+        "The peptide hormone becomes a steroid",
+        "The tissue’s response to that hormone decreases",
+        "The hormone automatically enters the nucleus"
+      ],
+      "correct": 2,
+      "solution": "Peptide hormones generally act through membrane receptors and intracellular signalling. Loss of suitable receptors reduces the target tissue’s ability to detect the signal even if blood concentration is unchanged.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    }
+  ]
+}

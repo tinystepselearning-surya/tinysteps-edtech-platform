@@ -1,0 +1,2318 @@
+[
+  {
+    "id": "ap26-bank-math-001",
+    "expectedStem": "Find the real domain of f(x)=√(x−2)/(x−5).",
+    "expectedOptions": [
+      "[2,5) ∪ (5,∞)",
+      "(2,∞)",
+      "[2,∞)",
+      "ℝ excluding 5"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The radicand requires x≥2; the denominator additionally excludes x=5.",
+    "expectedChapterId": "ap26-mathematics-functions",
+    "expectedConceptId": "ap26-mathematics-functions-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "x−2 must be nonnegative and x−5 nonzero; both conditions hold exactly on the stated union.",
+    "optionRationales": [
+      "Includes 2 and excludes 5.",
+      "Excludes admissible 2 and includes 5.",
+      "Includes forbidden 5.",
+      "Includes negative radicands below 2."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Domain restrictions for radical and rational expressions",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-002",
+    "expectedStem": "For f(x)=(2x+1)/3, find f⁻¹(5).",
+    "expectedOptions": [
+      "8",
+      "7",
+      "3",
+      "11"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Set (2x+1)/3=5. Then 2x=14, so x=7.",
+    "expectedChapterId": "ap26-mathematics-functions",
+    "expectedConceptId": "ap26-mathematics-functions-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Solve (2x+1)/3=5: 2x=14 so x=7.",
+    "optionRationales": [
+      "At x=8 the output is 17/3.",
+      "At x=7 the output is 5.",
+      "At x=3 the output is 7/3.",
+      "At x=11 the output is 23/3."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Inverse evaluation",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-003",
+    "expectedStem": "When proving P(n) for all integers n≥4 by induction, which base case is needed?",
+    "expectedOptions": [
+      "P(1) only",
+      "P(5) only",
+      "P(4)",
+      "P(0)"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The base must establish the first integer in the claimed range, n=4.",
+    "expectedChapterId": "ap26-mathematics-induction",
+    "expectedConceptId": "ap26-mathematics-induction-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "mathematics",
+    "reason": "The claim starts at 4, so P(4) is the necessary initial assertion.",
+    "optionRationales": [
+      "P(1) alone does not reach 4 without the relevant steps.",
+      "P(5) omits the first required integer.",
+      "P(4) starts the claimed range.",
+      "P(0) is not the required first integer."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Induction starting at a specified integer",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-004",
+    "expectedStem": "To prove 6 divides 7ⁿ−1, write 7ᵏ⁺¹−1 in terms of 7ᵏ−1.",
+    "expectedOptions": [
+      "7(7ᵏ−1)−6",
+      "6(7ᵏ−1)",
+      "7ᵏ−1+6",
+      "7(7ᵏ−1)+6"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Expansion gives 7ᵏ⁺¹−7+6=7ᵏ⁺¹−1; both terms are divisible by 6 under the hypothesis.",
+    "expectedChapterId": "ap26-mathematics-induction",
+    "expectedConceptId": "ap26-mathematics-induction-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "7^(k+1)−1=7(7^k−1)+6, which is divisible by 6 if the hypothesis holds.",
+    "optionRationales": [
+      "Expanding gives 7^(k+1)−13.",
+      "Expanding gives 6×7^k−6.",
+      "This lacks the multiplication by 7.",
+      "Expanding gives exactly 7^(k+1)−1."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Induction for divisibility",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-005",
+    "expectedStem": "For A with rows (1,2),(0,3), what is the (1,2) entry of A²?",
+    "expectedOptions": [
+      "8",
+      "4",
+      "6",
+      "2"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Row one times column two is 1×2+2×3=8.",
+    "expectedChapterId": "ap26-mathematics-matrices",
+    "expectedConceptId": "ap26-mathematics-matrices-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Row one dot column two gives 1×2+2×3=8.",
+    "optionRationales": [
+      "Correct row-column product.",
+      "Does not include both products correctly.",
+      "Only the second product.",
+      "Only the first product."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Product of square matrices",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-006",
+    "expectedStem": "Solve x+y=5 and 2x−y=4 for x.",
+    "expectedOptions": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Adding equations gives 3x=9, so x=3 and y=2.",
+    "expectedChapterId": "ap26-mathematics-matrices",
+    "expectedConceptId": "ap26-mathematics-matrices-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Adding equations gives 3x=9, hence x=3 and y=2.",
+    "optionRationales": [
+      "With y=4 the second equation gives −2.",
+      "With y=2 both equations hold.",
+      "With y=3 the second equation gives 1.",
+      "With y=1 the second equation gives 7."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Solving simultaneous linear equations",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-007",
+    "expectedStem": "Evaluate (3+4i)(2−i).",
+    "expectedOptions": [
+      "10−5i",
+      "6+8i",
+      "10+5i",
+      "2+5i"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Expand to 6−3i+8i−4i²=10+5i.",
+    "expectedChapterId": "ap26-mathematics-complex",
+    "expectedConceptId": "ap26-mathematics-complex-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Expand 6−3i+8i−4i²=10+5i.",
+    "optionRationales": [
+      "Imaginary part has wrong sign.",
+      "Omits cross terms and i² contribution.",
+      "Correct real and imaginary parts.",
+      "Wrong real part from the i² term."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Multiplication of complex numbers",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-008",
+    "expectedStem": "What is the principal argument of −1+i?",
+    "expectedOptions": [
+      "π/4",
+      "−π/4",
+      "−3π/4",
+      "3π/4"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The point lies in quadrant II, at an angle π−π/4=3π/4.",
+    "expectedChapterId": "ap26-mathematics-complex",
+    "expectedConceptId": "ap26-mathematics-complex-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "mathematics",
+    "reason": "The point (−1,1) is in quadrant II with reference angle π/4, so Arg=3π/4.",
+    "optionRationales": [
+      "Quadrant I.",
+      "Quadrant IV.",
+      "Quadrant III.",
+      "Quadrant II, within principal range."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Principal complex argument",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-009",
+    "expectedStem": "Evaluate (cos(π/6)+i sin(π/6))⁶.",
+    "expectedOptions": [
+      "−1",
+      "1",
+      "i",
+      "−i"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "De Moivre multiplies the argument by 6, giving cos π+i sin π=−1.",
+    "expectedChapterId": "ap26-mathematics-demoivre",
+    "expectedConceptId": "ap26-mathematics-demoivre-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "De Moivre gives cos π+i sin π=−1.",
+    "optionRationales": [
+      "Correct point on negative real axis.",
+      "Angle would be 0 modulo 2π.",
+      "Angle would be π/2.",
+      "Angle would be −π/2."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Integral power of a complex number",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-010",
+    "expectedStem": "What is the product of the three cube roots of unity?",
+    "expectedOptions": [
+      "3",
+      "1",
+      "−1",
+      "0"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The roots are 1, ω, ω²; their product is ω³=1.",
+    "expectedChapterId": "ap26-mathematics-demoivre",
+    "expectedConceptId": "ap26-mathematics-demoivre-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "For z³−1=0, product of roots is −(−1)=1.",
+    "optionRationales": [
+      "The number of roots, not product.",
+      "Correct product by Vieta.",
+      "Incorrect sign of cubic constant.",
+      "None of these roots is zero."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Product of roots of unity",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-011",
+    "expectedStem": "For x²−5x+6=0, what is the sum of reciprocals of the roots?",
+    "expectedOptions": [
+      "1/6",
+      "5",
+      "5/6",
+      "6/5"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The sum is (α+β)/(αβ)=5/6.",
+    "expectedChapterId": "ap26-mathematics-quadratic",
+    "expectedConceptId": "ap26-mathematics-quadratic-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Vieta gives sum 5 and product 6; reciprocal sum is 5/6.",
+    "optionRationales": [
+      "Reciprocal of product alone.",
+      "Sum of original roots.",
+      "Correct sum divided by product.",
+      "Inverts the required ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Reciprocal roots of a quadratic",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-012",
+    "expectedStem": "Find the minimum value of 2x²−8x+11 over real x.",
+    "expectedOptions": [
+      "−3",
+      "11",
+      "4",
+      "3"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Complete the square: 2(x−2)²+3, minimum 3.",
+    "expectedChapterId": "ap26-mathematics-quadratic",
+    "expectedConceptId": "ap26-mathematics-quadratic-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Complete the square: 2(x−2)²+3 has minimum 3 at x=2.",
+    "optionRationales": [
+      "Below the lower bound.",
+      "Value at x=0, not minimum.",
+      "Not attained at vertex.",
+      "Correct vertex value."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Minimum of a quadratic expression",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-013",
+    "expectedStem": "For x³−4x²+x+6=0, what is the product of its three roots?",
+    "expectedOptions": [
+      "−6",
+      "6",
+      "4",
+      "−4"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "For a monic cubic, the product equals the negative of the constant term.",
+    "expectedChapterId": "ap26-mathematics-equations",
+    "expectedConceptId": "ap26-mathematics-equations-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "For monic cubic constant 6, Vieta gives product −6.",
+    "optionRationales": [
+      "Correct negative constant.",
+      "Wrong sign.",
+      "Sum of roots.",
+      "Negative of root sum."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Product of cubic roots",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-014",
+    "expectedStem": "If α and β solve x²−3x+2=0, which equation has roots α+1 and β+1?",
+    "expectedOptions": [
+      "x²−5x+2=0",
+      "x²−5x+6=0",
+      "x²−3x+2=0",
+      "x²−4x+4=0"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The original roots are 1 and 2; shifted roots 2 and 3 give (x−2)(x−3).",
+    "expectedChapterId": "ap26-mathematics-equations",
+    "expectedConceptId": "ap26-mathematics-equations-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Original roots are 1 and 2; translated roots 2 and 3 give (x−2)(x−3).",
+    "optionRationales": [
+      "Product should be 6.",
+      "Correct sum 5 and product 6.",
+      "Original equation before translation.",
+      "Double root 2, misses 3."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Translation of polynomial roots",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-015",
+    "expectedStem": "How many distinct arrangements of the letters in LEVEL exist?",
+    "expectedOptions": [
+      "60",
+      "20",
+      "30",
+      "120"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Five letters contain two Ls and two Es, giving 5!/(2!2!)=30.",
+    "expectedChapterId": "ap26-mathematics-counting",
+    "expectedConceptId": "ap26-mathematics-counting-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "LEVEL has two L and two E among five letters: 5!/(2!2!)=30.",
+    "optionRationales": [
+      "Accounts for only one repeated pair.",
+      "Not the quotient of 120 by 4.",
+      "Correct repeated-letter correction.",
+      "Treats all letters as distinct."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Permutations of repeated letters",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-016",
+    "expectedStem": "A team of 3 is selected from 5 girls and 4 boys. How many teams contain exactly 2 girls?",
+    "expectedOptions": [
+      "20",
+      "30",
+      "60",
+      "40"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Choose two girls in 10 ways and one boy in 4 ways: 10×4=40.",
+    "expectedChapterId": "ap26-mathematics-counting",
+    "expectedConceptId": "ap26-mathematics-counting-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Choose two of five girls and one of four boys: C(5,2)×4=40.",
+    "optionRationales": [
+      "Undercounts the ten girl pairs or four boy choices.",
+      "Not the product 10×4.",
+      "Overcounts the unordered choices.",
+      "Correct restricted selection."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Restricted combinations",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-017",
+    "expectedStem": "Find the coefficient of x³ in (1+2x)⁵.",
+    "expectedOptions": [
+      "80",
+      "40",
+      "20",
+      "160"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The coefficient is C(5,3)×2³=10×8=80.",
+    "expectedChapterId": "ap26-mathematics-binomial",
+    "expectedConceptId": "ap26-mathematics-binomial-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "The x³ term is C(5,3)(2x)³=10×8x³.",
+    "optionRationales": [
+      "Correct coefficient.",
+      "Uses factor 4 rather than 8.",
+      "Uses factor 2 rather than 8.",
+      "Doubles the correct coefficient."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Integral binomial coefficient",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-018",
+    "expectedStem": "Using only the linear term of the binomial expansion, approximate √1.04.",
+    "expectedOptions": [
+      "1.01",
+      "1.02",
+      "1.04",
+      "1.08"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "For small u, (1+u)^(1/2)≈1+u/2; u=.04 gives 1.02.",
+    "expectedChapterId": "ap26-mathematics-binomial",
+    "expectedConceptId": "ap26-mathematics-binomial-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "For small u, (1+u)^(1/2)≈1+u/2; u=.04 gives 1.02.",
+    "optionRationales": [
+      "Uses one quarter of .04.",
+      "Correct first-order approximation.",
+      "Uses full .04 without factor 1/2.",
+      "Uses twice .04."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "First-order binomial approximation",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-001",
+    "expectedStem": "Which fundamental interaction binds protons and neutrons inside nuclei?",
+    "expectedOptions": [
+      "Strong nuclear",
+      "Gravitational",
+      "Electromagnetic",
+      "Weak nuclear"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The residual strong interaction binds nucleons at nuclear distances.",
+    "expectedChapterId": "ap26-physics-physical-world",
+    "expectedConceptId": "ap26-physics-physical-world-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "Residual strong interaction binds nucleons at nuclear distances.",
+    "optionRationales": [
+      "Correct nuclear binding interaction.",
+      "Gravity between nucleons is negligible.",
+      "Electromagnetic repulsion acts between protons.",
+      "Weak interaction is involved in decay, not ordinary nuclear binding."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Fundamental nuclear interactions",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-002",
+    "expectedStem": "What is the dimensional formula of pressure?",
+    "expectedOptions": [
+      "M⁻¹LT⁻²",
+      "ML⁻¹T⁻²",
+      "MLT⁻²",
+      "ML²T⁻²"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Pressure is force divided by area, giving MLT⁻²/L².",
+    "expectedChapterId": "ap26-physics-measurements",
+    "expectedConceptId": "ap26-physics-measurements-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Pressure=force/area: MLT⁻²/L²=ML⁻¹T⁻².",
+    "optionRationales": [
+      "Mass exponent and length exponent wrong.",
+      "Correct dimensions.",
+      "Dimensions of force, not pressure.",
+      "Dimensions of energy."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Dimensions of pressure",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-004",
+    "expectedStem": "A projectile is launched at 20 m/s at 30° to horizontal. With g=10 m/s², find time of flight back to launch height.",
+    "expectedOptions": [
+      "1 s",
+      "4 s",
+      "√3 s",
+      "2 s"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Vertical component is 10 m/s. Time of flight is 2uy/g=2 s.",
+    "expectedChapterId": "ap26-physics-plane-motion",
+    "expectedConceptId": "ap26-physics-plane-motion-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Vertical initial velocity=20 sin30°=10 m/s; neglecting drag, return time=2×10/10=2 s.",
+    "optionRationales": [
+      "Time to maximum height only.",
+      "Twice the return time.",
+      "Not obtained from vertical component.",
+      "Correct symmetric flight duration."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Projectile return time",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-005",
+    "expectedStem": "A 5 kg block slides on a horizontal surface with kinetic friction coefficient 0.2. Take g=10 m/s². Find friction magnitude.",
+    "expectedOptions": [
+      "10 N",
+      "5 N",
+      "25 N",
+      "50 N"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Normal force is 50 N; kinetic friction is .2×50=10 N.",
+    "expectedChapterId": "ap26-physics-laws-motion",
+    "expectedConceptId": "ap26-physics-laws-motion-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Normal reaction=5×10=50 N and kinetic friction=.2×50=10 N.",
+    "optionRationales": [
+      "Correct friction magnitude.",
+      "Uses an incorrect coefficient or normal reaction.",
+      "Would require coefficient .5.",
+      "Normal force, not friction."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Kinetic friction on level surface",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-006",
+    "expectedStem": "A 2 kg body moving at 3 m/s stops after compressing an ideal spring of stiffness 200 N/m on a frictionless surface. Find compression.",
+    "expectedOptions": [
+      "0.15 m",
+      "0.3 m",
+      "0.03 m",
+      "0.9 m"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Equate initial kinetic energy 9 J to spring energy 100x²; x=.3 m.",
+    "expectedChapterId": "ap26-physics-work-energy",
+    "expectedConceptId": "ap26-physics-work-energy-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Equate kinetic energy 9 J to 100x²; x²=.09 so x=.3 m.",
+    "optionRationales": [
+      "At .15 m spring stores 2.25 J.",
+      "At .3 m spring stores 9 J.",
+      "At .03 m stores .09 J.",
+      "At .9 m stores 81 J."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Energy stored in an ideal spring",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-007",
+    "expectedStem": "A net torque of 6 N m acts on a body of moment of inertia 2 kg m². Find angular acceleration.",
+    "expectedOptions": [
+      "4 rad/s²",
+      "8 rad/s²",
+      "3 rad/s²",
+      "12 rad/s²"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Use τ=Iα; α=6/2=3.",
+    "expectedChapterId": "ap26-physics-rotation",
+    "expectedConceptId": "ap26-physics-rotation-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "For a fixed rotation axis, α=τ/I=6/2=3 rad/s².",
+    "optionRationales": [
+      "Would require torque 8.",
+      "Would require torque 16.",
+      "Correct ratio.",
+      "Multiplies torque by inertia."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Angular acceleration at constant inertia",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-008",
+    "expectedStem": "An ideal mass-spring oscillator has mass 1 kg and spring constant 100 N/m. Find its period.",
+    "expectedOptions": [
+      "π/10 s",
+      "10π s",
+      "2π s",
+      "π/5 s"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "T=2π√(m/k)=2π/10=π/5 s.",
+    "expectedChapterId": "ap26-physics-oscillations",
+    "expectedConceptId": "ap26-physics-oscillations-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "T=2π√(1/100)=π/5 seconds.",
+    "optionRationales": [
+      "Half the period.",
+      "Incorrect inverse of √(k/m).",
+      "Omits the spring stiffness.",
+      "Correct period."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Period of mass-spring oscillation",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-009",
+    "expectedStem": "At a planet's surface, circular orbital speed is v. Ignoring atmosphere, what is escape speed there?",
+    "expectedOptions": [
+      "√2 v",
+      "2v",
+      "v/√2",
+      "v"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Equate kinetic energy with GMm/R; escape speed is √(2GM/R) versus orbital √(GM/R).",
+    "expectedChapterId": "ap26-physics-gravitation",
+    "expectedConceptId": "ap26-physics-gravitation-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "At the same radius, v_c²=GM/r and v_e²=2GM/r, giving √2v.",
+    "optionRationales": [
+      "Correct ratio of speeds.",
+      "Confuses squared-speed ratio with speed ratio.",
+      "Inverts the ratio.",
+      "Circular speed is below escape speed."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Escape and circular orbital speeds",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-010",
+    "expectedStem": "A wire experiences tensile stress 2×10⁸ Pa and strain .001. Find Young's modulus.",
+    "expectedOptions": [
+      "5×10⁻¹² Pa",
+      "2×10¹¹ Pa",
+      "2×10⁵ Pa",
+      "2×10⁸ Pa"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Y=stress/strain=2×10⁸/10⁻³.",
+    "expectedChapterId": "ap26-physics-solids",
+    "expectedConceptId": "ap26-physics-solids-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Y=stress/strain=2×10⁸/10⁻³=2×10¹¹ Pa.",
+    "optionRationales": [
+      "Not stress divided by strain.",
+      "Correct modulus.",
+      "Multiplies stress by strain.",
+      "Omits division by strain."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Young modulus",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-011",
+    "expectedStem": "Find gauge pressure 3 m below water surface with density 1000 kg/m³ and g=10 m/s².",
+    "expectedOptions": [
+      "300 Pa",
+      "10000 Pa",
+      "30000 Pa",
+      "3000 Pa"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Hydrostatic gauge pressure equals ρgh=1000×10×3.",
+    "expectedChapterId": "ap26-physics-fluids",
+    "expectedConceptId": "ap26-physics-fluids-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "p=ρgh=1000×10×3=30000 Pa.",
+    "optionRationales": [
+      "Omits factor 100.",
+      "Uses 1 m depth instead of 3.",
+      "Correct gauge pressure.",
+      "Omits g."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hydrostatic gauge pressure",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-012",
+    "expectedStem": "A 0.5 kg object of specific heat 400 J/(kg K) warms by 20 K. Find absorbed heat.",
+    "expectedOptions": [
+      "400 J",
+      "10000 J",
+      "8000 J",
+      "4000 J"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Q=mcΔT=.5×400×20=4000 J.",
+    "expectedChapterId": "ap26-physics-thermal",
+    "expectedConceptId": "ap26-physics-thermal-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Q=mcΔT=.5×400×20=4000 J, assuming no phase change.",
+    "optionRationales": [
+      "Tenfold too small.",
+      "Not the product of given values.",
+      "Omits the .5 kg factor.",
+      "Correct energy."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Sensible heat and specific heat",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-013",
+    "expectedStem": "A gas absorbs 500 J of heat and does 200 J of work. Find its internal energy change.",
+    "expectedOptions": [
+      "+300 J",
+      "+700 J",
+      "−300 J",
+      "−700 J"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Using ΔU=Q−W, with work done by gas positive, ΔU=300 J.",
+    "expectedChapterId": "ap26-physics-thermodynamics",
+    "expectedConceptId": "ap26-physics-thermodynamics-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Heat entering is +500 J and work by the gas +200 J; ΔU=Q−W=+300 J.",
+    "optionRationales": [
+      "Correct change.",
+      "Adds work done by gas instead of subtracting.",
+      "Reverses net energy change.",
+      "Reverses signs and adds magnitudes."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "First law and sign convention",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-001",
+    "expectedStem": "How many possible magnetic quantum numbers exist for an orbital subshell with l=3?",
+    "expectedOptions": [
+      "7",
+      "5",
+      "3",
+      "14"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The allowed values are −3, −2, −1, 0, +1, +2 and +3, seven in all.",
+    "expectedChapterId": "ap26-chemistry-atomic",
+    "expectedConceptId": "ap26-chemistry-atomic-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "m_l runs from −l to +l in integer steps; −3 through +3 gives seven values.",
+    "optionRationales": [
+      "Correct count.",
+      "Count for l=2.",
+      "Count for l=1.",
+      "Maximum electron occupancy of f subshell, not m_l count."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Allowed magnetic quantum numbers",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-002",
+    "expectedStem": "Among Na, Mg, Al and Si, which has the largest atomic radius under the usual period trend?",
+    "expectedOptions": [
+      "Si",
+      "Na",
+      "Mg",
+      "Al"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Across period 3, effective nuclear charge increases and radius generally decreases.",
+    "expectedChapterId": "ap26-chemistry-periodic",
+    "expectedConceptId": "ap26-chemistry-periodic-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "With added protons and broadly similar shell shielding, atomic radius generally decreases Na to Si.",
+    "optionRationales": [
+      "Further right in period three.",
+      "Leftmost of these elements, largest usual radius.",
+      "Further right than Na.",
+      "Further right than Na and Mg."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Atomic radius across period three",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-003",
+    "expectedStem": "What is the molecular geometry of BF₃ in the isolated molecule?",
+    "expectedOptions": [
+      "Tetrahedral",
+      "Bent",
+      "Trigonal planar",
+      "Trigonal pyramidal"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Boron has three bonding domains and no lone pair; the ideal arrangement is planar at 120°.",
+    "expectedChapterId": "ap26-chemistry-bonding",
+    "expectedConceptId": "ap26-chemistry-bonding-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Three bonding domains and no lone pair on central B give trigonal planar molecular geometry.",
+    "optionRationales": [
+      "Requires four domains for tetrahedral geometry.",
+      "Not the geometry of three equivalent B−F bonds.",
+      "Correct geometry.",
+      "Would require a lone pair on central B."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Electron-pair geometry of isolated BF3",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-004",
+    "expectedStem": "An ideal gas occupies 2 L at 300 K. At constant pressure, what volume does it occupy at 450 K?",
+    "expectedOptions": [
+      "1.33 L",
+      "4 L",
+      "2 L",
+      "3 L"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Charles' law gives V₂=V₁T₂/T₁=2×450/300=3 L.",
+    "expectedChapterId": "ap26-chemistry-gases-liquids",
+    "expectedConceptId": "ap26-chemistry-gases-liquids-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "V₂=2×450/300=3 L for unchanged amount of gas.",
+    "optionRationales": [
+      "Inverts temperature ratio.",
+      "Would correspond to 600 K.",
+      "Ignores temperature change.",
+      "Correct direct proportionality in kelvin."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ideal gas volume at constant pressure",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-005",
+    "expectedStem": "How many moles of CO₂ are present in 22 g? Use molar mass 44 g/mol.",
+    "expectedOptions": [
+      "0.5 mol",
+      "2 mol",
+      "1 mol",
+      "0.25 mol"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Amount equals mass divided by molar mass: 22/44=0.5 mol.",
+    "expectedChapterId": "ap26-chemistry-stoichiometry",
+    "expectedConceptId": "ap26-chemistry-stoichiometry-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "n=m/M=22/44=.5 mol.",
+    "optionRationales": [
+      "Correct amount.",
+      "Inverts mass-to-molar-mass ratio.",
+      "Would require 44 g.",
+      "Would require 11 g."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Amount of substance from mass",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-006",
+    "expectedStem": "At 300 K, ΔH=−20 kJ/mol and ΔS=−50 J/(mol K). Find ΔG.",
+    "expectedOptions": [
+      "−20 kJ/mol",
+      "−5 kJ/mol",
+      "−35 kJ/mol",
+      "+5 kJ/mol"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Convert ΔS to −0.05 kJ/(mol K); ΔG=−20−300(−.05)=−5 kJ/mol.",
+    "expectedChapterId": "ap26-chemistry-thermodynamics",
+    "expectedConceptId": "ap26-chemistry-thermodynamics-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "ΔS=−.050 kJ/(mol K), TΔS=−15 kJ/mol; ΔG=−20−(−15)=−5.",
+    "optionRationales": [
+      "Ignores entropy term.",
+      "Correct unit conversion and sign.",
+      "Adds −15 instead of subtracting it.",
+      "Reverses final sign."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Gibbs energy from enthalpy and entropy",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-007",
+    "expectedStem": "Find the pH of a fully dissociated 10⁻³ M HCl solution at 25°C, neglecting water autoionization.",
+    "expectedOptions": [
+      "7",
+      "1",
+      "3",
+      "11"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "[H⁺]=10⁻³ M; pH=−log₁₀[H⁺]=3.",
+    "expectedChapterId": "ap26-chemistry-equilibrium",
+    "expectedConceptId": "ap26-chemistry-equilibrium-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "With complete dissociation and stated approximation, [H⁺]=10⁻³ M and pH=3.",
+    "optionRationales": [
+      "Neutral water pH, not this acid.",
+      "Corresponds to .1 M H⁺.",
+      "Correct negative base-ten logarithm.",
+      "Corresponds to 10⁻¹¹ M H⁺."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Strong acid pH",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-008",
+    "expectedStem": "Temporary hardness of water is mainly caused by dissolved salts of which type?",
+    "expectedOptions": [
+      "Sodium chlorides",
+      "Potassium nitrates",
+      "Calcium sulfates only",
+      "Calcium and magnesium bicarbonates"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Heating decomposes bicarbonates, allowing precipitates to form and removing temporary hardness.",
+    "expectedChapterId": "ap26-chemistry-hydrogen",
+    "expectedConceptId": "ap26-chemistry-hydrogen-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Dissolved Ca and Mg bicarbonates produce temporary hardness, which can be reduced by boiling.",
+    "optionRationales": [
+      "Sodium does not cause conventional hardness.",
+      "Potassium does not cause conventional hardness.",
+      "Sulfates cause permanent hardness.",
+      "Correct salts."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Temporary water hardness",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-009",
+    "expectedStem": "What is the chemical formula of washing soda crystals?",
+    "expectedOptions": [
+      "Na₂CO₃·10H₂O",
+      "NaHCO₃",
+      "Na₂SO₄·10H₂O",
+      "CaCO₃"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Washing soda is sodium carbonate decahydrate.",
+    "expectedChapterId": "ap26-chemistry-s-block",
+    "expectedConceptId": "ap26-chemistry-s-block-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Washing soda crystals are the decahydrate of Na₂CO₃.",
+    "optionRationales": [
+      "Correct hydrate.",
+      "Sodium hydrogen carbonate.",
+      "Sodium sulfate decahydrate, a different salt.",
+      "Calcium carbonate."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hydrated sodium carbonate",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-010",
+    "expectedStem": "What kind of bonds occur in the two B–H–B bridges of diborane?",
+    "expectedOptions": [
+      "Hydrogen bonds between molecules",
+      "Three-centre two-electron bonds",
+      "Two-centre four-electron bonds",
+      "Ionic bonds"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Each bridging hydrogen shares one electron pair with two boron atoms in a three-centre bond.",
+    "expectedChapterId": "ap26-chemistry-boron",
+    "expectedConceptId": "ap26-chemistry-boron-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Each bridging H shares a two-electron bond with two B atoms.",
+    "optionRationales": [
+      "Not intermolecular hydrogen bonding.",
+      "Correct B−H−B three-centre bond.",
+      "Wrong electron count and centres.",
+      "Not a simple ionic interaction."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Electron-deficient bridging in diborane",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-011",
+    "expectedStem": "Which carbon allotrope conducts electricity readily along its layers?",
+    "expectedOptions": [
+      "Fullerene isolated neutral molecules",
+      "Amorphous carbon always equally in all directions",
+      "Graphite",
+      "Diamond"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Graphite has delocalised π electrons that move along its sp² carbon layers.",
+    "expectedChapterId": "ap26-chemistry-carbon",
+    "expectedConceptId": "ap26-chemistry-carbon-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Graphite has delocalized π electrons within sp²-bonded sheets.",
+    "optionRationales": [
+      "Isolated fullerene molecules do not form graphite-like conducting sheets.",
+      "Amorphous carbon conductivity is not universally isotropic.",
+      "Correct layered allotrope.",
+      "Diamond has localized sp³ bonds and is ordinarily insulating."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Graphite structure and conductivity",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-012",
+    "expectedStem": "Which pair of gases principally forms strong acids associated with acid rain?",
+    "expectedOptions": [
+      "O₂ and N₂",
+      "He and Ne",
+      "H₂ and CH₄",
+      "SO₂ and nitrogen oxides"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Oxidation and atmospheric reactions of sulfur dioxide and nitrogen oxides yield sulfuric and nitric acids.",
+    "expectedChapterId": "ap26-chemistry-environment",
+    "expectedConceptId": "ap26-chemistry-environment-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Sulfur dioxide and nitrogen oxides are oxidized in the atmosphere to sulfuric and nitric acids.",
+    "optionRationales": [
+      "Oxygen and nitrogen alone are not the usual direct acid rain precursor pair.",
+      "Noble gases do not form these acids.",
+      "Hydrogen and methane do not provide sulfur or nitrogen.",
+      "Correct major precursor pair."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Acid deposition precursors",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-001",
+    "expectedStem": "In binomial nomenclature, which part of Mangifera indica denotes the genus?",
+    "expectedOptions": [
+      "Mangifera",
+      "indica",
+      "Both words independently",
+      "Neither word"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The first word is the genus, capitalized; the second is the specific epithet.",
+    "expectedChapterId": "ap26-botany-diversity",
+    "expectedConceptId": "ap26-botany-diversity-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "A species binomial starts with the genus name and is followed by a specific epithet.",
+    "optionRationales": [
+      "Correct genus name.",
+      "Specific epithet.",
+      "Each word does not independently name genus.",
+      "The first word does name genus."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Binomial naming",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-002",
+    "expectedStem": "Which organism lacks a membrane-bound nucleus?",
+    "expectedOptions": [
+      "Fern",
+      "Cyanobacterium",
+      "Amoeba",
+      "Yeast"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Cyanobacteria are prokaryotes; their genetic material is not enclosed in a nuclear membrane.",
+    "expectedChapterId": "ap26-botany-diversity",
+    "expectedConceptId": "ap26-botany-diversity-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Cyanobacteria are bacteria, lacking a membrane-bound nucleus.",
+    "optionRationales": [
+      "Fern cells are eukaryotic.",
+      "Correct prokaryote.",
+      "Amoeba is a eukaryotic protist.",
+      "Yeast is a eukaryotic fungus."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Prokaryotic classification",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-003",
+    "expectedStem": "Which generation is the dominant, independent plant body in a typical fern?",
+    "expectedOptions": [
+      "Endosperm",
+      "Zygote only",
+      "Sporophyte",
+      "Gametophyte"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Ferns have a prominent diploid sporophyte; their haploid gametophyte is smaller.",
+    "expectedChapterId": "ap26-botany-diversity",
+    "expectedConceptId": "ap26-botany-diversity-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "The conspicuous diploid fern plant is a sporophyte; the gametophyte is a smaller prothallus.",
+    "optionRationales": [
+      "Endosperm is not the fern plant generation.",
+      "Zygote develops into sporophyte.",
+      "Correct dominant generation.",
+      "Gametophyte is independent but smaller and not dominant."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Alternation of generations in ferns",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-004",
+    "expectedStem": "A potato tuber has eyes that can develop shoots. What does this indicate?",
+    "expectedOptions": [
+      "It is a modified taproot",
+      "It is a seed",
+      "It is a modified leaf",
+      "It is a modified stem"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Eyes are buds at nodes, a defining stem characteristic.",
+    "expectedChapterId": "ap26-botany-morphology",
+    "expectedConceptId": "ap26-botany-morphology-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Potato eyes are buds at nodes of an underground stem tuber.",
+    "optionRationales": [
+      "Taproots lack stem nodes and buds of this kind.",
+      "A tuber is a vegetative organ, not seed.",
+      "Leaves lack the tuber's stem nodes.",
+      "Correct modified stem."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Vegetative stem modification",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-005",
+    "expectedStem": "In a racemose inflorescence, how are younger flowers generally positioned on the main axis?",
+    "expectedOptions": [
+      "Toward the apex",
+      "Toward the base",
+      "Randomly only",
+      "At the base and apex equally"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The main axis keeps growing, forming older flowers below younger ones.",
+    "expectedChapterId": "ap26-botany-morphology",
+    "expectedConceptId": "ap26-botany-morphology-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "In a typical indeterminate raceme, older flowers occur basally and younger ones toward apex.",
+    "optionRationales": [
+      "Correct acropetal sequence.",
+      "Basal flowers are older.",
+      "Arrangement follows developmental order.",
+      "Not equal age distribution."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Racemose flower sequence",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-006",
+    "expectedStem": "Which fruit develops from a single ovary with a fleshy pericarp and stony endocarp, as in mango?",
+    "expectedOptions": [
+      "Caryopsis",
+      "Drupe",
+      "Legume",
+      "Capsule"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "A drupe has a fleshy outer region and a hard inner endocarp enclosing the seed.",
+    "expectedChapterId": "ap26-botany-morphology",
+    "expectedConceptId": "ap26-botany-morphology-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "A drupe has a fleshy outer pericarp and hardened endocarp enclosing the seed.",
+    "optionRationales": [
+      "Dry fruit with fused seed coat and pericarp.",
+      "Correct fruit type.",
+      "Usually dry dehiscent pod.",
+      "Usually dry dehiscent fruit."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Fleshy fruit classification",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-007",
+    "expectedStem": "Which structure of Bryophyllum commonly produces vegetative plantlets?",
+    "expectedOptions": [
+      "Pollen grains",
+      "Anther wall",
+      "Leaf margins",
+      "Root cap"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Adventitious buds along the leaf margin can develop into new plants.",
+    "expectedChapterId": "ap26-botany-plant-reproduction",
+    "expectedConceptId": "ap26-botany-plant-reproduction-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Adventitious buds on Bryophyllum leaf margins can form plantlets.",
+    "optionRationales": [
+      "Pollen participates in sexual reproduction.",
+      "Anther wall is not the usual propagule.",
+      "Correct location of buds.",
+      "Root cap protects root tip."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Vegetative propagation by leaf",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-008",
+    "expectedStem": "Pollen from one flower reaches the stigma of another flower on the same plant. What is this called?",
+    "expectedOptions": [
+      "Autogamy",
+      "Xenogamy",
+      "Apomixis",
+      "Geitonogamy"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Geitonogamy transfers pollen between flowers of one genetic individual.",
+    "expectedChapterId": "ap26-botany-plant-reproduction",
+    "expectedConceptId": "ap26-botany-plant-reproduction-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "Geitonogamy transfers pollen between different flowers of the same individual.",
+    "optionRationales": [
+      "Same flower pollination.",
+      "Different individuals of same species.",
+      "Seed formation without normal fertilisation, not pollination.",
+      "Correct same-plant different-flower transfer."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Pollination between flowers on one plant",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-009",
+    "expectedStem": "What does the zygote normally develop into in a flowering plant seed?",
+    "expectedOptions": [
+      "Embryo",
+      "Seed coat",
+      "Endosperm only",
+      "Pericarp"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The fertilised egg forms the zygote, which develops into the embryo.",
+    "expectedChapterId": "ap26-botany-plant-reproduction",
+    "expectedConceptId": "ap26-botany-plant-reproduction-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "The diploid zygote divides and differentiates into the embryo.",
+    "optionRationales": [
+      "Correct zygote fate.",
+      "Develops primarily from ovule integuments.",
+      "Usually arises from triple fusion.",
+      "Develops mainly from ovary wall."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Post-fertilisation embryo development",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-010",
+    "expectedStem": "A classification based primarily on evolutionary relationships is termed what?",
+    "expectedOptions": [
+      "Geographical",
+      "Phylogenetic",
+      "Artificial",
+      "Alphabetical"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Phylogenetic systems aim to represent common ancestry and evolutionary relationships.",
+    "expectedChapterId": "ap26-botany-systematics",
+    "expectedConceptId": "ap26-botany-systematics-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Phylogenetic classification seeks to reflect descent and evolutionary relatedness.",
+    "optionRationales": [
+      "Organises by geography, not necessarily descent.",
+      "Correct evolutionary classification.",
+      "Artificial systems use selected convenient traits.",
+      "Alphabetical order is not evolutionary."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Evolution-based classification",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-011",
+    "expectedStem": "Which feature is typical of the androecium in a pea flower?",
+    "expectedOptions": [
+      "Four didynamous stamens",
+      "A single stamen only",
+      "Diadelphous stamens, usually 9+1",
+      "Six epiphyllous stamens"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Pea belongs to Fabaceae; nine stamens commonly unite and one remains free.",
+    "expectedChapterId": "ap26-botany-systematics",
+    "expectedConceptId": "ap26-botany-systematics-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Typical Pisum has ten stamens, nine united and one free, forming two bundles.",
+    "optionRationales": [
+      "Didynamous means four stamens with unequal lengths.",
+      "Pea has ten stamens.",
+      "Correct diadelphous arrangement.",
+      "Characteristic of some monocot floral descriptions, not pea."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Pea flower stamen arrangement",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-012",
+    "expectedStem": "Which plant family commonly exhibits six tepals arranged in two whorls of three, as in Lilium?",
+    "expectedOptions": [
+      "Fabaceae",
+      "Solanaceae",
+      "Asteraceae",
+      "Liliaceae"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Lilium has a trimerous perianth characteristic of the traditional Liliaceae description.",
+    "expectedChapterId": "ap26-botany-systematics",
+    "expectedConceptId": "ap26-botany-systematics-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Traditional family Liliaceae includes Lilium with six tepals in two trimerous whorls.",
+    "optionRationales": [
+      "Fabaceae usually has a differentiated five-part corolla.",
+      "Solanaceae usually has five petals.",
+      "Asteraceae has florets in capitula.",
+      "Correct traditional family."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Lilium perianth arrangement",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-001",
+    "expectedStem": "Which taxonomic rank lies immediately above genus in the standard hierarchy?",
+    "expectedOptions": [
+      "Family",
+      "Species",
+      "Order",
+      "Class"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Related genera are grouped into a family; related families into an order.",
+    "expectedChapterId": "ap26-zoology-diversity",
+    "expectedConceptId": "ap26-zoology-diversity-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "In the standard ranked hierarchy, species < genus < family < order < class.",
+    "optionRationales": [
+      "Correct next rank above genus.",
+      "Below genus.",
+      "Above family.",
+      "Above order."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Taxonomic hierarchy",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-002",
+    "expectedStem": "Different alleles of a gene within one tiger population illustrate which level of biodiversity?",
+    "expectedOptions": [
+      "Biome diversity",
+      "Genetic diversity",
+      "Species diversity",
+      "Ecosystem diversity"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Variation among individuals of the same species is genetic diversity.",
+    "expectedChapterId": "ap26-zoology-diversity",
+    "expectedConceptId": "ap26-zoology-diversity-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Different alleles within one species' population represent genetic variation.",
+    "optionRationales": [
+      "Biome diversity is large-scale environmental variation.",
+      "Correct within-species level.",
+      "Variation among species.",
+      "Variation among ecosystems."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Variation within a population",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-003",
+    "expectedStem": "Which symmetry is typical of an adult cnidarian such as a sea anemone?",
+    "expectedOptions": [
+      "Asymmetry",
+      "Spherical only",
+      "Radial",
+      "Bilateral only"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Body parts are arranged around a central axis, allowing multiple longitudinal planes of symmetry.",
+    "expectedChapterId": "ap26-zoology-structure",
+    "expectedConceptId": "ap26-zoology-structure-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Typical sea anemones are radially arranged around the oral-aboral axis.",
+    "optionRationales": [
+      "Lack of symmetry is not typical.",
+      "Not a sphere-only arrangement.",
+      "Correct conventional classification.",
+      "Not typically bilateral only."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Animal body symmetry",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-004",
+    "expectedStem": "What is a true coelom?",
+    "expectedOptions": [
+      "The digestive tract lumen",
+      "A cavity lacking a mesodermal lining",
+      "A space inside a cell nucleus",
+      "A fluid-filled body cavity completely lined by mesoderm"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "A true coelom is a body cavity surrounded by mesoderm-derived tissue.",
+    "expectedChapterId": "ap26-zoology-structure",
+    "expectedConceptId": "ap26-zoology-structure-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "A true coelom lies between gut and body wall and is completely lined by mesoderm.",
+    "optionRationales": [
+      "The gut lumen is not coelom.",
+      "Lack of complete lining is pseudocoelom, not true coelom.",
+      "Nuclear space is intracellular.",
+      "Correct definition."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "True coelomic cavity",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-005",
+    "expectedStem": "Which junction type forms a seal that limits passage between adjacent epithelial cells?",
+    "expectedOptions": [
+      "Tight junction",
+      "Gap junction",
+      "Synapse",
+      "Neuromuscular junction"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Tight junctions seal intercellular spaces and regulate paracellular permeability.",
+    "expectedChapterId": "ap26-zoology-structure",
+    "expectedConceptId": "ap26-zoology-structure-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Tight junctions seal adjacent epithelial cells and restrict paracellular transport.",
+    "optionRationales": [
+      "Correct sealing junction.",
+      "Gap junctions permit small molecule and ion communication.",
+      "Synapse is a signalling junction.",
+      "Neuromuscular junction transmits signals to muscle."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Epithelial sealing junctions",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-006",
+    "expectedStem": "Which feature distinguishes echinoderms from the other major invertebrate groups?",
+    "expectedOptions": [
+      "Radula",
+      "Water vascular system",
+      "Jointed legs",
+      "Nematocysts"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The water vascular system powers tube feet and supports locomotion and other functions.",
+    "expectedChapterId": "ap26-zoology-invertebrates",
+    "expectedConceptId": "ap26-zoology-invertebrates-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Echinoderms possess hydraulic water vascular structures involved in locomotion and feeding.",
+    "optionRationales": [
+      "Radula occurs in many molluscs.",
+      "Correct diagnostic system.",
+      "Jointed appendages characterize arthropods.",
+      "Nematocysts occur in cnidarians."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Echinoderm diagnostic system",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-007",
+    "expectedStem": "Which organs perform excretion and osmoregulation in earthworms?",
+    "expectedOptions": [
+      "Flame cells only",
+      "Green glands",
+      "Nephridia",
+      "Malpighian tubules"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Segmentally arranged nephridia process body fluids and excrete wastes.",
+    "expectedChapterId": "ap26-zoology-invertebrates",
+    "expectedConceptId": "ap26-zoology-invertebrates-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Earthworm nephridia filter and process body fluids for excretion and osmoregulation.",
+    "optionRationales": [
+      "Flame cells are typical of flatworm protonephridia.",
+      "Green glands occur in some crustaceans.",
+      "Correct earthworm organs.",
+      "Malpighian tubules are characteristic of insects."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Earthworm excretory organs",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-008",
+    "expectedStem": "Which structure is present at some developmental stage in all chordates?",
+    "expectedOptions": [
+      "Jointed appendages",
+      "Exoskeleton of chitin",
+      "Water vascular system",
+      "Notochord"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "A notochord is a defining chordate feature, even when replaced by vertebral structures later.",
+    "expectedChapterId": "ap26-zoology-chordates",
+    "expectedConceptId": "ap26-zoology-chordates-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "All chordates have a notochord during at least one developmental stage.",
+    "optionRationales": [
+      "Arthropod feature.",
+      "Arthropod feature, not chordate diagnostic trait.",
+      "Echinoderm feature.",
+      "Correct chordate trait."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Chordate diagnostic structure",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-009",
+    "expectedStem": "Which class possesses feathers as a characteristic feature?",
+    "expectedOptions": [
+      "Aves",
+      "Reptilia",
+      "Amphibia",
+      "Chondrichthyes"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Feathers are characteristic integumentary structures of birds.",
+    "expectedChapterId": "ap26-zoology-chordates",
+    "expectedConceptId": "ap26-zoology-chordates-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Feathers are a defining feature of extant Aves.",
+    "optionRationales": [
+      "Correct class.",
+      "Living non-avian reptiles lack true feathers.",
+      "Amphibians lack feathers.",
+      "Cartilaginous fishes lack feathers."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Characteristic of birds",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-010",
+    "expectedStem": "How many chambers are present in the typical adult frog heart?",
+    "expectedOptions": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Two atria receive blood and one ventricle pumps it to the arterial system.",
+    "expectedChapterId": "ap26-zoology-chordates",
+    "expectedConceptId": "ap26-zoology-chordates-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "The frog heart has two atria and one ventricle, giving three chambers.",
+    "optionRationales": [
+      "Omits both atria.",
+      "Correct number.",
+      "Omits one chamber.",
+      "Typical bird and mammal count."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Adult frog cardiac anatomy",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-011",
+    "expectedStem": "Which temporary cytoplasmic projections enable Amoeba to crawl and engulf food?",
+    "expectedOptions": [
+      "Tube feet",
+      "Setae",
+      "Pseudopodia",
+      "Cilia"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Cytoplasmic extensions called pseudopodia assist amoeboid movement and phagocytosis.",
+    "expectedChapterId": "ap26-zoology-protozoa",
+    "expectedConceptId": "ap26-zoology-protozoa-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Temporary actin-driven cytoplasmic extensions called pseudopodia enable movement and engulfment.",
+    "optionRationales": [
+      "Echinoderm locomotor structures.",
+      "Bristles found in some annelids.",
+      "Correct temporary extensions.",
+      "Permanent hairlike organelles, not Amoeba's projections."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Amoeboid locomotion",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-012",
+    "expectedStem": "Which process forms many daughter cells following repeated nuclear divisions in certain unicellular parasites?",
+    "expectedOptions": [
+      "Binary fission only",
+      "Conjugation only",
+      "Budding only",
+      "Multiple fission"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Multiple fission partitions cytoplasm around numerous nuclei after repeated nuclear division.",
+    "expectedChapterId": "ap26-zoology-protozoa",
+    "expectedConceptId": "ap26-zoology-protozoa-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Repeated nuclear division followed by cytoplasmic partition yields multiple progeny.",
+    "optionRationales": [
+      "Binary fission produces two daughter cells.",
+      "Conjugation exchanges genetic material.",
+      "Budding is a different reproductive process.",
+      "Correct multiple-daughter process."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Multiple fission",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  }
+]

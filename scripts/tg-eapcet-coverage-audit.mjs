@@ -1,0 +1,2 @@
+import {coverageAudit,coverageMocks} from '../packages/academy/tg-eapcet/coverage-bank.ts';
+console.log(JSON.stringify({...coverageAudit(),mockReadiness:['engineering','agriculture-pharmacy'].map(stream=>({stream,allocations:coverageMocks(stream,3).map(m=>({index:m.index,missing:m.missing,complete:m.complete,subjects:m.cells.map(c=>({subject:c.subject,selected:c.selected.length,required:c.required,chapterGroupsRepresented:c.chapterGroupsRepresented}))}))}))},null,2));

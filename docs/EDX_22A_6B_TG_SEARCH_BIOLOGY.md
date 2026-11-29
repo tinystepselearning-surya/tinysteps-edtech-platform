@@ -1,0 +1,2 @@
+# Phase 22A.6B — Biology editorial increment
+Adds 12 Botany and 15 Zoology guides. All 123 chapter groups have introductory authored drafts, for 135 pages including 12 hubs. All 596 topic routes remain candidates only. No faculty review, exact clause verification, current-cycle verification, public sitemap changes, merge or deployment. Broader academic depth and independent review remain necessary.

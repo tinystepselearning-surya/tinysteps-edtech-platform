@@ -1,0 +1,254 @@
+[
+  {
+    "id": "p187b3-set-membership",
+    "title": "Nested set cardinality",
+    "conceptIds": [
+      "math-set-membership"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Let A contain exactly the number 2, the set containing 2, the empty set, and the set containing the empty set. How many distinct elements does A contain?",
+      "solution": "The four listed objects are 2, {2}, the empty set and the singleton whose only element is the empty set. Neither a number nor an empty set equals its corresponding singleton. Each is one distinct outer-set element, so the cardinality is four.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "p187b3-set-representation",
+    "title": "Integer interval roster",
+    "conceptIds": [
+      "math-set-representation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Let S contain all integers x satisfying −2.5 ≤ x and x ≤ 3.5. Find the number of elements in S.",
+      "solution": "The least allowable integer is −2 and the greatest is 3. The roster is −2,−1,0,1,2,3. Counting both endpoints gives 3−(−2)+1=6 elements.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b3-graph-intersections",
+    "title": "Absolute-value graph at fixed height",
+    "conceptIds": [
+      "math-function-graphs"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the sum of the distinct real x-coordinates at which the graph y=|2x−6| meets the horizontal line y=4.",
+      "solution": "A positive absolute value of four means 2x−6=4 or 2x−6=−4. The intersections occur at x=5 and x=1, symmetric about the vertex x=3. Their sum is 6.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b3-data-missing-frequency",
+    "title": "Missing frequency from mean",
+    "conceptIds": [
+      "math-data-centre"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Values 10, 20 and 30 have frequencies 2, k and 4 respectively. Their weighted arithmetic mean is 22. Find the nonnegative integer frequency k.",
+      "solution": "The mean is (2×10+20k+4×30)/(2+k+4)=22. Thus 140+20k=132+22k, yielding 2k=8 and k=4. The resulting denominator is ten, and the weighted sum is 220.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "p187b3-dimensions-viscosity",
+    "title": "Time exponent of dynamic viscosity",
+    "conceptIds": [
+      "physics-dimensional-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Shear stress equals dynamic viscosity times a velocity gradient. The velocity gradient has dimensions T⁻¹ and stress has dimensions M L⁻¹ T⁻². If viscosity has dimensions M L⁻¹ Tᵏ, find k.",
+      "solution": "Divide stress dimensions by the gradient dimensions: M L⁻¹ T⁻² divided by T⁻¹ gives M L⁻¹ T⁻¹. The time exponent k is therefore −1. The gradient is a velocity change per unit length.",
+      "answer": {
+        "type": "numeric",
+        "value": "-1"
+      }
+    }
+  },
+  {
+    "id": "p187b3-unit-speed",
+    "title": "Speed unit conversion",
+    "conceptIds": [
+      "physics-measurement-units"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A car travels at 90 km/h. Express its speed numerically in metres per second.",
+      "solution": "One kilometre is 1000 metres and one hour is 3600 seconds. Multiply the numerical speed by 1000/3600: 90×5/18=25 m/s. The physical speed itself is unchanged.",
+      "answer": {
+        "type": "numeric",
+        "value": "25"
+      }
+    }
+  },
+  {
+    "id": "p187b3-screw-resolution",
+    "title": "Screw gauge least count",
+    "conceptIds": [
+      "physics-least-count"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A screw gauge advances 0.5 mm per complete rotation and has 100 equal circular scale divisions. Find its least count in micrometres.",
+      "solution": "The ideal screw gauge least count equals pitch divided by circular scale divisions. This gives 0.5/100=0.005 mm. Since one millimetre equals 1000 micrometres, the least count is 5 micrometres.",
+      "answer": {
+        "type": "numeric",
+        "value": "5"
+      }
+    }
+  },
+  {
+    "id": "p187b3-measurement-error",
+    "title": "Area uncertainty estimate",
+    "conceptIds": [
+      "physics-measurement-error"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A rectangle has length 20 cm with uncertainty 0.2 cm and width 10 cm with uncertainty 0.2 cm. Using the first-order maximum fractional uncertainty rule, find the percentage uncertainty in its area.",
+      "solution": "For area A=LW, the first-order maximum fractional uncertainty is ΔL/L+ΔW/W. These are 0.2/20=0.01 and 0.2/10=0.02. The sum 0.03 corresponds to 3 percent. This is an approximation neglecting the product of small uncertainties.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "p187b3-amount-mass",
+    "title": "Mass from amount of substance",
+    "conceptIds": [
+      "chem-amount-substance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A pure sample contains 0.75 mol of CO₂. Using C=12 and O=16, find its mass in grams.",
+      "solution": "The molar mass of CO₂ is 12+2×16=44 g/mol. The relation m=nM gives mass 0.75×44=33 g. The oxygen subscript contributes two oxygen atoms per molecule.",
+      "answer": {
+        "type": "numeric",
+        "value": "33"
+      }
+    }
+  },
+  {
+    "id": "p187b3-empirical-composition",
+    "title": "Empirical oxygen subscript",
+    "conceptIds": [
+      "chem-empirical-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "An oxide contains 16.8 g of iron and 6.4 g of oxygen. Using Fe=56 and O=16, find the oxygen subscript in the simplest integer empirical formula.",
+      "solution": "Convert masses to amounts: Fe=16.8/56=0.30 mol and O=6.4/16=0.40 mol. Divide both by 0.10 to obtain the smallest integer ratio 3:4. The empirical formula is Fe₃O₄, so the oxygen subscript is four.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "p187b3-molecular-mass",
+    "title": "Molecular formula carbon count",
+    "conceptIds": [
+      "chem-molecular-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A molecular substance has empirical formula CH₂O and molar mass 180 g/mol. Using C=12, H=1 and O=16, find the number of carbon atoms per molecule.",
+      "solution": "The empirical formula mass is 12+2+16=30 g/mol. Divide the molecular molar mass by this empirical mass to obtain multiplier 180/30=6. Multiplying all subscripts gives C₆H₁₂O₆, containing six carbon atoms.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b3-activation-ratio",
+    "title": "Arrhenius slope from activation energy",
+    "conceptIds": [
+      "chem-activation-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For a reaction following the Arrhenius law with constant pre-exponential factor, Ea=48 kJ/mol. Use R=8 J/(mol K). Find the slope in kelvin of a plot of ln k against 1/T.",
+      "solution": "Taking natural logarithms yields ln k=ln A−(Ea/R)(1/T). Convert activation energy to 48000 J/mol; the slope is −48000/8=−6000 K. The negative sign reflects increasing rate constant as temperature rises.",
+      "answer": {
+        "type": "numeric",
+        "value": "-6000"
+      }
+    }
+  }
+]

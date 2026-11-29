@@ -123,6 +123,30 @@
         {
           "kind": "retrieval",
           "text": "State all three equivalence properties, explain how a codomain affects surjectivity, and describe the order of operations in g∘f."
+        },
+        {
+          "kind": "explanation",
+          "text": "Relation types. Reflexivity, symmetry and transitivity are independent properties of relations on a set. An empty relation on a nonempty set is symmetric and transitive vacuously but not reflexive. The identity relation has exactly the diagonal pairs and satisfies all three properties. The universal relation includes every ordered pair and also satisfies all three. An equivalence relation partitions the set into disjoint classes."
+        },
+        {
+          "kind": "worked-example",
+          "text": "On A = {1,2,3}, let aRb mean a divides b. Every element divides itself, and divisibility chains, so R is reflexive and transitive. It is not symmetric because 1 divides 2 but 2 does not divide 1."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "On {1,2}, classify R = {(1,1),(2,2),(1,2)}. Check: it is reflexive and transitive, but not symmetric since (2,1) is missing."
+        },
+        {
+          "kind": "explanation",
+          "text": "Into and onto functions. The range is the set of actual output values; the codomain is specified as part of the function. An onto function has range equal to its codomain. An into function is not onto: at least one codomain value is missed. Into does not imply one-to-one; a function may be into and injective, or into and many-to-one."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For f from {1,2} to {a,b,c} with f(1)=a and f(2)=b, the range is {a,b}. The function is one-to-one and into, because c is missed. If both inputs map to a, the function is many-to-one and into."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify f(x)=x²+1 from real numbers to real numbers, and again from nonnegative real numbers to [1,∞). Check: first is many-to-one and into; second is one-to-one and onto."
         }
       ]
     }
@@ -425,22 +449,22 @@
           {
             "id": "choice-a",
             "text": "{1,3}",
-            "rationale": "Correct: keep only members of A outside B."
+            "rationale": "The members 1 and 3 belong to A and do not belong to B."
           },
           {
             "id": "choice-b",
             "text": "{4}",
-            "rationale": "This is B ∖ A."
+            "rationale": "This contains the member of B that is absent from A."
           },
           {
             "id": "choice-c",
             "text": "{2,5}",
-            "rationale": "These are common members."
+            "rationale": "These two elements belong to both sets, so are excluded from A minus B."
           },
           {
             "id": "choice-d",
             "text": "{1,3,4}",
-            "rationale": "This is the symmetric difference."
+            "rationale": "This gives the symmetric difference, which includes elements exclusive to either set."
           }
         ]
       }
@@ -533,22 +557,22 @@
           {
             "id": "choice-a",
             "text": "Injective only",
-            "rationale": "Opposite nonzero inputs coincide."
+            "rationale": "Opposite nonzero inputs give the same squared value, so injectivity fails."
           },
           {
             "id": "choice-b",
             "text": "Surjective only",
-            "rationale": "Correct: onto the stated codomain, not injective."
+            "rationale": "Every nonnegative output has a real square root, but distinct inputs can coincide."
           },
           {
             "id": "choice-c",
             "text": "Bijective",
-            "rationale": "Injectivity fails."
+            "rationale": "A bijection must be injective as well as surjective; injectivity fails here."
           },
           {
             "id": "choice-d",
             "text": "Neither",
-            "rationale": "Surjectivity holds because codomain is nonnegative."
+            "rationale": "Surjectivity holds because all nonnegative real outputs are attained."
           }
         ]
       }
@@ -618,22 +642,22 @@
           {
             "id": "choice-a",
             "text": "M L T⁻²",
-            "rationale": "Force dimensions."
+            "rationale": "These are dimensions of force, not energy transferred per unit time."
           },
           {
             "id": "choice-b",
             "text": "M L² T⁻²",
-            "rationale": "Energy dimensions."
+            "rationale": "These are dimensions of work or energy, before division by time."
           },
           {
             "id": "choice-c",
             "text": "M L² T⁻³",
-            "rationale": "Correct: energy divided by time."
+            "rationale": "Dividing energy dimensions M L² T⁻² by time gives M L² T⁻³."
           },
           {
             "id": "choice-d",
             "text": "M L⁻¹ T⁻²",
-            "rationale": "Pressure dimensions."
+            "rationale": "These are the dimensions of force divided by area, namely pressure."
           }
         ]
       }
@@ -682,22 +706,22 @@
           {
             "id": "choice-a",
             "text": "7.584 cm²",
-            "rationale": "Too many significant figures."
+            "rationale": "The product has four significant figures, exceeding the limiting precision."
           },
           {
             "id": "choice-b",
             "text": "7.58 cm²",
-            "rationale": "Three rather than two significant figures."
+            "rationale": "This reports three significant figures instead of the required two."
           },
           {
             "id": "choice-c",
             "text": "8 cm²",
-            "rationale": "Only one significant figure."
+            "rationale": "Rounding to one significant figure discards more precision than necessary."
           },
           {
             "id": "choice-d",
             "text": "7.6 cm²",
-            "rationale": "Correct: rounded to two significant figures."
+            "rationale": "The factor 2.4 has two significant figures, so the product rounds to 7.6 cm²."
           }
         ]
       }
@@ -811,22 +835,22 @@
           {
             "id": "choice-a",
             "text": "9.33 g",
-            "rationale": "This reverses the ratio."
+            "rationale": "This uses the inverse mass ratio of X to Y rather than Y to X."
           },
           {
             "id": "choice-b",
             "text": "14 g",
-            "rationale": "The ratio is not 1:1."
+            "rationale": "Equal masses would contradict the stated mass ratio of two to three."
           },
           {
             "id": "choice-c",
             "text": "21 g",
-            "rationale": "Correct: scale by 3/2."
+            "rationale": "The mass of Y is three halves times 14 g, giving 21 g."
           },
           {
             "id": "choice-d",
             "text": "35 g",
-            "rationale": "This is total sample mass."
+            "rationale": "Thirty-five grams is the combined mass of X and Y, not Y alone."
           }
         ]
       }
@@ -854,22 +878,22 @@
           {
             "id": "choice-a",
             "text": "AlO",
-            "rationale": "Not the 1:1.5 ratio."
+            "rationale": "Equal subscripts do not match the mole ratio of one to one and a half."
           },
           {
             "id": "choice-b",
             "text": "AlO₂",
-            "rationale": "Rounding 1.5 to 2 loses the ratio."
+            "rationale": "Rounding the oxygen mole ratio to two changes the measured composition."
           },
           {
             "id": "choice-c",
             "text": "Al₃O₂",
-            "rationale": "This reverses the ratio."
+            "rationale": "The mole ratio of aluminium to oxygen is two to three, not three to two."
           },
           {
             "id": "choice-d",
             "text": "Al₂O₃",
-            "rationale": "Correct: multiply the ratio by 2."
+            "rationale": "Multiply both mole ratios by two to obtain the smallest integer ratio 2:3."
           }
         ]
       }
@@ -897,22 +921,22 @@
           {
             "id": "choice-a",
             "text": "CH",
-            "rationale": "Empirical mass is 13, not 78."
+            "rationale": "The empirical unit CH has molar mass 13, smaller than the given 78."
           },
           {
             "id": "choice-b",
             "text": "C₂H₂",
-            "rationale": "Molar mass would be 26."
+            "rationale": "Two empirical units have molar mass 26, not the specified 78."
           },
           {
             "id": "choice-c",
             "text": "C₆H₆",
-            "rationale": "Correct: multiplier 6."
+            "rationale": "Six empirical units give molar mass 78 while preserving the one-to-one atom ratio."
           },
           {
             "id": "choice-d",
             "text": "C₆H₁₂",
-            "rationale": "The atom ratio is not 1:1."
+            "rationale": "This formula changes the specified empirical carbon-to-hydrogen ratio."
           }
         ]
       }

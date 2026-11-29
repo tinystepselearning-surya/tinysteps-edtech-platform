@@ -1,0 +1,1224 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-physics-c001",
+      "subject": "physics",
+      "unitId": "neet26-physics-01",
+      "conceptId": "physics-dimensional-check",
+      "stem": "A proposed equation for power is P=mv²/t. Which dimensional conclusion follows?",
+      "choices": [
+        {
+          "text": "It is dimensionally consistent",
+          "rationale": "Energy divided by time has dimensions ML²T⁻³."
+        },
+        {
+          "text": "It has dimensions of momentum",
+          "rationale": "Momentum is MLT⁻¹."
+        },
+        {
+          "text": "It has dimensions of force",
+          "rationale": "Force is MLT⁻²."
+        },
+        {
+          "text": "It proves the numerical coefficient must be one",
+          "rationale": "Dimensional checks cannot determine dimensionless constants."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c002",
+      "subject": "physics",
+      "unitId": "neet26-physics-01",
+      "conceptId": "physics-measurement-error",
+      "stem": "Two independently measured lengths are (8.0±0.1) cm and (3.0±0.2) cm. What maximum absolute uncertainty accompanies their difference?",
+      "choices": [
+        {
+          "text": "0.1 cm",
+          "rationale": "Subtracting uncertainties understates the possible error."
+        },
+        {
+          "text": "0.3 cm",
+          "rationale": "Worst-case absolute uncertainties add for subtraction."
+        },
+        {
+          "text": "0.02 cm",
+          "rationale": "Multiplying errors is not the subtraction rule."
+        },
+        {
+          "text": "0.5 cm",
+          "rationale": "The stated maximum errors sum to 0.3 cm."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c003",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-motion-graphs",
+      "stem": "An object travels along a straight line with position x=2t²−6t in SI units. At what time does its velocity first vanish for t≥0?",
+      "choices": [
+        {
+          "text": "3 s",
+          "rationale": "This is the nonzero time at which x=0."
+        },
+        {
+          "text": "6 s",
+          "rationale": "This ignores the coefficient of t in velocity."
+        },
+        {
+          "text": "1.5 s",
+          "rationale": "Differentiate: v=4t−6; set v=0."
+        },
+        {
+          "text": "0 s",
+          "rationale": "Initial velocity is −6 m/s."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c004",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-relative-circular-motion",
+      "stem": "Rain falls vertically at 12 m/s. A cyclist moves horizontally at 5 m/s. What is the magnitude of rain velocity relative to the cyclist?",
+      "choices": [
+        {
+          "text": "7 m/s",
+          "rationale": "Scalar subtraction is not valid for perpendicular velocities."
+        },
+        {
+          "text": "17 m/s",
+          "rationale": "Scalar addition overestimates the resultant."
+        },
+        {
+          "text": "12 m/s",
+          "rationale": "This ignores relative horizontal motion."
+        },
+        {
+          "text": "13 m/s",
+          "rationale": "The perpendicular components combine as √(12²+5²)."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c005",
+      "subject": "physics",
+      "unitId": "neet26-physics-03",
+      "conceptId": "physics-force-diagrams",
+      "stem": "A 2 kg and a 3 kg block touch on a frictionless horizontal surface. A 10 N horizontal force is applied to the 2 kg block toward the 3 kg block. What is their contact force?",
+      "choices": [
+        {
+          "text": "6 N",
+          "rationale": "Common acceleration is 10/5=2 m/s²; the 3 kg block needs 6 N."
+        },
+        {
+          "text": "4 N",
+          "rationale": "This is net force on the 2 kg block."
+        },
+        {
+          "text": "10 N",
+          "rationale": "This is external force on both blocks combined."
+        },
+        {
+          "text": "5 N",
+          "rationale": "Contact force is not simply total force divided by two."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c006",
+      "subject": "physics",
+      "unitId": "neet26-physics-03",
+      "conceptId": "physics-centripetal-dynamics",
+      "stem": "A frictionless banked road has angle θ and radius R. At what speed does a car require no sideways friction?",
+      "choices": [
+        {
+          "text": "√(Rg/tanθ)",
+          "rationale": "This reverses the force-component ratio."
+        },
+        {
+          "text": "√(Rg tanθ)",
+          "rationale": "Vertical balance Ncosθ=mg and horizontal Nsinθ=mv²/R give the result."
+        },
+        {
+          "text": "Rg tanθ",
+          "rationale": "This has dimensions of squared speed."
+        },
+        {
+          "text": "√(Rg sinθ)",
+          "rationale": "This neglects vertical force balance."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c007",
+      "subject": "physics",
+      "unitId": "neet26-physics-04",
+      "conceptId": "physics-collisions",
+      "stem": "A 1 kg ball moving at 4 m/s undergoes a head-on elastic collision with a stationary identical ball. What is the first ball's final velocity?",
+      "choices": [
+        {
+          "text": "4 m/s",
+          "rationale": "This would leave the second ball stationary, not the nontrivial collision outcome."
+        },
+        {
+          "text": "2 m/s",
+          "rationale": "A common 2 m/s final velocity would be perfectly inelastic."
+        },
+        {
+          "text": "0 m/s",
+          "rationale": "Equal masses exchange velocities in a one-dimensional elastic collision."
+        },
+        {
+          "text": "−4 m/s",
+          "rationale": "Reversal occurs for an ideal fixed wall, not this equal-mass collision."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c008",
+      "subject": "physics",
+      "unitId": "neet26-physics-04",
+      "conceptId": "physics-energy-balance",
+      "stem": "A block slides down a frictionless track from rest through a vertical drop of 1.8 m. With g=10 m/s², what speed does it reach?",
+      "choices": [
+        {
+          "text": "18 m/s",
+          "rationale": "This is gh numerically, not speed."
+        },
+        {
+          "text": "3 m/s",
+          "rationale": "This underestimates the energy conversion."
+        },
+        {
+          "text": "36 m/s",
+          "rationale": "This is v², not v."
+        },
+        {
+          "text": "6 m/s",
+          "rationale": "Conservation gives v=√(2gh)=√36."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c009",
+      "subject": "physics",
+      "unitId": "neet26-physics-05",
+      "conceptId": "physics-torque",
+      "stem": "A uniform metre rule of mass 0.2 kg is pivoted at its 20 cm mark. With g=10 m/s², what magnitude of gravitational torque acts when the rule is horizontal?",
+      "choices": [
+        {
+          "text": "0.6 N m",
+          "rationale": "Weight 2 N acts at 50 cm, lever arm 0.30 m."
+        },
+        {
+          "text": "1 N m",
+          "rationale": "This uses half the whole rule length rather than pivot distance."
+        },
+        {
+          "text": "0.4 N m",
+          "rationale": "This uses the pivot position as lever arm."
+        },
+        {
+          "text": "6 N m",
+          "rationale": "Centimetres must be converted to metres."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c010",
+      "subject": "physics",
+      "unitId": "neet26-physics-05",
+      "conceptId": "physics-rotational-inertia",
+      "stem": "A thin ring of mass M and radius R has moment MR² about its central perpendicular axis. What is its moment about a parallel axis tangent to the ring?",
+      "choices": [
+        {
+          "text": "MR²/2",
+          "rationale": "This is not the tangent-axis result."
+        },
+        {
+          "text": "2MR²",
+          "rationale": "Parallel-axis theorem adds MR² to the central value."
+        },
+        {
+          "text": "MR²",
+          "rationale": "The displaced axis changes moment of inertia."
+        },
+        {
+          "text": "3MR²",
+          "rationale": "The added term is only MR²."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c011",
+      "subject": "physics",
+      "unitId": "neet26-physics-06",
+      "conceptId": "physics-gravity-field",
+      "stem": "At the midpoint between two identical isolated masses, what is the net gravitational field?",
+      "choices": [
+        {
+          "text": "Twice either individual field",
+          "rationale": "This adds magnitudes rather than vectors."
+        },
+        {
+          "text": "Directed toward the heavier mass",
+          "rationale": "The masses are equal."
+        },
+        {
+          "text": "Zero",
+          "rationale": "Equal attractive field vectors point in opposite directions."
+        },
+        {
+          "text": "Infinite",
+          "rationale": "The midpoint is at finite distance from both masses."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c012",
+      "subject": "physics",
+      "unitId": "neet26-physics-06",
+      "conceptId": "physics-gravity-potential",
+      "stem": "Two masses m and 3m are separated by distance r. What is their mutual gravitational potential energy with zero at infinity?",
+      "choices": [
+        {
+          "text": "+3Gm²/r",
+          "rationale": "Gravity is attractive, giving negative pair energy."
+        },
+        {
+          "text": "−4Gm²/r",
+          "rationale": "The mass product, not sum, enters."
+        },
+        {
+          "text": "−3Gm²/r²",
+          "rationale": "That radial dependence is associated with force."
+        },
+        {
+          "text": "−3Gm²/r",
+          "rationale": "Potential energy of a pair is −Gm₁m₂/r."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c013",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-surface-tension",
+      "stem": "A liquid rises 4 cm in a narrow capillary. Under identical wetting and liquid conditions, what rise occurs if the tube radius triples?",
+      "choices": [
+        {
+          "text": "4/3 cm",
+          "rationale": "Capillary rise varies inversely with radius."
+        },
+        {
+          "text": "12 cm",
+          "rationale": "This incorrectly assumes direct proportionality."
+        },
+        {
+          "text": "4 cm",
+          "rationale": "Radius affects curvature and capillary pressure."
+        },
+        {
+          "text": "4/9 cm",
+          "rationale": "The dependence is inverse radius, not inverse squared radius."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c014",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-fluid-flow",
+      "stem": "Water flows horizontally in an ideal steady pipe. Where speed is higher, how does static pressure compare at the same height along a streamline?",
+      "choices": [
+        {
+          "text": "Higher",
+          "rationale": "An increase in kinetic term reduces static pressure under these assumptions."
+        },
+        {
+          "text": "Lower",
+          "rationale": "Bernoulli relation conserves p+½ρv² at fixed height."
+        },
+        {
+          "text": "Always zero",
+          "rationale": "Pressure need not vanish."
+        },
+        {
+          "text": "Unchanged regardless of speed",
+          "rationale": "Bernoulli's relation links pressure and speed."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c015",
+      "subject": "physics",
+      "unitId": "neet26-physics-08",
+      "conceptId": "physics-thermo-processes",
+      "stem": "An ideal gas expands reversibly at constant pressure 2×10⁵ Pa from 1 L to 3 L. What work does the gas do?",
+      "choices": [
+        {
+          "text": "600 J",
+          "rationale": "This uses final volume rather than volume change."
+        },
+        {
+          "text": "0 J",
+          "rationale": "Expansion at finite pressure does work."
+        },
+        {
+          "text": "400 J",
+          "rationale": "W=PΔV=2×10⁵×2×10⁻³."
+        },
+        {
+          "text": "400000 J",
+          "rationale": "Litres must be converted to cubic metres."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c016",
+      "subject": "physics",
+      "unitId": "neet26-physics-08",
+      "conceptId": "physics-first-law",
+      "stem": "A gas loses 80 J heat while 120 J work is done on it. What is ΔU?",
+      "choices": [
+        {
+          "text": "−200 J",
+          "rationale": "This assigns the wrong sign to compression work."
+        },
+        {
+          "text": "+200 J",
+          "rationale": "This treats heat loss as heat gain."
+        },
+        {
+          "text": "−40 J",
+          "rationale": "Work input exceeds heat loss."
+        },
+        {
+          "text": "+40 J",
+          "rationale": "Using work on gas positive, ΔU=−80+120."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c017",
+      "subject": "physics",
+      "unitId": "neet26-physics-09",
+      "conceptId": "physics-ideal-gas",
+      "stem": "At fixed temperature and volume, half the molecules in an ideal gas container are removed. What happens to pressure?",
+      "choices": [
+        {
+          "text": "It halves",
+          "rationale": "PV=NkT; P is proportional to N at fixed T,V."
+        },
+        {
+          "text": "It doubles",
+          "rationale": "Removing molecules reduces collision flux."
+        },
+        {
+          "text": "It remains fixed",
+          "rationale": "Pressure depends on number density."
+        },
+        {
+          "text": "It becomes zero",
+          "rationale": "Half the original molecules remain."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c018",
+      "subject": "physics",
+      "unitId": "neet26-physics-09",
+      "conceptId": "physics-equipartition",
+      "stem": "A rigid ideal diatomic gas has five active quadratic degrees of freedom. What is its molar Cp/Cv in this model?",
+      "choices": [
+        {
+          "text": "5/3",
+          "rationale": "This is the monatomic ideal-gas value."
+        },
+        {
+          "text": "7/5",
+          "rationale": "Cv=5R/2 and Cp=7R/2."
+        },
+        {
+          "text": "5/7",
+          "rationale": "This inverts Cp/Cv."
+        },
+        {
+          "text": "1",
+          "rationale": "Cp exceeds Cv by R for an ideal gas."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c019",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-shm",
+      "stem": "A particle in SHM has x=A cos(ωt). At t=0, which description is correct?",
+      "choices": [
+        {
+          "text": "Zero displacement and maximum speed",
+          "rationale": "This occurs at equilibrium crossing."
+        },
+        {
+          "text": "Maximum positive velocity and zero acceleration",
+          "rationale": "At x=A, acceleration is −ω²A."
+        },
+        {
+          "text": "Maximum positive displacement and zero velocity",
+          "rationale": "cos0=1, and v=−Aω sin0=0."
+        },
+        {
+          "text": "Maximum negative displacement",
+          "rationale": "The initial cosine is positive."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c020",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-traveling-waves",
+      "stem": "Two points on a sinusoidal travelling wave are separated by λ/3 along propagation at the same instant. What is their phase difference magnitude modulo 2π?",
+      "choices": [
+        {
+          "text": "π/3 rad",
+          "rationale": "This omits a factor of two."
+        },
+        {
+          "text": "3π rad",
+          "rationale": "This inverts the wavelength ratio."
+        },
+        {
+          "text": "0 rad",
+          "rationale": "Only integer-wavelength separation gives zero modulo 2π."
+        },
+        {
+          "text": "2π/3 rad",
+          "rationale": "Phase difference is 2πΔx/λ."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c021",
+      "subject": "physics",
+      "unitId": "neet26-physics-11",
+      "conceptId": "physics-electric-field",
+      "stem": "A point charge +Q sits at the centre of a spherical Gaussian surface. If radius doubles, what happens to net electric flux?",
+      "choices": [
+        {
+          "text": "It remains Q/ε₀",
+          "rationale": "Gauss law depends on enclosed charge, not surface radius."
+        },
+        {
+          "text": "It halves",
+          "rationale": "Field changes with radius, but surface area compensates."
+        },
+        {
+          "text": "It quarters",
+          "rationale": "This describes field magnitude, not total flux."
+        },
+        {
+          "text": "It doubles",
+          "rationale": "Enclosed charge remains fixed."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c022",
+      "subject": "physics",
+      "unitId": "neet26-physics-11",
+      "conceptId": "physics-electric-potential",
+      "stem": "Two equal charges +Q are at equal distances r from point P. What is potential at P, taking infinity as zero?",
+      "choices": [
+        {
+          "text": "Zero",
+          "rationale": "Electric fields may cancel, but scalar positive potentials add."
+        },
+        {
+          "text": "2kQ/r",
+          "rationale": "Potential is scalar and the two equal contributions add."
+        },
+        {
+          "text": "kQ/r",
+          "rationale": "This counts only one charge."
+        },
+        {
+          "text": "2kQ/r²",
+          "rationale": "This has electric-field dimensions."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c023",
+      "subject": "physics",
+      "unitId": "neet26-physics-12",
+      "conceptId": "physics-dc-networks",
+      "stem": "A circuit has a 4 Ω resistor in series with a parallel pair of 6 Ω and 3 Ω resistors. What total resistance is seen by the source?",
+      "choices": [
+        {
+          "text": "13 Ω",
+          "rationale": "This treats all three as series."
+        },
+        {
+          "text": "2 Ω",
+          "rationale": "This omits the series resistor."
+        },
+        {
+          "text": "6 Ω",
+          "rationale": "The parallel pair is 2 Ω; adding series 4 Ω gives 6 Ω."
+        },
+        {
+          "text": "4/3 Ω",
+          "rationale": "This does not apply the specified series-parallel topology."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c024",
+      "subject": "physics",
+      "unitId": "neet26-physics-12",
+      "conceptId": "physics-current-resistance",
+      "stem": "A conductor carries 2 A for 3 minutes. What total charge passes through a cross-section?",
+      "choices": [
+        {
+          "text": "6 C",
+          "rationale": "Minutes must be converted to seconds."
+        },
+        {
+          "text": "90 C",
+          "rationale": "This divides time by current."
+        },
+        {
+          "text": "120 C",
+          "rationale": "This is charge passing in one minute."
+        },
+        {
+          "text": "360 C",
+          "rationale": "Q=It=2×180."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c025",
+      "subject": "physics",
+      "unitId": "neet26-physics-13",
+      "conceptId": "physics-magnetic-fields",
+      "stem": "At the centre of a single circular current loop, how does magnetic field change if both current and radius double?",
+      "choices": [
+        {
+          "text": "It stays unchanged",
+          "rationale": "B=μ₀I/(2R), so the two factors cancel."
+        },
+        {
+          "text": "It doubles",
+          "rationale": "This ignores doubled radius."
+        },
+        {
+          "text": "It halves",
+          "rationale": "This ignores doubled current."
+        },
+        {
+          "text": "It quadruples",
+          "rationale": "Current and radius enter as a ratio."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c026",
+      "subject": "physics",
+      "unitId": "neet26-physics-13",
+      "conceptId": "physics-meter-conversion",
+      "stem": "A galvanometer of resistance 100 Ω has full-scale current 1 mA. What series resistance converts it into a 10 V voltmeter?",
+      "choices": [
+        {
+          "text": "10000 Ω",
+          "rationale": "This is total resistance including galvanometer."
+        },
+        {
+          "text": "9900 Ω",
+          "rationale": "Total required resistance 10/0.001=10000 Ω, minus 100 Ω."
+        },
+        {
+          "text": "100 Ω",
+          "rationale": "This would give full-scale voltage 0.2 V."
+        },
+        {
+          "text": "10 Ω",
+          "rationale": "This ignores the required small current."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c027",
+      "subject": "physics",
+      "unitId": "neet26-physics-14",
+      "conceptId": "physics-transformer",
+      "stem": "An ideal step-down transformer supplies 4 A at 24 V from a 240 V primary. What primary current is required?",
+      "choices": [
+        {
+          "text": "40 A",
+          "rationale": "This uses the inverse current relationship incorrectly."
+        },
+        {
+          "text": "4 A",
+          "rationale": "Currents are not equal when voltage changes."
+        },
+        {
+          "text": "0.4 A",
+          "rationale": "Power conservation gives 240Ip=24×4."
+        },
+        {
+          "text": "96 A",
+          "rationale": "96 is output power in watts."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c028",
+      "subject": "physics",
+      "unitId": "neet26-physics-14",
+      "conceptId": "physics-ac-circuit",
+      "stem": "A pure inductor carries sinusoidal steady-state current. What is its average power over a complete cycle?",
+      "choices": [
+        {
+          "text": "VI using rms values",
+          "rationale": "This ignores the phase factor."
+        },
+        {
+          "text": "Maximum instantaneous power",
+          "rationale": "Instantaneous power alternates sign."
+        },
+        {
+          "text": "Always negative",
+          "rationale": "Energy is alternately stored and returned."
+        },
+        {
+          "text": "Zero",
+          "rationale": "Current lags voltage by π/2 and average VI cosφ vanishes."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c029",
+      "subject": "physics",
+      "unitId": "neet26-physics-15",
+      "conceptId": "physics-em-spectrum",
+      "stem": "Which type of radiation is conventionally used in thermal imaging of near-room-temperature objects?",
+      "choices": [
+        {
+          "text": "Infrared",
+          "rationale": "Such objects emit substantial thermal radiation in infrared bands."
+        },
+        {
+          "text": "Gamma rays",
+          "rationale": "These have much higher photon energies and are not the usual thermal-imaging band."
+        },
+        {
+          "text": "Ultraviolet exclusively",
+          "rationale": "Near-room-temperature emission peaks far below UV frequencies."
+        },
+        {
+          "text": "Visible light exclusively",
+          "rationale": "Thermal cameras detect infrared rather than relying on visible illumination."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c030",
+      "subject": "physics",
+      "unitId": "neet26-physics-15",
+      "conceptId": "physics-em-propagation",
+      "stem": "If a vacuum electromagnetic wave has frequency 100 MHz, what is its wavelength using c=3×10⁸ m/s?",
+      "choices": [
+        {
+          "text": "0.3 m",
+          "rationale": "100 MHz is 10⁸ Hz, not 10⁹ Hz."
+        },
+        {
+          "text": "3 m",
+          "rationale": "λ=c/f=3×10⁸/10⁸."
+        },
+        {
+          "text": "30 m",
+          "rationale": "This uses 10 MHz."
+        },
+        {
+          "text": "300 m",
+          "rationale": "This uses 1 MHz."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c031",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-wave-optics",
+      "stem": "In Young's experiment the path difference at a point is 3λ/2. For coherent in-phase slits of equal intensity, what is observed?",
+      "choices": [
+        {
+          "text": "A bright fringe",
+          "rationale": "Constructive interference requires an integer wavelength."
+        },
+        {
+          "text": "Half the central intensity",
+          "rationale": "The ideal equal-intensity waves cancel."
+        },
+        {
+          "text": "A dark fringe",
+          "rationale": "Odd half-wavelength path differences produce destructive interference."
+        },
+        {
+          "text": "No interference because paths differ",
+          "rationale": "Interference depends on phase difference."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c032",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-ray-optics",
+      "stem": "An object is placed 10 cm from a converging thin lens of focal length 15 cm. What type of image is produced in the paraxial approximation?",
+      "choices": [
+        {
+          "text": "Real and inverted",
+          "rationale": "This requires object beyond the focal point."
+        },
+        {
+          "text": "Real and upright",
+          "rationale": "A single converging lens does not give this for the stated real object."
+        },
+        {
+          "text": "Virtual and diminished",
+          "rationale": "Inside focus a converging lens gives magnification greater than one."
+        },
+        {
+          "text": "Virtual, upright and enlarged",
+          "rationale": "Object inside focal length gives diverging emerging rays and a magnified virtual image."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c033",
+      "subject": "physics",
+      "unitId": "neet26-physics-17",
+      "conceptId": "physics-photoelectric",
+      "stem": "Two metals have work functions 2 eV and 4 eV. Which emits photoelectrons under 3 eV photons in the ordinary single-photon regime?",
+      "choices": [
+        {
+          "text": "Only the 2 eV metal",
+          "rationale": "Photon energy exceeds 2 eV but is below 4 eV."
+        },
+        {
+          "text": "Both metals",
+          "rationale": "The second metal is below threshold."
+        },
+        {
+          "text": "Neither metal",
+          "rationale": "The first metal is above threshold."
+        },
+        {
+          "text": "Only the 4 eV metal",
+          "rationale": "Larger work function raises threshold."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c034",
+      "subject": "physics",
+      "unitId": "neet26-physics-17",
+      "conceptId": "physics-matter-waves",
+      "stem": "A nonrelativistic electron accelerated from rest through potential difference V acquires momentum proportional to what?",
+      "choices": [
+        {
+          "text": "V",
+          "rationale": "Kinetic energy, not momentum, is proportional to V."
+        },
+        {
+          "text": "√V",
+          "rationale": "eV=p²/(2m), so p∝√V."
+        },
+        {
+          "text": "1/V",
+          "rationale": "Increasing accelerating voltage increases momentum."
+        },
+        {
+          "text": "V²",
+          "rationale": "There is a square-root dependence."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c035",
+      "subject": "physics",
+      "unitId": "neet26-physics-18",
+      "conceptId": "physics-atomic-model",
+      "stem": "In the Bohr model of hydrogen, how does orbital radius at n=3 compare with n=1?",
+      "choices": [
+        {
+          "text": "Three times as large",
+          "rationale": "Radius depends on n², not n."
+        },
+        {
+          "text": "One-third as large",
+          "rationale": "Radius increases with n."
+        },
+        {
+          "text": "Nine times as large",
+          "rationale": "rₙ=n²a₀."
+        },
+        {
+          "text": "Unchanged",
+          "rationale": "Different Bohr levels have different radii."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c036",
+      "subject": "physics",
+      "unitId": "neet26-physics-18",
+      "conceptId": "physics-nuclear-binding",
+      "stem": "Why can fusion of light nuclei release energy?",
+      "choices": [
+        {
+          "text": "The products can have greater binding energy per nucleon",
+          "rationale": "A higher binding energy per nucleon can correspond to a lower total rest mass."
+        },
+        {
+          "text": "Nucleon number necessarily increases",
+          "rationale": "Nucleon number is conserved in the usual nuclear reaction accounting."
+        },
+        {
+          "text": "Rest mass must increase in an energy-releasing reaction",
+          "rationale": "Energy release corresponds to a decrease in total rest mass."
+        },
+        {
+          "text": "Every fusion reaction releases the same energy",
+          "rationale": "Energy changes depend on the particular reactants and products."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c037",
+      "subject": "physics",
+      "unitId": "neet26-physics-19",
+      "conceptId": "physics-semiconductor-devices",
+      "stem": "In an intrinsic semiconductor at thermal equilibrium, how do electron and hole concentrations compare?",
+      "choices": [
+        {
+          "text": "They are equal",
+          "rationale": "Thermal generation creates electron-hole pairs."
+        },
+        {
+          "text": "Electron concentration is always zero",
+          "rationale": "Thermal excitation can create conduction electrons."
+        },
+        {
+          "text": "Hole concentration is always zero",
+          "rationale": "Electron excitation leaves holes."
+        },
+        {
+          "text": "Electron concentration is necessarily twice hole concentration",
+          "rationale": "Intrinsic charge balance gives equal carrier concentrations."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c038",
+      "subject": "physics",
+      "unitId": "neet26-physics-19",
+      "conceptId": "physics-logic-gates",
+      "stem": "For an OR gate followed by an inverter, which input pair produces output 1?",
+      "choices": [
+        {
+          "text": "0,1",
+          "rationale": "OR is 1 and inversion gives 0."
+        },
+        {
+          "text": "0,0",
+          "rationale": "OR output is 0 only for both low, then NOT makes it 1."
+        },
+        {
+          "text": "1,0",
+          "rationale": "OR is 1 and inversion gives 0."
+        },
+        {
+          "text": "1,1",
+          "rationale": "OR is 1 and inversion gives 0."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c039",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-mechanics",
+      "stem": "A spring experiment plots applied force F versus extension x within the elastic range. Which feature gives spring constant?",
+      "choices": [
+        {
+          "text": "Intercept on the extension axis regardless of calibration",
+          "rationale": "Offset may reflect zero error, not stiffness."
+        },
+        {
+          "text": "Area under the graph divided by force",
+          "rationale": "This does not directly give k."
+        },
+        {
+          "text": "Slope ΔF/Δx",
+          "rationale": "Hooke law F=kx for force magnitude."
+        },
+        {
+          "text": "Reciprocal of slope",
+          "rationale": "That would describe compliance."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c040",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-electric",
+      "stem": "A graph of voltage across an ohmic resistor against current is linear with slope 5 V/A. What resistance does it indicate?",
+      "choices": [
+        {
+          "text": "0.2 Ω",
+          "rationale": "This is conductance numerically."
+        },
+        {
+          "text": "25 Ω",
+          "rationale": "Squaring slope is unnecessary."
+        },
+        {
+          "text": "5 A",
+          "rationale": "Slope is voltage per current, not current."
+        },
+        {
+          "text": "5 Ω",
+          "rationale": "V=IR, and V/I has unit ohm."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c041",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-optics",
+      "stem": "A converging lens forms a sharp real image of a distant object on a screen 18 cm from its optical centre. What is the approximate focal length?",
+      "choices": [
+        {
+          "text": "18 cm",
+          "rationale": "Parallel incident rays converge near the focal plane."
+        },
+        {
+          "text": "36 cm",
+          "rationale": "This doubles the measured distance without justification."
+        },
+        {
+          "text": "9 cm",
+          "rationale": "This halves the image distance incorrectly."
+        },
+        {
+          "text": "0 cm",
+          "rationale": "The focal length is finite."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c042",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-thermal-transfer",
+      "stem": "A 0.20 kg metal sample of specific heat 500 J kg⁻¹ K⁻¹ cools by 30 K with no phase change. How much heat does it release?",
+      "choices": [
+        {
+          "text": "15000 J",
+          "rationale": "This omits the mass factor."
+        },
+        {
+          "text": "3000 J",
+          "rationale": "Magnitude mcΔT=0.20×500×30."
+        },
+        {
+          "text": "100 J",
+          "rationale": "This is heat capacity, not heat released."
+        },
+        {
+          "text": "300 J",
+          "rationale": "A factor of ten is missing."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}

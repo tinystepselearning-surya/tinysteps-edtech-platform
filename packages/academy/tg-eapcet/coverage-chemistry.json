@@ -1,0 +1,992 @@
+[
+  {
+    "id": "tg-chem-058",
+    "chapterId": "tg-atomic-structure",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-atomic-structure-c1"
+    ],
+    "stem": "Which feature was central to Bohr's hydrogen atom model?",
+    "choices": [
+      "Discrete allowed electron energies",
+      "Continuous spectrum of allowed energies",
+      "No nucleus",
+      "Electrons stationary inside nucleus"
+    ],
+    "correctIndex": 0,
+    "solution": "Bohr postulated allowed stationary states with quantised energies.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-059",
+    "chapterId": "tg-atomic-structure",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-atomic-structure-c2"
+    ],
+    "stem": "Hydrogen electron drops from energy −1.5 eV to −3.4 eV. Photon energy?",
+    "choices": [
+      "4.9 eV",
+      "−1.9 eV",
+      "3.4 eV",
+      "1.9 eV"
+    ],
+    "correctIndex": 3,
+    "solution": "Emitted energy=initial minus final=−1.5+3.4=1.9.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-060",
+    "chapterId": "tg-chemistry-02",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-02-c1"
+    ],
+    "stem": "Across period 3 from Na to Cl, atomic radius generally does what?",
+    "choices": [
+      "Increases",
+      "Remains exactly constant",
+      "Decreases",
+      "Becomes zero"
+    ],
+    "correctIndex": 2,
+    "solution": "Increasing effective nuclear charge pulls same-shell electrons closer.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-061",
+    "chapterId": "tg-chemistry-03",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-03-c1"
+    ],
+    "stem": "Number of lone pairs on nitrogen in neutral NH₃ Lewis structure?",
+    "choices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "correctIndex": 1,
+    "solution": "Nitrogen has five valence electrons, three form bonds and two remain as one lone pair.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-062",
+    "chapterId": "tg-chemistry-03",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-03-c3"
+    ],
+    "stem": "Hybridisation of carbon in methane in standard valence-bond model?",
+    "choices": [
+      "sp",
+      "sp²",
+      "dsp²",
+      "sp³"
+    ],
+    "correctIndex": 3,
+    "solution": "Four equivalent tetrahedral bonding directions are represented by sp³ hybrids.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-063",
+    "chapterId": "tg-chemistry-03",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-03-c4"
+    ],
+    "stem": "Bond order of N₂ if 8 bonding and 2 antibonding valence electrons are counted?",
+    "choices": [
+      "5",
+      "6",
+      "3",
+      "1"
+    ],
+    "correctIndex": 2,
+    "solution": "Bond order=(8−2)/2=3.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-064",
+    "chapterId": "tg-chemistry-04",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-04-c3"
+    ],
+    "stem": "At fixed temperature, stronger intermolecular attractions in comparable liquids generally lead to what vapour pressure?",
+    "choices": [
+      "Higher",
+      "Lower",
+      "Always identical",
+      "Infinite"
+    ],
+    "correctIndex": 1,
+    "solution": "Stronger attractions make escape from liquid to vapour less favourable.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-065",
+    "chapterId": "tg-chemistry-05",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-05-c2"
+    ],
+    "stem": "Compound contains 40% C, 6.67% H, 53.33% O by mass. Use C=12,H=1,O=16. Empirical formula?",
+    "choices": [
+      "CH₂O",
+      "C₂H₄O₂",
+      "CHO",
+      "CH₄O"
+    ],
+    "correctIndex": 0,
+    "solution": "For 100 g, mole amounts≈3.33,6.67,3.33; divide by 3.33 for 1:2:1.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-066",
+    "chapterId": "tg-chemistry-06",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-06-c1"
+    ],
+    "stem": "Reaction at constant pressure releases 25 kJ heat per mole, with only PV work. Enthalpy change?",
+    "choices": [
+      "+25 kJ/mol",
+      "0",
+      "−25 kJ/mol",
+      "−50 kJ/mol"
+    ],
+    "correctIndex": 2,
+    "solution": "At constant pressure qₚ=ΔH, heat release is negative.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-067",
+    "chapterId": "tg-chemistry-06",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-06-c3"
+    ],
+    "stem": "Which phase change normally increases entropy of the substance at equilibrium?",
+    "choices": [
+      "Gas to liquid",
+      "Liquid to gas",
+      "Liquid to solid",
+      "Gas to solid"
+    ],
+    "correctIndex": 1,
+    "solution": "Vapour has more accessible molecular configurations.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-068",
+    "chapterId": "tg-chemistry-06",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-06-c4"
+    ],
+    "stem": "At 300 K, ΔH=−20 kJ/mol and ΔS=−50 J/mol/K. ΔG?",
+    "choices": [
+      "−5 kJ/mol",
+      "−35 kJ/mol",
+      "+5 kJ/mol",
+      "−15020 kJ/mol"
+    ],
+    "correctIndex": 0,
+    "solution": "Convert ΔS to −0.05 kJ/mol/K; ΔG=−20−300(−0.05)=−5.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-069",
+    "chapterId": "tg-chemistry-07",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-07-c1"
+    ],
+    "stem": "For equilibrium N₂(g)+3H₂(g)⇌2NH₃(g), which Kc expression is correct?",
+    "choices": [
+      "[N₂][H₂]³/[NH₃]²",
+      "[NH₃]/([N₂][H₂])",
+      "[NH₃]²/[H₂]³",
+      "[NH₃]²/([N₂][H₂]³)"
+    ],
+    "correctIndex": 3,
+    "solution": "Product concentrations raised to coefficients divided by reactant terms.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-070",
+    "chapterId": "tg-chemistry-07",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-07-c2"
+    ],
+    "stem": "At 25°C, ideal dilute NaOH has pOH 4. pH?",
+    "choices": [
+      "4",
+      "10",
+      "14",
+      "−4"
+    ],
+    "correctIndex": 1,
+    "solution": "pH+pOH=14 at 25°C.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-071",
+    "chapterId": "tg-chemistry-07",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-07-c4"
+    ],
+    "stem": "Sparingly soluble AB(s)⇌A⁺+B⁻ has Ksp=9×10⁻¹⁰ in ideal pure water. Molar solubility?",
+    "choices": [
+      "3×10⁻⁵ M",
+      "9×10⁻¹⁰ M",
+      "9×10⁻⁵ M",
+      "3×10⁻¹⁰ M"
+    ],
+    "correctIndex": 0,
+    "solution": "Ksp=s², so s=√(9×10⁻¹⁰).",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-072",
+    "chapterId": "tg-chemistry-08",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-08-c1"
+    ],
+    "stem": "Which is an example of an ionic saline hydride?",
+    "choices": [
+      "CH₄",
+      "NH₃",
+      "H₂S",
+      "NaH"
+    ],
+    "correctIndex": 3,
+    "solution": "Sodium hydride consists of Na⁺ and H⁻.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-073",
+    "chapterId": "tg-chemistry-09",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-09-c3"
+    ],
+    "stem": "Which pair illustrates the classic diagonal relationship in the periodic table?",
+    "choices": [
+      "Na and Mg",
+      "Li and Be",
+      "Li and Mg",
+      "K and Ca"
+    ],
+    "correctIndex": 2,
+    "solution": "Lithium and magnesium share similarities in several compound properties.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-074",
+    "chapterId": "tg-chemistry-10",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-10-c3"
+    ],
+    "stem": "Borax is commonly represented by which formula?",
+    "choices": [
+      "Na₂B₄O₇·10H₂O",
+      "NaCl",
+      "Na₂CO₃·10H₂O",
+      "H₃PO₄"
+    ],
+    "correctIndex": 0,
+    "solution": "Borax decahydrate is sodium tetraborate decahydrate.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-075",
+    "chapterId": "tg-chemistry-11",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-11-c1"
+    ],
+    "stem": "Down group 14, stability of +2 oxidation state generally changes how?",
+    "choices": [
+      "Decreases",
+      "Always zero",
+      "Exactly unchanged",
+      "Increases"
+    ],
+    "correctIndex": 3,
+    "solution": "Inert-pair effect favours lower oxidation state in heavier elements.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-076",
+    "chapterId": "tg-chemistry-12",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-12-c1"
+    ],
+    "stem": "Which pollutant is a major precursor of sulfuric acid in acid rain?",
+    "choices": [
+      "O₂",
+      "N₂",
+      "SO₂",
+      "Ar"
+    ],
+    "correctIndex": 2,
+    "solution": "Sulfur dioxide can oxidise and form sulfuric acid in atmosphere.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-077",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-13-c1"
+    ],
+    "stem": "IUPAC name of CH₃CH(CH₃)CH₂CH₃?",
+    "choices": [
+      "3-methylbutane",
+      "2-methylbutane",
+      "2-methylpentane",
+      "Pent-2-ene"
+    ],
+    "correctIndex": 1,
+    "solution": "Longest chain has four carbons; branch gets locant 2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-078",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-13-c3"
+    ],
+    "stem": "Which substituent shows a strong electron-withdrawing inductive effect relative to hydrogen?",
+    "choices": [
+      "−CH₃",
+      "−C₂H₅",
+      "−CH(CH₃)₂",
+      "−NO₂"
+    ],
+    "correctIndex": 3,
+    "solution": "Nitro group withdraws electron density through sigma bonds.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-079",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-13-c4"
+    ],
+    "stem": "Which method best separates two miscible liquids with close boiling points?",
+    "choices": [
+      "Filtration",
+      "Magnetic separation",
+      "Fractional distillation",
+      "Sublimation"
+    ],
+    "correctIndex": 2,
+    "solution": "Repeated vapour-liquid equilibria improve separation.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-080",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-13-c5"
+    ],
+    "stem": "Major product of catalytic hydrogenation of ethene with one equivalent H₂?",
+    "choices": [
+      "Ethyne",
+      "Ethane",
+      "Ethanol",
+      "Ethanal"
+    ],
+    "correctIndex": 1,
+    "solution": "Hydrogen adds across C=C, forming saturated C₂H₆.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-081",
+    "chapterId": "tg-chemistry-14",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-14-c4"
+    ],
+    "stem": "In ideal Schottky defect of NaCl-type crystal, what happens to density?",
+    "choices": [
+      "Decreases",
+      "Increases",
+      "Remains exactly constant",
+      "Becomes zero"
+    ],
+    "correctIndex": 0,
+    "solution": "Equal numbers of cation and anion vacancies reduce mass in comparable volume.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-082",
+    "chapterId": "tg-chemistry-15",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-15-c1"
+    ],
+    "stem": "0.25 mol solute in 500 mL final solution. Molarity?",
+    "choices": [
+      "0.125 M",
+      "2 M",
+      "0.50 M",
+      "0.25 M"
+    ],
+    "correctIndex": 2,
+    "solution": "Moles per litre=0.25/0.5.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-083",
+    "chapterId": "tg-chemistry-15",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-15-c2"
+    ],
+    "stem": "Ideal solution has nonvolatile solute and solvent mole fraction 0.8. Pure solvent vapour pressure 100 kPa. Solution vapour pressure?",
+    "choices": [
+      "20 kPa",
+      "80 kPa",
+      "125 kPa",
+      "100 kPa"
+    ],
+    "correctIndex": 1,
+    "solution": "Raoult law p=xsolvent p°=80.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-084",
+    "chapterId": "tg-chemistry-16",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-16-c2"
+    ],
+    "stem": "Conductance of resistor-like electrolyte cell with resistance 200 Ω?",
+    "choices": [
+      "0.005 S",
+      "200 S",
+      "0.02 S",
+      "100 S"
+    ],
+    "correctIndex": 0,
+    "solution": "Conductance=1/R=1/200.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-085",
+    "chapterId": "tg-chemistry-16",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-16-c3"
+    ],
+    "stem": "Rate law r=k[A]². If [A] triples at fixed conditions, rate factor?",
+    "choices": [
+      "3",
+      "6",
+      "1/9",
+      "9"
+    ],
+    "correctIndex": 3,
+    "solution": "Rate proportional to square of concentration.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-086",
+    "chapterId": "tg-chemistry-16",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-16-c4"
+    ],
+    "stem": "At fixed temperature, how does an effective catalyst usually increase reaction rate?",
+    "choices": [
+      "Raises reaction enthalpy",
+      "Alternative pathway with lower activation barrier",
+      "Changes equilibrium constant",
+      "Increases molecular mass"
+    ],
+    "correctIndex": 1,
+    "solution": "Catalyst changes kinetic pathway, not equilibrium thermodynamics.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-087",
+    "chapterId": "tg-chemistry-17",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-17-c4"
+    ],
+    "stem": "Milk is commonly classified as what type of colloidal dispersion?",
+    "choices": [
+      "Oil-in-water emulsion",
+      "Gas in solid",
+      "Solid in gas",
+      "True solution only"
+    ],
+    "correctIndex": 0,
+    "solution": "Fat droplets are dispersed in aqueous continuous phase.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-088",
+    "chapterId": "tg-chemistry-18",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-18-c2"
+    ],
+    "stem": "Which method is used industrially to extract highly reactive aluminium from alumina?",
+    "choices": [
+      "Simple filtration",
+      "Direct water washing",
+      "Magnetic separation alone",
+      "Electrolysis of molten electrolyte"
+    ],
+    "correctIndex": 3,
+    "solution": "Alumina dissolved in molten cryolite is electrolytically reduced.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-089",
+    "chapterId": "tg-chemistry-19",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-19-c1"
+    ],
+    "stem": "Among F₂, Cl₂, Br₂, I₂ at ordinary conditions, which is strongest oxidising agent in standard aqueous reduction-potential comparison?",
+    "choices": [
+      "Cl₂",
+      "Br₂",
+      "F₂",
+      "I₂"
+    ],
+    "correctIndex": 2,
+    "solution": "Fluorine has highest standard reduction potential among these halogens.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-090",
+    "chapterId": "tg-chemistry-20",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-20-c1"
+    ],
+    "stem": "Why do many transition-metal ions form coloured compounds?",
+    "choices": [
+      "Electronic transitions involving split d orbitals",
+      "All d orbitals are always empty",
+      "All compounds emit X-rays",
+      "Only nuclear transitions"
+    ],
+    "correctIndex": 0,
+    "solution": "Ligand fields can split partially filled d levels, allowing visible absorption.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-091",
+    "chapterId": "tg-chemistry-20",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-20-c3"
+    ],
+    "stem": "Which geometry permits cis and trans isomers of [MA₂B₂] with monodentate ligands?",
+    "choices": [
+      "Linear",
+      "Tetrahedral with equivalent sites",
+      "Isolated atom",
+      "Square planar"
+    ],
+    "correctIndex": 3,
+    "solution": "Adjacent and opposite positions differ in square-planar complexes.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-092",
+    "chapterId": "tg-chemistry-20",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-20-c4"
+    ],
+    "stem": "In octahedral crystal field, which d set lies lower in energy?",
+    "choices": [
+      "e_g",
+      "Both always equal",
+      "t₂g",
+      "All d orbitals absent"
+    ],
+    "correctIndex": 2,
+    "solution": "t₂g orbitals point between ligands and experience less repulsion.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-093",
+    "chapterId": "tg-chemistry-21",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-21-c1"
+    ],
+    "stem": "Which is a typical chain-growth addition polymer?",
+    "choices": [
+      "Nylon-6,6",
+      "Polyethylene",
+      "Polyester from diol and diacid",
+      "Protein"
+    ],
+    "correctIndex": 1,
+    "solution": "Ethene double bonds open during chain propagation.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-094",
+    "chapterId": "tg-chemistry-21",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-21-c4"
+    ],
+    "stem": "Which polymer is known as a biodegradable polyester?",
+    "choices": [
+      "PVC",
+      "PTFE",
+      "Polystyrene",
+      "PHBV"
+    ],
+    "correctIndex": 3,
+    "solution": "PHBV is a microbial polyester susceptible to biological degradation.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-095",
+    "chapterId": "tg-chemistry-22",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-22-c1"
+    ],
+    "stem": "Which carbohydrate is a nonreducing disaccharide?",
+    "choices": [
+      "Maltose",
+      "Lactose",
+      "Sucrose",
+      "Glucose"
+    ],
+    "correctIndex": 2,
+    "solution": "Both anomeric carbons are involved in sucrose linkage.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-096",
+    "chapterId": "tg-chemistry-22",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-22-c3"
+    ],
+    "stem": "Which base occurs in RNA in place of thymine in typical nucleic acid structure?",
+    "choices": [
+      "Guanine",
+      "Uracil",
+      "Adenine",
+      "Cytosine"
+    ],
+    "correctIndex": 1,
+    "solution": "RNA commonly uses uracil instead of thymine.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-097",
+    "chapterId": "tg-chemistry-22",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-22-c4"
+    ],
+    "stem": "Which vitamin is required for normal blood clotting factor activation?",
+    "choices": [
+      "Vitamin K",
+      "Vitamin C",
+      "Vitamin B₁",
+      "Vitamin D"
+    ],
+    "correctIndex": 0,
+    "solution": "Vitamin K supports gamma-carboxylation of certain clotting proteins.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-098",
+    "chapterId": "tg-chemistry-23",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-23-c1"
+    ],
+    "stem": "Which drug class is intended to relieve pain?",
+    "choices": [
+      "Antacids only",
+      "Antiseptics only",
+      "Analgesics",
+      "Antihistamines only"
+    ],
+    "correctIndex": 2,
+    "solution": "Analgesics reduce pain perception or signalling.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-099",
+    "chapterId": "tg-chemistry-24",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-24-c2"
+    ],
+    "stem": "In typical aqueous hydroxide substitution, CH₃Br gives which organic product?",
+    "choices": [
+      "Methane",
+      "Methanol",
+      "Ethene",
+      "Ethanol"
+    ],
+    "correctIndex": 1,
+    "solution": "OH⁻ replaces bromide on methyl carbon.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-100",
+    "chapterId": "tg-chemistry-25",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-25-c1"
+    ],
+    "stem": "Which compound is an ether?",
+    "choices": [
+      "CH₃OCH₃",
+      "CH₃CH₂OH",
+      "CH₃CHO",
+      "CH₃COOH"
+    ],
+    "correctIndex": 0,
+    "solution": "Ether oxygen connects two carbon groups.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-101",
+    "chapterId": "tg-chemistry-25",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-25-c3"
+    ],
+    "stem": "Which listed compound contains a carboxyl group?",
+    "choices": [
+      "Ethanol",
+      "Ethanal",
+      "Ethene",
+      "Ethanoic acid"
+    ],
+    "correctIndex": 3,
+    "solution": "Carboxyl group is −COOH.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-chem-102",
+    "chapterId": "tg-chemistry-26",
+    "subject": "chemistry",
+    "conceptIds": [
+      "tg-chemistry-26-c2"
+    ],
+    "stem": "Aniline treated with nitrous acid at 0–5°C typically forms what intermediate?",
+    "choices": [
+      "Benzene directly only",
+      "Benzenediazonium salt",
+      "Cyclohexane",
+      "Ethylamine"
+    ],
+    "correctIndex": 1,
+    "solution": "A primary aromatic amine undergoes diazotisation at low temperature.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  }
+]

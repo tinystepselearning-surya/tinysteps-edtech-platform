@@ -1,0 +1,108 @@
+[
+  {
+    "id": "p187b5-chapter-01",
+    "title": "Complex conjugate product",
+    "conceptIds": [
+      "math-complex-arithmetic"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Let z=2−5i. Find the real number z times its complex conjugate.",
+      "solution": "The complex conjugate is 2+5i. Their product is (2−5i)(2+5i)=4−25i²=4+25=29. In general the product of a complex number and its conjugate equals its squared modulus.",
+      "answer": {
+        "type": "numeric",
+        "value": "29"
+      }
+    }
+  },
+  {
+    "id": "p187b5-chapter-02",
+    "title": "Diagonal matrix multiplication",
+    "conceptIds": [
+      "math-matrix-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A is the diagonal matrix diag(2,3) and B is diag(4,5). Find the sum of the two diagonal entries of AB.",
+      "solution": "Multiplying diagonal matrices multiplies corresponding diagonal entries, so AB=diag(2×4,3×5)=diag(8,15). Adding the diagonal entries gives 8+15=23.",
+      "answer": {
+        "type": "numeric",
+        "value": "23"
+      }
+    }
+  },
+  {
+    "id": "p187b5-chapter-03",
+    "title": "Polynomial derivative at a point",
+    "conceptIds": [
+      "math-derivative-rules"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For f(x)=x³+2x, find f′(2).",
+      "solution": "The power rule gives the derivative of x³ as 3x². The derivative of 2x is 2, so f′(x)=3x²+2. Substitution of x=2 gives 3×4+2=14.",
+      "answer": {
+        "type": "numeric",
+        "value": "14"
+      }
+    }
+  },
+  {
+    "id": "p187b5-chapter-04",
+    "title": "Thermodynamic state function",
+    "conceptIds": [
+      "chem-thermo-state"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A closed system undergoes two different processes between the same initial and final equilibrium states. Which quantity must have the same change in both processes?",
+      "solution": "Internal energy is a thermodynamic state function. Its change depends only on the initial and final states, not on the path taken. Heat and work describe energy transfer during a process and can differ between the two paths.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "option-b",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Heat transferred",
+            "rationale": "Heat is path-dependent energy transfer and need not agree between the processes."
+          },
+          {
+            "id": "option-b",
+            "text": "Internal energy",
+            "rationale": "Internal energy is a state function, so equal endpoint states give the same change."
+          },
+          {
+            "id": "option-c",
+            "text": "Work done",
+            "rationale": "Work depends on the process path, for example on the pressure-volume history."
+          },
+          {
+            "id": "option-d",
+            "text": "Elapsed process time",
+            "rationale": "The state endpoints do not specify how long each process takes."
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash,generateKeyPairSync,sign} from 'node:crypto';
+import {createReviewProposal,approvalPayload,verifyReviewApprovals,publish} from './admissions-publication-review.mjs';
+const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+function fixture(){
+ const body={mode:'EDITORIAL_SOURCE_ONLY',productionAuthorized:false,publicationEnabled:false,institution:{canonicalOrganisationId:null,legalIdentityVerified:false},campuses:Array.from({length:9},()=>({canonicalCampusId:null,identityVerified:false})),programmes:Array.from({length:7},()=>({programmeId:null,courseId:null,availability:'UNKNOWN'})),combinations:Array.from({length:63},()=>({offeringId:null,availability:'UNKNOWN',publication:'BLOCKED'})),fees:{approved:false,amountMinor:null},intake:{confirmedCapacity:null,availableSeats:null,admissionsOpen:false},online:{pricesApproved:false,canonicalOrganisationId:null,physicalCampusAllowed:false}};
+ const snapshot={...body,contentHash:digest(body)},meta={publicCommit:'a'.repeat(40),adminCommit:'b'.repeat(40),evidenceHash:'c'.repeat(64),revision:1,previousReceiptHash:null};
+ const proposal=createReviewProposal(snapshot,meta),now=100000,roles=['configuration-reviewer','release-reviewer'];
+ const keypairs=roles.map(()=>generateKeyPairSync('ed25519'));
+ const trust=roles.map((role,i)=>({role,principal:'sample-reviewer-'+i,active:true,scope:proposal.scope,publicKey:keypairs[i].publicKey.export({type:'spki',format:'pem'})}));
+ const approve=(p=proposal,t=trust,expiry=now+1000)=>t.map((x,i)=>{const payload=approvalPayload(p,x.role,x.principal,expiry);return {payload,signature:sign(null,Buffer.from(JSON.stringify(payload)),keypairs[i].privateKey).toString('base64url')};});
+ return {snapshot,meta,proposal,trust,approve,context:{trust,currentRevision:0,currentReceiptHash:null,now}};
+}
+test('two independent signatures produce a non-publishable receipt',()=>{const f=fixture(),r=verifyReviewApprovals(f.proposal,f.approve(),f.context);assert.equal(r.productionAuthorized,false);assert.equal(r.publicationEnabled,false);assert.throws(()=>publish(r),/not allocated/);assert.throws(()=>verifyReviewApprovals(f.proposal,f.approve(),{...f.context,currentRevision:1,currentReceiptHash:r.receiptHash}));});
+test('missing, duplicate, altered, expired and revoked approvals fail',()=>{const f=fixture(),a=f.approve();assert.throws(()=>verifyReviewApprovals(f.proposal,[a[0]],f.context));assert.throws(()=>verifyReviewApprovals(f.proposal,[a[0],a[0]],f.context));assert.throws(()=>verifyReviewApprovals({...f.proposal,evidenceHash:'d'.repeat(64)},a,f.context));assert.throws(()=>verifyReviewApprovals(f.proposal,f.approve(f.proposal,f.trust,f.context.now),f.context));assert.throws(()=>verifyReviewApprovals(f.proposal,a,{...f.context,trust:[f.trust[0],{...f.trust[1],active:false}]}));assert.throws(()=>verifyReviewApprovals(f.proposal,[a[0],{...a[1],signature:a[0].signature}],f.context));const same=f.trust.map(x=>({...x,principal:'same-reviewer'}));assert.throws(()=>verifyReviewApprovals(f.proposal,f.approve(f.proposal,same),{...f.context,trust:same}));});
+test('snapshot tampering and commercial activation denied',()=>{const f=fixture();assert.throws(()=>createReviewProposal({...f.snapshot,fees:{approved:true,amountMinor:10}},f.meta));const {contentHash,...body}=f.snapshot;body.fees={approved:true,amountMinor:10};assert.throws(()=>createReviewProposal({...body,contentHash:digest(body)},f.meta));});

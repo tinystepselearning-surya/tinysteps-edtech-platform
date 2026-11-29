@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "0daebcd105af4bc041de5846516460b2d85e7d31",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "registryManifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
+    "contractManifestBlob": "f306f2a83d516d483fd04ebdd4774cd65c508915"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "canonicalFamilies": [
+    {
+      "code": "TEN",
+      "collectionCandidate": "tenants",
+      "itemRefs": [
+        "TEN-1001",
+        "TEN-1002",
+        "TEN-1003"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ORG",
+      "collectionCandidate": "organisations",
+      "itemRefs": [
+        "ORG-1001",
+        "ORG-1002",
+        "ORG-1003",
+        "ORG-1004",
+        "ORG-1005",
+        "ORG-1006",
+        "ORG-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CAM",
+      "collectionCandidate": "campuses",
+      "itemRefs": [
+        "CAM-1001",
+        "CAM-1002",
+        "CAM-1003",
+        "CAM-1004",
+        "CAM-1005",
+        "CAM-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "PER",
+      "collectionCandidate": "people",
+      "itemRefs": [
+        "PER-1001",
+        "PER-1002",
+        "PER-1003",
+        "PER-1004",
+        "PER-1005",
+        "PER-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CNT",
+      "collectionCandidate": "personContacts",
+      "itemRefs": [
+        "CNT-1001",
+        "CNT-1002",
+        "CNT-1003",
+        "CNT-1004",
+        "CNT-1005",
+        "CNT-1006",
+        "CNT-1007",
+        "CNT-1008",
+        "CNT-1009",
+        "CNT-1010"
+      ],
+      "approved": false
+    },
+    {
+      "code": "LED",
+      "collectionCandidate": "leads",
+      "itemRefs": [
+        "LED-1001",
+        "LED-1002",
+        "LED-1003",
+        "LED-1004",
+        "LED-1005",
+        "LED-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "INQ",
+      "collectionCandidate": "leads/{leadId}/inquiries",
+      "itemRefs": [
+        "INQ-1001",
+        "INQ-1002",
+        "INQ-1003",
+        "INQ-1004",
+        "INQ-1005",
+        "INQ-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CMP",
+      "collectionCandidate": "campaigns",
+      "itemRefs": [
+        "CMP-1001",
+        "CMP-1002",
+        "CMP-1003",
+        "CMP-1004",
+        "CMP-1005"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ADC",
+      "collectionCandidate": "admissionCases",
+      "itemRefs": [
+        "ADC-1001",
+        "ADC-1002",
+        "ADC-1003",
+        "ADC-1004",
+        "ADC-1005",
+        "ADC-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ARQ",
+      "collectionCandidate": "admissionRecommendations",
+      "itemRefs": [
+        "ARQ-1001",
+        "ARQ-1002",
+        "ARQ-1003",
+        "ARQ-1004",
+        "ARQ-1005",
+        "ARQ-1006",
+        "ARQ-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CNS",
+      "collectionCandidate": "consentRecords",
+      "itemRefs": [
+        "CNS-1001",
+        "CNS-1002",
+        "CNS-1003",
+        "CNS-1004",
+        "CNS-1005",
+        "CNS-1006",
+        "CNS-1007",
+        "CNS-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "LRN",
+      "collectionCandidate": "learnerProfiles",
+      "itemRefs": [
+        "LRN-1001",
+        "LRN-1002",
+        "LRN-1003",
+        "LRN-1004",
+        "LRN-1005"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ENR",
+      "collectionCandidate": "enrollments",
+      "itemRefs": [
+        "ENR-1001",
+        "ENR-1002",
+        "ENR-1003",
+        "ENR-1004",
+        "ENR-1005",
+        "ENR-1006",
+        "ENR-1007",
+        "ENR-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "AUD",
+      "collectionCandidate": "auditLogs",
+      "itemRefs": [
+        "AUD-1001",
+        "AUD-1002",
+        "AUD-1003",
+        "AUD-1004",
+        "AUD-1005",
+        "AUD-1006",
+        "AUD-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "OUT",
+      "collectionCandidate": "outboxEvents",
+      "itemRefs": [
+        "OUT-1001",
+        "OUT-1002",
+        "OUT-1003",
+        "OUT-1004",
+        "OUT-1005",
+        "OUT-1006",
+        "OUT-1007",
+        "OUT-1008"
+      ],
+      "approved": false
+    }
+  ],
+  "coreFamilies": [
+    "INQ",
+    "LED",
+    "ADC"
+  ],
+  "commandReferences": [
+    {
+      "name": "intakeInquiry",
+      "roleIds": [
+        "acquisition"
+      ],
+      "gapRefs": [
+        "prospect-contact",
+        "prospect-consent"
+      ],
+      "availability": "held"
+    },
+    {
+      "name": "qualifyLead",
+      "roleIds": [
+        "acquisition"
+      ],
+      "gapRefs": [
+        "qualification-evidence"
+      ],
+      "availability": "held"
+    },
+    {
+      "name": "openCase",
+      "roleIds": [
+        "central-admissions"
+      ],
+      "gapRefs": [],
+      "availability": "held"
+    }
+  ],
+  "reviewAuthority": {
+    "acquisition": [
+      "crm-acquisition-physical-review",
+      "crm-acquisition-online-review"
+    ],
+    "case": [
+      "crm-case-physical-review",
+      "crm-case-online-review"
+    ],
+    "grantIssuerEnabled": false,
+    "businessRoleGranted": false
+  },
+  "reviewPolicy": {
+    "syntheticOnly": true,
+    "contactCapture": false,
+    "consentCapture": false,
+    "explicitLeadLinkOnly": true,
+    "automaticIdentityMerge": false,
+    "oneCasePerLead": true,
+    "actualQualification": false,
+    "actualAdmission": false,
+    "canonicalWrites": false,
+    "financialWrites": false,
+    "publicIntake": false,
+    "canonicalAuditEvidence": true,
+    "canonicalWritesMeaning": "no canonical CRM, identity, consent, enrolment or finance writes; existing emulator auditLogs only",
+    "syntheticSubmissionSource": "synthetic-review",
+    "maxInquiriesPerLead": 1000,
+    "appendAfterQualification": false,
+    "conversionMetricEnabled": false
+  },
+  "metrics": [
+    {
+      "id": "inquiries",
+      "grain": "distinct-inquiry-receipt",
+      "source": "INQ",
+      "tier": 2
+    },
+    {
+      "id": "leads",
+      "grain": "distinct-lead-in-defined-cohort",
+      "source": "LED",
+      "tier": 2
+    },
+    {
+      "id": "cases",
+      "grain": "distinct-admission-case",
+      "source": "ADC",
+      "tier": 2
+    },
+    {
+      "id": "confirmed-conversions",
+      "grain": "verified-eligible-enrollment-receipt",
+      "source": "ENR",
+      "tier": 2,
+      "definition": "held-cohort-window-and-receipt-contract",
+      "referralReadyCounts": false
+    }
+  ],
+  "heldGaps": [
+    "assignment",
+    "admissions-task",
+    "visit",
+    "application",
+    "prospect-contact",
+    "prospect-consent",
+    "referral",
+    "publication-evidence",
+    "closure-evidence",
+    "qualification-evidence"
+  ],
+  "extensionAllocation": null,
+  "productionEndpoint": null
+}

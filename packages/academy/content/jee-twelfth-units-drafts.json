@@ -373,7 +373,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find the magnitude of (3,−2,1)+(−3,5,3).",
-      "solution": "Sum=(0,3,4); magnitude=5.",
+      "solution": "Add corresponding components: (3−3,−2+5,1+3)=(0,3,4). The magnitude is √(0²+3²+4²)=5. The magnitude of a vector sum is not generally the sum of the separate magnitudes.",
       "answer": {
         "type": "numeric",
         "value": "5"
@@ -394,29 +394,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which is the unit vector along (−3,4,0)?",
-      "solution": "Divide components by magnitude 5.",
+      "solution": "The vector has magnitude √(9+16)=5. Dividing every component by the positive magnitude preserves its direction and produces a vector of length one: (−3/5,4/5,0).",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "(3/5,4/5,0)",
-            "rationale": "Wrong x sign."
+            "rationale": "Changing the negative x-component reverses part of the original direction."
           },
           {
             "id": "choice-2",
             "text": "(−3/5,4/5,0)",
-            "rationale": "Correct: same direction, magnitude one."
+            "rationale": "Dividing all components by 5 gives length one and preserves direction."
           },
           {
             "id": "choice-3",
             "text": "(−3,4,0)",
-            "rationale": "Magnitude is five."
+            "rationale": "The original vector has magnitude 5, so it is not a unit vector."
           },
           {
             "id": "choice-4",
             "text": "(−4/5,3/5,0)",
-            "rationale": "Component ratio changes."
+            "rationale": "These components have unit magnitude but do not preserve the given direction."
           }
         ],
         "correctId": "choice-2"
@@ -437,29 +437,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find the angle between (1,2,2) and (2,1,−2).",
-      "solution": "Dot=2+2−4=0, both nonzero, angle=90°.",
+      "solution": "The dot product of the two nonzero vectors is 1×2+2×1+2×(−2)=0. Since a·b=|a||b|cos θ and neither magnitude vanishes, cos θ=0. Therefore the angle is 90°.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "0°",
-            "rationale": "Not parallel."
+            "rationale": "Parallel vectors in the same direction have positive maximum dot product."
           },
           {
             "id": "choice-2",
             "text": "60°",
-            "rationale": "Cosine is zero."
+            "rationale": "A 60° angle would give a positive nonzero dot product."
           },
           {
             "id": "choice-3",
             "text": "90°",
-            "rationale": "Correct: perpendicular."
+            "rationale": "Zero dot product for nonzero vectors establishes perpendicularity."
           },
           {
             "id": "choice-4",
             "text": "180°",
-            "rationale": "Not antiparallel."
+            "rationale": "Opposite vectors have negative maximum dot product, not zero."
           }
         ],
         "correctId": "choice-3"
@@ -480,29 +480,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find signed scalar projection of (2,−3,6) along (0,0,−2).",
-      "solution": "Dot=−12, direction magnitude=2; projection=−6.",
+      "solution": "The signed scalar projection of a along b is a·b/|b|. Here a·b=6×(−2)=−12 and |b|=2. Therefore the projection is −6, with negative sign because the relevant component opposes b.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "6",
-            "rationale": "Wrong sign."
+            "rationale": "This omits the sign of the projection along the negative z-direction."
           },
           {
             "id": "choice-2",
             "text": "−12",
-            "rationale": "Dot product, not projection."
+            "rationale": "This is the dot product before normalising by the direction magnitude."
           },
           {
             "id": "choice-3",
             "text": "−3",
-            "rationale": "Wrong axis."
+            "rationale": "This incorrectly divides by the squared magnitude rather than magnitude."
           },
           {
             "id": "choice-4",
             "text": "−6",
-            "rationale": "Correct: divide by 2."
+            "rationale": "Normalising the dot product by 2 gives the signed value −6."
           }
         ],
         "correctId": "choice-4"
@@ -523,7 +523,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Find area of triangle with vertices (0,0,0), (2,0,0), (1,5,0).",
-      "solution": "Cross product=(0,0,10), area=5.",
+      "solution": "Choose adjacent side vectors (2,0,0) and (1,5,0) from the origin. Their cross product is (0,0,10), whose magnitude is the area of the parallelogram. The triangle occupies half that area, so its area is 5 square units.",
       "answer": {
         "type": "numeric",
         "value": "5"
@@ -544,29 +544,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For a=(1,2,3), b=(2,0,1), find a×b.",
-      "solution": "Component expansion gives (2,5,−4).",
+      "solution": "Expand the cross product componentwise: (2×1−3×0, 3×2−1×1, 1×0−2×2)=(2,5,−4). This vector is perpendicular to both inputs, as its dot products with a and b are zero.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "(2,5,−4)",
-            "rationale": "Correct."
+            "rationale": "The determinant component expansion gives (2,5,−4), perpendicular to both inputs."
           },
           {
             "id": "choice-2",
             "text": "(−2,−5,4)",
-            "rationale": "Reversed factors."
+            "rationale": "This is b×a, which has the opposite direction."
           },
           {
             "id": "choice-3",
             "text": "(2,−5,−4)",
-            "rationale": "Middle sign is wrong."
+            "rationale": "This has an incorrect sign in the y-component."
           },
           {
             "id": "choice-4",
             "text": "(2,5,4)",
-            "rationale": "Last sign is wrong."
+            "rationale": "This has an incorrect sign in the z-component."
           }
         ],
         "correctId": "choice-1"
@@ -587,7 +587,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A constant 0.4 A flows for 25 s. Find charge in coulombs.",
-      "solution": "Q=It=10 C.",
+      "solution": "Electric current measures charge passing per unit time. For constant current, Q=It=0.4 A×25 s=10 C. This is the magnitude of transferred charge during the stated interval.",
       "answer": {
         "type": "numeric",
         "value": "10"
@@ -608,29 +608,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Same material and temperature: wire B is twice as long and twice the cross-sectional area of A. Find RB/RA.",
-      "solution": "R=ρL/A; factors cancel.",
+      "solution": "For a uniform wire of resistivity ρ, R=ρL/A. The same material and temperature give equal resistivity. Thus RB/RA=(2L/2A)/(L/A)=1, because doubling length and cross-sectional area has opposing effects.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2",
-            "rationale": "Area also doubles."
+            "rationale": "This includes the doubled length but ignores the doubled area."
           },
           {
             "id": "choice-2",
             "text": "1",
-            "rationale": "Correct."
+            "rationale": "The two equal factors cancel in the resistance ratio."
           },
           {
             "id": "choice-3",
             "text": "4",
-            "rationale": "Factors divide, not multiply."
+            "rationale": "This multiplies length and area factors instead of dividing by area."
           },
           {
             "id": "choice-4",
             "text": "0.5",
-            "rationale": "Length also doubles."
+            "rationale": "This includes the area change but ignores the length change."
           }
         ],
         "correctId": "choice-2"
@@ -651,29 +651,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find equivalent resistance of 6 Ω and 12 Ω in parallel.",
-      "solution": "1/R=1/6+1/12=1/4.",
+      "solution": "Parallel resistors have the same potential difference, while branch currents add. Hence 1/Req=1/6+1/12=3/12=1/4, giving Req=4 Ω. This is smaller than either individual resistance.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "18 Ω",
-            "rationale": "Series sum."
+            "rationale": "18 Ω is the series equivalent, not the parallel equivalent."
           },
           {
             "id": "choice-2",
             "text": "9 Ω",
-            "rationale": "Arithmetic average."
+            "rationale": "The arithmetic mean does not give the equivalent of parallel resistors."
           },
           {
             "id": "choice-3",
             "text": "4 Ω",
-            "rationale": "Correct."
+            "rationale": "Adding conductances gives 1/4 per ohm and therefore 4 Ω."
           },
           {
             "id": "choice-4",
             "text": "2 Ω",
-            "rationale": "Incorrect reciprocal sum."
+            "rationale": "This is smaller than the actual reciprocal-sum result of 4 Ω."
           }
         ],
         "correctId": "choice-3"
@@ -694,29 +694,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Incoming currents at a steady junction are 5 A and 2 A. One outgoing current is 3 A. Find other outgoing current.",
-      "solution": "5+2=3+I; I=4 A.",
+      "solution": "Charge conservation at a steady junction requires total incoming current to equal total outgoing current. Thus 5+2=3+I, which gives I=4 A. The signs must reflect whether current enters or leaves.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "10 A",
-            "rationale": "Wrong sign."
+            "rationale": "This adds all current magnitudes without regard to direction."
           },
           {
             "id": "choice-2",
             "text": "0 A",
-            "rationale": "Incoming exceeds 3 A."
+            "rationale": "Zero would leave an imbalance of four amperes at the junction."
           },
           {
             "id": "choice-3",
             "text": "7 A",
-            "rationale": "Known outgoing must be subtracted."
+            "rationale": "Seven amperes is total incoming current, not the second outgoing branch."
           },
           {
             "id": "choice-4",
             "text": "4 A",
-            "rationale": "Correct."
+            "rationale": "Subtracting the known outgoing current from total incoming gives 4 A."
           }
         ],
         "correctId": "choice-4"
@@ -736,8 +736,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "A 15 V cell with internal resistance 2 Ω supplies a 3 Ω load. Find external power in watts.",
-      "solution": "I=3 A; I²R=27 W.",
+      "stem": "A cell of emf 15 V and internal resistance 2 Ω supplies a 3 Ω resistive load. Find the power delivered to the external load in watts.",
+      "solution": "The internal and external resistances are in series, so total resistance is 2+3=5 Ω. Current is 15/5=3 A. The power delivered to the external load alone is I²R=3²×3=27 W, excluding internal dissipation.",
       "answer": {
         "type": "numeric",
         "value": "27"
@@ -757,30 +757,30 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "A 10 V cell with r=1 Ω supplies 4 Ω for 20 s. Find energy dissipated inside cell.",
-      "solution": "I=2 A; I²rt=80 J.",
+      "stem": "A cell of emf 10 V and internal resistance r=1 Ω supplies a 4 Ω resistive load for 20 s. Find the energy dissipated inside the cell.",
+      "solution": "Total resistance is 1+4=5 Ω, so current is 10/5=2 A. Joule heating in the internal resistance is I²rt=2²×1×20=80 J. Use the internal resistance, not the external load, for the requested loss.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "80 J",
-            "rationale": "Correct."
+            "rationale": "Using the internal resistance gives 80 J of energy dissipation."
           },
           {
             "id": "choice-2",
             "text": "320 J",
-            "rationale": "External energy."
+            "rationale": "320 J is the energy dissipated in the external 4 Ω load."
           },
           {
             "id": "choice-3",
             "text": "400 J",
-            "rationale": "Total emf energy."
+            "rationale": "400 J is the total energy supplied by the emf during the interval."
           },
           {
             "id": "choice-4",
             "text": "20 J",
-            "rationale": "Omitted current squared."
+            "rationale": "20 J does not include the correct squared-current factor."
           }
         ],
         "correctId": "choice-1"
@@ -801,7 +801,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "In [Cr(en)₂Cl₂]⁺ each en is bidentate and chlorido monodentate. Find coordination number.",
-      "solution": "Four en donor atoms plus two chlorido donors=6.",
+      "solution": "Coordination number counts donor atoms bonded directly to the central metal. Two bidentate en ligands contribute 2×2=4 donor atoms, and two monodentate chlorido ligands contribute 2. Their total is six, not the number of ligands.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -822,29 +822,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find Fe oxidation state in [Fe(CN)₆]³⁻ with each cyanido −1.",
-      "solution": "x−6=−3, x=+3.",
+      "solution": "Let the formal oxidation state of Fe be x. Each of the six cyanido ligands contributes −1 and the complex ion has charge −3. Therefore x−6=−3, giving x=+3.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "+2",
-            "rationale": "Would give −4 charge."
+            "rationale": "Iron in oxidation state +2 would produce overall charge −4."
           },
           {
             "id": "choice-2",
             "text": "+3",
-            "rationale": "Correct."
+            "rationale": "The ligand-charge balance x−6=−3 gives oxidation state +3."
           },
           {
             "id": "choice-3",
             "text": "−3",
-            "rationale": "Overall charge."
+            "rationale": "This is the charge of the entire complex ion, not the metal oxidation state."
           },
           {
             "id": "choice-4",
             "text": "+6",
-            "rationale": "Would give neutral complex."
+            "rationale": "Iron in oxidation state +6 would make this ligand combination neutral."
           }
         ],
         "correctId": "choice-2"
@@ -865,29 +865,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Otherwise identical complexes bind NO₂⁻ through N and O respectively. Identify isomerism.",
-      "solution": "Different donor atoms give linkage isomerism.",
+      "solution": "Nitrite is an ambidentate ligand that can coordinate through nitrogen or oxygen. When otherwise identical complexes differ in the donor atom through which this ligand attaches, they exhibit linkage isomerism.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Optical",
-            "rationale": "Not mirror images."
+            "rationale": "Optical isomerism concerns non-superimposable mirror-image structures."
           },
           {
             "id": "choice-2",
             "text": "Geometrical",
-            "rationale": "Connectivity differs."
+            "rationale": "Geometrical isomerism changes the relative spatial arrangement of ligands."
           },
           {
             "id": "choice-3",
             "text": "Linkage",
-            "rationale": "Correct."
+            "rationale": "Changing the donor atom of an ambidentate ligand defines linkage isomerism."
           },
           {
             "id": "choice-4",
             "text": "Ionisation",
-            "rationale": "No counter-ion exchange."
+            "rationale": "Ionisation isomerism involves exchange of coordinated and counter ions."
           }
         ],
         "correctId": "choice-3"
@@ -908,29 +908,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For ideal octahedral [MA₃B₃], which arrangement contains a 180° A–M–A angle?",
-      "solution": "Mer contains a trans pair; fac all cis.",
+      "solution": "In the facial arrangement, the three A ligands occupy one face of an octahedron and all their mutual angles are 90°. In the meridional arrangement, two A ligands lie opposite one another, producing a 180° A–M–A angle.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Fac only",
-            "rationale": "All fac pairs cis."
+            "rationale": "All pairs among the three facial A ligands are cis."
           },
           {
             "id": "choice-2",
             "text": "Both",
-            "rationale": "Fac has no trans pair."
+            "rationale": "Only the meridional arrangement contains a trans A pair."
           },
           {
             "id": "choice-3",
             "text": "Neither",
-            "rationale": "Mer has a trans pair."
+            "rationale": "The meridional arrangement does contain a 180° A–M–A angle."
           },
           {
             "id": "choice-4",
             "text": "Mer only",
-            "rationale": "Correct."
+            "rationale": "A meridional set of three A ligands contains one trans pair."
           }
         ],
         "correctId": "choice-4"
@@ -951,7 +951,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "How many unpaired electrons in octahedral low-spin d⁶?",
-      "solution": "t₂g⁶, all paired.",
+      "solution": "The octahedral crystal field splits the d orbitals into lower t₂g and higher e_g levels. For a low-spin d⁶ ion, all six electrons pair in the three t₂g orbitals before occupying e_g. The number of unpaired electrons is zero.",
       "answer": {
         "type": "numeric",
         "value": "0"
@@ -972,29 +972,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For octahedral d⁵, give high-spin then low-spin unpaired counts.",
-      "solution": "t₂g³e_g² gives five; t₂g⁵ gives one.",
+      "solution": "In octahedral high-spin d⁵, electrons occupy t₂g³e_g² singly, yielding five unpaired electrons. In low-spin d⁵, all five occupy t₂g, with two pairs and one single electron. Thus the counts are five and one respectively.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "5 and 1",
-            "rationale": "Correct."
+            "rationale": "The high-spin configuration has five singles and the low-spin configuration has one."
           },
           {
             "id": "choice-2",
             "text": "5 and 0",
-            "rationale": "Odd d count cannot all pair."
+            "rationale": "An odd total of five electrons cannot all be paired."
           },
           {
             "id": "choice-3",
             "text": "3 and 1",
-            "rationale": "High spin occupies all five orbitals singly."
+            "rationale": "High-spin octahedral d⁵ occupies all five d orbitals singly."
           },
           {
             "id": "choice-4",
             "text": "1 and 5",
-            "rationale": "Reversed states."
+            "rationale": "This reverses the high-spin and low-spin unpaired counts."
           }
         ],
         "correctId": "choice-1"

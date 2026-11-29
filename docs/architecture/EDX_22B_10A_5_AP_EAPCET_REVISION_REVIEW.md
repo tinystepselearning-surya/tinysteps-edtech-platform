@@ -1,0 +1,22 @@
+# EDX 22B.10A.5 — Gap and revision cohort verification
+
+## Verified baseline
+Draft PR #46 on dev/edx-22b-ap-eapcet. Previous head c9ae6d4336d2a61764485c7fb082958fceb246bf; CI 46246679813 succeeded. The official APSCHE 2026 Engineering and Agriculture/Pharmacy syllabus PDFs were reopened and their relevant pages inspected. The two documents are historical; 2027 verification is still outstanding. Source anchors indicate relevant historical syllabus topics, not exhaustive clause verification.
+
+## Academic development
+124 additional existing questions received explicit assistant answer re-derivations and option-specific reasoning in quality-review-batch-05a (20 gap and 53 revision questions) and -05b (51 revision questions). Cumulative 380/495 reviewed (76.8%); all 13 starter, 20 gap, 240 original subject-bank and 106 revision items now have review records. One of 116 mock additions was reviewed in an earlier increment; remaining 115 are mock items. Subject totals: mathematics 101/160, physics 90/90, chemistry 85/85, botany 48/80, zoology 56/80. Review records bind the exact question, answer, options, solution and classification snapshots. All four options have explanations. No independent faculty validation or calibrated distractor statistics claimed.
+
+Four existing revision items revised with IDs and answer indices preserved: q-044 specifies the coil rotation-axis orientation; q-092 requires computing stroke volume from ventricular volumes before calculating cardiac output; q-094 specifies a chromosomally normal mature human egg; q-106 applies ADH physiology to central diabetes insipidus. Two targeted near-repeat pairs were addressed (cardiac output and ADH), not eliminated from the same broader topics. Fourteen cumulative remediated existing items.
+
+## Starter mapping and targeted reconciliation
+All 13 starter items have a separate review-layer mapping, linked to the current fingerprint, exact starter review snapshots and historical source pages. Eleven reuse existing clusters; two explicitly distinguish determinant evaluation and singularity as finer review-only subtopics, because the frozen matrix cluster set lacks a dedicated determinant label. Operational starter data still has 13 untagged records; no modification to the operational crosswalk or prior inventory contracts. Two further review-layer mapping recommendations: gap-q-001 for induction divisibility arguments (retain original lesson link), bank-math-059 for centroid rather than section formula. Mapping and near-repeat findings are attached to reviewed items and current fingerprints, with faculty pending. They do not represent an exhaustive semantic review.
+
+No new MCQs added in this increment; 545 total candidates (495 operational draft bank + 50 separate review-only questions), 430 with all-option explanations, 417 with historical page anchors in the question register (13 additional starter mapping anchors tracked separately). Existing tracked clause registry remains 40/40 draft-linked across 19 units. No claim that every historical subtopic is covered.
+
+## Verification and release
+Re-read the 126 gap/revision source questions and 124 newly committed reviews: all 126 accounted for, 126 distinct question IDs, zero malformed items, zero stale new review snapshots, zero out-of-range new or starter mapping anchors, all 13 mapping snapshots match existing starter review evidence. Previous full 545-item structural audit was verified in prior CI; latest full integrated CI is pending. Three additional regression tests validate completion of gap/revision cohorts, 13-item mapping overlay and changed questions. The local audit command now supports --mappings alongside --cohorts, --progress and --chapter.
+
+No independent faculty approval, public eligibility change, deployment, merge or indexing. Academic release remains batch-specific after authenticated faculty approval, substantive distinct content review, technical gate, current-cycle or explicitly approved historical publication policy and owner approval. Formal examination security remains a separate requirement.
+
+## Next
+22B.10A.6: complete the remaining 115 existing mock question reviews; remedy ambiguous keys and weak distractors; consolidate full-bank review evidence and targeted semantic and clause findings. Faculty validation, exhaustive official reconciliation and cross-programme semantic comparisons remain separate obligations.

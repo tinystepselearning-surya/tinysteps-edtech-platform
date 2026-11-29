@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "phase": "18.7B.4",
+  "date": "2026-11-29",
+  "baselineCommit": "534a3b603eccd1b40f0a47069d40c1f4a0e17614",
+  "baselineCI": 46242622251,
+  "counts": {
+    "legacyQuestions": 471,
+    "newQuestions": 85,
+    "activeQuestions": 556,
+    "lessons": 180,
+    "concepts": 205,
+    "units": 54,
+    "newMCQ": 63,
+    "newIntegerNumeric": 22,
+    "legacyKeysChanged": 0,
+    "newSolutionCount": 85,
+    "newChoiceRationales": 252,
+    "expectedAnswerTestsAdded": 85,
+    "expectedAnswerSuiteCoverage": 556,
+    "singleQuestionConceptsBefore": 34,
+    "singleQuestionConceptsExpectedAfter": 0,
+    "conceptsBelowThreeBefore": 119,
+    "conceptsBelowThreeExpectedAfter": 68,
+    "mathematicsBelowThreeBefore": 17,
+    "mathematicsBelowThreeExpectedAfter": 0
+  },
+  "subjects": [
+    {
+      "subject": "mathematics",
+      "newQuestions": 17,
+      "newMCQ": 17,
+      "newInteger": 0,
+      "concepts": 17,
+      "difficulties": {
+        "foundation": 1,
+        "application": 13,
+        "challenge": 3
+      }
+    },
+    {
+      "subject": "physics",
+      "newQuestions": 36,
+      "newMCQ": 21,
+      "newInteger": 15,
+      "concepts": 18,
+      "difficulties": {
+        "foundation": 14,
+        "application": 9,
+        "challenge": 13
+      }
+    },
+    {
+      "subject": "chemistry",
+      "newQuestions": 32,
+      "newMCQ": 25,
+      "newInteger": 7,
+      "concepts": 16,
+      "difficulties": {
+        "foundation": 12,
+        "application": 9,
+        "challenge": 11
+      }
+    }
+  ],
+  "chapterBlueprints": {
+    "count": 54,
+    "internalTarget": 6,
+    "difficultyQuota": {
+      "foundation": 2,
+      "application": 2,
+      "challenge": 2
+    },
+    "coverage": "actual selected concept count and uncovered list, response mix, exact difficulty shortfalls; available-mix chapter tests preserve max-count semantics",
+    "status": "implemented, pending CI"
+  },
+  "paperReadiness": {
+    "priorCountOnlyUpperBound": 3,
+    "expectedCountOnlyUpperBound": 4,
+    "targetConstructedForms": 4,
+    "targetUniqueItems": 300,
+    "curatedFamilyGroups": 4,
+    "curatedFamilyItems": 9,
+    "coverage": "unrepresented mapped units favoured, measured per-subject chapter coverage and missing units, selected concept count, author-assigned difficulty distribution",
+    "repeatExclusion": "same ID and curated related-family exclusion within paper and when prior timed items explicitly excluded",
+    "status": "implemented, actual construction pending CI",
+    "method": "greedy deterministic construction, not an optimal packing guarantee"
+  },
+  "review": {
+    "newContentReadback": true,
+    "uniqueIdsAndStems": true,
+    "labelAndAnswerScreenPassed": true,
+    "integratedCI": "pending",
+    "facultyApproved": false,
+    "currentCycleVerified": false,
+    "publicationReady": false,
+    "productionDeployment": false,
+    "merge": false
+  },
+  "limitations": [
+    "Only 51 under-depth concepts targeted; 68 other concepts expected to remain at two questions.",
+    "Difficulty labels are author-assigned, not empirically calibrated.",
+    "Four curated related-question archetypes are not a full semantic equivalence audit.",
+    "Chapter coverage is a preference and reported observation, not official exam weights or guaranteed coverage of all units per paper.",
+    "Full official 2027 atomic syllabus reconciliation, independent faculty review and formula/model/lesson scientific review remain outstanding.",
+    "No new lessons, routes, grading, user-data persistence or production changes."
+  ],
+  "tests": "tests/academy-phase18-7b-4-depth-blueprints.test.mjs"
+}

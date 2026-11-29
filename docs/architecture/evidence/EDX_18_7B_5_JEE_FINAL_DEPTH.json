@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "phase": "18.7B.5",
+  "date": "2026-11-29",
+  "baselineCommit": "1e71d96a6f95c67c9a5b34f9d6380a071325b909",
+  "baselineCI": {
+    "runId": 46245085450,
+    "inventoryAudit": "passed",
+    "unitTests": "failed",
+    "failure": "18 baseline two-question mathematics concepts versus asserted 17; subsequent gates skipped",
+    "remediation": "Pin B4 historical scope and explicitly recognise math-set-operations as the one remaining Mathematics gap."
+  },
+  "counts": {
+    "previousQuestions": 556,
+    "newQuestions": 72,
+    "depthQuestions": 68,
+    "chapterQuotaQuestions": 4,
+    "activeQuestions": 628,
+    "lessons": 180,
+    "concepts": 205,
+    "units": 54,
+    "newMCQ": 23,
+    "newIntegerNumeric": 49,
+    "legacyQuestionsModified": 0,
+    "expectedAnswerCasesAdded": 72,
+    "expectedAnswerSuiteCoverage": 628,
+    "belowThreeBefore": 68,
+    "belowThreeExpectedAfter": 0,
+    "completeBalancedChapterBlueprintsBefore": 48,
+    "completeBalancedChapterBlueprintsExpectedAfter": 54,
+    "formulaEntriesReviewed": 243,
+    "formulaEntriesRefined": 14,
+    "registeredModelsReviewed": 23,
+    "modelReferenceCasesAdded": 23
+  },
+  "newSubjectCounts": {
+    "mathematics": 4,
+    "physics": 40,
+    "chemistry": 28
+  },
+  "newDifficultyCounts": {
+    "foundation": 41,
+    "application": 15,
+    "challenge": 16
+  },
+  "chapterQuotaRepairs": [
+    "jm26-mathematics-02",
+    "jm26-mathematics-03",
+    "jm26-mathematics-07",
+    "jm26-chemistry-04"
+  ],
+  "review": {
+    "method": "AI-assisted source-level review of expressions, conditions and bounded model equations, independent expected results and model reference-case assertions; not blind external academic review",
+    "formulaReadback": "243 entries inspected; 13 applicability condition clarifications and one Arrhenius expression disambiguation; preserve canonical IDs",
+    "modelReadback": "23 registered model calculation implementations inspected; existing model logic unchanged; consolidated analytic/reference-case suite added; periodic ionisation sample values cross-checked against available NIST ASD search excerpts, direct full NIST output fetch unavailable",
+    "source": "https://physics.nist.gov/asd",
+    "sourceDOI": "10.18434/T4W30F",
+    "newContentReadback": {
+      "uniqueIDs": 72,
+      "uniqueStems": 72,
+      "minSolutionCharacters": 103,
+      "minRationaleCharacters": 40,
+      "answerStructureChecksPassed": true
+    },
+    "paperReadiness": "B4 audit constructed four disjoint 75-question forms; B5 test requires at least four with correct quotas and curated family exclusions; latest execution pending",
+    "integratedCI": "pending"
+  },
+  "releaseGates": {
+    "historicalConceptDepth": "implemented; test execution pending",
+    "chapterBlueprints": "implemented; test execution pending",
+    "formulaAndModelReview": "source-level AI-assisted review; reference-case execution pending",
+    "officialAtomic2027SyllabusReconciliation": "incomplete",
+    "independentFacultyApproval": "not obtained",
+    "semanticEquivalenceReview": "limited curated families and lexical screening",
+    "difficultyCalibration": "not obtained",
+    "lessonDepth": "95 concepts lack dedicated lesson at previous audit; no lesson expansion in this phase",
+    "productionDeployment": false,
+    "merge": false,
+    "publicationReady": false,
+    "currentCycleVerified": false,
+    "facultyApproved": false
+  },
+  "tests": [
+    "tests/academy-phase18-7b-5-final-depth.test.mjs",
+    "tests/academy-phase18-7b-5-science-review.test.mjs"
+  ]
+}

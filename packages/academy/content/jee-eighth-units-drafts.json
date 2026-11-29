@@ -381,7 +381,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Evaluate the integral of 3x² from x=0 to x=2.",
-      "solution": "Antiderivative x³; 8−0=8.",
+      "solution": "Apply the power rule: an antiderivative of 3x² is x³. Evaluate at both limits using the fundamental theorem of calculus: 2³−0³=8. The definite integral is a number, so no arbitrary constant remains.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -403,7 +403,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Evaluate the integral of 2x(x²+1) from 0 to 2.",
-      "solution": "Substitute u=x²+1, bounds 1 to 5. Integral=(25−1)/2=12.",
+      "solution": "Let u=x²+1 so du=2x dx. The limits become u=1 and u=5. Integrate u with respect to u to get (5²−1²)/2=12. Changing the bounds avoids substituting x back into the antiderivative.",
       "answer": {
         "type": "numeric",
         "value": "12"
@@ -424,7 +424,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which is an antiderivative of x eˣ?",
-      "solution": "Parts gives (x−1)eˣ+C.",
+      "solution": "Integration by parts with u=x and dv=eˣ dx gives xeˣ−∫eˣ dx=(x−1)eˣ+C. Differentiation verifies that eˣ+(x−1)eˣ=xeˣ.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -432,22 +432,22 @@
           {
             "id": "choice-a",
             "text": "xeˣ+C",
-            "rationale": "Derivative includes extra eˣ."
+            "rationale": "The derivative of xeˣ includes an additional eˣ term."
           },
           {
             "id": "choice-b",
             "text": "(x−1)eˣ+C",
-            "rationale": "Correct."
+            "rationale": "The product rule gives exactly xeˣ after cancellation."
           },
           {
             "id": "choice-c",
             "text": "x²eˣ+C",
-            "rationale": "Wrong derivative."
+            "rationale": "Differentiating x²eˣ produces (2x+x²)eˣ rather than xeˣ."
           },
           {
             "id": "choice-d",
             "text": "eˣ+C",
-            "rationale": "Derivative lacks x."
+            "rationale": "The derivative of eˣ is eˣ, with no x multiplier."
           }
         ]
       }
@@ -467,7 +467,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Evaluate the integral of x⁵ from −3 to 3.",
-      "solution": "Odd integrand on symmetric bounds gives zero.",
+      "solution": "Since (−x)⁵=−x⁵, the integrand is odd. On the symmetric interval [−3,3], equal and opposite signed contributions cancel. The definite integral is zero; this does not mean that the geometric area is zero.",
       "answer": {
         "type": "numeric",
         "value": "0"
@@ -488,7 +488,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find geometric area between y=3x and the x-axis for x from 0 to 4.",
-      "solution": "Integral=3×16/2=24.",
+      "solution": "On [0,4], the line y=3x is nonnegative. Its height at x=4 is 12, so the enclosed triangle has base 4 and height 12. Area is 4×12/2=24 square units, also obtained by integrating 3x.",
       "answer": {
         "type": "numeric",
         "value": "24"
@@ -509,7 +509,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Find area between y=4 and y=x² on the interval from −2 to 2. Enter three times the area.",
-      "solution": "Integral of 4−x² is 16−16/3=32/3. Three times area=32.",
+      "solution": "The upper curve is y=4 and the lower curve is y=x² on [−2,2]. The area is ∫(4−x²) dx over these bounds, equal to 16−16/3=32/3 square units. The question requests three times this area, which is 32.",
       "answer": {
         "type": "numeric",
         "value": "32"
@@ -529,8 +529,8 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "A closed system absorbs 400 J heat and does 150 J work. Find change in internal energy in J.",
-      "solution": "Q−W=250.",
+      "stem": "A closed system absorbs 400 J heat and does 150 J total work on its surroundings. Find change in internal energy in J, assuming negligible changes in bulk kinetic and potential energy.",
+      "solution": "For a closed system, use ΔU=Q−W where W is work done by the system. Heat absorbed gives Q=+400 J and work done gives W=+150 J. Hence ΔU=400−150=250 J; internal energy increases.",
       "answer": {
         "type": "numeric",
         "value": "250"
@@ -551,7 +551,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A and B are each in thermal equilibrium with C. What follows?",
-      "solution": "Zeroth law implies A and B are in thermal equilibrium.",
+      "solution": "The zeroth law states that if two systems are separately in thermal equilibrium with a third system, they are in thermal equilibrium with each other. Their temperatures agree, but their masses, volumes and internal energies need not agree.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -559,22 +559,22 @@
           {
             "id": "choice-a",
             "text": "Their masses are equal",
-            "rationale": "Mass need not agree."
+            "rationale": "Thermal equilibrium constrains temperature, not mass."
           },
           {
             "id": "choice-b",
             "text": "Their volumes are equal",
-            "rationale": "Volume need not agree."
+            "rationale": "Different-sized systems may have the same temperature."
           },
           {
             "id": "choice-c",
             "text": "A and B are in thermal equilibrium",
-            "rationale": "Correct."
+            "rationale": "The zeroth law makes thermal equilibrium transitive."
           },
           {
             "id": "choice-d",
             "text": "All contain equal internal energy",
-            "rationale": "Temperature equality does not imply equal energy."
+            "rationale": "Internal energy depends on the amount and nature of matter as well as temperature."
           }
         ]
       }
@@ -593,8 +593,8 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "At constant pressure 100000 Pa, volume increases by 0.002 m³. Find work in J.",
-      "solution": "pΔV=200.",
+      "stem": "A gas expands quasistatically at constant pressure 100000 Pa and its volume increases by 0.002 m³. Find pressure-volume work done by the gas in J.",
+      "solution": "For a constant opposing pressure and quasistatic expansion, work done by the gas is W=pΔV. The volume change is positive, so W=100000×0.002=200 J. Work done on the gas would have the opposite sign.",
       "answer": {
         "type": "numeric",
         "value": "200"
@@ -615,7 +615,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "What defines an adiabatic process?",
-      "solution": "No heat transfer across the system boundary.",
+      "solution": "An adiabatic process has zero heat exchange across the system boundary, Q=0. Its temperature, pressure and volume can nevertheless change, for example when an insulated gas expands and does work.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -623,22 +623,22 @@
           {
             "id": "choice-a",
             "text": "Constant temperature",
-            "rationale": "This defines isothermal."
+            "rationale": "Constant temperature defines an isothermal process, not an adiabatic one."
           },
           {
             "id": "choice-b",
             "text": "No heat transfer",
-            "rationale": "Correct."
+            "rationale": "Zero heat transfer is the defining adiabatic condition."
           },
           {
             "id": "choice-c",
             "text": "Zero pressure",
-            "rationale": "Not required."
+            "rationale": "The pressure may vary and need not be zero."
           },
           {
             "id": "choice-d",
             "text": "No volume change",
-            "rationale": "This defines isochoric."
+            "rationale": "Constant volume defines an isochoric process; it need not be adiabatic."
           }
         ]
       }
@@ -658,7 +658,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "An engine absorbs 500 J and rejects 300 J per cycle. Find efficiency as a percentage.",
-      "solution": "Work=200; efficiency=100×200/500=40.",
+      "solution": "During a complete engine cycle the working substance returns to its starting state, so ΔU=0. Net work is heat absorbed minus heat rejected, 500−300=200 J. Efficiency is 200/500=0.4, or 40%.",
       "answer": {
         "type": "numeric",
         "value": "40"
@@ -679,7 +679,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A reversible engine operates between 800 K and 320 K. Find maximum efficiency as a percentage.",
-      "solution": "100(1−320/800)=60.",
+      "solution": "The Carnot efficiency between absolute reservoir temperatures TH and TC is 1−TC/TH. Here 1−320/800=0.60, so the maximum efficiency is 60%. Kelvin temperatures are essential for this ratio.",
       "answer": {
         "type": "numeric",
         "value": "60"
@@ -700,7 +700,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "At fixed other conditions, doubling A makes the rate eight times larger. Find order in A.",
-      "solution": "2ᵐ=8 gives m=3.",
+      "solution": "With all other concentrations and conditions fixed, let rate be proportional to [A]ᵐ. Doubling [A] multiplies rate by 2ᵐ. Since the observed factor is 8=2³, the order with respect to A is 3.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -721,7 +721,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "For rate in mol L⁻¹ s⁻¹ and first-order concentration in mol L⁻¹, what are k units?",
-      "solution": "Rate divided by concentration gives s⁻¹.",
+      "solution": "For a simple first-order rate law r=k[A], divide the units of rate, mol L⁻¹ s⁻¹, by concentration, mol L⁻¹. Amount and volume units cancel, leaving inverse seconds, s⁻¹.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -729,22 +729,22 @@
           {
             "id": "choice-a",
             "text": "mol L⁻¹",
-            "rationale": "Concentration only."
+            "rationale": "These are concentration units, not first-order rate constant units."
           },
           {
             "id": "choice-b",
             "text": "s⁻¹",
-            "rationale": "Correct."
+            "rationale": "Dividing concentration per time by concentration leaves inverse time."
           },
           {
             "id": "choice-c",
             "text": "L mol⁻¹ s⁻¹",
-            "rationale": "Second-order units."
+            "rationale": "These are the rate constant units for a simple second-order law."
           },
           {
             "id": "choice-d",
             "text": "s",
-            "rationale": "Time, not reciprocal time."
+            "rationale": "Seconds measure time rather than inverse time."
           }
         ]
       }
@@ -764,7 +764,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A zero-order reactant starts at 0.8 M and k=0.02 M/s. Find depletion time in seconds.",
-      "solution": "0.8/0.02=40.",
+      "solution": "For zero-order disappearance before depletion, [A]t=[A]₀−kt. Setting the remaining concentration to zero gives t=[A]₀/k=0.8/0.02=40 s. The linear model is not continued to negative concentrations.",
       "answer": {
         "type": "numeric",
         "value": "40"
@@ -785,7 +785,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A first-order reactant starts at 0.64 M. Find remaining concentration after four half-lives in mol/L.",
-      "solution": "0.64/16=0.04.",
+      "solution": "Each first-order half-life halves the remaining concentration. After four half-lives the fraction remaining is (1/2)⁴=1/16. Multiplying 0.64 mol/L by this fraction gives 0.04 mol/L.",
       "answer": {
         "type": "numeric",
         "value": "0.04"
@@ -806,7 +806,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which quantity plotted against time is linear for first-order disappearance?",
-      "solution": "ln([A]/[A]₀)=−kt.",
+      "solution": "The integrated first-order law is [A]=[A]₀e^(−kt). Taking the natural logarithm of the concentration ratio gives ln([A]/[A]₀)=−kt, a straight line through the origin with slope −k.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -814,22 +814,22 @@
           {
             "id": "choice-a",
             "text": "[A]",
-            "rationale": "Exponential decay."
+            "rationale": "Concentration itself decays exponentially rather than linearly."
           },
           {
             "id": "choice-b",
             "text": "[A]²",
-            "rationale": "Not linear in time."
+            "rationale": "Squaring the concentration still gives an exponential decay."
           },
           {
             "id": "choice-c",
             "text": "ln([A]/[A]₀)",
-            "rationale": "Correct."
+            "rationale": "The logarithmic ratio is exactly proportional to time with slope −k."
           },
           {
             "id": "choice-d",
             "text": "1/[A]",
-            "rationale": "Not first-order linearization."
+            "rationale": "Reciprocal concentration is linear for simple second-order disappearance."
           }
         ]
       }
@@ -849,7 +849,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "An Arrhenius plot of ln k versus 1/T has slope −7500 K. Use R=8 J/(mol K). Find activation energy in J/mol.",
-      "solution": "Ea=7500×8=60000.",
+      "solution": "Taking natural logs of k=Ae^(−Ea/RT) gives ln k=ln A−(Ea/R)(1/T). The slope of the stated plot is −Ea/R. Thus Ea=7500×8=60000 J/mol, or 60 kJ/mol.",
       "answer": {
         "type": "numeric",
         "value": "60000"

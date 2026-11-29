@@ -36,7 +36,7 @@ try{
    assert.ok(await staticPage.getByText('Spin-only magnetic moment',{exact:true}).first().isVisible());
   }finally{await staticContext.close();}
  }
- if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/physics/electrostatics/');await page.getByRole('link',{name:'Capacitors',exact:true}).click();await page.getByRole('heading',{name:'Capacitors',exact:true,level:1}).waitFor();assert.match(await page.locator('main').innerText(),/Capacitance C=Q\/V/);await page.getByRole('link',{name:'Energy of capacitors in series',exact:true}).click();await page.getByRole('heading',{name:'Worked solution',exact:true}).waitFor();assert.match(await page.locator('main').innerText(),/600 μJ/);await page.getByRole('link',{name:'Understand Capacitors',exact:true}).click();await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/2 available questions/);}
+ if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/physics/electrostatics/');await page.getByRole('link',{name:'Capacitors',exact:true}).click();await page.getByRole('heading',{name:'Capacitors',exact:true,level:1}).waitFor();assert.match(await page.locator('main').innerText(),/Capacitance C=Q\/V/);await page.getByRole('link',{name:'Energy of capacitors in series',exact:true}).click();await page.getByRole('heading',{name:'Worked solution',exact:true}).waitFor();assert.match(await page.locator('main').innerText(),/600 μJ/);await page.getByRole('link',{name:'Understand Capacitors',exact:true}).click();await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/3 available questions/);}
  if(process.env.EDX_REVIEW_BUILT){
   await page.goto(origin+'/study-materials/');const directory=page.getByRole('region',{name:'Study material directory',exact:true});
   await directory.getByRole('link',{name:'Open Electrostatics chapter',exact:true}).click();
@@ -51,21 +51,406 @@ try{
   await page.goBack();await page.getByRole('heading',{name:'Electrostatics',exact:true,level:1}).waitFor();
   assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'),'https://academy.tinystepslearning.com/jee-main/physics/electrostatics/');
  }
- if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/mathematics/vector-algebra/','Vector algebra','Vector components',3],['/jee-main/physics/current-electricity/','Current electricity','Current and resistance',2],['/jee-main/chemistry/coordination-compounds/','Coordination compounds','Coordination structures',2]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
- if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/mathematics/statistics-probability/','Statistics and probability','Data summaries',1],['/jee-main/physics/magnetic-effects-current-magnetism/','Magnetic effects of current and magnetism','Magnetic fields',2],['/jee-main/chemistry/organic-purification-characterisation/','Purification and characterisation of organic compounds','Purification methods',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
- if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/mathematics/trigonometry/','Trigonometry','Trigonometric functions',2],['/jee-main/physics/electromagnetic-induction-alternating-current/','Electromagnetic induction and alternating current','AC circuits',2],['/jee-main/chemistry/general-organic-chemistry/','General organic chemistry','Organic classification',2]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
- if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/electromagnetic-waves/','Electromagnetic waves','Electromagnetic spectrum',3],['/jee-main/chemistry/hydrocarbons/','Hydrocarbons','Alkane conformations',2]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
- if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/ray-wave-optics/','Ray optics and wave optics','Ray optics',2],['/jee-main/chemistry/halogen-containing-organic-compounds/','Halogen-containing organic compounds','Carbon-halogen bonding',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
- if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/dual-nature-matter-radiation/','Dual nature of matter and radiation','Photoelectric effect',3],['/jee-main/chemistry/oxygen-containing-organic-compounds/','Oxygen-containing organic compounds','Alcohols and phenols',2]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
+ if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/mathematics/vector-algebra/','Vector algebra','Vector components',3],['/jee-main/physics/current-electricity/','Current electricity','Current and resistance',3],['/jee-main/chemistry/coordination-compounds/','Coordination compounds','Coordination structures',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
+ if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/mathematics/statistics-probability/','Statistics and probability','Data summaries',3],['/jee-main/physics/magnetic-effects-current-magnetism/','Magnetic effects of current and magnetism','Magnetic fields',3],['/jee-main/chemistry/organic-purification-characterisation/','Purification and characterisation of organic compounds','Purification methods',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
+ if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/mathematics/trigonometry/','Trigonometry','Trigonometric functions',3],['/jee-main/physics/electromagnetic-induction-alternating-current/','Electromagnetic induction and alternating current','AC circuits',3],['/jee-main/chemistry/general-organic-chemistry/','General organic chemistry','Organic classification',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
+ if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/electromagnetic-waves/','Electromagnetic waves','Electromagnetic spectrum',3],['/jee-main/chemistry/hydrocarbons/','Hydrocarbons','Alkane conformations',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
+ if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/ray-wave-optics/','Ray optics and wave optics','Ray optics',3],['/jee-main/chemistry/halogen-containing-organic-compounds/','Halogen-containing organic compounds','Carbon-halogen bonding',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
+ if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/dual-nature-matter-radiation/','Dual nature of matter and radiation','Photoelectric effect',3],['/jee-main/chemistry/oxygen-containing-organic-compounds/','Oxygen-containing organic compounds','Alcohols and phenols',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
  if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/atoms-and-nuclei/','Atoms and nuclei','Atomic spectra',3],['/jee-main/chemistry/nitrogen-containing-organic-compounds/','Nitrogen-containing organic compounds','Amine classification',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
- if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/electronic-devices-semiconductors/','Electronic devices and semiconductors','Semiconductor diode',2],['/jee-main/chemistry/biomolecules/','Biomolecules','Carbohydrates',1]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
- if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/experimental-skills/','Experimental skills','Instrument readings',2],['/jee-main/chemistry/practical-chemistry/','Principles related to practical chemistry','Titration analysis',1]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
+ if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/electronic-devices-semiconductors/','Electronic devices and semiconductors','Semiconductor diode',3],['/jee-main/chemistry/biomolecules/','Biomolecules','Carbohydrates',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
+ if(process.env.EDX_REVIEW_BUILT){for(const [path,title,concept,count] of [['/jee-main/physics/experimental-skills/','Experimental skills','Instrument readings',3],['/jee-main/chemistry/practical-chemistry/','Principles related to practical chemistry','Titration analysis',3]]){await page.goto(origin+path);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();await page.getByRole('link',{name:concept,exact:true}).click();await page.getByRole('heading',{name:concept,exact:true,level:1}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());assert.ok(await page.getByRole('region',{name:'Academic source and review status'}).isVisible());await page.getByRole('button',{name:'Practise this concept',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
  await page.goto(origin);
  const nav=page.getByRole('navigation',{name:'Main navigation'});
  await page.getByRole('heading',{name:/Prepare for your next academic milestone/}).waitFor();
  const webnav=page.getByRole('navigation',{name:'Academy website navigation'});
  for(const [path,title] of [['/jee/','JEE preparation'],['/neet/','NEET preparation'],['/classes-6-10/','School STEM foundations'],['/online-courses/live-programmes/','Structured online preparation'],['/blog/','Study smarter, one concept at a time'],['/about-us/','An Academy built around understanding'],['/results/','Results with transparent attribution'],['/counselling/','Find your preparation pathway']]){if(process.env.EDX_REVIEW_BUILT){const response=await page.goto(origin+path);assert.equal(response.status(),200);await page.getByRole('heading',{name:title,exact:true,level:1}).waitFor();}}
- if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/mathematics/matrices-determinants/');await page.getByRole('heading',{name:'Matrices and determinants',level:1,exact:true}).waitFor();await page.getByRole('button',{name:'Practise this chapter'}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/7 available questions/);await page.goto(origin+'/jee-main/physics/');await page.getByRole('heading',{name:'JEE Main Physics',level:1,exact:true}).waitFor();await page.goto(origin+'/jee-main/exam/');await page.getByRole('heading',{name:'JEE Main examination guide',level:1,exact:true}).waitFor();}
+ if(process.env.EDX_REVIEW_BUILT){
+  await page.goto(origin+'/classes-6-10/');
+  await page.getByRole('heading',{name:'School STEM foundations',exact:true,level:1}).waitFor();
+  // Validate the default student experience before opting into the legacy comprehensive review.
+  assert.equal(await page.locator('.stem-lesson').count(),1);
+  assert.equal(await page.getByRole('combobox',{name:'Chapter filter',exact:true}).inputValue(),'g6-math-1');
+  assert.equal(await page.locator('#stem-evidence').isVisible(),false);
+  assert.equal(await page.locator('#stem-practice').isVisible(),false);
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g6-math-7');
+  await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).waitFor();
+  assert.equal(await page.locator('.stem-lesson').count(),1);
+  const focusedLesson=page.locator('.stem-lesson');
+  assert.equal(await focusedLesson.locator('fieldset').count(),1);
+  await focusedLesson.getByText('Question 1 of 3 · Understand',{exact:true}).waitFor();
+  assert.equal(await focusedLesson.getByRole('button',{name:'Next question',exact:true}).isEnabled(),false);
+  await focusedLesson.getByRole('radio',{name:'4/6',exact:true}).check();
+  assert.match(await focusedLesson.getByRole('status').innerText(),/^Correct/);
+  await focusedLesson.getByRole('button',{name:'Next question',exact:true}).click();
+  await focusedLesson.getByText('Question 2 of 3 · Apply',{exact:true}).waitFor();
+  assert.equal(await focusedLesson.locator('fieldset').count(),1);
+  await focusedLesson.getByRole('button',{name:'Previous question',exact:true}).click();
+  assert.equal(await focusedLesson.getByRole('radio',{name:'4/6',exact:true}).isChecked(),true);
+  await focusedLesson.getByRole('button',{name:'Try again',exact:true}).click();
+  assert.equal(await focusedLesson.getByRole('radio',{name:'4/6',exact:true}).isChecked(),false);
+  const studentNav=page.getByRole('navigation',{name:'STEM student workspace navigation',exact:true});
+  await studentNav.getByRole('button',{name:'Practise',exact:true}).click();
+  await page.locator('#stem-practice').waitFor({state:'visible'});
+  await page.waitForFunction(()=>document.activeElement?.id==='stem-practice');
+  assert.equal(await page.locator('#stem-learning').isVisible(),false);
+  await studentNav.getByRole('button',{name:'Learn concepts',exact:true}).click();
+  await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Next lesson',exact:true}).click();
+  assert.equal(await page.locator('.stem-lesson').count(),1);
+  assert.notEqual(await page.getByRole('combobox',{name:'Lesson view',exact:true}).inputValue(),'stem-fractions');
+  await page.getByRole('button',{name:'Previous lesson',exact:true}).click();
+  await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).waitFor();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g6-math-6');
+  await page.getByRole('img',{name:/A 5 by 3 rectangle of fifteen unit squares/}).waitFor();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g6-science-2');
+  await page.getByRole('combobox',{name:'Lesson view',exact:true}).selectOption('stem-depth-plant-transport');
+  await page.getByRole('img',{name:/Schematic of water movement from soil into roots/}).waitFor();
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Chapter workspace mobile overflow');
+  const diagram=page.locator('.stem-lesson svg[role="img"]');
+  assert.ok((await diagram.boundingBox()).height<=301,'STEM illustration too tall');
+  await page.setViewportSize({width:1440,height:900});
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g6-math-8');
+  await page.getByRole('combobox',{name:'Lesson view',exact:true}).selectOption('stem-revise-perpendicular-bisector');
+  const walkthrough=page.locator('.stem-concept-figure');
+  await walkthrough.getByRole('img',{name:/Two equal circles of radius five centimetres/}).waitFor();
+  assert.equal(await walkthrough.locator('li:visible').count(),1);
+  assert.equal(await walkthrough.getByRole('button',{name:'Previous reasoning step',exact:true}).isEnabled(),false);
+  await walkthrough.getByRole('button',{name:'Show next reasoning step',exact:true}).focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await walkthrough.locator('li:visible').count(),2);
+  await walkthrough.getByRole('button',{name:'Show all reasoning',exact:true}).click();
+  assert.equal(await walkthrough.locator('li:visible').count(),3);
+  assert.equal(await walkthrough.locator('figcaption').isVisible(),true);
+  await walkthrough.getByRole('button',{name:'Previous reasoning step',exact:true}).click();
+  assert.equal(await walkthrough.locator('li:visible').count(),2);
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Visual walkthrough overflow');
+  await page.setViewportSize({width:1440,height:900});
+  await page.getByRole('button',{name:'Open full review catalogue',exact:true}).click();
+  assert.equal(await page.locator('.stem-lesson').count(),70);
+  assert.equal(await page.locator('#stem-evidence').isVisible(),true);
+  assert.equal(await page.locator('.stem-visual-example').count(),37);
+  assert.equal(await page.locator('.stem-concept-figure').count(),31);
+  await page.getByRole('img',{name:/A circle with radius six centimetres/}).waitFor();
+  await page.getByRole('img',{name:/Water evaporates, condenses into cloud droplets/}).waitFor();
+  await page.getByRole('img',{name:/Two equal circles of radius five centimetres/}).waitFor();
+  assert.equal(await page.locator('.stem-concept-figure[data-lesson-id="stem-revise-perpendicular-bisector"] li:visible').count(),3);
+  await page.getByRole('img',{name:/Factor tree: sixty splits/}).waitFor();
+  await page.getByRole('img',{name:/Number line from zero to three in quarter steps/}).waitFor();
+  await page.getByRole('img',{name:/Temperature scale from twenty to thirty/}).waitFor();
+  const lab=page.getByRole('region',{name:'Interactive fraction model'});
+  await lab.getByRole('slider',{name:'Equal parts',exact:true}).fill('8');
+  await lab.getByRole('slider',{name:'Selected parts',exact:true}).fill('4');
+  await lab.getByRole('img',{name:'4 of 8 equal parts shaded'}).waitFor();
+  await lab.getByRole('slider',{name:'Equal parts',exact:true}).fill('2');
+  await lab.getByRole('img',{name:'2 of 2 equal parts shaded'}).waitFor();
+  const lesson=page.locator('article').filter({has:page.getByRole('heading',{name:'Fractions of the same whole',exact:true})});
+  await lesson.getByRole('radio',{name:'6/4',exact:true}).check();
+  assert.match(await lesson.getByRole('status').innerText(),/Try another approach/);
+  await lesson.getByRole('radio',{name:'4/6',exact:true}).check();
+  assert.match(await lesson.getByRole('status').innerText(),/^Correct/);
+  await lesson.getByRole('button',{name:'Try again',exact:true}).click();
+  assert.equal(await lesson.getByRole('radio',{name:'4/6',exact:true}).isChecked(),false);
+  const inventory=page.getByRole('region',{name:'Chapter inventory',exact:true});
+  assert.match(await inventory.innerText(),/22 of 22 chapters/);
+  const angle=page.getByRole('region',{name:'Interactive angle model',exact:true});
+  await angle.getByRole('slider',{name:'Turn in degrees',exact:true}).fill('135');
+  await angle.getByRole('img',{name:'135 degree obtuse angle',exact:true}).waitFor();
+  await angle.getByRole('slider',{name:'Turn in degrees',exact:true}).fill('0');
+  await angle.getByRole('img',{name:'0 degree zero angle',exact:true}).waitFor();
+  await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('7');
+  assert.equal(await page.locator('.stem-visual-example').count(),47);
+  assert.equal(await page.locator('.stem-concept-figure').count(),41);
+  await page.getByRole('img',{name:/Three regular hexagons meet at a common vertex/}).waitFor();
+  await page.getByRole('img',{name:/Plane mirror with perpendicular normal/}).waitFor();
+  await page.getByRole('img',{name:/Illustrative graph of photosynthesis rate/}).waitFor();
+  await page.getByRole('img',{name:/A triangle with base angles 48 and 72 degrees/}).waitFor();
+  await page.getByRole('img',{name:/Place value columns show two wholes/}).waitFor();
+  await page.getByRole('img',{name:/Forward number machine/}).waitFor();
+  await page.getByRole('img',{name:/Two timelines from zero to forty-eight/}).waitFor();
+  await page.getByRole('img',{name:/Schematic lung air sac above a blood vessel/}).waitFor();
+  await page.getByRole('heading',{name:'Decimals as parts of a unit',exact:true}).waitFor();
+  assert.match(await inventory.innerText(),/27 of 27 chapters/);
+  await inventory.getByText('Ganita Prakash Part II · 7 chapter slots',{exact:true}).click();
+  await inventory.getByText('Finding unknown quantities',{exact:true}).waitFor();
+  const balance=page.getByRole('region',{name:'Virtual equation balance',exact:true});
+  await balance.getByRole('slider',{name:'Remove from both sides',exact:true}).fill('3');
+  await balance.getByText('Solved: x = 5',{exact:true}).waitFor();
+  await balance.getByRole('button',{name:'New equation',exact:true}).click();
+  await balance.getByText('x + 3 = 9',{exact:true}).waitFor();
+  const mirror=page.getByRole('region',{name:'Virtual mirror reflection',exact:true});
+  await mirror.getByRole('slider',{name:'Incidence in degrees',exact:true}).fill('60');
+  await mirror.getByRole('img',{name:'Incidence 60 degrees, reflection 60 degrees',exact:true}).waitFor();
+  await page.getByRole('combobox',{name:'Learning strand',exact:true}).selectOption('stem-g7-1');
+  await page.getByRole('heading',{name:'Keep an equation balanced',exact:true}).waitFor();
+  assert.equal(await mirror.count(),0);
+  await page.getByRole('combobox',{name:'Learning strand',exact:true}).selectOption('all');
+  await mirror.waitFor();
+  await page.getByRole('img',{name:'Simplified human respiratory system showing nose, windpipe, two bronchi, lungs and diaphragm',exact:true}).waitFor();
+  const circuit=page.getByRole('region',{name:'Virtual electric circuit'});
+  await circuit.getByRole('img',{name:'Open circuit, lamp off'}).waitFor();
+  await circuit.getByRole('checkbox',{name:'Switch closed',exact:true}).check();
+  await circuit.getByRole('img',{name:'Complete circuit, lamp glowing'}).waitFor();
+  await circuit.getByRole('checkbox',{name:'Wire connected',exact:true}).uncheck();
+  await circuit.getByRole('img',{name:'Open circuit, lamp off'}).waitFor();
+  assert.equal(await circuit.locator('[data-stem-wire]').getAttribute('d'),'M278 110 V150 H130 M90 150 H42 V104');
+  await circuit.getByRole('checkbox',{name:'Wire connected',exact:true}).check();
+  await circuit.getByRole('img',{name:'Complete circuit, lamp glowing'}).waitFor();
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Grade 7 STEM mobile overflow');
+  async function verifyStemCheckpoint(title){
+    const check=page.getByRole('region',{name:title,exact:true});
+    const submit=check.getByRole('button',{name:'Check answers',exact:true});
+    const reset=check.getByRole('button',{name:'Try checkpoint again',exact:true});
+    assert.equal(await check.locator('fieldset').count(),4);
+    assert.equal(await submit.isEnabled(),false);
+    await check.locator('fieldset').nth(0).getByRole('radio').nth(0).check();
+    assert.equal(await submit.isEnabled(),false);
+    for(const [i,answer] of [0,2,0,3].entries())await check.locator('fieldset').nth(i).getByRole('radio').nth(answer).check();
+    await submit.click();
+    assert.match(await check.getByRole('status').innerText(),/3 of 4 correct/);
+    assert.equal(await check.getByText(/Review this idea\./).count(),1);
+    assert.equal(await check.getByRole('radio').first().isEnabled(),false);
+    await reset.click();
+    assert.equal(await submit.isEnabled(),false);
+    assert.equal(await check.locator('input:checked').count(),0);
+    for(const [i,answer] of [1,2,0,3].entries())await check.locator('fieldset').nth(i).getByRole('radio').nth(answer).check();
+    await submit.click();
+    assert.match(await check.getByRole('status').innerText(),/4 of 4 correct/);
+    await reset.click();
+  }
+  await verifyStemCheckpoint('Heat transfer: concept checkpoint');
+  const checkpoint=page.getByRole('region',{name:'Electric circuits: concept checkpoint',exact:true});
+  assert.equal(await checkpoint.getByRole('button',{name:'Check answers',exact:true}).isEnabled(),false);
+  for(const [i,answer] of [1,2,0,3].entries())await checkpoint.locator('fieldset').nth(i).getByRole('radio').nth(answer).check();
+  await checkpoint.getByRole('button',{name:'Check answers',exact:true}).click();
+  assert.match(await checkpoint.getByRole('status').innerText(),/4 of 4 correct/);
+  await checkpoint.getByRole('button',{name:'Try checkpoint again',exact:true}).click();
+  assert.equal(await checkpoint.getByRole('button',{name:'Check answers',exact:true}).isEnabled(),false);
+  const assessment=page.getByRole('region',{name:'School STEM assessment engine',exact:true});
+  assert.match(await assessment.innerText(),/27 chapter banks available/);
+  const chapterChoice=assessment.getByRole('combobox',{name:'Assessment chapter',exact:true});
+  await chapterChoice.selectOption('g7-math-2-7');
+  await assessment.getByRole('button',{name:'Add chapter',exact:true}).click();
+  await chapterChoice.selectOption('g7-science-8');
+  await assessment.getByRole('button',{name:'Add chapter',exact:true}).click();
+  await assessment.getByRole('button',{name:'Start chapter assessment',exact:true}).click();
+  assert.equal(await assessment.locator('fieldset').count(),6);
+  await assessment.locator('fieldset').nth(0).getByRole('radio',{name:'They have the same value',exact:true}).check();
+  await assessment.locator('fieldset').nth(1).getByRole('radio',{name:'Kilograms per metre',exact:true}).check();
+  await assessment.getByRole('button',{name:'Review submission',exact:true}).click();
+  await assessment.getByText('4 unanswered. You may return to your questions or submit now.',{exact:true}).waitFor();
+  await assessment.getByRole('button',{name:'Continue answering',exact:true}).click();
+  assert.equal(await assessment.locator('fieldset').nth(0).getByRole('radio',{name:'They have the same value',exact:true}).isChecked(),true);
+  await assessment.getByRole('button',{name:'Review submission',exact:true}).click();
+  await assessment.getByRole('button',{name:'Submit assessment',exact:true}).click();
+  const results=assessment.getByRole('region',{name:'Assessment results',exact:true});
+  assert.match(await results.getByRole('status').innerText(),/1 correct · 1 to review · 4 unanswered · 6 total/);
+  await assessment.getByRole('button',{name:'Retry missed and unanswered questions',exact:true}).click();
+  assert.equal(await assessment.locator('fieldset').count(),5);
+  await assessment.getByText('Leave this assessment',{exact:true}).click();
+  await assessment.getByRole('button',{name:'Discard attempt',exact:true}).click();
+  await assessment.getByRole('combobox',{name:'Thinking focus',exact:true}).selectOption('reason');
+  assert.match(await assessment.innerText(),/2 questions in this assessment/);
+  await assessment.getByRole('button',{name:'Start chapter assessment',exact:true}).click();
+  assert.equal(await assessment.locator('fieldset').count(),2);
+  await assessment.getByText('Leave this assessment',{exact:true}).click();
+  await assessment.getByRole('button',{name:'Discard attempt',exact:true}).click();
+  const journey=page.getByRole('region',{name:'Two-stage journey speed model',exact:true});
+  await journey.getByRole('slider',{name:'Stage 1 seconds',exact:true}).fill('10');
+  await journey.getByRole('slider',{name:'Stage 2 seconds',exact:true}).fill('20');
+  await journey.getByText('Total: 90 m ÷ 30 s = 3.00 m/s average speed.',{exact:true}).waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'STEM assessment mobile overflow');
+  const mixed=page.getByRole('region',{name:'Expanded STEM assessment engine',exact:true});
+  assert.match(await mixed.innerText(),/27 expanded chapter banks · 288 eligible bank items/);
+  await mixed.getByRole('combobox',{name:'Question format',exact:true}).selectOption('numeric');
+  assert.equal(await mixed.getByRole('combobox',{name:'Expanded assessment chapter',exact:true}).locator('option[value="g7-science-6"]').count(),0);
+  await mixed.getByRole('combobox',{name:'Expanded assessment chapter',exact:true}).selectOption('g7-math-2-7');
+  await mixed.getByRole('button',{name:'Add chapter to mixed practice',exact:true}).click();
+  await mixed.getByRole('button',{name:'Start mixed practice',exact:true}).click();
+  await mixed.getByRole('textbox',{name:'Numerical response 1',exact:true}).fill('7.0');
+  await mixed.getByRole('button',{name:'Review mixed submission',exact:true}).click();
+  await mixed.getByRole('button',{name:'Submit mixed practice',exact:true}).click();
+  const mixedResult=mixed.getByRole('region',{name:'Mixed assessment results',exact:true});
+  assert.match(await mixedResult.getByRole('status').innerText(),/1 correct · 0 to review · 0 unanswered · 0 written responses/);
+  await mixed.getByRole('button',{name:'Choose mixed chapters again',exact:true}).click();
+  await mixed.getByRole('combobox',{name:'Question format',exact:true}).selectOption('written');
+  await mixed.getByRole('button',{name:'Start mixed practice',exact:true}).click();
+  await mixed.getByRole('textbox',{name:'Written response 1',exact:true}).fill('I isolate the unknown and check by substitution.');
+  await mixed.getByRole('textbox',{name:'Written response 2',exact:true}).fill('Divide each term and both sides by six.');
+  await mixed.getByRole('button',{name:'Review mixed submission',exact:true}).click();
+  await mixed.getByRole('button',{name:'Submit mixed practice',exact:true}).click();
+  assert.match(await mixedResult.getByRole('status').innerText(),/0 correct · 0 to review · 0 unanswered · 2 written responses/);
+  assert.match(await mixed.innerText(),/No automated written score is assigned/);
+  assert.match(await mixedResult.innerText(),/Helpful prerequisites/);
+  assert.equal(await mixed.getByRole('button',{name:'Retry missed mixed questions',exact:true}).isEnabled(),false);
+  const revision=page.getByRole('region',{name:'STEM revision centre',exact:true});
+  await revision.getByRole('button',{name:'Start recommended revision',exact:true}).click();
+  const recall=revision.getByRole('region',{name:'Recall session',exact:true});
+  await recall.getByRole('button',{name:'Reveal recall answer',exact:true}).click();
+  await recall.getByRole('button',{name:'Practise again',exact:true}).click();
+  await recall.getByRole('button',{name:'Reveal recall answer',exact:true}).click();
+  await recall.getByRole('button',{name:'I remembered',exact:true}).click();
+  assert.match(await recall.getByText(/cards marked remembered/).innerText(),/1 of \d+ cards marked remembered/);
+  await recall.getByRole('button',{name:'Restart recall session',exact:true}).click();
+  assert.match(await recall.getByText(/cards marked remembered/).innerText(),/0 of \d+ cards marked remembered/);
+  await recall.getByRole('button',{name:'End recall session',exact:true}).click();
+  assert.equal(await recall.count(),0);
+  await revision.getByText('Formula and scientific concept references',{exact:true}).click();
+  await revision.getByRole('combobox',{name:'Reference chapter',exact:true}).selectOption('g7-science-11');
+  await revision.getByRole('heading',{name:'Point-source shadow height',exact:true}).waitFor();
+  assert.equal(await revision.getByRole('heading',{name:'Average speed',exact:true}).count(),0);
+  await revision.getByText('Formula and scientific concept references',{exact:true}).click();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'STEM revision mobile overflow');
+  const outlier=page.getByRole('region',{name:'Mean and median outlier model',exact:true});
+  await outlier.getByRole('slider',{name:'Final data value',exact:true}).fill('36');
+  await outlier.getByText('Mean: 10.0 · Median: 4',{exact:true}).waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mixed STEM mobile overflow');
+  const shadow=page.getByRole('region',{name:'Point-source shadow model',exact:true});
+  await shadow.getByRole('slider',{name:'Shadow object distance',exact:true}).fill('10');
+  await shadow.getByRole('img',{name:'Ideal shadow height 8.00 centimetres',exact:true}).waitFor();
+  const motionGraph=page.getByRole('region',{name:'Distance time graph model',exact:true});
+  await motionGraph.getByRole('slider',{name:'Journey pause duration',exact:true}).fill('20');
+  await motionGraph.getByText('Total: 60 m in 40 s · Average speed: 1.50 m/s.',{exact:true}).waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'New Grade 7 lab overflow');
+  const qa7=page.getByRole('region',{name:'STEM curriculum quality review',exact:true});
+  await qa7.getByText('Inspect faculty acceptance handoff',{exact:true}).click();
+  await qa7.getByText(/27 chapter review packages · 536 assessment items/).waitFor();
+  await qa7.getByText('Inspect faculty acceptance handoff',{exact:true}).click();
+  assert.match(await qa7.getByRole('status').innerText(),/16 of 27 chapter references.*18 of 18 numerical answers/);
+  await qa7.getByText('Inspect science starter MCQ re-solve',{exact:true}).click();
+  await qa7.getByText(/36 of 36 starter science MCQs match/).waitFor();
+  await qa7.getByText('Inspect science starter MCQ re-solve',{exact:true}).click();
+  await qa7.getByText('Inspect full question inventory quality',{exact:true}).click();
+  await qa7.getByText(/536 authored items · 482 AI re-solved or recalculated/).waitFor();
+  await qa7.getByText('Inspect full question inventory quality',{exact:true}).click();
+  await qa7.getByText('Inspect expanded academic review',{exact:true}).click();
+  await qa7.getByText(/27 of 27 expanded MCQs match/).waitFor();
+  await qa7.getByText('Inspect expanded academic review',{exact:true}).click();
+  await qa7.getByText('Inspect scenario and completion bank review',{exact:true}).click();
+  await qa7.getByText(/108 of 108 remaining-bank MCQs match/).waitFor();
+  await qa7.getByText('Inspect scenario and completion bank review',{exact:true}).click();
+  await qa7.getByText('Inspect lesson and checkpoint MCQ re-solve',{exact:true}).click();
+  await qa7.getByText(/248 of 248 lesson and checkpoint MCQs match/).waitFor();
+  await qa7.getByText('Inspect lesson and checkpoint MCQ re-solve',{exact:true}).click();
+  await qa7.getByText('Inspect supplementary curriculum reconciliation',{exact:true}).click();
+  await qa7.getByText(/11 of 11 provisional chapter titles corroborated/).waitFor();
+  await qa7.getByText('Inspect supplementary curriculum reconciliation',{exact:true}).click();
+  await qa7.getByText('Inspect lesson-library quality',{exact:true}).click();
+  await qa7.getByText(/150 lessons structurally inspected across Grades 6–7 · 0 findings/).waitFor();
+  await qa7.getByText('Inspect lesson-library quality',{exact:true}).click();
+  await qa7.getByText('Inspect Grades 6–7 release readiness',{exact:true}).click();
+  await qa7.getByText('Release blocked — review-only candidate. Faculty approval is not recorded.',{exact:true}).waitFor();
+  await qa7.getByText('Inspect Grades 6–7 release readiness',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g7-science-8');
+  await page.getByRole('heading',{name:'Convert speed units before comparing motion',exact:true}).waitFor();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('all');
+  const litmus=page.getByRole('region',{name:'Litmus reference lab',exact:true});
+  await litmus.getByRole('combobox',{name:'Ideal reference',exact:true}).selectOption('base');
+  await litmus.getByRole('img',{name:'Red paper becomes blue; blue paper becomes blue',exact:true}).waitFor();
+  const moon=page.getByRole('region',{name:'Lunar illumination lab',exact:true});
+  await moon.getByRole('combobox',{name:'Lunar phase',exact:true}).selectOption('2');
+  await moon.getByRole('img',{name:'Full Moon: 100 percent illuminated',exact:true}).waitFor();
+  const triangle=page.getByRole('region',{name:'Triangle angle constraint lab',exact:true});
+  await triangle.getByRole('slider',{name:'First angle',exact:true}).fill('120');
+  await triangle.getByText('No nondegenerate triangle for this selection.',{exact:true}).waitFor();
+  await triangle.getByRole('slider',{name:'First angle',exact:true}).fill('1');
+  await triangle.getByRole('slider',{name:'Second angle',exact:true}).fill('178');
+  await triangle.getByRole('img',{name:'Triangle angles 1, 178, 1 degrees',exact:true}).waitFor();
+  const vertices=(await triangle.locator('[data-stem-triangle]').getAttribute('points')).split(' ').map(p=>p.split(',').map(Number));
+  assert.equal(vertices.length,3);for(const [x,y] of vertices)assert.ok(x>=29.99&&x<=290.01&&y>=25.99&&y<=154.01);
+  const thermal=page.getByRole('region',{name:'Ideal thermal equilibrium lab',exact:true});
+  await thermal.getByRole('slider',{name:'First temperature Celsius',exact:true}).fill('30');
+  await thermal.getByRole('img',{name:'Final temperature 35 Celsius',exact:true}).waitFor();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g7-science-2');
+  assert.equal(await moon.count(),0);await litmus.waitFor();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('all');
+  await moon.waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Quality review Grade 7 mobile overflow');
+  await page.screenshot({path:'release-evidence/browser/academy-school-stem-grade7-mobile.png',fullPage:false});
+  await page.setViewportSize({width:1440,height:900});
+  await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('10');
+  await page.getByText('Lessons and assessments for this class are not yet available.',{exact:true}).waitFor();
+  assert.equal(await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).count(),0);
+  await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('6');
+  await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).waitFor();
+  const rectangle=page.getByRole('region',{name:'Fixed perimeter area model',exact:true});
+  await rectangle.getByRole('slider',{name:'Rectangle length',exact:true}).fill('5');
+  await rectangle.getByRole('img',{name:'5 by 5 rectangle, area 25 square units',exact:true}).waitFor();
+  const line=page.getByRole('region',{name:'Signed number line model',exact:true});
+  await line.getByRole('button',{name:'Swap positions',exact:true}).click();
+  await line.getByText('Signed change: -7 · Distance: 7 units.',{exact:true}).waitFor();
+  assert.match(await page.getByRole('region',{name:'Expanded STEM assessment engine',exact:true}).innerText(),/22 expanded chapter banks · 232 eligible bank items/);
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'School STEM mobile overflow');
+  const product=page.getByRole('region',{name:'Fraction product area model',exact:true});
+  await product.getByRole('slider',{name:'Product columns',exact:true}).fill('3');
+  await product.getByRole('slider',{name:'Product rows',exact:true}).fill('2');
+  await product.getByRole('img',{name:'6 of 12 cells overlap',exact:true}).waitFor();
+  const ruler=page.getByRole('region',{name:'Ruler offset model',exact:true});
+  await ruler.getByRole('slider',{name:'Ruler start mark',exact:true}).fill('8');
+  await ruler.getByRole('img',{name:'Object from 8 to 15 centimetres',exact:true}).waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'New Grade 6 lab overflow');
+  await verifyStemCheckpoint('Fractions: concept checkpoint');
+  await verifyStemCheckpoint('Lines and angles: concept checkpoint');
+  const workspaceNav=page.getByRole('navigation',{name:'STEM student workspace navigation',exact:true});
+  await workspaceNav.getByRole('button',{name:'Learn concepts',exact:true}).focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),'stem-learning');
+  await workspaceNav.getByRole('button',{name:'Practise',exact:true}).click();
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),'stem-practice');
+  const search=page.getByRole('searchbox',{name:'Search concepts',exact:true});
+  await search.fill('zzzz-no-matching-concept');
+  await page.getByText('No lessons match these filters.',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Clear lesson filters',exact:true}).click();
+  assert.equal(await search.inputValue(),'');
+  await search.fill('fractions');
+  const focus=page.getByRole('combobox',{name:'Lesson view',exact:true});
+  await focus.selectOption('stem-fractions');
+  await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).waitFor();
+  assert.equal(await page.locator('.stem-lesson').count(),1);
+  const progress=page.getByRole('progressbar',{name:'Questions attempted in Fractions of the same whole',exact:true});
+  assert.equal(await progress.getAttribute('value'),'0');
+  await page.locator('.stem-lesson fieldset').first().getByRole('radio').first().check();
+  assert.equal(await progress.getAttribute('value'),'1');
+  await page.getByRole('button',{name:'Next lesson',exact:true}).click();
+  assert.notEqual(await focus.inputValue(),'stem-fractions');
+  assert.equal(await page.locator('.stem-lesson').count(),1);
+  await page.getByRole('button',{name:'Show all matching lessons',exact:true}).click();
+  await search.fill('');
+  assert.equal(await page.locator('.stem-lesson').count(),70);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'STEM search workspace overflow');
+  const qa6=page.getByRole('region',{name:'STEM curriculum quality review',exact:true});
+  await qa6.getByText('Inspect faculty acceptance handoff',{exact:true}).click();
+  await qa6.getByText(/22 chapter review packages · 450 assessment items/).waitFor();
+  await qa6.getByText('Inspect faculty acceptance handoff',{exact:true}).click();
+  assert.match(await qa6.getByRole('status').innerText(),/19 of 22 chapter references.*12 of 12 numerical answers/);
+  await qa6.getByText('Inspect supplementary curriculum reconciliation',{exact:true}).click();
+  await qa6.getByText(/3 of 3 provisional chapter titles corroborated/).waitFor();
+  await qa6.getByText('Inspect supplementary curriculum reconciliation',{exact:true}).click();
+  await qa6.getByText('Inspect full question inventory quality',{exact:true}).click();
+  await qa6.getByText(/450 authored items · 406 AI re-solved or recalculated/).waitFor();
+  await qa6.getByText('Inspect full question inventory quality',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g6-math-1');
+  await page.getByRole('heading',{name:'Build triangular numbers by adding rows',exact:true}).waitFor();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('all');
+  const factors=page.getByRole('region',{name:'Factor array lab',exact:true});
+  await factors.getByRole('slider',{name:'Number of counters',exact:true}).fill('36');
+  await factors.getByRole('combobox',{name:'Factor pair',exact:true}).selectOption('4');
+  await factors.getByRole('img',{name:'6 rows of 6 counters',exact:true}).waitFor();
+  const magnet=page.getByRole('region',{name:'Magnetic pole interaction lab',exact:true});
+  await magnet.getByRole('combobox',{name:'Right facing pole',exact:true}).selectOption('N');
+  await magnet.getByRole('img',{name:'N facing N: repel',exact:true}).waitFor();
+  const storage=page.getByRole('region',{name:'Water storage budget lab',exact:true});
+  await storage.getByRole('slider',{name:'Demand litres',exact:true}).fill('100');
+  await storage.getByRole('img',{name:'0 litres remaining in 100 litre tank',exact:true}).waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Quality review Grade 6 mobile overflow');
+  await page.screenshot({path:'release-evidence/browser/academy-school-stem-mobile.png',fullPage:false});
+  await page.setViewportSize({width:1440,height:900});
+ }
+ if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/mathematics/matrices-determinants/');await page.getByRole('heading',{name:'Matrices and determinants',level:1,exact:true}).waitFor();await page.getByRole('button',{name:'Practise this chapter'}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/12 available questions/);await page.goto(origin+'/jee-main/physics/');await page.getByRole('heading',{name:'JEE Main Physics',level:1,exact:true}).waitFor();await page.goto(origin+'/jee-main/exam/');await page.getByRole('heading',{name:'JEE Main examination guide',level:1,exact:true}).waitFor();}
  if(process.env.EDX_REVIEW_BUILT){
  await page.goto(origin+'/jee-main/question-bank/');const bank=page.getByRole('region',{name:'Question bank'});await bank.getByRole('heading',{name:'JEE Main question bank',level:1}).waitFor();assert.match(await bank.innerText(),new RegExp(allDrafts.filter(d=>d.body.kind==='question').length+' matching questions'));
  await bank.getByLabel('Bank subject').selectOption('chemistry');await bank.getByLabel('Bank chapter').selectOption('jm26-chemistry-04');assert.match(await bank.innerText(),new RegExp(allDrafts.filter(d=>d.body.kind==='question'&&d.conceptIds.some(id=>academicReference.mappings.some(m=>m.unitId==='jm26-chemistry-04'&&m.conceptId===id))).length+' matching questions'));await bank.getByLabel('Maximum questions').selectOption('5');await bank.getByRole('button',{name:'Prepare selected practice'}).click();const custom=page.getByRole('region',{name:'Practice assessment lab'});assert.match(await custom.innerText(),/5 available questions/);await custom.getByRole('button',{name:'Start sample practice'}).click();await custom.getByRole('button',{name:'Submit sample practice'}).click();await custom.getByRole('button',{name:'Prepare missed-question revision'}).click();assert.match(await custom.innerText(),/5 available questions/);
@@ -98,13 +483,14 @@ try{
   }
  }
  if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/mathematics/coordinate-geometry/');const exp=page.getByRole('article',{name:'Guided experiment straight-lines',exact:true});await exp.getByRole('button',{name:'Record prediction'}).waitFor();assert.equal(await exp.getByRole('button',{name:'Record prediction'}).isEnabled(),false);await exp.getByRole('group',{name:'Your prediction'}).getByRole('radio',{name:'Parallel',exact:true}).check();await exp.getByRole('button',{name:'Record prediction'}).click();assert.equal(await exp.getByRole('group',{name:'Your prediction'}).getByRole('radio',{name:'Parallel',exact:true}).isEnabled(),false);await exp.getByRole('group',{name:'Your observation'}).getByRole('radio',{name:'Perpendicular',exact:true}).check();await exp.getByRole('button',{name:'Check observation'}).click();assert.match(await exp.getByRole('status').innerText(),/Observation correct.*differs/);await exp.getByRole('button',{name:'Try concept-linked questions (2)',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/2 available questions/);}
- if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/test-centre/');const targeted=page.getByRole('region',{name:'Timed test centre',exact:true});await targeted.getByLabel('Test format').selectOption('concept');await targeted.getByLabel('Test chapter').selectOption('jm26-mathematics-10');await targeted.getByLabel('Test concept').selectOption('math-conic-forms');await targeted.getByLabel('Maximum questions').selectOption('3');assert.match(await targeted.getByRole('alert').innerText(),/1 questions unavailable/);assert.equal(await targeted.getByRole('button',{name:'Start timed test'}).isEnabled(),false);await targeted.getByLabel('Maximum questions').selectOption('2');await targeted.getByRole('button',{name:'Start timed test'}).click();await targeted.getByRole('button',{name:'Review and submit'}).click();await targeted.getByRole('button',{name:'Confirm submission'}).click();assert.match(await targeted.getByRole('region',{name:'Timed test result'}).innerText(),/Score: 0 \/ 8/);await targeted.getByLabel('Exclude all completed timed-test questions in this session').check();assert.equal(await targeted.getByRole('button',{name:'Start timed test'}).isEnabled(),false);await targeted.getByLabel('Exclude all completed timed-test questions in this session').uncheck();assert.equal(await targeted.getByRole('button',{name:'Start timed test'}).isEnabled(),true);}
+ if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/test-centre/');const targeted=page.getByRole('region',{name:'Timed test centre',exact:true});await targeted.getByLabel('Test format').selectOption('concept');await targeted.getByLabel('Test chapter').selectOption('jm26-mathematics-10');await targeted.getByLabel('Test concept').selectOption('math-conic-forms');await targeted.getByLabel('Maximum questions').selectOption('5');assert.match(await targeted.getByRole('alert').innerText(),/2 questions unavailable/);assert.equal(await targeted.getByRole('button',{name:'Start timed test'}).isEnabled(),false);await targeted.getByLabel('Maximum questions').selectOption('3');await targeted.getByRole('button',{name:'Start timed test'}).click();await targeted.getByRole('button',{name:'Review and submit'}).click();await targeted.getByRole('button',{name:'Confirm submission'}).click();assert.match(await targeted.getByRole('region',{name:'Timed test result'}).innerText(),/Score: 0 \/ 12/);await targeted.getByLabel('Exclude all completed timed-test questions in this session').check();assert.equal(await targeted.getByRole('button',{name:'Start timed test'}).isEnabled(),false);await targeted.getByLabel('Exclude all completed timed-test questions in this session').uncheck();assert.equal(await targeted.getByRole('button',{name:'Start timed test'}).isEnabled(),true);}
+ if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/test-centre/');const pattern=page.getByRole('region',{name:'Timed test centre',exact:true});await pattern.getByLabel('Test format').selectOption('subject');await pattern.getByLabel('Test subject').selectOption('physics');assert.match(await pattern.innerText(),/25 questions · 60 minutes · maximum 100 marks/);await pattern.getByLabel('Test format').selectOption('paper-1');assert.match(await pattern.innerText(),/75 questions · 180 minutes · maximum 300 marks/);await pattern.getByLabel('Use 240-minute compensatory-time practice setting').check();assert.match(await pattern.innerText(),/75 questions · 240 minutes · maximum 300 marks/);await pattern.getByLabel('Use 240-minute compensatory-time practice setting').uncheck();await pattern.getByRole('button',{name:'Start timed test'}).click();assert.equal(await pattern.getByRole('button',{name:/^Question \d+,/}).count(),75);await pattern.getByRole('button',{name:/^Question 21,/}).click();await pattern.getByLabel('Numerical answer').fill('1.5');await pattern.getByRole('button',{name:'Save numerical answer'}).click();assert.match(await pattern.getByRole('status').innerText(),/whole-number answer/);await pattern.getByRole('button',{name:'Review and submit'}).click();await pattern.getByRole('button',{name:'Confirm submission'}).click();assert.match(await pattern.getByRole('region',{name:'Timed test result'}).innerText(),/Score: 0 \/ 300/);}
  if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/test-centre/');const dx=page.getByRole('region',{name:'Timed test centre',exact:true});await dx.getByLabel('Test chapter').selectOption('jm26-mathematics-05');await dx.getByLabel('Maximum questions').selectOption('5');await dx.getByRole('button',{name:'Start timed test'}).click();await dx.getByRole('button',{name:'Review and submit'}).click();await dx.getByRole('button',{name:'Confirm submission'}).click();const diagnostic=dx.getByRole('region',{name:'Assessment diagnostics',exact:true});assert.match(await diagnostic.innerText(),/Not available.*Attempted accuracy/s);assert.match(await diagnostic.innerText(),/0\.0%.*Question completion/s);assert.match(await diagnostic.innerText(),/0 incorrect questions · 5 unanswered questions/);assert.equal(await diagnostic.getByRole('button',{name:'Retry incorrect responses (up to 30)',exact:true}).isEnabled(),false);await diagnostic.getByRole('button',{name:'Attempt unanswered responses (up to 30)',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/5 available questions/);}
  if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/revision/');const rev=page.getByRole('region',{name:'Formula and revision centre'});await rev.getByRole('heading',{name:'Formula and revision centre',exact:true,level:1}).waitFor();await rev.getByLabel('Revision subject').selectOption('physics');await rev.getByLabel('Revision chapter').selectOption('jm26-physics-09');await rev.getByLabel('Search formulas').fill('RMS speed');assert.match(await rev.innerText(),/1 matching revision entries/);await page.emulateMedia({media:'print'});await page.getByRole('region',{name:'Printable formula selection'}).waitFor();assert.equal(await webnav.isVisible(),false);await page.emulateMedia({media:'screen'});await page.goto(origin+'/jee-main/concepts/');const concepts=page.getByRole('region',{name:'Concept and prerequisite explorer'});await concepts.getByLabel('Search concepts').fill('separable');await concepts.getByRole('button',{name:'Separable equations · mathematics',exact:true}).click();await concepts.getByRole('button',{name:'Antiderivatives',exact:true}).click();assert.match(await concepts.getByRole('article',{name:'Selected concept'}).innerText(),/Antiderivatives/);await concepts.getByLabel('Search concepts').fill('molecular shape');await concepts.getByRole('button',{name:'Molecular shape · chemistry',exact:true}).click();const prerequisite=concepts.getByRole('region',{name:'Prerequisite diagnostic plan',exact:true});assert.match(await prerequisite.getByRole('status').innerText(),/3 prerequisite concepts · 4 of 4 concepts with draft questions · 4 unique diagnostic questions/);assert.match(await prerequisite.innerText(),/Quantum orbitals/);assert.match(await prerequisite.innerText(),/No submitted evidence/);await prerequisite.getByRole('button',{name:'Prepare prerequisite check (4 questions)',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/4 available questions/);await page.goto(origin+'/review/academic-coverage/');await page.getByRole('heading',{name:'Academic coverage review',level:1}).waitFor();const inventory=page.getByRole('region',{name:'Assessment inventory readiness',exact:true});assert.match(await inventory.getByRole('status').innerText(),/0 of 54 units below chapter target/);await inventory.getByRole('combobox',{name:'Questions per concept target',exact:true}).selectOption('1');assert.match(await inventory.getByRole('status').innerText(),/0 of 205 concepts below concept target/);assert.match(await inventory.innerText(),/physics: MCQ shortfall 0; numerical shortfall 0/);await inventory.getByRole('combobox',{name:'Questions per chapter target',exact:true}).selectOption('10');assert.match(await inventory.getByRole('status').innerText(),new RegExp(belowTen+' of 54 units below chapter target'));await inventory.getByRole('combobox',{name:'MCQ per subject',exact:true}).selectOption('15');assert.match(await inventory.innerText(),/Counts feasible/);await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile inventory overflow');await page.setViewportSize({width:1280,height:900});}
  if(process.env.EDX_REVIEW_BUILT){
   await page.clock.install();await page.goto(origin+'/practice/');const guarded=page.getByRole('region',{name:'Practice assessment lab',exact:true});await guarded.getByRole('button',{name:'Start sample practice',exact:true}).click();await guarded.getByLabel('Numerical response').fill('0.25');await guarded.getByRole('button',{name:'Save numerical response'}).click();await webnav.getByRole('link',{name:'Test centre',exact:true}).click();const other=page.getByRole('region',{name:'Timed test centre',exact:true});assert.equal(await other.getByRole('button',{name:'Start timed test',exact:true}).isEnabled(),false);await webnav.getByRole('link',{name:'Question bank',exact:true}).click();const bank=page.getByRole('region',{name:'Question bank',exact:true});await bank.getByRole('button',{name:'Prepare selected practice',exact:true}).click();assert.match(await page.getByRole('alert').innerText(),/saved responses have been preserved/);assert.match(await guarded.innerText(),/3 available questions/);assert.match(await guarded.innerText(),/Saved: 0.25/);await page.clock.fastForward(301000);const expired=guarded.getByRole('region',{name:'Practice result',exact:true});await expired.waitFor();assert.match(await expired.innerText(),/Score: 4 \/ 12/);assert.match(await expired.innerText(),/Time expired — saved responses submitted automatically/);await webnav.getByRole('link',{name:'My learning',exact:true}).click();const learning=page.getByRole('region',{name:'Student performance workspace',exact:true});assert.match(await learning.innerText(),/1\s*Completed sessions/);await webnav.getByRole('link',{name:'Question bank',exact:true}).click();await bank.getByRole('button',{name:'Prepare selected practice',exact:true}).click();assert.match(await guarded.innerText(),/10 available questions/);await webnav.getByRole('link',{name:'Test centre',exact:true}).click();await other.getByRole('button',{name:'Start timed test',exact:true}).click();await webnav.getByRole('link',{name:'Practice & tests',exact:true}).click();assert.equal(await guarded.getByRole('button',{name:'Start sample practice',exact:true}).isEnabled(),false);await webnav.getByRole('link',{name:'Test centre',exact:true}).click();await other.getByRole('button',{name:'Review and submit'}).click();await other.getByRole('button',{name:'Confirm submission'}).click();
  }
- if(process.env.EDX_REVIEW_BUILT){for(const [path,title,count] of [["/jee-main/mathematics/three-dimensional-geometry/","Three-dimensional geometry",7],["/jee-main/physics/electrostatics/","Electrostatics",6],["/jee-main/chemistry/d-f-block-elements/","D- and F-block elements",6]]){const response=await page.goto(origin+path);assert.equal(response.status(),200);await page.getByRole('heading',{name:title,level:1,exact:true}).waitFor();await page.getByRole('button',{name:'Practise this chapter',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
+ if(process.env.EDX_REVIEW_BUILT){for(const [path,title,count] of [["/jee-main/mathematics/three-dimensional-geometry/","Three-dimensional geometry",allDrafts.filter(d=>d.body.kind==="question"&&d.conceptIds.some(id=>academicReference.mappings.some(m=>m.unitId==="jm26-mathematics-11"&&m.conceptId===id))).length],["/jee-main/physics/electrostatics/","Electrostatics",allDrafts.filter(d=>d.body.kind==="question"&&d.conceptIds.some(id=>academicReference.mappings.some(m=>m.unitId==="jm26-physics-11"&&m.conceptId===id))).length],["/jee-main/chemistry/d-f-block-elements/","D- and F-block elements",allDrafts.filter(d=>d.body.kind==="question"&&d.conceptIds.some(id=>academicReference.mappings.some(m=>m.unitId==="jm26-chemistry-11"&&m.conceptId===id))).length]]){const response=await page.goto(origin+path);assert.equal(response.status(),200);await page.getByRole('heading',{name:title,level:1,exact:true}).waitFor();await page.getByRole('button',{name:'Practise this chapter',exact:true}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),new RegExp(count+' available questions'));}}
  await page.goto(origin);await webnav.getByRole('link',{name:'JEE',exact:true}).click();assert.equal(new URL(page.url()).pathname,'/jee/');await page.goBack();await page.getByRole('heading',{name:/Prepare for your next academic milestone/}).waitFor();
  await page.getByText('Development review tools',{exact:true}).click();
  assert.equal(await page.getByRole('heading',{name:'Master data management'}).count(),0);
@@ -191,7 +577,7 @@ try{
  assert.match(await practice.innerText(),/24 available questions/);
  await practice.getByLabel('Practice set').selectOption('chapter');
  await practice.getByLabel('Practice chapter').selectOption('jm26-physics-02');
- assert.match(await practice.innerText(),/8 available questions/);
+ assert.match(await practice.innerText(),new RegExp(allDrafts.filter(d=>d.body.kind==='question'&&d.conceptIds.some(id=>academicReference.mappings.some(m=>m.unitId==='jm26-physics-02'&&m.conceptId===id))).length+' available questions'));
  await mkdir('release-evidence/browser',{recursive:true});await page.screenshot({path:'release-evidence/browser/academy-lab-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile overflow');await page.screenshot({path:'release-evidence/browser/academy-lab-mobile.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);

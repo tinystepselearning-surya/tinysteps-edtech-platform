@@ -1,0 +1,873 @@
+[
+  {
+    "id": "tg-math-252",
+    "chapterId": "tg-mathematics-17",
+    "subject": "mathematics",
+    "clauseId": "tg26-m17-06",
+    "format": "assertion-reason",
+    "stem": "A: The vector cross product is not associative. R: For a=b=(1,0,0) and c=(0,1,0), a×(b×c)=−c whereas (a×b)×c=0.",
+    "choices": [
+      "Both true and R explains A",
+      "Both true but R does not explain A",
+      "A true, R false",
+      "A false, R true"
+    ],
+    "correctIndex": 0,
+    "solution": "The displayed counterexample disproves associativity.",
+    "optionRationales": [
+      "The displayed counterexample disproves associativity.",
+      "The counterexample directly explains A",
+      "Both evaluated cross products are correct",
+      "The two products differ, so A is true"
+    ],
+    "revision": "Expand a vector triple product using the dot-product identity; never rearrange cross products as ordinary scalar multiplication.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-253",
+    "chapterId": "tg-mathematics-24",
+    "subject": "mathematics",
+    "clauseId": "tg26-m24-06",
+    "format": "statement-combination",
+    "stem": "I: On x+y=1, the equation x²+y²=1 is equivalent to x²+y²=(x+y)². II: This homogenisation gives xy=0. Which statements hold?",
+    "choices": [
+      "I only",
+      "Both",
+      "II only",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "solution": "On the given line (x+y)²=1. Expanding the homogeneous equation gives 2xy=0.",
+    "optionRationales": [
+      "II follows by expansion",
+      "On the given line (x+y)²=1. Expanding the homogeneous equation gives 2xy=0.",
+      "I follows from the line constraint",
+      "Both statements hold"
+    ],
+    "revision": "Homogenising with a line replaces a constant using the homogeneous expression implied by the line.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-254",
+    "chapterId": "tg-mathematics-15",
+    "subject": "mathematics",
+    "clauseId": "tg26-m15-02",
+    "format": "matching",
+    "stem": "In triangle ABC, match P: a cos B+b cos A, Q: (b−c)/(b+c), R: a/sin A. Results: 1: c, 2: tan((B−C)/2)/tan((B+C)/2), 3: twice the circumradius.",
+    "choices": [
+      "P–2,Q–1,R–3",
+      "P–3,Q–2,R–1",
+      "P–1,Q–2,R–3",
+      "P–1,Q–3,R–2"
+    ],
+    "correctIndex": 2,
+    "solution": "Projection, tangent and extended sine rules respectively give P=1, Q=2, R=3.",
+    "optionRationales": [
+      "Swaps projection and tangent rules",
+      "Swaps projection and circumdiameter",
+      "Projection, tangent and extended sine rules respectively give P=1, Q=2, R=3.",
+      "Swaps tangent and sine rules"
+    ],
+    "revision": "The projection and tangent rules complement the better-known sine and cosine rules.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-255",
+    "chapterId": "tg-mathematics-35",
+    "subject": "mathematics",
+    "clauseId": "tg26-m35-01",
+    "format": "ordering",
+    "stem": "For f(x)=x² at x=3, order the differential estimates of change for P: dx=0.05, Q: dx=−0.02, R: dx=0.01, S: dx=−0.10, from smallest to largest.",
+    "choices": [
+      "Q,S,R,P",
+      "S,Q,P,R",
+      "P,R,Q,S",
+      "S,Q,R,P"
+    ],
+    "correctIndex": 3,
+    "solution": "df=6dx gives 0.30, −0.12, 0.06, −0.60 respectively.",
+    "optionRationales": [
+      "Reverses negative values",
+      "Reverses positive values",
+      "Descending order",
+      "df=6dx gives 0.30, −0.12, 0.06, −0.60 respectively."
+    ],
+    "revision": "The differential estimates signed change; the exact change here also contains dx².",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-256",
+    "chapterId": "tg-functions",
+    "subject": "mathematics",
+    "clauseId": "tg26-m1-04",
+    "format": "diagram-interpretation",
+    "stem": "A map from {a,b,c} to {1,2,3} has arrows a→2, b→3, c→2. Which single change makes it bijective?",
+    "choices": [
+      "Redirect c→1",
+      "Redirect b→2",
+      "Redirect a→3",
+      "Redirect c→3"
+    ],
+    "correctIndex": 0,
+    "solution": "The first change gives distinct images 2,3,1 and covers all codomain elements.",
+    "optionRationales": [
+      "The first change gives distinct images 2,3,1 and covers all codomain elements.",
+      "All inputs then map to 2",
+      "Two inputs then map to 3, and 1 remains unused",
+      "Two inputs then map to 3, and 1 remains unused"
+    ],
+    "revision": "A bijection between equal finite sets uses every codomain element exactly once.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false,
+    "diagram": {
+      "kind": "mapping",
+      "nodes": [
+        [
+          "a",
+          40,
+          45
+        ],
+        [
+          "b",
+          40,
+          100
+        ],
+        [
+          "c",
+          40,
+          155
+        ],
+        [
+          "1",
+          260,
+          45
+        ],
+        [
+          "2",
+          260,
+          100
+        ],
+        [
+          "3",
+          260,
+          155
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "alt": "a maps to 2, b maps to 3, c maps to 2."
+    }
+  },
+  {
+    "id": "tg-phys-121",
+    "chapterId": "tg-physics-10",
+    "subject": "physics",
+    "clauseId": "tg26-p10-04",
+    "format": "assertion-reason",
+    "stem": "A: A material with positive Poisson ratio expands laterally under small longitudinal tensile strain. R: Poisson ratio is minus lateral strain divided by longitudinal strain.",
+    "choices": [
+      "Both true but R does not explain A",
+      "A true, R false",
+      "Both true and R explains A",
+      "A false, R true"
+    ],
+    "correctIndex": 3,
+    "solution": "The reason gives the correct sign convention. With positive tensile strain and positive Poisson ratio, transverse strain is negative, so A is false.",
+    "optionRationales": [
+      "A is false even though R is a correct definition.",
+      "Both truth classifications are reversed.",
+      "A predicts expansion, but the sign convention predicts contraction.",
+      "The reason gives the correct sign convention. With positive tensile strain and positive Poisson ratio, transverse strain is negative, so A is false."
+    ],
+    "revision": "Poisson ratio relates transverse and longitudinal strains in the elastic regime.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-122",
+    "chapterId": "tg-physics-12",
+    "subject": "physics",
+    "clauseId": "tg26-p12-04",
+    "format": "statement-combination",
+    "stem": "I: An ideal blackbody peak wavelength decreases as temperature increases. II: Total radiant emission per unit area scales as absolute temperature squared. Which hold?",
+    "choices": [
+      "II only",
+      "Both",
+      "Neither",
+      "I only"
+    ],
+    "correctIndex": 3,
+    "solution": "Wien's law gives inverse temperature dependence; Stefan–Boltzmann emission scales as T⁴.",
+    "optionRationales": [
+      "II has the wrong power",
+      "II is false",
+      "I follows Wien's relation",
+      "Wien's law gives inverse temperature dependence; Stefan–Boltzmann emission scales as T⁴."
+    ],
+    "revision": "Distinguish the wavelength of maximum spectral emission from integrated radiated power.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-123",
+    "chapterId": "tg-physics-11",
+    "subject": "physics",
+    "clauseId": "tg26-p11-05",
+    "format": "matching",
+    "stem": "Match P: Stokes drag, Q: Reynolds number, R: dynamic viscosity. Relations: 1: ρvL/η, 2: 6πηrv for a sphere, 3: shear stress divided by velocity gradient.",
+    "choices": [
+      "P–2,Q–1,R–3",
+      "P–1,Q–2,R–3",
+      "P–2,Q–3,R–1",
+      "P–3,Q–1,R–2"
+    ],
+    "correctIndex": 0,
+    "solution": "The three relations respectively describe viscous force, a dimensionless flow ratio and viscosity.",
+    "optionRationales": [
+      "The three relations respectively describe viscous force, a dimensionless flow ratio and viscosity.",
+      "Swaps drag and Reynolds number",
+      "Swaps Reynolds number and viscosity",
+      "Swaps force and viscosity"
+    ],
+    "revision": "Stokes drag assumes low Reynolds number around a sphere.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-124",
+    "chapterId": "tg-physics-24",
+    "subject": "physics",
+    "clauseId": "tg26-p24-04",
+    "format": "ordering",
+    "stem": "For a series RLC circuit with fixed positive R,L,C, arrange impedance magnitudes for P: ω₀, Q: 2ω₀, R: 3ω₀, S: 4ω₀ in increasing order. ω₀=1/√LC.",
+    "choices": [
+      "S,R,Q,P",
+      "P,Q,R,S",
+      "Q,P,R,S",
+      "P,R,Q,S"
+    ],
+    "correctIndex": 1,
+    "solution": "For frequencies at or above resonance, ωL−1/(ωC) increases from zero, so impedance increases.",
+    "optionRationales": [
+      "Reverses order",
+      "For frequencies at or above resonance, ωL−1/(ωC) increases from zero, so impedance increases.",
+      "Resonance has minimum impedance",
+      "3ω₀ has larger reactance than 2ω₀"
+    ],
+    "revision": "Series resonance occurs when inductive and capacitive reactances cancel.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-125",
+    "chapterId": "tg-physics-20",
+    "subject": "physics",
+    "clauseId": "tg26-p20-04",
+    "format": "diagram-interpretation",
+    "stem": "A closed circuit contains a cell of emf 10 V, internal resistance 1 Ω and external load 4 Ω, all in series. What is the load terminal voltage?",
+    "choices": [
+      "10 V",
+      "2 V",
+      "8 V",
+      "40 V"
+    ],
+    "correctIndex": 2,
+    "solution": "Current=10/(1+4)=2 A, load voltage=2×4=8 V.",
+    "optionRationales": [
+      "Emf ignores internal loss",
+      "This is internal voltage drop",
+      "Current=10/(1+4)=2 A, load voltage=2×4=8 V.",
+      "Multiplies emf by resistance instead of using current"
+    ],
+    "revision": "Terminal voltage of a discharging cell is E−Ir.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false,
+    "diagram": {
+      "kind": "circuit",
+      "nodes": [
+        [
+          "10 V emf",
+          45,
+          35
+        ],
+        [
+          "1 Ω internal",
+          150,
+          35
+        ],
+        [
+          "4 Ω load",
+          255,
+          35
+        ],
+        [
+          "Return wire",
+          150,
+          155
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "alt": "Closed series loop: 10 V emf, 1 ohm internal and 4 ohm load."
+    }
+  },
+  {
+    "id": "tg-chem-121",
+    "chapterId": "tg-chemistry-03",
+    "subject": "chemistry",
+    "clauseId": "tg26-c3-08",
+    "format": "assertion-reason",
+    "stem": "A: Ortho-nitrophenol is typically more steam-volatile than para-nitrophenol. R: Intramolecular hydrogen bonding in the ortho isomer reduces intermolecular association.",
+    "choices": [
+      "Both true and R explains A",
+      "Both true but R does not explain A",
+      "A true, R false",
+      "A false, R true"
+    ],
+    "correctIndex": 0,
+    "solution": "Intramolecular bonding reduces association relative to the para isomer, favouring volatility.",
+    "optionRationales": [
+      "Intramolecular bonding reduces association relative to the para isomer, favouring volatility.",
+      "Reduced association explains volatility",
+      "Ortho geometry permits intramolecular bonding",
+      "The relative steam volatility is a standard consequence"
+    ],
+    "revision": "Intramolecular hydrogen bonding can influence physical properties by limiting intermolecular association.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-122",
+    "chapterId": "tg-chemistry-16",
+    "subject": "chemistry",
+    "clauseId": "tg26-c16-02",
+    "format": "statement-combination",
+    "stem": "For a reversible electrochemical cell reaction transferring n electrons, I: ΔG°=−nFE°. II: At equilibrium the actual cell potential is zero. Which hold?",
+    "choices": [
+      "I only",
+      "Both",
+      "II only",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "solution": "Standard Gibbs energy relates to E°; actual ΔG=0 at equilibrium, hence E=0.",
+    "optionRationales": [
+      "II follows from actual Gibbs energy",
+      "Standard Gibbs energy relates to E°; actual ΔG=0 at equilibrium, hence E=0.",
+      "I is the standard relation",
+      "Both are valid"
+    ],
+    "revision": "Distinguish E from E°: equilibrium does not require E°=0.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-123",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "clauseId": "tg26-c13-04",
+    "format": "matching",
+    "stem": "Match P: induction, Q: resonance, R: hyperconjugation. Descriptions: 1: adjacent σ bond interaction with p/π system, 2: σ-bond polarisation, 3: delocalisation represented by contributing structures.",
+    "choices": [
+      "P–1,Q–2,R–3",
+      "P–3,Q–2,R–1",
+      "P–2,Q–3,R–1",
+      "P–2,Q–1,R–3"
+    ],
+    "correctIndex": 2,
+    "solution": "Induction, resonance and hyperconjugation involve the respective electron displacement mechanisms.",
+    "optionRationales": [
+      "All assignments are incorrect",
+      "Swaps induction and resonance",
+      "Induction, resonance and hyperconjugation involve the respective electron displacement mechanisms.",
+      "Swaps resonance and hyperconjugation"
+    ],
+    "revision": "Compare the orbital pathways behind different electronic effects.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-124",
+    "chapterId": "tg-chemistry-16",
+    "subject": "chemistry",
+    "clauseId": "tg26-c16-07",
+    "format": "ordering",
+    "stem": "Arrange first-order reaction completion times: P:75%, Q:50%, R:93.75%, S:87.5%, from shortest to longest.",
+    "choices": [
+      "P,Q,S,R",
+      "Q,P,R,S",
+      "R,S,P,Q",
+      "Q,P,S,R"
+    ],
+    "correctIndex": 3,
+    "solution": "Remaining fractions are 1/4,1/2,1/16,1/8: two, one, four and three half-lives.",
+    "optionRationales": [
+      "75% needs two half-lives",
+      "93.75% needs four rather than three half-lives",
+      "Longest-to-shortest order",
+      "Remaining fractions are 1/4,1/2,1/16,1/8: two, one, four and three half-lives."
+    ],
+    "revision": "Each first-order half-life halves the remaining reactant.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-125",
+    "chapterId": "tg-chemistry-06",
+    "subject": "chemistry",
+    "clauseId": "tg26-c6-04",
+    "format": "diagram-interpretation",
+    "stem": "An energy profile shows reactants at 20, transition state at 80 and products at −10 kJ/mol. Find forward activation energy and reaction enthalpy.",
+    "choices": [
+      "60 and −30 kJ/mol",
+      "80 and −10 kJ/mol",
+      "90 and +30 kJ/mol",
+      "60 and +30 kJ/mol"
+    ],
+    "correctIndex": 0,
+    "solution": "Forward barrier=80−20=60, ΔH=−10−20=−30 kJ/mol.",
+    "optionRationales": [
+      "Forward barrier=80−20=60, ΔH=−10−20=−30 kJ/mol.",
+      "Uses absolute levels instead of differences",
+      "90 is reverse barrier and enthalpy sign is reversed",
+      "Products are below reactants"
+    ],
+    "revision": "Measure activation barrier from reactants, and enthalpy change as products minus reactants.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false,
+    "diagram": {
+      "kind": "profile",
+      "nodes": [
+        [
+          "Reactants: 20",
+          45,
+          120
+        ],
+        [
+          "Barrier: 80",
+          150,
+          30
+        ],
+        [
+          "Products: −10",
+          255,
+          165
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "alt": "Energy levels in kJ/mol: reactants 20, transition state 80, products −10."
+    }
+  },
+  {
+    "id": "tg-bot-133",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "clauseId": "tg26-b8-06",
+    "format": "assertion-reason",
+    "stem": "A: Effective legume root nodules can support biological nitrogen fixation. R: Nitrogenase requires unrestricted exposure to atmospheric oxygen.",
+    "choices": [
+      "Both true but R does not explain A",
+      "A true, R false",
+      "Both true and R explains A",
+      "A false, R true"
+    ],
+    "correctIndex": 1,
+    "solution": "A is true: symbiotic bacteria can fix nitrogen in nodules. R is false because nitrogenase is oxygen-sensitive; oxygen regulation is necessary.",
+    "optionRationales": [
+      "R is not a true statement about nitrogenase.",
+      "A is true: symbiotic bacteria can fix nitrogen in nodules. R is false because nitrogenase is oxygen-sensitive; oxygen regulation is necessary.",
+      "R is false; unrestricted oxygen can inactivate nitrogenase.",
+      "Effective nodules can fix nitrogen, and nitrogenase is sensitive to excess oxygen."
+    ],
+    "revision": "Nitrogen fixation requires energy supply and protection of nitrogenase from excess oxygen.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-134",
+    "chapterId": "tg-botany-11",
+    "subject": "botany",
+    "clauseId": "tg26-b11-01",
+    "format": "statement-combination",
+    "stem": "I: A nucleosome contains DNA wrapped around histone proteins. II: Histones catalyse DNA strand polymerisation. Which hold?",
+    "choices": [
+      "II only",
+      "Both",
+      "Neither",
+      "I only"
+    ],
+    "correctIndex": 3,
+    "solution": "Histones package DNA; DNA polymerases synthesise DNA.",
+    "optionRationales": [
+      "Histones do not polymerise DNA",
+      "II is false",
+      "I describes nucleosome structure",
+      "Histones package DNA; DNA polymerases synthesise DNA."
+    ],
+    "revision": "Distinguish DNA packaging proteins from replication enzymes.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-135",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "clauseId": "tg26-b8-07",
+    "format": "matching",
+    "stem": "Match P: coenzyme, Q: metal-ion cofactor, R: simple competitive inhibitor. Descriptions: 1: organic nonprotein helper, 2: inorganic catalytic helper, 3: competes for active site.",
+    "choices": [
+      "P–1,Q–2,R–3",
+      "P–2,Q–1,R–3",
+      "P–1,Q–3,R–2",
+      "P–3,Q–2,R–1"
+    ],
+    "correctIndex": 0,
+    "solution": "Coenzymes are organic cofactors, metal ions inorganic cofactors and competitive inhibitors compete for the active site.",
+    "optionRationales": [
+      "Coenzymes are organic cofactors, metal ions inorganic cofactors and competitive inhibitors compete for the active site.",
+      "Swaps organic and inorganic helpers",
+      "Confuses metal helper and inhibitor",
+      "Confuses coenzyme and inhibitor"
+    ],
+    "revision": "Some enzymes require cofactors for catalytic activity; inhibitors reduce activity.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-136",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "clauseId": "tg26-b12-03",
+    "format": "ordering",
+    "stem": "Order a basic cloning workflow: P: transform host, Q: cut vector and insert to compatible ends, R: select transformed colonies, S: ligate insert into vector.",
+    "choices": [
+      "S,Q,P,R",
+      "Q,S,P,R",
+      "P,Q,S,R",
+      "Q,P,R,S"
+    ],
+    "correctIndex": 1,
+    "solution": "Prepare compatible fragments, join them, transform competent cells, then select colonies.",
+    "optionRationales": [
+      "Ligation follows cutting",
+      "Prepare compatible fragments, join them, transform competent cells, then select colonies.",
+      "Transformation follows vector assembly",
+      "Selection follows transformation and ligation precedes transformation"
+    ],
+    "revision": "Vector assembly and host transformation are distinct stages of recombinant DNA cloning.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-bot-137",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "clauseId": "tg26-b8-04",
+    "format": "diagram-interpretation",
+    "stem": "A mature leaf S loads sucrose into phloem linked to a developing fruit F, which unloads sucrose. What drives bulk transport in the pressure-flow model?",
+    "choices": [
+      "Lower hydrostatic pressure at S than F",
+      "Active pumping of each sucrose molecule throughout the sieve tube",
+      "Higher hydrostatic pressure at S than F",
+      "Water always exits source phloem"
+    ],
+    "correctIndex": 2,
+    "solution": "Loading lowers source water potential, drawing in water and raising hydrostatic pressure. Unloading lowers pressure at F.",
+    "optionRationales": [
+      "Opposite pressure gradient",
+      "Bulk flow is pressure driven",
+      "Loading lowers source water potential, drawing in water and raising hydrostatic pressure. Unloading lowers pressure at F.",
+      "Source loading typically draws water inward"
+    ],
+    "revision": "Loading and unloading establish the pressure difference driving mass flow.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false,
+    "diagram": {
+      "kind": "sequence",
+      "nodes": [
+        [
+          "Leaf S",
+          40,
+          95
+        ],
+        [
+          "Phloem",
+          150,
+          95
+        ],
+        [
+          "Fruit F",
+          260,
+          95
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "alt": "Source leaf S loads sucrose into phloem; developing fruit F unloads it."
+    }
+  },
+  {
+    "id": "tg-zoo-121",
+    "chapterId": "tg-zoology-02",
+    "subject": "zoology",
+    "clauseId": "tg26-z2-03",
+    "format": "assertion-reason",
+    "stem": "A: A pseudocoelom is not completely lined by mesoderm. R: Typical adult nematodes possess a complete alimentary canal.",
+    "choices": [
+      "Both true and R explains A",
+      "Both true but R does not explain A",
+      "A true, R false",
+      "A false, R true"
+    ],
+    "correctIndex": 1,
+    "solution": "Both statements are true, but the presence of a digestive canal does not explain the mesodermal lining of the body cavity.",
+    "optionRationales": [
+      "The canal does not establish the embryonic origin or lining of the cavity.",
+      "Both statements are true, but the presence of a digestive canal does not explain the mesodermal lining of the body cavity.",
+      "Typical adult nematodes do have a complete alimentary canal.",
+      "The assertion correctly distinguishes a pseudocoelom from a true coelom."
+    ],
+    "revision": "Classify animal body cavities by presence and mesodermal lining.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-122",
+    "chapterId": "tg-circulation",
+    "subject": "zoology",
+    "clauseId": "tg26-z10-01",
+    "format": "statement-combination",
+    "stem": "I: Platelets contribute to haemostasis. II: Normal lymph contains the same erythrocyte concentration as whole blood. Which hold?",
+    "choices": [
+      "II only",
+      "I only",
+      "Both",
+      "Neither"
+    ],
+    "correctIndex": 1,
+    "solution": "Platelets help form a plug and support clotting; lymph typically has few or no erythrocytes.",
+    "optionRationales": [
+      "II equates dissimilar fluids",
+      "Platelets help form a plug and support clotting; lymph typically has few or no erythrocytes.",
+      "II is false",
+      "I accurately describes platelets"
+    ],
+    "revision": "Lymph returns interstitial fluid and participates in immunity.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-123",
+    "chapterId": "tg-zoology-11",
+    "subject": "zoology",
+    "clauseId": "tg26-z11-04",
+    "format": "matching",
+    "stem": "Match P: cerebellum, Q: medulla oblongata, R: hypothalamus. Functions: 1: movement coordination, 2: regulation of breathing rhythm, 3: temperature homeostasis.",
+    "choices": [
+      "P–2,Q–1,R–3",
+      "P–3,Q–2,R–1",
+      "P–1,Q–2,R–3",
+      "P–1,Q–3,R–2"
+    ],
+    "correctIndex": 2,
+    "solution": "These are characteristic functions of the three regions.",
+    "optionRationales": [
+      "Swaps cerebellar and medullary roles",
+      "Swaps coordination and temperature regulation",
+      "These are characteristic functions of the three regions.",
+      "Swaps medullary and hypothalamic roles"
+    ],
+    "revision": "Brain regions have characteristic functions but act within connected networks.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-124",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "clauseId": "tg26-z13-03",
+    "format": "ordering",
+    "stem": "Order normal early human development: P: blastocyst, Q: zygote, R: onset of implantation, S: morula.",
+    "choices": [
+      "S,Q,P,R",
+      "Q,P,S,R",
+      "P,R,Q,S",
+      "Q,S,P,R"
+    ],
+    "correctIndex": 3,
+    "solution": "Fertilisation yields zygote, cleavage yields morula, then blastocyst begins implantation.",
+    "optionRationales": [
+      "Morula follows zygote",
+      "Morula precedes blastocyst",
+      "Implantation cannot precede fertilisation",
+      "Fertilisation yields zygote, cleavage yields morula, then blastocyst begins implantation."
+    ],
+    "revision": "Cleavage, morula formation, blastocyst formation and implantation follow a defined developmental sequence.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoo-125",
+    "chapterId": "tg-circulation",
+    "subject": "zoology",
+    "clauseId": "tg26-z10-04",
+    "format": "diagram-interpretation",
+    "stem": "Blood from digestive organs flows through vessel P into liver, then via hepatic vein toward the inferior vena cava. Identify P.",
+    "choices": [
+      "Hepatic portal vein",
+      "Hepatic artery",
+      "Pulmonary vein",
+      "Renal vein"
+    ],
+    "correctIndex": 0,
+    "solution": "The portal vein carries venous blood from much of the gastrointestinal tract to the liver.",
+    "optionRationales": [
+      "The portal vein carries venous blood from much of the gastrointestinal tract to the liver.",
+      "The hepatic artery supplies arterial blood to liver",
+      "Pulmonary veins drain lungs",
+      "Renal veins drain kidneys"
+    ],
+    "revision": "The hepatic portal system links digestive capillaries to liver sinusoids before systemic return.",
+    "difficulty": "application",
+    "targetSeconds": 90,
+    "review": "draft",
+    "publicationReady": false,
+    "diagram": {
+      "kind": "sequence",
+      "nodes": [
+        [
+          "Gut",
+          25,
+          95
+        ],
+        [
+          "Vessel P",
+          100,
+          95
+        ],
+        [
+          "Liver",
+          175,
+          95
+        ],
+        [
+          "Hepatic vein",
+          255,
+          95
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "alt": "Gut to vessel P to liver to hepatic vein to systemic circulation."
+    }
+  }
+]

@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "scope": "ACADEMY_CONSOLIDATED_SOURCE_CANDIDATE_NO_DEPLOYMENT",
+  "asOf": "2026-11-29",
+  "commonAncestor": "34eecaabff5d43dcf1118a879376aef837c1883d",
+  "main": "75a4225458c84b65de2a5dbdd0b8754d0efb0940",
+  "phase24": "6f1d1beb09da5e9e0b9544f0032cef572b3ac0a0",
+  "governance": "826a8c7ec64206fe91c8fbab3a948df3095393dc",
+  "programmes": [
+    {
+      "id": "jee-main",
+      "sha": "3a553b77aa4f3ea863baf216defaf24527be4a39",
+      "includedVia": "6f1d1beb09da5e9e0b9544f0032cef572b3ac0a0",
+      "ci": [
+        46252980648
+      ]
+    },
+    {
+      "id": "jee-advanced",
+      "sha": "75a4225458c84b65de2a5dbdd0b8754d0efb0940",
+      "ci": [
+        46257730881
+      ]
+    },
+    {
+      "id": "neet",
+      "sha": "96de94513aefe151a35aa505adc8d29078467857",
+      "ci": [
+        46258192421
+      ]
+    },
+    {
+      "id": "tg-eapcet",
+      "sha": "3010f90ae97eea816034082d1bb226724621699e",
+      "ci": [
+        46258761832,
+        46258761846,
+        46258761862,
+        46258761872,
+        46258761913
+      ]
+    },
+    {
+      "id": "ap-eapcet",
+      "sha": "7fd0a212831b34b7ae9ba8420c37a157e007b14b",
+      "acceptedPredecessor": "ee2e3172e75b76cc20c20d5edbbad04bf0a23a5a",
+      "ci": [
+        46255009718,
+        46255009970
+      ]
+    },
+    {
+      "id": "school-stem",
+      "sha": "8a5c189948e7dff081b5089c7189e40611aaaf43",
+      "ci": [
+        46259546158
+      ],
+      "additionalCI": 46260119443
+    }
+  ],
+  "explicitReconciliations": [
+    {
+      "path": "apps/academy-public/src/AcademyHome.tsx",
+      "method": "JEE hydration + Advanced DEV-only previews"
+    },
+    {
+      "path": "scripts/build-academy-public-routes.mjs",
+      "method": "retain stricter Phase24 route and hashed-asset guards including all Advanced exclusions"
+    },
+    {
+      "path": "scripts/academy-lab-smoke.mjs",
+      "method": "complete latest STEM pure insertion at verified common-ancestor anchor"
+    }
+  ],
+  "publicationAuthorized": false,
+  "deployAuthorized": false,
+  "acceptance": "pending-exact-combined-verification",
+  "neetHistoricalCohortReconciliation": {
+    "status": "materialized-pending-CI",
+    "sourceSha": "3e7273533498f4554ce3880fe02ecf80b5a5cdc8",
+    "expectedHistorical": 151,
+    "expectedStructural": 228,
+    "expectedNewUnapproved": 77,
+    "exactSourceBlobs": [
+      {
+        "file": "sample-drafts.json",
+        "sha": "9c3c8abff5fdc03218e3def5c4ae0d2620b21234"
+      },
+      {
+        "file": "jee-opening-units-drafts.json",
+        "sha": "ed7f2508ea0fbd59a88a72f3071edaf64c376704"
+      },
+      {
+        "file": "jee-second-units-drafts.json",
+        "sha": "b8df181164b4e0205f5d33190e28727a05082d32"
+      },
+      {
+        "file": "jee-third-units-drafts.json",
+        "sha": "93a4c62343779d31aa44c30ce0df9b36c1525a88"
+      },
+      {
+        "file": "jee-fourth-units-drafts.json",
+        "sha": "faf857f2f8fdbda7d5ea72896d4956cfe7ad1c6e"
+      },
+      {
+        "file": "jee-fifth-units-drafts.json",
+        "sha": "0d4b17b9bc12e3385bc030dbca118f5655f3ee15"
+      },
+      {
+        "file": "jee-sixth-units-drafts.json",
+        "sha": "5dd6e0c23265b6815c685e077ea617b888d9f21e"
+      },
+      {
+        "file": "jee-seventh-units-drafts.json",
+        "sha": "3dd44ca5dc78a6c286e4536613fa1ea07d4d24e6"
+      },
+      {
+        "file": "jee-eighth-units-drafts.json",
+        "sha": "23988c72e74892febb016e72f6ee5ca141780b17"
+      },
+      {
+        "file": "jee-ninth-units-drafts.json",
+        "sha": "0024fcf5f4a3e03730be582f6ebe6c9cf517978b"
+      },
+      {
+        "file": "jee-tenth-units-drafts.json",
+        "sha": "05045d4754ef56872c976abd9df1ec6eab46593d"
+      },
+      {
+        "file": "jee-eleventh-units-drafts.json",
+        "sha": "6c2624b6bc71139ed79c954517fcf7780f774f57"
+      },
+      {
+        "file": "jee-twelfth-units-drafts.json",
+        "sha": "82054ff9bab3433a6c1033bc4481c2783d1d0e52"
+      },
+      {
+        "file": "jee-thirteenth-units-drafts.json",
+        "sha": "5b95668beb30145de4a3b74cb906978b7b93dff3"
+      },
+      {
+        "file": "jee-fourteenth-units-drafts.json",
+        "sha": "e092577cf7504e93d3478fed9472d5aac544021a"
+      },
+      {
+        "file": "jee-fifteenth-units-drafts.json",
+        "sha": "62acb2c5d0b04b7db6ec6003c6577243d9b262bd"
+      },
+      {
+        "file": "jee-sixteenth-units-drafts.json",
+        "sha": "4d54700ca485779e3b0aa11698b705f863e518f1"
+      },
+      {
+        "file": "jee-seventeenth-units-drafts.json",
+        "sha": "7854cab27654a7165e7f0b1253dd9fd203a68442"
+      },
+      {
+        "file": "jee-eighteenth-units-drafts.json",
+        "sha": "638221b39f5d078935f3cda28985d8d1bcd9cbe6"
+      },
+      {
+        "file": "jee-nineteenth-units-drafts.json",
+        "sha": "596046dbc7558239fc21029454c10b8c410bace3"
+      },
+      {
+        "file": "jee-twentieth-units-drafts.json",
+        "sha": "226e91015ec0bbf81bf08f3e5f7c9d03c8ab11f0"
+      },
+      {
+        "file": "jee-targeted-gap-drafts.json",
+        "sha": "48905493973909d0209b68f403f9fc211b3677b6"
+      },
+      {
+        "file": "jee-assessment-depth-drafts.json",
+        "sha": "5025895f9cee371428c919720bb7c50aafb80ced"
+      }
+    ],
+    "patchedModules": [
+      "packages/academy/neet/mock-readiness.mjs",
+      "packages/academy/neet/academic-review-19-8.mjs",
+      "packages/academy/neet/final-target-19-7c.mjs",
+      "packages/academy/neet/shared-review-19-8f.mjs"
+    ],
+    "ciFirstAttempt": {
+      "run": 46259797568,
+      "tests": 621,
+      "passed": 620,
+      "failed": 1,
+      "rootCause": "node:crypto in browser bundle",
+      "remediation": "exact serialized payload equality, preserves historical source and fingerprint APIs; no test removed"
+    }
+  },
+  "admissionsIndependentIntegration": "92f7bf62fd2e25d94e6f7573fe35385899b9660d",
+  "phase24UpstreamUpdate": {
+    "sha": "24b347fedeebbdc780ee8eb97dd2e7dd2ca64b07",
+    "ci": [
+      46259327195,
+      46259327196,
+      46259327202
+    ],
+    "paths": [
+      ".github/workflows/academy-unified-provisional-release.yml",
+      "scripts/academy-combined-rehearsal.mjs",
+      "scripts/rehearse-unified-provisional.sh",
+      "scripts/academy-owner-preview-smoke.mjs",
+      "scripts/build-academy-owner-preview.mjs"
+    ]
+  },
+  "verifiedPredecessor": {
+    "sha": "1efea5486e48eea1c79ceecf5009d49e1427e930",
+    "ci": [
+      46259951249,
+      46259951165,
+      46259951267,
+      46259951188,
+      46259951178,
+      46259951198
+    ],
+    "status": "all-passed"
+  },
+  "stemRefresh": {
+    "from": "ed709004fed2ef2c83603c240ee0cc3e8bcc00e4",
+    "to": "8a5c189948e7dff081b5089c7189e40611aaaf43",
+    "paths": [
+      "apps/master-data-lab/src/SchoolStemReview.tsx",
+      "apps/master-data-lab/src/StemConceptFigure.tsx",
+      "apps/master-data-lab/src/school-stem-workspace.css",
+      "packages/academy/content/school-stem-concept-figures.ts",
+      "tests/academy-school-stem-concept-figures.test.mjs",
+      "docs/architecture/EDX_23B_11B_3_STEM_VISUAL_REASONING.md",
+      "scripts/academy-lab-smoke.mjs"
+    ],
+    "browserTests": "replace exact prior STEM insertion; preserve JEE remainder"
+  }
+}

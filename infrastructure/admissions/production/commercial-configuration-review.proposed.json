@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "4b37c908c857e41a3a0b3ffe812583b87a446635",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "canonicalFamilies": [
+    "PDT",
+    "COF",
+    "CAG",
+    "BAC",
+    "CHG",
+    "PAY",
+    "PAL"
+  ],
+  "authority": {
+    "physical": "commercial-configuration-physical-review",
+    "online": "commercial-configuration-online-review",
+    "requiresCurrentPlanningAndCatalogueGrants": true,
+    "grantIssuerEnabled": false
+  },
+  "reviewKinds": [
+    "product",
+    "offer"
+  ],
+  "currency": "INR",
+  "moneyUnit": "integer-minor-units",
+  "productTypes": {
+    "physical": [
+      "annual-education"
+    ],
+    "online": [
+      "online-long-term",
+      "online-crash"
+    ]
+  },
+  "physicalBillingBasis": "annual-obligation",
+  "onlineBillingBasis": "programme-obligation",
+  "collectionReporting": "monthwise-payment-receipts",
+  "monthlyRecurringBilling": false,
+  "components": [
+    "tuition",
+    "accommodation",
+    "additional"
+  ],
+  "concessions": {
+    "basis": "fixed-proposed-tuition-reduction",
+    "reasons": [
+      "scholarship",
+      "discount",
+      "special-review"
+    ],
+    "individualApproval": false,
+    "stackingEnabled": false
+  },
+  "installments": {
+    "maxCount": 12,
+    "orderedUniqueDueDays": true,
+    "totalEqualsNetFee": true,
+    "createsCharges": false
+  },
+  "versionPolicy": {
+    "immutableTerms": true,
+    "overlapAllowed": false,
+    "archiveReleasesPeriod": false,
+    "maxOffersPerProduct": 20
+  },
+  "approvedPrices": false,
+  "actualPaymentPolicyApproved": false,
+  "canonicalWrites": false,
+  "financialWrites": false,
+  "productionEndpoint": null,
+  "extensionAllocation": null,
+  "held": [
+    "actual fee and accommodation schedules",
+    "discount and scholarship eligibility and approval",
+    "tax and refund policies",
+    "shared accommodation pools and site identity",
+    "commercial agreement and payer binding",
+    "effective timestamps and policy codes",
+    "payment processing and allocation",
+    "production storage and release authority"
+  ]
+}

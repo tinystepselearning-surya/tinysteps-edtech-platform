@@ -1,0 +1,713 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "status": "draft",
+  "publicationReady": false,
+  "lessons": [
+    {
+      "id": "neet-bio-19-4-health-disease-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-health-disease",
+      "concepts": [
+        "neet-bio-health-disease-01",
+        "neet-bio-health-disease-02",
+        "neet-bio-health-disease-03",
+        "neet-bio-health-disease-04",
+        "neet-bio-health-disease-05"
+      ],
+      "title": "Human health, pathogens and immunity",
+      "explanation": "Malaria involves Plasmodium; filariasis and ascariasis involve worms; typhoid is bacterial, pneumonia can have several causes, and amoebiasis is caused by Entamoeba histolytica. Ringworm is fungal; common cold, dengue and chikungunya are viral. Transmission routes vary.\n\nInnate immunity includes physical barriers, phagocytes and other rapid defences. Adaptive immunity includes antigen-specific B and T lymphocytes and immunological memory.\n\nVaccination primes adaptive immune responses and can generate memory without requiring the person to experience the full disease. Protection and duration vary by vaccine and pathogen.\n\nCancer involves uncontrolled cell growth and may invade or metastasise. HIV targets cells including CD4 T cells and can progress to AIDS without effective treatment.\n\nSubstance misuse during adolescence can affect neurological and physical health; tobacco smoke contains harmful compounds and nicotine can cause dependence. Prevention includes education and timely professional support.",
+      "workedExample": "A vaccine exposes the immune system to an antigen or instructions for producing an antigen, allowing memory responses to develop. Subsequent exposure may trigger a faster response.",
+      "practice": "Distinguish innate barriers from adaptive memory.",
+      "practiceAnswer": "Innate barriers act broadly, whereas adaptive immunity generates antigen-specific responses and memory.",
+      "misconception": "Antibiotics do not treat viral infections such as the common cold.",
+      "retrieval": [
+        "Which disease is caused by a protozoan parasite?",
+        "Which cells produce antibodies after differentiating into plasma cells?"
+      ],
+      "revision": [
+        "Malaria involves Plasmodium; filariasis and ascariasis involve worms; typhoid is bacterial, pneumonia can have several causes, and amoebiasis is caused by Entamoeba histolytica. Ringworm is fungal; common cold, dengue and chikungunya are viral. Transmission routes vary.",
+        "Innate immunity includes physical barriers, phagocytes and other rapid defences. Adaptive immunity includes antigen-specific B and T lymphocytes and immunological memory.",
+        "Vaccination primes adaptive immune responses and can generate memory without requiring the person to experience the full disease. Protection and duration vary by vaccine and pathogen.",
+        "Cancer involves uncontrolled cell growth and may invade or metastasise. HIV targets cells including CD4 T cells and can progress to AIDS without effective treatment.",
+        "Substance misuse during adolescence can affect neurological and physical health; tobacco smoke contains harmful compounds and nicotine can cause dependence. Prevention includes education and timely professional support."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-microbes-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-microbes",
+      "concepts": [
+        "neet-bio-microbes-01",
+        "neet-bio-microbes-02",
+        "neet-bio-microbes-03",
+        "neet-bio-microbes-04"
+      ],
+      "title": "Microorganisms in food, industry and environment",
+      "explanation": "Lactic acid bacteria contribute to curd production, yeasts ferment sugars, and microbes produce industrial enzymes, organic acids and useful pharmaceuticals.\n\nPrimary sewage treatment removes physical solids; secondary biological treatment uses microbes to degrade organic matter and lower biochemical oxygen demand (BOD).\n\nAnaerobic microbial communities break down organic material and methanogenic archaea generate methane in biogas systems.\n\nBiocontrol uses natural organisms or biological products to manage pests; biofertilisers can improve nutrient availability, for example through symbiotic nitrogen fixation or mycorrhizal associations.",
+      "workedExample": "In sewage treatment, aerobic microbial communities consume organic material, reducing biological oxygen demand; anaerobic treatment of sludge can generate biogas.",
+      "practice": "Why do legume root nodules benefit plant growth?",
+      "practiceAnswer": "Symbiotic nitrogen-fixing bacteria convert atmospheric nitrogen into forms that can support plant nitrogen nutrition.",
+      "misconception": "Not all microbes cause disease; many support ecosystems and industry.",
+      "retrieval": [
+        "Which microorganism is widely used in bread fermentation?",
+        "Which process typically reduces BOD during secondary sewage treatment?"
+      ],
+      "revision": [
+        "Lactic acid bacteria contribute to curd production, yeasts ferment sugars, and microbes produce industrial enzymes, organic acids and useful pharmaceuticals.",
+        "Primary sewage treatment removes physical solids; secondary biological treatment uses microbes to degrade organic matter and lower biochemical oxygen demand (BOD).",
+        "Anaerobic microbial communities break down organic material and methanogenic archaea generate methane in biogas systems.",
+        "Biocontrol uses natural organisms or biological products to manage pests; biofertilisers can improve nutrient availability, for example through symbiotic nitrogen fixation or mycorrhizal associations."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-biotech-principles-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-biotech-principles",
+      "concepts": [
+        "neet-bio-biotech-principles-01",
+        "neet-bio-biotech-principles-02",
+        "neet-bio-biotech-principles-03"
+      ],
+      "title": "Principles of recombinant DNA technology",
+      "explanation": "Restriction enzymes recognise particular DNA sequences; DNA ligase joins DNA fragments; vectors carry DNA; polymerases copy nucleic acids. These tools have different functions.\n\nAt a conceptual level gene cloning combines a desired DNA sequence with a carrier and uses an appropriate host to maintain or express it, followed by verification of the result.\n\nDNA gel electrophoresis separates fragments mainly by size under standard conditions; selectable markers distinguish vector-bearing cells, and analytical screening checks identity. Product purification separates desired material from impurities.",
+      "workedExample": "A conceptual cloning workflow uses a DNA insert and a compatible vector. Restriction enzymes can recognise specific sites, ligase joins compatible DNA ends, and the resulting recombinant DNA can be studied in an appropriate host.",
+      "practice": "Why are selectable markers useful?",
+      "practiceAnswer": "They help distinguish cells carrying a vector from cells without it; further screening may be needed to confirm the insert.",
+      "misconception": "Vector uptake alone does not prove that the correct recombinant construct is present.",
+      "retrieval": [
+        "Which enzyme joins adjacent DNA ends by forming phosphodiester bonds?",
+        "What is the primary role of a cloning vector?"
+      ],
+      "revision": [
+        "Restriction enzymes recognise particular DNA sequences; DNA ligase joins DNA fragments; vectors carry DNA; polymerases copy nucleic acids. These tools have different functions.",
+        "At a conceptual level gene cloning combines a desired DNA sequence with a carrier and uses an appropriate host to maintain or express it, followed by verification of the result.",
+        "DNA gel electrophoresis separates fragments mainly by size under standard conditions; selectable markers distinguish vector-bearing cells, and analytical screening checks identity. Product purification separates desired material from impurities."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-biotech-applications",
+      "concepts": [
+        "neet-bio-biotech-applications-01",
+        "neet-bio-biotech-applications-02",
+        "neet-bio-biotech-applications-03",
+        "neet-bio-biotech-applications-04",
+        "neet-bio-biotech-applications-05"
+      ],
+      "title": "Biotechnology in health, agriculture and society",
+      "explanation": "Recombinant technology can produce insulin and vaccine antigens. Medical products require quality control and clinical and regulatory evaluation.\n\nGene therapy aims to address disease by modifying genetic material or its expression in appropriate cells. Approaches differ in target, risks and durability.\n\nBt crops express insecticidal proteins derived from Bacillus thuringiensis. Susceptible insects are affected after ingestion; efficacy depends on toxin type and target species.\n\nTransgenic animals carry introduced genetic material and may be used to study gene function, disease models or production of useful molecules under ethical oversight.\n\nBiosafety evaluates risks to health and environment; patents protect qualifying inventions subject to law; biopiracy concerns unfair appropriation of biological resources or traditional knowledge.",
+      "workedExample": "Recombinant insulin uses genetic technology to produce the protein or its precursors in suitable systems, followed by processing and purification for medical use.",
+      "practice": "Why does a Bt crop not automatically control every insect pest?",
+      "practiceAnswer": "Susceptibility depends on the specific protein and the target insect’s gut biology; resistance can also develop.",
+      "misconception": "Gene therapy is not equivalent to routine vaccination.",
+      "retrieval": [
+        "Which human hormone is a classic example of recombinant pharmaceutical production?",
+        "What is the core aim of gene therapy?"
+      ],
+      "revision": [
+        "Recombinant technology can produce insulin and vaccine antigens. Medical products require quality control and clinical and regulatory evaluation.",
+        "Gene therapy aims to address disease by modifying genetic material or its expression in appropriate cells. Approaches differ in target, risks and durability.",
+        "Bt crops express insecticidal proteins derived from Bacillus thuringiensis. Susceptible insects are affected after ingestion; efficacy depends on toxin type and target species.",
+        "Transgenic animals carry introduced genetic material and may be used to study gene function, disease models or production of useful molecules under ethical oversight.",
+        "Biosafety evaluates risks to health and environment; patents protect qualifying inventions subject to law; biopiracy concerns unfair appropriation of biological resources or traditional knowledge."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-populations-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-populations",
+      "concepts": [
+        "neet-bio-populations-01",
+        "neet-bio-populations-02",
+        "neet-bio-populations-03",
+        "neet-bio-populations-04"
+      ],
+      "title": "Population interactions and growth",
+      "explanation": "Mutualism benefits both partners; competition reduces access to shared resources; predation involves consumption of prey; parasitism benefits the parasite at host expense.\n\nExponential growth occurs with constant per capita growth and unlimited resources in the ideal model. Logistic growth slows as population size approaches carrying capacity K.\n\nPopulation change equals births plus immigration minus deaths and emigration. Per capita birth and death rates express events relative to population size.\n\nAge distribution distinguishes pre-reproductive, reproductive and post-reproductive groups. Age structure helps interpret potential future growth but does not determine it alone.",
+      "workedExample": "If 100 individuals experience 12 births and 5 deaths with no migration, population size increases to 107. The net per capita increase over the interval is 0.07 relative to initial population size.",
+      "practice": "What distinguishes mutualism from parasitism?",
+      "practiceAnswer": "Both partners benefit in mutualism; a parasite benefits at the expense of its host.",
+      "misconception": "Carrying capacity is environmentally dependent, not an unchanging species constant.",
+      "retrieval": [
+        "Which interaction benefits both interacting species?",
+        "What happens to ideal logistic net growth at N = K?"
+      ],
+      "revision": [
+        "Mutualism benefits both partners; competition reduces access to shared resources; predation involves consumption of prey; parasitism benefits the parasite at host expense.",
+        "Exponential growth occurs with constant per capita growth and unlimited resources in the ideal model. Logistic growth slows as population size approaches carrying capacity K.",
+        "Population change equals births plus immigration minus deaths and emigration. Per capita birth and death rates express events relative to population size.",
+        "Age distribution distinguishes pre-reproductive, reproductive and post-reproductive groups. Age structure helps interpret potential future growth but does not determine it alone."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-ecosystems",
+      "concepts": [
+        "neet-bio-ecosystems-01",
+        "neet-bio-ecosystems-02",
+        "neet-bio-ecosystems-03",
+        "neet-bio-ecosystems-04",
+        "neet-bio-ecosystems-05"
+      ],
+      "title": "Ecosystem processes and energy transfer",
+      "explanation": "Ecosystems include interacting biotic communities and abiotic surroundings. Producers, consumers and decomposers participate in food webs and nutrient cycling.\n\nGross primary productivity is total organic energy fixation; net primary productivity equals gross production minus producer respiration, with consistent units.\n\nDecomposition includes fragmentation, leaching, microbial catabolism, humification and mineralisation. Temperature, moisture, oxygen and litter chemistry affect rates.\n\nEnergy transfer between trophic levels is inefficient because energy is respired, lost as heat and remains in unconsumed or unassimilated material. The ten percent rule is an approximation.\n\nPyramids of number and biomass may be inverted in some ecosystems; an energy pyramid over a consistent area and interval remains upright.",
+      "workedExample": "If gross primary production is 800 units and producers respire 300 units over the same area and time, net primary production is 500 units.",
+      "practice": "Why is an energy pyramid upright?",
+      "practiceAnswer": "Energy is lost as heat and used in metabolism at each transfer, so energy available to higher trophic levels decreases.",
+      "misconception": "Matter cycles through ecosystems, but energy flows through and is dissipated as heat.",
+      "retrieval": [
+        "Which role is filled by organisms that break down dead organic material?",
+        "GPP is 900 units and autotrophic respiration 350 units. What is NPP?"
+      ],
+      "revision": [
+        "Ecosystems include interacting biotic communities and abiotic surroundings. Producers, consumers and decomposers participate in food webs and nutrient cycling.",
+        "Gross primary productivity is total organic energy fixation; net primary productivity equals gross production minus producer respiration, with consistent units.",
+        "Decomposition includes fragmentation, leaching, microbial catabolism, humification and mineralisation. Temperature, moisture, oxygen and litter chemistry affect rates.",
+        "Energy transfer between trophic levels is inefficient because energy is respired, lost as heat and remains in unconsumed or unassimilated material. The ten percent rule is an approximation.",
+        "Pyramids of number and biomass may be inverted in some ecosystems; an energy pyramid over a consistent area and interval remains upright."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-biodiversity-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-biodiversity",
+      "concepts": [
+        "neet-bio-biodiversity-01",
+        "neet-bio-biodiversity-02",
+        "neet-bio-biodiversity-03",
+        "neet-bio-biodiversity-04"
+      ],
+      "title": "Biodiversity patterns, threats and conservation",
+      "explanation": "Biodiversity includes genetic, species and ecosystem diversity. Species richness often increases toward the tropics, though patterns have exceptions; diversity supports ecological functions and resilience.\n\nHabitat loss and fragmentation, overexploitation, invasive species and co-extinctions contribute to biodiversity decline. Extinction means permanent global loss of a species.\n\nHotspots prioritise areas with high endemism and extensive habitat loss. Threat assessments such as the IUCN Red List evaluate extinction risk using defined criteria.\n\nIn situ conservation includes national parks, sanctuaries, biosphere reserves and sacred groves. Ex situ methods include seed banks, botanical gardens and captive conservation programmes.",
+      "workedExample": "A habitat corridor can reconnect isolated populations, supporting movement and gene flow. Its effectiveness depends on habitat suitability and species biology.",
+      "practice": "Distinguish in situ from ex situ conservation.",
+      "practiceAnswer": "In situ protects species in natural habitats; ex situ conserves them outside natural habitats, for example in seed banks.",
+      "misconception": "A biodiversity hotspot is not merely any location with many species; recognised hotspots combine exceptional endemism with major habitat loss.",
+      "retrieval": [
+        "Which level describes variation among alleles within a species?",
+        "Which event is an example of co-extinction?"
+      ],
+      "revision": [
+        "Biodiversity includes genetic, species and ecosystem diversity. Species richness often increases toward the tropics, though patterns have exceptions; diversity supports ecological functions and resilience.",
+        "Habitat loss and fragmentation, overexploitation, invasive species and co-extinctions contribute to biodiversity decline. Extinction means permanent global loss of a species.",
+        "Hotspots prioritise areas with high endemism and extensive habitat loss. Threat assessments such as the IUCN Red List evaluate extinction risk using defined criteria.",
+        "In situ conservation includes national parks, sanctuaries, biosphere reserves and sacred groves. Ex situ methods include seed banks, botanical gardens and captive conservation programmes."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "neet-bio-19-4-health-disease-q-01",
+      "chapter": "neet-bio-health-disease",
+      "concept": "neet-bio-health-disease-01",
+      "stem": "Which disease is caused by a protozoan parasite?",
+      "choices": [
+        "Ringworm",
+        "Malaria",
+        "Typhoid",
+        "Dengue"
+      ],
+      "correct": 1,
+      "solution": "Malaria. Malaria involves Plasmodium; filariasis and ascariasis involve worms; typhoid is bacterial, pneumonia can have several causes, and amoebiasis is caused by Entamoeba histolytica. Ringworm is fungal; common cold, dengue and chikungunya are viral. Transmission routes vary.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-health-disease-q-02",
+      "chapter": "neet-bio-health-disease",
+      "concept": "neet-bio-health-disease-02",
+      "stem": "Which cells produce antibodies after differentiating into plasma cells?",
+      "choices": [
+        "Erythrocytes",
+        "Platelets",
+        "B lymphocytes",
+        "Neutrophils"
+      ],
+      "correct": 2,
+      "solution": "B lymphocytes. Innate immunity includes physical barriers, phagocytes and other rapid defences. Adaptive immunity includes antigen-specific B and T lymphocytes and immunological memory.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-health-disease-q-03",
+      "chapter": "neet-bio-health-disease",
+      "concept": "neet-bio-health-disease-03",
+      "stem": "What explains a faster antigen-specific response after appropriate vaccination?",
+      "choices": [
+        "Permanent absence of all pathogens",
+        "Universal antibiotic resistance",
+        "Loss of lymphocytes",
+        "Immunological memory"
+      ],
+      "correct": 3,
+      "solution": "Immunological memory. Vaccination primes adaptive immune responses and can generate memory without requiring the person to experience the full disease. Protection and duration vary by vaccine and pathogen.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-health-disease-q-04",
+      "chapter": "neet-bio-health-disease",
+      "concept": "neet-bio-health-disease-04",
+      "stem": "Which cell population is a major target of HIV?",
+      "choices": [
+        "CD4 T lymphocytes",
+        "Mature erythrocytes",
+        "Platelets",
+        "Bone matrix cells"
+      ],
+      "correct": 0,
+      "solution": "CD4 T lymphocytes. Cancer involves uncontrolled cell growth and may invade or metastasise. HIV targets cells including CD4 T cells and can progress to AIDS without effective treatment.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-health-disease-q-05",
+      "chapter": "neet-bio-health-disease",
+      "concept": "neet-bio-health-disease-05",
+      "stem": "Which substance contributes substantially to dependence on tobacco?",
+      "choices": [
+        "Cellulose",
+        "Nicotine",
+        "Haemoglobin",
+        "Starch"
+      ],
+      "correct": 1,
+      "solution": "Nicotine. Substance misuse during adolescence can affect neurological and physical health; tobacco smoke contains harmful compounds and nicotine can cause dependence. Prevention includes education and timely professional support.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-microbes-q-01",
+      "chapter": "neet-bio-microbes",
+      "concept": "neet-bio-microbes-01",
+      "stem": "Which microorganism is widely used in bread fermentation?",
+      "choices": [
+        "Plasmodium falciparum",
+        "Ascaris lumbricoides",
+        "Saccharomyces cerevisiae",
+        "Taenia solium"
+      ],
+      "correct": 2,
+      "solution": "Saccharomyces cerevisiae. Lactic acid bacteria contribute to curd production, yeasts ferment sugars, and microbes produce industrial enzymes, organic acids and useful pharmaceuticals.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-microbes-q-02",
+      "chapter": "neet-bio-microbes",
+      "concept": "neet-bio-microbes-02",
+      "stem": "Which process typically reduces BOD during secondary sewage treatment?",
+      "choices": [
+        "Addition of untreated organic waste",
+        "Removal of only large floating objects",
+        "Increasing dissolved organic carbon",
+        "Microbial degradation of organic matter"
+      ],
+      "correct": 3,
+      "solution": "Microbial degradation of organic matter. Primary sewage treatment removes physical solids; secondary biological treatment uses microbes to degrade organic matter and lower biochemical oxygen demand (BOD).",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-microbes-q-03",
+      "chapter": "neet-bio-microbes",
+      "concept": "neet-bio-microbes-03",
+      "stem": "Which organisms are directly responsible for methane formation in anaerobic digesters?",
+      "choices": [
+        "Methanogenic archaea",
+        "Photosynthetic algae",
+        "Nitrifying bacteria exclusively",
+        "Mould spores exclusively"
+      ],
+      "correct": 0,
+      "solution": "Methanogenic archaea. Anaerobic microbial communities break down organic material and methanogenic archaea generate methane in biogas systems.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-microbes-q-04",
+      "chapter": "neet-bio-microbes",
+      "concept": "neet-bio-microbes-04",
+      "stem": "Which organism forms nitrogen-fixing symbioses in many legume root nodules?",
+      "choices": [
+        "Saccharomyces",
+        "Rhizobium",
+        "Plasmodium",
+        "Penicillium exclusively"
+      ],
+      "correct": 1,
+      "solution": "Rhizobium. Biocontrol uses natural organisms or biological products to manage pests; biofertilisers can improve nutrient availability, for example through symbiotic nitrogen fixation or mycorrhizal associations.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-principles-q-01",
+      "chapter": "neet-bio-biotech-principles",
+      "concept": "neet-bio-biotech-principles-01",
+      "stem": "Which enzyme joins adjacent DNA ends by forming phosphodiester bonds?",
+      "choices": [
+        "Restriction endonuclease",
+        "RNA polymerase",
+        "DNA ligase",
+        "Protease"
+      ],
+      "correct": 2,
+      "solution": "DNA ligase. Restriction enzymes recognise particular DNA sequences; DNA ligase joins DNA fragments; vectors carry DNA; polymerases copy nucleic acids. These tools have different functions.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-principles-q-02",
+      "chapter": "neet-bio-biotech-principles",
+      "concept": "neet-bio-biotech-principles-02",
+      "stem": "What is the primary role of a cloning vector?",
+      "choices": [
+        "Digest all cellular proteins",
+        "Replace every host chromosome",
+        "Act as a ribosome",
+        "Carry and maintain an inserted DNA sequence"
+      ],
+      "correct": 3,
+      "solution": "Carry and maintain an inserted DNA sequence. At a conceptual level gene cloning combines a desired DNA sequence with a carrier and uses an appropriate host to maintain or express it, followed by verification of the result.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-principles-q-03",
+      "chapter": "neet-bio-biotech-principles",
+      "concept": "neet-bio-biotech-principles-03",
+      "stem": "In standard agarose gel electrophoresis, why do shorter DNA fragments usually travel farther?",
+      "choices": [
+        "They move more readily through gel pores",
+        "They carry a positive charge",
+        "They are always heavier",
+        "They contain no phosphate"
+      ],
+      "correct": 0,
+      "solution": "They move more readily through gel pores. DNA gel electrophoresis separates fragments mainly by size under standard conditions; selectable markers distinguish vector-bearing cells, and analytical screening checks identity. Product purification separates desired material from impurities.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-01",
+      "chapter": "neet-bio-biotech-applications",
+      "concept": "neet-bio-biotech-applications-01",
+      "stem": "Which human hormone is a classic example of recombinant pharmaceutical production?",
+      "choices": [
+        "Adrenaline exclusively",
+        "Insulin",
+        "Melatonin exclusively",
+        "Cortisol exclusively"
+      ],
+      "correct": 1,
+      "solution": "Insulin. Recombinant technology can produce insulin and vaccine antigens. Medical products require quality control and clinical and regulatory evaluation.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-02",
+      "chapter": "neet-bio-biotech-applications",
+      "concept": "neet-bio-biotech-applications-02",
+      "stem": "What is the core aim of gene therapy?",
+      "choices": [
+        "Provide only passive antibodies",
+        "Remove every chromosome from a patient",
+        "Modify genetic function to address disease",
+        "Replace all proteins with lipids"
+      ],
+      "correct": 2,
+      "solution": "Modify genetic function to address disease. Gene therapy aims to address disease by modifying genetic material or its expression in appropriate cells. Approaches differ in target, risks and durability.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-03",
+      "chapter": "neet-bio-biotech-applications",
+      "concept": "neet-bio-biotech-applications-03",
+      "stem": "Which bacterium is the source of the proteins associated with Bt crops?",
+      "choices": [
+        "Rhizobium leguminosarum",
+        "Lactobacillus acidophilus",
+        "Escherichia coli in all cases",
+        "Bacillus thuringiensis"
+      ],
+      "correct": 3,
+      "solution": "Bacillus thuringiensis. Bt crops express insecticidal proteins derived from Bacillus thuringiensis. Susceptible insects are affected after ingestion; efficacy depends on toxin type and target species.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-04",
+      "chapter": "neet-bio-biotech-applications",
+      "concept": "neet-bio-biotech-applications-04",
+      "stem": "Which purpose is a legitimate scientific application of transgenic animals?",
+      "choices": [
+        "Studying effects of an introduced gene",
+        "Guaranteeing absence of all diseases",
+        "Eliminating every inherited trait",
+        "Making all species genetically identical"
+      ],
+      "correct": 0,
+      "solution": "Studying effects of an introduced gene. Transgenic animals carry introduced genetic material and may be used to study gene function, disease models or production of useful molecules under ethical oversight.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-05",
+      "chapter": "neet-bio-biotech-applications",
+      "concept": "neet-bio-biotech-applications-05",
+      "stem": "Which issue most directly concerns unauthorised appropriation of traditional biological knowledge?",
+      "choices": [
+        "Translation",
+        "Biopiracy",
+        "Natural selection",
+        "Transpiration"
+      ],
+      "correct": 1,
+      "solution": "Biopiracy. Biosafety evaluates risks to health and environment; patents protect qualifying inventions subject to law; biopiracy concerns unfair appropriation of biological resources or traditional knowledge.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-populations-q-01",
+      "chapter": "neet-bio-populations",
+      "concept": "neet-bio-populations-01",
+      "stem": "Which interaction benefits both interacting species?",
+      "choices": [
+        "Competition",
+        "Predation",
+        "Mutualism",
+        "Parasitism"
+      ],
+      "correct": 2,
+      "solution": "Mutualism. Mutualism benefits both partners; competition reduces access to shared resources; predation involves consumption of prey; parasitism benefits the parasite at host expense.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-populations-q-02",
+      "chapter": "neet-bio-populations",
+      "concept": "neet-bio-populations-02",
+      "stem": "What happens to ideal logistic net growth at N = K?",
+      "choices": [
+        "It is maximal",
+        "It becomes infinitely large",
+        "It equals K squared",
+        "It is zero"
+      ],
+      "correct": 3,
+      "solution": "It is zero. Exponential growth occurs with constant per capita growth and unlimited resources in the ideal model. Logistic growth slows as population size approaches carrying capacity K.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-populations-q-03",
+      "chapter": "neet-bio-populations",
+      "concept": "neet-bio-populations-03",
+      "stem": "A population of 80 has 9 births and 3 deaths with no migration. What is its new size?",
+      "choices": [
+        "86",
+        "92",
+        "74",
+        "68"
+      ],
+      "correct": 0,
+      "solution": "86. Population change equals births plus immigration minus deaths and emigration. Per capita birth and death rates express events relative to population size.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-populations-q-04",
+      "chapter": "neet-bio-populations",
+      "concept": "neet-bio-populations-04",
+      "stem": "Which age structure generally suggests greater potential for future growth, other conditions equal?",
+      "choices": [
+        "No young individuals",
+        "Large pre-reproductive fraction",
+        "Only post-reproductive individuals",
+        "No reproductive individuals and no young"
+      ],
+      "correct": 1,
+      "solution": "Large pre-reproductive fraction. Age distribution distinguishes pre-reproductive, reproductive and post-reproductive groups. Age structure helps interpret potential future growth but does not determine it alone.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-01",
+      "chapter": "neet-bio-ecosystems",
+      "concept": "neet-bio-ecosystems-01",
+      "stem": "Which role is filled by organisms that break down dead organic material?",
+      "choices": [
+        "Primary producers exclusively",
+        "Abiotic components",
+        "Decomposers",
+        "Solar radiation"
+      ],
+      "correct": 2,
+      "solution": "Decomposers. Ecosystems include interacting biotic communities and abiotic surroundings. Producers, consumers and decomposers participate in food webs and nutrient cycling.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-02",
+      "chapter": "neet-bio-ecosystems",
+      "concept": "neet-bio-ecosystems-02",
+      "stem": "GPP is 900 units and autotrophic respiration 350 units. What is NPP?",
+      "choices": [
+        "1250",
+        "350",
+        "900",
+        "550"
+      ],
+      "correct": 3,
+      "solution": "550. Gross primary productivity is total organic energy fixation; net primary productivity equals gross production minus producer respiration, with consistent units.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-03",
+      "chapter": "neet-bio-ecosystems",
+      "concept": "neet-bio-ecosystems-03",
+      "stem": "Which process releases inorganic nutrients from organic material?",
+      "choices": [
+        "Mineralisation",
+        "Photosynthesis",
+        "Pollination",
+        "Transcription"
+      ],
+      "correct": 0,
+      "solution": "Mineralisation. Decomposition includes fragmentation, leaching, microbial catabolism, humification and mineralisation. Temperature, moisture, oxygen and litter chemistry affect rates.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-04",
+      "chapter": "neet-bio-ecosystems",
+      "concept": "neet-bio-ecosystems-04",
+      "stem": "If 1000 energy units enter a trophic level and transfer efficiency is 10 percent, how many reach the next level?",
+      "choices": [
+        "10",
+        "100",
+        "900",
+        "1000"
+      ],
+      "correct": 1,
+      "solution": "100. Energy transfer between trophic levels is inefficient because energy is respired, lost as heat and remains in unconsumed or unassimilated material. The ten percent rule is an approximation.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-05",
+      "chapter": "neet-bio-ecosystems",
+      "concept": "neet-bio-ecosystems-05",
+      "stem": "Which ecological pyramid cannot be inverted under standard energy-flow accounting?",
+      "choices": [
+        "Number",
+        "Standing biomass",
+        "Energy",
+        "Number and biomass always"
+      ],
+      "correct": 2,
+      "solution": "Energy. Pyramids of number and biomass may be inverted in some ecosystems; an energy pyramid over a consistent area and interval remains upright.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biodiversity-q-01",
+      "chapter": "neet-bio-biodiversity",
+      "concept": "neet-bio-biodiversity-01",
+      "stem": "Which level describes variation among alleles within a species?",
+      "choices": [
+        "Ecosystem diversity exclusively",
+        "Trophic level",
+        "Population density",
+        "Genetic diversity"
+      ],
+      "correct": 3,
+      "solution": "Genetic diversity. Biodiversity includes genetic, species and ecosystem diversity. Species richness often increases toward the tropics, though patterns have exceptions; diversity supports ecological functions and resilience.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biodiversity-q-02",
+      "chapter": "neet-bio-biodiversity",
+      "concept": "neet-bio-biodiversity-02",
+      "stem": "Which event is an example of co-extinction?",
+      "choices": [
+        "A specialised parasite disappears after its sole host becomes extinct",
+        "A population migrates seasonally",
+        "A species expands its range",
+        "A plant produces more seeds"
+      ],
+      "correct": 0,
+      "solution": "A specialised parasite disappears after its sole host becomes extinct. Habitat loss and fragmentation, overexploitation, invasive species and co-extinctions contribute to biodiversity decline. Extinction means permanent global loss of a species.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biodiversity-q-03",
+      "chapter": "neet-bio-biodiversity",
+      "concept": "neet-bio-biodiversity-03",
+      "stem": "What does an endangered classification primarily indicate?",
+      "choices": [
+        "Guaranteed extinction next year",
+        "High risk of extinction under assessment criteria",
+        "Presence only in zoos",
+        "High abundance everywhere"
+      ],
+      "correct": 1,
+      "solution": "High risk of extinction under assessment criteria. Hotspots prioritise areas with high endemism and extensive habitat loss. Threat assessments such as the IUCN Red List evaluate extinction risk using defined criteria.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biodiversity-q-04",
+      "chapter": "neet-bio-biodiversity",
+      "concept": "neet-bio-biodiversity-04",
+      "stem": "Which is an example of in situ conservation?",
+      "choices": [
+        "Storing seeds in a seed bank",
+        "Maintaining a captive breeding colony outside its range",
+        "Protecting a species in its natural habitat within a national park",
+        "Cryopreserving gametes in a laboratory"
+      ],
+      "correct": 2,
+      "solution": "Protecting a species in its natural habitat within a national park. In situ conservation includes national parks, sanctuaries, biosphere reserves and sacred groves. Ex situ methods include seed banks, botanical gardens and captive conservation programmes.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    }
+  ]
+}

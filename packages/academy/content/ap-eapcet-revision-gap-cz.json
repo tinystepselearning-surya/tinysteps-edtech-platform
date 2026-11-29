@@ -1,0 +1,862 @@
+[
+  {
+    "id": "ap26-revision-q-054",
+    "chapterId": "ap26-chemistry-atomic",
+    "conceptId": "ap26-chemistry-atomic-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Which hydrogen transition emits the higher-energy photon: n=3 to 1 or n=3 to 2?",
+    "options": [
+      "Neither emits",
+      "3 to 1",
+      "3 to 2",
+      "Both equal"
+    ],
+    "answer": 1,
+    "solution": "Bohr energy levels become more negative at lower n; the drop to n=1 is larger.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-055",
+    "chapterId": "ap26-chemistry-periodic",
+    "conceptId": "ap26-chemistry-periodic-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Modern periodic classification orders elements primarily by what quantity?",
+    "options": [
+      "Neutron number",
+      "Density",
+      "Atomic number",
+      "Atomic mass"
+    ],
+    "answer": 2,
+    "solution": "Atomic number determines nuclear charge and electronic structure.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-056",
+    "chapterId": "ap26-chemistry-periodic",
+    "conceptId": "ap26-chemistry-periodic-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which pair illustrates the classical diagonal relationship in the periodic table?",
+    "options": [
+      "Li and Na",
+      "Be and Mg",
+      "B and C",
+      "Li and Mg"
+    ],
+    "answer": 3,
+    "solution": "Lithium and magnesium share selected properties despite belonging to different groups.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-057",
+    "chapterId": "ap26-chemistry-bonding",
+    "conceptId": "ap26-chemistry-bonding-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What distinguishes an ideal ionic bond from a covalent bond?",
+    "options": [
+      "Electrostatic attraction between oppositely charged ions",
+      "Sharing a bonding electron pair only",
+      "Nuclear fusion",
+      "Metallic electron delocalization only"
+    ],
+    "answer": 0,
+    "solution": "Ionic bonding arises from attraction of cations and anions; covalent bonding involves electron sharing.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-058",
+    "chapterId": "ap26-chemistry-gases-liquids",
+    "conceptId": "ap26-chemistry-gases-liquids-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "A gas has PV=0.8nRT. What is its compressibility factor?",
+    "options": [
+      "0.2",
+      "0.8",
+      "1.25",
+      "1"
+    ],
+    "answer": 1,
+    "solution": "Z=PV/(nRT)=0.8.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-059",
+    "chapterId": "ap26-chemistry-gases-liquids",
+    "conceptId": "ap26-chemistry-gases-liquids-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What happens to equilibrium vapour pressure of a pure liquid as temperature increases?",
+    "options": [
+      "It stays zero",
+      "It becomes independent of temperature",
+      "It increases",
+      "It always decreases"
+    ],
+    "answer": 2,
+    "solution": "At higher temperature more molecules can escape into the vapour phase, increasing equilibrium vapour pressure.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-060",
+    "chapterId": "ap26-chemistry-stoichiometry",
+    "conceptId": "ap26-chemistry-stoichiometry-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "In 2H₂+O₂→2H₂O, how much water forms from 3 mol H₂ and 2 mol O₂ with complete reaction?",
+    "options": [
+      "2 mol",
+      "4 mol",
+      "5 mol",
+      "3 mol"
+    ],
+    "answer": 3,
+    "solution": "Three moles H₂ require 1.5 mol O₂, so H₂ limits the reaction and gives 3 mol H₂O.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-061",
+    "chapterId": "ap26-chemistry-thermodynamics",
+    "conceptId": "ap26-chemistry-thermodynamics-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "A system absorbs 200 J heat and does 60 J work on surroundings. Find ΔU.",
+    "options": [
+      "+140 J",
+      "+260 J",
+      "−140 J",
+      "−260 J"
+    ],
+    "answer": 0,
+    "solution": "With work on the system negative, ΔU=q+w=200−60=140 J.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-062",
+    "chapterId": "ap26-chemistry-equilibrium",
+    "conceptId": "ap26-chemistry-equilibrium-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "For N₂+3H₂⇌2NH₃ at equilibrium, which direction is favoured by compression at constant temperature?",
+    "options": [
+      "Toward more gas molecules",
+      "Toward NH₃",
+      "Toward N₂ and H₂",
+      "Neither direction"
+    ],
+    "answer": 1,
+    "solution": "The product side has fewer gas molecules, so increased pressure favours it.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-063",
+    "chapterId": "ap26-chemistry-hydrogen",
+    "conceptId": "ap26-chemistry-hydrogen-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "How many neutrons does a deuterium nucleus contain?",
+    "options": [
+      "Two",
+      "Three",
+      "One",
+      "Zero"
+    ],
+    "answer": 2,
+    "solution": "Deuterium is hydrogen-2, with one proton and one neutron.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-064",
+    "chapterId": "ap26-chemistry-s-block",
+    "conceptId": "ap26-chemistry-s-block-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which Group 1 metal has the smallest atomic radius?",
+    "options": [
+      "Sodium",
+      "Potassium",
+      "Rubidium",
+      "Lithium"
+    ],
+    "answer": 3,
+    "solution": "Atomic radius increases down Group 1 because additional shells are occupied.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-065",
+    "chapterId": "ap26-chemistry-s-block",
+    "conceptId": "ap26-chemistry-s-block-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which alkaline-earth metal ion is a major mineral constituent of hydroxyapatite in bones and teeth?",
+    "options": [
+      "Ca²⁺",
+      "Mg²⁺",
+      "Sr²⁺",
+      "Ba²⁺"
+    ],
+    "answer": 0,
+    "solution": "Hydroxyapatite has ideal formula Ca₁₀(PO₄)₆(OH)₂; calcium is its principal metal ion.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-066",
+    "chapterId": "ap26-chemistry-boron",
+    "conceptId": "ap26-chemistry-boron-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Why is boron trichloride a Lewis acid?",
+    "options": [
+      "It contains a free chloride ion only",
+      "Its boron centre can accept an electron pair",
+      "It donates a proton in all reactions",
+      "It has a complete octet on boron"
+    ],
+    "answer": 1,
+    "solution": "Boron in BCl₃ is electron deficient and can accept a lone pair.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-067",
+    "chapterId": "ap26-chemistry-carbon",
+    "conceptId": "ap26-chemistry-carbon-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which carbon oxide binds strongly to haemoglobin and impairs oxygen transport?",
+    "options": [
+      "C₂O₃",
+      "Solid carbon",
+      "CO",
+      "CO₂"
+    ],
+    "answer": 2,
+    "solution": "Carbon monoxide forms carboxyhaemoglobin and reduces effective oxygen delivery.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-068",
+    "chapterId": "ap26-chemistry-carbon",
+    "conceptId": "ap26-chemistry-carbon-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What is the characteristic backbone of silicones?",
+    "options": [
+      "Only carbon atoms",
+      "Alternating Na and Cl atoms",
+      "Only nitrogen atoms",
+      "Alternating Si and O atoms"
+    ],
+    "answer": 3,
+    "solution": "Silicones contain repeating siloxane Si–O–Si linkages.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-069",
+    "chapterId": "ap26-chemistry-environment",
+    "conceptId": "ap26-chemistry-environment-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which radiation is strongly absorbed by stratospheric ozone?",
+    "options": [
+      "Ultraviolet",
+      "Radio waves",
+      "Microwaves",
+      "Visible red light only"
+    ],
+    "answer": 0,
+    "solution": "Ozone filters much of the harmful ultraviolet radiation from sunlight.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-070",
+    "chapterId": "ap26-chemistry-environment",
+    "conceptId": "ap26-chemistry-environment-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What is a core aim of green chemistry?",
+    "options": [
+      "Use hazardous reagents irrespective of alternatives",
+      "Prevent waste at its source",
+      "Treat all waste only after formation",
+      "Maximize solvent consumption"
+    ],
+    "answer": 1,
+    "solution": "Green chemistry designs processes to reduce waste and hazards before they arise.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-071",
+    "chapterId": "ap26-chemistry-organic",
+    "conceptId": "ap26-chemistry-organic-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Which method separates two miscible liquids with sufficiently different boiling points?",
+    "options": [
+      "Magnetic separation",
+      "Decanting an insoluble solid",
+      "Simple distillation",
+      "Filtration"
+    ],
+    "answer": 2,
+    "solution": "Distillation exploits differences in volatility and condenses the vapour.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-072",
+    "chapterId": "ap26-chemistry-organic",
+    "conceptId": "ap26-chemistry-organic-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What is the product of complete catalytic hydrogenation of ethene?",
+    "options": [
+      "Ethyne",
+      "Ethanol",
+      "Ethanal",
+      "Ethane"
+    ],
+    "answer": 3,
+    "solution": "Hydrogen adds across the C=C double bond, producing C₂H₆.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-073",
+    "chapterId": "ap26-chemistry-solutions",
+    "conceptId": "ap26-chemistry-solutions-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "An ideal solution contains solvent mole fraction 0.8; pure solvent vapour pressure is 50 kPa. Solute is nonvolatile. Find solution vapour pressure.",
+    "options": [
+      "40 kPa",
+      "50 kPa",
+      "62.5 kPa",
+      "10 kPa"
+    ],
+    "answer": 0,
+    "solution": "Raoult's law gives p=0.8×50=40 kPa.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-074",
+    "chapterId": "ap26-chemistry-electro-kinetics",
+    "conceptId": "ap26-chemistry-electro-kinetics-topic-2",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "A charge of 1 Faraday passes through molten NaCl. How many moles of sodium can form ideally?",
+    "options": [
+      "0.25 mol",
+      "1 mol",
+      "0.5 mol",
+      "2 mol"
+    ],
+    "answer": 1,
+    "solution": "Na⁺ requires one electron per atom; one mole of electrons deposits one mole of Na.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-075",
+    "chapterId": "ap26-chemistry-metallurgy",
+    "conceptId": "ap26-chemistry-metallurgy-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What thermodynamic quantity is plotted against temperature in a standard Ellingham diagram?",
+    "options": [
+      "Atomic mass",
+      "Ore particle radius",
+      "Standard Gibbs energy of oxidation",
+      "Electrical conductivity"
+    ],
+    "answer": 2,
+    "solution": "The diagram compares oxidation Gibbs energies to assess possible reduction reactions.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-076",
+    "chapterId": "ap26-chemistry-metallurgy",
+    "conceptId": "ap26-chemistry-metallurgy-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "In electrolytic refining of copper, where is pure copper deposited?",
+    "options": [
+      "Anode",
+      "Electrolyte surface only",
+      "Salt bridge",
+      "Cathode"
+    ],
+    "answer": 3,
+    "solution": "Cu²⁺ gains electrons at the cathode to form copper metal.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-077",
+    "chapterId": "ap26-chemistry-p-block",
+    "conceptId": "ap26-chemistry-p-block-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What is the oxidation state of sulfur in SO₂?",
+    "options": [
+      "+4",
+      "+6",
+      "−2",
+      "0"
+    ],
+    "answer": 0,
+    "solution": "With oxygen at −2, sulfur must be +4 for a neutral molecule.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-078",
+    "chapterId": "ap26-chemistry-p-block",
+    "conceptId": "ap26-chemistry-p-block-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which noble gas is well known to form stable fluorides such as XeF₂?",
+    "options": [
+      "Argon under ordinary conditions",
+      "Xenon",
+      "Helium",
+      "Neon"
+    ],
+    "answer": 1,
+    "solution": "Xenon's relatively accessible valence electrons allow compounds with highly electronegative fluorine.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-079",
+    "chapterId": "ap26-chemistry-transition",
+    "conceptId": "ap26-chemistry-transition-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Why do many transition metals show variable oxidation states?",
+    "options": [
+      "They cannot lose electrons",
+      "They have no d orbitals",
+      "Their ns and (n−1)d electrons can have comparable energies",
+      "All their valence electrons are in filled p shells"
+    ],
+    "answer": 2,
+    "solution": "Both ns and d electrons may participate in bonding, depending on the chemical environment.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-080",
+    "chapterId": "ap26-chemistry-transition",
+    "conceptId": "ap26-chemistry-transition-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "In an octahedral crystal field, which orbitals form the lower-energy set?",
+    "options": [
+      "dz² and dx²−y²",
+      "All five are always degenerate",
+      "Only dz²",
+      "dxy, dxz, dyz"
+    ],
+    "answer": 3,
+    "solution": "The t₂g orbitals point between ligand axes and experience less repulsion than e_g.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-081",
+    "chapterId": "ap26-chemistry-polymers",
+    "conceptId": "ap26-chemistry-polymers-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "A sample contains equal numbers of polymer molecules of molar masses 1000 and 3000 g/mol. Find number-average molar mass.",
+    "options": [
+      "2000 g/mol",
+      "2500 g/mol",
+      "4000 g/mol",
+      "1500 g/mol"
+    ],
+    "answer": 0,
+    "solution": "Equal molecule counts give the arithmetic mean (1000+3000)/2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-082",
+    "chapterId": "ap26-chemistry-biomolecules",
+    "conceptId": "ap26-chemistry-biomolecules-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which vitamin deficiency is classically associated with scurvy?",
+    "options": [
+      "Vitamin B₁₂",
+      "Vitamin C",
+      "Vitamin D",
+      "Vitamin K"
+    ],
+    "answer": 1,
+    "solution": "Vitamin C supports collagen synthesis; severe deficiency causes scurvy.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-083",
+    "chapterId": "ap26-chemistry-biomolecules",
+    "conceptId": "ap26-chemistry-biomolecules-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which base occurs in RNA in place of thymine?",
+    "options": [
+      "Guanine",
+      "Cytosine",
+      "Uracil",
+      "Adenine"
+    ],
+    "answer": 2,
+    "solution": "RNA usually uses uracil where DNA uses thymine.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-084",
+    "chapterId": "ap26-chemistry-everyday",
+    "conceptId": "ap26-chemistry-everyday-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What is the general function of an antacid?",
+    "options": [
+      "Increase blood glucose directly",
+      "Destroy all bacteria",
+      "Replace digestive enzymes",
+      "Neutralize excess gastric acid"
+    ],
+    "answer": 3,
+    "solution": "Antacids are bases that neutralize gastric acid; this is a chemical classification, not treatment advice.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-085",
+    "chapterId": "ap26-chemistry-everyday",
+    "conceptId": "ap26-chemistry-everyday-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Why is a permitted preservative added to some foods?",
+    "options": [
+      "To slow spoilage under specified conditions",
+      "To make all food sterile permanently",
+      "To replace every nutrient",
+      "To increase radioactive decay"
+    ],
+    "answer": 0,
+    "solution": "Preservatives inhibit selected spoilage processes; effectiveness depends on conditions.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-086",
+    "chapterId": "ap26-chemistry-halo",
+    "conceptId": "ap26-chemistry-halo-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "What organic product forms when ethanol reacts with HBr under suitable substitution conditions?",
+    "options": [
+      "Ethanoic acid",
+      "Bromoethane",
+      "Ethene only",
+      "Ethanal"
+    ],
+    "answer": 1,
+    "solution": "The protonated hydroxyl group can be replaced by bromide to yield C₂H₅Br.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-087",
+    "chapterId": "ap26-chemistry-halo",
+    "conceptId": "ap26-chemistry-halo-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Why can certain chlorofluorocarbons damage stratospheric ozone?",
+    "options": [
+      "They absorb all visible sunlight",
+      "They permanently remove nitrogen",
+      "UV releases chlorine radicals that catalyse ozone destruction",
+      "They directly produce all atmospheric oxygen"
+    ],
+    "answer": 2,
+    "solution": "Chlorine radicals participate in catalytic cycles converting ozone to oxygen.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-088",
+    "chapterId": "ap26-chemistry-oxygen",
+    "conceptId": "ap26-chemistry-oxygen-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "stem": "Which compound reacts with aqueous NaOH much more readily as an acid?",
+    "options": [
+      "Ethanol",
+      "Diethyl ether",
+      "Ethane",
+      "Phenol"
+    ],
+    "answer": 3,
+    "solution": "Phenoxide is resonance stabilized; phenol is substantially more acidic than ethanol.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-089",
+    "chapterId": "ap26-chemistry-nitrogen",
+    "conceptId": "ap26-chemistry-nitrogen-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "stem": "Which connectivity represents an organic isocyanide?",
+    "options": [
+      "R–N≡C",
+      "R–C≡N",
+      "R–NH₂",
+      "R–NO₂"
+    ],
+    "answer": 0,
+    "solution": "Isocyanides attach the organic group through nitrogen; nitriles attach through carbon.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-090",
+    "chapterId": "ap26-zoology-diversity",
+    "conceptId": "ap26-zoology-diversity-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which institution provides ex situ conservation for selected threatened animal species?",
+    "options": [
+      "A natural habitat alone",
+      "A managed zoological breeding centre",
+      "An unprotected urban road",
+      "A commercial landfill"
+    ],
+    "answer": 1,
+    "solution": "Ex situ conservation maintains organisms outside their natural habitat under controlled management.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-091",
+    "chapterId": "ap26-zoology-physiology-1",
+    "conceptId": "ap26-zoology-physiology-1-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which nutritional disorder is associated with severe protein deficiency and often oedema?",
+    "options": [
+      "Night blindness",
+      "Goitre",
+      "Kwashiorkor",
+      "Scurvy"
+    ],
+    "answer": 2,
+    "solution": "Kwashiorkor is severe acute malnutrition characterized by nutritional oedema, among other features.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-092",
+    "chapterId": "ap26-zoology-physiology-2",
+    "conceptId": "ap26-zoology-physiology-2-topic-2",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "A ventricle has end-diastolic volume 120 mL and end-systolic volume 45 mL. At 80 beats/min, what is cardiac output?",
+    "options": [
+      "0.6 L/min",
+      "60 L/min",
+      "9.6 L/min",
+      "6 L/min"
+    ],
+    "answer": 3,
+    "solution": "Stroke volume=120−45=75 mL. Cardiac output=80×75=6000 mL/min=6 L/min.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-093",
+    "chapterId": "ap26-zoology-reproduction",
+    "conceptId": "ap26-zoology-reproduction-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which statement best describes reproductive health education?",
+    "options": [
+      "It includes informed decisions, prevention and access to appropriate care",
+      "It concerns only fertility treatment",
+      "It guarantees absence of every disease",
+      "It excludes consent and safety"
+    ],
+    "answer": 0,
+    "solution": "Reproductive health includes physical, mental and social well-being in reproductive matters.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-094",
+    "chapterId": "ap26-zoology-genetics",
+    "conceptId": "ap26-zoology-genetics-topic-2",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "In normal human XX/XY inheritance, which sex chromosome is carried by a chromosomally normal mature egg?",
+    "options": [
+      "Neither normally",
+      "X",
+      "Y",
+      "Both X and Y"
+    ],
+    "answer": 1,
+    "solution": "A normal haploid egg carries one X chromosome; normal sperm carry X or Y.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-095",
+    "chapterId": "ap26-zoology-evolution",
+    "conceptId": "ap26-zoology-evolution-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "How can geographic isolation contribute to speciation?",
+    "options": [
+      "By preventing natural selection",
+      "By eliminating inherited variation",
+      "By reducing gene flow between populations",
+      "By ensuring all mutations are identical"
+    ],
+    "answer": 2,
+    "solution": "Reduced gene flow allows populations to diverge and potentially develop reproductive isolation.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-096",
+    "chapterId": "ap26-zoology-applied",
+    "conceptId": "ap26-zoology-applied-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "What property characterizes a pluripotent stem cell?",
+    "options": [
+      "It can form only erythrocytes",
+      "It cannot divide",
+      "It necessarily forms a complete organism including placenta",
+      "It can differentiate into derivatives of all three embryonic germ layers"
+    ],
+    "answer": 3,
+    "solution": "Pluripotent cells can form many body cell types but are not totipotent.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]

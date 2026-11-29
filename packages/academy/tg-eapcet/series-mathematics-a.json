@@ -1,0 +1,1682 @@
+[
+  {
+    "id": "tg-math-121",
+    "chapterId": "tg-functions",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-functions-c1"
+    ],
+    "stem": "Range of f(x)=2/(1+x²), x real?",
+    "choices": [
+      "[0,2]",
+      "(0,2]",
+      "(0,∞)",
+      "[2,∞)"
+    ],
+    "correctIndex": 1,
+    "solution": "Denominator ≥1, f positive, maximum 2 at x=0 and tends to zero without attaining it.",
+    "optionRationales": [
+      "Includes unattained zero",
+      "Denominator ≥1, f positive, maximum 2 at x=0 and tends to zero without attaining it.",
+      "No upper bound incorrectly",
+      "Reverses range"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-122",
+    "chapterId": "tg-functions",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-functions-c2"
+    ],
+    "stem": "For f(x)=(2x+3)/(x−1), x≠1, inverse at y=4?",
+    "choices": [
+      "7/2",
+      "−7/2",
+      "1/2",
+      "4"
+    ],
+    "correctIndex": 0,
+    "solution": "4(x−1)=2x+3 gives x=7/2.",
+    "optionRationales": [
+      "4(x−1)=2x+3 gives x=7/2.",
+      "Wrong sign",
+      "Wrong constant",
+      "Substitutes y as x"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-123",
+    "chapterId": "tg-functions",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-functions-c3"
+    ],
+    "stem": "Function f:R→R, f(x)=x²+1, is which?",
+    "choices": [
+      "Injective only",
+      "Surjective only",
+      "Bijective",
+      "Neither injective nor surjective"
+    ],
+    "correctIndex": 3,
+    "solution": "f(−x)=f(x), and values below 1 absent.",
+    "optionRationales": [
+      "Not injective",
+      "Not onto R",
+      "Neither condition",
+      "f(−x)=f(x), and values below 1 absent."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-124",
+    "chapterId": "tg-mathematics-02",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-02-c3"
+    ],
+    "stem": "If 5 divides 6ᵏ−1, which expression proves divisibility at k+1?",
+    "choices": [
+      "6(6ᵏ−1)−5",
+      "5(6ᵏ−1)+6",
+      "6(6ᵏ−1)+5",
+      "6ᵏ+5"
+    ],
+    "correctIndex": 2,
+    "solution": "6ᵏ⁺¹−1=6(6ᵏ−1)+5.",
+    "optionRationales": [
+      "Wrong constant",
+      "Wrong coefficient",
+      "6ᵏ⁺¹−1=6(6ᵏ−1)+5.",
+      "Not next power"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-125",
+    "chapterId": "tg-mathematics-02",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-02-c2"
+    ],
+    "stem": "P(k) implies P(k+1) for k≥5 and P(5) is true. What is established?",
+    "choices": [
+      "P(n) for every integer n≥5",
+      "P(n) for all integers",
+      "Only P(6)",
+      "P(n) for n≥1"
+    ],
+    "correctIndex": 0,
+    "solution": "Induction starts at 5, iterates upward.",
+    "optionRationales": [
+      "Induction starts at 5, iterates upward.",
+      "No lower cases",
+      "Can iterate beyond 6",
+      "Cases 1–4 unproved"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-126",
+    "chapterId": "tg-mathematics-03",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-03-c1"
+    ],
+    "stem": "A=[[1,1],[0,1]]. Find A³.",
+    "choices": [
+      "[[1,1],[0,1]]",
+      "[[3,3],[0,3]]",
+      "[[1,4],[0,1]]",
+      "[[1,3],[0,1]]"
+    ],
+    "correctIndex": 3,
+    "solution": "A²=[[1,2],[0,1]], multiply by A adds 1 to upper-right.",
+    "optionRationales": [
+      "No multiplication",
+      "Scales diagonal incorrectly",
+      "A⁴",
+      "A²=[[1,2],[0,1]], multiply by A adds 1 to upper-right."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-127",
+    "chapterId": "tg-mathematics-03",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-03-c2"
+    ],
+    "stem": "If det(A)=−2 for 3×3 matrix A, det(2A)?",
+    "choices": [
+      "−4",
+      "16",
+      "−16",
+      "−8"
+    ],
+    "correctIndex": 2,
+    "solution": "Scaling three rows by 2 multiplies det by 2³.",
+    "optionRationales": [
+      "Only one row",
+      "Wrong sign",
+      "Scaling three rows by 2 multiplies det by 2³.",
+      "Uses square"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-128",
+    "chapterId": "tg-mathematics-03",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-03-c3"
+    ],
+    "stem": "For invertible square A with A²=I, which is A⁻¹?",
+    "choices": [
+      "−A",
+      "A",
+      "I always",
+      "A²+I"
+    ],
+    "correctIndex": 1,
+    "solution": "A·A=I, so A is its own inverse.",
+    "optionRationales": [
+      "Product −I",
+      "A·A=I, so A is its own inverse.",
+      "Only if A=I",
+      "Equals 2I"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-129",
+    "chapterId": "tg-mathematics-04",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-04-c2"
+    ],
+    "stem": "For z=−1+i√3, modulus and principal argument?",
+    "choices": [
+      "2 and π/3",
+      "4 and 2π/3",
+      "2 and −π/3",
+      "2 and 2π/3"
+    ],
+    "correctIndex": 3,
+    "solution": "Magnitude √4=2; quadrant II, reference angle π/3.",
+    "optionRationales": [
+      "Wrong quadrant",
+      "Squared modulus",
+      "Quadrant IV",
+      "Magnitude √4=2; quadrant II, reference angle π/3."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-130",
+    "chapterId": "tg-mathematics-04",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-04-c3"
+    ],
+    "stem": "Simplify 1/(1−i).",
+    "choices": [
+      "(1−i)/2",
+      "1+i",
+      "(1+i)/2",
+      "−i"
+    ],
+    "correctIndex": 2,
+    "solution": "Multiply numerator and denominator by conjugate 1+i.",
+    "optionRationales": [
+      "Wrong conjugate",
+      "Omits denominator",
+      "Multiply numerator and denominator by conjugate 1+i.",
+      "Wrong value"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-131",
+    "chapterId": "tg-mathematics-05",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-05-c1"
+    ],
+    "stem": "Evaluate (1+i)⁸.",
+    "choices": [
+      "−16",
+      "16",
+      "8",
+      "16i"
+    ],
+    "correctIndex": 1,
+    "solution": "Modulus √2 to eighth=16, angle 8π/4=2π.",
+    "optionRationales": [
+      "Wrong angle",
+      "Modulus √2 to eighth=16, angle 8π/4=2π.",
+      "Wrong exponent",
+      "Imaginary part zero"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-132",
+    "chapterId": "tg-mathematics-05",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-05-c2"
+    ],
+    "stem": "Product of all three distinct cube roots of unity?",
+    "choices": [
+      "1",
+      "−1",
+      "0",
+      "3"
+    ],
+    "correctIndex": 0,
+    "solution": "1·ω·ω²=ω³=1.",
+    "optionRationales": [
+      "1·ω·ω²=ω³=1.",
+      "Wrong sign",
+      "No zero root",
+      "Count"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-133",
+    "chapterId": "tg-mathematics-06",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-06-c1"
+    ],
+    "stem": "For x²−4x+k=0 to have equal real roots, k=?",
+    "choices": [
+      "−4",
+      "16",
+      "4",
+      "0"
+    ],
+    "correctIndex": 2,
+    "solution": "Discriminant 16−4k=0.",
+    "optionRationales": [
+      "Wrong sign",
+      "Omits factor four",
+      "Discriminant 16−4k=0.",
+      "Distinct roots"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-134",
+    "chapterId": "tg-mathematics-06",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-06-c2"
+    ],
+    "stem": "Solve x²−4x−5≥0 over reals.",
+    "choices": [
+      "−1≤x≤5",
+      "x≤−1 or x≥5",
+      "x≥−1",
+      "x≤5"
+    ],
+    "correctIndex": 1,
+    "solution": "Factor (x+1)(x−5); upward quadratic nonnegative outside.",
+    "optionRationales": [
+      "Inside nonpositive",
+      "Factor (x+1)(x−5); upward quadratic nonnegative outside.",
+      "Includes negative product",
+      "Includes negative product"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-135",
+    "chapterId": "tg-mathematics-06",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-06-c3"
+    ],
+    "stem": "Maximum of −2x²+8x−1 over real x?",
+    "choices": [
+      "7",
+      "2",
+      "−1",
+      "8"
+    ],
+    "correctIndex": 0,
+    "solution": "Complete square −2(x−2)²+7.",
+    "optionRationales": [
+      "Complete square −2(x−2)²+7.",
+      "Maximizer",
+      "Intercept",
+      "Omits constant"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-136",
+    "chapterId": "tg-mathematics-07",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-07-c1"
+    ],
+    "stem": "If roots of x²−5x+6=0 are α,β, find α²+β².",
+    "choices": [
+      "25",
+      "12",
+      "11",
+      "13"
+    ],
+    "correctIndex": 3,
+    "solution": "Sum²−2product=25−12=13.",
+    "optionRationales": [
+      "Omits product",
+      "Twice product",
+      "Wrong subtraction",
+      "Sum²−2product=25−12=13."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-137",
+    "chapterId": "tg-mathematics-07",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-07-c3"
+    ],
+    "stem": "For x⁴+2x³+3x²+2x+1=0, substitute t=x+1/x. Reduced equation?",
+    "choices": [
+      "t²+2t+3=0",
+      "t²+2t+1=0",
+      "t²−2t+1=0",
+      "t²+3t+2=0"
+    ],
+    "correctIndex": 1,
+    "solution": "Divide by x² and use x²+1/x²=t²−2.",
+    "optionRationales": [
+      "Omits −2",
+      "Divide by x² and use x²+1/x²=t²−2.",
+      "Wrong sign",
+      "Wrong coefficients"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-138",
+    "chapterId": "tg-mathematics-08",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-08-c1"
+    ],
+    "stem": "From 5 boys and 4 girls choose 3 students including exactly 2 girls. Ways?",
+    "choices": [
+      "30",
+      "60",
+      "20",
+      "9"
+    ],
+    "correctIndex": 0,
+    "solution": "C(4,2)×C(5,1)=6×5=30.",
+    "optionRationales": [
+      "C(4,2)×C(5,1)=6×5=30.",
+      "Orders girls",
+      "Wrong binomial",
+      "Adds choices"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-139",
+    "chapterId": "tg-mathematics-08",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-08-c2"
+    ],
+    "stem": "Five people sit round table, rotations equivalent, reflections distinct. Two specified must not sit adjacent. Orders?",
+    "choices": [
+      "24",
+      "6",
+      "18",
+      "12"
+    ],
+    "correctIndex": 3,
+    "solution": "All 4!=24; adjacent block 3!×2=12; subtract.",
+    "optionRationales": [
+      "All orders",
+      "Omits block orientation",
+      "Wrong subtraction",
+      "All 4!=24; adjacent block 3!×2=12; subtract."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-140",
+    "chapterId": "tg-mathematics-08",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-08-c3"
+    ],
+    "stem": "Distinct 3-digit numbers using digits 0,1,2,3 with repetition allowed?",
+    "choices": [
+      "64",
+      "36",
+      "48",
+      "27"
+    ],
+    "correctIndex": 2,
+    "solution": "First digit 3 choices, next two 4 each; 3×4².",
+    "optionRationales": [
+      "Allows leading zero",
+      "Disallows some valid repeats",
+      "First digit 3 choices, next two 4 each; 3×4².",
+      "Excludes zero everywhere"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-141",
+    "chapterId": "tg-mathematics-09",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-09-c1"
+    ],
+    "stem": "Constant term in (x+2/x)⁴ for x≠0?",
+    "choices": [
+      "24",
+      "6",
+      "16",
+      "8"
+    ],
+    "correctIndex": 0,
+    "solution": "Pick two reciprocal factors: C(4,2)×2²=24.",
+    "optionRationales": [
+      "Pick two reciprocal factors: C(4,2)×2²=24.",
+      "Omits factor 4",
+      "Wrong coefficient",
+      "Wrong selection"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-142",
+    "chapterId": "tg-mathematics-09",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-09-c2"
+    ],
+    "stem": "Coefficient of x³ in (1+x)⁻¹ power series near zero?",
+    "choices": [
+      "1",
+      "−3",
+      "0",
+      "−1"
+    ],
+    "correctIndex": 3,
+    "solution": "Geometric expansion 1−x+x²−x³+… for abs(x)<1.",
+    "optionRationales": [
+      "Even power sign",
+      "Wrong coefficient",
+      "Series does not terminate",
+      "Geometric expansion 1−x+x²−x³+… for abs(x)<1."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-143",
+    "chapterId": "tg-mathematics-09",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-09-c3"
+    ],
+    "stem": "First-order approximation of √(1.04) using binomial series?",
+    "choices": [
+      "1.04",
+      "1.08",
+      "1.02",
+      "0.98"
+    ],
+    "correctIndex": 2,
+    "solution": "Exponent 1/2 gives 1+0.04/2.",
+    "optionRationales": [
+      "Omits exponent",
+      "Doubles increment",
+      "Exponent 1/2 gives 1+0.04/2.",
+      "Wrong sign"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-144",
+    "chapterId": "tg-mathematics-10",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-10-c1"
+    ],
+    "stem": "Decompose (3x+1)/((x−1)(x+2)).",
+    "choices": [
+      "1/(x−1)+2/(x+2)",
+      "(4/3)/(x−1)+(5/3)/(x+2)",
+      "(5/3)/(x−1)+(4/3)/(x+2)",
+      "3/(x−1)+1/(x+2)"
+    ],
+    "correctIndex": 1,
+    "solution": "At x=1, A=4/3; at x=−2, B=5/3.",
+    "optionRationales": [
+      "Numerator constant wrong",
+      "At x=1, A=4/3; at x=−2, B=5/3.",
+      "Swaps coefficients",
+      "Wrong coefficients"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-145",
+    "chapterId": "tg-mathematics-10",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-10-c2"
+    ],
+    "stem": "Write 1/(x(x−1)²) as A/x+B/(x−1)+C/(x−1)². Find C.",
+    "choices": [
+      "−1",
+      "0",
+      "2",
+      "1"
+    ],
+    "correctIndex": 3,
+    "solution": "Multiply by x(x−1)² and set x=1: C=1.",
+    "optionRationales": [
+      "Wrong sign",
+      "Cannot omit repeated term",
+      "Wrong value",
+      "Multiply by x(x−1)² and set x=1: C=1."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-146",
+    "chapterId": "tg-mathematics-10",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-10-c3"
+    ],
+    "stem": "For (2x+1)/(x(x²+1)), general decomposition form?",
+    "choices": [
+      "A/x+B/(x²+1) always sufficient",
+      "A/x²+B/x",
+      "A/x+(Bx+C)/(x²+1)",
+      "Ax+B only"
+    ],
+    "correctIndex": 2,
+    "solution": "Linear factor needs constant; irreducible quadratic needs general linear numerator.",
+    "optionRationales": [
+      "Too restrictive",
+      "Wrong denominator",
+      "Linear factor needs constant; irreducible quadratic needs general linear numerator.",
+      "Not rational decomposition"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-147",
+    "chapterId": "tg-mathematics-11",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-11-c1"
+    ],
+    "stem": "If sin A=3/5, cos B=12/13 and both acute, sin(A+B)?",
+    "choices": [
+      "16/65",
+      "56/65",
+      "33/65",
+      "63/65"
+    ],
+    "correctIndex": 1,
+    "solution": "cos A=4/5, sin B=5/13; 36/65+20/65=56/65.",
+    "optionRationales": [
+      "Difference",
+      "cos A=4/5, sin B=5/13; 36/65+20/65=56/65.",
+      "Wrong component product",
+      "Wrong sum"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-148",
+    "chapterId": "tg-mathematics-11",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-11-c2"
+    ],
+    "stem": "Least positive period of cos(2x)+sin(3x) in radians?",
+    "choices": [
+      "2π",
+      "π",
+      "2π/3",
+      "π/6"
+    ],
+    "correctIndex": 0,
+    "solution": "Common period of π and 2π/3 is 2π, nonzero distinct harmonics.",
+    "optionRationales": [
+      "Common period of π and 2π/3 is 2π, nonzero distinct harmonics.",
+      "Only cosine period",
+      "Only sine period",
+      "Not common"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-149",
+    "chapterId": "tg-mathematics-11",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-11-c3"
+    ],
+    "stem": "Simplify cos 75°−cos 15°.",
+    "choices": [
+      "√2/2",
+      "−√6/2",
+      "−√2/2",
+      "0"
+    ],
+    "correctIndex": 2,
+    "solution": "−2sin45°sin30°=−√2/2.",
+    "optionRationales": [
+      "Wrong sign",
+      "Uses cosine factor",
+      "−2sin45°sin30°=−√2/2.",
+      "Angles differ"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-150",
+    "chapterId": "tg-mathematics-12",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-12-c1"
+    ],
+    "stem": "Solutions of 2cos²x−1=0 in [0,2π) count?",
+    "choices": [
+      "2",
+      "4",
+      "1",
+      "0"
+    ],
+    "correctIndex": 1,
+    "solution": "cos x=±1/√2 gives four quadrants.",
+    "optionRationales": [
+      "One sign only",
+      "cos x=±1/√2 gives four quadrants.",
+      "One root only",
+      "Real solutions exist"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-151",
+    "chapterId": "tg-mathematics-12",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-12-c2"
+    ],
+    "stem": "General solution of tan(2x)=1, n integer?",
+    "choices": [
+      "x=π/8+nπ/2",
+      "x=π/4+nπ",
+      "x=π/8+nπ",
+      "x=π/2+nπ"
+    ],
+    "correctIndex": 0,
+    "solution": "2x=π/4+nπ; divide all terms by 2.",
+    "optionRationales": [
+      "2x=π/4+nπ; divide all terms by 2.",
+      "Fails to divide",
+      "Period wrong",
+      "Wrong angle"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-152",
+    "chapterId": "tg-mathematics-13",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-13-c1"
+    ],
+    "stem": "Domain of real arccos(2x−1)?",
+    "choices": [
+      "[−1,1]",
+      "[1,2]",
+      "All real x",
+      "[0,1]"
+    ],
+    "correctIndex": 3,
+    "solution": "Require −1≤2x−1≤1, hence 0≤x≤1.",
+    "optionRationales": [
+      "Allows invalid x",
+      "Mostly invalid",
+      "Argument bounded",
+      "Require −1≤2x−1≤1, hence 0≤x≤1."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-153",
+    "chapterId": "tg-mathematics-13",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-13-c2"
+    ],
+    "stem": "Principal value arcsin(sin(5π/6))?",
+    "choices": [
+      "5π/6",
+      "π/6",
+      "−π/6",
+      "−5π/6"
+    ],
+    "correctIndex": 1,
+    "solution": "sin 5π/6=1/2, principal arcsin in [−π/2,π/2].",
+    "optionRationales": [
+      "Outside principal range",
+      "sin 5π/6=1/2, principal arcsin in [−π/2,π/2].",
+      "Wrong sign",
+      "Outside range"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-154",
+    "chapterId": "tg-mathematics-13",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-13-c3"
+    ],
+    "stem": "For all real x, arctan(−x) equals?",
+    "choices": [
+      "−arctan x",
+      "arctan x",
+      "π−arctan x",
+      "π/2−arctan x"
+    ],
+    "correctIndex": 0,
+    "solution": "Tangent restricted to symmetric principal interval is odd.",
+    "optionRationales": [
+      "Tangent restricted to symmetric principal interval is odd.",
+      "Even symmetry incorrect",
+      "Outside principal range generally",
+      "Complement not reflection"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-155",
+    "chapterId": "tg-mathematics-14",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-14-c1"
+    ],
+    "stem": "If sinh x=0 for real x, what is cosh x?",
+    "choices": [
+      "0",
+      "−1",
+      "2",
+      "1"
+    ],
+    "correctIndex": 3,
+    "solution": "Identity cosh²x=1 and cosh x positive.",
+    "optionRationales": [
+      "Violates identity",
+      "cosh positive",
+      "Wrong magnitude",
+      "Identity cosh²x=1 and cosh x positive."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-156",
+    "chapterId": "tg-mathematics-14",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-14-c3"
+    ],
+    "stem": "For real x, simplify (cosh x+sinh x)(cosh x−sinh x).",
+    "choices": [
+      "0",
+      "cosh(2x)",
+      "1",
+      "−1"
+    ],
+    "correctIndex": 2,
+    "solution": "Difference of squares equals 1.",
+    "optionRationales": [
+      "Wrong identity",
+      "Sum of squares would give cosh 2x",
+      "Difference of squares equals 1.",
+      "Wrong sign"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-157",
+    "chapterId": "tg-mathematics-15",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-15-c1"
+    ],
+    "stem": "Triangle a=7,b=8,C=60°. Opposite c?",
+    "choices": [
+      "√57",
+      "√113",
+      "√15",
+      "√169"
+    ],
+    "correctIndex": 0,
+    "solution": "c²=49+64−2×7×8×0.5=57.",
+    "optionRationales": [
+      "c²=49+64−2×7×8×0.5=57.",
+      "Omits cosine term",
+      "Wrong subtraction",
+      "Adds sides"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-158",
+    "chapterId": "tg-mathematics-15",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-15-c3"
+    ],
+    "stem": "Right triangle legs 6 and 8, hypotenuse 10. Inradius?",
+    "choices": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "correctIndex": 3,
+    "solution": "Area 24, semiperimeter 12, r=2.",
+    "optionRationales": [
+      "Half shorter leg",
+      "Half longer leg",
+      "Half hypotenuse",
+      "Area 24, semiperimeter 12, r=2."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-159",
+    "chapterId": "tg-mathematics-16",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-16-c1"
+    ],
+    "stem": "Unit vector along (0,3,4)?",
+    "choices": [
+      "(0,3,4)",
+      "(0,4/5,3/5)",
+      "(0,3/5,4/5)",
+      "(0,3/7,4/7)"
+    ],
+    "correctIndex": 2,
+    "solution": "Magnitude 5; divide vector by 5.",
+    "optionRationales": [
+      "Not unit",
+      "Swaps components",
+      "Magnitude 5; divide vector by 5.",
+      "Uses sum"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-160",
+    "chapterId": "tg-mathematics-16",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-16-c2"
+    ],
+    "stem": "If a+b=(4,2,0) and a−b=(2,0,4), find b.",
+    "choices": [
+      "(3,1,2)",
+      "(1,1,−2)",
+      "(2,2,−4)",
+      "(1,1,2)"
+    ],
+    "correctIndex": 1,
+    "solution": "Subtract equations, 2b=(2,2,−4).",
+    "optionRationales": [
+      "Gives a",
+      "Subtract equations, 2b=(2,2,−4).",
+      "Gives 2b",
+      "Wrong z sign"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-161",
+    "chapterId": "tg-mathematics-17",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-17-c1"
+    ],
+    "stem": "Cross product of a=(1,0,2) and b=(0,1,0)?",
+    "choices": [
+      "(2,0,−1)",
+      "(0,1,2)",
+      "(0,0,0)",
+      "(−2,0,1)"
+    ],
+    "correctIndex": 3,
+    "solution": "Use determinant: a×b=(-2,0,1).",
+    "optionRationales": [
+      "Reverse cross product",
+      "Wrong components",
+      "Not parallel",
+      "Use determinant: a×b=(-2,0,1)."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-162",
+    "chapterId": "tg-mathematics-17",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-17-c2"
+    ],
+    "stem": "If a,b,c have scalar triple product 5, find b·(c×a).",
+    "choices": [
+      "−5",
+      "0",
+      "5",
+      "15"
+    ],
+    "correctIndex": 2,
+    "solution": "Cyclic permutation preserves orientation.",
+    "optionRationales": [
+      "Odd swap sign",
+      "Nonzero given",
+      "Cyclic permutation preserves orientation.",
+      "Not scaled"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-163",
+    "chapterId": "tg-mathematics-17",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-17-c3"
+    ],
+    "stem": "For a=(1,0,0), b=(0,1,0), c=(2,3,k) coplanar, k=?",
+    "choices": [
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    "correctIndex": 1,
+    "solution": "a·(b×c)=k; must vanish.",
+    "optionRationales": [
+      "Nonzero triple product",
+      "a·(b×c)=k; must vanish.",
+      "Nonzero triple product",
+      "Nonzero triple product"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-164",
+    "chapterId": "tg-mathematics-18",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-18-c1"
+    ],
+    "stem": "If each observation increases by 10, population variance changes how?",
+    "choices": [
+      "Unchanged",
+      "Increases by 10",
+      "Increases by 100",
+      "Doubles"
+    ],
+    "correctIndex": 0,
+    "solution": "Mean shifts equally; deviations unchanged.",
+    "optionRationales": [
+      "Mean shifts equally; deviations unchanged.",
+      "Mean not variance",
+      "Deviations unchanged",
+      "No scaling"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-165",
+    "chapterId": "tg-mathematics-18",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-18-c2"
+    ],
+    "stem": "If standard deviation of X is 3, standard deviation of 2X−5?",
+    "choices": [
+      "1",
+      "9",
+      "6",
+      "−6"
+    ],
+    "correctIndex": 2,
+    "solution": "SD scales by absolute multiplier 2, shift irrelevant.",
+    "optionRationales": [
+      "Wrong shift",
+      "Variance scaling confused",
+      "SD scales by absolute multiplier 2, shift irrelevant.",
+      "SD nonnegative"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-166",
+    "chapterId": "tg-mathematics-18",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-18-c3"
+    ],
+    "stem": "Two sets: mean 20, SD 4 and mean 50, SD 5. Which has greater relative variability?",
+    "choices": [
+      "Second set",
+      "First set",
+      "Equal",
+      "Cannot compare by CV"
+    ],
+    "correctIndex": 1,
+    "solution": "CV values 20% and 10%.",
+    "optionRationales": [
+      "Compares raw SD",
+      "CV values 20% and 10%.",
+      "Ratios unequal",
+      "Means positive, CV valid"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-167",
+    "chapterId": "tg-mathematics-19",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-19-c1"
+    ],
+    "stem": "A fair die is rolled. Given result is even, probability result exceeds 3?",
+    "choices": [
+      "2/3",
+      "1/2",
+      "1/3",
+      "1/6"
+    ],
+    "correctIndex": 0,
+    "solution": "Even outcomes 2,4,6; two exceed 3.",
+    "optionRationales": [
+      "Even outcomes 2,4,6; two exceed 3.",
+      "Unconditional probability",
+      "Counts one",
+      "Wrong denominator"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-168",
+    "chapterId": "tg-mathematics-19",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-19-c2"
+    ],
+    "stem": "Independent A,B with P(A)=0.6,P(B)=0.5. Probability neither occurs?",
+    "choices": [
+      "0.3",
+      "0.1",
+      "0.7",
+      "0.2"
+    ],
+    "correctIndex": 3,
+    "solution": "Complements independent, 0.4×0.5=0.2.",
+    "optionRationales": [
+      "Both occur",
+      "Difference",
+      "At least one? actual 0.8",
+      "Complements independent, 0.4×0.5=0.2."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-169",
+    "chapterId": "tg-mathematics-19",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-19-c3"
+    ],
+    "stem": "Machine A makes 60% of parts with 1% defect rate; B makes 40% with 3% defect rate. Given defect, probability B?",
+    "choices": [
+      "2/5",
+      "2/3",
+      "1/3",
+      "3/4"
+    ],
+    "correctIndex": 1,
+    "solution": "B joint=0.012, total defect=0.006+0.012=0.018.",
+    "optionRationales": [
+      "Prior B",
+      "B joint=0.012, total defect=0.006+0.012=0.018.",
+      "Posterior A",
+      "Wrong normalization"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-170",
+    "chapterId": "tg-mathematics-20",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-20-c1"
+    ],
+    "stem": "Random variable X has E(X)=4. Find E(3X−2).",
+    "choices": [
+      "10",
+      "12",
+      "6",
+      "−2"
+    ],
+    "correctIndex": 0,
+    "solution": "Linearity: 3×4−2.",
+    "optionRationales": [
+      "Linearity: 3×4−2.",
+      "Omits constant",
+      "Incorrect multiplier",
+      "Ignores X"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-171",
+    "chapterId": "tg-mathematics-20",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-20-c2"
+    ],
+    "stem": "Three independent trials, success probability 1/2. Probability at least one success?",
+    "choices": [
+      "3/8",
+      "1/8",
+      "1/2",
+      "7/8"
+    ],
+    "correctIndex": 3,
+    "solution": "Complement of no success is 1−(1/2)³.",
+    "optionRationales": [
+      "Exactly one",
+      "No success",
+      "One trial",
+      "Complement of no success is 1−(1/2)³."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-172",
+    "chapterId": "tg-mathematics-20",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-20-c3"
+    ],
+    "stem": "Poisson mean λ=2. Probability of at least one event?",
+    "choices": [
+      "e⁻²",
+      "2e⁻²",
+      "1−e⁻²",
+      "1−2e⁻²"
+    ],
+    "correctIndex": 2,
+    "solution": "Complement zero-event probability e⁻².",
+    "optionRationales": [
+      "Zero events",
+      "Exactly one",
+      "Complement zero-event probability e⁻².",
+      "Complement of exactly one"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-173",
+    "chapterId": "tg-mathematics-21",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-21-c1"
+    ],
+    "stem": "Points equally distant from x-axis and y-axis satisfy which locus?",
+    "choices": [
+      "y=±x",
+      "x=y only",
+      "x+y=1",
+      "x²+y²=1"
+    ],
+    "correctIndex": 0,
+    "solution": "Distances abs(y),abs(x) equal, so y²=x².",
+    "optionRationales": [
+      "Distances abs(y),abs(x) equal, so y²=x².",
+      "Misses second bisector",
+      "Not equal generally",
+      "Circle not locus"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-174",
+    "chapterId": "tg-mathematics-21",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-21-c2"
+    ],
+    "stem": "Point P(x,y) moves so distance to origin is twice distance to (3,0). Equation?",
+    "choices": [
+      "x²+y²−4x+6=0",
+      "x²+y²=9",
+      "x=2",
+      "x²+y²−8x+12=0"
+    ],
+    "correctIndex": 3,
+    "solution": "Square distances: x²+y²=4[(x−3)²+y²], divide rearranged by 3.",
+    "optionRationales": [
+      "Wrong factor",
+      "Constant distance not ratio",
+      "Not line",
+      "Square distances: x²+y²=4[(x−3)²+y²], divide rearranged by 3."
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-175",
+    "chapterId": "tg-mathematics-22",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-22-c1"
+    ],
+    "stem": "Translate origin to (2,−1). Old curve y=x² becomes which new equation?",
+    "choices": [
+      "Y=(X−2)²−1",
+      "Y=(X+2)²−1",
+      "Y=(X+2)²+1",
+      "Y=X²"
+    ],
+    "correctIndex": 2,
+    "solution": "x=X+2,y=Y−1; substitute and solve.",
+    "optionRationales": [
+      "Wrong x and y signs",
+      "Wrong y sign",
+      "x=X+2,y=Y−1; substitute and solve.",
+      "Ignores translation"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-176",
+    "chapterId": "tg-mathematics-22",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-22-c2"
+    ],
+    "stem": "Axes rotated counterclockwise 45°, old point (√2,√2). New coordinates?",
+    "choices": [
+      "(0,2)",
+      "(2,0)",
+      "(√2,√2)",
+      "(−2,0)"
+    ],
+    "correctIndex": 1,
+    "solution": "Point lies along new x-axis, magnitude 2.",
+    "optionRationales": [
+      "Wrong axis",
+      "Point lies along new x-axis, magnitude 2.",
+      "No rotation",
+      "Wrong direction"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-177",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-23-c1"
+    ],
+    "stem": "Line through (2,−1) with slope 3?",
+    "choices": [
+      "y=3x+7",
+      "y=−3x+5",
+      "y=3x−1",
+      "y=3x−7"
+    ],
+    "correctIndex": 3,
+    "solution": "y+1=3(x−2).",
+    "optionRationales": [
+      "Wrong constant",
+      "Wrong slope",
+      "Not through point",
+      "y+1=3(x−2)."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-178",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-23-c2"
+    ],
+    "stem": "Acute angle between horizontal line and slope √3 line?",
+    "choices": [
+      "30°",
+      "90°",
+      "60°",
+      "0°"
+    ],
+    "correctIndex": 2,
+    "solution": "tanθ=√3, acute angle π/3.",
+    "optionRationales": [
+      "Reciprocal slope",
+      "Vertical only",
+      "tanθ=√3, acute angle π/3.",
+      "Parallel only"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-179",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-23-c3"
+    ],
+    "stem": "Parallel lines 3x+4y=5 and 3x+4y=15. Perpendicular distance?",
+    "choices": [
+      "10",
+      "2",
+      "5",
+      "1"
+    ],
+    "correctIndex": 1,
+    "solution": "Constant difference 10 divided by norm 5.",
+    "optionRationales": [
+      "Omits normal",
+      "Constant difference 10 divided by norm 5.",
+      "Normal norm",
+      "Wrong difference"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-180",
+    "chapterId": "tg-mathematics-24",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-24-c1"
+    ],
+    "stem": "Angle between lines represented by x²−y²=0?",
+    "choices": [
+      "90°",
+      "45°",
+      "0°",
+      "60°"
+    ],
+    "correctIndex": 0,
+    "solution": "Factors x−y and x+y have slopes ±1, perpendicular.",
+    "optionRationales": [
+      "Factors x−y and x+y have slopes ±1, perpendicular.",
+      "Angle to x-axis",
+      "Distinct lines",
+      "Wrong angle"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  }
+]

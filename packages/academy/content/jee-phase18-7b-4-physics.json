@@ -1,0 +1,1220 @@
+[
+  {
+    "id": "p187b4-p-01",
+    "title": "Dimensional consistency",
+    "conceptIds": [
+      "physics-dimensional-scaling"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In v=k√(gh), with v speed, g acceleration and h length, what are the dimensions of k?",
+      "solution": "The product gh has dimensions L²T⁻². Its square root has dimensions LT⁻¹, matching speed, so the multiplier must be dimensionless.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Dimensionless",
+            "rationale": "The product gh has dimensions L²T⁻². Its square root has dimensions LT⁻¹, matching speed, so the multiplier must be dimensionless."
+          },
+          {
+            "id": "option-b",
+            "text": "Length",
+            "rationale": "Multiplying by another length would produce L²T⁻¹."
+          },
+          {
+            "id": "option-c",
+            "text": "Time",
+            "rationale": "A time factor would cancel the time exponent of speed."
+          },
+          {
+            "id": "option-d",
+            "text": "Acceleration",
+            "rationale": "This would introduce an extra factor of LT⁻²."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-02",
+    "title": "Pendulum scaling",
+    "conceptIds": [
+      "physics-dimensional-scaling"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For a simple pendulum in the small-angle approximation, period depends only on length l and gravitational acceleration g as T=klᵃgᵇ. Find a−b.",
+      "solution": "Matching length dimensions gives a+b=0; matching time gives −2b=1. Thus b=−1/2 and a=1/2, so a−b=1. Dimensional analysis does not determine k.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-03",
+    "title": "Potential energy sign",
+    "conceptIds": [
+      "physics-electric-potential"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A positive charge moves from 8 V to 3 V. How does its electric potential energy change?",
+      "solution": "Electric potential energy change is q(Vfinal−Vinitial). The potential difference is negative, and the charge is positive, making the energy change negative.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Remains constant",
+            "rationale": "The two positions have different electric potentials."
+          },
+          {
+            "id": "option-b",
+            "text": "Must become zero",
+            "rationale": "Only the change is fixed; the final absolute energy need not vanish."
+          },
+          {
+            "id": "option-c",
+            "text": "Decreases",
+            "rationale": "Electric potential energy change is q(Vfinal−Vinitial). The potential difference is negative, and the charge is positive, making the energy change negative."
+          },
+          {
+            "id": "option-d",
+            "text": "Increases",
+            "rationale": "This would require positive q times a positive potential difference."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-04",
+    "title": "Work through potential difference",
+    "conceptIds": [
+      "physics-electric-potential"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A charge −3 μC moves from 12 V to −8 V. Find the work done by the electric field in microjoules.",
+      "solution": "The potential energy change is (−3 μC)(−8−12)V=+60 μJ. The conservative electric field does work equal to the negative change in potential energy, hence −60 μJ.",
+      "answer": {
+        "type": "numeric",
+        "value": "-60"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-05",
+    "title": "Friction and mechanical energy",
+    "conceptIds": [
+      "physics-energy-balance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A sliding block slows on a fixed rough horizontal floor. Which statement is appropriate?",
+      "solution": "Kinetic energy decreases as friction transfers energy into internal energy of the block and floor. With an isolated combined system the total energy remains conserved.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Mechanical energy decreases while total energy is conserved",
+            "rationale": "Kinetic energy decreases as friction transfers energy into internal energy of the block and floor. With an isolated combined system the total energy remains conserved."
+          },
+          {
+            "id": "option-b",
+            "text": "Total energy disappears",
+            "rationale": "Friction transfers energy rather than destroying it."
+          },
+          {
+            "id": "option-c",
+            "text": "Kinetic energy remains constant",
+            "rationale": "The observed slowing implies a reduction in kinetic energy."
+          },
+          {
+            "id": "option-d",
+            "text": "Gravitational potential energy increases",
+            "rationale": "A horizontal floor maintains constant gravitational elevation."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-06",
+    "title": "Spring stopping distance",
+    "conceptIds": [
+      "physics-energy-balance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A 2 kg block moving at 4 m/s compresses an initially relaxed spring of constant 100 N/m on a horizontal floor. A constant friction force 6 N opposes motion. If the maximum compression is x metres, find 50x²+6x.",
+      "solution": "At maximum compression the speed is zero. Initial kinetic energy is 2×4²/2=16 J. It becomes spring energy 50x² plus energy dissipated by friction 6x, giving the requested sum 16.",
+      "answer": {
+        "type": "numeric",
+        "value": "16"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-07",
+    "title": "Bridge null indication",
+    "conceptIds": [
+      "physics-experiment-electric"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In a balanced Wheatstone bridge, what is the ideal galvanometer current?",
+      "solution": "Balance means the two junctions connected by the galvanometer are at equal potential. With no potential difference across that branch, its ideal current is zero.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Maximum possible",
+            "rationale": "Balance is a null condition rather than a maximum reading."
+          },
+          {
+            "id": "option-b",
+            "text": "Always one ampere",
+            "rationale": "The balance condition specifies zero, not a fixed nonzero current."
+          },
+          {
+            "id": "option-c",
+            "text": "Zero",
+            "rationale": "Balance means the two junctions connected by the galvanometer are at equal potential. With no potential difference across that branch, its ideal current is zero."
+          },
+          {
+            "id": "option-d",
+            "text": "Equal to battery current",
+            "rationale": "Battery current can flow through the bridge arms without galvanometer current."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-08",
+    "title": "Bridge position from ratio",
+    "conceptIds": [
+      "physics-experiment-electric"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "An ideal uniform metre bridge has 6 Ω in the left gap and 4 Ω in the right gap. Find the balance length from the left end in centimetres.",
+      "solution": "At balance the resistance ratio equals the wire length ratio: 6/4=L/(100−L). Cross-multiplying gives 600−6L=4L, so L=60 cm.",
+      "answer": {
+        "type": "numeric",
+        "value": "60"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-09",
+    "title": "Resistance from graph",
+    "conceptIds": [
+      "physics-experiment-electronics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A linear V-versus-I graph passes through (0.2 A, 3 V). Its intercept is zero. What is the resistance?",
+      "solution": "A linear graph through the origin has constant V/I. The slope of V against I is resistance, so R=3/0.2=15 Ω.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "15 Ω",
+            "rationale": "A linear graph through the origin has constant V/I. The slope of V against I is resistance, so R=3/0.2=15 Ω."
+          },
+          {
+            "id": "option-b",
+            "text": "0.067 Ω",
+            "rationale": "This is approximately I/V, the conductance in siemens."
+          },
+          {
+            "id": "option-c",
+            "text": "3 Ω",
+            "rationale": "Voltage alone does not give resistance without current."
+          },
+          {
+            "id": "option-d",
+            "text": "0.6 Ω",
+            "rationale": "Multiplying voltage and current gives power, not resistance."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-10",
+    "title": "Nonohmic curve inference",
+    "conceptIds": [
+      "physics-experiment-electronics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "At a fixed ambient temperature a component draws 1 mA at 2 V and 4 mA at 4 V. Which conclusion follows from these observations?",
+      "solution": "The resistance ratios V/I are 2/0.001=2000 Ω and 4/0.004=1000 Ω. They differ, so these points are inconsistent with a single constant resistance.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "The data uniquely identify a diode",
+            "rationale": "Two measured points cannot uniquely establish the component type."
+          },
+          {
+            "id": "option-b",
+            "text": "Its measured static resistance decreases from 2 kΩ to 1 kΩ",
+            "rationale": "The resistance ratios V/I are 2/0.001=2000 Ω and 4/0.004=1000 Ω. They differ, so these points are inconsistent with a single constant resistance."
+          },
+          {
+            "id": "option-c",
+            "text": "Its resistance is constant at 2 kΩ",
+            "rationale": "The second point gives 1000 Ω, not 2000 Ω."
+          },
+          {
+            "id": "option-d",
+            "text": "Its resistance doubles",
+            "rationale": "The voltage doubles but the current quadruples, halving V/I."
+          }
+        ],
+        "correctId": "option-b"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-11",
+    "title": "Meniscus and contact angle",
+    "conceptIds": [
+      "physics-experiment-fluids"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For a wetting liquid in a narrow glass tube, which observation is consistent with a contact angle less than 90°?",
+      "solution": "The capillary height is proportional to cos θ, which is positive for a contact angle less than 90°. The liquid level rises above the surrounding free surface.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Zero rise for every radius",
+            "rationale": "Nonzero surface tension and positive cosine give a nonzero rise."
+          },
+          {
+            "id": "option-b",
+            "text": "Height independent of radius",
+            "rationale": "The ideal capillary height varies inversely with tube radius."
+          },
+          {
+            "id": "option-c",
+            "text": "Capillary rise",
+            "rationale": "The capillary height is proportional to cos θ, which is positive for a contact angle less than 90°. The liquid level rises above the surrounding free surface."
+          },
+          {
+            "id": "option-d",
+            "text": "Capillary depression only",
+            "rationale": "Depression is associated with negative cosine of the contact angle."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-12",
+    "title": "Surface tension from height ratio",
+    "conceptIds": [
+      "physics-experiment-fluids"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Two liquids have equal density and zero contact angle in the same narrow capillary. Under identical gravitational conditions their rises are 2 cm and 5 cm. What is the second liquid's surface tension divided by the first?",
+      "solution": "In h=2γ cos θ/(ρgr), equal density, radius and contact angle cancel in the ratio. Surface tension is therefore proportional to the measured height, giving 5/2.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "2/5",
+            "rationale": "This reverses the requested second-to-first ratio."
+          },
+          {
+            "id": "option-b",
+            "text": "25/4",
+            "rationale": "The capillary rise depends linearly, not quadratically, on surface tension."
+          },
+          {
+            "id": "option-c",
+            "text": "1",
+            "rationale": "Equal density alone does not imply equal surface tension."
+          },
+          {
+            "id": "option-d",
+            "text": "5/2",
+            "rationale": "In h=2γ cos θ/(ρgr), equal density, radius and contact angle cancel in the ratio. Surface tension is therefore proportional to the measured height, giving 5/2."
+          }
+        ],
+        "correctId": "option-d"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-13",
+    "title": "Damped turning points",
+    "conceptIds": [
+      "physics-experiment-mechanics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A weakly damped spring oscillator has decreasing successive turning-point displacements. What is the clearest inference?",
+      "solution": "At a turning point the kinetic energy is zero and elastic energy equals kA²/2. A decreasing amplitude at fixed spring constant indicates a decreasing mechanical energy.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Mechanical energy is being dissipated",
+            "rationale": "At a turning point the kinetic energy is zero and elastic energy equals kA²/2. A decreasing amplitude at fixed spring constant indicates a decreasing mechanical energy."
+          },
+          {
+            "id": "option-b",
+            "text": "The spring constant necessarily vanishes",
+            "rationale": "A decrease in amplitude does not establish a change in spring constant."
+          },
+          {
+            "id": "option-c",
+            "text": "Energy is added on each cycle",
+            "rationale": "Decreasing turning-point energy indicates net loss rather than addition."
+          },
+          {
+            "id": "option-d",
+            "text": "Total energy is destroyed",
+            "rationale": "Mechanical energy can transfer into other forms without violating conservation."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-14",
+    "title": "Experimental damping loss",
+    "conceptIds": [
+      "physics-experiment-mechanics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Successive peak amplitudes of a linear spring oscillator are 10 cm and 8 cm. With fixed spring constant, find the percentage mechanical energy lost between these turning points.",
+      "solution": "Turning-point energy scales as amplitude squared. The remaining fraction is (8/10)²=0.64, hence the lost fraction is 1−0.64=0.36, or 36 percent.",
+      "answer": {
+        "type": "numeric",
+        "value": "36"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-15",
+    "title": "Screen image observation",
+    "conceptIds": [
+      "physics-experiment-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A sharp image of a distant illuminated object forms on a screen behind a converging lens. What type of image is observed?",
+      "solution": "A screen receives light at the position where rays actually converge. The sharp projected image is therefore real, rather than a virtual image formed by backward ray extensions.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "No image",
+            "rationale": "The premise explicitly reports a sharp image on the screen."
+          },
+          {
+            "id": "option-b",
+            "text": "An image necessarily of equal size",
+            "rationale": "Image size depends on object and image distances."
+          },
+          {
+            "id": "option-c",
+            "text": "Real image",
+            "rationale": "A screen receives light at the position where rays actually converge. The sharp projected image is therefore real, rather than a virtual image formed by backward ray extensions."
+          },
+          {
+            "id": "option-d",
+            "text": "Virtual image",
+            "rationale": "A virtual image cannot be directly projected by that lens onto a screen."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-16",
+    "title": "Lens displacement method",
+    "conceptIds": [
+      "physics-experiment-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A real object and screen are fixed 100 cm apart. Two positions of a thin converging lens give sharp images and are separated by 60 cm. Find the focal length in centimetres.",
+      "solution": "The two conjugate object distances sum to 100 cm and differ by 60 cm, giving 80 and 20 cm. For a real conjugate pair, f=uv/(u+v)=80×20/100=16 cm.",
+      "answer": {
+        "type": "numeric",
+        "value": "16"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-17",
+    "title": "Resonance observations",
+    "conceptIds": [
+      "physics-experiment-thermal-sound"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "At a resonance of an air column driven by a tuning fork, what is ordinarily observed?",
+      "solution": "When the driving frequency matches an allowed mode, the air column responds strongly. A pronounced sound amplitude maximum is a practical indication of resonance.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "A pronounced increase in sound amplitude",
+            "rationale": "When the driving frequency matches an allowed mode, the air column responds strongly. A pronounced sound amplitude maximum is a practical indication of resonance."
+          },
+          {
+            "id": "option-b",
+            "text": "A change in the tuning fork frequency by definition",
+            "rationale": "Resonance matches the applied frequency to an allowed natural frequency."
+          },
+          {
+            "id": "option-c",
+            "text": "A complete absence of pressure variations",
+            "rationale": "A sounding longitudinal wave involves oscillating pressure."
+          },
+          {
+            "id": "option-d",
+            "text": "Sound speed becomes infinite",
+            "rationale": "Resonance does not imply an infinite propagation speed."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-18",
+    "title": "Resonance interval frequency",
+    "conceptIds": [
+      "physics-experiment-thermal-sound"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Consecutive resonances of a closed-open air column are 0.40 m apart. The sound speed is 320 m/s. Find the driving frequency in hertz.",
+      "solution": "Consecutive resonance lengths differ by half the wavelength if end correction is constant. Therefore λ=2×0.40=0.80 m. Frequency is v/λ=320/0.80=400 Hz.",
+      "answer": {
+        "type": "numeric",
+        "value": "400"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-19",
+    "title": "Compression energy accounting",
+    "conceptIds": [
+      "physics-first-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A closed system releases 30 J of heat while 70 J of work is done on it. What is the change in internal energy?",
+      "solution": "With work done on the system positive, the first law is ΔU=Q+W_on. Heat release gives Q=−30 J and work input is +70 J, producing ΔU=40 J.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "100 J",
+            "rationale": "Heat release must be negative, not positive."
+          },
+          {
+            "id": "option-b",
+            "text": "−40 J",
+            "rationale": "This reverses the net change of internal energy."
+          },
+          {
+            "id": "option-c",
+            "text": "40 J",
+            "rationale": "With work done on the system positive, the first law is ΔU=Q+W_on. Heat release gives Q=−30 J and work input is +70 J, producing ΔU=40 J."
+          },
+          {
+            "id": "option-d",
+            "text": "−100 J",
+            "rationale": "This assigns the wrong sign to work input."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-20",
+    "title": "Cycle heat balance",
+    "conceptIds": [
+      "physics-first-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A closed system completes a cycle. It absorbs 120 J during one step, releases 50 J during another and has no heat exchange otherwise. Find net work done by the system in joules.",
+      "solution": "Internal energy is a state function, so its net change over the complete cycle is zero. Net heat absorbed is 120−50=70 J. The first law therefore gives net work done by the system equal to 70 J.",
+      "answer": {
+        "type": "numeric",
+        "value": "70"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-21",
+    "title": "Susceptibility response",
+    "conceptIds": [
+      "physics-magnetic-materials"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A weak linear material has negative magnetic susceptibility. Its induced magnetisation in a uniform applied field is in which direction?",
+      "solution": "For a linear isotropic response M=χH. Negative χ makes M antiparallel to H, characteristic of a diamagnetic response.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Opposite to the applied field",
+            "rationale": "For a linear isotropic response M=χH. Negative χ makes M antiparallel to H, characteristic of a diamagnetic response."
+          },
+          {
+            "id": "option-b",
+            "text": "Parallel to the applied field",
+            "rationale": "A positive susceptibility would instead produce a parallel response."
+          },
+          {
+            "id": "option-c",
+            "text": "Always perpendicular to the field",
+            "rationale": "The stated isotropic linear law makes the vectors collinear."
+          },
+          {
+            "id": "option-d",
+            "text": "Undefined for any nonzero field",
+            "rationale": "The sign of susceptibility specifies the direction for a nonzero field."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-22",
+    "title": "Linear susceptibility comparison",
+    "conceptIds": [
+      "physics-magnetic-materials"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Two weak linear samples in the same applied field have susceptibilities −2×10⁻⁵ and +6×10⁻⁵. What is the ratio of the second signed magnetisation to the first along the field direction?",
+      "solution": "Under the stated linear isotropic response M=χH, the common applied H cancels. The ratio is (+6×10⁻⁵)/(−2×10⁻⁵)=−3; the sign indicates opposite magnetisation directions.",
+      "answer": {
+        "type": "numeric",
+        "value": "-3"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-23",
+    "title": "Ammeter conversion",
+    "conceptIds": [
+      "physics-meter-conversion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How is a sensitive galvanometer ordinarily converted to an ammeter for a larger current range?",
+      "solution": "The shunt diverts most of the current around the galvanometer while preserving its small full-scale current. Parallel connection gives equal voltage across both branches.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "A capacitor in series",
+            "rationale": "A capacitor blocks steady DC rather than providing a current bypass."
+          },
+          {
+            "id": "option-b",
+            "text": "An open circuit across the coil",
+            "rationale": "An open branch provides no alternative path for the excess current."
+          },
+          {
+            "id": "option-c",
+            "text": "A low-resistance shunt connected in parallel",
+            "rationale": "The shunt diverts most of the current around the galvanometer while preserving its small full-scale current. Parallel connection gives equal voltage across both branches."
+          },
+          {
+            "id": "option-d",
+            "text": "A large resistor in series",
+            "rationale": "A series multiplier is used for a voltmeter rather than a high-current ammeter."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-24",
+    "title": "Shunt calculation",
+    "conceptIds": [
+      "physics-meter-conversion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A galvanometer of resistance 99 Ω reaches full scale at 1 mA. Find the shunt resistance in ohms needed for a 100 mA ammeter.",
+      "solution": "At full scale the shunt carries 100−1=99 mA. The galvanometer voltage is 0.001×99=0.099 V. Equal branch voltage gives Rs=0.099/0.099=1 Ω.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-25",
+    "title": "Frame-dependent velocity",
+    "conceptIds": [
+      "physics-motion-reference"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A passenger sits at rest relative to a train moving uniformly east. Which statement is correct relative to the ground?",
+      "solution": "Velocity depends on the reference frame. The passenger has zero velocity relative to the train but shares the train's eastward velocity relative to the ground.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "The passenger moves east with the train",
+            "rationale": "Velocity depends on the reference frame. The passenger has zero velocity relative to the train but shares the train's eastward velocity relative to the ground."
+          },
+          {
+            "id": "option-b",
+            "text": "The passenger is at rest relative to every frame",
+            "rationale": "Rest is relative to the selected reference frame."
+          },
+          {
+            "id": "option-c",
+            "text": "The passenger moves west relative to the ground",
+            "rationale": "The passenger shares the eastward train velocity."
+          },
+          {
+            "id": "option-d",
+            "text": "The passenger necessarily accelerates",
+            "rationale": "Uniform straight-line train motion does not require acceleration."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-26",
+    "title": "Two-frame river velocity",
+    "conceptIds": [
+      "physics-motion-reference"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A boat moves at 6 m/s north relative to water flowing at 8 m/s east relative to the bank. Find the boat's speed relative to the bank in m/s.",
+      "solution": "Galilean velocity addition gives the boat velocity relative to the bank as the vector sum of perpendicular north and east components. Its magnitude is √(6²+8²)=10 m/s.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-27",
+    "title": "Telescope objective",
+    "conceptIds": [
+      "physics-optical-instruments"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In an astronomical telescope viewing a distant object, the objective primarily does what?",
+      "solution": "Nearly parallel rays from a distant point converge near the focal plane of the converging objective. The eyepiece then provides angular magnification of this intermediate image.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Eliminates the need for an eyepiece",
+            "rationale": "The eyepiece is required for the usual visual telescope configuration."
+          },
+          {
+            "id": "option-b",
+            "text": "Always forms an upright intermediate image",
+            "rationale": "A simple converging objective produces an inverted real intermediate image."
+          },
+          {
+            "id": "option-c",
+            "text": "Forms a real intermediate image near its focal plane",
+            "rationale": "Nearly parallel rays from a distant point converge near the focal plane of the converging objective. The eyepiece then provides angular magnification of this intermediate image."
+          },
+          {
+            "id": "option-d",
+            "text": "Forms a virtual image at its own centre",
+            "rationale": "A converging objective focuses near-parallel rays into a real image."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-28",
+    "title": "Telescope normal length",
+    "conceptIds": [
+      "physics-optical-instruments"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An ideal astronomical telescope in normal adjustment has angular magnification magnitude 9 and length 100 cm. Find its eyepiece focal length in centimetres.",
+      "solution": "For two positive focal lengths in normal adjustment, L=fo+fe and magnification magnitude is fo/fe=9. Therefore L=10fe=100 cm, giving fe=10 cm.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-29",
+    "title": "Transverse nature of light",
+    "conceptIds": [
+      "physics-polarization"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "What property of light is demonstrated by linear polarization?",
+      "solution": "Linear polarization specifies an electric-field oscillation direction in the plane perpendicular to the propagation direction. Such directional polarization is characteristic of transverse waves.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Its electric-field oscillations are transverse to propagation",
+            "rationale": "Linear polarization specifies an electric-field oscillation direction in the plane perpendicular to the propagation direction. Such directional polarization is characteristic of transverse waves."
+          },
+          {
+            "id": "option-b",
+            "text": "Its electric field is always parallel to propagation",
+            "rationale": "A vacuum electromagnetic plane wave has transverse electric and magnetic fields."
+          },
+          {
+            "id": "option-c",
+            "text": "It has no magnetic field",
+            "rationale": "Polarized electromagnetic light still contains a magnetic field."
+          },
+          {
+            "id": "option-d",
+            "text": "It cannot carry energy",
+            "rationale": "Polarized light continues to carry electromagnetic energy."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-30",
+    "title": "Malus law transmission",
+    "conceptIds": [
+      "physics-polarization"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Linearly polarized light of intensity 80 W/m² meets an ideal analyzer at 60° to its polarization. Find transmitted intensity in W/m².",
+      "solution": "Malus's law gives I=I₀ cos²θ for already linearly polarized incident light. Here cos60°=1/2, so I=80×1/4=20 W/m².",
+      "answer": {
+        "type": "numeric",
+        "value": "20"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-31",
+    "title": "Energy at equilibrium",
+    "conceptIds": [
+      "physics-shm-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "At equilibrium in an ideal undamped mass-spring oscillator of nonzero amplitude, which energy is maximum?",
+      "solution": "Displacement is zero at equilibrium so spring potential energy kx²/2 is minimum. Conservation of mechanical energy makes kinetic energy maximum there.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Both kinetic and spring potential energy vanish",
+            "rationale": "Nonzero amplitude implies positive total mechanical energy."
+          },
+          {
+            "id": "option-b",
+            "text": "Total energy becomes larger",
+            "rationale": "The total mechanical energy is constant in the undamped model."
+          },
+          {
+            "id": "option-c",
+            "text": "Kinetic energy",
+            "rationale": "Displacement is zero at equilibrium so spring potential energy kx²/2 is minimum. Conservation of mechanical energy makes kinetic energy maximum there."
+          },
+          {
+            "id": "option-d",
+            "text": "Spring potential energy",
+            "rationale": "Elastic potential energy is largest at maximum displacement."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-32",
+    "title": "Kinetic energy fraction",
+    "conceptIds": [
+      "physics-shm-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An ideal mass-spring oscillator has amplitude A. At displacement x=A/2, what percentage of its total mechanical energy is kinetic?",
+      "solution": "Total energy is kA²/2 and potential energy at A/2 is kA²/8, one quarter of total. The remaining three quarters is kinetic energy, giving 75 percent.",
+      "answer": {
+        "type": "numeric",
+        "value": "75"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-33",
+    "title": "Multiplication precision",
+    "conceptIds": [
+      "physics-significant-figures"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many significant figures should ordinarily be retained in the product of measured values 3.20 and 2.1?",
+      "solution": "For multiplication of measured values, the usual significant-figure rule retains the least number of significant figures among factors. The second factor has two.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "2",
+            "rationale": "For multiplication of measured values, the usual significant-figure rule retains the least number of significant figures among factors. The second factor has two."
+          },
+          {
+            "id": "option-b",
+            "text": "1",
+            "rationale": "Both measured factors have at least two significant figures."
+          },
+          {
+            "id": "option-c",
+            "text": "3",
+            "rationale": "The factor 2.1 limits the reported precision to two."
+          },
+          {
+            "id": "option-d",
+            "text": "5",
+            "rationale": "Significant-figure counts are not added during multiplication."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-34",
+    "title": "Mixed operations precision",
+    "conceptIds": [
+      "physics-significant-figures"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Measured lengths 12.34 cm and 0.6 cm are added. First report their sum using the decimal-place rule for addition, then multiply that reported sum by an exact factor 2. What is the resulting value?",
+      "solution": "The unrounded sum is 12.94 cm. The less precise additive measurement is given to tenths, so the requested reported sum is 12.9 cm. Multiplying that reported value by exact two gives 25.8 cm.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "24.68 cm",
+            "rationale": "This doubles the first measurement but omits the added 0.6 cm."
+          },
+          {
+            "id": "option-b",
+            "text": "25.8 cm",
+            "rationale": "The sum is 12.94 cm, limited by the tenths-place measurement to 12.9 cm. Multiplication by exact two gives 25.8 cm at the precision implied by that sum."
+          },
+          {
+            "id": "option-c",
+            "text": "25.88 cm",
+            "rationale": "This keeps hundredths unsupported by the least precise additive measurement."
+          },
+          {
+            "id": "option-d",
+            "text": "26 cm",
+            "rationale": "This discards the supported tenths precision without a stated need."
+          }
+        ],
+        "correctId": "option-b"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-35",
+    "title": "Temperature equality inference",
+    "conceptIds": [
+      "physics-thermal-equilibrium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Systems A and B are in thermal equilibrium with a thermometer that reads 310 K in each case. Which conclusion follows?",
+      "solution": "The zeroth law makes thermal equilibrium transitive. Equal thermometer readings indicate equal temperatures, although internal energies and masses can be different.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "A and B necessarily have equal internal energies",
+            "rationale": "Internal energy depends on material, amount and state."
+          },
+          {
+            "id": "option-b",
+            "text": "Heat must continuously flow from A to B",
+            "rationale": "Thermal equilibrium implies no net heat flow due to a temperature difference."
+          },
+          {
+            "id": "option-c",
+            "text": "A and B have the same temperature",
+            "rationale": "The zeroth law makes thermal equilibrium transitive. Equal thermometer readings indicate equal temperatures, although internal energies and masses can be different."
+          },
+          {
+            "id": "option-d",
+            "text": "A and B have identical masses",
+            "rationale": "Temperature is not a measure of the amount of matter."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b4-p-36",
+    "title": "Two-body thermal balance",
+    "conceptIds": [
+      "physics-thermal-equilibrium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Two bodies with constant heat capacities 2 J/K and 6 J/K initially at 360 K and 280 K are placed in thermal contact in an isolated system. Find their final common temperature in kelvin.",
+      "solution": "Energy lost by the hotter body equals energy gained by the colder body. Thus 2(360−T)=6(T−280), giving 2400=8T and T=300 K.",
+      "answer": {
+        "type": "numeric",
+        "value": "300"
+      }
+    }
+  }
+]

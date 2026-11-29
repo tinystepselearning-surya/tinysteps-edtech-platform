@@ -1,0 +1,57 @@
+name: Unified provisional release rehearsal (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'docs/architecture/evidence/EDX_24_4_REFRESHED_INTEGRATION_INPUTS.json'
+      - 'docs/architecture/evidence/EDX_24_2_PROVISIONAL_RELEASE_INPUTS.json'
+      - 'packages/academy/site/provisional-release-scope.mjs'
+      - 'scripts/academy-combined-rehearsal.mjs'
+      - 'scripts/rehearse-unified-provisional.sh'
+      - 'scripts/reconcile-academy-neet-cohort.mjs'
+      - 'scripts/build-academy-owner-preview.mjs'
+      - 'scripts/academy-materialized-release.mjs'
+      - 'docs/architecture/evidence/EDX_24_4_CONSOLIDATED_SOURCE_INPUTS.json'
+      - 'apps/academy-public/src/PublicAcademy.tsx'
+      - 'scripts/academy-owner-preview-smoke.mjs'
+      - 'tests/academy-provisional-release-scope.test.mjs'
+      - '.github/workflows/academy-unified-provisional-release.yml'
+permissions:
+  contents: read
+jobs:
+  provisional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EDX_INSTALL_BROWSER_DEPS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Unified source, public artifact and demo Hosting validation
+        run: bash scripts/rehearse-unified-provisional.sh
+      - name: Capture unified release evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-unified-provisional-release
+          path: |
+            release-evidence/academy-combined-rehearsal.json
+            release-evidence/unified-provisional-release.json
+            release-evidence/unified-provisional-hosting.json
+            release-evidence/owner-review-manifest.json
+            release-evidence/owner-review-hosting.json
+          if-no-files-found: ignore
+
+      - name: Deliver exact owner-review preview package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-owner-review-preview
+          path: release-evidence/academy-owner-review-preview.tar.gz
+          if-no-files-found: error
+          retention-days: 7

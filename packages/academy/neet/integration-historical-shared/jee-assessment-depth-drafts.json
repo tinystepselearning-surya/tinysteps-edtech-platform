@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "q-depth-binomial-index",
+    "title": "Locate a binomial term",
+    "conceptIds": [
+      "math-binomial-terms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In the expansion of (a+b)⁷, which term contains a⁴b³ when terms are written in descending powers of a?",
+      "solution": "The general term Tᵣ₊₁ = C(7,r)a⁷⁻ʳbʳ. The power of b is 3, so r=3 and the required term is the fourth, not the third.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Third",
+            "rationale": "The third term corresponds to r=2, giving a⁵b²."
+          },
+          {
+            "id": "choice-b",
+            "text": "Fourth",
+            "rationale": "Correct: the exponent r=3 corresponds to term number r+1=4."
+          },
+          {
+            "id": "choice-c",
+            "text": "Fifth",
+            "rationale": "The fifth term corresponds to r=4 and a³b⁴."
+          },
+          {
+            "id": "choice-d",
+            "text": "Seventh",
+            "rationale": "The seventh term has r=6 and only one factor of a."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-binomial-evaluation",
+    "title": "Evaluate a coefficient sum",
+    "conceptIds": [
+      "math-binomial-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Let P(x)=(2+x)⁵. Which expression equals the sum of its coefficients?",
+      "solution": "Setting x=1 makes every power of x equal to one, so the coefficient sum is P(1)=(2+1)⁵=3⁵. Substituting zero instead gives only the constant coefficient.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "2⁵",
+            "rationale": "This is P(0), the constant coefficient alone."
+          },
+          {
+            "id": "choice-b",
+            "text": "5×2⁴",
+            "rationale": "This is the coefficient of x, not the sum."
+          },
+          {
+            "id": "choice-c",
+            "text": "3⁵",
+            "rationale": "Correct: evaluating the polynomial at x=1 adds all coefficients."
+          },
+          {
+            "id": "choice-d",
+            "text": "1",
+            "rationale": "This does not account for the constant and other terms."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-binomial-negative-coefficient",
+    "title": "Signed binomial coefficient",
+    "conceptIds": [
+      "math-binomial-terms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the coefficient of x³ in (2−x)⁵.",
+      "solution": "Choose three factors of −x and two factors of 2. The coefficient is C(5,3) × (−1)³ × 2² = 10 × (−1) × 4 = −40. The odd power retains the negative sign.",
+      "answer": {
+        "type": "numeric",
+        "value": "-40"
+      }
+    }
+  },
+  {
+    "id": "q-depth-binomial-adjacent-equality",
+    "title": "Equal adjacent coefficients",
+    "conceptIds": [
+      "math-binomial-terms",
+      "math-binomial-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For an integer n at least 4, the coefficients of x³ and x⁴ in (1+x)ⁿ are equal. Find n.",
+      "solution": "Since C(n,4)/C(n,3)=(n−3)/4, equality requires (n−3)/4=1. Hence n=7. Both coefficients are C(7,3)=C(7,4)=35, confirming the result.",
+      "answer": {
+        "type": "numeric",
+        "value": "7"
+      }
+    }
+  },
+  {
+    "id": "q-depth-means-comparison",
+    "title": "Compare arithmetic and geometric means",
+    "conceptIds": [
+      "math-sequence-means"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For two distinct positive real numbers, which relation between their arithmetic mean A and geometric mean G always holds?",
+      "solution": "The square of the difference of their square roots is positive. This gives a+b greater than 2√ab, so A=(a+b)/2 is strictly greater than G=√ab.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "A is greater than G",
+            "rationale": "Correct: AM–GM is strict for distinct positive inputs."
+          },
+          {
+            "id": "choice-b",
+            "text": "A equals G",
+            "rationale": "Equality occurs only when the two positive numbers are equal."
+          },
+          {
+            "id": "choice-c",
+            "text": "A is less than G",
+            "rationale": "This reverses the arithmetic–geometric mean inequality."
+          },
+          {
+            "id": "choice-d",
+            "text": "The order depends on the larger number",
+            "rationale": "The inequality holds for every pair of distinct positive numbers."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-ap-sum-function",
+    "title": "Recover an AP from its partial sums",
+    "conceptIds": [
+      "math-arithmetic-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "The sum of the first n terms of a sequence is Sₙ=3n²+2n. What is its nth term for n≥1?",
+      "solution": "Use aₙ=Sₙ−Sₙ₋₁, with S₀=0. Subtracting 3(n−1)²+2(n−1) from 3n²+2n gives 6n−1. The terms form an AP of common difference 6.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "3n+2",
+            "rationale": "Dividing Sₙ by n gives the mean of the first n terms, not the nth term."
+          },
+          {
+            "id": "choice-b",
+            "text": "6n+2",
+            "rationale": "Differentiating the continuous polynomial does not give the discrete difference."
+          },
+          {
+            "id": "choice-c",
+            "text": "3n²+2n",
+            "rationale": "This is the cumulative sum, not an individual term."
+          },
+          {
+            "id": "choice-d",
+            "text": "6n−1",
+            "rationale": "Correct: the consecutive partial-sum difference gives the term."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-geometric-means",
+    "title": "Insert geometric means",
+    "conceptIds": [
+      "math-sequence-means",
+      "math-geometric-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Insert two positive geometric means between 2 and 54. Find the larger inserted mean.",
+      "solution": "The four terms are 2, 2r, 2r² and 2r³=54. Thus r³=27 and the positive ratio is 3. The inserted terms are 6 and 18, so the larger is 18.",
+      "answer": {
+        "type": "numeric",
+        "value": "18"
+      }
+    }
+  },
+  {
+    "id": "q-depth-gp-middle-and-ratio",
+    "title": "Determine a geometric ratio from sums",
+    "conceptIds": [
+      "math-geometric-sequences",
+      "math-sequence-means"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Three positive increasing terms form a geometric progression. Their sum is 21 and the sum of the first and third is 17. Find the common ratio.",
+      "solution": "The middle term is 21−17=4. For a GP the outer terms have product 4²=16 and sum 17, so they are 1 and 16. The increasing sequence is 1,4,16 and its common ratio is 4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "q-depth-antiderivative-family",
+    "title": "Explain the integration constant",
+    "conceptIds": [
+      "math-antiderivatives"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "On the real line, which describes every antiderivative of 6x?",
+      "solution": "The derivative of 3x² is 6x. Adding any constant leaves the derivative unchanged, and on a connected interval two antiderivatives of the same function differ by a constant.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "6x²+C",
+            "rationale": "Differentiating gives 12x, not 6x."
+          },
+          {
+            "id": "choice-b",
+            "text": "3x² only",
+            "rationale": "This is one antiderivative but omits the others."
+          },
+          {
+            "id": "choice-c",
+            "text": "3x²+C",
+            "rationale": "Correct: all real constants give the required derivative."
+          },
+          {
+            "id": "choice-d",
+            "text": "6+C",
+            "rationale": "A constant has derivative zero."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-integration-partial-fraction",
+    "title": "Choose a partial fraction decomposition",
+    "conceptIds": [
+      "math-integration-methods"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which identity is useful for integrating 1/[x(x+2)] on intervals excluding 0 and −2?",
+      "solution": "Write 1/[x(x+2)]=A/x+B/(x+2). Equating numerators gives A+B=0 and 2A=1. Hence A=1/2 and B=−1/2.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "1/x+1/(x+2)",
+            "rationale": "Combining gives numerator 2x+2 instead of 1."
+          },
+          {
+            "id": "choice-b",
+            "text": "(1/2)(1/x−1/(x+2))",
+            "rationale": "Correct: the numerator after combining is exactly 1."
+          },
+          {
+            "id": "choice-c",
+            "text": "1/x−1/(x+2)",
+            "rationale": "Combining gives numerator 2, twice the required value."
+          },
+          {
+            "id": "choice-d",
+            "text": "1/(x+1)²",
+            "rationale": "The denominator x²+2x is not (x+1)²."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-integral-ftc-variable",
+    "title": "Differentiate an integral with variable limit",
+    "conceptIds": [
+      "math-definite-integrals",
+      "math-derivative-rules"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Let F(x)=∫₀ˣ (1+t²) dt. Find F′(3).",
+      "solution": "The integrand is continuous, so the fundamental theorem of calculus gives F′(x)=1+x². At x=3, the derivative is 1+9=10; there is no need to evaluate the integral first.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "q-depth-integral-signed-area",
+    "title": "Area across a sign change",
+    "conceptIds": [
+      "math-curve-area",
+      "math-definite-integrals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find the geometric area between y=x−1 and the x-axis from x=0 to x=3.",
+      "solution": "The line crosses the axis at x=1. Integrate 1−x on [0,1] to obtain 1/2, then integrate x−1 on [1,3] to obtain 2. Geometric area adds both nonnegative pieces, giving 2.5.",
+      "answer": {
+        "type": "numeric",
+        "value": "2.5"
+      }
+    }
+  },
+  {
+    "id": "q-depth-com-origin-shift",
+    "title": "Centre of mass and origin change",
+    "conceptIds": [
+      "physics-centre-mass"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "The x-coordinates of all particles of a system are increased by 2 m without changing their masses or relative positions. How does the x-coordinate of the centre of mass change?",
+      "solution": "The mass-weighted mean becomes Σmᵢ(xᵢ+2)/Σmᵢ = xCM+2. A common coordinate shift therefore shifts the centre-of-mass coordinate by the same amount.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "It is unchanged",
+            "rationale": "The relative configuration is unchanged, but the coordinate is shifted."
+          },
+          {
+            "id": "choice-b",
+            "text": "It increases by 2 divided by total mass",
+            "rationale": "The total mass cancels in the common shift term."
+          },
+          {
+            "id": "choice-c",
+            "text": "It increases by 2 times the number of particles",
+            "rationale": "The weighted mean is normalized by total mass."
+          },
+          {
+            "id": "choice-d",
+            "text": "It increases by 2 m",
+            "rationale": "Correct: every particle coordinate and their weighted mean shift equally."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-inertia-radius-gyration",
+    "title": "Interpret radius of gyration",
+    "conceptIds": [
+      "physics-rotational-inertia"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Two rigid bodies have the same mass about specified axes. Body A has twice the radius of gyration of body B. What is I_A/I_B?",
+      "solution": "For an axis, I=Mk² where k is radius of gyration. Since the masses are equal, the inertia ratio is the square of the radius-of-gyration ratio: 2²=4.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "4",
+            "rationale": "Correct: moment of inertia scales with the square of radius of gyration at fixed mass."
+          },
+          {
+            "id": "choice-b",
+            "text": "2",
+            "rationale": "This incorrectly assumes a linear dependence on radius of gyration."
+          },
+          {
+            "id": "choice-c",
+            "text": "1/2",
+            "rationale": "This reverses the ratio and also omits the square."
+          },
+          {
+            "id": "choice-d",
+            "text": "1",
+            "rationale": "Equal mass does not imply equal moment of inertia about the axes."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-torque-oblique",
+    "title": "Torque from an oblique force",
+    "conceptIds": [
+      "physics-torque"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A 40 N force acts at a point 0.5 m from a pivot. The angle between the position vector and the force is 30°. Find the torque magnitude in N m.",
+      "solution": "Torque magnitude is rF sin θ, since only the perpendicular component contributes. Substituting 0.5×40×sin30°=20×0.5 gives 10 N m.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "q-depth-rotation-energy-torque",
+    "title": "Rotational energy after constant torque",
+    "conceptIds": [
+      "physics-rotational-inertia",
+      "physics-angular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A uniform solid disc of mass 2 kg and radius 0.5 m starts from rest about its fixed symmetry axis. A constant net torque of 1 N m acts for 2 s. Find its rotational kinetic energy in J.",
+      "solution": "The disc has I=MR²/2=0.25 kg m². Then α=τ/I=4 rad/s², ω=αt=8 rad/s and rotational kinetic energy is Iω²/2=0.25×64/2=8 J.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "q-depth-gravity-shell-potential",
+    "title": "Distinguish gravitational field and potential",
+    "conceptIds": [
+      "physics-gravity-field",
+      "physics-gravity-potential"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For an ideal thin uniform spherical shell, with gravitational potential zero at infinity, what is true at points strictly inside the shell?",
+      "solution": "The shell theorem gives zero gravitational field everywhere inside. The potential is constant there and equals −GM/R at the shell surface; it is negative, not zero.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Field and potential are both zero",
+            "rationale": "Zero field means constant potential, not necessarily zero potential."
+          },
+          {
+            "id": "choice-b",
+            "text": "Field is zero and potential is a negative constant",
+            "rationale": "Correct: the shell theorem and continuity at the surface give −GM/R."
+          },
+          {
+            "id": "choice-c",
+            "text": "Field increases linearly and potential is zero",
+            "rationale": "The linear field inside a uniform solid sphere does not apply to a thin shell."
+          },
+          {
+            "id": "choice-d",
+            "text": "Field is nonzero and potential varies with position",
+            "rationale": "An ideal uniform shell produces zero field throughout its interior."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-orbit-escape-speed",
+    "title": "Relate orbital and escape speed",
+    "conceptIds": [
+      "physics-orbits",
+      "physics-gravity-potential"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At the same distance r from the centre of an isolated spherical planet, how does ideal escape speed compare with circular orbital speed?",
+      "solution": "Circular motion requires v_c²=GM/r. Escape with zero final speed at infinity requires v_e²=2GM/r by energy conservation. Taking positive square roots gives v_e=√2 v_c.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "It is half the orbital speed",
+            "rationale": "This is inconsistent with the required positive escape energy."
+          },
+          {
+            "id": "choice-b",
+            "text": "It equals the orbital speed",
+            "rationale": "A circular orbit has negative total mechanical energy."
+          },
+          {
+            "id": "choice-c",
+            "text": "It is √2 times the orbital speed",
+            "rationale": "Correct: the squared escape speed is twice the squared circular speed."
+          },
+          {
+            "id": "choice-d",
+            "text": "It is twice the orbital speed",
+            "rationale": "The factor of two applies to squared speeds, not speeds."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-gravity-altitude-factor",
+    "title": "Find altitude from field reduction",
+    "conceptIds": [
+      "physics-gravity-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At what height above the surface, expressed as a multiple of planet radius R, does gravitational field magnitude become one ninth of its surface value? Enter h/R.",
+      "solution": "Outside a spherical planet, g(h)/g(0)=[R/(R+h)]². Setting it to 1/9 gives R+h=3R, hence h=2R and h/R=2.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "q-depth-orbit-energy-change",
+    "title": "Energy difference between circular orbits",
+    "conceptIds": [
+      "physics-orbits",
+      "physics-gravity-potential"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For a satellite of mass m orbiting a planet of mass M, GMm/r=120 J. Find the increase in total mechanical energy in J between circular orbits of radii r and 2r.",
+      "solution": "Circular-orbit energy is −GMm/(2r). The inner orbit has energy −60 J and the outer orbit has −30 J. The increase is −30−(−60)=30 J; this is the net mechanical energy difference, not a transfer-manoeuvre fuel estimate.",
+      "answer": {
+        "type": "numeric",
+        "value": "30"
+      }
+    }
+  },
+  {
+    "id": "q-depth-hydrostatic-equal-depth",
+    "title": "Compare pressure in differently shaped vessels",
+    "conceptIds": [
+      "physics-fluid-pressure"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Two open containers hold the same stationary liquid to the same depth and are exposed to equal atmospheric pressure. What is true of the pressure at their bottoms?",
+      "solution": "Hydrostatic pressure is p_atm+ρgh. Since surface pressure, liquid density, gravitational acceleration and depth are equal, bottom pressure is equal regardless of container shape.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "The pressures are equal",
+            "rationale": "Correct: pressure at depth depends on surface pressure and ρgh, not vessel shape."
+          },
+          {
+            "id": "choice-b",
+            "text": "The wider vessel has greater pressure",
+            "rationale": "A wider base may experience greater total force, not greater pressure at equal depth."
+          },
+          {
+            "id": "choice-c",
+            "text": "The vessel holding more liquid has greater pressure",
+            "rationale": "Total liquid mass does not determine the local pressure at a given depth."
+          },
+          {
+            "id": "choice-d",
+            "text": "Both pressures are zero",
+            "rationale": "Only gauge pressure at the free surface is zero; the bottom has a liquid head."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-capillary-depression",
+    "title": "Predict capillary depression",
+    "conceptIds": [
+      "physics-surface-tension"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A liquid has a contact angle of 120° measured through the liquid in a narrow vertical capillary. Compared with the surrounding free surface, what does the ideal capillary model predict?",
+      "solution": "Capillary height h=2γcosθ/(ρgr). Since cos120° is negative, the signed height is negative. The liquid level inside the capillary is therefore depressed.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "A rise",
+            "rationale": "A positive rise requires a positive cosine of the contact angle."
+          },
+          {
+            "id": "choice-b",
+            "text": "No change",
+            "rationale": "Zero capillary height corresponds to a 90° contact angle in this model."
+          },
+          {
+            "id": "choice-c",
+            "text": "A rise of twice the 60° case",
+            "rationale": "The cosine is negative at 120°, not twice the positive cosine at 60°."
+          },
+          {
+            "id": "choice-d",
+            "text": "A depression",
+            "rationale": "Correct: the negative cosine gives a negative height relative to the outside level."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-elastic-extension",
+    "title": "Determine extension from Young's modulus",
+    "conceptIds": [
+      "physics-elasticity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A wire of length 2 m and area 1 mm² has Young's modulus 2×10¹¹ Pa. A 100 N axial force acts within its elastic range. Find extension in millimetres.",
+      "solution": "Convert area to 10⁻⁶ m². From Y=(F/A)/(ΔL/L), extension is FL/(AY)=200/(10⁻⁶×2×10¹¹)=0.001 m, or 1 mm.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "q-depth-calorimetry-mixing",
+    "title": "Find equilibrium temperature of mixed water",
+    "conceptIds": [
+      "physics-thermal-transfer"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Mix 100 g of water at 80°C with 300 g at 20°C in an ideal insulated container of negligible heat capacity. Find the final equilibrium temperature in °C.",
+      "solution": "With equal specific heats and no phase change, heat lost equals heat gained: 100(80−T)=300(T−20). Solving 14000=400T gives T=35°C, between the two initial temperatures.",
+      "answer": {
+        "type": "numeric",
+        "value": "35"
+      }
+    }
+  },
+  {
+    "id": "q-depth-raoult-deviation",
+    "title": "Interpret positive deviation from Raoult's law",
+    "conceptIds": [
+      "chem-vapour-pressure"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For a binary liquid mixture showing positive deviation from Raoult's law at a specified composition, how does its total vapour pressure compare with the ideal value at that composition and temperature?",
+      "solution": "Positive deviation means the measured total vapour pressure is above the Raoult-law ideal prediction. Weaker unlike intermolecular attractions can promote escape into the vapour phase.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "It is lower",
+            "rationale": "That describes negative deviation from the ideal pressure."
+          },
+          {
+            "id": "choice-b",
+            "text": "It is equal",
+            "rationale": "Equality describes ideal Raoult-law behaviour."
+          },
+          {
+            "id": "choice-c",
+            "text": "It is higher",
+            "rationale": "Correct: positive deviation means pressure above the ideal prediction."
+          },
+          {
+            "id": "choice-d",
+            "text": "It is always zero",
+            "rationale": "A liquid mixture generally has nonzero vapour pressure at the stated temperature."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-vapour-enrichment",
+    "title": "Determine vapour composition tendency",
+    "conceptIds": [
+      "chem-vapour-pressure"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "An ideal binary liquid has equal liquid mole fractions of A and B. Pure A has twice the vapour pressure of pure B at the same temperature. What is the mole fraction of A in the equilibrium vapour?",
+      "solution": "Raoult's law gives p_A=0.5×2p_B° and p_B=0.5p_B°. Dalton's law then gives y_A=p_A/(p_A+p_B)=1/(1+0.5)=2/3.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "1/2",
+            "rationale": "This is the liquid mole fraction; the vapour need not have the same composition."
+          },
+          {
+            "id": "choice-b",
+            "text": "2/3",
+            "rationale": "Correct: A contributes twice the partial pressure of B."
+          },
+          {
+            "id": "choice-c",
+            "text": "1/3",
+            "rationale": "This is the vapour mole fraction of B."
+          },
+          {
+            "id": "choice-d",
+            "text": "1",
+            "rationale": "B still contributes a nonzero partial pressure."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-osmotic-pressure",
+    "title": "Compute ideal osmotic pressure",
+    "conceptIds": [
+      "chem-concentration",
+      "chem-colligative-properties"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A dilute non-electrolyte solution has concentration 0.25 mol/L. At the specified temperature, RT=24 L atm/mol. Find the ideal osmotic pressure in atm.",
+      "solution": "For a dilute non-electrolyte the van't Hoff factor is one. The osmotic pressure is π=cRT=0.25×24=6 atm. The units cancel to atmospheres.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "q-depth-colligative-apparent-mass",
+    "title": "Infer van't Hoff factor from apparent molar mass",
+    "conceptIds": [
+      "chem-colligative-properties"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A solute has true molar mass 120 g/mol but a freezing-point measurement gives apparent molar mass 80 g/mol when calculated assuming no association or dissociation. Find the van't Hoff factor.",
+      "solution": "A colligative effect proportional to particle concentration gives i=true molar mass/apparent molar mass. Thus i=120/80=1.5; the measured depression is larger than predicted for undissociated solute.",
+      "answer": {
+        "type": "numeric",
+        "value": "1.5"
+      }
+    }
+  },
+  {
+    "id": "q-depth-equilibrium-pressure",
+    "title": "Predict response to compression",
+    "conceptIds": [
+      "chem-dynamic-equilibrium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For the ideal-gas equilibrium N₂(g)+3H₂(g)⇌2NH₃(g), at constant temperature, which direction is initially favoured when the volume is decreased?",
+      "solution": "Compression raises each partial pressure. The reaction quotient becomes smaller relative to K because the product side has fewer gas moles. The system shifts toward ammonia until equilibrium is restored.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Toward ammonia",
+            "rationale": "Correct: the product side has two gas moles versus four on the reactant side."
+          },
+          {
+            "id": "choice-b",
+            "text": "Toward nitrogen and hydrogen",
+            "rationale": "That increases gas mole count and is the direction favoured by expansion."
+          },
+          {
+            "id": "choice-c",
+            "text": "Neither direction",
+            "rationale": "Compression changes the reaction quotient for this gas-mole imbalance."
+          },
+          {
+            "id": "choice-d",
+            "text": "The direction is determined only by a change in K",
+            "rationale": "K stays constant at fixed temperature; the reaction quotient changes."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-equilibrium-henry",
+    "title": "Apply Henry's law",
+    "conceptIds": [
+      "chem-dynamic-equilibrium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At fixed temperature, the partial pressure of a sparingly soluble gas over an ideal dilute solution doubles. Under Henry's law, what happens to its equilibrium dissolved mole fraction?",
+      "solution": "Henry's law in the form p=K_H x has constant K_H at fixed temperature for the stated dilute model. Therefore x=p/K_H and doubling partial pressure doubles the dissolved mole fraction.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-d",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "It halves",
+            "rationale": "The dissolved mole fraction is proportional to partial pressure in this convention."
+          },
+          {
+            "id": "choice-b",
+            "text": "It remains unchanged",
+            "rationale": "The gas-liquid equilibrium responds to partial pressure."
+          },
+          {
+            "id": "choice-c",
+            "text": "It quadruples",
+            "rationale": "Henry's law is linear in this dilute model, not quadratic."
+          },
+          {
+            "id": "choice-d",
+            "text": "It doubles",
+            "rationale": "Correct: p and x are proportional at fixed temperature."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-weak-acid-ph",
+    "title": "Estimate pH of a weak acid",
+    "conceptIds": [
+      "chem-acid-base"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A weak monoprotic acid has analytical concentration 0.10 M and K_a=1.0×10⁻⁵ at 25°C. Using the small-ionisation approximation and neglecting water autoionisation, find its pH.",
+      "solution": "For HA⇌H⁺+A⁻, [H⁺]≈√(K_a C)=√(10⁻⁶)=10⁻³ M. The approximation gives about 1% dissociation, so it is reasonable. The pH is approximately 3.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "q-depth-buffer-neutralization",
+    "title": "Buffer after strong acid addition",
+    "conceptIds": [
+      "chem-buffers-solubility",
+      "chem-acid-base"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An ideal dilute buffer initially contains 0.04 mol conjugate base A⁻ and 0.02 mol weak acid HA with pK_a=5. Add 0.01 mol strong monoprotic acid, assuming complete neutralization. Find the approximate final pH.",
+      "solution": "Added H⁺ converts 0.01 mol A⁻ into HA, leaving 0.03 mol base and 0.03 mol acid. The common final volume cancels in their ratio. Henderson–Hasselbalch gives pH=5+log₁₀(1)=5.",
+      "answer": {
+        "type": "numeric",
+        "value": "5"
+      }
+    }
+  },
+  {
+    "id": "q-depth-salt-bridge-role",
+    "title": "Distinguish ionic and electronic conduction",
+    "conceptIds": [
+      "chem-electrochemical-cell"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In a working galvanic cell with a salt bridge and separate half-cells, what is the principal role of the salt bridge?",
+      "solution": "Ions migrate through the bridge to maintain approximate electroneutrality in each half-cell and complete the internal ionic circuit. Electrons travel through the external metallic conductor.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Carry electrons between half-cells",
+            "rationale": "Ordinary salt bridges conduct through mobile ions, not external electrons."
+          },
+          {
+            "id": "choice-b",
+            "text": "Maintain charge balance by ion migration",
+            "rationale": "Correct: ionic transport prevents substantial charge accumulation in the half-cells."
+          },
+          {
+            "id": "choice-c",
+            "text": "Supply the entire electrical energy of the cell",
+            "rationale": "Energy comes from the spontaneous redox reaction, not the salt bridge."
+          },
+          {
+            "id": "choice-d",
+            "text": "Prevent all ions from moving",
+            "rationale": "Ion movement is necessary to maintain charge balance during operation."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-kohlrausch-limit",
+    "title": "Calculate limiting molar conductivity",
+    "conceptIds": [
+      "chem-electrolyte-conduction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At a specified temperature, limiting ionic molar conductivities are λ°(Na⁺)=50 and λ°(Cl⁻)=76 S cm²/mol. What is the limiting molar conductivity of NaCl in the same units?",
+      "solution": "Kohlrausch's law adds limiting ionic contributions weighted by the stoichiometric coefficients. NaCl gives one Na⁺ and one Cl⁻ per formula unit, so Λ°=50+76=126 S cm²/mol.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "26",
+            "rationale": "This subtracts ionic contributions instead of adding them."
+          },
+          {
+            "id": "choice-b",
+            "text": "63",
+            "rationale": "This is their arithmetic mean; one mole of NaCl produces one mole of each ion."
+          },
+          {
+            "id": "choice-c",
+            "text": "126",
+            "rationale": "Correct: both limiting ionic contributions add."
+          },
+          {
+            "id": "choice-d",
+            "text": "3800",
+            "rationale": "Multiplying the two conductivities does not give a molar conductivity."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "q-depth-redox-permanganate",
+    "title": "Electron count for permanganate reduction",
+    "conceptIds": [
+      "chem-redox"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In acidic solution, one MnO₄⁻ ion is reduced to Mn²⁺. How many electrons are accepted per manganese atom?",
+      "solution": "Oxygen has oxidation state −2 here, giving manganese +7 in MnO₄⁻. Reduction to Mn²⁺ decreases its oxidation number by five. Thus each manganese atom accepts five electrons.",
+      "answer": {
+        "type": "numeric",
+        "value": "5"
+      }
+    }
+  },
+  {
+    "id": "q-depth-electrolysis-copper-charge",
+    "title": "Combine charge and redox stoichiometry",
+    "conceptIds": [
+      "chem-electrochemical-cell",
+      "chem-redox"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A current of 2 A passes for 965 s through a Cu²⁺ solution, depositing copper with 100% current efficiency. Use F=96500 C/mol and copper molar mass 64 g/mol. Find mass deposited in grams.",
+      "solution": "Charge Q=It=1930 C, equivalent to 0.02 mol electrons. The reduction Cu²⁺+2e⁻→Cu requires two moles of electrons per mole of copper. Thus 0.01 mol copper deposits, with mass 0.64 g.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.64"
+      }
+    }
+  }
+]

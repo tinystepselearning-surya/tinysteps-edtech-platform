@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "status": "draft",
+  "publicationReady": false,
+  "lessons": [
+    {
+      "id": "neet-bio-19-4-living-world-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-living-world",
+      "concepts": [
+        "neet-bio-living-world-01",
+        "neet-bio-living-world-02",
+        "neet-bio-living-world-03",
+        "neet-bio-living-world-04"
+      ],
+      "title": "Life, classification and scientific names",
+      "explanation": "Living systems exhibit organised metabolism, cellular structure and responsiveness. Growth and reproduction alone do not uniquely define life; sterile organisms remain living.\n\nClassification organises biodiversity by shared characters and relationships. Identification assigns an organism to a known group; systematics also considers evolutionary relationships.\n\nSpecies are the basic taxonomic rank; related species are grouped into genera, genera into families, then orders, classes, phyla or divisions and kingdoms.\n\nBinomial nomenclature combines a genus name with a specific epithet. The genus begins with a capital letter and the epithet is lowercase; both are italicised in print.",
+      "workedExample": "A tiger and lion share genus Panthera but belong to different species. A shared genus implies a closer taxonomic grouping than a shared family alone.",
+      "practice": "Place genus, family and species in increasing inclusiveness.",
+      "practiceAnswer": "Species → genus → family.",
+      "misconception": "A common name is not a universal scientific identifier.",
+      "retrieval": [
+        "Which property is not universal among individual living organisms?",
+        "Which discipline explicitly studies diversity and evolutionary relationships?"
+      ],
+      "revision": [
+        "Living systems exhibit organised metabolism, cellular structure and responsiveness. Growth and reproduction alone do not uniquely define life; sterile organisms remain living.",
+        "Classification organises biodiversity by shared characters and relationships. Identification assigns an organism to a known group; systematics also considers evolutionary relationships.",
+        "Species are the basic taxonomic rank; related species are grouped into genera, genera into families, then orders, classes, phyla or divisions and kingdoms.",
+        "Binomial nomenclature combines a genus name with a specific epithet. The genus begins with a capital letter and the epithet is lowercase; both are italicised in print."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-biological-classification-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-biological-classification",
+      "concepts": [
+        "neet-bio-biological-classification-01",
+        "neet-bio-biological-classification-02",
+        "neet-bio-biological-classification-03",
+        "neet-bio-biological-classification-04"
+      ],
+      "title": "Five kingdoms and acellular agents",
+      "explanation": "Whittaker’s historical five-kingdom scheme considers cell type, organisation, nutrition, reproduction and relationships. Modern phylogenetic systems differ, particularly for prokaryotes.\n\nMonera includes bacteria and archaea in the historical framework; Protista includes diverse mostly unicellular eukaryotes such as diatoms, dinoflagellates and protozoans.\n\nFungi absorb nutrients and typically have chitin-containing walls. Lichens are associations of a fungus with a photosynthetic partner such as an alga or cyanobacterium.\n\nViruses contain genetic material enclosed in a protein coat and sometimes an envelope; viroids are small infectious RNA molecules without a protein coat.",
+      "workedExample": "A unicellular organism with no nuclear envelope fits the historical Monera category; one with a nucleus may fall within Protista depending on its characters.",
+      "practice": "Distinguish a fungal cell from a bacterium.",
+      "practiceAnswer": "Fungi are eukaryotes with typically chitin-rich walls; bacteria are prokaryotes.",
+      "misconception": "Viruses are not cells and cannot independently reproduce.",
+      "retrieval": [
+        "Which feature separates Monera from Protista in the five-kingdom scheme?",
+        "Which organism is a photosynthetic prokaryote?"
+      ],
+      "revision": [
+        "Whittaker’s historical five-kingdom scheme considers cell type, organisation, nutrition, reproduction and relationships. Modern phylogenetic systems differ, particularly for prokaryotes.",
+        "Monera includes bacteria and archaea in the historical framework; Protista includes diverse mostly unicellular eukaryotes such as diatoms, dinoflagellates and protozoans.",
+        "Fungi absorb nutrients and typically have chitin-containing walls. Lichens are associations of a fungus with a photosynthetic partner such as an alga or cyanobacterium.",
+        "Viruses contain genetic material enclosed in a protein coat and sometimes an envelope; viroids are small infectious RNA molecules without a protein coat."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-plant-kingdom-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-plant-kingdom",
+      "concepts": [
+        "neet-bio-plant-kingdom-01",
+        "neet-bio-plant-kingdom-02",
+        "neet-bio-plant-kingdom-03",
+        "neet-bio-plant-kingdom-04",
+        "neet-bio-plant-kingdom-05"
+      ],
+      "title": "Plant diversity and life cycles",
+      "explanation": "Green algae commonly contain chlorophyll a and b and store starch; brown algae contain fucoxanthin and commonly store laminarin and mannitol; red algae have phycoerythrin and store floridean starch.\n\nBryophytes lack true vascular tissue and have dominant gametophytes. Their sporophytes remain attached; water is required for motile male gametes to reach eggs.\n\nPteridophytes possess vascular tissue and reproduce by spores. The sporophyte is dominant; some genera such as Selaginella produce two types of spores.\n\nGymnosperms have exposed ovules and seeds rather than ovaries and fruits. Pollen enables sperm delivery without free external water in typical seed plants.\n\nAlternation of generations includes haploid gametophytes and diploid sporophytes. Mosses, ferns and pines differ in the relative prominence of these stages.\n\nClassification comparison — use these as typical textbook characters, not exception-free diagnostic rules.\nAlgae: mainly aquatic or moist-habitat organisms; a thallus lacks true roots, stems and leaves; photosynthesis uses group-specific pigments; reproduction may be vegetative, asexual or sexual. Examples: Chlamydomonas, Spirogyra (green); Sargassum, Laminaria (brown); Polysiphonia, Porphyra (red).\nBryophytes: nonvascular land plants; dominant haploid gametophyte; attached dependent sporophyte; motile sperm require a water film. Examples: Marchantia and Funaria.\nPteridophytes: vascular seedless plants; true roots, stems and leaves in typical members; independent dominant sporophyte; spores form in sporangia, with water-dependent fertilisation. Examples: Pteris and Selaginella.\nGymnosperms: seed-bearing vascular plants; ovules are not enclosed in ovaries; dominant sporophyte and reduced gametophytes; pollen delivery and seed formation replace reliance on external water for fertilisation. Examples: Pinus and Cycas.",
+      "workedExample": "A fern has vascular tissue and produces spores, not seeds. Its dominant sporophyte distinguishes it from the dominant gametophyte of mosses.",
+      "practice": "Compare reproduction in a fern and a pine.",
+      "practiceAnswer": "Fern sporophytes produce spores; pine sporophytes produce pollen and exposed ovules that develop into seeds.",
+      "misconception": "A gymnosperm seed is not enclosed in an ovary-derived fruit.",
+      "retrieval": [
+        "Which pigment gives many brown algae their characteristic colour?",
+        "Which phase dominates the moss life cycle?"
+      ],
+      "revision": [
+        "Green algae commonly contain chlorophyll a and b and store starch; brown algae contain fucoxanthin and commonly store laminarin and mannitol; red algae have phycoerythrin and store floridean starch.",
+        "Bryophytes lack true vascular tissue and have dominant gametophytes. Their sporophytes remain attached; water is required for motile male gametes to reach eggs.",
+        "Pteridophytes possess vascular tissue and reproduce by spores. The sporophyte is dominant; some genera such as Selaginella produce two types of spores.",
+        "Gymnosperms have exposed ovules and seeds rather than ovaries and fruits. Pollen enables sperm delivery without free external water in typical seed plants.",
+        "Alternation of generations includes haploid gametophytes and diploid sporophytes. Mosses, ferns and pines differ in the relative prominence of these stages."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-animal-kingdom-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-animal-kingdom",
+      "concepts": [
+        "neet-bio-animal-kingdom-01",
+        "neet-bio-animal-kingdom-02",
+        "neet-bio-animal-kingdom-03",
+        "neet-bio-animal-kingdom-04"
+      ],
+      "title": "Animal body plans and classification",
+      "explanation": "Animal classification considers organisation, symmetry, germ layers, body cavity, segmentation and notochord. Bilateral animals have a single plane dividing left and right halves.\n\nPoriferans have pores and choanocytes; cnidarians have cnidocytes; flatworms are acoelomate; nematodes pseudocoelomate; annelids segmented; arthropods jointed; molluscs have a mantle; echinoderms have a water vascular system. Ctenophores have comb plates; hemichordates have a stomochord.\n\nChordates possess a notochord at some developmental stage, a dorsal hollow nerve cord and pharyngeal slits. Vertebrate classes differ in skeleton, respiratory structures, reproduction and temperature regulation.\n\nExamples connect distinguishing characters to groups: Hydra is a cnidarian; Ascaris a nematode; earthworm an annelid; Pila a mollusc; Asterias an echinoderm.\n\nNonchordate comparison — typical features and two examples per group.\nPorifera: predominantly aquatic; cellular grade of organisation; canal system with pores and choanocytes; spicules or spongin support. Examples: Sycon, Spongilla.\nCnidaria: radial symmetry; diploblastic tissue organisation; gastrovascular cavity; cnidocytes for prey capture/defence. Examples: Hydra, Aurelia.\nCtenophora: marine; usually biradial symmetry; eight rows of ciliary comb plates; colloblasts in typical prey-catching tentacles. Examples: Pleurobrachia, Ctenoplana.\nPlatyhelminthes: bilateral; triploblastic; acoelomate; dorsoventrally flattened bodies. Examples: Planaria, Taenia.\nAschelminthes (nematodes in this textbook grouping): bilateral; unsegmented cylindrical body; pseudocoelom; complete digestive tract. Examples: Ascaris, Wuchereria.\nAnnelida: bilateral; coelomate; serial body segmentation; typically closed circulation. Examples: Nereis, Pheretima (earthworm).\nArthropoda: segmented body; jointed appendages; chitinous exoskeleton; open circulation. Examples: Apis, Periplaneta.\nMollusca: typically soft unsegmented body; mantle; muscular foot in typical forms; visceral mass, often with shell. Examples: Pila, Octopus.\nEchinodermata: marine; calcareous endoskeleton; water vascular system; usually radial adults and bilateral larvae. Examples: Asterias, Echinus.\nHemichordata: marine; proboscis, collar and trunk; pharyngeal gill slits; stomochord distinct from a true notochord. Examples: Balanoglossus, Saccoglossus.\n\nChordate comparison — typical textbook groups, with examples.\nUrochordata (tunicates): marine; notochord principally in larval tail; pharyngeal filtering structures; adults often sessile. Examples: Ascidia, Salpa.\nCephalochordata: marine; notochord extends to anterior end and persists; segmented muscles; dorsal hollow nerve cord. Examples: Branchiostoma and Asymmetron.\nCyclostomata: jawless; eel-like body; no paired fins; cartilaginous skeleton. Examples: Petromyzon, Myxine.\nChondrichthyes: cartilaginous skeleton; typically placoid scales; exposed gill slits in many species; internal fertilisation. Examples: Scoliodon, Trygon.\nOsteichthyes: primarily bony skeleton; usually operculum covering gills; paired fins; many have a swim bladder. Examples: Labeo, Catla.\nAmphibia: ectothermic tetrapods; moist glandular skin; larvae commonly aquatic; adults commonly use lungs and skin for respiration. Examples: Rana, Bufo.\nReptilia: ectothermic amniotes; keratinised scales; lungs; internal fertilisation. Examples: Calotes, Naja.\nAves: feathers; beak; endothermy; lungs with air sacs. Examples: Columba, Corvus.\nMammalia: hair at some life stage; mammary glands; diaphragm; endothermy. Examples: Homo, Pteropus.\nThese are traditional syllabus-level classifications; modern phylogenetic groupings and scientific names may differ.",
+      "workedExample": "An adult starfish has radial symmetry and a water vascular system, while its larvae are bilateral. Together these characters support echinoderm classification.",
+      "practice": "Distinguish an annelid from an arthropod using body features.",
+      "practiceAnswer": "Both can be segmented; arthropods have jointed appendages and a chitinous exoskeleton.",
+      "misconception": "Adult radial symmetry does not necessarily imply radial larvae.",
+      "retrieval": [
+        "Which body symmetry permits one principal plane of equal left-right halves?",
+        "Which group has a water vascular system?"
+      ],
+      "revision": [
+        "Animal classification considers organisation, symmetry, germ layers, body cavity, segmentation and notochord. Bilateral animals have a single plane dividing left and right halves.",
+        "Poriferans have pores and choanocytes; cnidarians have cnidocytes; flatworms are acoelomate; nematodes pseudocoelomate; annelids segmented; arthropods jointed; molluscs have a mantle; echinoderms have a water vascular system. Ctenophores have comb plates; hemichordates have a stomochord.",
+        "Chordates possess a notochord at some developmental stage, a dorsal hollow nerve cord and pharyngeal slits. Vertebrate classes differ in skeleton, respiratory structures, reproduction and temperature regulation.",
+        "Examples connect distinguishing characters to groups: Hydra is a cnidarian; Ascaris a nematode; earthworm an annelid; Pila a mollusc; Asterias an echinoderm."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-morphology-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-flowering-plant-morphology",
+      "concepts": [
+        "neet-bio-flowering-plant-morphology-01",
+        "neet-bio-flowering-plant-morphology-02",
+        "neet-bio-flowering-plant-morphology-03",
+        "neet-bio-flowering-plant-morphology-04"
+      ],
+      "title": "Flowering plant organs and family characters",
+      "explanation": "Roots absorb and anchor, stems support and conduct, leaves capture light. Modifications include storage roots, stem tubers and leaf tendrils.\n\nRacemose inflorescences have an indeterminate main axis with younger flowers toward the tip; cymose axes terminate in a flower, often with younger flowers laterally.\n\nFlowers contain reproductive organs; after fertilisation ovules typically become seeds and ovaries develop into fruits. Seeds contain an embryo and storage reserves.\n\nCompare diagnostic family characters: Malvaceae often has monadelphous stamens; Brassicaceae (Cruciferae) typically tetradynamous stamens; Fabaceae (Leguminosae) often papilionaceous flowers in its pea group; Asteraceae (Compositae) capitula; Poaceae (Gramineae) spikelets. Practical identification requires specimens and exceptions.",
+      "workedExample": "A potato tuber has nodes called eyes bearing buds, indicating a modified stem rather than a root.",
+      "practice": "Compare racemose and cymose flowering patterns.",
+      "practiceAnswer": "Racemose axes continue growing; cymose axes terminate in flowers.",
+      "misconception": "Not every underground storage organ is a root.",
+      "retrieval": [
+        "Which character supports identifying potato as a modified stem?",
+        "Which inflorescence has a terminal flower ending main-axis growth?"
+      ],
+      "revision": [
+        "Roots absorb and anchor, stems support and conduct, leaves capture light. Modifications include storage roots, stem tubers and leaf tendrils.",
+        "Racemose inflorescences have an indeterminate main axis with younger flowers toward the tip; cymose axes terminate in a flower, often with younger flowers laterally.",
+        "Flowers contain reproductive organs; after fertilisation ovules typically become seeds and ovaries develop into fruits. Seeds contain an embryo and storage reserves.",
+        "Compare diagnostic family characters: Malvaceae often has monadelphous stamens; Brassicaceae (Cruciferae) typically tetradynamous stamens; Fabaceae (Leguminosae) often papilionaceous flowers in its pea group; Asteraceae (Compositae) capitula; Poaceae (Gramineae) spikelets. Practical identification requires specimens and exceptions."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-anatomy-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-flowering-plant-anatomy",
+      "concepts": [
+        "neet-bio-flowering-plant-anatomy-01",
+        "neet-bio-flowering-plant-anatomy-02",
+        "neet-bio-flowering-plant-anatomy-03",
+        "neet-bio-flowering-plant-anatomy-04"
+      ],
+      "title": "Plant tissue and internal anatomy",
+      "explanation": "Meristems contain actively dividing cells; permanent tissues specialise. Parenchyma, collenchyma and sclerenchyma are simple tissues; xylem and phloem are complex tissues.\n\nRoots typically have radial xylem and phloem and an endodermis with Casparian strips. Root xylem is generally exarch, with protoxylem toward the periphery.\n\nTypical dicot stems have vascular bundles in a ring and cambium in open bundles; typical monocot stems have scattered closed bundles.\n\nTypical dorsiventral dicot leaves have distinct palisade and spongy mesophyll; many monocot leaves are isobilateral and may possess bulliform cells.",
+      "workedExample": "A transverse stem section with scattered closed vascular bundles suggests a monocot stem; a ring of open bundles suggests a typical dicot stem.",
+      "practice": "What prevents uncontrolled apoplastic movement into a root stele?",
+      "practiceAnswer": "Casparian strips in the endodermis block the apoplastic route.",
+      "misconception": "Xylem and phloem are complex tissues, not single cell types.",
+      "retrieval": [
+        "Which tissue contains living cells with uneven primary-wall thickening in typical examples?",
+        "Which layer contains Casparian strips?"
+      ],
+      "revision": [
+        "Meristems contain actively dividing cells; permanent tissues specialise. Parenchyma, collenchyma and sclerenchyma are simple tissues; xylem and phloem are complex tissues.",
+        "Roots typically have radial xylem and phloem and an endodermis with Casparian strips. Root xylem is generally exarch, with protoxylem toward the periphery.",
+        "Typical dicot stems have vascular bundles in a ring and cambium in open bundles; typical monocot stems have scattered closed bundles.",
+        "Typical dorsiventral dicot leaves have distinct palisade and spongy mesophyll; many monocot leaves are isobilateral and may possess bulliform cells."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-animal-structure-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-animal-structure",
+      "concepts": [
+        "neet-bio-animal-structure-01",
+        "neet-bio-animal-structure-02",
+        "neet-bio-animal-structure-03",
+        "neet-bio-animal-structure-04"
+      ],
+      "title": "Animal tissues and frog organisation",
+      "explanation": "Epithelial tissue covers surfaces; connective tissue supports and connects; muscle tissue contracts; nervous tissue transmits signals. Blood is a fluid connective tissue.\n\nFrogs have moist glandular skin, prominent eyes, external tympana and hindlimbs adapted for jumping and swimming. Adults lack a tail.\n\nThe frog digestive tract opens into a cloaca. Its heart has two atria and one ventricle; gas exchange occurs through skin, buccal surfaces and lungs depending on conditions.\n\nFrog nervous systems include brain, spinal cord and peripheral nerves. Reproduction is generally sexual with external fertilisation in water, followed by larval development and metamorphosis.",
+      "workedExample": "Frogs use moist skin for gas exchange as well as lungs; cutaneous exchange is especially significant in water.",
+      "practice": "Why is the frog heart described as three-chambered?",
+      "practiceAnswer": "It has two atria and one ventricle.",
+      "misconception": "The frog is not an insect; the official scope wording requires clarification.",
+      "retrieval": [
+        "Which tissue contains cells specialised for contraction?",
+        "Which external structure receives sound vibrations in a frog?"
+      ],
+      "revision": [
+        "Epithelial tissue covers surfaces; connective tissue supports and connects; muscle tissue contracts; nervous tissue transmits signals. Blood is a fluid connective tissue.",
+        "Frogs have moist glandular skin, prominent eyes, external tympana and hindlimbs adapted for jumping and swimming. Adults lack a tail.",
+        "The frog digestive tract opens into a cloaca. Its heart has two atria and one ventricle; gas exchange occurs through skin, buccal surfaces and lungs depending on conditions.",
+        "Frog nervous systems include brain, spinal cord and peripheral nerves. Reproduction is generally sexual with external fertilisation in water, followed by larval development and metamorphosis."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "neet-bio-19-4-living-world-q-01",
+      "chapter": "neet-bio-living-world",
+      "concept": "neet-bio-living-world-01",
+      "stem": "Which property is not universal among individual living organisms?",
+      "choices": [
+        "Cellular organisation",
+        "Metabolic activity",
+        "Response to stimuli",
+        "Ability to reproduce"
+      ],
+      "correct": 3,
+      "solution": "Ability to reproduce. Living systems exhibit organised metabolism, cellular structure and responsiveness. Growth and reproduction alone do not uniquely define life; sterile organisms remain living.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-living-world-q-02",
+      "chapter": "neet-bio-living-world",
+      "concept": "neet-bio-living-world-02",
+      "stem": "Which discipline explicitly studies diversity and evolutionary relationships?",
+      "choices": [
+        "Systematics",
+        "Histology",
+        "Physiology",
+        "Embryology"
+      ],
+      "correct": 0,
+      "solution": "Systematics. Classification organises biodiversity by shared characters and relationships. Identification assigns an organism to a known group; systematics also considers evolutionary relationships.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-living-world-q-03",
+      "chapter": "neet-bio-living-world",
+      "concept": "neet-bio-living-world-03",
+      "stem": "Which rank immediately exceeds genus in the usual hierarchy?",
+      "choices": [
+        "Species",
+        "Family",
+        "Order",
+        "Class"
+      ],
+      "correct": 1,
+      "solution": "Family. Species are the basic taxonomic rank; related species are grouped into genera, genera into families, then orders, classes, phyla or divisions and kingdoms.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-living-world-q-04",
+      "chapter": "neet-bio-living-world",
+      "concept": "neet-bio-living-world-04",
+      "stem": "Which name follows the standard genus–species format for humans?",
+      "choices": [
+        "sapiens Homo",
+        "Homo",
+        "Homo sapiens",
+        "Homo-sapiens"
+      ],
+      "correct": 2,
+      "solution": "Homo sapiens. Binomial nomenclature combines a genus name with a specific epithet. The genus begins with a capital letter and the epithet is lowercase; both are italicised in print.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biological-classification-q-01",
+      "chapter": "neet-bio-biological-classification",
+      "concept": "neet-bio-biological-classification-01",
+      "stem": "Which feature separates Monera from Protista in the five-kingdom scheme?",
+      "choices": [
+        "Absence of DNA",
+        "Absence of ribosomes",
+        "Multicellularity",
+        "Absence of a membrane-bound nucleus"
+      ],
+      "correct": 3,
+      "solution": "Absence of a membrane-bound nucleus. Whittaker’s historical five-kingdom scheme considers cell type, organisation, nutrition, reproduction and relationships. Modern phylogenetic systems differ, particularly for prokaryotes.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biological-classification-q-02",
+      "chapter": "neet-bio-biological-classification",
+      "concept": "neet-bio-biological-classification-02",
+      "stem": "Which organism is a photosynthetic prokaryote?",
+      "choices": [
+        "Cyanobacterium",
+        "Diatom",
+        "Euglena",
+        "Amoeba"
+      ],
+      "correct": 0,
+      "solution": "Cyanobacterium. Monera includes bacteria and archaea in the historical framework; Protista includes diverse mostly unicellular eukaryotes such as diatoms, dinoflagellates and protozoans.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biological-classification-q-03",
+      "chapter": "neet-bio-biological-classification",
+      "concept": "neet-bio-biological-classification-03",
+      "stem": "What is the photosynthetic partner in a lichen called functionally?",
+      "choices": [
+        "Mycelium",
+        "Photobiont",
+        "Basidium",
+        "Ascus"
+      ],
+      "correct": 1,
+      "solution": "Photobiont. Fungi absorb nutrients and typically have chitin-containing walls. Lichens are associations of a fungus with a photosynthetic partner such as an alga or cyanobacterium.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-biological-classification-q-04",
+      "chapter": "neet-bio-biological-classification",
+      "concept": "neet-bio-biological-classification-04",
+      "stem": "Which feature distinguishes a viroid from a typical virus?",
+      "choices": [
+        "Presence of a nucleus",
+        "Presence of ribosomes",
+        "Absence of a protein capsid",
+        "A cellulose cell wall"
+      ],
+      "correct": 2,
+      "solution": "Absence of a protein capsid. Viruses contain genetic material enclosed in a protein coat and sometimes an envelope; viroids are small infectious RNA molecules without a protein coat.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-kingdom-q-01",
+      "chapter": "neet-bio-plant-kingdom",
+      "concept": "neet-bio-plant-kingdom-01",
+      "stem": "Which pigment gives many brown algae their characteristic colour?",
+      "choices": [
+        "Phycoerythrin",
+        "Haemoglobin",
+        "Anthocyanin",
+        "Fucoxanthin"
+      ],
+      "correct": 3,
+      "solution": "Fucoxanthin. Green algae commonly contain chlorophyll a and b and store starch; brown algae contain fucoxanthin and commonly store laminarin and mannitol; red algae have phycoerythrin and store floridean starch.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-kingdom-q-02",
+      "chapter": "neet-bio-plant-kingdom",
+      "concept": "neet-bio-plant-kingdom-02",
+      "stem": "Which phase dominates the moss life cycle?",
+      "choices": [
+        "Gametophyte",
+        "Independent vascular sporophyte",
+        "Seed embryo",
+        "Pollen grain"
+      ],
+      "correct": 0,
+      "solution": "Gametophyte. Bryophytes lack true vascular tissue and have dominant gametophytes. Their sporophytes remain attached; water is required for motile male gametes to reach eggs.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-kingdom-q-03",
+      "chapter": "neet-bio-plant-kingdom",
+      "concept": "neet-bio-plant-kingdom-03",
+      "stem": "Which plant is heterosporous?",
+      "choices": [
+        "Funaria",
+        "Selaginella",
+        "Marchantia",
+        "Spirogyra"
+      ],
+      "correct": 1,
+      "solution": "Selaginella. Pteridophytes possess vascular tissue and reproduce by spores. The sporophyte is dominant; some genera such as Selaginella produce two types of spores.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-kingdom-q-04",
+      "chapter": "neet-bio-plant-kingdom",
+      "concept": "neet-bio-plant-kingdom-04",
+      "stem": "Which group has naked seeds?",
+      "choices": [
+        "Bryophytes",
+        "Pteridophytes",
+        "Gymnosperms",
+        "Green algae"
+      ],
+      "correct": 2,
+      "solution": "Gymnosperms. Gymnosperms have exposed ovules and seeds rather than ovaries and fruits. Pollen enables sperm delivery without free external water in typical seed plants.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-kingdom-q-05",
+      "chapter": "neet-bio-plant-kingdom",
+      "concept": "neet-bio-plant-kingdom-05",
+      "stem": "Which pair correctly matches organism and dominant phase?",
+      "choices": [
+        "Moss — sporophyte",
+        "Pine — gametophyte",
+        "Liverwort — sporophyte",
+        "Fern — sporophyte"
+      ],
+      "correct": 3,
+      "solution": "Fern — sporophyte. Alternation of generations includes haploid gametophytes and diploid sporophytes. Mosses, ferns and pines differ in the relative prominence of these stages.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-animal-kingdom-q-01",
+      "chapter": "neet-bio-animal-kingdom",
+      "concept": "neet-bio-animal-kingdom-01",
+      "stem": "Which body symmetry permits one principal plane of equal left-right halves?",
+      "choices": [
+        "Bilateral",
+        "Radial",
+        "Asymmetrical",
+        "Spherical"
+      ],
+      "correct": 0,
+      "solution": "Bilateral. Animal classification considers organisation, symmetry, germ layers, body cavity, segmentation and notochord. Bilateral animals have a single plane dividing left and right halves.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-animal-kingdom-q-02",
+      "chapter": "neet-bio-animal-kingdom",
+      "concept": "neet-bio-animal-kingdom-02",
+      "stem": "Which group has a water vascular system?",
+      "choices": [
+        "Annelida",
+        "Echinodermata",
+        "Arthropoda",
+        "Mollusca"
+      ],
+      "correct": 1,
+      "solution": "Echinodermata. Poriferans have pores and choanocytes; cnidarians have cnidocytes; flatworms are acoelomate; nematodes pseudocoelomate; annelids segmented; arthropods jointed; molluscs have a mantle; echinoderms have a water vascular system. Ctenophores have comb plates; hemichordates have a stomochord.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-animal-kingdom-q-03",
+      "chapter": "neet-bio-animal-kingdom",
+      "concept": "neet-bio-animal-kingdom-03",
+      "stem": "Which vertebrate group has a cartilaginous skeleton in typical members?",
+      "choices": [
+        "Osteichthyes",
+        "Aves",
+        "Chondrichthyes",
+        "Mammalia"
+      ],
+      "correct": 2,
+      "solution": "Chondrichthyes. Chordates possess a notochord at some developmental stage, a dorsal hollow nerve cord and pharyngeal slits. Vertebrate classes differ in skeleton, respiratory structures, reproduction and temperature regulation.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-animal-kingdom-q-04",
+      "chapter": "neet-bio-animal-kingdom",
+      "concept": "neet-bio-animal-kingdom-04",
+      "stem": "Which pair is correctly matched?",
+      "choices": [
+        "Hydra — Annelida",
+        "Ascaris — Arthropoda",
+        "Asterias — Porifera",
+        "Pila — Mollusca"
+      ],
+      "correct": 3,
+      "solution": "Pila — Mollusca. Examples connect distinguishing characters to groups: Hydra is a cnidarian; Ascaris a nematode; earthworm an annelid; Pila a mollusc; Asterias an echinoderm.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-morphology-q-01",
+      "chapter": "neet-bio-flowering-plant-morphology",
+      "concept": "neet-bio-flowering-plant-morphology-01",
+      "stem": "Which character supports identifying potato as a modified stem?",
+      "choices": [
+        "Nodes bearing buds",
+        "Absence of chlorophyll",
+        "Underground position",
+        "Storage of starch"
+      ],
+      "correct": 0,
+      "solution": "Nodes bearing buds. Roots absorb and anchor, stems support and conduct, leaves capture light. Modifications include storage roots, stem tubers and leaf tendrils.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-morphology-q-02",
+      "chapter": "neet-bio-flowering-plant-morphology",
+      "concept": "neet-bio-flowering-plant-morphology-02",
+      "stem": "Which inflorescence has a terminal flower ending main-axis growth?",
+      "choices": [
+        "Racemose",
+        "Cymose",
+        "Indeterminate raceme",
+        "Indeterminate spike"
+      ],
+      "correct": 1,
+      "solution": "Cymose. Racemose inflorescences have an indeterminate main axis with younger flowers toward the tip; cymose axes terminate in a flower, often with younger flowers laterally.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-morphology-q-03",
+      "chapter": "neet-bio-flowering-plant-morphology",
+      "concept": "neet-bio-flowering-plant-morphology-03",
+      "stem": "Which structure typically develops into a seed?",
+      "choices": [
+        "Anther",
+        "Stigma",
+        "Ovule",
+        "Sepal"
+      ],
+      "correct": 2,
+      "solution": "Ovule. Flowers contain reproductive organs; after fertilisation ovules typically become seeds and ovaries develop into fruits. Seeds contain an embryo and storage reserves.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-morphology-q-04",
+      "chapter": "neet-bio-flowering-plant-morphology",
+      "concept": "neet-bio-flowering-plant-morphology-04",
+      "stem": "Which family typically has flowers arranged in capitula?",
+      "choices": [
+        "Brassicaceae",
+        "Poaceae",
+        "Malvaceae",
+        "Asteraceae"
+      ],
+      "correct": 3,
+      "solution": "Asteraceae. Compare diagnostic family characters: Malvaceae often has monadelphous stamens; Brassicaceae (Cruciferae) typically tetradynamous stamens; Fabaceae (Leguminosae) often papilionaceous flowers in its pea group; Asteraceae (Compositae) capitula; Poaceae (Gramineae) spikelets. Practical identification requires specimens and exceptions.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-anatomy-q-01",
+      "chapter": "neet-bio-flowering-plant-anatomy",
+      "concept": "neet-bio-flowering-plant-anatomy-01",
+      "stem": "Which tissue contains living cells with uneven primary-wall thickening in typical examples?",
+      "choices": [
+        "Collenchyma",
+        "Sclerenchyma fibres",
+        "Vessel elements",
+        "Tracheids"
+      ],
+      "correct": 0,
+      "solution": "Collenchyma. Meristems contain actively dividing cells; permanent tissues specialise. Parenchyma, collenchyma and sclerenchyma are simple tissues; xylem and phloem are complex tissues.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-anatomy-q-02",
+      "chapter": "neet-bio-flowering-plant-anatomy",
+      "concept": "neet-bio-flowering-plant-anatomy-02",
+      "stem": "Which layer contains Casparian strips?",
+      "choices": [
+        "Epidermis",
+        "Endodermis",
+        "Pith",
+        "Pericycle"
+      ],
+      "correct": 1,
+      "solution": "Endodermis. Roots typically have radial xylem and phloem and an endodermis with Casparian strips. Root xylem is generally exarch, with protoxylem toward the periphery.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-anatomy-q-03",
+      "chapter": "neet-bio-flowering-plant-anatomy",
+      "concept": "neet-bio-flowering-plant-anatomy-03",
+      "stem": "Which feature is typical of monocot stems?",
+      "choices": [
+        "Radial exarch xylem",
+        "Continuous vascular cambium ring",
+        "Scattered closed vascular bundles",
+        "Central root cap"
+      ],
+      "correct": 2,
+      "solution": "Scattered closed vascular bundles. Typical dicot stems have vascular bundles in a ring and cambium in open bundles; typical monocot stems have scattered closed bundles.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-flowering-plant-anatomy-q-04",
+      "chapter": "neet-bio-flowering-plant-anatomy",
+      "concept": "neet-bio-flowering-plant-anatomy-04",
+      "stem": "Which tissue commonly lies beneath the upper epidermis of a dorsiventral leaf?",
+      "choices": [
+        "Root endodermis",
+        "Pericycle",
+        "Vascular cambium",
+        "Palisade mesophyll"
+      ],
+      "correct": 3,
+      "solution": "Palisade mesophyll. Typical dorsiventral dicot leaves have distinct palisade and spongy mesophyll; many monocot leaves are isobilateral and may possess bulliform cells.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-animal-structure-q-01",
+      "chapter": "neet-bio-animal-structure",
+      "concept": "neet-bio-animal-structure-01",
+      "stem": "Which tissue contains cells specialised for contraction?",
+      "choices": [
+        "Muscle",
+        "Epithelial",
+        "Areolar",
+        "Nervous"
+      ],
+      "correct": 0,
+      "solution": "Muscle. Epithelial tissue covers surfaces; connective tissue supports and connects; muscle tissue contracts; nervous tissue transmits signals. Blood is a fluid connective tissue.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-animal-structure-q-02",
+      "chapter": "neet-bio-animal-structure",
+      "concept": "neet-bio-animal-structure-02",
+      "stem": "Which external structure receives sound vibrations in a frog?",
+      "choices": [
+        "Nictitating membrane",
+        "Tympanum",
+        "Webbed toe",
+        "Cloacal aperture"
+      ],
+      "correct": 1,
+      "solution": "Tympanum. Frogs have moist glandular skin, prominent eyes, external tympana and hindlimbs adapted for jumping and swimming. Adults lack a tail.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-animal-structure-q-03",
+      "chapter": "neet-bio-animal-structure",
+      "concept": "neet-bio-animal-structure-03",
+      "stem": "How many ventricles does a typical adult frog heart have?",
+      "choices": [
+        "Two",
+        "Three",
+        "One",
+        "Four"
+      ],
+      "correct": 2,
+      "solution": "One. The frog digestive tract opens into a cloaca. Its heart has two atria and one ventricle; gas exchange occurs through skin, buccal surfaces and lungs depending on conditions.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-animal-structure-q-04",
+      "chapter": "neet-bio-animal-structure",
+      "concept": "neet-bio-animal-structure-04",
+      "stem": "Which developmental transformation converts a tadpole into an adult frog?",
+      "choices": [
+        "Binary fission",
+        "Budding",
+        "Fragmentation",
+        "Metamorphosis"
+      ],
+      "correct": 3,
+      "solution": "Metamorphosis. Frog nervous systems include brain, spinal cord and peripheral nerves. Reproduction is generally sexual with external fertilisation in water, followed by larval development and metamorphosis.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    }
+  ]
+}

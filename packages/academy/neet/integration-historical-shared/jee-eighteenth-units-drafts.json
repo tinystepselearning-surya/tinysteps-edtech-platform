@@ -1,0 +1,810 @@
+[
+  {
+    "id": "lesson-atomic-spectra-energy",
+    "title": "Atomic models and hydrogen spectra",
+    "conceptIds": [
+      "physics-atomic-model"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Rutherford scattering shows that much of the positive charge and mass of an atom is concentrated in a small nucleus: most alpha particles undergo little deflection, while a small fraction undergo large deflections. In the Bohr model of a hydrogen-like one-electron ion, the bound-state energy is approximately En=−13.6 Z²/n² eV, where Z is nuclear charge number and n is a positive integer. A transition from a higher to a lower level emits a photon of energy Ei−Ef=hf; absorption reverses the energy transfer. Hydrogen spectral wavelengths satisfy 1/λ=RH(1/nf²−1/ni²) for emission with ni greater than nf. The Bohr model is useful for hydrogen-like spectra but is not a general description of multi-electron atoms."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Hydrogen transitioning from n=3 to n=2 emits energy 13.6(1/4−1/9)=1.89 eV approximately. This is a Balmer-series transition."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Calculate photon energy for hydrogen emission from n=2 to n=1 using 13.6 eV as the ground-state binding energy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "13.6(1−1/4)=10.2 eV."
+        },
+        {
+          "kind": "misconception",
+          "text": "Negative bound-state energy does not mean negative photon energy. Use the positive difference between the initial and final energies for emission."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why do discrete spectral lines, rather than a continuous range of emission energies, support quantized atomic energy levels?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-nuclear-binding-energy",
+    "title": "Nuclear composition and binding energy",
+    "conceptIds": [
+      "physics-nuclear-binding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A nucleus has Z protons and N neutrons; mass number A=Z+N. For a bound nucleus, mass defect Δm=Zmp+Nmn−Mnucleus. Binding energy B=Δmc² is the energy needed to separate the nucleus into free nucleons. When using neutral atomic masses consistently, one can use Z times the neutral hydrogen atom mass plus N neutron masses minus the neutral atom mass, neglecting small electron binding corrections. A mass defect of 1 u corresponds to approximately 931.5 MeV. Binding energy per nucleon B/A helps compare relative nuclear stability. Fusion of light nuclei and fission of heavy nuclei can release energy when the products have greater total binding energy. Nuclear radius is approximately R=R₀A^(1/3), with R₀ about 1.2 fm."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A nucleus of mass number 4 and mass defect 0.030 u has B=0.030×931.5=27.945 MeV and B/A≈6.99 MeV."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A nucleus has A=20 and total binding energy 160 MeV. Find its binding energy per nucleon."
+        },
+        {
+          "kind": "worked-example",
+          "text": "160/20=8 MeV per nucleon."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not mix neutral atomic masses and bare nuclear masses without accounting for electrons. Total binding energy alone does not compare nuclei of different mass numbers."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is binding energy per nucleon a more useful comparison of nuclear stability than total binding energy?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-amine-structure-basicity",
+    "title": "Amine classification and basicity",
+    "conceptIds": [
+      "chem-amine-basicity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Amines are derivatives of ammonia with one, two or three hydrogens replaced by carbon groups, giving primary RNH₂, secondary R₂NH and tertiary R₃N amines. Their classification counts carbon groups directly bonded to nitrogen, not carbon neighbours of an adjacent carbon. The nitrogen lone pair can accept a proton, so amines act as Brønsted bases. Alkyl groups can increase electron density by induction, while conjugation of the lone pair with an aromatic ring generally reduces availability for protonation, as in aniline. In solution, solvation, steric effects and substituents also matter, so there is no universal basicity order for all primary, secondary and tertiary amines."
+        },
+        {
+          "kind": "worked-example",
+          "text": "CH₃NH₂ is primary, (CH₃)₂NH secondary and (CH₃)₃N tertiary. Under comparable aqueous conditions, methylamine is generally more basic than aniline because aniline's lone pair is delocalised into its aromatic ring."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify CH₃CH₂NHCH₃ and explain whether it contains an N–H bond."
+        },
+        {
+          "kind": "worked-example",
+          "text": "It is a secondary amine with two carbon groups attached to nitrogen and one N–H bond."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not classify a tertiary amine as a tertiary alcohol analogue by counting carbon neighbours. Do not assume greater alkyl substitution always gives greater aqueous basicity."
+        },
+        {
+          "kind": "retrieval",
+          "text": "How does delocalisation of the nitrogen lone pair in aniline affect its ability to accept a proton?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-diazonium-transformations",
+    "title": "Aromatic diazonium intermediates",
+    "conceptIds": [
+      "chem-diazonium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "An aromatic primary amine can be represented as forming an arenediazonium ion Ar–N₂⁺ by diazotisation under appropriate controlled laboratory conditions. The diazonium group can be replaced by other groups in representative transformations; loss of stable nitrogen gas can drive substitution. In azo coupling, the diazonium ion acts as an electrophile toward a suitably activated aromatic ring, forming an Ar–N=N–Ar′ linkage. The resulting extended conjugation can contribute to visible colour. Stability depends on structure and conditions; diazonium chemistry is studied here through theoretical transformations rather than experimental preparation or handling instructions."
+        },
+        {
+          "kind": "worked-example",
+          "text": "In a conceptual reaction map, aniline is the aromatic primary amine precursor of benzenediazonium. Replacement of the diazonium group by OH gives phenol, while azo coupling with a suitable activated aromatic partner retains both nitrogen atoms in the azo linkage."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Identify the functional linkage in a product represented as C₆H₅–N=N–C₆H₅."
+        },
+        {
+          "kind": "worked-example",
+          "text": "The –N=N– group is an azo linkage connecting two aromatic rings."
+        },
+        {
+          "kind": "misconception",
+          "text": "Diazonium and azo groups are not identical. Some diazonium substitutions release N₂, whereas azo coupling retains the two nitrogens in the product."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why azo coupling can extend conjugation across two aromatic rings."
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-permutation-adjacent-block",
+    "title": "Restricted arrangements",
+    "conceptIds": [
+      "math-counting-rule",
+      "math-permutations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Six distinct books include A and B. How many arrangements place A and B together?",
+      "solution": "Treat A and B as one block: five objects can be arranged in 5! ways, and the block has two orders. Total=2×120=240.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "120",
+            "rationale": "Omits internal order."
+          },
+          {
+            "id": "choice-2",
+            "text": "240",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "360",
+            "rationale": "Does not model the adjacent block."
+          },
+          {
+            "id": "choice-4",
+            "text": "720",
+            "rationale": "Includes unrestricted arrangements."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-binomial-weighted-coefficients",
+    "title": "Weighted coefficient sum",
+    "conceptIds": [
+      "math-binomial-terms",
+      "math-binomial-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "If (1+x)⁶=Σ aᵣxʳ for r=0 to 6, find Σ r aᵣ.",
+      "solution": "Differentiate and set x=1: P'(1)=6(2)⁵=192.",
+      "answer": {
+        "type": "numeric",
+        "value": "192"
+      }
+    }
+  },
+  {
+    "id": "q-arithmetic-mean-insertion",
+    "title": "Inserted arithmetic means",
+    "conceptIds": [
+      "math-arithmetic-sequences",
+      "math-sequence-means"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Three arithmetic means are inserted between 4 and 20 to form a five-term arithmetic progression. What is the product of the smallest and largest inserted means?",
+      "solution": "Common difference=(20−4)/4=4. Inserted means 8,12,16; product=128.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "80",
+            "rationale": "Uses endpoints."
+          },
+          {
+            "id": "choice-2",
+            "text": "96",
+            "rationale": "Multiplies first two inserted terms."
+          },
+          {
+            "id": "choice-3",
+            "text": "128",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "192",
+            "rationale": "Multiplies last two inserted terms."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-linear-ode-exponential-solution",
+    "title": "Linear differential equation",
+    "conceptIds": [
+      "math-ode-classification",
+      "math-linear-ode"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A function satisfies y′+2y=4 with y(0)=5. Which is its solution?",
+      "solution": "Using integrating factor e^(2x), (ye^(2x))′=4e^(2x). Thus y=2+Ce^(−2x); C=3.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2+5e^(−2x)",
+            "rationale": "Initial value would be 7."
+          },
+          {
+            "id": "choice-2",
+            "text": "5e^(−2x)",
+            "rationale": "Solves the homogeneous equation."
+          },
+          {
+            "id": "choice-3",
+            "text": "2+3e^(2x)",
+            "rationale": "Exponent sign wrong."
+          },
+          {
+            "id": "choice-4",
+            "text": "2+3e^(−2x)",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-triangle-centroid-line-distance",
+    "title": "Centroid and perpendicular distance",
+    "conceptIds": [
+      "math-straight-lines",
+      "math-triangle-centres"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A triangle has vertices (0,0), (6,0), (0,9). Find the perpendicular distance from its centroid to the line 3x+4y=3.",
+      "solution": "Centroid=(2,3); distance=|6+12−3|/5=3.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "q-trig-arcsin-double-angle",
+    "title": "Double angle and inverse range",
+    "conceptIds": [
+      "math-trig-identities",
+      "math-inverse-trig"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Evaluate arcsin(2 sin(5π/12) cos(5π/12)).",
+      "solution": "The argument equals sin(5π/6)=1/2. The arcsine principal value is π/6.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "π/6",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "5π/6",
+            "rationale": "Outside arcsine principal range."
+          },
+          {
+            "id": "choice-3",
+            "text": "π/3",
+            "rationale": "Sine value differs."
+          },
+          {
+            "id": "choice-4",
+            "text": "−π/6",
+            "rationale": "Wrong sign."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-hydrogen-level-energy",
+    "title": "Hydrogen energy level",
+    "conceptIds": [
+      "physics-atomic-model"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In the Bohr approximation, find the hydrogen n=2 energy in eV, taking E₁=−13.6 eV.",
+      "solution": "E₂=−13.6/4=−3.4 eV.",
+      "answer": {
+        "type": "numeric",
+        "value": "-3.4"
+      }
+    }
+  },
+  {
+    "id": "q-rutherford-scattering-evidence",
+    "title": "Evidence for a nucleus",
+    "conceptIds": [
+      "physics-atomic-model"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which observation in Rutherford scattering supported a small concentrated positive nucleus?",
+      "solution": "Rare large-angle alpha scattering implies a strong localized repulsive interaction.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Every alpha particle stopped",
+            "rationale": "Not observed."
+          },
+          {
+            "id": "choice-2",
+            "text": "A small fraction underwent large deflection",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "All particles passed without deflection",
+            "rationale": "Does not explain the rare large deflections."
+          },
+          {
+            "id": "choice-4",
+            "text": "The foil emitted only visible light",
+            "rationale": "Not the scattering observation."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-hydrogen-balmer-energy",
+    "title": "Hydrogen transition comparison",
+    "conceptIds": [
+      "physics-atomic-model"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which hydrogen emission transition has the greater photon energy: n=3 to n=2 or n=2 to n=1?",
+      "solution": "The energy gaps are approximately 1.89 eV and 10.2 eV respectively.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "3 to 2",
+            "rationale": "Smaller energy gap."
+          },
+          {
+            "id": "choice-2",
+            "text": "Both equal",
+            "rationale": "Level spacing is not uniform."
+          },
+          {
+            "id": "choice-3",
+            "text": "2 to 1",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Neither emits",
+            "rationale": "Both end at lower energy levels."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-binding-energy-per-nucleon",
+    "title": "Binding energy comparison",
+    "conceptIds": [
+      "physics-nuclear-binding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Nucleus A has total binding energy 80 MeV and mass number 10; B has 140 MeV and mass number 20. Which has greater binding energy per nucleon?",
+      "solution": "A has 8 MeV per nucleon, B has 7 MeV per nucleon.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "B",
+            "rationale": "Uses total binding energy."
+          },
+          {
+            "id": "choice-2",
+            "text": "Equal",
+            "rationale": "Ratios differ."
+          },
+          {
+            "id": "choice-3",
+            "text": "Cannot calculate",
+            "rationale": "Both mass numbers are given."
+          },
+          {
+            "id": "choice-4",
+            "text": "A",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-nuclear-mass-defect-conversion",
+    "title": "Mass defect conversion",
+    "conceptIds": [
+      "physics-nuclear-binding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A nucleus has mass defect 0.040 u. Using 1 u c²=931.5 MeV, find its binding energy in MeV.",
+      "solution": "0.040×931.5=37.26 MeV.",
+      "answer": {
+        "type": "numeric",
+        "value": "37.26"
+      }
+    }
+  },
+  {
+    "id": "q-nuclear-radius-ratio",
+    "title": "Nuclear radius scaling",
+    "conceptIds": [
+      "physics-nuclear-binding"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Using R=R₀A^(1/3), compare radii of nuclei with mass numbers 64 and 8. What is the ratio of the first to the second?",
+      "solution": "(64/8)^(1/3)=2.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "8",
+            "rationale": "Radius does not scale linearly with mass number."
+          },
+          {
+            "id": "choice-3",
+            "text": "4",
+            "rationale": "Not a square-root dependence."
+          },
+          {
+            "id": "choice-4",
+            "text": "1/2",
+            "rationale": "Ratio reversed."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-amine-nitrogen-groups",
+    "title": "Secondary amine recognition",
+    "conceptIds": [
+      "chem-amine-basicity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which is a secondary amine?",
+      "solution": "CH₃NHCH₂CH₃ has two carbon groups directly bonded to nitrogen.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "CH₃NH₂",
+            "rationale": "Primary."
+          },
+          {
+            "id": "choice-2",
+            "text": "CH₃NHCH₂CH₃",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "(CH₃)₃N",
+            "rationale": "Tertiary."
+          },
+          {
+            "id": "choice-4",
+            "text": "NH₃",
+            "rationale": "No carbon groups."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-amine-nh-count",
+    "title": "Tertiary amine N–H count",
+    "conceptIds": [
+      "chem-amine-basicity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many N–H bonds are present in neutral trimethylamine (CH₃)₃N?",
+      "solution": "All three ammonia hydrogens are replaced by methyl groups, leaving zero N–H bonds.",
+      "answer": {
+        "type": "numeric",
+        "value": "0"
+      }
+    }
+  },
+  {
+    "id": "q-aniline-lone-pair-basicity",
+    "title": "Aromatic amine basicity",
+    "conceptIds": [
+      "chem-amine-basicity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Why is aniline generally less basic than methylamine under comparable aqueous conditions?",
+      "solution": "Aniline's nitrogen lone pair participates in resonance with the aromatic ring, reducing its availability for protonation.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Aniline has no nitrogen",
+            "rationale": "It contains nitrogen."
+          },
+          {
+            "id": "choice-2",
+            "text": "Aniline cannot form a conjugate acid",
+            "rationale": "It can accept a proton."
+          },
+          {
+            "id": "choice-3",
+            "text": "Its nitrogen lone pair is delocalised into the ring",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "Methylamine has three nitrogen atoms",
+            "rationale": "It has one."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-diazonium-azo-linkage",
+    "title": "Azo coupling product",
+    "conceptIds": [
+      "chem-diazonium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which linkage identifies an azo compound formed through representative aromatic diazonium coupling?",
+      "solution": "An azo linkage contains two nitrogen atoms connected by a double bond.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "–O–",
+            "rationale": "Ether linkage."
+          },
+          {
+            "id": "choice-2",
+            "text": "–NH–",
+            "rationale": "Single nitrogen linkage."
+          },
+          {
+            "id": "choice-3",
+            "text": "–CO–",
+            "rationale": "Carbonyl group."
+          },
+          {
+            "id": "choice-4",
+            "text": "–N=N–",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-azo-nitrogen-count",
+    "title": "Azo linkage nitrogen count",
+    "conceptIds": [
+      "chem-diazonium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "How many nitrogen atoms in the azo linkage of one molecule represented by Ar–N=N–Ar′?",
+      "solution": "The azo linkage has two nitrogen atoms.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "q-diazonium-substitution-coupling",
+    "title": "Compare diazonium transformations",
+    "conceptIds": [
+      "chem-diazonium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Which distinction correctly compares representative diazonium substitution with azo coupling?",
+      "solution": "Representative substitution replaces the diazonium group with loss of N₂, whereas azo coupling retains the nitrogen pair in the azo product.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Substitution may release N₂; coupling retains the nitrogen pair",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "Both necessarily release all nitrogen atoms",
+            "rationale": "Coupling retains them."
+          },
+          {
+            "id": "choice-3",
+            "text": "Both necessarily retain a terminal diazonium group",
+            "rationale": "The product connectivity changes."
+          },
+          {
+            "id": "choice-4",
+            "text": "Azo coupling produces an ether linkage",
+            "rationale": "The characteristic linkage is –N=N–."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  }
+]

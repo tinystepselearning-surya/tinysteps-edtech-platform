@@ -35,6 +35,18 @@
         {
           "kind": "retrieval",
           "text": "Explain the compatibility rule and why (AB)ᵀ reverses factor order."
+        },
+        {
+          "kind": "explanation",
+          "text": "Matrix types. A row matrix has one row, a column matrix one column. Square matrices have equal row and column counts; rectangular nonsquare matrices do not. A zero matrix has every entry zero. A diagonal matrix is square with zero off-diagonal entries; a scalar matrix is a multiple of the identity. Upper or lower triangular matrices have zeros respectively below or above the diagonal. A symmetric real matrix satisfies Aᵀ=A; a skew-symmetric matrix satisfies Aᵀ=−A and has zero diagonal."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A=[[3,0],[0,3]] is scalar, diagonal, symmetric and both upper and lower triangular, but it is not the identity. B=[[0,4],[−4,0]] is skew-symmetric. Classifications need not be mutually exclusive."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify [[2,1],[0,2]] and [[0,−3],[3,0]]. Check: the first is upper triangular, neither diagonal nor symmetric; the second is skew-symmetric, neither symmetric nor triangular."
         }
       ]
     }
@@ -157,6 +169,18 @@
         {
           "kind": "retrieval",
           "text": "Draw a separate force diagram for each block and explain why internal tension cancels for the combined system."
+        },
+        {
+          "kind": "explanation",
+          "text": "Concurrent-force equilibrium. For coplanar concurrent forces, lines of action meet at one point. Translational equilibrium requires the vector sum of forces to vanish; in two dimensions this means ΣFx=0 and ΣFy=0. If an ideal point particle is initially stationary, it stays stationary. For a rigid body acted on only by concurrent forces, zero resultant also gives zero net torque about the common point; general rigid-body equilibrium additionally requires a torque check."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Two forces of 6 N east and 8 N north meet at a point. Their resultant has components (6,8) N and magnitude 10 N. Equilibrium requires a third force (−6,−8) N, of magnitude 10 N directed southwest, not merely a force of 10 N in an arbitrary direction."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A stationary knot is pulled by 12 N east and 5 N south. Determine the equilibrant. Check: 12 N west and 5 N north, magnitude 13 N."
         }
       ]
     }
@@ -198,6 +222,18 @@
         {
           "kind": "retrieval",
           "text": "Explain why friction may accelerate an object in the direction of its motion on a moving belt."
+        },
+        {
+          "kind": "explanation",
+          "text": "Rolling resistance. Rolling without slipping does not mean every contact force is zero. Static friction may supply a torque, but the instantaneous contact point on a stationary surface has zero velocity in ideal pure rolling. Real wheels and surfaces deform; this dissipates energy and causes rolling resistance. A simple empirical model uses Frr=Crr N, where Crr is dimensionless and depends on materials and conditions. It is not a universal dry-sliding friction law."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A loaded wheel system has total normal force 500 N and effective Crr=0.02 on a level road. The model gives rolling resistance 10 N. At constant speed on level ground, neglecting other drag, a forward force of 10 N balances it."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "At normal force 800 N and Crr=0.015, estimate rolling resistance. Check: 12 N; do not use the static-friction maximum as the actual rolling resistance."
         }
       ]
     }
@@ -279,6 +315,30 @@
         {
           "kind": "retrieval",
           "text": "Explain why the formal charges must sum to the species' overall charge."
+        },
+        {
+          "kind": "explanation",
+          "text": "Lattice enthalpy and ionic bonding. Ionic lattice formation enthalpy is the enthalpy change when gaseous ions form one mole of solid ionic compound. Lattice dissociation enthalpy reverses that process and sign. Stronger electrostatic attraction generally accompanies higher ionic charges and smaller ion separation, although lattice geometry matters. A Born–Haber cycle uses Hess's law to relate lattice enthalpy to formation from elements through atomisation, ionisation and electron gain."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Use illustrative NaCl data in kJ/mol: Na atomisation +108, Na ionisation +496, chlorine atomisation +121, Cl electron gain −349 and solid formation −411. The steps before lattice formation sum to +376. Thus lattice formation enthalpy = −411−376 = −787 kJ/mol; dissociation is +787 kJ/mol."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For a hypothetical ionic solid, all gas-ion preparation steps sum to +520 kJ/mol and standard solid formation is −280 kJ/mol. Calculate both lattice conventions. Check: formation −800, dissociation +800 kJ/mol."
+        },
+        {
+          "kind": "explanation",
+          "text": "Fajans' rule. Ionic bonding can have covalent character when a cation distorts an anion's electron cloud. Greater cation polarising power is associated with smaller size and higher charge; larger, more easily distorted anions have greater polarisability. These are qualitative trends, not exact percentages of covalent character."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Compare LiF and LiI: with the same cation, the larger iodide cloud is more polarisable than fluoride. Fajans' rule therefore predicts greater covalent character for LiI. The compounds are not classified by electronegativity alone in this comparison."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Compare NaCl and AlCl₃ using the same anion. Check: Al³⁺ has greater polarising power than Na⁺, so aluminium chloride is predicted to have greater covalent character."
         }
       ]
     }
@@ -361,6 +421,30 @@
         {
           "kind": "retrieval",
           "text": "Explain why the molecular-orbital model provides information about oxygen's magnetic behaviour that a simple Lewis drawing does not."
+        },
+        {
+          "kind": "explanation",
+          "text": "Metallic bonding. In a simple model of a metal, valence electrons are delocalised across many atomic sites rather than assigned to individual two-centre bonds. Attraction between the positive ion cores and delocalised electrons contributes to cohesion. Mobile electronic states permit electrical conduction, while nondirectional bonding helps explain the ability of many metals to deform without immediately breaking apart. The model does not predict exact conductivity or hardness."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A copper wire can conduct when an electric field drives its mobile electrons. By contrast, the ions in an ideal solid sodium chloride lattice are fixed in position and its electrons are not freely delocalised, so the solid is a poor conductor. Molten NaCl conducts by mobile ions, not by metallic bonding."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Explain why an ionic melt and a metal can both conduct, but through different carriers. Check: moving cations and anions carry current in the melt; mobile electrons carry current in the metal."
+        },
+        {
+          "kind": "explanation",
+          "text": "Homonuclear molecular orbital occupancy. For introductory valence MO diagrams of B₂, C₂ and N₂, the bonding π2p orbitals lie below bonding σ2p; for O₂ and F₂, the usual order is σ2p below π2p. In both cases, the paired degenerate π orbitals fill according to Hund's rule. Bond order is half the bonding minus antibonding electron count. Unpaired electrons give paramagnetism. The filled 1s core orbitals cancel in bond-order calculations."
+        },
+        {
+          "kind": "worked-example",
+          "text": "N₂ has 10 valence electrons: σ2s², σ*2s², π2p⁴, σ2p². Bonding electrons = 8, antibonding = 2, so bond order = 3; all paired. O₂ has 12 valence electrons: σ2s², σ*2s², σ2p², π2p⁴, π*2p². The last two occupy distinct degenerate π* orbitals, giving bond order (8−4)/2=2 and paramagnetism."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Predict bond order and magnetic behaviour of F₂ with 14 valence electrons using the O₂ order. Check: four electrons occupy the two π*2p orbitals; bond order (8−6)/2=1 and all electrons are paired."
         }
       ]
     }
@@ -408,22 +492,22 @@
           {
             "id": "choice-a",
             "text": "3 by 3",
-            "rationale": "These are inner dimensions, not product shape."
+            "rationale": "The common inner dimension controls compatibility but not the product dimensions."
           },
           {
             "id": "choice-b",
             "text": "2 by 4",
-            "rationale": "Correct."
+            "rationale": "The product keeps the two rows of A and four columns of B."
           },
           {
             "id": "choice-c",
             "text": "4 by 2",
-            "rationale": "Reverses outer dimensions."
+            "rationale": "This reverses the order of the two outer dimensions."
           },
           {
             "id": "choice-d",
             "text": "2 by 3",
-            "rationale": "This is A's shape."
+            "rationale": "This is the original shape of A rather than the resulting product."
           }
         ]
       }
@@ -514,22 +598,22 @@
           {
             "id": "choice-a",
             "text": "Unique solution",
-            "rationale": "Coefficient determinant is zero."
+            "rationale": "The equations are scalar multiples, so they do not determine a unique pair."
           },
           {
             "id": "choice-b",
             "text": "No solution",
-            "rationale": "Right-hand sides agree under scaling."
+            "rationale": "The second equation is exactly twice the first, including its right-hand side."
           },
           {
             "id": "choice-c",
             "text": "Infinitely many solutions",
-            "rationale": "Correct."
+            "rationale": "The two consistent equations define the same line with infinitely many points."
           },
           {
             "id": "choice-d",
             "text": "Exactly two solutions",
-            "rationale": "A consistent single linear constraint has infinitely many."
+            "rationale": "A consistent single linear constraint in two real variables defines a line, not two points."
           }
         ]
       }
@@ -706,22 +790,22 @@
           {
             "id": "choice-a",
             "text": "Trigonal planar",
-            "rationale": "Ignores the lone pair."
+            "rationale": "The lone pair on nitrogen means its molecular shape is not trigonal planar."
           },
           {
             "id": "choice-b",
             "text": "Tetrahedral",
-            "rationale": "Electron-domain geometry, not atom-only geometry."
+            "rationale": "Tetrahedral describes the electron-domain arrangement, not the arrangement of bonded atoms."
           },
           {
             "id": "choice-c",
             "text": "Trigonal pyramidal",
-            "rationale": "Correct."
+            "rationale": "Three bonded hydrogens and one lone pair give a trigonal pyramidal molecular shape."
           },
           {
             "id": "choice-d",
             "text": "Linear",
-            "rationale": "Three bonds are not collinear."
+            "rationale": "The three nitrogen–hydrogen bonds are not arranged along a single line."
           }
         ]
       }
@@ -749,22 +833,22 @@
           {
             "id": "choice-a",
             "text": "C=O bonds are nonpolar",
-            "rationale": "Individual bonds are polar."
+            "rationale": "Each carbon–oxygen bond is polar because of the electronegativity difference."
           },
           {
             "id": "choice-b",
             "text": "Bond dipoles cancel by symmetry",
-            "rationale": "Correct."
+            "rationale": "The equal and opposite bond dipoles cancel in the ideal linear molecule."
           },
           {
             "id": "choice-c",
             "text": "Oxygen has no lone pairs",
-            "rationale": "Each terminal oxygen has lone pairs."
+            "rationale": "Each terminal oxygen has lone pairs in the standard Lewis structure."
           },
           {
             "id": "choice-d",
             "text": "Carbon has an ionic bond",
-            "rationale": "CO₂ is covalent."
+            "rationale": "Carbon dioxide consists of covalent carbon–oxygen bonds rather than ionic bonds."
           }
         ]
       }
@@ -813,22 +897,22 @@
           {
             "id": "choice-a",
             "text": "All electrons are paired",
-            "rationale": "Inconsistent with ground-state paramagnetism."
+            "rationale": "A fully paired electron configuration would not explain the observed paramagnetism."
           },
           {
             "id": "choice-b",
             "text": "Two unpaired electrons",
-            "rationale": "Correct."
+            "rationale": "Two unpaired electrons occupy degenerate antibonding π orbitals in ground-state oxygen."
           },
           {
             "id": "choice-c",
             "text": "Bond order zero",
-            "rationale": "O₂ has bond order 2."
+            "rationale": "The molecular-orbital model predicts bond order two, not zero."
           },
           {
             "id": "choice-d",
             "text": "No antibonding occupancy",
-            "rationale": "Antibonding orbitals are occupied."
+            "rationale": "Antibonding orbitals are occupied, including the two singly occupied π* orbitals."
           }
         ]
       }
@@ -856,22 +940,22 @@
           {
             "id": "choice-a",
             "text": "Metallic bonding",
-            "rationale": "Neither liquid is metallic."
+            "rationale": "Neither water nor hydrogen sulfide is a metal with delocalised metallic bonding."
           },
           {
             "id": "choice-b",
             "text": "Identical dispersion only",
-            "rationale": "Hydrogen bonding distinguishes water."
+            "rationale": "Water has substantial hydrogen bonding in addition to dispersion interactions."
           },
           {
             "id": "choice-c",
             "text": "Hydrogen bonding between water molecules",
-            "rationale": "Correct."
+            "rationale": "Intermolecular hydrogen bonds require extra energy to overcome during vaporisation."
           },
           {
             "id": "choice-d",
             "text": "Breaking O−H covalent bonds during boiling",
-            "rationale": "Boiling does not normally break covalent bonds."
+            "rationale": "Ordinary boiling separates molecules without breaking their covalent O–H bonds."
           }
         ]
       }

@@ -1,0 +1,1508 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-physics-b067",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-motion-graphs",
+      "stem": "Using the graph, determine the displacement during the entire eight seconds.",
+      "choices": [
+        {
+          "text": "48 m",
+          "rationale": "That assumes constant 6 m/s for all eight seconds."
+        },
+        {
+          "text": "24 m",
+          "rationale": "This counts only the rectangle."
+        },
+        {
+          "text": "36 m",
+          "rationale": "Triangle area ½×4×6=12 m, plus rectangle 4×6=24 m."
+        },
+        {
+          "text": "12 m",
+          "rationale": "This counts only the triangle."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-b068",
+      "subject": "physics",
+      "unitId": "neet26-physics-03",
+      "conceptId": "physics-force-diagrams",
+      "stem": "Find the horizontal acceleration magnitude of the illustrated block.",
+      "choices": [
+        {
+          "text": "5 m/s²",
+          "rationale": "This ignores friction."
+        },
+        {
+          "text": "7 m/s²",
+          "rationale": "This adds forces acting in opposite directions."
+        },
+        {
+          "text": "9 m/s²",
+          "rationale": "This is net force in newtons, not acceleration."
+        },
+        {
+          "text": "3 m/s²",
+          "rationale": "Net horizontal force 15−6=9 N; divide by 3 kg."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-b069",
+      "subject": "physics",
+      "unitId": "neet26-physics-04",
+      "conceptId": "physics-work-power",
+      "stem": "What work does the illustrated force do over 0 to 3 m?",
+      "choices": [
+        {
+          "text": "15 J",
+          "rationale": "Trapezium area = (2+8)×3/2."
+        },
+        {
+          "text": "24 J",
+          "rationale": "This assumes final force throughout."
+        },
+        {
+          "text": "9 J",
+          "rationale": "This counts only the triangular increase above 2 N."
+        },
+        {
+          "text": "6 J",
+          "rationale": "This counts only the initial-force rectangle."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-b070",
+      "subject": "physics",
+      "unitId": "neet26-physics-11",
+      "conceptId": "physics-capacitance",
+      "stem": "What is the equivalent capacitance between A and B?",
+      "choices": [
+        {
+          "text": "8/3 μF",
+          "rationale": "This is the equivalent if connected in series."
+        },
+        {
+          "text": "12 μF",
+          "rationale": "Both capacitors share the same terminal voltage, so their capacitances add."
+        },
+        {
+          "text": "4 μF",
+          "rationale": "This ignores one branch."
+        },
+        {
+          "text": "32 μF",
+          "rationale": "The product alone is not an equivalent capacitance."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-b071",
+      "subject": "physics",
+      "unitId": "neet26-physics-12",
+      "conceptId": "physics-dc-networks",
+      "stem": "Find the current through the 4 Ω resistor.",
+      "choices": [
+        {
+          "text": "2.25 A",
+          "rationale": "This treats the 4 Ω resistor as alone across the source."
+        },
+        {
+          "text": "4.5 A",
+          "rationale": "This uses only the 2 Ω resistor."
+        },
+        {
+          "text": "1.5 A",
+          "rationale": "Series resistance is 6 Ω; I=9/6."
+        },
+        {
+          "text": "6 A",
+          "rationale": "This is total resistance numerically, not current."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-b072",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-ray-optics",
+      "stem": "Where does the ideal paraxial image form and what is its orientation?",
+      "choices": [
+        {
+          "text": "At F, upright and enlarged",
+          "rationale": "At C the image is at C, not the focus."
+        },
+        {
+          "text": "Behind the mirror, upright",
+          "rationale": "That occurs for an object inside the focal length."
+        },
+        {
+          "text": "At infinity, inverted",
+          "rationale": "A distant image occurs for an object at the focus."
+        },
+        {
+          "text": "At C, inverted and same size",
+          "rationale": "An object at the centre of curvature gives a real, inverted, unit-magnitude image."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-b073",
+      "subject": "physics",
+      "unitId": "neet26-physics-17",
+      "conceptId": "physics-photoelectric",
+      "stem": "For the stopping-potential versus frequency graph shown, which physical constant equals the slope multiplied by the elementary charge e?",
+      "choices": [
+        {
+          "text": "Planck constant h",
+          "rationale": "eVs=hν−φ, so slope=h/e."
+        },
+        {
+          "text": "Work function φ",
+          "rationale": "Work function controls the intercept, not slope."
+        },
+        {
+          "text": "Speed of light c",
+          "rationale": "The graph slope is not c/e."
+        },
+        {
+          "text": "Electron mass",
+          "rationale": "Electron mass does not enter this linear relationship."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-b074",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-dimensions",
+      "stem": "Ignoring zero error, what reading follows the stated scale information?",
+      "choices": [
+        {
+          "text": "12.04 mm",
+          "rationale": "This would use a least count of 0.01 mm."
+        },
+        {
+          "text": "12.4 mm",
+          "rationale": "Main scale plus 4×0.1 mm gives 12.4 mm."
+        },
+        {
+          "text": "16 mm",
+          "rationale": "The fourth vernier mark contributes only 0.4 mm."
+        },
+        {
+          "text": "11.6 mm",
+          "rationale": "A positive vernier reading is added to the main scale."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-b058",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-08",
+      "conceptId": "chem-integrated-rate",
+      "stem": "What is the first-order rate constant?",
+      "choices": [
+        {
+          "text": "−0.20 min⁻¹",
+          "rationale": "The rate constant is positive; the plot slope is negative."
+        },
+        {
+          "text": "0.20 min⁻¹",
+          "rationale": "For first order, ln[A]=ln[A]₀−kt; slope is −k."
+        },
+        {
+          "text": "5 min",
+          "rationale": "This is the reciprocal of k, a time."
+        },
+        {
+          "text": "0.20 mol/L",
+          "rationale": "First-order k has inverse-time units."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-b059",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-12",
+      "conceptId": "chem-crystal-field",
+      "stem": "For an octahedral d³ ion, how are the three d electrons arranged in the lower set in the usual ground-state picture?",
+      "choices": [
+        {
+          "text": "Two in one t2g and one in eg",
+          "rationale": "There is no need to occupy the higher set for d³."
+        },
+        {
+          "text": "All three in one t2g orbital",
+          "rationale": "One orbital holds at most two electrons."
+        },
+        {
+          "text": "One electron in each of the three t2g orbitals",
+          "rationale": "Hund's rule favours singly occupying degenerate lower orbitals first."
+        },
+        {
+          "text": "One in each eg plus one in t2g",
+          "rationale": "This raises energy unnecessarily."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-b060",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-05",
+      "conceptId": "chem-vapour-pressure",
+      "stem": "What is the partial pressure of A at the marked mole fraction?",
+      "choices": [
+        {
+          "text": "180 mmHg",
+          "rationale": "This uses mole fraction 0.75."
+        },
+        {
+          "text": "240 mmHg",
+          "rationale": "This is the pure-component vapour pressure."
+        },
+        {
+          "text": "960 mmHg",
+          "rationale": "This divides by mole fraction instead of multiplying."
+        },
+        {
+          "text": "60 mmHg",
+          "rationale": "For ideal behaviour pA=xA pA°=0.25×240."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-b061",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-04",
+      "conceptId": "chem-enthalpy",
+      "stem": "What are forward activation energy and reaction energy change respectively, using the stated levels?",
+      "choices": [
+        {
+          "text": "60 kJ/mol and −50 kJ/mol",
+          "rationale": "Ea=140−80; products minus reactants=30−80."
+        },
+        {
+          "text": "110 kJ/mol and +50 kJ/mol",
+          "rationale": "110 is reverse activation energy; sign of reaction change is reversed."
+        },
+        {
+          "text": "140 kJ/mol and 30 kJ/mol",
+          "rationale": "These are absolute plotted levels, not differences."
+        },
+        {
+          "text": "50 kJ/mol and −60 kJ/mol",
+          "rationale": "These interchange the two energy differences."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b086",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell-division",
+      "conceptId": "neet-bio-cell-division-03",
+      "stem": "Which stage is most consistent with homologous chromosome pairs aligned at the spindle equator?",
+      "choices": [
+        {
+          "text": "Mitotic metaphase",
+          "rationale": "Individual replicated chromosomes align rather than homologous bivalents."
+        },
+        {
+          "text": "Metaphase I of meiosis",
+          "rationale": "Homologous bivalents align at the equator before separation in meiosis I."
+        },
+        {
+          "text": "Anaphase II",
+          "rationale": "Sister chromatids separate in anaphase II."
+        },
+        {
+          "text": "Telophase I",
+          "rationale": "Homologues have already segregated at telophase I."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b087",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-movement",
+      "conceptId": "neet-bio-movement-02",
+      "stem": "During ordinary shortening, what happens to the length of X representing the thick-filament region?",
+      "choices": [
+        {
+          "text": "It becomes zero",
+          "rationale": "Thick filaments remain intact."
+        },
+        {
+          "text": "It doubles",
+          "rationale": "Contraction does not extend thick filaments."
+        },
+        {
+          "text": "It remains approximately constant",
+          "rationale": "The A band corresponds to thick-filament length; sliding changes overlap, not filament length."
+        },
+        {
+          "text": "It shortens in direct proportion to sarcomere length",
+          "rationale": "The I band and H zone narrow instead."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b088",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-populations",
+      "conceptId": "neet-bio-populations-02",
+      "stem": "What happens to absolute net growth rate as the population approaches K in the ideal model?",
+      "choices": [
+        {
+          "text": "It increases without limit",
+          "rationale": "Density dependence limits growth near carrying capacity."
+        },
+        {
+          "text": "It remains at its maximum value",
+          "rationale": "Maximum absolute growth occurs at K/2."
+        },
+        {
+          "text": "It becomes equal to K per unit time regardless of r",
+          "rationale": "Growth also depends on intrinsic growth rate and N."
+        },
+        {
+          "text": "It approaches zero",
+          "rationale": "The factor (1−N/K) approaches zero."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b089",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-04",
+      "stem": "Using the stated energy values, what percentage of producer energy reaches the secondary-consumer level?",
+      "choices": [
+        {
+          "text": "1%",
+          "rationale": "100/10000×100=1%, after two ten-percent transfers."
+        },
+        {
+          "text": "10%",
+          "rationale": "That is the efficiency of one transfer only."
+        },
+        {
+          "text": "0.1%",
+          "rationale": "This would correspond to three ten-percent transfers."
+        },
+        {
+          "text": "100%",
+          "rationale": "Energy is lost between trophic levels."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ],
+  "diagrams": [
+    {
+      "questionId": "neet19-7-physics-b067",
+      "title": "Velocity–time graph",
+      "alt": "Velocity rises linearly from 0 at 0 s to 6 m/s at 4 s, then remains 6 m/s until 8 s.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 295,
+          "y2": 150
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 42,
+          "y2": 18
+        },
+        {
+          "kind": "text",
+          "x": 283,
+          "y": 173,
+          "text": "t (s)"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 15,
+          "text": "v (m/s)"
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 162,
+          "y2": 42
+        },
+        {
+          "kind": "line",
+          "x1": 162,
+          "y1": 42,
+          "x2": 282,
+          "y2": 42
+        },
+        {
+          "kind": "text",
+          "x": 31,
+          "y": 46,
+          "text": "6"
+        },
+        {
+          "kind": "text",
+          "x": 38,
+          "y": 168,
+          "text": "0"
+        },
+        {
+          "kind": "text",
+          "x": 158,
+          "y": 168,
+          "text": "4"
+        },
+        {
+          "kind": "text",
+          "x": 278,
+          "y": 168,
+          "text": "8"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-physics-b068",
+      "title": "Forces on a horizontal block",
+      "alt": "A block of mass 3 kg has a 15 N rightward force and 6 N leftward friction; vertical forces balance.",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 113,
+          "y": 56,
+          "width": 94,
+          "height": 66
+        },
+        {
+          "kind": "text",
+          "x": 135,
+          "y": 93,
+          "text": "3 kg"
+        },
+        {
+          "kind": "line",
+          "x1": 207,
+          "y1": 89,
+          "x2": 292,
+          "y2": 89
+        },
+        {
+          "kind": "path",
+          "d": "M292 89l-10 -5v10z"
+        },
+        {
+          "kind": "text",
+          "x": 235,
+          "y": 77,
+          "text": "15 N"
+        },
+        {
+          "kind": "line",
+          "x1": 113,
+          "y1": 89,
+          "x2": 30,
+          "y2": 89
+        },
+        {
+          "kind": "path",
+          "d": "M30 89l10 -5v10z"
+        },
+        {
+          "kind": "text",
+          "x": 44,
+          "y": 77,
+          "text": "6 N"
+        },
+        {
+          "kind": "line",
+          "x1": 20,
+          "y1": 122,
+          "x2": 300,
+          "y2": 122
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-physics-b069",
+      "title": "Force–displacement graph",
+      "alt": "Force increases linearly from 2 N at x=0 to 8 N at x=3 m.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 295,
+          "y2": 150
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 42,
+          "y2": 18
+        },
+        {
+          "kind": "text",
+          "x": 283,
+          "y": 173,
+          "text": "x (m)"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 15,
+          "text": "F (N)"
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 124,
+          "x2": 258,
+          "y2": 30
+        },
+        {
+          "kind": "text",
+          "x": 21,
+          "y": 128,
+          "text": "2"
+        },
+        {
+          "kind": "text",
+          "x": 21,
+          "y": 34,
+          "text": "8"
+        },
+        {
+          "kind": "text",
+          "x": 37,
+          "y": 168,
+          "text": "0"
+        },
+        {
+          "kind": "text",
+          "x": 253,
+          "y": 168,
+          "text": "3"
+        },
+        {
+          "kind": "line",
+          "x1": 258,
+          "y1": 30,
+          "x2": 258,
+          "y2": 150
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-physics-b070",
+      "title": "Parallel capacitors",
+      "alt": "Two branches each connect terminals A and B. The upper capacitor is 4 μF and the lower capacitor 8 μF.",
+      "elements": [
+        {
+          "kind": "text",
+          "x": 9,
+          "y": 84,
+          "text": "A"
+        },
+        {
+          "kind": "text",
+          "x": 299,
+          "y": 84,
+          "text": "B"
+        },
+        {
+          "kind": "line",
+          "x1": 27,
+          "y1": 80,
+          "x2": 65,
+          "y2": 80
+        },
+        {
+          "kind": "line",
+          "x1": 255,
+          "y1": 80,
+          "x2": 293,
+          "y2": 80
+        },
+        {
+          "kind": "line",
+          "x1": 65,
+          "y1": 35,
+          "x2": 65,
+          "y2": 125
+        },
+        {
+          "kind": "line",
+          "x1": 255,
+          "y1": 35,
+          "x2": 255,
+          "y2": 125
+        },
+        {
+          "kind": "line",
+          "x1": 65,
+          "y1": 35,
+          "x2": 150,
+          "y2": 35
+        },
+        {
+          "kind": "line",
+          "x1": 170,
+          "y1": 35,
+          "x2": 255,
+          "y2": 35
+        },
+        {
+          "kind": "line",
+          "x1": 150,
+          "y1": 20,
+          "x2": 150,
+          "y2": 50
+        },
+        {
+          "kind": "line",
+          "x1": 170,
+          "y1": 20,
+          "x2": 170,
+          "y2": 50
+        },
+        {
+          "kind": "line",
+          "x1": 65,
+          "y1": 125,
+          "x2": 150,
+          "y2": 125
+        },
+        {
+          "kind": "line",
+          "x1": 170,
+          "y1": 125,
+          "x2": 255,
+          "y2": 125
+        },
+        {
+          "kind": "line",
+          "x1": 150,
+          "y1": 110,
+          "x2": 150,
+          "y2": 140
+        },
+        {
+          "kind": "line",
+          "x1": 170,
+          "y1": 110,
+          "x2": 170,
+          "y2": 140
+        },
+        {
+          "kind": "text",
+          "x": 137,
+          "y": 65,
+          "text": "4 μF"
+        },
+        {
+          "kind": "text",
+          "x": 137,
+          "y": 155,
+          "text": "8 μF"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-physics-b071",
+      "title": "Series circuit",
+      "alt": "An ideal 9 V source drives a single loop containing a 2 Ω resistor and a 4 Ω resistor in series.",
+      "elements": [
+        {
+          "kind": "path",
+          "d": "M48 35H102M158 35H195M251 35H278V140H176M144 140H48V35"
+        },
+        {
+          "kind": "rect",
+          "x": 102,
+          "y": 24,
+          "width": 56,
+          "height": 22
+        },
+        {
+          "kind": "rect",
+          "x": 195,
+          "y": 24,
+          "width": 56,
+          "height": 22
+        },
+        {
+          "kind": "text",
+          "x": 118,
+          "y": 18,
+          "text": "2 Ω"
+        },
+        {
+          "kind": "text",
+          "x": 211,
+          "y": 18,
+          "text": "4 Ω"
+        },
+        {
+          "kind": "line",
+          "x1": 144,
+          "y1": 122,
+          "x2": 144,
+          "y2": 158
+        },
+        {
+          "kind": "line",
+          "x1": 176,
+          "y1": 130,
+          "x2": 176,
+          "y2": 150
+        },
+        {
+          "kind": "text",
+          "x": 149,
+          "y": 175,
+          "text": "9 V"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-physics-b072",
+      "title": "Concave mirror object positions",
+      "alt": "A concave mirror is on the right, focus F 10 cm to its left and centre C 20 cm to its left. The object is at C.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 25,
+          "y1": 100,
+          "x2": 294,
+          "y2": 100
+        },
+        {
+          "kind": "path",
+          "d": "M276 35Q315 100 276 165"
+        },
+        {
+          "kind": "circle",
+          "cx": 180,
+          "cy": 100,
+          "r": 3
+        },
+        {
+          "kind": "circle",
+          "cx": 80,
+          "cy": 100,
+          "r": 3
+        },
+        {
+          "kind": "text",
+          "x": 176,
+          "y": 118,
+          "text": "F"
+        },
+        {
+          "kind": "text",
+          "x": 76,
+          "y": 118,
+          "text": "C"
+        },
+        {
+          "kind": "line",
+          "x1": 80,
+          "y1": 100,
+          "x2": 80,
+          "y2": 48
+        },
+        {
+          "kind": "path",
+          "d": "M80 48l-5 10h10z"
+        },
+        {
+          "kind": "text",
+          "x": 45,
+          "y": 35,
+          "text": "Object"
+        },
+        {
+          "kind": "text",
+          "x": 218,
+          "y": 135,
+          "text": "Mirror"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-physics-b073",
+      "title": "Photoelectric stopping-potential graph",
+      "alt": "The horizontal axis is frequency ν, vertical is stopping potential Vs. A straight line crosses Vs=0 at ν₀ then increases.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 295,
+          "y2": 150
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 42,
+          "y2": 18
+        },
+        {
+          "kind": "text",
+          "x": 283,
+          "y": 173,
+          "text": "ν"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 15,
+          "text": "Vs"
+        },
+        {
+          "kind": "line",
+          "x1": 98,
+          "y1": 150,
+          "x2": 278,
+          "y2": 30
+        },
+        {
+          "kind": "text",
+          "x": 87,
+          "y": 170,
+          "text": "ν₀"
+        },
+        {
+          "kind": "text",
+          "x": 34,
+          "y": 168,
+          "text": "0"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-physics-b074",
+      "title": "Vernier instrument readout (not to scale)",
+      "alt": "Main-scale reading immediately before vernier zero is 12 mm. The fourth vernier division coincides with a main-scale mark; least count is 0.1 mm.",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 20,
+          "y": 20,
+          "width": 280,
+          "height": 135
+        },
+        {
+          "kind": "text",
+          "x": 34,
+          "y": 48,
+          "text": "Main scale: 12 mm"
+        },
+        {
+          "kind": "text",
+          "x": 34,
+          "y": 80,
+          "text": "Coincidence: 4th division"
+        },
+        {
+          "kind": "text",
+          "x": 34,
+          "y": 112,
+          "text": "Least count: 0.1 mm"
+        },
+        {
+          "kind": "text",
+          "x": 34,
+          "y": 141,
+          "text": "Schematic readout"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-chemistry-b058",
+      "title": "First-order reaction plot",
+      "alt": "The vertical axis ln[A] and horizontal time t. The line slopes downward with slope −0.20 min⁻¹.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 295,
+          "y2": 150
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 42,
+          "y2": 18
+        },
+        {
+          "kind": "text",
+          "x": 283,
+          "y": 173,
+          "text": "t (min)"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 15,
+          "text": "ln[A]"
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 32,
+          "x2": 282,
+          "y2": 135
+        },
+        {
+          "kind": "text",
+          "x": 120,
+          "y": 63,
+          "text": "slope = −0.20 min⁻¹"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-chemistry-b059",
+      "title": "Octahedral d-orbital splitting",
+      "alt": "Two upper levels labelled eg, three lower levels labelled t2g; arrow Δo indicates energy separation.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 35,
+          "y1": 150,
+          "x2": 35,
+          "y2": 20
+        },
+        {
+          "kind": "path",
+          "d": "M35 20l-5 10h10z"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 15,
+          "text": "E"
+        },
+        {
+          "kind": "line",
+          "x1": 110,
+          "y1": 48,
+          "x2": 158,
+          "y2": 48
+        },
+        {
+          "kind": "line",
+          "x1": 170,
+          "y1": 48,
+          "x2": 218,
+          "y2": 48
+        },
+        {
+          "kind": "text",
+          "x": 234,
+          "y": 52,
+          "text": "eg"
+        },
+        {
+          "kind": "line",
+          "x1": 80,
+          "y1": 125,
+          "x2": 128,
+          "y2": 125
+        },
+        {
+          "kind": "line",
+          "x1": 140,
+          "y1": 125,
+          "x2": 188,
+          "y2": 125
+        },
+        {
+          "kind": "line",
+          "x1": 200,
+          "y1": 125,
+          "x2": 248,
+          "y2": 125
+        },
+        {
+          "kind": "text",
+          "x": 259,
+          "y": 130,
+          "text": "t2g"
+        },
+        {
+          "kind": "line",
+          "x1": 60,
+          "y1": 48,
+          "x2": 60,
+          "y2": 125
+        },
+        {
+          "kind": "text",
+          "x": 67,
+          "y": 90,
+          "text": "Δo"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-chemistry-b060",
+      "title": "Raoult-law graph",
+      "alt": "Partial pressure pA rises linearly from 0 at xA=0 to 240 mmHg at xA=1. Marked xA=0.25.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 295,
+          "y2": 150
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 42,
+          "y2": 18
+        },
+        {
+          "kind": "text",
+          "x": 283,
+          "y": 173,
+          "text": "xA"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 15,
+          "text": "pA"
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 282,
+          "y2": 30
+        },
+        {
+          "kind": "text",
+          "x": 10,
+          "y": 34,
+          "text": "240"
+        },
+        {
+          "kind": "text",
+          "x": 37,
+          "y": 168,
+          "text": "0"
+        },
+        {
+          "kind": "text",
+          "x": 278,
+          "y": 168,
+          "text": "1"
+        },
+        {
+          "kind": "line",
+          "x1": 102,
+          "y1": 150,
+          "x2": 102,
+          "y2": 120
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 120,
+          "x2": 102,
+          "y2": 120
+        },
+        {
+          "kind": "text",
+          "x": 86,
+          "y": 168,
+          "text": "0.25"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-chemistry-b061",
+      "title": "Reaction energy profile",
+      "alt": "Reactants are at 80 kJ/mol, transition state at 140 kJ/mol, and products at 30 kJ/mol.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 295,
+          "y2": 150
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 42,
+          "y2": 18
+        },
+        {
+          "kind": "text",
+          "x": 283,
+          "y": 173,
+          "text": "Progress"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 15,
+          "text": "E"
+        },
+        {
+          "kind": "path",
+          "d": "M50 95H90C120 95 120 20 170 20S220 135 260 135H285"
+        },
+        {
+          "kind": "text",
+          "x": 52,
+          "y": 86,
+          "text": "80"
+        },
+        {
+          "kind": "text",
+          "x": 150,
+          "y": 17,
+          "text": "140"
+        },
+        {
+          "kind": "text",
+          "x": 250,
+          "y": 126,
+          "text": "30"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-biology-b086",
+      "title": "Chromosome arrangement schematic",
+      "alt": "Two homologous chromosomes form a paired group at the equator; each consists of two sister chromatids.",
+      "elements": [
+        {
+          "kind": "circle",
+          "cx": 160,
+          "cy": 88,
+          "r": 72
+        },
+        {
+          "kind": "line",
+          "x1": 90,
+          "y1": 88,
+          "x2": 230,
+          "y2": 88
+        },
+        {
+          "kind": "path",
+          "d": "M128 57l22 56m0 -56l-22 56"
+        },
+        {
+          "kind": "path",
+          "d": "M169 57l22 56m0 -56l-22 56"
+        },
+        {
+          "kind": "text",
+          "x": 105,
+          "y": 173,
+          "text": "Paired homologues"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-biology-b087",
+      "title": "Sarcomere schematic",
+      "alt": "Two Z lines delimit a sarcomere. The central thick-filament segment is labelled X; thin filaments extend inward from both Z lines.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 32,
+          "y1": 40,
+          "x2": 32,
+          "y2": 140
+        },
+        {
+          "kind": "line",
+          "x1": 288,
+          "y1": 40,
+          "x2": 288,
+          "y2": 140
+        },
+        {
+          "kind": "text",
+          "x": 24,
+          "y": 30,
+          "text": "Z"
+        },
+        {
+          "kind": "text",
+          "x": 280,
+          "y": 30,
+          "text": "Z"
+        },
+        {
+          "kind": "line",
+          "x1": 32,
+          "y1": 58,
+          "x2": 135,
+          "y2": 58
+        },
+        {
+          "kind": "line",
+          "x1": 32,
+          "y1": 70,
+          "x2": 135,
+          "y2": 70
+        },
+        {
+          "kind": "line",
+          "x1": 185,
+          "y1": 58,
+          "x2": 288,
+          "y2": 58
+        },
+        {
+          "kind": "line",
+          "x1": 185,
+          "y1": 70,
+          "x2": 288,
+          "y2": 70
+        },
+        {
+          "kind": "line",
+          "x1": 105,
+          "y1": 88,
+          "x2": 215,
+          "y2": 88
+        },
+        {
+          "kind": "line",
+          "x1": 105,
+          "y1": 100,
+          "x2": 215,
+          "y2": 100
+        },
+        {
+          "kind": "line",
+          "x1": 105,
+          "y1": 117,
+          "x2": 215,
+          "y2": 117
+        },
+        {
+          "kind": "line",
+          "x1": 105,
+          "y1": 138,
+          "x2": 215,
+          "y2": 138
+        },
+        {
+          "kind": "line",
+          "x1": 105,
+          "y1": 132,
+          "x2": 105,
+          "y2": 144
+        },
+        {
+          "kind": "line",
+          "x1": 215,
+          "y1": 132,
+          "x2": 215,
+          "y2": 144
+        },
+        {
+          "kind": "text",
+          "x": 155,
+          "y": 160,
+          "text": "X"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-biology-b088",
+      "title": "Logistic growth graph",
+      "alt": "Population size rises in an S-shaped curve and approaches horizontal line K, the carrying capacity.",
+      "elements": [
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 295,
+          "y2": 150
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 150,
+          "x2": 42,
+          "y2": 18
+        },
+        {
+          "kind": "text",
+          "x": 283,
+          "y": 173,
+          "text": "Time"
+        },
+        {
+          "kind": "text",
+          "x": 8,
+          "y": 15,
+          "text": "N"
+        },
+        {
+          "kind": "path",
+          "d": "M43 147C105 146 113 132 145 86S211 30 282 30"
+        },
+        {
+          "kind": "line",
+          "x1": 42,
+          "y1": 30,
+          "x2": 288,
+          "y2": 30
+        },
+        {
+          "kind": "text",
+          "x": 294,
+          "y": 34,
+          "text": "K"
+        }
+      ]
+    },
+    {
+      "questionId": "neet19-7-biology-b089",
+      "title": "Energy pyramid",
+      "alt": "Three trophic levels: producers 10,000 kJ, primary consumers 1,000 kJ and secondary consumers 100 kJ.",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 25,
+          "y": 120,
+          "width": 270,
+          "height": 42
+        },
+        {
+          "kind": "text",
+          "x": 82,
+          "y": 145,
+          "text": "Producers: 10,000 kJ"
+        },
+        {
+          "kind": "rect",
+          "x": 65,
+          "y": 70,
+          "width": 190,
+          "height": 42
+        },
+        {
+          "kind": "text",
+          "x": 81,
+          "y": 95,
+          "text": "Primary: 1,000 kJ"
+        },
+        {
+          "kind": "rect",
+          "x": 104,
+          "y": 20,
+          "width": 112,
+          "height": 42
+        },
+        {
+          "kind": "text",
+          "x": 109,
+          "y": 44,
+          "text": "Secondary: 100 kJ"
+        }
+      ]
+    }
+  ]
+}

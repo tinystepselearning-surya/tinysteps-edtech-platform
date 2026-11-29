@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "ap26-bank-math-001",
+    "chapterId": "ap26-mathematics-functions",
+    "conceptId": "ap26-mathematics-functions-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the real domain of f(x)=√(x−2)/(x−5).",
+    "options": [
+      "[2,5) ∪ (5,∞)",
+      "(2,∞)",
+      "[2,∞)",
+      "ℝ excluding 5"
+    ],
+    "answer": 0,
+    "solution": "The radicand requires x≥2; the denominator additionally excludes x=5.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-002",
+    "chapterId": "ap26-mathematics-functions",
+    "conceptId": "ap26-mathematics-functions-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For f(x)=(2x+1)/3, find f⁻¹(5).",
+    "options": [
+      "8",
+      "7",
+      "3",
+      "11"
+    ],
+    "answer": 1,
+    "solution": "Set (2x+1)/3=5. Then 2x=14, so x=7.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-003",
+    "chapterId": "ap26-mathematics-induction",
+    "conceptId": "ap26-mathematics-induction-topic-1",
+    "subject": "mathematics",
+    "difficulty": "foundation",
+    "stem": "When proving P(n) for all integers n≥4 by induction, which base case is needed?",
+    "options": [
+      "P(1) only",
+      "P(5) only",
+      "P(4)",
+      "P(0)"
+    ],
+    "answer": 2,
+    "solution": "The base must establish the first integer in the claimed range, n=4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-004",
+    "chapterId": "ap26-mathematics-induction",
+    "conceptId": "ap26-mathematics-induction-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "To prove 6 divides 7ⁿ−1, write 7ᵏ⁺¹−1 in terms of 7ᵏ−1.",
+    "options": [
+      "7(7ᵏ−1)−6",
+      "6(7ᵏ−1)",
+      "7ᵏ−1+6",
+      "7(7ᵏ−1)+6"
+    ],
+    "answer": 3,
+    "solution": "Expansion gives 7ᵏ⁺¹−7+6=7ᵏ⁺¹−1; both terms are divisible by 6 under the hypothesis.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-005",
+    "chapterId": "ap26-mathematics-matrices",
+    "conceptId": "ap26-mathematics-matrices-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For A with rows (1,2),(0,3), what is the (1,2) entry of A²?",
+    "options": [
+      "8",
+      "4",
+      "6",
+      "2"
+    ],
+    "answer": 0,
+    "solution": "Row one times column two is 1×2+2×3=8.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-006",
+    "chapterId": "ap26-mathematics-matrices",
+    "conceptId": "ap26-mathematics-matrices-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Solve x+y=5 and 2x−y=4 for x.",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "solution": "Adding equations gives 3x=9, so x=3 and y=2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-007",
+    "chapterId": "ap26-mathematics-complex",
+    "conceptId": "ap26-mathematics-complex-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate (3+4i)(2−i).",
+    "options": [
+      "10−5i",
+      "6+8i",
+      "10+5i",
+      "2+5i"
+    ],
+    "answer": 2,
+    "solution": "Expand to 6−3i+8i−4i²=10+5i.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-008",
+    "chapterId": "ap26-mathematics-complex",
+    "conceptId": "ap26-mathematics-complex-topic-2",
+    "subject": "mathematics",
+    "difficulty": "foundation",
+    "stem": "What is the principal argument of −1+i?",
+    "options": [
+      "π/4",
+      "−π/4",
+      "−3π/4",
+      "3π/4"
+    ],
+    "answer": 3,
+    "solution": "The point lies in quadrant II, at an angle π−π/4=3π/4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-009",
+    "chapterId": "ap26-mathematics-demoivre",
+    "conceptId": "ap26-mathematics-demoivre-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate (cos(π/6)+i sin(π/6))⁶.",
+    "options": [
+      "−1",
+      "1",
+      "i",
+      "−i"
+    ],
+    "answer": 0,
+    "solution": "De Moivre multiplies the argument by 6, giving cos π+i sin π=−1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-010",
+    "chapterId": "ap26-mathematics-demoivre",
+    "conceptId": "ap26-mathematics-demoivre-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "What is the product of the three cube roots of unity?",
+    "options": [
+      "3",
+      "1",
+      "−1",
+      "0"
+    ],
+    "answer": 1,
+    "solution": "The roots are 1, ω, ω²; their product is ω³=1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-011",
+    "chapterId": "ap26-mathematics-quadratic",
+    "conceptId": "ap26-mathematics-quadratic-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For x²−5x+6=0, what is the sum of reciprocals of the roots?",
+    "options": [
+      "1/6",
+      "5",
+      "5/6",
+      "6/5"
+    ],
+    "answer": 2,
+    "solution": "The sum is (α+β)/(αβ)=5/6.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-012",
+    "chapterId": "ap26-mathematics-quadratic",
+    "conceptId": "ap26-mathematics-quadratic-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the minimum value of 2x²−8x+11 over real x.",
+    "options": [
+      "−3",
+      "11",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "solution": "Complete the square: 2(x−2)²+3, minimum 3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-013",
+    "chapterId": "ap26-mathematics-equations",
+    "conceptId": "ap26-mathematics-equations-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For x³−4x²+x+6=0, what is the product of its three roots?",
+    "options": [
+      "−6",
+      "6",
+      "4",
+      "−4"
+    ],
+    "answer": 0,
+    "solution": "For a monic cubic, the product equals the negative of the constant term.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-014",
+    "chapterId": "ap26-mathematics-equations",
+    "conceptId": "ap26-mathematics-equations-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "If α and β solve x²−3x+2=0, which equation has roots α+1 and β+1?",
+    "options": [
+      "x²−5x+2=0",
+      "x²−5x+6=0",
+      "x²−3x+2=0",
+      "x²−4x+4=0"
+    ],
+    "answer": 1,
+    "solution": "The original roots are 1 and 2; shifted roots 2 and 3 give (x−2)(x−3).",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-015",
+    "chapterId": "ap26-mathematics-counting",
+    "conceptId": "ap26-mathematics-counting-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "How many distinct arrangements of the letters in LEVEL exist?",
+    "options": [
+      "60",
+      "20",
+      "30",
+      "120"
+    ],
+    "answer": 2,
+    "solution": "Five letters contain two Ls and two Es, giving 5!/(2!2!)=30.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-016",
+    "chapterId": "ap26-mathematics-counting",
+    "conceptId": "ap26-mathematics-counting-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A team of 3 is selected from 5 girls and 4 boys. How many teams contain exactly 2 girls?",
+    "options": [
+      "20",
+      "30",
+      "60",
+      "40"
+    ],
+    "answer": 3,
+    "solution": "Choose two girls in 10 ways and one boy in 4 ways: 10×4=40.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-017",
+    "chapterId": "ap26-mathematics-binomial",
+    "conceptId": "ap26-mathematics-binomial-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the coefficient of x³ in (1+2x)⁵.",
+    "options": [
+      "80",
+      "40",
+      "20",
+      "160"
+    ],
+    "answer": 0,
+    "solution": "The coefficient is C(5,3)×2³=10×8=80.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-018",
+    "chapterId": "ap26-mathematics-binomial",
+    "conceptId": "ap26-mathematics-binomial-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Using only the linear term of the binomial expansion, approximate √1.04.",
+    "options": [
+      "1.01",
+      "1.02",
+      "1.04",
+      "1.08"
+    ],
+    "answer": 1,
+    "solution": "For small u, (1+u)^(1/2)≈1+u/2; u=.04 gives 1.02.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-019",
+    "chapterId": "ap26-mathematics-partial-fractions",
+    "conceptId": "ap26-mathematics-partial-fractions-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Write (2x+1)/(x−1)² = A/(x−1)+B/(x−1)². Find B.",
+    "options": [
+      "0",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 2,
+    "solution": "Multiply by (x−1)²: 2x+1=A(x−1)+B. Substituting x=1 gives B=3; comparison of x coefficients gives A=2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-020",
+    "chapterId": "ap26-mathematics-partial-fractions",
+    "conceptId": "ap26-mathematics-partial-fractions-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the polynomial part when (x²+3x+4)/(x+1) is divided.",
+    "options": [
+      "x+3",
+      "x−2",
+      "x²+2",
+      "x+2"
+    ],
+    "answer": 3,
+    "solution": "Multiplying (x+1)(x+2)=x²+3x+2 leaves remainder 2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-021",
+    "chapterId": "ap26-mathematics-trig-ratios",
+    "conceptId": "ap26-mathematics-trig-ratios-topic-1",
+    "subject": "mathematics",
+    "difficulty": "foundation",
+    "stem": "What is the fundamental period of sin(3x)?",
+    "options": [
+      "2π/3",
+      "3π",
+      "π/3",
+      "2π"
+    ],
+    "answer": 0,
+    "solution": "The argument must increase by 2π, so x increases by 2π/3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-022",
+    "chapterId": "ap26-mathematics-trig-ratios",
+    "conceptId": "ap26-mathematics-trig-ratios-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "If sin θ=3/5 and θ is acute, find sin 2θ.",
+    "options": [
+      "12/25",
+      "24/25",
+      "7/25",
+      "3/5"
+    ],
+    "answer": 1,
+    "solution": "cos θ=4/5, so 2sin θ cos θ=24/25.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-023",
+    "chapterId": "ap26-mathematics-trig-equations",
+    "conceptId": "ap26-mathematics-trig-equations-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "How many solutions of sin x=1/2 lie in [0,2π)?",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "solution": "They are π/6 and 5π/6.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-024",
+    "chapterId": "ap26-mathematics-trig-equations",
+    "conceptId": "ap26-mathematics-trig-equations-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Solve cos 2x=0 for x in [0,π/2).",
+    "options": [
+      "π/2",
+      "0",
+      "π/8",
+      "π/4"
+    ],
+    "answer": 3,
+    "solution": "2x lies in [0,π), so 2x=π/2 and x=π/4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-025",
+    "chapterId": "ap26-mathematics-inverse-trig",
+    "conceptId": "ap26-mathematics-inverse-trig-topic-1",
+    "subject": "mathematics",
+    "difficulty": "foundation",
+    "stem": "Evaluate arcsin(−1/2) in its principal range.",
+    "options": [
+      "−π/6",
+      "7π/6",
+      "−5π/6",
+      "π/6"
+    ],
+    "answer": 0,
+    "solution": "The principal arcsine range is [−π/2,π/2]; −π/6 has sine −1/2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-026",
+    "chapterId": "ap26-mathematics-inverse-trig",
+    "conceptId": "ap26-mathematics-inverse-trig-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate arctan 1 + arctan(−1/√3).",
+    "options": [
+      "π/6",
+      "π/12",
+      "5π/12",
+      "−π/12"
+    ],
+    "answer": 1,
+    "solution": "The principal angles are π/4 and −π/6, whose sum is π/12.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-027",
+    "chapterId": "ap26-mathematics-hyperbolic-functions",
+    "conceptId": "ap26-mathematics-hyperbolic-functions-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate sinh(ln 2).",
+    "options": [
+      "1/2",
+      "2",
+      "3/4",
+      "5/4"
+    ],
+    "answer": 2,
+    "solution": "sinh x=(eˣ−e⁻ˣ)/2; substitute 2 and 1/2 to obtain 3/4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-028",
+    "chapterId": "ap26-mathematics-hyperbolic-functions",
+    "conceptId": "ap26-mathematics-hyperbolic-functions-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "If sinh x=3/4 and x is real, find cosh x.",
+    "options": [
+      "−5/4",
+      "1/4",
+      "7/4",
+      "5/4"
+    ],
+    "answer": 3,
+    "solution": "cosh²x=1+9/16=25/16 and cosh x is positive.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-029",
+    "chapterId": "ap26-mathematics-triangles",
+    "conceptId": "ap26-mathematics-triangles-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Two sides of a triangle measure 3 and 5 with included angle 60°. Find the third side.",
+    "options": [
+      "√19",
+      "√34",
+      "√15",
+      "7"
+    ],
+    "answer": 0,
+    "solution": "Cosine rule: c²=9+25−2×3×5×1/2=19.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-030",
+    "chapterId": "ap26-mathematics-triangles",
+    "conceptId": "ap26-mathematics-triangles-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the area of a triangle with sides 5 and 8 enclosing 30°.",
+    "options": [
+      "5",
+      "10",
+      "20",
+      "40"
+    ],
+    "answer": 1,
+    "solution": "Area=(1/2)ab sin C=20×1/2=10.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-031",
+    "chapterId": "ap26-mathematics-vector-addition",
+    "conceptId": "ap26-mathematics-vector-addition-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For a=(2,−1,3) and b=(1,4,−2), find 2a+b.",
+    "options": [
+      "(5,−2,4)",
+      "(4,3,6)",
+      "(5,2,4)",
+      "(3,3,1)"
+    ],
+    "answer": 2,
+    "solution": "Double a to (4,−2,6), then add b componentwise.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-032",
+    "chapterId": "ap26-mathematics-vector-addition",
+    "conceptId": "ap26-mathematics-vector-addition-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the midpoint of position vectors (1,2,3) and (5,−2,7).",
+    "options": [
+      "(6,0,10)",
+      "(2,−2,2)",
+      "(3,2,5)",
+      "(3,0,5)"
+    ],
+    "answer": 3,
+    "solution": "Average each pair of components: (3,0,5).",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-033",
+    "chapterId": "ap26-mathematics-vector-products",
+    "conceptId": "ap26-mathematics-vector-products-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the area of the parallelogram formed by (2,0,0) and (0,3,0).",
+    "options": [
+      "6",
+      "3",
+      "5",
+      "√13"
+    ],
+    "answer": 0,
+    "solution": "The magnitude of the cross product (0,0,6) is 6.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-034",
+    "chapterId": "ap26-mathematics-vector-products",
+    "conceptId": "ap26-mathematics-vector-products-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the scalar triple product of (1,0,0), (0,2,0), (0,0,3) in that order.",
+    "options": [
+      "5",
+      "6",
+      "0",
+      "−6"
+    ],
+    "answer": 1,
+    "solution": "The cross product of the second and third vectors is (6,0,0); dot with the first gives 6.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-035",
+    "chapterId": "ap26-mathematics-dispersion",
+    "conceptId": "ap26-mathematics-dispersion-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the population variance of 2,4,6.",
+    "options": [
+      "2",
+      "16/3",
+      "8/3",
+      "4"
+    ],
+    "answer": 2,
+    "solution": "Mean is 4; squared deviations are 4,0,4; divide their sum by 3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-036",
+    "chapterId": "ap26-mathematics-dispersion",
+    "conceptId": "ap26-mathematics-dispersion-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A dataset has mean 40 and standard deviation 6. Find its coefficient of variation.",
+    "options": [
+      "6.67%",
+      "24%",
+      "40%",
+      "15%"
+    ],
+    "answer": 3,
+    "solution": "CV=(6/40)×100%=15%.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-037",
+    "chapterId": "ap26-mathematics-probability",
+    "conceptId": "ap26-mathematics-probability-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A and B are mutually exclusive with probabilities .3 and .4. Find P(A∪B).",
+    "options": [
+      "0.7",
+      "0.12",
+      "0.1",
+      "0.58"
+    ],
+    "answer": 0,
+    "solution": "Disjoint events have zero intersection, so add .3 and .4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-038",
+    "chapterId": "ap26-mathematics-probability",
+    "conceptId": "ap26-mathematics-probability-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "P(A)=.5 and P(A∩B)=.2. Find P(B given A).",
+    "options": [
+      "0.25",
+      "0.4",
+      "0.1",
+      "0.7"
+    ],
+    "answer": 1,
+    "solution": "Conditional probability is P(A∩B)/P(A)=.2/.5=.4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-039",
+    "chapterId": "ap26-mathematics-random-variables",
+    "conceptId": "ap26-mathematics-random-variables-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "X takes 0 and 4 with probabilities 1/4 and 3/4. Find E[X].",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 2,
+    "solution": "Weighted mean is 0×1/4+4×3/4=3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-040",
+    "chapterId": "ap26-mathematics-random-variables",
+    "conceptId": "ap26-mathematics-random-variables-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A binomial variable has n=8 and p=1/4. Find its variance.",
+    "options": [
+      "2",
+      "6",
+      "0.75",
+      "1.5"
+    ],
+    "answer": 3,
+    "solution": "Variance=np(1−p)=8×1/4×3/4=1.5.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-041",
+    "chapterId": "ap26-mathematics-locus",
+    "conceptId": "ap26-mathematics-locus-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Which locus is equidistant from (2,0) and (−2,0)?",
+    "options": [
+      "x=0",
+      "y=0",
+      "x=2",
+      "y=x"
+    ],
+    "answer": 0,
+    "solution": "Equate squared distances: (x−2)²+y²=(x+2)²+y², yielding x=0.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-042",
+    "chapterId": "ap26-mathematics-locus",
+    "conceptId": "ap26-mathematics-locus-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A point is at distance 3 from the origin. Which equation describes its locus?",
+    "options": [
+      "x²−y²=9",
+      "x²+y²=9",
+      "x²+y²=3",
+      "x+y=3"
+    ],
+    "answer": 1,
+    "solution": "The distance formula gives √(x²+y²)=3, hence squared distance 9.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-043",
+    "chapterId": "ap26-mathematics-axes",
+    "conceptId": "ap26-mathematics-axes-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "The origin is shifted to (2,3) without rotation. Find the new coordinates of (5,7).",
+    "options": [
+      "(−3,−4)",
+      "(5,7)",
+      "(3,4)",
+      "(7,10)"
+    ],
+    "answer": 2,
+    "solution": "Subtract the new origin from the old coordinates.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-044",
+    "chapterId": "ap26-mathematics-axes",
+    "conceptId": "ap26-mathematics-axes-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Axes rotate anticlockwise by 90°. Find the new coordinates of old point (2,5).",
+    "options": [
+      "(−5,2)",
+      "(2,5)",
+      "(−2,−5)",
+      "(5,−2)"
+    ],
+    "answer": 3,
+    "solution": "For axes rotation, X=x cosθ+y sinθ=y and Y=−x sinθ+y cosθ=−x.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-045",
+    "chapterId": "ap26-mathematics-straight-lines",
+    "conceptId": "ap26-mathematics-straight-lines-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the slope of the line 3x−2y+8=0.",
+    "options": [
+      "3/2",
+      "−3/2",
+      "2/3",
+      "−2/3"
+    ],
+    "answer": 0,
+    "solution": "Rearrange to y=(3/2)x+4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-046",
+    "chapterId": "ap26-mathematics-straight-lines",
+    "conceptId": "ap26-mathematics-straight-lines-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the perpendicular distance of (1,2) from 3x+4y−1=0.",
+    "options": [
+      "5",
+      "2",
+      "1",
+      "10"
+    ],
+    "answer": 1,
+    "solution": "Distance = absolute value of (3+8−1) divided by √(9+16) = 10/5 = 2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-047",
+    "chapterId": "ap26-mathematics-line-pairs",
+    "conceptId": "ap26-mathematics-line-pairs-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Which pair of lines is represented by x²−y²=0?",
+    "options": [
+      "y=x and y=2x",
+      "x=1 and y=1",
+      "y=x and y=−x",
+      "x=0 and y=0"
+    ],
+    "answer": 2,
+    "solution": "Factor as (x−y)(x+y)=0.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-048",
+    "chapterId": "ap26-mathematics-line-pairs",
+    "conceptId": "ap26-mathematics-line-pairs-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "What is the distance between parallel lines y=2 and y=7?",
+    "options": [
+      "9",
+      "2",
+      "7",
+      "5"
+    ],
+    "answer": 3,
+    "solution": "Both lines are horizontal, so perpendicular separation equals the absolute difference 7−2=5.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-049",
+    "chapterId": "ap26-mathematics-circles",
+    "conceptId": "ap26-mathematics-circles-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the radius of x²+y²−6x+4y−12=0.",
+    "options": [
+      "5",
+      "3",
+      "√12",
+      "√13"
+    ],
+    "answer": 0,
+    "solution": "Complete squares: (x−3)²+(y+2)²=25.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-050",
+    "chapterId": "ap26-mathematics-circles",
+    "conceptId": "ap26-mathematics-circles-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A circle of radius 5 has a chord at distance 3 from its centre. Find chord length.",
+    "options": [
+      "10",
+      "8",
+      "4",
+      "6"
+    ],
+    "answer": 1,
+    "solution": "Half chord=√(25−9)=4, so total length is 8.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-051",
+    "chapterId": "ap26-mathematics-circle-systems",
+    "conceptId": "ap26-mathematics-circle-systems-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the radical axis of x²+y²=9 and (x−2)²+y²=9.",
+    "options": [
+      "x=2",
+      "y=0",
+      "x=1",
+      "y=1"
+    ],
+    "answer": 2,
+    "solution": "Subtract equations to obtain 4x−4=0.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-052",
+    "chapterId": "ap26-mathematics-circle-systems",
+    "conceptId": "ap26-mathematics-circle-systems-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Two circles of radii 3 and 4 intersect, with centre separation √13. Find the acute angle between their tangents at an intersection.",
+    "options": [
+      "30°",
+      "45°",
+      "90°",
+      "60°"
+    ],
+    "answer": 3,
+    "solution": "The angle between radii at their intersection satisfies cos θ=(9+16−13)/(2×3×4)=1/2. Thus θ=60°, also the acute angle between their perpendicular tangents.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-053",
+    "chapterId": "ap26-mathematics-parabola",
+    "conceptId": "ap26-mathematics-parabola-topic-1",
+    "subject": "mathematics",
+    "difficulty": "foundation",
+    "stem": "Find the focus of y²=12x.",
+    "options": [
+      "(3,0)",
+      "(0,3)",
+      "(6,0)",
+      "(−3,0)"
+    ],
+    "answer": 0,
+    "solution": "Compare with y²=4ax: a=3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-054",
+    "chapterId": "ap26-mathematics-parabola",
+    "conceptId": "ap26-mathematics-parabola-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the length of the latus rectum of x²=8y.",
+    "options": [
+      "16",
+      "8",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "solution": "For x²=4ay, a=2 and latus rectum length is 4a=8.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-055",
+    "chapterId": "ap26-mathematics-ellipse",
+    "conceptId": "ap26-mathematics-ellipse-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the eccentricity of x²/25+y²/9=1.",
+    "options": [
+      "5/4",
+      "2/5",
+      "4/5",
+      "3/5"
+    ],
+    "answer": 2,
+    "solution": "c²=a²−b²=16, so e=c/a=4/5.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-056",
+    "chapterId": "ap26-mathematics-ellipse",
+    "conceptId": "ap26-mathematics-ellipse-topic-2",
+    "subject": "mathematics",
+    "difficulty": "foundation",
+    "stem": "Find the radius of the auxiliary circle of x²/16+y²/4=1.",
+    "options": [
+      "2",
+      "√20",
+      "8",
+      "4"
+    ],
+    "answer": 3,
+    "solution": "The auxiliary circle of the ellipse has radius equal to its semi-major axis a=4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-057",
+    "chapterId": "ap26-mathematics-hyperbola",
+    "conceptId": "ap26-mathematics-hyperbola-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the asymptotes of x²/9−y²/16=1.",
+    "options": [
+      "y=±(4/3)x",
+      "y=±(3/4)x",
+      "y=±x",
+      "y=±4x"
+    ],
+    "answer": 0,
+    "solution": "For standard hyperbola, slopes are ±b/a=±4/3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-058",
+    "chapterId": "ap26-mathematics-hyperbola",
+    "conceptId": "ap26-mathematics-hyperbola-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Which line is tangent at the right-hand vertex of x²/9−y²/16=1?",
+    "options": [
+      "y=0",
+      "x=3",
+      "x=−3",
+      "y=4"
+    ],
+    "answer": 1,
+    "solution": "The right-hand vertex is (3,0). The tangent there is perpendicular to the horizontal transverse axis, hence x=3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-059",
+    "chapterId": "ap26-mathematics-space-coordinates",
+    "conceptId": "ap26-mathematics-space-coordinates-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the centroid of points (0,0,0), (3,6,0), (6,0,9).",
+    "options": [
+      "(3,3,3)",
+      "(2,3,3)",
+      "(3,2,3)",
+      "(9,6,9)"
+    ],
+    "answer": 2,
+    "solution": "Average the three coordinates separately.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-060",
+    "chapterId": "ap26-mathematics-space-coordinates",
+    "conceptId": "ap26-mathematics-space-coordinates-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the distance between (1,2,3) and (4,6,3).",
+    "options": [
+      "7",
+      "√7",
+      "25",
+      "5"
+    ],
+    "answer": 3,
+    "solution": "Difference vector (3,4,0) has magnitude √(9+16)=5.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-061",
+    "chapterId": "ap26-mathematics-direction-cosines",
+    "conceptId": "ap26-mathematics-direction-cosines-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For direction ratios 2,−3,6, find the positive-length-normalized direction cosines.",
+    "options": [
+      "(2/7,−3/7,6/7)",
+      "(2/11,−3/11,6/11)",
+      "(2,−3,6)",
+      "(2/5,−3/5,6/5)"
+    ],
+    "answer": 0,
+    "solution": "Magnitude=√(4+9+36)=7; divide all ratios by 7.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-062",
+    "chapterId": "ap26-mathematics-direction-cosines",
+    "conceptId": "ap26-mathematics-direction-cosines-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A unit direction has l=1/3, m=2/3 and positive n. Find n.",
+    "options": [
+      "4/9",
+      "2/3",
+      "1/3",
+      "√5/3"
+    ],
+    "answer": 1,
+    "solution": "l²+m²+n²=1 gives n²=1−5/9=4/9.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-063",
+    "chapterId": "ap26-mathematics-planes",
+    "conceptId": "ap26-mathematics-planes-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Which plane passes through (1,2,3) with normal (2,0,1)?",
+    "options": [
+      "x+2y+z−8=0",
+      "2x+y−5=0",
+      "2x+z−5=0",
+      "2x+z+5=0"
+    ],
+    "answer": 2,
+    "solution": "Use 2(x−1)+(z−3)=0.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-064",
+    "chapterId": "ap26-mathematics-planes",
+    "conceptId": "ap26-mathematics-planes-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the angle between planes x+y=1 and x−y=2.",
+    "options": [
+      "0°",
+      "45°",
+      "60°",
+      "90°"
+    ],
+    "answer": 3,
+    "solution": "Normal vectors (1,1,0) and (1,−1,0) have zero dot product.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-065",
+    "chapterId": "ap26-mathematics-limits",
+    "conceptId": "ap26-mathematics-limits-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate lim x→0 sin(5x)/x.",
+    "options": [
+      "5",
+      "1",
+      "0",
+      "1/5"
+    ],
+    "answer": 0,
+    "solution": "Rewrite as 5 sin(5x)/(5x); the standard limit is 1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-066",
+    "chapterId": "ap26-mathematics-limits",
+    "conceptId": "ap26-mathematics-limits-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For f(x)=x² when x≠2 and f(2)=k, find k for continuity at 2.",
+    "options": [
+      "8",
+      "4",
+      "2",
+      "0"
+    ],
+    "answer": 1,
+    "solution": "Continuity requires f(2)=lim x→2 x²=4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-067",
+    "chapterId": "ap26-mathematics-derivatives",
+    "conceptId": "ap26-mathematics-derivatives-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Differentiate ln(3x+1) for x>−1/3.",
+    "options": [
+      "3 ln x",
+      "1/x",
+      "3/(3x+1)",
+      "1/(3x+1)"
+    ],
+    "answer": 2,
+    "solution": "Apply the chain rule: derivative of ln u is u′/u, with u′=3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-068",
+    "chapterId": "ap26-mathematics-derivatives",
+    "conceptId": "ap26-mathematics-derivatives-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the second derivative of x⁴−2x².",
+    "options": [
+      "4x³−4x",
+      "12x−4",
+      "4x²−2",
+      "12x²−4"
+    ],
+    "answer": 3,
+    "solution": "First derivative is 4x³−4x; differentiate again.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-069",
+    "chapterId": "ap26-mathematics-derivative-applications",
+    "conceptId": "ap26-mathematics-derivative-applications-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A circle's radius increases at 2 cm/s. At radius 3 cm find the rate of area increase.",
+    "options": [
+      "12π cm²/s",
+      "6π cm²/s",
+      "9π cm²/s",
+      "4π cm²/s"
+    ],
+    "answer": 0,
+    "solution": "Differentiate A=πr²: dA/dt=2πr dr/dt=12π.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-070",
+    "chapterId": "ap26-mathematics-derivative-applications",
+    "conceptId": "ap26-mathematics-derivative-applications-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "At what x does f(x)=x³−3x have a local minimum?",
+    "options": [
+      "3",
+      "1",
+      "−1",
+      "0"
+    ],
+    "answer": 1,
+    "solution": "f′=3x²−3 vanishes at ±1. f″=6x is positive at 1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-071",
+    "chapterId": "ap26-mathematics-integration",
+    "conceptId": "ap26-mathematics-integration-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate ∫2x cos(x²) dx.",
+    "options": [
+      "2sin x+C",
+      "−sin(x²)+C",
+      "sin(x²)+C",
+      "cos(x²)+C"
+    ],
+    "answer": 2,
+    "solution": "Set u=x², du=2x dx; integrate cos u to sin u.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-072",
+    "chapterId": "ap26-mathematics-integration",
+    "conceptId": "ap26-mathematics-integration-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate ∫1/[x(x+1)] dx on x>0.",
+    "options": [
+      "ln x+ln(x+1)+C",
+      "1/x+C",
+      "ln(x²+x)+C",
+      "ln x−ln(x+1)+C"
+    ],
+    "answer": 3,
+    "solution": "Decompose as 1/x−1/(x+1), then integrate both terms.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-073",
+    "chapterId": "ap26-mathematics-definite-integrals",
+    "conceptId": "ap26-mathematics-definite-integrals-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate ∫₀² 3x² dx.",
+    "options": [
+      "8",
+      "12",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "solution": "Antiderivative x³ gives 8−0.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-074",
+    "chapterId": "ap26-mathematics-definite-integrals",
+    "conceptId": "ap26-mathematics-definite-integrals-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the area under y=2x from x=1 to x=3.",
+    "options": [
+      "9",
+      "8",
+      "4",
+      "6"
+    ],
+    "answer": 1,
+    "solution": "Integrate 2x: [x²]₁³=9−1=8.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-075",
+    "chapterId": "ap26-mathematics-differential-equations",
+    "conceptId": "ap26-mathematics-differential-equations-topic-1",
+    "subject": "mathematics",
+    "difficulty": "foundation",
+    "stem": "What is the order of y″+3y′+y=0?",
+    "options": [
+      "3",
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "solution": "Order is the highest derivative present, y″.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-076",
+    "chapterId": "ap26-mathematics-differential-equations",
+    "conceptId": "ap26-mathematics-differential-equations-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Solve dy/dx=2y with y(0)=3.",
+    "options": [
+      "y=2e^(3x)",
+      "y=3+2x",
+      "y=e^(2x)+3",
+      "y=3e^(2x)"
+    ],
+    "answer": 3,
+    "solution": "Separate dy/y=2dx; y=Ce^(2x), and y(0)=3 sets C=3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-077",
+    "chapterId": "ap26-mathematics-matrices",
+    "conceptId": "ap26-mathematics-matrices-topic-2",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "For which k do x+y=2 and 2x+2y=k have infinitely many solutions?",
+    "options": [
+      "4",
+      "2",
+      "0",
+      "Any real k"
+    ],
+    "answer": 0,
+    "solution": "The second left side is twice the first. Its right side must also be twice 2, so k=4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-078",
+    "chapterId": "ap26-mathematics-probability",
+    "conceptId": "ap26-mathematics-probability-topic-2",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "A box is chosen equally from A and B. A has 3 red out of 4 balls; B has 1 red out of 4. Given red, find P(A).",
+    "options": [
+      "3/8",
+      "3/4",
+      "1/2",
+      "1/4"
+    ],
+    "answer": 1,
+    "solution": "Bayes: P(A and red)=3/8, total red probability=3/8+1/8=1/2. Ratio=3/4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-079",
+    "chapterId": "ap26-mathematics-derivatives",
+    "conceptId": "ap26-mathematics-derivatives-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Differentiate cosh(2x).",
+    "options": [
+      "−2sinh(2x)",
+      "2cosh(2x)",
+      "2sinh(2x)",
+      "sinh(2x)"
+    ],
+    "answer": 2,
+    "solution": "Derivative of cosh u is sinh u; inner derivative is 2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-math-080",
+    "chapterId": "ap26-mathematics-differential-equations",
+    "conceptId": "ap26-mathematics-differential-equations-topic-3",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "Solve y′+y=1 with y(0)=0.",
+    "options": [
+      "eˣ−1",
+      "1+e^(−x)",
+      "x",
+      "1−e^(−x)"
+    ],
+    "answer": 3,
+    "solution": "The integrating factor eˣ gives (eˣy)′=eˣ. Thus y=1+Ce^(−x), and C=−1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]

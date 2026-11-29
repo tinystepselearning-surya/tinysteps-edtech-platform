@@ -1,0 +1,2 @@
+import {seriesAudit,independentSeries} from '../packages/academy/tg-eapcet/series-bank.ts';
+console.log(JSON.stringify({...seriesAudit(),papers:['engineering','agriculture-pharmacy'].flatMap(stream=>independentSeries(stream).map(p=>({stream,paper:p.index,questions:p.cells.reduce((n,c)=>n+c.selected.length,0),subjects:p.cells.map(c=>({subject:c.subject,questions:c.selected.length,chapters:c.chapterGroupsRepresented,registeredChapterGroups:c.registeredChapterGroups,answerPositions:c.answerPositions}))})))},null,2));

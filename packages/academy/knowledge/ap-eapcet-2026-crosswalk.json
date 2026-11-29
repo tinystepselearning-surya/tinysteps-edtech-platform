@@ -1,0 +1,5277 @@
+{
+  "schemaVersion": 1,
+  "exam": "ap-eapcet",
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "checkedOn": "2026-11-29",
+  "headingInventoryComplete": true,
+  "clauseCoverageVerified": false,
+  "currentCycleVerified": false,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "sources": {
+    "engineering": {
+      "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Syllabus_Engineering.pdf",
+      "pageCount": 14
+    },
+    "agriculture-pharmacy": {
+      "url": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Syllabus_Agriculture_and_Pharmacy.pdf",
+      "pageCount": 19
+    }
+  },
+  "candidateSources": {
+    "jee": {
+      "path": "packages/academy/knowledge/jee-main-2026-reference.json",
+      "blob": "79a95f66305aca51bce8500151cb5a72c0666b26"
+    },
+    "neet": {
+      "branch": "dev/edx-19-1-neet-foundation",
+      "path": "packages/academy/neet/registry.json",
+      "blob": "34d138e0b9382f466301b89f2b4befb1eff5e3c9",
+      "status": "external-branch-candidate-only"
+    },
+    "tg": {
+      "branch": "dev/edx-22a-tg-eapcet",
+      "path": "packages/academy/tg-eapcet/programme.ts",
+      "blob": "31d08a0f18cc01ec0746a8ea984419622869d4c7",
+      "status": "external-branch-candidate-only"
+    }
+  },
+  "units": [
+    {
+      "id": "ap26-mathematics-functions",
+      "subject": "mathematics",
+      "ordinal": 1,
+      "title": "Functions",
+      "officialHeading": "algebra-a",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-functions-topic-1",
+          "title": "domain and range",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-functions-topic-2",
+          "title": "inverse and function categories",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-functions",
+        "math-function-types"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [
+        "tg-functions"
+      ],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-induction",
+      "subject": "mathematics",
+      "ordinal": 2,
+      "title": "Proof by induction",
+      "officialHeading": "algebra-b",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-induction-topic-1",
+          "title": "base and induction steps",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-induction-topic-2",
+          "title": "divisibility arguments",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-matrices",
+      "subject": "mathematics",
+      "ordinal": 3,
+      "title": "Matrix algebra",
+      "officialHeading": "algebra-c",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-matrices-topic-1",
+          "title": "matrix products and transpose",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-matrices-topic-2",
+          "title": "rank and consistency",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-matrices-topic-3",
+          "title": "inversion and linear systems",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-matrix-operations",
+        "math-determinant",
+        "math-linear-systems"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-complex",
+      "subject": "mathematics",
+      "ordinal": 4,
+      "title": "Complex arithmetic",
+      "officialHeading": "algebra-d",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-complex-topic-1",
+          "title": "Cartesian and polar forms",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-complex-topic-2",
+          "title": "modulus and argument",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-complex-plane",
+        "math-complex-arithmetic"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-demoivre",
+      "subject": "mathematics",
+      "ordinal": 5,
+      "title": "De Moivre and roots",
+      "officialHeading": "algebra-e",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-demoivre-topic-1",
+          "title": "integer and fractional powers",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-demoivre-topic-2",
+          "title": "roots of unity",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-quadratic",
+      "subject": "mathematics",
+      "ordinal": 6,
+      "title": "Quadratic expressions",
+      "officialHeading": "algebra-f",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-quadratic-topic-1",
+          "title": "roots and signs",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-quadratic-topic-2",
+          "title": "inequalities and extrema",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-quadratic-roots"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-equations",
+      "subject": "mathematics",
+      "ordinal": 7,
+      "title": "Polynomial equations",
+      "officialHeading": "algebra-g",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-equations-topic-1",
+          "title": "root coefficient relations",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-equations-topic-2",
+          "title": "reciprocal and transformed equations",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-quadratic-roots"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-counting",
+      "subject": "mathematics",
+      "ordinal": 8,
+      "title": "Combinatorics",
+      "officialHeading": "algebra-h",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-counting-topic-1",
+          "title": "repeated and circular arrangements",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-counting-topic-2",
+          "title": "selection with restrictions",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-counting-rule",
+        "math-permutations",
+        "math-combinations"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-binomial",
+      "subject": "mathematics",
+      "ordinal": 9,
+      "title": "Binomial expansions",
+      "officialHeading": "algebra-i",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-binomial-topic-1",
+          "title": "integral and rational powers",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-binomial-topic-2",
+          "title": "approximations",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-binomial-terms",
+        "math-binomial-applications"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-partial-fractions",
+      "subject": "mathematics",
+      "ordinal": 10,
+      "title": "Rational decomposition",
+      "officialHeading": "algebra-j",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-partial-fractions-topic-1",
+          "title": "repeated and irreducible factors",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-partial-fractions-topic-2",
+          "title": "improper fractions and power series",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-integration-methods"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-trig-ratios",
+      "subject": "mathematics",
+      "ordinal": 11,
+      "title": "Trigonometric transformations",
+      "officialHeading": "trigonometry-a",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-trig-ratios-topic-1",
+          "title": "periodicity and graphs",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-trig-ratios-topic-2",
+          "title": "compound and multiple angles",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-trig-ratios-topic-3",
+          "title": "sum-product identities",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-trig-functions",
+        "math-trig-identities"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-trig-equations",
+      "subject": "mathematics",
+      "ordinal": 12,
+      "title": "Trigonometric equations",
+      "officialHeading": "trigonometry-b",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-trig-equations-topic-1",
+          "title": "general solutions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-trig-equations-topic-2",
+          "title": "elementary equations",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-trig-identities"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-inverse-trig",
+      "subject": "mathematics",
+      "ordinal": 13,
+      "title": "Inverse trigonometry",
+      "officialHeading": "trigonometry-c",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-inverse-trig-topic-1",
+          "title": "bijective restrictions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-inverse-trig-topic-2",
+          "title": "graphs and identities",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-inverse-trig"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-hyperbolic-functions",
+      "subject": "mathematics",
+      "ordinal": 14,
+      "title": "Hyperbolic functions",
+      "officialHeading": "trigonometry-d",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-hyperbolic-functions-topic-1",
+          "title": "exponential definitions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-hyperbolic-functions-topic-2",
+          "title": "inverse graphs",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-hyperbolic-functions-topic-3",
+          "title": "addition identities",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-triangles",
+      "subject": "mathematics",
+      "ordinal": 15,
+      "title": "Triangle relations",
+      "officialHeading": "trigonometry-e",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-triangles-topic-1",
+          "title": "sine and cosine rules",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-triangles-topic-2",
+          "title": "half angles and areas",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-triangles-topic-3",
+          "title": "inscribed and escribed circles",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-vector-addition",
+      "subject": "mathematics",
+      "ordinal": 16,
+      "title": "Vector addition",
+      "officialHeading": "vector-algebra-a",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-vector-addition-topic-1",
+          "title": "linear combinations",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-vector-addition-topic-2",
+          "title": "coordinates",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-vector-addition-topic-3",
+          "title": "line and plane representations",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-vector-components",
+        "math-space-lines"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-vector-products",
+      "subject": "mathematics",
+      "ordinal": 17,
+      "title": "Vector products",
+      "officialHeading": "vector-algebra-b",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-vector-products-topic-1",
+          "title": "projections and areas",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-vector-products-topic-2",
+          "title": "triple products",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-vector-products-topic-3",
+          "title": "coplanarity and skew distance",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-dot-product",
+        "math-cross-product",
+        "math-skew-distance"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-dispersion",
+      "subject": "mathematics",
+      "ordinal": 18,
+      "title": "Data dispersion",
+      "officialHeading": "dispersion-probability-a",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-dispersion-topic-1",
+          "title": "variance and deviations",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-dispersion-topic-2",
+          "title": "coefficient of variation",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-data-dispersion"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-probability",
+      "subject": "mathematics",
+      "ordinal": 19,
+      "title": "Probability",
+      "officialHeading": "dispersion-probability-b",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-probability-topic-1",
+          "title": "event algebra",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-probability-topic-2",
+          "title": "conditional probability and Bayes",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-probability-events",
+        "math-conditional-probability"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-random-variables",
+      "subject": "mathematics",
+      "ordinal": 20,
+      "title": "Discrete random variables",
+      "officialHeading": "dispersion-probability-c",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-random-variables-topic-1",
+          "title": "expectation and variance",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-random-variables-topic-2",
+          "title": "binomial and Poisson models",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-random-variable"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-locus",
+      "subject": "mathematics",
+      "ordinal": 21,
+      "title": "Loci",
+      "officialHeading": "coordinate-geometry-a",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-locus-topic-1",
+          "title": "construct equations from geometric conditions",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-plane-distance"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-axes",
+      "subject": "mathematics",
+      "ordinal": 22,
+      "title": "Coordinate transformations",
+      "officialHeading": "coordinate-geometry-b",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-axes-topic-1",
+          "title": "translations",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-axes-topic-2",
+          "title": "rotations",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-straight-lines",
+      "subject": "mathematics",
+      "ordinal": 23,
+      "title": "Lines in a plane",
+      "officialHeading": "coordinate-geometry-c",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-straight-lines-topic-1",
+          "title": "line forms and intersections",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-straight-lines-topic-2",
+          "title": "angles and distances",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-straight-lines-topic-3",
+          "title": "families and concurrence",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-straight-lines",
+        "math-triangle-centres"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-line-pairs",
+      "subject": "mathematics",
+      "ordinal": 24,
+      "title": "Pairs of lines",
+      "officialHeading": "coordinate-geometry-d",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-line-pairs-topic-1",
+          "title": "homogeneous quadratics",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-line-pairs-topic-2",
+          "title": "bisectors and parallel pairs",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-straight-lines"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-circles",
+      "subject": "mathematics",
+      "ordinal": 25,
+      "title": "Circle geometry",
+      "officialHeading": "coordinate-geometry-e",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-circles-topic-1",
+          "title": "equations and tangents",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-circles-topic-2",
+          "title": "chords and normals",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-circles-topic-3",
+          "title": "relative positions and common tangents",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-circle-geometry"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-circle-systems",
+      "subject": "mathematics",
+      "ordinal": 26,
+      "title": "Circle systems",
+      "officialHeading": "coordinate-geometry-f",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-circle-systems-topic-1",
+          "title": "radical axis and centre",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-circle-systems-topic-2",
+          "title": "orthogonal intersections",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-circle-geometry"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-parabola",
+      "subject": "mathematics",
+      "ordinal": 27,
+      "title": "Parabolas",
+      "officialHeading": "coordinate-geometry-g",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-parabola-topic-1",
+          "title": "parametric equations",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-parabola-topic-2",
+          "title": "focal chords and normals",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-conic-forms"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-ellipse",
+      "subject": "mathematics",
+      "ordinal": 28,
+      "title": "Ellipses",
+      "officialHeading": "coordinate-geometry-h",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-ellipse-topic-1",
+          "title": "parametric forms",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-ellipse-topic-2",
+          "title": "auxiliary and director circles",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-ellipse-topic-3",
+          "title": "tangents",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-conic-forms"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-hyperbola",
+      "subject": "mathematics",
+      "ordinal": 29,
+      "title": "Hyperbolas",
+      "officialHeading": "coordinate-geometry-i",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-hyperbola-topic-1",
+          "title": "rectangular forms and asymptotes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-hyperbola-topic-2",
+          "title": "tangents and normals",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-conic-forms"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-space-coordinates",
+      "subject": "mathematics",
+      "ordinal": 30,
+      "title": "Spatial coordinates",
+      "officialHeading": "coordinate-geometry-j",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-space-coordinates-topic-1",
+          "title": "section formula",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-space-coordinates-topic-2",
+          "title": "centroids",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-space-coordinates"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-direction-cosines",
+      "subject": "mathematics",
+      "ordinal": 31,
+      "title": "Spatial directions",
+      "officialHeading": "coordinate-geometry-k",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-direction-cosines-topic-1",
+          "title": "direction ratios and cosines",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-space-lines"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-planes",
+      "subject": "mathematics",
+      "ordinal": 32,
+      "title": "Planes",
+      "officialHeading": "coordinate-geometry-l",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-planes-topic-1",
+          "title": "Cartesian equations",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-planes-topic-2",
+          "title": "angles between planes",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-space-lines",
+        "math-dot-product"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-limits",
+      "subject": "mathematics",
+      "ordinal": 33,
+      "title": "Limits and continuity",
+      "officialHeading": "calculus-a",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-limits-topic-1",
+          "title": "standard limits",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-limits-topic-2",
+          "title": "intervals and neighbourhoods",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-limits",
+        "math-continuity"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-derivatives",
+      "subject": "mathematics",
+      "ordinal": 34,
+      "title": "Differentiation",
+      "officialHeading": "calculus-b",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-derivatives-topic-1",
+          "title": "elementary and inverse functions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-derivatives-topic-2",
+          "title": "hyperbolic derivatives",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-derivatives-topic-3",
+          "title": "second derivatives",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-derivative-rules"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-derivative-applications",
+      "subject": "mathematics",
+      "ordinal": 35,
+      "title": "Derivative applications",
+      "officialHeading": "calculus-c",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-derivative-applications-topic-1",
+          "title": "rates and approximation",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-derivative-applications-topic-2",
+          "title": "curve tangency",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-derivative-applications-topic-3",
+          "title": "mean value theorems and extrema",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-derivative-applications"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-integration",
+      "subject": "mathematics",
+      "ordinal": 36,
+      "title": "Indefinite integration",
+      "officialHeading": "calculus-d",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-integration-topic-1",
+          "title": "substitution and parts",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-integration-topic-2",
+          "title": "partial fractions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-integration-topic-3",
+          "title": "reduction formulas",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-antiderivatives",
+        "math-integration-methods"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-definite-integrals",
+      "subject": "mathematics",
+      "ordinal": 37,
+      "title": "Definite integration",
+      "officialHeading": "calculus-e",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-definite-integrals-topic-1",
+          "title": "Riemann sums and fundamental theorem",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-definite-integrals-topic-2",
+          "title": "properties and areas",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-definite-integrals",
+        "math-curve-area"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-mathematics-differential-equations",
+      "subject": "mathematics",
+      "ordinal": 38,
+      "title": "Differential equations",
+      "officialHeading": "calculus-f",
+      "sourceSections": {
+        "engineering": [
+          1,
+          3
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-mathematics-differential-equations-topic-1",
+          "title": "formation and classification",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-differential-equations-topic-2",
+          "title": "separable and homogeneous equations",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-mathematics-differential-equations-topic-3",
+          "title": "linear and nonhomogeneous equations",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "math-ode-classification",
+        "math-separable-ode",
+        "math-linear-ode"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-physical-world",
+      "subject": "physics",
+      "ordinal": 1,
+      "title": "Foundations of physics",
+      "officialHeading": "1",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-physical-world-topic-1",
+          "title": "fundamental interactions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-physical-world-topic-2",
+          "title": "physical laws and technology",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-measurements",
+      "subject": "physics",
+      "ordinal": 2,
+      "title": "Measurement and dimensions",
+      "officialHeading": "2",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-measurements-topic-1",
+          "title": "measurement scales and uncertainties",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-measurements-topic-2",
+          "title": "dimensional analysis",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-si-units",
+        "physics-measurement-error",
+        "physics-significant-figures",
+        "physics-dimensional-formula",
+        "physics-dimensional-check"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-01"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-kinematics",
+      "subject": "physics",
+      "ordinal": 3,
+      "title": "Rectilinear motion",
+      "officialHeading": "3",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-kinematics-topic-1",
+          "title": "displacement and speed",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-kinematics-topic-2",
+          "title": "constant acceleration",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-kinematics-topic-3",
+          "title": "relative motion",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-motion-reference",
+        "physics-motion-graphs",
+        "physics-constant-acceleration"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-02"
+      ],
+      "tgChapterCandidates": [
+        "tg-linear-motion"
+      ],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-plane-motion",
+      "subject": "physics",
+      "ordinal": 4,
+      "title": "Planar motion",
+      "officialHeading": "4",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-plane-motion-topic-1",
+          "title": "vector resolution",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-plane-motion-topic-2",
+          "title": "projectile and circular motion",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-plane-motion-topic-3",
+          "title": "relative velocity",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-projectile",
+        "physics-relative-circular-motion"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-02"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-laws-motion",
+      "subject": "physics",
+      "ordinal": 5,
+      "title": "Dynamics",
+      "officialHeading": "5",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-laws-motion-topic-1",
+          "title": "Newton laws and momentum",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-laws-motion-topic-2",
+          "title": "friction",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-laws-motion-topic-3",
+          "title": "banked and level curves",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-newton-dynamics",
+        "physics-momentum-impulse",
+        "physics-friction",
+        "physics-centripetal-dynamics"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-03"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-work-energy",
+      "subject": "physics",
+      "ordinal": 6,
+      "title": "Energy and collisions",
+      "officialHeading": "6",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-work-energy-topic-1",
+          "title": "variable-force work",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-work-energy-topic-2",
+          "title": "conservative energy",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-work-energy-topic-3",
+          "title": "restitution and collisions",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-work-power",
+        "physics-energy-balance",
+        "physics-spring-vertical-energy",
+        "physics-collisions"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-04"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-rotation",
+      "subject": "physics",
+      "ordinal": 7,
+      "title": "Rotational mechanics",
+      "officialHeading": "7",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-rotation-topic-1",
+          "title": "centre of mass",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-rotation-topic-2",
+          "title": "angular momentum and torque",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-rotation-topic-3",
+          "title": "rolling",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-centre-mass",
+        "physics-torque",
+        "physics-rotational-inertia",
+        "physics-angular-motion"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-05"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-oscillations",
+      "subject": "physics",
+      "ordinal": 8,
+      "title": "Oscillations",
+      "officialHeading": "8",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-oscillations-topic-1",
+          "title": "harmonic motion",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-oscillations-topic-2",
+          "title": "pendulum and spring",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-oscillations-topic-3",
+          "title": "damping and resonance",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-shm",
+        "physics-shm-energy"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-10"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-gravitation",
+      "subject": "physics",
+      "ordinal": 9,
+      "title": "Gravity",
+      "officialHeading": "9",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-gravitation-topic-1",
+          "title": "Kepler motion",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-gravitation-topic-2",
+          "title": "variation of gravity",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-gravitation-topic-3",
+          "title": "escape and satellites",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-gravity-field",
+        "physics-gravity-potential",
+        "physics-orbits"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-06"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-solids",
+      "subject": "physics",
+      "ordinal": 10,
+      "title": "Elastic solids",
+      "officialHeading": "10",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-solids-topic-1",
+          "title": "stress strain and moduli",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-solids-topic-2",
+          "title": "elastic energy",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-elasticity"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-07"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-fluids",
+      "subject": "physics",
+      "ordinal": 11,
+      "title": "Fluid mechanics",
+      "officialHeading": "11",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-fluids-topic-1",
+          "title": "buoyancy and pressure",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-fluids-topic-2",
+          "title": "Bernoulli flow and viscosity",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-fluids-topic-3",
+          "title": "capillarity",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-fluid-pressure",
+        "physics-fluid-flow",
+        "physics-surface-tension"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-07"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-thermal",
+      "subject": "physics",
+      "ordinal": 12,
+      "title": "Heat and matter",
+      "officialHeading": "12",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-thermal-topic-1",
+          "title": "expansion and calorimetry",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-thermal-topic-2",
+          "title": "phase changes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-thermal-topic-3",
+          "title": "heat transfer and cooling",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-thermal-transfer"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-07"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-thermodynamics",
+      "subject": "physics",
+      "ordinal": 13,
+      "title": "Thermodynamics",
+      "officialHeading": "13",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-thermodynamics-topic-1",
+          "title": "state variables and processes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-thermodynamics-topic-2",
+          "title": "thermal laws",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-thermodynamics-topic-3",
+          "title": "engines and refrigeration",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-thermal-equilibrium",
+        "physics-first-law",
+        "physics-thermo-processes"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-08"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-kinetic-theory",
+      "subject": "physics",
+      "ordinal": 14,
+      "title": "Gas kinetic theory",
+      "officialHeading": "14",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-kinetic-theory-topic-1",
+          "title": "gas laws and molecular speed",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-kinetic-theory-topic-2",
+          "title": "degrees of freedom",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-kinetic-theory-topic-3",
+          "title": "mean free path",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-ideal-gas",
+        "physics-molecular-motion",
+        "physics-equipartition"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-09"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-waves",
+      "subject": "physics",
+      "ordinal": 15,
+      "title": "Wave motion",
+      "officialHeading": "15",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-waves-topic-1",
+          "title": "propagation and superposition",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-waves-topic-2",
+          "title": "normal modes and beats",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-waves-topic-3",
+          "title": "Doppler shift",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-traveling-waves",
+        "physics-standing-waves"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-10"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-ray-optics",
+      "subject": "physics",
+      "ordinal": 16,
+      "title": "Geometrical optics",
+      "officialHeading": "16",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-ray-optics-topic-1",
+          "title": "mirrors and lenses",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-ray-optics-topic-2",
+          "title": "refraction and prisms",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-ray-optics-topic-3",
+          "title": "microscopes and telescopes",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-ray-optics",
+        "physics-optical-instruments"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-16"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-wave-optics",
+      "subject": "physics",
+      "ordinal": 17,
+      "title": "Wave optics",
+      "officialHeading": "17",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-wave-optics-topic-1",
+          "title": "Huygens construction",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-wave-optics-topic-2",
+          "title": "interference and diffraction",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-wave-optics-topic-3",
+          "title": "polarisation",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-wave-optics",
+        "physics-polarization"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-16"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-charges",
+      "subject": "physics",
+      "ordinal": 18,
+      "title": "Electric fields",
+      "officialHeading": "18",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-charges-topic-1",
+          "title": "Coulomb forces and dipoles",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-charges-topic-2",
+          "title": "flux and Gauss applications",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-electric-force",
+        "physics-electric-field"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-11"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-capacitors",
+      "subject": "physics",
+      "ordinal": 19,
+      "title": "Potential and capacitance",
+      "officialHeading": "19",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-capacitors-topic-1",
+          "title": "potential and energy",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-capacitors-topic-2",
+          "title": "dielectrics",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-capacitors-topic-3",
+          "title": "capacitor networks and generator",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-electric-potential",
+        "physics-capacitance"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-11"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-current",
+      "subject": "physics",
+      "ordinal": 20,
+      "title": "DC electricity",
+      "officialHeading": "20",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-current-topic-1",
+          "title": "drift and resistivity",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-current-topic-2",
+          "title": "cells and networks",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-current-topic-3",
+          "title": "bridge and potentiometer",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-current-resistance",
+        "physics-dc-networks",
+        "physics-electrical-power"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-12"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-moving-charges",
+      "subject": "physics",
+      "ordinal": 21,
+      "title": "Magnetism of moving charge",
+      "officialHeading": "21",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-moving-charges-topic-1",
+          "title": "Lorentz trajectories and cyclotron",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-moving-charges-topic-2",
+          "title": "field laws",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-moving-charges-topic-3",
+          "title": "galvanometer",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-magnetic-force",
+        "physics-magnetic-fields",
+        "physics-meter-conversion"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-13"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-magnetism",
+      "subject": "physics",
+      "ordinal": 22,
+      "title": "Magnetic matter",
+      "officialHeading": "22",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-magnetism-topic-1",
+          "title": "dipoles and Earth field",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-magnetism-topic-2",
+          "title": "magnetic material response",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-magnetic-materials"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-13"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-induction",
+      "subject": "physics",
+      "ordinal": 23,
+      "title": "Induction",
+      "officialHeading": "23",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-induction-topic-1",
+          "title": "flux and Faraday law",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-induction-topic-2",
+          "title": "Lenz law and inductance",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-induction-topic-3",
+          "title": "generator",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-induction"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-14"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-ac",
+      "subject": "physics",
+      "ordinal": 24,
+      "title": "Alternating circuits",
+      "officialHeading": "24",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-ac-topic-1",
+          "title": "phasors and RLC",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-ac-topic-2",
+          "title": "resonance and power",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-ac-topic-3",
+          "title": "transformers",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-ac-circuit",
+        "physics-transformer"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-14"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-em-waves",
+      "subject": "physics",
+      "ordinal": 25,
+      "title": "Electromagnetic radiation",
+      "officialHeading": "25",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-em-waves-topic-1",
+          "title": "displacement current",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-em-waves-topic-2",
+          "title": "Maxwell framework",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-em-waves-topic-3",
+          "title": "spectrum",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-em-spectrum",
+        "physics-em-propagation"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-15"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-dual-nature",
+      "subject": "physics",
+      "ordinal": 26,
+      "title": "Quantum radiation and matter",
+      "officialHeading": "26",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-dual-nature-topic-1",
+          "title": "photoelectric experiments",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-dual-nature-topic-2",
+          "title": "photons and matter waves",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-photoelectric",
+        "physics-matter-waves"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-17"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-atoms",
+      "subject": "physics",
+      "ordinal": 27,
+      "title": "Atomic models",
+      "officialHeading": "27",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-atoms-topic-1",
+          "title": "Rutherford and Bohr",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-atoms-topic-2",
+          "title": "hydrogen spectra",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-atoms-topic-3",
+          "title": "Franck-Hertz",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-atomic-model"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-18"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-nuclei",
+      "subject": "physics",
+      "ordinal": 28,
+      "title": "Nuclear physics",
+      "officialHeading": "28",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-nuclei-topic-1",
+          "title": "binding and mass",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-nuclei-topic-2",
+          "title": "radioactive decay",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-nuclei-topic-3",
+          "title": "fission and fusion",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-nuclear-binding"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-18"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-semiconductors",
+      "subject": "physics",
+      "ordinal": 29,
+      "title": "Electronics",
+      "officialHeading": "29",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-semiconductors-topic-1",
+          "title": "bands and junctions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-semiconductors-topic-2",
+          "title": "transistors and amplifiers",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-semiconductors-topic-3",
+          "title": "logic and integrated circuits",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "physics-semiconductor-diode",
+        "physics-semiconductor-devices",
+        "physics-logic-gates"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-physics-19"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-physics-communications",
+      "subject": "physics",
+      "ordinal": 30,
+      "title": "Communication electronics",
+      "officialHeading": "30",
+      "sourceSections": {
+        "engineering": [
+          4,
+          7
+        ],
+        "agriculture-pharmacy": [
+          9,
+          12
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-physics-communications-topic-1",
+          "title": "signal bandwidth",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-communications-topic-2",
+          "title": "propagation modes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-physics-communications-topic-3",
+          "title": "amplitude modulation and detection",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-atomic",
+      "subject": "chemistry",
+      "ordinal": 1,
+      "title": "Atomic structure",
+      "officialHeading": "1",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-atomic-topic-1",
+          "title": "atomic models and spectra",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-atomic-topic-2",
+          "title": "quantum numbers",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-atomic-topic-3",
+          "title": "orbital filling",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-atomic-spectra",
+        "chem-quantum-orbitals",
+        "chem-electron-configuration",
+        "chem-atomic-wave-model"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-02"
+      ],
+      "tgChapterCandidates": [
+        "tg-atomic-structure"
+      ],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-periodic",
+      "subject": "chemistry",
+      "ordinal": 2,
+      "title": "Periodic classification",
+      "officialHeading": "2",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-periodic-topic-1",
+          "title": "periodic organisation",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-periodic-topic-2",
+          "title": "atomic and ionic trends",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-periodic-topic-3",
+          "title": "diagonal relations",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-periodic-table",
+        "chem-periodic-trends"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-09"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-bonding",
+      "subject": "chemistry",
+      "ordinal": 3,
+      "title": "Chemical bonding",
+      "officialHeading": "3",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-bonding-topic-1",
+          "title": "ionic and covalent models",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-bonding-topic-2",
+          "title": "geometry and hybridisation",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-bonding-topic-3",
+          "title": "MO and hydrogen bonds",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-lewis-bonding",
+        "chem-molecular-shape",
+        "chem-bond-orbitals",
+        "chem-intermolecular-bonding"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-03"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-gases-liquids",
+      "subject": "chemistry",
+      "ordinal": 4,
+      "title": "Gases and liquids",
+      "officialHeading": "4",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-gases-liquids-topic-1",
+          "title": "gas equations and diffusion",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-gases-liquids-topic-2",
+          "title": "real gases",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-gases-liquids-topic-3",
+          "title": "liquid properties",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-intermolecular-bonding"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-03"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-stoichiometry",
+      "subject": "chemistry",
+      "ordinal": 5,
+      "title": "Chemical quantities",
+      "officialHeading": "5",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-stoichiometry-topic-1",
+          "title": "mass and mole relations",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-stoichiometry-topic-2",
+          "title": "formula and reactions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-stoichiometry-topic-3",
+          "title": "oxidation accounting",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-amount-substance",
+        "chem-stoichiometry",
+        "chem-empirical-formula",
+        "chem-molecular-formula",
+        "chem-redox"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-01",
+        "neet26-chemistry-07"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-thermodynamics",
+      "subject": "chemistry",
+      "ordinal": 6,
+      "title": "Chemical thermodynamics",
+      "officialHeading": "6",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-thermodynamics-topic-1",
+          "title": "energy and enthalpy",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-thermodynamics-topic-2",
+          "title": "Hess law",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-thermodynamics-topic-3",
+          "title": "entropy and Gibbs energy",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-thermo-state",
+        "chem-enthalpy",
+        "chem-gibbs-energy"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-04"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-equilibrium",
+      "subject": "chemistry",
+      "ordinal": 7,
+      "title": "Chemical and ionic equilibria",
+      "officialHeading": "7",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-equilibrium-topic-1",
+          "title": "mass action and shifts",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-equilibrium-topic-2",
+          "title": "pH and ionisation",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-equilibrium-topic-3",
+          "title": "buffers and solubility",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-dynamic-equilibrium",
+        "chem-equilibrium-constant",
+        "chem-acid-base",
+        "chem-buffers-solubility"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-06"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-hydrogen",
+      "subject": "chemistry",
+      "ordinal": 8,
+      "title": "Hydrogen compounds",
+      "officialHeading": "8",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-hydrogen-topic-1",
+          "title": "isotopes and hydrides",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-hydrogen-topic-2",
+          "title": "water hardness",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-hydrogen-topic-3",
+          "title": "peroxide",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-s-block",
+      "subject": "chemistry",
+      "ordinal": 9,
+      "title": "Alkali and alkaline earth chemistry",
+      "officialHeading": "9",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-s-block-topic-1",
+          "title": "group trends and anomalies",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-s-block-topic-2",
+          "title": "sodium and calcium compounds",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-s-block-topic-3",
+          "title": "biological roles",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-boron",
+      "subject": "chemistry",
+      "ordinal": 10,
+      "title": "Group 13 chemistry",
+      "officialHeading": "10",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-boron-topic-1",
+          "title": "boron and aluminium trends",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-boron-topic-2",
+          "title": "borax and diborane",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-p-block",
+        "chem-p-block-anomalies"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-10"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-carbon",
+      "subject": "chemistry",
+      "ordinal": 11,
+      "title": "Group 14 chemistry",
+      "officialHeading": "11",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-carbon-topic-1",
+          "title": "carbon allotropes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-carbon-topic-2",
+          "title": "carbon oxides",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-carbon-topic-3",
+          "title": "silicates and silicones",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-p-block",
+        "chem-p-block-anomalies"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-10"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-environment",
+      "subject": "chemistry",
+      "ordinal": 12,
+      "title": "Environmental chemistry",
+      "officialHeading": "12",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-environment-topic-1",
+          "title": "pollution and acid rain",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-environment-topic-2",
+          "title": "ozone",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-environment-topic-3",
+          "title": "green chemistry",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-organic",
+      "subject": "chemistry",
+      "ordinal": 13,
+      "title": "Organic foundations and hydrocarbons",
+      "officialHeading": "13",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-organic-topic-1",
+          "title": "naming and reaction mechanisms",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-organic-topic-2",
+          "title": "purification and analysis",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-organic-topic-3",
+          "title": "alkanes alkenes alkynes and aromatic reactions",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-organic-names",
+        "chem-organic-isomerism",
+        "chem-organic-electron-effects",
+        "chem-organic-reaction-types",
+        "chem-organic-purification",
+        "chem-organic-analysis",
+        "chem-alkane-conformations",
+        "chem-alkene-alkyne",
+        "chem-aromaticity"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-13",
+        "neet26-chemistry-14",
+        "neet26-chemistry-15"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-solid-state",
+      "subject": "chemistry",
+      "ordinal": 14,
+      "title": "Crystalline solids",
+      "officialHeading": "14",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-solid-state-topic-1",
+          "title": "unit cells and packing",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-solid-state-topic-2",
+          "title": "density and voids",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-solid-state-topic-3",
+          "title": "defects and physical properties",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-solutions",
+      "subject": "chemistry",
+      "ordinal": 15,
+      "title": "Solutions",
+      "officialHeading": "15",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-solutions-topic-1",
+          "title": "concentration and solubility",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-solutions-topic-2",
+          "title": "vapour pressure",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-solutions-topic-3",
+          "title": "colligative effects",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-concentration",
+        "chem-vapour-pressure",
+        "chem-colligative-properties"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-05"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-electro-kinetics",
+      "subject": "chemistry",
+      "ordinal": 16,
+      "title": "Electrochemistry and rates",
+      "officialHeading": "16",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-electro-kinetics-topic-1",
+          "title": "cell potentials and conductance",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-electro-kinetics-topic-2",
+          "title": "electrolysis and batteries",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-electro-kinetics-topic-3",
+          "title": "rate equations and temperature",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-electrochemical-cell",
+        "chem-electrolyte-conduction",
+        "chem-rate-law",
+        "chem-integrated-rate",
+        "chem-activation-energy"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-07",
+        "neet26-chemistry-08"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-surface",
+      "subject": "chemistry",
+      "ordinal": 17,
+      "title": "Surface chemistry",
+      "officialHeading": "17",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-surface-topic-1",
+          "title": "adsorption and catalysis",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-surface-topic-2",
+          "title": "colloidal behaviour and emulsions",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-metallurgy",
+      "subject": "chemistry",
+      "ordinal": 18,
+      "title": "Metal extraction",
+      "officialHeading": "18",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-metallurgy-topic-1",
+          "title": "ore concentration",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-metallurgy-topic-2",
+          "title": "reduction and Ellingham diagrams",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-metallurgy-topic-3",
+          "title": "refining",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-p-block",
+      "subject": "chemistry",
+      "ordinal": 19,
+      "title": "Groups 15 to 18",
+      "officialHeading": "19",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-p-block-topic-1",
+          "title": "nitrogen and phosphorus chemistry",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-p-block-topic-2",
+          "title": "oxygen and sulfur",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-p-block-topic-3",
+          "title": "halogens and noble gases",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-p-block",
+        "chem-p-block-anomalies"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-10"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-transition",
+      "subject": "chemistry",
+      "ordinal": 20,
+      "title": "Transition metals and complexes",
+      "officialHeading": "20",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-transition-topic-1",
+          "title": "d and f block trends",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-transition-topic-2",
+          "title": "coordination naming and isomers",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-transition-topic-3",
+          "title": "bonding and crystal fields",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-transition-metals",
+        "chem-transition-oxidants",
+        "chem-inner-transition",
+        "chem-coordination-names",
+        "chem-coordination-isomers",
+        "chem-crystal-field"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-11",
+        "neet26-chemistry-12"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-polymers",
+      "subject": "chemistry",
+      "ordinal": 21,
+      "title": "Polymers",
+      "officialHeading": "21",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-polymers-topic-1",
+          "title": "chain and step growth",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-polymers-topic-2",
+          "title": "rubbers and commercial polymers",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-polymers-topic-3",
+          "title": "molecular mass",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-biomolecules",
+      "subject": "chemistry",
+      "ordinal": 22,
+      "title": "Biological molecules",
+      "officialHeading": "22",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-biomolecules-topic-1",
+          "title": "sugars and proteins",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-biomolecules-topic-2",
+          "title": "enzymes and vitamins",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-biomolecules-topic-3",
+          "title": "nucleic acids and hormones",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-carbohydrates",
+        "chem-proteins",
+        "chem-nucleic-acids",
+        "chem-vitamins-hormones"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-19"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-everyday",
+      "subject": "chemistry",
+      "ordinal": 23,
+      "title": "Everyday chemistry",
+      "officialHeading": "23",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-everyday-topic-1",
+          "title": "drug targets and classes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-everyday-topic-2",
+          "title": "food additives",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-everyday-topic-3",
+          "title": "soaps and detergents",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-halo",
+      "subject": "chemistry",
+      "ordinal": 24,
+      "title": "Halogenated organics",
+      "officialHeading": "24",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-halo-topic-1",
+          "title": "preparation and properties",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-halo-topic-2",
+          "title": "substitution and elimination",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-halo-topic-3",
+          "title": "environmental effects",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-halogen-bond",
+        "chem-substitution-mechanisms"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-16"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-oxygen",
+      "subject": "chemistry",
+      "ordinal": 25,
+      "title": "Oxygenated organics",
+      "officialHeading": "25",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-oxygen-topic-1",
+          "title": "alcohols phenols and ethers",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-oxygen-topic-2",
+          "title": "carbonyl reactions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-oxygen-topic-3",
+          "title": "carboxylic acids",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-alcohol-phenol",
+        "chem-ether-structure",
+        "chem-carbonyl-reactivity",
+        "chem-carboxylic-acidity"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-17"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-chemistry-nitrogen",
+      "subject": "chemistry",
+      "ordinal": 26,
+      "title": "Nitrogen-containing organics",
+      "officialHeading": "26",
+      "sourceSections": {
+        "engineering": [
+          8,
+          14
+        ],
+        "agriculture-pharmacy": [
+          13,
+          19
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-chemistry-nitrogen-topic-1",
+          "title": "amines and diazonium reactions",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-chemistry-nitrogen-topic-2",
+          "title": "cyanides and isocyanides",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [
+        "chem-amine-basicity",
+        "chem-diazonium"
+      ],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [
+        "neet26-chemistry-18"
+      ],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-diversity",
+      "subject": "botany",
+      "ordinal": 1,
+      "title": "Living and plant diversity",
+      "officialHeading": "1",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-diversity-topic-1",
+          "title": "taxonomy and domains",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-diversity-topic-2",
+          "title": "microbial groups",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-diversity-topic-3",
+          "title": "plant groups and life cycles",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-living-world",
+          "conceptIds": [
+            "neet-bio-living-world-01",
+            "neet-bio-living-world-02",
+            "neet-bio-living-world-03",
+            "neet-bio-living-world-04"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-biological-classification",
+          "conceptIds": [
+            "neet-bio-biological-classification-01",
+            "neet-bio-biological-classification-02",
+            "neet-bio-biological-classification-03",
+            "neet-bio-biological-classification-04"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-plant-kingdom",
+          "conceptIds": [
+            "neet-bio-plant-kingdom-01",
+            "neet-bio-plant-kingdom-02",
+            "neet-bio-plant-kingdom-03",
+            "neet-bio-plant-kingdom-04",
+            "neet-bio-plant-kingdom-05"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-morphology",
+      "subject": "botany",
+      "ordinal": 2,
+      "title": "Flowering plant form",
+      "officialHeading": "2",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-morphology-topic-1",
+          "title": "roots stems and leaves",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-morphology-topic-2",
+          "title": "inflorescences and flowers",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-morphology-topic-3",
+          "title": "fruit and seed",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-flowering-plant-morphology",
+          "conceptIds": [
+            "neet-bio-flowering-plant-morphology-01",
+            "neet-bio-flowering-plant-morphology-02",
+            "neet-bio-flowering-plant-morphology-03",
+            "neet-bio-flowering-plant-morphology-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-plant-reproduction",
+      "subject": "botany",
+      "ordinal": 3,
+      "title": "Plant reproduction",
+      "officialHeading": "3",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-plant-reproduction-topic-1",
+          "title": "asexual modes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-plant-reproduction-topic-2",
+          "title": "gametophytes and pollination",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-plant-reproduction-topic-3",
+          "title": "fertilisation and seed development",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-plant-reproduction",
+          "conceptIds": [
+            "neet-bio-plant-reproduction-01",
+            "neet-bio-plant-reproduction-02",
+            "neet-bio-plant-reproduction-03",
+            "neet-bio-plant-reproduction-04",
+            "neet-bio-plant-reproduction-05",
+            "neet-bio-plant-reproduction-06",
+            "neet-bio-plant-reproduction-07"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [
+        "tg-plant-reproduction"
+      ],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-systematics",
+      "subject": "botany",
+      "ordinal": 4,
+      "title": "Plant systematics",
+      "officialHeading": "4",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-systematics-topic-1",
+          "title": "classification systems",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-systematics-topic-2",
+          "title": "floral descriptions and three families",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-flowering-plant-morphology",
+          "conceptIds": [
+            "neet-bio-flowering-plant-morphology-01",
+            "neet-bio-flowering-plant-morphology-02",
+            "neet-bio-flowering-plant-morphology-03",
+            "neet-bio-flowering-plant-morphology-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-cell",
+      "subject": "botany",
+      "ordinal": 5,
+      "title": "Cell biology",
+      "officialHeading": "5",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-cell-topic-1",
+          "title": "organelles and chromosomes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-cell-topic-2",
+          "title": "metabolism and molecules",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-cell-topic-3",
+          "title": "mitosis and meiosis",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-cell",
+          "conceptIds": [
+            "neet-bio-cell-01",
+            "neet-bio-cell-02",
+            "neet-bio-cell-03",
+            "neet-bio-cell-04",
+            "neet-bio-cell-05",
+            "neet-bio-cell-06",
+            "neet-bio-cell-07",
+            "neet-bio-cell-08",
+            "neet-bio-cell-09"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-biomolecules",
+          "conceptIds": [
+            "neet-bio-biomolecules-01",
+            "neet-bio-biomolecules-02",
+            "neet-bio-biomolecules-03",
+            "neet-bio-biomolecules-04",
+            "neet-bio-biomolecules-05"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-cell-division",
+          "conceptIds": [
+            "neet-bio-cell-division-01",
+            "neet-bio-cell-division-02",
+            "neet-bio-cell-division-03",
+            "neet-bio-cell-division-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-anatomy",
+      "subject": "botany",
+      "ordinal": 6,
+      "title": "Plant anatomy",
+      "officialHeading": "6",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-anatomy-topic-1",
+          "title": "tissues and systems",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-anatomy-topic-2",
+          "title": "monocot and dicot anatomy",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-anatomy-topic-3",
+          "title": "secondary growth",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-flowering-plant-anatomy",
+          "conceptIds": [
+            "neet-bio-flowering-plant-anatomy-01",
+            "neet-bio-flowering-plant-anatomy-02",
+            "neet-bio-flowering-plant-anatomy-03",
+            "neet-bio-flowering-plant-anatomy-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-ecology",
+      "subject": "botany",
+      "ordinal": 7,
+      "title": "Plant ecology",
+      "officialHeading": "7",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-ecology-topic-1",
+          "title": "habitat adaptations",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-ecology-topic-2",
+          "title": "succession and ecosystem services",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-ecosystems",
+          "conceptIds": [
+            "neet-bio-ecosystems-01",
+            "neet-bio-ecosystems-02",
+            "neet-bio-ecosystems-03",
+            "neet-bio-ecosystems-04",
+            "neet-bio-ecosystems-05"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-populations",
+          "conceptIds": [
+            "neet-bio-populations-01",
+            "neet-bio-populations-02",
+            "neet-bio-populations-03",
+            "neet-bio-populations-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-physiology",
+      "subject": "botany",
+      "ordinal": 8,
+      "title": "Plant physiology",
+      "officialHeading": "8",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-physiology-topic-1",
+          "title": "water and mineral transport",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-physiology-topic-2",
+          "title": "nutrition and nitrogen fixation",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-physiology-topic-3",
+          "title": "enzymes and photosynthesis",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-physiology-topic-4",
+          "title": "respiration and growth",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-photosynthesis",
+          "conceptIds": [
+            "neet-bio-photosynthesis-01",
+            "neet-bio-photosynthesis-02",
+            "neet-bio-photosynthesis-03",
+            "neet-bio-photosynthesis-04",
+            "neet-bio-photosynthesis-05",
+            "neet-bio-photosynthesis-06",
+            "neet-bio-photosynthesis-07",
+            "neet-bio-photosynthesis-08"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-plant-respiration",
+          "conceptIds": [
+            "neet-bio-plant-respiration-01",
+            "neet-bio-plant-respiration-02",
+            "neet-bio-plant-respiration-03",
+            "neet-bio-plant-respiration-04",
+            "neet-bio-plant-respiration-05",
+            "neet-bio-plant-respiration-06",
+            "neet-bio-plant-respiration-07"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-plant-development",
+          "conceptIds": [
+            "neet-bio-plant-development-01",
+            "neet-bio-plant-development-02",
+            "neet-bio-plant-development-03",
+            "neet-bio-plant-development-04",
+            "neet-bio-plant-development-05"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-microbiology",
+      "subject": "botany",
+      "ordinal": 9,
+      "title": "Microbiology",
+      "officialHeading": "9",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-microbiology-topic-1",
+          "title": "bacterial organisation and gene transfer",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-microbiology-topic-2",
+          "title": "viruses and phage cycles",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-biological-classification",
+          "conceptIds": [
+            "neet-bio-biological-classification-01",
+            "neet-bio-biological-classification-02",
+            "neet-bio-biological-classification-03",
+            "neet-bio-biological-classification-04"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-microbes",
+          "conceptIds": [
+            "neet-bio-microbes-01",
+            "neet-bio-microbes-02",
+            "neet-bio-microbes-03",
+            "neet-bio-microbes-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-inheritance",
+      "subject": "botany",
+      "ordinal": 10,
+      "title": "Plant inheritance",
+      "officialHeading": "10",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-inheritance-topic-1",
+          "title": "Mendelian crosses",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-inheritance-topic-2",
+          "title": "non-Mendelian patterns",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-inheritance-topic-3",
+          "title": "linkage and mutations",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-inheritance",
+          "conceptIds": [
+            "neet-bio-inheritance-01",
+            "neet-bio-inheritance-02",
+            "neet-bio-inheritance-03",
+            "neet-bio-inheritance-04",
+            "neet-bio-inheritance-05",
+            "neet-bio-inheritance-06",
+            "neet-bio-inheritance-07",
+            "neet-bio-inheritance-08"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-molecular",
+      "subject": "botany",
+      "ordinal": 11,
+      "title": "Molecular inheritance",
+      "officialHeading": "11",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-molecular-topic-1",
+          "title": "DNA evidence and replication",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-molecular-topic-2",
+          "title": "transcription and translation",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-molecular-topic-3",
+          "title": "gene control",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-molecular-inheritance",
+          "conceptIds": [
+            "neet-bio-molecular-inheritance-01",
+            "neet-bio-molecular-inheritance-02",
+            "neet-bio-molecular-inheritance-03",
+            "neet-bio-molecular-inheritance-04",
+            "neet-bio-molecular-inheritance-05",
+            "neet-bio-molecular-inheritance-06",
+            "neet-bio-molecular-inheritance-07",
+            "neet-bio-molecular-inheritance-08"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-biotech",
+      "subject": "botany",
+      "ordinal": 12,
+      "title": "Biotechnology",
+      "officialHeading": "12",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-biotech-topic-1",
+          "title": "recombinant DNA workflow",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-biotech-topic-2",
+          "title": "agricultural and medical applications",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-biotech-topic-3",
+          "title": "ethics",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-biotech-principles",
+          "conceptIds": [
+            "neet-bio-biotech-principles-01",
+            "neet-bio-biotech-principles-02",
+            "neet-bio-biotech-principles-03"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-biotech-applications",
+          "conceptIds": [
+            "neet-bio-biotech-applications-01",
+            "neet-bio-biotech-applications-02",
+            "neet-bio-biotech-applications-03",
+            "neet-bio-biotech-applications-04",
+            "neet-bio-biotech-applications-05"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-botany-welfare",
+      "subject": "botany",
+      "ordinal": 13,
+      "title": "Plants and microbes in society",
+      "officialHeading": "13",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          1,
+          4
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-botany-welfare-topic-1",
+          "title": "crop breeding and tissue culture",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-welfare-topic-2",
+          "title": "industrial microbes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-botany-welfare-topic-3",
+          "title": "sewage and biocontrol",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-microbes",
+          "conceptIds": [
+            "neet-bio-microbes-01",
+            "neet-bio-microbes-02",
+            "neet-bio-microbes-03",
+            "neet-bio-microbes-04"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-biotech-applications",
+          "conceptIds": [
+            "neet-bio-biotech-applications-01",
+            "neet-bio-biotech-applications-02",
+            "neet-bio-biotech-applications-03",
+            "neet-bio-biotech-applications-04",
+            "neet-bio-biotech-applications-05"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-diversity",
+      "subject": "zoology",
+      "ordinal": 1,
+      "title": "Animal diversity and conservation",
+      "officialHeading": "1",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-diversity-topic-1",
+          "title": "taxonomy and nomenclature",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-diversity-topic-2",
+          "title": "diversity levels",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-diversity-topic-3",
+          "title": "conservation institutions",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-living-world",
+          "conceptIds": [
+            "neet-bio-living-world-01",
+            "neet-bio-living-world-02",
+            "neet-bio-living-world-03",
+            "neet-bio-living-world-04"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-biodiversity",
+          "conceptIds": [
+            "neet-bio-biodiversity-01",
+            "neet-bio-biodiversity-02",
+            "neet-bio-biodiversity-03",
+            "neet-bio-biodiversity-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-structure",
+      "subject": "zoology",
+      "ordinal": 2,
+      "title": "Animal organisation",
+      "officialHeading": "2",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-structure-topic-1",
+          "title": "symmetry and germ layers",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-structure-topic-2",
+          "title": "body cavities",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-structure-topic-3",
+          "title": "animal tissues",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-animal-structure",
+          "conceptIds": [
+            "neet-bio-animal-structure-01",
+            "neet-bio-animal-structure-02",
+            "neet-bio-animal-structure-03",
+            "neet-bio-animal-structure-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-invertebrates",
+      "subject": "zoology",
+      "ordinal": 3,
+      "title": "Invertebrate diversity",
+      "officialHeading": "3",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-invertebrates-topic-1",
+          "title": "major invertebrate phyla",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-invertebrates-topic-2",
+          "title": "earthworm study",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-animal-kingdom",
+          "conceptIds": [
+            "neet-bio-animal-kingdom-01",
+            "neet-bio-animal-kingdom-02",
+            "neet-bio-animal-kingdom-03",
+            "neet-bio-animal-kingdom-04"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-animal-structure",
+          "conceptIds": [
+            "neet-bio-animal-structure-01",
+            "neet-bio-animal-structure-02",
+            "neet-bio-animal-structure-03",
+            "neet-bio-animal-structure-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-chordates",
+      "subject": "zoology",
+      "ordinal": 4,
+      "title": "Chordate diversity",
+      "officialHeading": "4",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-chordates-topic-1",
+          "title": "chordate classification",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-chordates-topic-2",
+          "title": "vertebrate classes",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-chordates-topic-3",
+          "title": "frog study",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-animal-kingdom",
+          "conceptIds": [
+            "neet-bio-animal-kingdom-01",
+            "neet-bio-animal-kingdom-02",
+            "neet-bio-animal-kingdom-03",
+            "neet-bio-animal-kingdom-04"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-animal-structure",
+          "conceptIds": [
+            "neet-bio-animal-structure-01",
+            "neet-bio-animal-structure-02",
+            "neet-bio-animal-structure-03",
+            "neet-bio-animal-structure-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-protozoa",
+      "subject": "zoology",
+      "ordinal": 5,
+      "title": "Protozoan movement and reproduction",
+      "officialHeading": "5",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-protozoa-topic-1",
+          "title": "pseudopodia cilia and flagella",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-protozoa-topic-2",
+          "title": "fission and sexual reproduction",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-health",
+      "subject": "zoology",
+      "ordinal": 6,
+      "title": "Human health",
+      "officialHeading": "6",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-health-topic-1",
+          "title": "parasites and infectious diseases",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-health-topic-2",
+          "title": "prevention",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-health-topic-3",
+          "title": "substance abuse",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-health-disease",
+          "conceptIds": [
+            "neet-bio-health-disease-01",
+            "neet-bio-health-disease-02",
+            "neet-bio-health-disease-03",
+            "neet-bio-health-disease-04",
+            "neet-bio-health-disease-05"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-cockroach",
+      "subject": "zoology",
+      "ordinal": 7,
+      "title": "Cockroach anatomy",
+      "officialHeading": "7",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-cockroach-topic-1",
+          "title": "external morphology",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-cockroach-topic-2",
+          "title": "organ systems",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-cockroach-topic-3",
+          "title": "ommatidium and reproduction",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-ecology",
+      "subject": "zoology",
+      "ordinal": 8,
+      "title": "Animal ecology",
+      "officialHeading": "8",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-ecology-topic-1",
+          "title": "population interactions and growth",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-ecology-topic-2",
+          "title": "energy and nutrient cycles",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-ecology-topic-3",
+          "title": "pollution and conservation",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-populations",
+          "conceptIds": [
+            "neet-bio-populations-01",
+            "neet-bio-populations-02",
+            "neet-bio-populations-03",
+            "neet-bio-populations-04"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-ecosystems",
+          "conceptIds": [
+            "neet-bio-ecosystems-01",
+            "neet-bio-ecosystems-02",
+            "neet-bio-ecosystems-03",
+            "neet-bio-ecosystems-04",
+            "neet-bio-ecosystems-05"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-physiology-1",
+      "subject": "zoology",
+      "ordinal": 9,
+      "title": "Digestion and breathing",
+      "officialHeading": "9",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-physiology-1-topic-1",
+          "title": "digestive anatomy and absorption",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-physiology-1-topic-2",
+          "title": "nutritional disorders",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-physiology-1-topic-3",
+          "title": "gas exchange and respiratory conditions",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-breathing",
+          "conceptIds": [
+            "neet-bio-breathing-01",
+            "neet-bio-breathing-02",
+            "neet-bio-breathing-03",
+            "neet-bio-breathing-04",
+            "neet-bio-breathing-05",
+            "neet-bio-breathing-06"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-physiology-2",
+      "subject": "zoology",
+      "ordinal": 10,
+      "title": "Circulation and excretion",
+      "officialHeading": "10",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-physiology-2-topic-1",
+          "title": "heart cycle and lymph",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-physiology-2-topic-2",
+          "title": "cardiac output",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-physiology-2-topic-3",
+          "title": "nephron and regulation",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-circulation",
+          "conceptIds": [
+            "neet-bio-circulation-01",
+            "neet-bio-circulation-02",
+            "neet-bio-circulation-03",
+            "neet-bio-circulation-04",
+            "neet-bio-circulation-05",
+            "neet-bio-circulation-06",
+            "neet-bio-circulation-07"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-excretion",
+          "conceptIds": [
+            "neet-bio-excretion-01",
+            "neet-bio-excretion-02",
+            "neet-bio-excretion-03",
+            "neet-bio-excretion-04",
+            "neet-bio-excretion-05",
+            "neet-bio-excretion-06",
+            "neet-bio-excretion-07"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [
+        "tg-circulation"
+      ],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-physiology-3",
+      "subject": "zoology",
+      "ordinal": 11,
+      "title": "Movement and neural function",
+      "officialHeading": "11",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-physiology-3-topic-1",
+          "title": "muscles and skeleton",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-physiology-3-topic-2",
+          "title": "joints and disorders",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-physiology-3-topic-3",
+          "title": "neural signalling and senses",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-movement",
+          "conceptIds": [
+            "neet-bio-movement-01",
+            "neet-bio-movement-02",
+            "neet-bio-movement-03",
+            "neet-bio-movement-04",
+            "neet-bio-movement-05"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-neural-control",
+          "conceptIds": [
+            "neet-bio-neural-control-01",
+            "neet-bio-neural-control-02",
+            "neet-bio-neural-control-03"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-physiology-4",
+      "subject": "zoology",
+      "ordinal": 12,
+      "title": "Endocrine and immune function",
+      "officialHeading": "12",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-physiology-4-topic-1",
+          "title": "glands and hormone disorders",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-physiology-4-topic-2",
+          "title": "immune organs and responses",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-physiology-4-topic-3",
+          "title": "vaccination",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-endocrine-control",
+          "conceptIds": [
+            "neet-bio-endocrine-control-01",
+            "neet-bio-endocrine-control-02",
+            "neet-bio-endocrine-control-03",
+            "neet-bio-endocrine-control-04",
+            "neet-bio-endocrine-control-05"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-health-disease",
+          "conceptIds": [
+            "neet-bio-health-disease-01",
+            "neet-bio-health-disease-02",
+            "neet-bio-health-disease-03",
+            "neet-bio-health-disease-04",
+            "neet-bio-health-disease-05"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-reproduction",
+      "subject": "zoology",
+      "ordinal": 13,
+      "title": "Human reproduction",
+      "officialHeading": "13",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-reproduction-topic-1",
+          "title": "gametogenesis and pregnancy",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-reproduction-topic-2",
+          "title": "reproductive health",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-reproduction-topic-3",
+          "title": "assisted reproduction",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-human-reproduction",
+          "conceptIds": [
+            "neet-bio-human-reproduction-01",
+            "neet-bio-human-reproduction-02",
+            "neet-bio-human-reproduction-03",
+            "neet-bio-human-reproduction-04",
+            "neet-bio-human-reproduction-05",
+            "neet-bio-human-reproduction-06"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-reproductive-health",
+          "conceptIds": [
+            "neet-bio-reproductive-health-01",
+            "neet-bio-reproductive-health-02",
+            "neet-bio-reproductive-health-03",
+            "neet-bio-reproductive-health-04"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-genetics",
+      "subject": "zoology",
+      "ordinal": 14,
+      "title": "Animal genetics",
+      "officialHeading": "14",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-genetics-topic-1",
+          "title": "Drosophila and human inheritance",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-genetics-topic-2",
+          "title": "sex determination",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-genetics-topic-3",
+          "title": "genetic disorders and genome",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-inheritance",
+          "conceptIds": [
+            "neet-bio-inheritance-01",
+            "neet-bio-inheritance-02",
+            "neet-bio-inheritance-03",
+            "neet-bio-inheritance-04",
+            "neet-bio-inheritance-05",
+            "neet-bio-inheritance-06",
+            "neet-bio-inheritance-07",
+            "neet-bio-inheritance-08"
+          ]
+        },
+        {
+          "chapterId": "neet-bio-molecular-inheritance",
+          "conceptIds": [
+            "neet-bio-molecular-inheritance-01",
+            "neet-bio-molecular-inheritance-02",
+            "neet-bio-molecular-inheritance-03",
+            "neet-bio-molecular-inheritance-04",
+            "neet-bio-molecular-inheritance-05",
+            "neet-bio-molecular-inheritance-06",
+            "neet-bio-molecular-inheritance-07",
+            "neet-bio-molecular-inheritance-08"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-evolution",
+      "subject": "zoology",
+      "ordinal": 15,
+      "title": "Evolution",
+      "officialHeading": "15",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-evolution-topic-1",
+          "title": "evidence and selection",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-evolution-topic-2",
+          "title": "Hardy-Weinberg and drift",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-evolution-topic-3",
+          "title": "speciation and human evolution",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-evolution",
+          "conceptIds": [
+            "neet-bio-evolution-01",
+            "neet-bio-evolution-02",
+            "neet-bio-evolution-03",
+            "neet-bio-evolution-04",
+            "neet-bio-evolution-05",
+            "neet-bio-evolution-06",
+            "neet-bio-evolution-07",
+            "neet-bio-evolution-08"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    },
+    {
+      "id": "ap26-zoology-applied",
+      "subject": "zoology",
+      "ordinal": 16,
+      "title": "Applied biology",
+      "officialHeading": "16",
+      "sourceSections": {
+        "agriculture-pharmacy": [
+          5,
+          8
+        ]
+      },
+      "conceptClusters": [
+        {
+          "id": "ap26-zoology-applied-topic-1",
+          "title": "animal husbandry",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-applied-topic-2",
+          "title": "diagnostic techniques",
+          "review": "draft"
+        },
+        {
+          "id": "ap26-zoology-applied-topic-3",
+          "title": "medical biotechnology and stem cells",
+          "review": "draft"
+        }
+      ],
+      "jeeConceptCandidates": [],
+      "neetChapterCandidates": [
+        {
+          "chapterId": "neet-bio-biotech-applications",
+          "conceptIds": [
+            "neet-bio-biotech-applications-01",
+            "neet-bio-biotech-applications-02",
+            "neet-bio-biotech-applications-03",
+            "neet-bio-biotech-applications-04",
+            "neet-bio-biotech-applications-05"
+          ]
+        }
+      ],
+      "neetPhysicalScienceUnitCandidates": [],
+      "tgChapterCandidates": [],
+      "coverage": "requires-clause-and-resource-review"
+    }
+  ],
+  "starterLinks": [
+    {
+      "starterChapterId": "ap26-matrices",
+      "unitId": "ap26-mathematics-matrices"
+    },
+    {
+      "starterChapterId": "ap26-kinematics",
+      "unitId": "ap26-physics-kinematics"
+    },
+    {
+      "starterChapterId": "ap26-bonding",
+      "unitId": "ap26-chemistry-bonding"
+    },
+    {
+      "starterChapterId": "ap26-plant-reproduction",
+      "unitId": "ap26-botany-plant-reproduction"
+    },
+    {
+      "starterChapterId": "ap26-circulation",
+      "unitId": "ap26-zoology-physiology-2"
+    },
+    {
+      "starterChapterId": "ap26-hyperbolic-functions",
+      "unitId": "ap26-mathematics-hyperbolic-functions"
+    },
+    {
+      "starterChapterId": "ap26-solid-state",
+      "unitId": "ap26-chemistry-solid-state"
+    },
+    {
+      "starterChapterId": "ap26-protozoa",
+      "unitId": "ap26-zoology-protozoa"
+    }
+  ],
+  "limitations": [
+    "Source sections are subject-level one-based page ranges, not exact clause anchors.",
+    "Topic clusters are authored summaries, not exhaustive official clauses. Candidate links do not establish equivalence or content availability.",
+    "NEET and TG candidates are pinned by blob identity and are not imported or executable dependencies.",
+    "Shared PCM headings are unified; independent clause-by-clause stream comparison remains pending.",
+    "No 2027 publication or faculty approval claimed."
+  ]
+}

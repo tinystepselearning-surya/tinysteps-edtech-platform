@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "status": "BLOCKED",
+  "productionAuthorized": false,
+  "target": {
+    "projectId": "tiny-steps-admissions",
+    "projectNumber": "528333125571",
+    "databaseId": "(default)",
+    "region": "asia-south1"
+  },
+  "billing": "verified-owner-operated-preflight-2026-11-29",
+  "requiredGates": [
+    "approved-registry-and-delegation",
+    "approved-owner-authority-bootstrap",
+    "invitation-and-verification",
+    "distributed-provider-recovery",
+    "dependency-lock-and-review",
+    "least-privilege-IAM",
+    "budget-alerts-and-instance-limits",
+    "measured-read-write-budget",
+    "privacy-and-retention",
+    "exact-head-security-tests",
+    "explicit-release-approval"
+  ],
+  "note": "Owner-approved one-time nine-record bootstrap exception only. Overall production application remains BLOCKED pending independent feature release gates; no live records observed yet.",
+  "verifiedEvidence": {
+    "projectActive": true,
+    "billingEnabled": true,
+    "databaseNativeMumbai": true,
+    "deleteProtection": true,
+    "ownerUidEmailMatch": true,
+    "ownerEmailVerified": true,
+    "ownerSignInObserved": true,
+    "liveRulesExactAfterWhitespaceAlignment": true,
+    "liveRulesHash": "ecf30f940747dcc3c5ba4993093e9a11ac9fc5df7e14b2a1512d2446923d84eb",
+    "previousCI": "7a4aa17a57b25c92162889a4b483252ff5edfdcb",
+    "source": "owner-executed CLI evidence and source comparison; not direct assistant cloud access",
+    "ownerBootstrapPreviewPassed": true,
+    "ownerBootstrapWireTestsPassed": true,
+    "projectIamReviewed": true,
+    "oneHumanOwner": true,
+    "projectOnlyHierarchy": true,
+    "bootstrapExceptionApproved": true
+  }
+}

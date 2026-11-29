@@ -1,0 +1,857 @@
+[
+  {
+    "id": "lesson-arithmetic-progressions",
+    "title": "Arithmetic progressions and finite sums",
+    "conceptIds": [
+      "math-arithmetic-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "An arithmetic progression (AP) has a constant difference d between consecutive terms. If the first term is a, term n is a+(n−1)d. To sum n terms, write the sum forward and backward. Each paired term is a plus the last term, so twice the sum is n[2a+(n−1)d]. Thus Sₙ=n[2a+(n−1)d]/2. Given two distinct term positions, subtract their equations to find d before solving for a."
+        },
+        {
+          "kind": "worked-example",
+          "text": "The fourth term is 11 and ninth is 26. Their difference is 15 across five steps, so d=3. Then a=11−9=2. S₁₀=10(4+27)/2=155."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "An AP has sixth term 18 and tenth term 30. Find its first term and sum of 12 terms."
+        },
+        {
+          "kind": "worked-example",
+          "text": "d=(30−18)/4=3. a=18−5×3=3. S₁₂=6(6+33)=234."
+        },
+        {
+          "kind": "misconception",
+          "text": "Term number and number of steps differ by one. A decreasing AP can have a negative sum; the formula still works."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how reversing the sum makes all paired expressions equal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-geometric-progressions",
+    "title": "Geometric progressions and convergent sums",
+    "conceptIds": [
+      "math-geometric-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A geometric progression (GP) multiplies by a common ratio r. Term n is arⁿ⁻¹. Multiply the finite sum by r and subtract: Sₙ=a(1−rⁿ)/(1−r), provided r is not 1; for r=1 the sum is na. For a nonzero first term, the infinite series converges only when the magnitude of r is less than 1, because rⁿ tends to zero. Then S∞=a/(1−r). A negative ratio alternates signs."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For a=12 and r=−1/2, S₄=12−6+3−1.5=7.5. The infinite sum is 12/(1.5)=8. Individual terms tend to zero, but convergence must be justified from the sum formula."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the sum of the first five terms of 3,6,12,... . Then find the infinite sum of 9,3,1,... ."
+        },
+        {
+          "kind": "worked-example",
+          "text": "First sum=3(2⁵−1)=93. Infinite sum=9/(1−1/3)=13.5."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not use the infinite-sum formula if the magnitude of r is at least 1. A term tending to zero alone is not sufficient for convergence of a general series."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive the finite sum by subtracting rS from S, and state the separate case r=1."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-sequence-means",
+    "title": "Arithmetic and geometric means",
+    "conceptIds": [
+      "math-sequence-means",
+      "math-arithmetic-sequences",
+      "math-geometric-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The arithmetic mean of positive a and b is (a+b)/2; their geometric mean is √ab. Since (√a−√b)² is nonnegative, a+b is at least 2√ab. Equality holds exactly when a=b. To insert k arithmetic means, divide b−a by k+1. To insert k positive geometric means between positive endpoints, use positive ratio (b/a) raised to 1/(k+1)."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Insert two arithmetic means between 4 and 19: d=(19−4)/3=5, so 9 and 14. Insert two positive geometric means between 2 and 54: r³=27, r=3, so 6 and 18."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Insert three arithmetic means between 5 and 25. Find arithmetic and geometric means of 4 and 25."
+        },
+        {
+          "kind": "worked-example",
+          "text": "d=20/4=5, so 10,15,20. AM=14.5; GM=10."
+        },
+        {
+          "kind": "misconception",
+          "text": "There are k+1 intervals for k inserted means. The positive geometric mean formula assumes positive endpoints."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Use the nonnegative-square argument to prove AM is at least GM."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-gravity-field",
+    "title": "Newtonian gravity and gravitational field",
+    "conceptIds": [
+      "physics-gravity-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For two point masses, gravitational attraction has magnitude Gm₁m₂/r² and acts along their separation. Outside a spherically symmetric body of mass M, its field equals that of a point mass at its centre: magnitude GM/r². At height h above a spherical surface of radius R, the field ratio to surface gravity is [R/(R+h)]². Inside a uniform-density sphere, only the enclosed mass contributes to net field and its magnitude grows linearly with distance from the centre. Real planets need not have uniform density."
+        },
+        {
+          "kind": "worked-example",
+          "text": "At height R above a spherical planet, distance from centre is 2R. Gravity is one quarter of surface gravity. In a uniform sphere at radius R/2, enclosed mass is one eighth of total, and the field is half of surface gravity."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "If surface gravity is 12 m/s², find gravity at height 2R and at radius R/4 inside a uniform-density model."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Outside: 12/9=4/3 m/s². Inside: 12/4=3 m/s²."
+        },
+        {
+          "kind": "misconception",
+          "text": "Height above the surface is not distance from the centre. The linear interior formula assumes uniform density."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why the interior and exterior field expressions agree at the surface."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-gravity-energy",
+    "title": "Gravitational potential, energy and escape",
+    "conceptIds": [
+      "physics-gravity-potential",
+      "physics-gravity-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Choose gravitational potential energy zero at infinite separation. For a mass m outside a spherical body M, U=−GMm/r. Gravitational potential is U/m. Moving outward increases potential energy. Escape speed at radius r follows by requiring zero final kinetic and potential energy at infinity: vesc=√(2GM/r). This ideal result neglects atmosphere, rotation and other bodies. Near the surface, mgh is an approximation to the change in potential energy for small h."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For GM/R=50 m²/s², escape speed at the surface is √100=10 m/s. Moving mass 2 kg from R to 2R increases U by GMm/(2R)=50 J."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For GM/R=72 m²/s², calculate escape speed and energy required to move 3 kg slowly from R to 3R."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Escape speed=12 m/s. ΔU=GMm(1/R−1/(3R))=72×3×2/3=144 J."
+        },
+        {
+          "kind": "misconception",
+          "text": "Negative potential energy does not mean negative kinetic energy. Escape speed is not circular orbital speed."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive escape speed by setting initial total mechanical energy equal to zero."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-gravity-orbits",
+    "title": "Circular orbits and Kepler's laws",
+    "conceptIds": [
+      "physics-orbits",
+      "physics-gravity-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a small satellite around a much more massive spherical body, gravitational acceleration supplies centripetal acceleration. Equating GM/r² to v²/r gives v=√(GM/r). Since T=2πr/v, T²=4π²r³/(GM). A circular orbit has kinetic energy GMm/(2r), potential energy −GMm/r and total energy −GMm/(2r). Kepler's laws describe elliptical orbits with the central body at a focus, equal swept areas in equal times and period squared proportional to semi-major axis cubed for a common dominant central mass."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Two circular satellites orbit at radii R and 4R. The outer speed is half the inner speed, and its period is 4³⁄²=8 times as long. The outer satellite has less negative total energy."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Compare orbital speeds and periods at radii r and 9r. Which orbit has higher total energy for equal satellite masses?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "Outer speed is one third; period is 27 times larger. Its total energy is higher because it is less negative."
+        },
+        {
+          "kind": "misconception",
+          "text": "A satellite in orbit is not beyond gravity. The circular speed formula does not apply unchanged at arbitrary points of an elliptical orbit."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a higher circular orbit has a lower speed but higher total energy."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-equilibrium-quotient",
+    "title": "Dynamic equilibrium, reaction quotient and shifts",
+    "conceptIds": [
+      "chem-dynamic-equilibrium",
+      "chem-equilibrium-constant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "At equilibrium in a closed system under fixed conditions, forward and reverse reaction rates are equal and macroscopic composition is constant. The equilibrium constant is the reaction quotient evaluated at equilibrium, defined using activities. In ideal dilute examples concentrations relative to standard concentration approximate activities; pure solids and liquids have unit activity. Compare Q with K: when Q is below K the forward reaction is favoured; when above K the reverse is favoured. Temperature can change K; a catalyst accelerates approach without changing K. Changing composition or pressure can alter Q."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For A⇌2B with Kc=4 in the concentration approximation, if A=0.5 M and B=1 M, Q=1²/0.5=2. The forward direction is favoured. If an equilibrium constant is 4 for the written equation, reversing it gives 1/4; doubling the equation gives 16."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For A⇌B with Kc=3, initial concentrations A=0.8 M and B=0.2 M at fixed volume. Find equilibrium concentrations."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Let x transfer from A to B. (0.2+x)/(0.8−x)=3, so x=0.55 M. A=0.25 M, B=0.75 M."
+        },
+        {
+          "kind": "misconception",
+          "text": "Equal reaction rates do not imply equal concentrations. A catalyst does not increase equilibrium yield for fixed thermodynamic conditions."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why reversing a chemical equation inverts K."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-acid-base-ph",
+    "title": "Acid-base models, pH and weak ionization",
+    "conceptIds": [
+      "chem-acid-base",
+      "chem-equilibrium-constant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A Brønsted acid donates a proton and its conjugate base differs by one proton; a base accepts a proton. A Lewis acid accepts an electron pair. pH is minus the base-10 logarithm of hydrogen ion activity; use concentration relative to 1 M for ideal dilute approximations. At 25°C, Kw≈10⁻¹⁴ and pH+pOH≈14. For a monoprotic weak acid HA at initial concentration C with negligible water contribution, Ka=x²/(C−x). If ionization is small, x≈√(KaC); check the approximation against C."
+        },
+        {
+          "kind": "worked-example",
+          "text": "An ideal dilute 0.001 M strong monoprotic acid has pH≈3. For a weak acid C=0.1 M and Ka=10⁻⁵, approximate x=√10⁻⁶=0.001 M, about 1% ionization, giving pH≈3."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Estimate pH for a weak monoprotic acid C=0.04 M and Ka=10⁻⁶. Check the percentage ionization."
+        },
+        {
+          "kind": "worked-example",
+          "text": "x≈√(4×10⁻⁸)=2×10⁻⁴ M; pH≈3.70. Ionization=0.5%, supporting the approximation."
+        },
+        {
+          "kind": "misconception",
+          "text": "Strong acid is not synonymous with concentrated acid. The pH+pOH value depends on temperature."
+        },
+        {
+          "kind": "retrieval",
+          "text": "State when the weak-acid square-root approximation may be inappropriate."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-buffer-solubility",
+    "title": "Buffers, salt hydrolysis and solubility products",
+    "conceptIds": [
+      "chem-buffers-solubility",
+      "chem-acid-base"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A weak acid and its conjugate base can resist small acid/base additions. In the dilute ideal approximation pH=pKa+log₁₀([A⁻]/[HA]); for substantial additions calculate neutralization first. A salt of a weak acid and strong base often gives basic solution through anion hydrolysis. For a sparingly soluble solid, Ksp is the product of equilibrium ion activities raised to stoichiometric powers. Compare the ion product with Ksp to assess precipitation. A common ion can reduce solubility; complex formation or pH can modify that result."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For a buffer with pKa=5 and equal acid/base concentrations, pH≈5. If base/acid=10, pH≈6. For ideal AB(s)⇌A⁺+B⁻ in pure water with Ksp=10⁻⁸, molar solubility s=√Ksp=10⁻⁴ M."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For AB₂(s)⇌A²⁺+2B⁻ with Ksp=4×10⁻¹², find ideal molar solubility in pure water. Separately find buffer pH for pKa=4 and base/acid=0.1."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Ksp=s(2s)²=4s³, giving s=10⁻⁴ M. Buffer pH≈4−1=3."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not set Ksp=s² for every salt. Buffer capacity is finite, and equal pH does not imply equal capacity."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why the stoichiometric coefficient 2 contributes a squared concentration in AB₂ dissolution."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-ap-term-difference",
+    "title": "Arithmetic progression common difference",
+    "conceptIds": [
+      "math-arithmetic-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Third and eighth terms of an AP are 9 and 29. Find common difference.",
+      "solution": "(29−9)/(8−3)=4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "question-ap-sum-twelve",
+    "title": "Arithmetic progression sum",
+    "conceptIds": [
+      "math-arithmetic-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find sum of first 12 terms of 7,10,13,... .",
+      "solution": "6[14+11×3]=6×47=282.",
+      "answer": {
+        "type": "numeric",
+        "value": "282"
+      }
+    }
+  },
+  {
+    "id": "question-gp-finite-sum",
+    "title": "Finite geometric sum",
+    "conceptIds": [
+      "math-geometric-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find sum of first six terms of 2,4,8,... .",
+      "solution": "2(2⁶−1)=126.",
+      "answer": {
+        "type": "numeric",
+        "value": "126"
+      }
+    }
+  },
+  {
+    "id": "question-gp-convergence",
+    "title": "Geometric convergence",
+    "conceptIds": [
+      "math-geometric-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which ratio gives a convergent infinite geometric series with nonzero first term?",
+      "solution": "Only magnitude below one is allowed.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "−2",
+            "rationale": "Magnitude exceeds one."
+          },
+          {
+            "id": "choice-b",
+            "text": "1",
+            "rationale": "Terms do not tend to zero."
+          },
+          {
+            "id": "choice-c",
+            "text": "−0.5",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "2",
+            "rationale": "Magnitude exceeds one."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-gp-constant-sum",
+    "title": "Recover geometric ratio",
+    "conceptIds": [
+      "math-geometric-sequences"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A nonzero GP has first term 6 and infinite sum 24. Find its common ratio.",
+      "solution": "6/(1−r)=24, so r=0.75.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.75"
+      }
+    }
+  },
+  {
+    "id": "question-means-insert",
+    "title": "Inserted arithmetic means",
+    "conceptIds": [
+      "math-sequence-means"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Insert three arithmetic means between 2 and 22. Find the second inserted mean.",
+      "solution": "Four intervals of 5; inserted terms 7,12,17.",
+      "answer": {
+        "type": "numeric",
+        "value": "12"
+      }
+    }
+  },
+  {
+    "id": "question-gravity-height",
+    "title": "Gravity at altitude",
+    "conceptIds": [
+      "physics-gravity-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Surface gravity is 16 m/s². Find gravity at height equal to planet radius.",
+      "solution": "Centre distance doubles; gravity=16/4=4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "question-gravity-interior",
+    "title": "Interior uniform sphere field",
+    "conceptIds": [
+      "physics-gravity-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For a uniform spherical body, field magnitude at half the radius is what fraction of surface gravity?",
+      "solution": "Interior field proportional to centre distance.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "1/4",
+            "rationale": "Exterior inverse-square relation does not apply."
+          },
+          {
+            "id": "choice-b",
+            "text": "1/2",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "2",
+            "rationale": "Wrong dependence."
+          },
+          {
+            "id": "choice-d",
+            "text": "4",
+            "rationale": "Wrong dependence."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-gravity-escape",
+    "title": "Escape speed",
+    "conceptIds": [
+      "physics-gravity-potential"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For a spherical planet GM/R=200 m²/s². Find ideal escape speed in m/s.",
+      "solution": "√(2×200)=20.",
+      "answer": {
+        "type": "numeric",
+        "value": "20"
+      }
+    }
+  },
+  {
+    "id": "question-gravity-potential-change",
+    "title": "Potential energy change",
+    "conceptIds": [
+      "physics-gravity-potential"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "GM/R=90 m²/s². Find energy increase in J moving 2 kg from R to 3R.",
+      "solution": "90×2×(1−1/3)=120.",
+      "answer": {
+        "type": "numeric",
+        "value": "120"
+      }
+    }
+  },
+  {
+    "id": "question-orbit-period-ratio",
+    "title": "Orbital period ratio",
+    "conceptIds": [
+      "physics-orbits"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Two circular orbital radii are r and 4r around same dominant body. Find outer-to-inner period ratio.",
+      "solution": "T proportional to r raised to 3/2; ratio 8.",
+      "answer": {
+        "type": "numeric",
+        "value": "8"
+      }
+    }
+  },
+  {
+    "id": "question-orbit-energy",
+    "title": "Circular orbital energy",
+    "conceptIds": [
+      "physics-orbits"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For a circular orbit with kinetic energy K, total mechanical energy is what?",
+      "solution": "U=−2K, hence E=−K.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "K",
+            "rationale": "Omits gravitational potential."
+          },
+          {
+            "id": "choice-b",
+            "text": "0",
+            "rationale": "Bound circular orbit has negative energy."
+          },
+          {
+            "id": "choice-c",
+            "text": "−K",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "−2K",
+            "rationale": "This is potential energy."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-equilibrium-direction",
+    "title": "Reaction quotient direction",
+    "conceptIds": [
+      "chem-equilibrium-constant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "At fixed temperature Q is 2 and K is 8. Which direction is favoured?",
+      "solution": "Q below K favours forward reaction.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-a",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Forward",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-b",
+            "text": "Reverse",
+            "rationale": "Would require Q above K."
+          },
+          {
+            "id": "choice-c",
+            "text": "Already at equilibrium",
+            "rationale": "Q differs from K."
+          },
+          {
+            "id": "choice-d",
+            "text": "No reaction possible",
+            "rationale": "No such inference."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-equilibrium-reverse",
+    "title": "Reversed reaction constant",
+    "conceptIds": [
+      "chem-equilibrium-constant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Equilibrium constant for A⇌B is 5. Find constant for B⇌A.",
+      "solution": "Reverse gives reciprocal 1/5=0.2.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.2"
+      }
+    }
+  },
+  {
+    "id": "question-equilibrium-catalyst",
+    "title": "Catalyst and equilibrium",
+    "conceptIds": [
+      "chem-dynamic-equilibrium"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "At fixed temperature, what does an ideal catalyst change?",
+      "solution": "It changes rates, not the equilibrium constant.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Equilibrium constant",
+            "rationale": "Thermodynamic K is unchanged."
+          },
+          {
+            "id": "choice-b",
+            "text": "Equilibrium yield at fixed conditions",
+            "rationale": "Not changed solely by catalyst."
+          },
+          {
+            "id": "choice-c",
+            "text": "Time to approach equilibrium",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "Stoichiometric coefficients",
+            "rationale": "Balanced reaction remains same."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-acid-strong-ph",
+    "title": "Strong acid pH",
+    "conceptIds": [
+      "chem-acid-base"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find pH of ideal dilute 0.0001 M strong monoprotic acid, neglect water contribution.",
+      "solution": "−log₁₀(10⁻⁴)=4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "question-buffer-ratio-ph",
+    "title": "Buffer pH",
+    "conceptIds": [
+      "chem-buffers-solubility"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A dilute ideal buffer has pKa=5 and conjugate base/acid ratio 10. Find approximate pH.",
+      "solution": "5+log₁₀(10)=6.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "question-solubility-stoich",
+    "title": "Solubility product with stoichiometry",
+    "conceptIds": [
+      "chem-buffers-solubility"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For ideal AB₂(s)⇌A²⁺+2B⁻ in pure water, Ksp=4×10⁻⁶. Find molar solubility in mol/L.",
+      "solution": "4s³=4×10⁻⁶; s=0.01.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.01"
+      }
+    }
+  }
+]

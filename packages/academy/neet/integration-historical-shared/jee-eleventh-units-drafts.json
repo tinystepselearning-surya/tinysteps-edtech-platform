@@ -1,0 +1,1008 @@
+[
+  {
+    "id": "lesson-space-coordinates",
+    "title": "Points and internal division in space",
+    "conceptIds": [
+      "math-space-coordinates"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A point (x,y,z) specifies three signed Cartesian coordinates. For P and Q, displacement is Q−P and its length is √[(Δx)²+(Δy)²+(Δz)²]. This follows by applying Pythagoras twice. If PR:RQ=m:n for positive m,n, then R=(nP+mQ)/(m+n), component by component. Midpoint is the special case m=n."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For P=(1,−2,3), Q=(5,1,15), displacement=(4,3,12), distance=13. For PR:RQ=1:3, R=(2,−5/4,6)."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the distance between (−1,2,0) and (1,5,6), and their midpoint."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Distance=√(4+9+36)=7; midpoint=(0,7/2,3)."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not add coordinate differences directly to obtain a distance. In internal division the endpoint nearer R has the larger weight."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why translating both endpoints by the same vector leaves their distance unchanged."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-space-lines",
+    "title": "Direction ratios and equations of lines",
+    "conceptIds": [
+      "math-space-lines"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A line through position vector a with nonzero direction vector b is r=a+tb for real t. Its direction ratios are components of b; normalising b gives direction cosines. The angle between oriented direction vectors satisfies cos θ=(b·d)/(|b||d|); the acute angle between unoriented lines uses the absolute dot product. Parallel directions are scalar multiples. For perpendicular directions the dot product is zero. A zero direction component fixes the corresponding coordinate instead of permitting division by zero."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For a=(1,2,3), b=(2,−1,0), the line is x=1+2t, y=2−t, z=3. Direction d=(1,2,4) has dot product zero with b; the directions are perpendicular."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Write the parametric line through (2,−1,3) in direction (0,4,−2), then decide if direction (3,1,2) is perpendicular."
+        },
+        {
+          "kind": "worked-example",
+          "text": "x=2, y=−1+4t, z=3−2t. Dot product=4−4=0, so the directions are perpendicular."
+        },
+        {
+          "kind": "misconception",
+          "text": "Perpendicular direction vectors do not ensure that spatial lines intersect. Direction ratios need not have unit length."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does replacing b by −2b describe the same geometric line?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-skew-distance",
+    "title": "Intersecting, parallel and skew lines",
+    "conceptIds": [
+      "math-space-lines",
+      "math-skew-distance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For lines r=a+tb and r=c+sd, first test whether b and d are parallel. If not, the cross product n=b×d is perpendicular to both. The scalar triple product (c−a)·n is zero for coplanar nonparallel lines, which then intersect. Otherwise the lines are skew. Their shortest separation is |(c−a)·n|/|n|, the magnitude of the displacement projected on the common normal. For parallel lines use |(c−a)×b|/|b| instead."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Line 1=(t,0,0), line 2=(0,s,3). Directions (1,0,0) and (0,1,0) give n=(0,0,1); triple product=3, so lines are skew and distance=3."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the separation of r=(t,1,0) and r=(2,s,4). Are the lines skew?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "Their common normal is along z; separation=4. The nonzero triple product shows they are skew."
+        },
+        {
+          "kind": "misconception",
+          "text": "The shortest distance between skew lines is not generally the distance between the two given points. The nonparallel formula has zero denominator for parallel lines."
+        },
+        {
+          "kind": "retrieval",
+          "text": "How does the scalar triple product distinguish intersecting from skew lines?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-electrostatic-field",
+    "title": "Coulomb force, electric field and flux",
+    "conceptIds": [
+      "physics-electric-force",
+      "physics-electric-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For point charges separated by r in vacuum, Coulomb force magnitude is k|q₁q₂|/r², k=1/(4πε₀). Like charges repel, unlike charges attract. Add forces as vectors. Electric field E=F/q₀ for a positive test charge in the limit of negligible disturbance; a point charge produces radial field of magnitude k|q|/r². Electric flux through a flat surface in uniform field is E A cos θ, with θ measured to its normal. Gauss's law gives net outward flux through a closed surface as enclosed charge divided by ε₀. Spherical symmetry makes the field of an isolated spherical charge distribution particularly easy to calculate."
+        },
+        {
+          "kind": "worked-example",
+          "text": "At 0.3 m from a +2 μC point charge, E=9×10⁹×2×10⁻⁶/0.09=2×10⁵ N/C outward. A −1 μC charge there experiences 0.2 N inward."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "At 0.2 m from a +4 μC point charge in vacuum, find the field and force on a +2 μC test charge. Use k=9×10⁹."
+        },
+        {
+          "kind": "worked-example",
+          "text": "E=9×10⁵ N/C outward; F=1.8 N outward."
+        },
+        {
+          "kind": "misconception",
+          "text": "Zero net flux does not imply zero field everywhere on the surface. External charges may contribute to the field without contributing net closed flux."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how an enclosing sphere of twice the radius has the same flux but a smaller field for a central point charge."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-electric-potential",
+    "title": "Electric potential, work and energy",
+    "conceptIds": [
+      "physics-electric-potential"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Electric potential is potential energy per unit positive test charge. For an isolated point charge with zero potential at infinity, V=kq/r; potential is scalar and adds algebraically. Moving charge q from A to B changes electric potential energy by ΔU=q(VB−VA), while the electrostatic field does work −ΔU. Along a uniform field, the potential decreases by E times the displacement component along the field. Equipotential surfaces have no potential difference, so the field does no work for motion along them."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A +3 μC charge moves from 20 V to 80 V. ΔU=3×10⁻⁶×60=180 μJ; field work=−180 μJ. Moving a negative charge through the same potential change reverses these signs."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A −2 μC charge moves from 50 V to 10 V. Calculate ΔU and work done by the electric field."
+        },
+        {
+          "kind": "worked-example",
+          "text": "ΔU=(−2 μC)(−40 V)=+80 μJ. Field work=−80 μJ."
+        },
+        {
+          "kind": "misconception",
+          "text": "A zero potential at a point does not imply zero electric field there. Potential is scalar; electric field is vector."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is no work done by the electrostatic field along an equipotential surface?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-capacitor-energy",
+    "title": "Capacitance, combinations and energy",
+    "conceptIds": [
+      "physics-capacitance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Capacitance C=Q/V for a linear capacitor, where Q is the magnitude of charge on either plate. Ideal parallel plates have C=εA/d, neglecting fringing. Parallel capacitors share voltage and capacitances add; series capacitors carry equal charge magnitude when intermediate nodes initially have zero net charge, and reciprocals add. Stored energy is U=CV²/2=Q²/(2C). A fully inserted linear dielectric multiplies capacitance by relative permittivity K. With battery connected V stays fixed; with an isolated charged capacitor Q stays fixed."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 6 μF and 3 μF capacitor in series give C=2 μF. Across 12 V, Q=24 μC and total stored energy=144 μJ. Their individual voltages are 4 V and 8 V."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "An isolated 4 μF capacitor charged to 10 V receives a dielectric with K=2. Find final capacitance, voltage and stored energy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "C=8 μF; Q=40 μC unchanged; V=5 V and U=100 μJ. Initial energy was 200 μJ."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not assume voltage is constant after disconnecting the battery. Energy changes depend on which electrical quantity is held fixed."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Compare what happens to stored energy when a dielectric is inserted with and without a connected ideal battery."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-transition-configurations",
+    "title": "Transition elements, configurations and magnetism",
+    "conceptIds": [
+      "chem-transition-metals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Transition elements have an incomplete d subshell in the atom or in at least one common oxidation state. The first-row series involves filling 3d orbitals; chromium and copper have well-known ground-state configurations [Ar]3d⁵4s¹ and [Ar]3d¹⁰4s¹. When forming common first-row cations, 4s electrons are generally removed before 3d. Unpaired d electrons can cause paramagnetism; the spin-only estimate μ=√[n(n+2)] BM assumes n unpaired electrons and neglects orbital effects. Variable oxidation states reflect accessible electron configurations and chemical environment."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Fe is [Ar]3d⁶4s²; Fe²⁺ is [Ar]3d⁶. For a high-spin d⁶ ion, n=4 and spin-only moment=√24 BM. Zn and Zn²⁺ have filled d subshells, so zinc is not a transition element by the stated definition."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Determine the d count of Mn²⁺ and its spin-only moment for a high-spin ion."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Mn=[Ar]3d⁵4s²; Mn²⁺=[Ar]3d⁵, n=5; μ=√35 BM."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not infer the number of unpaired electrons in every complex from d count alone; ligand field and geometry matter."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why Fe can have several oxidation states whereas Zn commonly forms Zn²⁺."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-transition-oxidants",
+    "title": "Permanganate and dichromate electron balance",
+    "conceptIds": [
+      "chem-transition-oxidants"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Oxidation numbers track formal electron transfer. In acidic aqueous conditions, permanganate MnO₄⁻ commonly reduces to Mn²⁺: MnO₄⁻+8H⁺+5e⁻→Mn²⁺+4H₂O. Dichromate Cr₂O₇²⁻ reduces to Cr³⁺: Cr₂O₇²⁻+14H⁺+6e⁻→2Cr³⁺+7H₂O. The product of permanganate depends on medium; for example MnO₂ may form in neutral or mildly alkaline conditions. Balance atoms and charge before combining half-reactions."
+        },
+        {
+          "kind": "worked-example",
+          "text": "One mole of permanganate accepts five moles of electrons in acidic medium; with Fe²⁺→Fe³⁺+e⁻, one mole oxidises five moles of Fe²⁺. One mole dichromate can accept six moles of electrons."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "In acidic solution, how many moles of Fe²⁺ can be oxidised by 0.025 mol of dichromate, assuming complete reaction?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "Electron balance gives 6×0.025=0.15 mol of Fe²⁺."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not use the acidic permanganate electron count indiscriminately in other media. Oxidation numbers are not measured atomic charges."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does each chromium in dichromate accept three electrons on forming Cr³⁺?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-inner-transition",
+    "title": "Lanthanoids, actinoids and contraction",
+    "conceptIds": [
+      "chem-inner-transition"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Lanthanoids involve filling 4f orbitals and actinoids involve filling 5f orbitals; actual ground-state configurations have exceptions and 5d/6d occupancy can vary. Lanthanoid ions commonly exhibit +3 oxidation state. The gradual decrease in radii of comparable Ln³⁺ ions across the series is called lanthanoid contraction, mainly because 4f electrons shield increasing nuclear charge imperfectly. It contributes to the similar sizes of certain 4d and 5d congeners such as Zr and Hf. Actinoids often exhibit more varied oxidation states because their 5f, 6d and 7s levels can be close in energy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Compare La³⁺ and Lu³⁺: La³⁺ has 4f⁰, Lu³⁺ has 4f¹⁴; the latter is generally smaller despite additional electrons. Similar Zr/Hf radii are a consequence of the contraction."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Explain why separating chemically similar neighbouring lanthanoid ions is difficult and why actinoid oxidation states can be more varied."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Similar +3 charges and gradually varying ionic radii give similar chemistry; closely spaced actinoid orbital energies can allow differing electron participation."
+        },
+        {
+          "kind": "misconception",
+          "text": "Lanthanoid contraction is not caused by perfect shielding. Do not assume every f-block atom has the same outer configuration or oxidation state."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain the connection between imperfect f-electron shielding and the similarity of Zr and Hf radii."
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-space-distance",
+    "title": "Distance in three dimensions",
+    "conceptIds": [
+      "math-space-coordinates"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find the distance between (1,−1,2) and (3,2,8).",
+      "solution": "Differences are 2,3,6. Distance=√(4+9+36)=7.",
+      "answer": {
+        "type": "numeric",
+        "value": "7"
+      }
+    }
+  },
+  {
+    "id": "q-space-section",
+    "title": "Internal division in space",
+    "conceptIds": [
+      "math-space-coordinates"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "R divides P=(0,3,6) and Q=(9,6,0) internally in ratio PR:RQ=2:1. Find R.",
+      "solution": "R=(P+2Q)/3=(6,5,2).",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "(3,4,4)",
+            "rationale": "This reverses the ratio."
+          },
+          {
+            "id": "choice-2",
+            "text": "(6,5,2)",
+            "rationale": "Correct: Q gets weight 2."
+          },
+          {
+            "id": "choice-3",
+            "text": "(9,9,6)",
+            "rationale": "Adding endpoints does not produce the weighted mean."
+          },
+          {
+            "id": "choice-4",
+            "text": "(4.5,4.5,3)",
+            "rationale": "This is the midpoint."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-space-angle",
+    "title": "Angle between spatial directions",
+    "conceptIds": [
+      "math-space-lines"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the acute angle between lines with directions (1,1,0) and (1,0,1).",
+      "solution": "Dot product=1, each magnitude=√2, so cosine=1/2 and angle=60°.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "30°",
+            "rationale": "The cosine would be √3/2."
+          },
+          {
+            "id": "choice-2",
+            "text": "90°",
+            "rationale": "The dot product is not zero."
+          },
+          {
+            "id": "choice-3",
+            "text": "60°",
+            "rationale": "Correct: cos θ=1/2."
+          },
+          {
+            "id": "choice-4",
+            "text": "0°",
+            "rationale": "The vectors are not scalar multiples."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-space-fixed-coordinate",
+    "title": "Read a parametric line",
+    "conceptIds": [
+      "math-space-lines"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which point belongs to r=(2,−1,4)+t(0,3,−2)?",
+      "solution": "At t=2 the point is (2,5,0); x remains fixed.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "(2,5,0)",
+            "rationale": "Correct: t=2 satisfies all three coordinates."
+          },
+          {
+            "id": "choice-2",
+            "text": "(3,2,2)",
+            "rationale": "The x coordinate must remain 2."
+          },
+          {
+            "id": "choice-3",
+            "text": "(2,2,0)",
+            "rationale": "y=2 implies t=1, giving z=2."
+          },
+          {
+            "id": "choice-4",
+            "text": "(2,−4,0)",
+            "rationale": "y=−4 implies t=−1, giving z=6."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-space-skew-separation",
+    "title": "Shortest distance of skew lines",
+    "conceptIds": [
+      "math-skew-distance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For lines r=(1,0,0)+t(1,1,0) and r=(0,1,4)+s(1,−1,0), find the shortest distance.",
+      "solution": "Their direction cross product is (0,0,−2). Displacement between base points is (−1,1,4). Absolute triple product=8; normal magnitude=2; distance=4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "q-space-skew-criterion",
+    "title": "Classify two spatial lines",
+    "conceptIds": [
+      "math-space-lines",
+      "math-skew-distance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Consider lines r=(t,0,0) and r=(1,s,2). Which statement is correct?",
+      "solution": "Directions along x and y are perpendicular, but every point on the first line has z=0 and every point on the second has z=2. They are skew.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "They intersect at (1,0,0)",
+            "rationale": "That point is not on the second line."
+          },
+          {
+            "id": "choice-2",
+            "text": "They are parallel",
+            "rationale": "Their directions are not proportional."
+          },
+          {
+            "id": "choice-3",
+            "text": "They are coplanar perpendicular lines",
+            "rationale": "Their triple product is nonzero."
+          },
+          {
+            "id": "choice-4",
+            "text": "They are skew with perpendicular directions",
+            "rationale": "Correct: nonparallel lines with no intersection."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-electrostatic-force",
+    "title": "Coulomb force magnitude",
+    "conceptIds": [
+      "physics-electric-force"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Two point charges +2 μC and +8 μC are 0.2 m apart in vacuum. Use k=9×10⁹ N m²/C². Find force magnitude in newtons.",
+      "solution": "F=9×10⁹×16×10⁻¹²/0.04=3.6 N.",
+      "answer": {
+        "type": "numeric",
+        "value": "3.6"
+      }
+    }
+  },
+  {
+    "id": "q-electrostatic-field-sign",
+    "title": "Field and force direction",
+    "conceptIds": [
+      "physics-electric-force",
+      "physics-electric-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A negative point charge produces an electric field at P. Which way does the force on a positive test charge at P point?",
+      "solution": "Field points toward a negative source; a positive test charge experiences force along E.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Away from the source",
+            "rationale": "That would be the field of a positive source."
+          },
+          {
+            "id": "choice-2",
+            "text": "Toward the source",
+            "rationale": "Correct: attraction."
+          },
+          {
+            "id": "choice-3",
+            "text": "Always upward",
+            "rationale": "No fixed vertical direction is implied."
+          },
+          {
+            "id": "choice-4",
+            "text": "Perpendicular to the source direction",
+            "rationale": "The point-charge field is radial."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-electrostatic-flux",
+    "title": "Closed surface flux",
+    "conceptIds": [
+      "physics-electric-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A closed surface encloses +q and −q; a third charge +2q lies outside. What is the net outward electric flux?",
+      "solution": "Enclosed charge sums to zero; external charges do not contribute net flux.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "q/ε₀",
+            "rationale": "The negative enclosed charge must be included."
+          },
+          {
+            "id": "choice-2",
+            "text": "2q/ε₀",
+            "rationale": "The external charge is not enclosed."
+          },
+          {
+            "id": "choice-3",
+            "text": "Zero",
+            "rationale": "Correct: net enclosed charge is zero."
+          },
+          {
+            "id": "choice-4",
+            "text": "4q/ε₀",
+            "rationale": "Neither unsigned magnitudes nor external charges determine net flux."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-electrostatic-work",
+    "title": "Work and potential difference",
+    "conceptIds": [
+      "physics-electric-potential"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A +2 μC charge moves from 100 V to 40 V. What is the work done by the electrostatic field?",
+      "solution": "ΔU=qΔV=−120 μJ; field work=+120 μJ.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "−120 μJ",
+            "rationale": "This is the change in potential energy."
+          },
+          {
+            "id": "choice-2",
+            "text": "+280 μJ",
+            "rationale": "Potential difference, not sum, determines work."
+          },
+          {
+            "id": "choice-3",
+            "text": "Zero",
+            "rationale": "The potentials differ."
+          },
+          {
+            "id": "choice-4",
+            "text": "+120 μJ",
+            "rationale": "Correct: Wfield=−ΔU."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-capacitor-series-energy",
+    "title": "Energy of capacitors in series",
+    "conceptIds": [
+      "physics-capacitance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A 4 μF and a 12 μF capacitor in series connect to a 20 V battery. Find total stored energy in microjoules.",
+      "solution": "Equivalent C=48/16=3 μF. U=CV²/2=3×400/2=600 μJ.",
+      "answer": {
+        "type": "numeric",
+        "value": "600"
+      }
+    }
+  },
+  {
+    "id": "q-capacitor-isolated-dielectric",
+    "title": "Dielectric in isolated capacitor",
+    "conceptIds": [
+      "physics-capacitance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An isolated charged capacitor receives a dielectric completely filling its gap with K=3. Which combination is correct?",
+      "solution": "Q is fixed, C triples, V=Q/C becomes one third and U=Q²/(2C) becomes one third.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Q unchanged, V/3, U/3",
+            "rationale": "Correct for an isolated linear capacitor."
+          },
+          {
+            "id": "choice-2",
+            "text": "Q triples, V unchanged, U triples",
+            "rationale": "This describes the connected ideal battery case."
+          },
+          {
+            "id": "choice-3",
+            "text": "Q unchanged, V triples, U triples",
+            "rationale": "The voltage decreases when capacitance increases at fixed charge."
+          },
+          {
+            "id": "choice-4",
+            "text": "Q/3, V unchanged, U/3",
+            "rationale": "The isolated plates cannot exchange free charge with a battery."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-transition-d-count",
+    "title": "D-electron count of Fe³⁺",
+    "conceptIds": [
+      "chem-transition-metals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Given Fe=[Ar]3d⁶4s², how many d electrons are in Fe³⁺?",
+      "solution": "Remove two 4s electrons and one 3d electron, giving 3d⁵.",
+      "answer": {
+        "type": "numeric",
+        "value": "5"
+      }
+    }
+  },
+  {
+    "id": "q-transition-definition",
+    "title": "Identify non-transition element",
+    "conceptIds": [
+      "chem-transition-metals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which element is not classified as a transition element under the incomplete-d-subshell definition, considering its common ions?",
+      "solution": "Zn has 3d¹⁰4s² and Zn²⁺ has 3d¹⁰; both have full d subshells.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Sc",
+            "rationale": "Sc atom has 3d¹."
+          },
+          {
+            "id": "choice-2",
+            "text": "Fe",
+            "rationale": "Fe and common cations have incomplete d subshells."
+          },
+          {
+            "id": "choice-3",
+            "text": "Zn",
+            "rationale": "Correct: its common ion has a filled 3d subshell."
+          },
+          {
+            "id": "choice-4",
+            "text": "Cu",
+            "rationale": "Cu²⁺ has 3d⁹."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-transition-magnetic",
+    "title": "Spin-only moment of high-spin ion",
+    "conceptIds": [
+      "chem-transition-metals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A high-spin d⁵ ion has five unpaired electrons. What is its spin-only magnetic moment?",
+      "solution": "μ=√[n(n+2)]=√35 BM.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "√15 BM",
+            "rationale": "This corresponds to n=3."
+          },
+          {
+            "id": "choice-2",
+            "text": "√35 BM",
+            "rationale": "Correct: n=5."
+          },
+          {
+            "id": "choice-3",
+            "text": "5 BM",
+            "rationale": "The spin-only expression is not simply n."
+          },
+          {
+            "id": "choice-4",
+            "text": "0 BM",
+            "rationale": "Five unpaired electrons give paramagnetism."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-transition-dichromate-electrons",
+    "title": "Acidic dichromate electron uptake",
+    "conceptIds": [
+      "chem-transition-oxidants"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "How many moles of electrons are accepted when 0.5 mol Cr₂O₇²⁻ is completely reduced to Cr³⁺ in acidic medium?",
+      "solution": "Each dichromate accepts six electrons, so amount=0.5×6=3 mol.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "q-transition-permanganate-medium",
+    "title": "Electron balance and medium",
+    "conceptIds": [
+      "chem-transition-oxidants"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Compare reduction of MnO₄⁻ to Mn²⁺ in acid with reduction to MnO₂ in neutral medium. How many electrons are accepted per Mn in each case?",
+      "solution": "Mn starts at +7. Mn²⁺ is +2, accepting 5; MnO₂ has Mn(+4), accepting 3.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "3 and 5",
+            "rationale": "The products have been interchanged."
+          },
+          {
+            "id": "choice-2",
+            "text": "5 and 1",
+            "rationale": "MnO₂ has Mn(+4), not +6."
+          },
+          {
+            "id": "choice-3",
+            "text": "7 and 4",
+            "rationale": "Oxidation numbers are not electron changes from +7."
+          },
+          {
+            "id": "choice-4",
+            "text": "5 and 3",
+            "rationale": "Correct: +7→+2 and +7→+4."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-inner-transition-contraction",
+    "title": "Explain lanthanoid contraction",
+    "conceptIds": [
+      "chem-inner-transition"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Which explanation accounts for comparable radii of Zr and Hf despite Hf having an additional principal shell?",
+      "solution": "Imperfect 4f shielding across the lanthanoids increases effective nuclear attraction and contracts the subsequent 5d series.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Imperfect 4f shielding and lanthanoid contraction",
+            "rationale": "Correct: the contraction offsets much of the expected increase."
+          },
+          {
+            "id": "choice-2",
+            "text": "Perfect shielding by 4f electrons",
+            "rationale": "Perfect shielding would not explain increased effective attraction."
+          },
+          {
+            "id": "choice-3",
+            "text": "Identical atomic numbers",
+            "rationale": "Zr and Hf have different atomic numbers."
+          },
+          {
+            "id": "choice-4",
+            "text": "Complete loss of the 5d shell in neutral Hf",
+            "rationale": "Neutral Hf has occupied 5d orbitals."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  }
+]

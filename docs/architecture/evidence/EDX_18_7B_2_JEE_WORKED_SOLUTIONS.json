@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "phase": "18.7B.2",
+  "date": "2026-11-29",
+  "baselineCommit": "5ab94795c7044b9c453a16ba74cf539089d2ab98",
+  "baselineCI": 46239284182,
+  "method": "AI-assisted derivation of expected numerical values or selected answer texts from premises, review of each MCQ option, authored solutions, source-to-branch readback excluding only permitted stem/solution/rationale edits. Not an independent human or blinded faculty review.",
+  "batches": [
+    "eighth",
+    "ninth",
+    "tenth",
+    "eleventh",
+    "twelfth",
+    "thirteenth"
+  ],
+  "counts": {
+    "questions": 459,
+    "lessons": 180,
+    "reviewedQuestions": 108,
+    "questionsPerSubject": 36,
+    "numericExpectedChecks": 47,
+    "mcqExpectedChecks": 61,
+    "choiceRationalesRewritten": 244,
+    "stemsRefined": 12,
+    "changedAnswerKeys": 0,
+    "changedChoiceTexts": 0,
+    "changedQuestionIds": 0,
+    "shortSolutionsBefore": 198,
+    "shortSolutionsAfter": 105,
+    "shortRationaleQuestionsBefore": 157,
+    "shortRationaleQuestionsAfter": 105,
+    "shortRationalesBefore": 472,
+    "shortRationalesAfter": 312,
+    "bareCorrectBefore": 126,
+    "bareCorrectAfter": 92,
+    "previousDocumentedExpectedChecks": 168,
+    "combinedNonoverlappingExpectedChecks": 276,
+    "remainingOutsideTheseSuites": 183,
+    "conceptsWithOneQuestion": 46
+  },
+  "auditExtensions": {
+    "crossSubjectPairsExpected": 70196,
+    "method": "same NFC/whitespace exact stem screen, lexical trigram Jaccard comparison across subject boundaries; threshold 0.7 with at least five distinct trigrams per stem",
+    "status": "implemented and regression tests added; full run pending",
+    "limitations": "Not semantic equivalence or duplicate-free certification; no automated deletion, reassignment or grading change.",
+    "singleQuestionQueue": "priority.singleQuestionConcepts in CI inventory artifact; includes concept, unit, existing lesson and question IDs and missing difficulty levels; count preserved, no new questions."
+  },
+  "findings": [
+    {
+      "id": "A17-02",
+      "status": "partial",
+      "reason": "108 further expected-answer checks; no human certification."
+    },
+    {
+      "id": "A17-03",
+      "status": "queue-added",
+      "reason": "46 single-question concepts now exported with actionable links. Depth unchanged."
+    },
+    {
+      "id": "A17-04",
+      "status": "partial",
+      "reason": "93 fewer flagged solutions and 52 fewer flagged MCQs; length screens are not correctness tests."
+    },
+    {
+      "id": "A17-05",
+      "status": "screen-expanded",
+      "reason": "Cross-subject lexical screening added; semantic-family review remains open."
+    },
+    {
+      "id": "A17-07",
+      "status": "open",
+      "reason": "No mock blueprint or semantic-family selection changes."
+    }
+  ],
+  "otherOpen": "Full 2027 atomic syllabus reconciliation, faculty review, remaining formula/lesson/visual scientific review and question-depth development. No new formula changes this batch; prior three targeted formula corrections remain.",
+  "verification": {
+    "baselineCI": "success",
+    "sourceReadback": true,
+    "keysPreserved": true,
+    "metadataPreserved": true,
+    "integratedCI": "pending at report creation",
+    "currentCycleVerified": false,
+    "facultyApproved": false,
+    "publicationReady": false,
+    "productionDeployment": false,
+    "merge": false
+  },
+  "test": "tests/academy-phase18-7b-2-worked-solutions.test.mjs"
+}

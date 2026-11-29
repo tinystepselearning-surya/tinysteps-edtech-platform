@@ -1,4 +1,6 @@
 import {ScienceModel} from './ScienceModels';
+import {AdvancedVisuals} from './AdvancedVisuals';
+import {usePublicAudience} from './PublicAudience';
 import {createElement,useId,useState,type ReactNode} from 'react';
 import {formulaFor,tangentAt,waterGaugePressure,teachingVisuals,type MathNode} from '../../../packages/academy/content/math-display';
 function mathNode(n:MathNode):ReactNode{
@@ -27,7 +29,7 @@ function Galvanic(){
  return <figure className="academic-figure"><h3>Zn–Cu galvanic cell</h3><svg viewBox="0 0 360 260" role="img" aria-label="Zinc anode on left, copper cathode on right, external electrons move from zinc to copper, salt bridge connects ionic solutions"><rect x="24" y="102" width="136" height="104" rx="3" fill="#d9edf1"/><rect x="200" y="102" width="136" height="104" rx="3" fill="#e2edf8"/><path d="M24 82V206H160V82M200 82V206H336V82" fill="none" stroke="#10283f" strokeWidth="2"/><rect x="58" y="60" width="18" height="112" fill="#65788b"/><rect x="284" y="60" width="18" height="112" fill="#a9602b"/><path d="M67 60V28H293V60" fill="none" stroke="#10283f" strokeWidth="3"/><path d="M153 28H205" stroke="#007a70" strokeWidth="3"/><path d="M205 28l-10 -5v10z" fill="#007a70"/><text x="180" y="18" textAnchor="middle" fontSize="12" fill="#334155">electrons →</text><path d="M135 137V76Q135 60 151 60H209Q225 60 225 76V137" fill="none" stroke="#007a70" strokeWidth="9"/><text x="180" y="53" textAnchor="middle" fontSize="11" fill="#334155">salt bridge</text><text x="92" y="191" textAnchor="middle" fontSize="12" fill="#334155">Zn²⁺ solution</text><text x="268" y="191" textAnchor="middle" fontSize="12" fill="#334155">Cu²⁺ solution</text><text x="92" y="225" textAnchor="middle" fontSize="12" fill="#334155">Zn anode (−)</text><text x="268" y="225" textAnchor="middle" fontSize="12" fill="#334155">Cu cathode (+)</text><text x="92" y="242" textAnchor="middle" fontSize="11" fill="#334155">oxidation</text><text x="268" y="242" textAnchor="middle" fontSize="11" fill="#334155">reduction</text></svg><p>Zn(s) → Zn²⁺(aq) + 2e⁻</p><p>Cu²⁺(aq) + 2e⁻ → Cu(s)</p><figcaption>Electrons move through the external conductor; ions move through the salt bridge to maintain charge balance. Conceptual schematic only.</figcaption></figure>;
 }
 export function AcademicVisual({unitId,lessonId}:{unitId?:string;lessonId?:string}){
+ const pub=usePublicAudience();
  const v=teachingVisuals.find(v=>unitId===v.unitId||lessonId===v.lessonId);
- if(!v)return <ScienceModel unitId={unitId} lessonId={lessonId}/>;
- return v.id==='tangent'?<Tangent/>:v.id==='hydrostatic'?<Hydrostatic/>:<Galvanic/>;
+ return <>{!v?<ScienceModel unitId={unitId} lessonId={lessonId}/>:v.id==='tangent'?<Tangent/>:v.id==='hydrostatic'?<Hydrostatic/>:<Galvanic/>}{pub&&<AdvancedVisuals unitId={unitId} lessonId={lessonId}/>}</>;
 }

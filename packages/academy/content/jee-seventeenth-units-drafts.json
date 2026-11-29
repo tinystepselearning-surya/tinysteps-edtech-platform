@@ -254,29 +254,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Find the sum of coefficients of even powers of x in (1+x)⁸.",
-      "solution": "Let P(x)=(1+x)⁸. Adding P(1) and P(−1) cancels odd terms, so even sum=(256+0)/2=128.",
+      "solution": "Let P(x)=(1+x)⁸. P(1)=256 is the total coefficient sum and P(−1)=0 is the alternating sum. Adding these cancels odd-power coefficients, so the even-power coefficient sum is 256/2=128.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "256",
-            "rationale": "Sum of all coefficients."
+            "rationale": "This is the sum of all coefficients, not only even powers."
           },
           {
             "id": "choice-2",
             "text": "128",
-            "rationale": "Correct."
+            "rationale": "Adding the values at 1 and −1 and halving gives 128."
           },
           {
             "id": "choice-3",
             "text": "64",
-            "rationale": "Divides by four instead of two."
+            "rationale": "This divides the total coefficient sum by four rather than two."
           },
           {
             "id": "choice-4",
             "text": "0",
-            "rationale": "P(−1) is the alternating sum."
+            "rationale": "Zero is the alternating sum, not the even-power sum."
           }
         ],
         "correctId": "choice-2"
@@ -298,7 +298,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Three positive numbers are consecutive terms of an arithmetic progression with sum 18. The first, the second and twice the third form a geometric progression in that order. Find the square of the arithmetic common difference.",
-      "solution": "Write 6−d, 6, 6+d. Geometric condition 36=2(6−d)(6+d)=72−2d², so d²=18.",
+      "solution": "The middle AP term is 18/3=6, so write the terms as 6−d,6,6+d. The GP condition gives 6²=(6−d)×2(6+d)=72−2d². Therefore d²=18; both possible signs of d satisfy positivity.",
       "answer": {
         "type": "numeric",
         "value": "18"
@@ -320,29 +320,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A positive function y satisfies dy/dx=2xy and y(0)=3. Find y(1).",
-      "solution": "Separate dy/y=2x dx, giving ln y=x²+C. Initial condition gives y=3e^(x²), so y(1)=3e.",
+      "solution": "For positive y, separate dy/y=2x dx and integrate to obtain ln y=x²+C. The initial condition fixes y=3e^(x²), hence y(1)=3e.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "3e²",
-            "rationale": "Integrates 2x incorrectly."
+            "rationale": "This incorrectly doubles the exponent at x=1."
           },
           {
             "id": "choice-2",
             "text": "e/3",
-            "rationale": "Initial multiplier wrong."
+            "rationale": "This uses the reciprocal of the required initial coefficient."
           },
           {
             "id": "choice-3",
             "text": "3e",
-            "rationale": "Correct."
+            "rationale": "Integration and the initial condition give 3e^(x²)."
           },
           {
             "id": "choice-4",
             "text": "6e",
-            "rationale": "Extra factor of two."
+            "rationale": "The factor two disappears when integrating 2x with respect to x."
           }
         ],
         "correctId": "choice-3"
@@ -364,29 +364,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which line is tangent to the circle x²+y²=25?",
-      "solution": "A line is tangent when its perpendicular distance from the centre equals the radius 5. For 3x+4y=25 the distance is 25/5=5.",
+      "solution": "A line is tangent to the circle of radius 5 centred at the origin when its perpendicular distance from the origin equals 5. For 3x+4y=25 this distance is 25/√(9+16)=5.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "3x+4y=10",
-            "rationale": "Distance 2; secant."
+            "rationale": "The distance from the centre is 10/5=2, so the line cuts the circle."
           },
           {
             "id": "choice-2",
             "text": "x+y=5",
-            "rationale": "Distance 5/√2; secant."
+            "rationale": "The distance 5/√2 is smaller than the radius."
           },
           {
             "id": "choice-3",
             "text": "x=6",
-            "rationale": "Distance 6; no intersection."
+            "rationale": "The distance from the origin is 6, outside the circle."
           },
           {
             "id": "choice-4",
             "text": "3x+4y=25",
-            "rationale": "Correct."
+            "rationale": "The normalised constant gives distance 5, equal to the circle radius."
           }
         ],
         "correctId": "choice-4"
@@ -408,7 +408,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A=(1,1,0), B=(4,1,0), C=(2,5,0). Find the area of the parallelogram with adjacent sides AB and AC.",
-      "solution": "AB=(3,0,0), AC=(1,4,0); cross product=(0,0,12); magnitude=12.",
+      "solution": "The adjacent displacement vectors are AB=(3,0,0) and AC=(1,4,0). Their cross product is (0,0,12), so its magnitude gives parallelogram area 12 square units. Do not halve the result as for a triangle.",
       "answer": {
         "type": "numeric",
         "value": "12"
@@ -430,29 +430,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A monic quadratic with real coefficients has root 2+3i. Which polynomial is it?",
-      "solution": "The conjugate 2−3i is also a root. Sum=4, product=13, hence x²−4x+13.",
+      "solution": "Real polynomial coefficients require the nonreal root's conjugate 2−3i to be another root. Their sum is 4 and product is 4+9=13. The monic polynomial is x²−4x+13.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "x²−4x+13",
-            "rationale": "Correct."
+            "rationale": "The root sum is four and the product is thirteen."
           },
           {
             "id": "choice-2",
             "text": "x²−4x−13",
-            "rationale": "Product sign wrong."
+            "rationale": "The product of conjugate complex roots is positive thirteen."
           },
           {
             "id": "choice-3",
             "text": "x²+4x+13",
-            "rationale": "Root sum sign wrong."
+            "rationale": "The coefficient of x is minus the root sum, not plus."
           },
           {
             "id": "choice-4",
             "text": "x²−2x+3",
-            "rationale": "Confuses components and coefficients."
+            "rationale": "These coefficients do not match either required root relationship."
           }
         ],
         "correctId": "choice-1"
@@ -473,7 +473,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Photons of energy 6 eV illuminate a metal of work function 2.5 eV. Find stopping potential magnitude in volts.",
-      "solution": "Maximum kinetic energy=6−2.5=3.5 eV; stopping potential=3.5 V.",
+      "solution": "Einstein's photoelectric equation gives maximum kinetic energy hf−φ=6−2.5=3.5 eV. An electron loses one electronvolt of kinetic energy per volt of opposing potential, so the stopping potential magnitude is 3.5 V.",
       "answer": {
         "type": "numeric",
         "value": "3.5"
@@ -494,29 +494,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "For fixed photon frequency above threshold, what happens to maximum photoelectron kinetic energy when intensity doubles in the ordinary single-photon regime?",
-      "solution": "Kmax=hf−φ does not depend on intensity.",
+      "solution": "In the ordinary single-photon photoelectric model, Kmax=hf−φ. Fixed frequency fixes photon energy, and the same metal has fixed work function. Increasing intensity may increase emission rate but does not change maximum kinetic energy.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Doubles",
-            "rationale": "Intensity changes photon arrival rate, not individual photon energy."
+            "rationale": "Intensity can change the number of incident photons, not their individual energy at fixed frequency."
           },
           {
             "id": "choice-2",
             "text": "Remains unchanged",
-            "rationale": "Correct."
+            "rationale": "The photoelectric energy equation is independent of intensity in this regime."
           },
           {
             "id": "choice-3",
             "text": "Halves",
-            "rationale": "No inverse intensity dependence."
+            "rationale": "Doubling intensity does not reduce individual photon energy."
           },
           {
             "id": "choice-4",
             "text": "Becomes zero",
-            "rationale": "Frequency remains above threshold."
+            "rationale": "Above-threshold photon energy still exceeds the work function."
           }
         ],
         "correctId": "choice-2"
@@ -536,30 +536,30 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "A particle's momentum magnitude triples. How does its de Broglie wavelength change?",
-      "solution": "λ=h/p, hence new wavelength is one-third the original.",
+      "stem": "A nonrelativistic particle of fixed mass increases its kinetic energy to nine times its initial positive kinetic energy. How does its de Broglie wavelength change?",
+      "solution": "For a nonrelativistic particle of fixed mass, K=p²/(2m), so multiplying kinetic energy by 9 multiplies momentum magnitude by √9=3. Since λ=h/p, the final wavelength is one third of the initial value. This combines the kinetic-energy and matter-wave relations.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Triples",
-            "rationale": "Inverse relation."
+            "rationale": "Wavelength is inversely proportional to momentum; a threefold momentum increase reduces wavelength."
           },
           {
             "id": "choice-2",
             "text": "Unchanged",
-            "rationale": "Momentum changed."
+            "rationale": "The energy change implies a momentum change, so the wavelength cannot stay unchanged."
           },
           {
             "id": "choice-3",
             "text": "Becomes one-third",
-            "rationale": "Correct."
+            "rationale": "Momentum grows by the square root of 9, and its inverse gives a wavelength factor of one third."
           },
           {
             "id": "choice-4",
             "text": "Becomes one-ninth",
-            "rationale": "Not inverse square."
+            "rationale": "This incorrectly assumes wavelength is inversely proportional to kinetic energy rather than its square root."
           }
         ],
         "correctId": "choice-3"
@@ -580,29 +580,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Two electrons start from rest and gain kinetic energy through 25 V and 100 V respectively, remaining nonrelativistic. What is λ25/λ100?",
-      "solution": "λ proportional to 1/√V, so ratio=√(100/25)=2.",
+      "solution": "For nonrelativistic electrons accelerated from rest, kinetic energy is eV and momentum magnitude is √(2meV). Since λ=h/p, the wavelength ratio λ25/λ100=√(100/25)=2.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "1/4",
-            "rationale": "Wrong dependence and direction."
+            "rationale": "This uses a direct inverse voltage ratio with the wrong ordering."
           },
           {
             "id": "choice-2",
             "text": "1/2",
-            "rationale": "Ratio reversed."
+            "rationale": "This reverses the wavelength ratio and gives its reciprocal."
           },
           {
             "id": "choice-3",
             "text": "4",
-            "rationale": "Not inverse linear in voltage."
+            "rationale": "The voltage ratio must be square-rooted before taking the wavelength ratio."
           },
           {
             "id": "choice-4",
             "text": "2",
-            "rationale": "Correct."
+            "rationale": "The inverse square-root dependence gives √(100/25)=2."
           }
         ],
         "correctId": "choice-4"
@@ -623,7 +623,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A metal has threshold frequency f₀ and work function 2 eV. Incident photon frequency is 2.5f₀. Find maximum kinetic energy in eV.",
-      "solution": "hf=2.5φ=5 eV, Kmax=5−2=3 eV.",
+      "solution": "The threshold condition is hf₀=φ=2 eV. At frequency 2.5f₀, photon energy is 2.5×2=5 eV. Subtract the work function to obtain maximum photoelectron kinetic energy 3 eV.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -644,29 +644,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Two nonrelativistic particles have equal kinetic energy and masses m and 4m. Find wavelength of the heavier divided by wavelength of the lighter.",
-      "solution": "λ=h/√(2mK), so ratio=1/√4=1/2.",
+      "solution": "At fixed positive nonrelativistic kinetic energy K, momentum is √(2mK). The heavier particle has four times the mass and twice the momentum, hence half the de Broglie wavelength.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "1/2",
-            "rationale": "Correct."
+            "rationale": "The inverse square-root mass dependence gives one half."
           },
           {
             "id": "choice-2",
             "text": "2",
-            "rationale": "Ratio reversed."
+            "rationale": "This gives the momentum ratio rather than the wavelength ratio."
           },
           {
             "id": "choice-3",
             "text": "1/4",
-            "rationale": "Not inverse linear in mass."
+            "rationale": "This incorrectly uses inverse mass rather than inverse square-root mass."
           },
           {
             "id": "choice-4",
             "text": "1",
-            "rationale": "Equal energy does not imply equal momentum."
+            "rationale": "Equal kinetic energy does not imply equal momentum for unequal masses."
           }
         ],
         "correctId": "choice-1"
@@ -687,29 +687,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which compound is a secondary alcohol?",
-      "solution": "The OH-bearing carbon of propan-2-ol is bonded to two carbons.",
+      "solution": "Alcohol classification depends on the number of carbon atoms directly bonded to the carbon bearing OH. In propan-2-ol that carbon is bonded to two methyl groups, making it secondary.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Propan-1-ol",
-            "rationale": "Primary."
+            "rationale": "The OH-bearing carbon in propan-1-ol has one carbon neighbour."
           },
           {
             "id": "choice-2",
             "text": "Propan-2-ol",
-            "rationale": "Correct."
+            "rationale": "The OH-bearing carbon has two carbon neighbours in propan-2-ol."
           },
           {
             "id": "choice-3",
             "text": "2-methylpropan-2-ol",
-            "rationale": "Tertiary."
+            "rationale": "The OH-bearing carbon has three carbon neighbours, making this tertiary."
           },
           {
             "id": "choice-4",
             "text": "Phenol",
-            "rationale": "OH attached directly to aromatic carbon."
+            "rationale": "Phenol has OH directly on an aromatic ring and is not a secondary alcohol."
           }
         ],
         "correctId": "choice-2"
@@ -730,7 +730,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "How many carbon atoms are in methoxyethane?",
-      "solution": "One carbon in methoxy and two in ethane; total 3.",
+      "solution": "Methoxyethane has structure CH₃–O–CH₂CH₃. The methoxy group contributes one carbon and the ethyl group contributes two, for a total of three carbon atoms.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -751,29 +751,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Representative reduction of butan-2-one without carbon skeleton change gives which product?",
-      "solution": "Ketone carbonyl becomes CHOH, producing butan-2-ol.",
+      "solution": "Butan-2-one has a carbonyl group at carbon 2. Reduction adds hydrogen equivalents across the C=O group to make CHOH without moving that carbon or changing the skeleton. The product is butan-2-ol.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Butan-1-ol",
-            "rationale": "OH position wrong."
+            "rationale": "This places the alcohol group on the wrong carbon."
           },
           {
             "id": "choice-2",
             "text": "Butanal",
-            "rationale": "An aldehyde, not the expected reduction product."
+            "rationale": "This changes the ketone into an aldehyde rather than reducing to an alcohol."
           },
           {
             "id": "choice-3",
             "text": "Butan-2-ol",
-            "rationale": "Correct."
+            "rationale": "The carbonyl carbon becomes the secondary alcohol carbon at position 2."
           },
           {
             "id": "choice-4",
             "text": "Butanoic acid",
-            "rationale": "Not a reduction product."
+            "rationale": "Carboxylic acid formation is not the stated ketone reduction."
           }
         ],
         "correctId": "choice-3"
@@ -794,29 +794,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "In the same solvent and conditions, which is generally more acidic?",
-      "solution": "The closer chlorine substituent stabilises carboxylate more strongly through induction.",
+      "solution": "Chlorine withdraws electron density through sigma bonds and stabilises the conjugate carboxylate anion. This inductive effect weakens with distance, so chlorine at carbon 2 generally produces greater acidity than chlorine at carbon 4 under comparable conditions.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "4-chlorobutanoic acid only because its chain is longer",
-            "rationale": "Both have the same carbon count."
+            "rationale": "Both compounds have the same carbon count; proximity to COOH matters."
           },
           {
             "id": "choice-2",
             "text": "Butanoic acid",
-            "rationale": "Lacks the withdrawing chlorine."
+            "rationale": "Unsubstituted butanoic acid lacks chlorine's electron-withdrawing inductive effect."
           },
           {
             "id": "choice-3",
             "text": "Both chlorobutanoic acids necessarily have equal acidity",
-            "rationale": "Position matters."
+            "rationale": "The inductive effect depends on distance from the carboxyl group."
           },
           {
             "id": "choice-4",
             "text": "2-chlorobutanoic acid compared with 4-chlorobutanoic acid",
-            "rationale": "Correct."
+            "rationale": "The closer chlorine stabilises the carboxylate more strongly."
           }
         ],
         "correctId": "choice-4"
@@ -837,7 +837,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Two acids have pKa values 3 and 5 in the same solvent. Find Ka of the first divided by Ka of the second.",
-      "solution": "Ka=10^(−pKa), ratio=10^(−3)/10^(−5)=100.",
+      "solution": "By definition Ka=10^(−pKa). For the first acid Ka₁=10⁻³ and for the second Ka₂=10⁻⁵. Their ratio is 10²=100; a smaller pKa indicates a larger Ka.",
       "answer": {
         "type": "numeric",
         "value": "100"
@@ -858,29 +858,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Why is phenol generally more acidic than cyclohexanol in comparable conditions?",
-      "solution": "Phenoxide has resonance delocalisation into the aromatic system; cyclohexoxide lacks that stabilisation.",
+      "solution": "Removing a proton from phenol gives phenoxide, whose negative charge is delocalised through resonance with the aromatic ring. The cyclohexoxide conjugate base lacks comparable aromatic resonance stabilisation, favouring phenol's relative acidity.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Phenoxide conjugate base has resonance stabilisation",
-            "rationale": "Correct."
+            "rationale": "Phenoxide gains resonance stabilisation unavailable to cyclohexoxide."
           },
           {
             "id": "choice-2",
             "text": "Cyclohexanol has no O–H bond",
-            "rationale": "It does."
+            "rationale": "Cyclohexanol does contain an O–H group."
           },
           {
             "id": "choice-3",
             "text": "Phenol is always fully dissociated in water",
-            "rationale": "It is a weak acid."
+            "rationale": "Phenol is a weak acid and is not always fully dissociated."
           },
           {
             "id": "choice-4",
             "text": "Cyclohexanol forms an aromatic conjugate base",
-            "rationale": "It does not."
+            "rationale": "Cyclohexoxide does not possess an aromatic ring."
           }
         ],
         "correctId": "choice-1"

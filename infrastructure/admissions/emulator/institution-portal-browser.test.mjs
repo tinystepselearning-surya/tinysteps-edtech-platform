@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID,createHash} from 'node:crypto';
+import {mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {openStaffEmulator,projectId} from './staff-service.mjs';
+import {createCanonicalStaffService} from './canonical-staff-service.mjs';
+import {createCanonicalPortalServer} from './canonical-portal-server.mjs';
+import {seedCanonicalPilot} from './seed-canonical-pilot.mjs';
+import {seedInstitutionPilot} from './seed-institution-pilot.mjs';
+test('institution workspace: independent permissions, paused institution, inactive campuses, held partnership and responsive review',{timeout:120000},async()=>{
+ const env=openStaffEmulator();let server,browser;
+ const origin='http://127.0.0.1:4178',email='sample-canonical-owner@example.invalid',password=randomUUID();
+ const wait=async(p,id,part)=>{try{await p.waitForFunction(({id,part})=>document.querySelector('main').getAttribute('aria-busy')!=='true'&&document.getElementById(id)?.textContent.includes(part),{id,part});}catch(e){throw Error('Expected '+id+': '+part+'; observed '+await p.locator('#'+id).textContent()+'; status '+await p.locator('#status').textContent(),{cause:e});}};
+ try{
+  const {idToken,scope}=await seedCanonicalPilot(env,{email,password}),svc=createCanonicalStaffService(env);
+  const before=await svc.institutionWorkspaceContext(idToken,{});assert.deepEqual(before.permissions,{'institution-onboarding-review':null,'partnership-review':null});assert.deepEqual(before.campusScopes,[]);
+  server=createCanonicalPortalServer(svc);await new Promise((ok,fail)=>{server.once('error',fail);server.listen(4178,'127.0.0.1',ok);});
+  const post=(path,input,t=null,o=origin)=>fetch(origin+'/surya/api/'+path,{method:'POST',headers:{origin:o,'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify(input)});
+  assert.equal((await post('institution-context',{})).status,403);
+  assert.equal((await post('institution-context',{},idToken,'https://example.invalid')).status,403);
+  assert.equal((await post('institution-list',{limit:10,after:null},idToken)).status,403);
+  const tooling=process.env.EDX_BROWSER_TOOL_DIR;assert.ok(tooling);
+  const {chromium}=await import(pathToFileURL(resolve(tooling,'node_modules/playwright/index.mjs')).href);
+  browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:1440,height:900}});
+  await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+  const p=await context.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
+  await p.goto(origin+'/surya/institutions/');await p.locator('#email').fill(email);await p.locator('#password').fill(password);await p.locator('#signin').click();await wait(p,'status','Signed in');assert.equal(await p.locator('#onboard').isDisabled(),true);
+  const fixture=await seedInstitutionPilot(env,{password});
+  assert.equal((await svc.institutionOverview(idToken,{organisationId:fixture.organisationId,limit:10,after:null})).campuses.length,9);
+  await p.locator('#refresh').click();await wait(p,'onboardCap','Review');assert.equal(await p.locator('#onboard').isDisabled(),false);
+  await p.locator('#schoolName').fill('Sample School Browser');await p.locator('#onboard').click();await wait(p,'schoolSelected','Sample School Browser');await wait(p,'schoolState','paused');
+  await p.locator('#schoolReview').click();await wait(p,'schoolState','activation-held');
+  await p.locator('#navCampuses').click();await wait(p,'campusRows','Sample Campus Kukatpally');
+  await p.locator('#campusName').fill('Sample Campus Browser');await p.locator('#campusCreate').click();await wait(p,'campusSelected','Sample Campus Browser');
+  await p.locator('#campusRename').fill('Sample Campus Browser Revised');await p.locator('#campusSave').click();await wait(p,'campusSelected','Sample Campus Browser Revised');await wait(p,'campusState','Revision 2');
+  await p.locator('#campusReview').click();await wait(p,'campusState','activation-held');
+  await p.locator('#campusArchive').click();await wait(p,'campusState','archived');assert.equal(await p.locator('#campusSave').isDisabled(),true);
+  await p.locator('#navPartnerships').click();await wait(p,'heading','Partnerships');
+  await p.locator('#direction').selectOption('school-provider');await p.locator('#startDay').fill('2027-01-01');await p.locator('#endDay').fill('2028-01-01');await p.locator('#propose').click();await wait(p,'partnerRows','Held · No delegation');
+  assert.equal(await p.locator('#status').evaluate(e=>getComputedStyle(e).position),'static');
+  assert.equal(await p.locator('#workspace').evaluate(e=>e.inert),false);
+  const evidence=resolve('release-evidence/admissions-staff-browser');await mkdir(evidence,{recursive:true});
+  for(const width of [1440,768,390]){await p.setViewportSize({width,height:900});for(const [id,label] of [['navInstitutions','Institutions'],['navCampuses','Campuses'],['navPartnerships','Partnerships'],['navGovernance','Governance']]){await p.locator('#'+id).click();await wait(p,'heading',label);await p.locator('#'+id).hover();const nav=await p.locator('#'+id).evaluate(e=>({fg:getComputedStyle(e).color,bg:getComputedStyle(e).backgroundColor}));assert.equal(nav.fg,'rgb(255, 255, 255)');assert.equal(nav.bg,'rgb(50, 68, 92)');const d=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));assert.ok(d.scroll<=d.width+1,'Overflow '+label+' '+width);await p.screenshot({path:resolve(evidence,'institution-'+label.toLowerCase()+'-'+width+'.png'),fullPage:true});}}
+  assert.equal((await env.db.collection('schoolPartnerships').get()).size,0);assert.equal((await env.db.collection('roleAssignments').get()).size,0);
+  const key=createHash('sha256').update(JSON.stringify([fixture.actorPersonId,scope.tenantId,'institution-onboarding-review'])).digest('hex');
+  await env.db.collection('reviewInstitutionDomainGrants').doc(key).update({status:'inactive',revision:2});
+  assert.equal((await post('institution-list',{limit:10,after:null},idToken)).status,403);
+  await p.locator('#refresh').click();await wait(p,'onboardCap','Held');assert.equal(await p.locator('#onboard').isDisabled(),true);assert.equal(await p.locator('#schoolSelected').textContent(),'Select an institution');assert.equal(await p.locator('#institutionRows').textContent(),'Onboarding permission held.');assert.equal(await p.locator('#propose').isDisabled(),true);
+  await p.locator('#logout').click();await p.locator('#login').waitFor({state:'visible'});assert.deepEqual(errors,[]);
+ }finally{if(browser)await browser.close();if(server)await new Promise(ok=>server.close(ok));await env.close();}
+});

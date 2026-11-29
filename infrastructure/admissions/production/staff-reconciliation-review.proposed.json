@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "01ae06303d6a299c4d8cb0d9efe0f1d26cebcc74",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "registryManifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "operations": [
+    {
+      "name": "staff.reconcile",
+      "kind": "read-only",
+      "availability": "emulator-only"
+    },
+    {
+      "name": "staff.restoreProfile",
+      "kind": "command",
+      "availability": "emulator-only",
+      "result": "restored-disabled"
+    },
+    {
+      "name": "staff.archive",
+      "kind": "command",
+      "availability": "emulator-only",
+      "result": "archived"
+    },
+    {
+      "name": "staff.cancelUnclaimedProvisioning",
+      "kind": "command",
+      "availability": "emulator-only",
+      "condition": "reserved-and-never-claimed"
+    },
+    {
+      "name": "staff.responsibilityPreview",
+      "kind": "read-only",
+      "availability": "emulator-only",
+      "assignmentStatus": "held"
+    }
+  ],
+  "transitions": [
+    [
+      "revoked",
+      "restored-disabled"
+    ],
+    [
+      "revoked",
+      "archived"
+    ],
+    [
+      "restored-disabled",
+      "archived"
+    ]
+  ],
+  "recordsRetained": true,
+  "endedMembershipsRetained": true,
+  "providerMutation": false,
+  "providerReenable": false,
+  "emailReservationRelease": false,
+  "businessAccess": false,
+  "roleWrite": false,
+  "administrativeGrant": false,
+  "extensionAllocation": null,
+  "productionEndpoint": null,
+  "held": [
+    "real recipient credential setup and inbox verification",
+    "provider re-enable and unresolved in-flight enable",
+    "claimed provisioning cancellation and conflicting provider reconciliation",
+    "effective-dated role assignments and approved institution/campus delegation",
+    "production schema IAM cost and independent approval"
+  ]
+}

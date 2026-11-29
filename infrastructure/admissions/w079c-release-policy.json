@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "status": "BLOCKED",
+  "productionAuthorized": false,
+  "cloudDeploymentAuthorized": false,
+  "production": {
+    "project": "tiny-steps-admissions",
+    "site": "tiny-steps-admissions",
+    "origin": "https://admissions.tinystepslearning.com",
+    "region": "asia-south1",
+    "existingOwnerFunction": "admissionsOwnerSession",
+    "existingOwnerCapability": "owner-session",
+    "proposedRuntimeIdentity": "admissions-owner-session@tiny-steps-admissions.iam.gserviceaccount.com",
+    "runtimeIdentityVerified": false
+  },
+  "publicReview": {
+    "project": "tiny-steps-admissions",
+    "site": "tiny-steps-admissions-preview",
+    "origin": "https://tiny-steps-admissions-preview.web.app",
+    "config": "firebase.admissions-permanent-review.json",
+    "deploymentAuthorized": false,
+    "adminIncluded": false,
+    "searchIndexing": false
+  },
+  "enterpriseReview": {
+    "project": null,
+    "site": null,
+    "origin": null,
+    "proposedIsolation": "separate Firebase project with synthetic review records",
+    "deploymentAuthorized": false,
+    "emulatorCodeDeployable": false,
+    "productionDataAllowed": false
+  },
+  "session": {
+    "localCookie": "ts_review_session",
+    "hostingForwardedCookie": "__session",
+    "localStoreDeployable": false,
+    "productionImplementationApproved": false,
+    "secureCookieRequired": true,
+    "csrfProtectionRequired": true,
+    "distributedRevocationRequired": true,
+    "cacheControl": "private, no-store",
+    "providerTokenInBrowserStorage": false
+  },
+  "credentials": {
+    "keylessPreferred": true,
+    "prCiCloudAccess": false,
+    "serviceAccountKeysCommitted": false,
+    "githubActionsEnvironmentApprovalRequired": true,
+    "runtimeAndDeployerSeparate": true,
+    "secretManagerForRuntimeSecrets": true,
+    "identityProvisioningAuthorized": false
+  },
+  "gates": [
+    "exact-head CI and security evidence",
+    "isolated enterprise review project and approved identity inventory",
+    "cloud-compatible session service and current authority adapters",
+    "canonical registry, legal identity and scoped business approval",
+    "CRM connectivity and privacy/retention approval",
+    "least-privilege IAM, keyless deployment identity and budget controls",
+    "deployed HTTPS cookie, caching, revocation and route verification",
+    "previous Hosting version and backend revision rollback rehearsal",
+    "owner business acceptance and explicit release approval"
+  ]
+}

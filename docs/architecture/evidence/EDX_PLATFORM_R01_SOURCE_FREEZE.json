@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "scope": "PLATFORM_R01_EXACT_SOURCE_FREEZE_NO_DEPLOYMENT",
+  "frozenSource": "3f9bed051833f7f5aa4d1815fde51f9e93205b91",
+  "frozenTree": "d8ba91b4c32b7669a1c19faaf975cd0653134807",
+  "sourceInputs": [
+    "64981ac473de883b38016d931d46ab7c8281a83c",
+    "48afa707d34b3e25345bcb7fe76f5e5b47ba223d",
+    "07b6bc791e2909a7a7ac31e5046b4b12abfc6341",
+    "4ecdb10c7b3c1c4a3a6c437635d7d7db396c822b",
+    "dd34b28a88c49a7b1800fddff10149b6d71c3893",
+    "233eefd48b6a9eea3bcf57d58a683cb308c5fc77"
+  ],
+  "verifiedLeafPaths": 1290,
+  "allowedFollowupPaths": [
+    ".github/workflows/academy-combined-rehearsal.yml",
+    "docs/architecture/EDX_PLATFORM_R01_FINAL_RECONCILIATION.md",
+    "docs/architecture/evidence/EDX_PLATFORM_R01_SOURCE_FREEZE.json",
+    "scripts/academy-materialized-release.mjs"
+  ],
+  "publicationAuthorized": false,
+  "deployAuthorized": false
+}

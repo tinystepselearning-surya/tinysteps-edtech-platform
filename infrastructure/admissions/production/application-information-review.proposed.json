@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "71a3932ffb91c18f6363024e122f042b8d04adc8",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c"
+  },
+  "states": [
+    "draft-held",
+    "information-reviewed",
+    "eligibility-held",
+    "correction-required",
+    "withdrawn-review"
+  ],
+  "eligibilityAuthority": {
+    "physical": "eligibility-physical-review",
+    "online": "eligibility-online-review",
+    "requiresCurrentApplicationGrant": true
+  },
+  "documentKinds": [
+    "academic-record",
+    "identity-evidence",
+    "guardian-evidence"
+  ],
+  "policy": {
+    "syntheticOnly": true,
+    "actualUpload": false,
+    "realIdentityCapture": false,
+    "eligibilityVerified": false,
+    "actualApplication": false,
+    "actualAdmission": false,
+    "financialWrites": false,
+    "canonicalWrites": false,
+    "refreshResetsInformation": true,
+    "retainedHistory": true,
+    "withdrawalTerminal": true
+  },
+  "productionEndpoint": null,
+  "extensionAllocation": null
+}

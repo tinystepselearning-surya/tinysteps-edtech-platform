@@ -1,0 +1,29 @@
+import {createHash} from 'node:crypto';
+import verification from '../packages/academy/tg-eapcet/answer-verification-cases.json' with {type:'json'};
+import review from '../packages/academy/tg-eapcet/academic-audit-findings.json' with {type:'json'};
+import registry from '../packages/academy/tg-eapcet/registry.json' with {type:'json'};
+import {seriesBank,independentSeries,seriesAudit} from '../packages/academy/tg-eapcet/series-bank.ts';
+import {subjects,scoreDraft} from '../packages/academy/tg-eapcet/programme.ts';
+const numeric=(s)=>{const m=s.trim().replace(/−/g,'-').match(/^([+-]?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?\s*(.*)$/);if(!m)return null;const value=Number(m[1])/(m[2]?Number(m[2]):1);return Number.isFinite(value)?{value,unit:m[3].trim()}:null;};
+const matches=(s,c)=>{const n=numeric(s);return !!n&&n.unit===c.unit&&Math.abs(n.value-c.value)<=1e-8*Math.max(1,Math.abs(c.value));};
+export function verifyAnswer(item,c){
+ if(!item||item.id!==c.id)return {status:'missing-item'};
+ if(item.stem!==c.expectedStem)return {status:'stale-stem'};
+ const matched=item.choices.flatMap((s,i)=>matches(s,c)?[i]:[]);
+ return {status:matched.length!==1?'nonunique-or-missing-correct-option':matched[0]!==item.correctIndex?'key-mismatch':'numeric-match',matched,expectedValue:c.value,unit:c.unit,method:c.method};
+}
+const fingerprint=(q,tags)=>createHash('sha256').update(JSON.stringify({stem:q.stem,choices:q.choices,correctIndex:q.correctIndex,solution:q.solution,optionRationales:q.optionRationales??null,conceptIds:tags,difficulty:q.difficulty??null,targetSeconds:q.targetSeconds})).digest('hex');
+const tokens=(s)=>new Set(s.normalize('NFKC').toLowerCase().replace(/\d+(?:\.\d+)?/g,' number ').match(/[\p{L}\p{N}]+/gu)||[]);
+const similarity=(a,b)=>{const union=new Set([...a,...b]);return union.size?[...a].filter(x=>b.has(x)).length/union.size:0;};
+export function academicAudit(){
+ const b=seriesBank(),map=new Map(b.items.map(q=>[q.id,q])),tagMap=new Map(b.tagged.map(t=>[t.id,t.conceptIds]));
+ if(verification.baseline!==review.baseline)throw Error('Audit baseline mismatch');
+ const checked=new Map();for(const c of verification.cases){if(checked.has(c.id))throw Error('Duplicate verification case');checked.set(c.id,verifyAnswer(map.get(c.id),c));}
+ const issueMap=new Map();for(const f of review.findings){for(const id of f.questionIds){if(!map.has(id))throw Error('Unknown finding question '+id);issueMap.set(id,[...(issueMap.get(id)||[]),f.id]);}}
+ const ledger=b.items.map(q=>({id:q.id,subject:q.subject,chapterId:q.chapterId,conceptIds:tagMap.get(q.id),fingerprint:fingerprint(q,tagMap.get(q.id)),answerCheck:checked.get(q.id)||{status:'not-independently-checked'},findings:issueMap.get(q.id)||[],individualOptionRationales:Array.isArray(q.optionRationales)&&q.optionRationales.length===4,classified:typeof q.difficulty==='string',fullAcademicReview:'pending',facultyApproval:'pending',publicationEligible:false}));
+ const nearPairs=[];for(const chapter of registry.chapters){const qs=b.items.filter(q=>q.chapterId===chapter.id).map(q=>({id:q.id,t:tokens(q.stem)}));for(let i=0;i<qs.length;i++)for(let j=i+1;j<qs.length;j++){const s=similarity(qs[i].t,qs[j].t);if(s>=.72&&qs[i].t.size>=5&&qs[j].t.size>=5)nearPairs.push({ids:[qs[i].id,qs[j].id],similarity:Number(s.toFixed(3))});}}
+ const equivalentNumericOptions=b.items.flatMap(q=>{const vals=q.choices.map(numeric),pairs=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(vals[i]&&vals[j]&&vals[i].unit===vals[j].unit&&Math.abs(vals[i].value-vals[j].value)<1e-10)pairs.push([i,j]);return pairs.length?[{id:q.id,pairs}]:[];});
+ const rows=subjects.map(subject=>{const r=ledger.filter(q=>q.subject===subject);return {subject,total:r.length,numericMatches:r.filter(q=>q.answerCheck.status==='numeric-match').length,unverified:r.filter(q=>q.answerCheck.status==='not-independently-checked').length,flagged:r.filter(q=>q.findings.length).length,missingRationales:r.filter(q=>!q.individualOptionRationales).length,unclassified:r.filter(q=>!q.classified).length,facultyApproved:0};});
+ const papers=['engineering','agriculture-pharmacy'].flatMap(stream=>independentSeries(stream).map(p=>{const qs=p.cells.flatMap(c=>c.selected),ids=new Set(qs.map(q=>q.id));const risk=review.findings.filter(f=>f.questionIds.some(id=>ids.has(id)));return {stream,index:p.index,questions:qs.length,maximum:scoreDraft(qs,{}).maximum,flaggedQuestions:qs.filter(q=>issueMap.has(q.id)).length,findings:risk.map(f=>f.id),samePaperNearDuplicateFindings:risk.filter(f=>f.category==='near-duplicate'&&f.questionIds.every(id=>ids.has(id))).map(f=>f.id),subjectCells:p.cells.map(c=>({subject:c.subject,questions:c.selected.length,chapterGroupsRepresented:c.chapterGroupsRepresented,registeredChapterGroups:c.registeredChapterGroups,answerPositions:c.answerPositions})),publicationEligible:false};}));
+ return {baseline:review.baseline,rows,total:ledger.length,independentNumericCases:checked.size,numericMatches:ledger.filter(q=>q.answerCheck.status==='numeric-match').length,numericFailures:ledger.filter(q=>!['numeric-match','not-independently-checked'].includes(q.answerCheck.status)).map(q=>q.id),notIndependentlyChecked:ledger.filter(q=>q.answerCheck.status==='not-independently-checked').length,missingRationales:ledger.filter(q=>!q.individualOptionRationales).length,unclassified:ledger.filter(q=>!q.classified).length,flaggedQuestions:issueMap.size,findings:structuredClone(review.findings),numericEquivalentOptionPairs:equivalentNumericOptions,lexicalSimilarityCandidates:nearPairs,templateSimilarityCandidates:seriesAudit().possibleTemplateDuplicates,sourceReview:structuredClone(review.sources),papers,ledger,facultyApproved:0,fullAcademicReviewsCompleted:0,currentCycleVerified:false,publicationEligible:false,releaseBlockers:['faculty-review-pending','official-target-cycle-reconciliation-pending','identified-content-findings-unresolved','full-option-and-semantic-review-pending']};
+}

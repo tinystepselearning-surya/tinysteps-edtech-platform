@@ -36,7 +36,7 @@ export const chapterPages=[
       {
         "title": "Modulus",
         "expression": "|a + ib| = √(a² + b²)",
-        "condition": "Use both components."
+        "condition": "Real a and b; modulus is nonnegative."
       },
       {
         "title": "Discriminant",
@@ -121,7 +121,7 @@ export const chapterPages=[
       {
         "title": "Projectile components",
         "expression": "x = uₓt; y = uᵧt − gt²/2",
-        "condition": "Negligible air resistance and uniform downward g."
+        "condition": "Origin at launch; negligible air resistance and uniform downward g."
       }
     ]
   },
@@ -196,7 +196,7 @@ export const chapterPages=[
       {
         "title": "Matter wavelength",
         "expression": "λ = h/p",
-        "condition": "Momentum magnitude p."
+        "condition": "Nonzero momentum magnitude p."
       },
       {
         "title": "Shell capacity",
@@ -225,8 +225,8 @@ export const chapterPages=[
       },
       {
         "title": "Molecular polarity",
-        "expression": "Vector sum of bond dipoles",
-        "condition": "Use molecular geometry."
+        "expression": "Approximate vector sum of bond dipoles",
+        "condition": "Qualitative model using molecular geometry; other electron-density contributions can affect the actual molecular dipole."
       }
     ]
   },
@@ -241,12 +241,12 @@ export const chapterPages=[
       {
         "title": "Ordered selection",
         "expression": "nPr = n!/(n−r)!",
-        "condition": "Distinct objects, no replacement."
+        "condition": "Distinct objects, without replacement; integers 0 ≤ r ≤ n."
       },
       {
         "title": "Unordered selection",
         "expression": "nCr = n!/[r!(n−r)!]",
-        "condition": "Order irrelevant."
+        "condition": "Distinct objects, without replacement; integers 0 ≤ r ≤ n."
       },
       {
         "title": "Circular arrangement",
@@ -431,7 +431,7 @@ export const chapterPages=[
       {
         "title": "Field",
         "expression": "g = GM/r²",
-        "condition": "Outside spherical body."
+        "condition": "Magnitude outside a spherically symmetric mass; direction is inward."
       },
       {
         "title": "Potential energy",
@@ -460,7 +460,7 @@ export const chapterPages=[
     "formulas": [
       {
         "title": "Reaction direction",
-        "expression": "Compare Q with K",
+        "expression": "Q below K: forward; Q above K: reverse; Q = K: equilibrium",
         "condition": "Same expression and temperature."
       },
       {
@@ -606,12 +606,12 @@ export const chapterPages=[
       {
         "title": "First law",
         "expression": "ΔU=Q−W",
-        "condition": "Physics convention: work by system positive."
+        "condition": "Closed system, negligible bulk kinetic/potential energy changes; work by system positive."
       },
       {
         "title": "Pressure-volume work",
         "expression": "W=∫p dV",
-        "condition": "Quasistatic process."
+        "condition": "Reversible pressure-volume work by the system; p is system pressure."
       },
       {
         "title": "Reversible adiabatic relation",
@@ -641,7 +641,7 @@ export const chapterPages=[
       {
         "title": "Zero-order law",
         "expression": "[A]t=[A]₀−kt",
-        "condition": "Before depletion."
+        "condition": "Simple zero-order disappearance, before depletion; constant rate coefficient."
       },
       {
         "title": "First-order half-life",
@@ -650,7 +650,7 @@ export const chapterPages=[
       },
       {
         "title": "Arrhenius equation",
-        "expression": "k=Ae⁻ᴱᵃ/ᴿᵀ",
+        "expression": "k=A exp(−Ea/(RT))",
         "condition": "Approximate constant A and Ea over interval."
       }
     ]
@@ -867,7 +867,7 @@ export const chapterPages=[
       {
         "title": "Angle between lines",
         "expression": "cos θ=|b·d|/(|b||d|)",
-        "condition": "Acute angle between unoriented lines."
+        "condition": "Smaller (nonobtuse) angle between unoriented lines, including perpendicular lines."
       },
       {
         "title": "Skew line distance",
@@ -993,7 +993,7 @@ export const chapterPages=[
       {
         "title": "Current",
         "expression": "I=dQ/dt; |I|=neAvd",
-        "condition": "Uniform carriers."
+        "condition": "Uniform carriers; n is number density, e is charge magnitude and vd is drift speed."
       },
       {
         "title": "Resistance",
@@ -1018,7 +1018,7 @@ export const chapterPages=[
       {
         "title": "Power",
         "expression": "P=VI=I²R=V²/R",
-        "condition": "Last two forms for ohmic resistor."
+        "condition": "DC or instantaneous power; last two forms for a positive ohmic resistance."
       }
     ]
   },
@@ -1463,7 +1463,7 @@ export const chapterPages=[
       {
         "title": "Nonrelativistic matter wave",
         "expression": "λ=h/√(2mK)",
-        "condition": "Nonrelativistic kinetic energy K."
+        "condition": "Nonrelativistic motion with strictly positive kinetic energy K."
       },
       {
         "title": "Accelerated charged particle",
@@ -1731,7 +1731,7 @@ export const chapterPages=[
       {
         "title": "Percentage yield",
         "expression": "100×actual/theoretical",
-        "condition": "Intended product mass; consistent units."
+        "condition": "Actual pure intended product mass; positive theoretical yield; consistent mass units."
       },
       {
         "title": "Titration equivalence",

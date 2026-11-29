@@ -1,0 +1,771 @@
+{
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "currentCycleVerified": false,
+  "sourceURLs": {
+    "engineering": "https://eapcet.tgche.ac.in/TGEAPCET/Doc2026/Syllabus-E.pdf",
+    "agriculture-pharmacy": "https://eapcet.tgche.ac.in/TGEAPCET/Doc2026/Syllabus-AP.pdf"
+  },
+  "scope": "Targeted expansion of eight prior mapping-gap groups; not exhaustive",
+  "questions": [
+    {
+      "id": "tg-math-241",
+      "chapterId": "tg-functions",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-001",
+      "source": {
+        "stream": "engineering",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Ordered-pair representation"
+      },
+      "title": "Ordered-pair representation",
+      "revision": "Corresponding components must match in the same order.",
+      "stem": "If (a+1,2b)=(4,8), what is (a,b)?",
+      "choices": [
+        "(3,4)",
+        "(4,3)",
+        "(5,4)",
+        "(3,8)"
+      ],
+      "correctIndex": 0,
+      "solution": "Equality of ordered pairs requires equality of corresponding coordinates: a+1=4 and 2b=8.",
+      "optionRationales": [
+        "Equality of ordered pairs requires equality of corresponding coordinates: a+1=4 and 2b=8.",
+        "Swaps coordinates",
+        "Adds 1 rather than subtracting",
+        "Fails to divide by 2"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-242",
+      "chapterId": "tg-functions",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-002",
+      "source": {
+        "stream": "engineering",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Inverse-function theorem"
+      },
+      "title": "Inverse-function theorem",
+      "revision": "A two-sided inverse is equivalent to bijectivity.",
+      "stem": "If f:A→B and g:B→A satisfy g∘f=id_A and f∘g=id_B, what must f be?",
+      "choices": [
+        "Injective but not surjective",
+        "Surjective but not injective",
+        "Constant for every A",
+        "Bijective"
+      ],
+      "correctIndex": 3,
+      "solution": "A two-sided inverse guarantees both one-to-one and onto properties.",
+      "optionRationales": [
+        "Second identity implies surjectivity",
+        "First identity implies injectivity",
+        "A constant function generally cannot have a two-sided inverse",
+        "A two-sided inverse guarantees both one-to-one and onto properties."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-243",
+      "chapterId": "tg-mathematics-03",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-003",
+      "source": {
+        "stream": "engineering",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Matrix transpose"
+      },
+      "title": "Matrix transpose",
+      "revision": "Transpose exchanges rows and columns and reverses product order.",
+      "stem": "If A is 2×3 and B is 3×4, what is (AB)ᵀ?",
+      "choices": [
+        "AᵀBᵀ of size 2×4",
+        "BA of size 4×2",
+        "BᵀAᵀ of size 4×2",
+        "AB of size 2×4"
+      ],
+      "correctIndex": 2,
+      "solution": "Transpose reverses the multiplication order: Bᵀ is 4×3 and Aᵀ is 3×2.",
+      "optionRationales": [
+        "Wrong order and incompatible dimensions",
+        "BA is undefined here",
+        "Transpose reverses the multiplication order: Bᵀ is 4×3 and Aᵀ is 3×2.",
+        "AB has not been transposed"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-244",
+      "chapterId": "tg-mathematics-03",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-004",
+      "source": {
+        "stream": "engineering",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Adjugate"
+      },
+      "title": "Adjugate",
+      "revision": "Adjugate is the transpose of the cofactor matrix.",
+      "stem": "Find adj(A) for A=[[2,3],[1,4]].",
+      "choices": [
+        "[[2,−3],[−1,4]]",
+        "[[4,−3],[−1,2]]",
+        "[[4,1],[3,2]]",
+        "[[2,1],[3,4]]"
+      ],
+      "correctIndex": 1,
+      "solution": "For a 2×2 matrix [[a,b],[c,d]], adj(A)=[[d,−b],[−c,a]].",
+      "optionRationales": [
+        "Diagonal entries not exchanged",
+        "For a 2×2 matrix [[a,b],[c,d]], adj(A)=[[d,−b],[−c,a]].",
+        "Wrong off-diagonal entries",
+        "This is the transpose, not adjugate"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-245",
+      "chapterId": "tg-mathematics-03",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-005",
+      "source": {
+        "stream": "engineering",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Consistency of linear systems"
+      },
+      "title": "Consistency of linear systems",
+      "revision": "Consistency requires equal coefficient and augmented ranks.",
+      "stem": "The system x+2y=3 and 2x+4y=7 has how many real solutions?",
+      "choices": [
+        "One",
+        "None",
+        "Infinitely many",
+        "Exactly two"
+      ],
+      "correctIndex": 1,
+      "solution": "Doubling the first equation gives 2x+4y=6, contradicting the second. The coefficient matrix has rank 1 but augmented rank 2.",
+      "optionRationales": [
+        "Contradictory equations cannot have a solution",
+        "Doubling the first equation gives 2x+4y=6, contradicting the second. The coefficient matrix has rank 1 but augmented rank 2.",
+        "Would require matching right-hand sides",
+        "Linear system cannot have exactly two solutions"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-246",
+      "chapterId": "tg-mathematics-11",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-006",
+      "source": {
+        "stream": "engineering",
+        "page": 2,
+        "cycle": 2026,
+        "heading": "Multiple-angle identities"
+      },
+      "title": "Multiple-angle identities",
+      "revision": "Use sin2θ=2sinθcosθ.",
+      "stem": "If sinθ=3/5 and θ is acute, find sin2θ.",
+      "choices": [
+        "24/25",
+        "7/25",
+        "6/5",
+        "9/25"
+      ],
+      "correctIndex": 0,
+      "solution": "cosθ=4/5, so sin2θ=2sinθcosθ=24/25.",
+      "optionRationales": [
+        "cosθ=4/5, so sin2θ=2sinθcosθ=24/25.",
+        "7/25 is cos2θ",
+        "Doubles sine without multiplying cosine",
+        "Squares sine"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-247",
+      "chapterId": "tg-mathematics-11",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-007",
+      "source": {
+        "stream": "engineering",
+        "page": 2,
+        "cycle": 2026,
+        "heading": "Half-angle identities"
+      },
+      "title": "Half-angle identities",
+      "revision": "Choose the half-angle square-root sign from the quadrant.",
+      "stem": "If cosθ=−1/2 and 0<θ<π, find sin(θ/2).",
+      "choices": [
+        "1/2",
+        "−√3/2",
+        "3/4",
+        "√3/2"
+      ],
+      "correctIndex": 3,
+      "solution": "sin²(θ/2)=(1−cosθ)/2=3/4; θ/2 is in quadrant I.",
+      "optionRationales": [
+        "This is cos(θ/2)",
+        "Wrong sign for quadrant I",
+        "Gives the square, not sine",
+        "sin²(θ/2)=(1−cosθ)/2=3/4; θ/2 is in quadrant I."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-248",
+      "chapterId": "tg-mathematics-14",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-008",
+      "source": {
+        "stream": "engineering",
+        "page": 2,
+        "cycle": 2026,
+        "heading": "Hyperbolic addition"
+      },
+      "title": "Hyperbolic addition",
+      "revision": "Unlike circular cosine, cosh addition has a positive product term.",
+      "stem": "For real u,v, sinh(u+v) equals which expression?",
+      "choices": [
+        "sinh u sinh v+cosh u cosh v",
+        "sinh u cosh v−cosh u sinh v",
+        "sinh u cosh v+cosh u sinh v",
+        "cosh u+cosh v"
+      ],
+      "correctIndex": 2,
+      "solution": "Expansion of the exponential definitions gives the first expression.",
+      "optionRationales": [
+        "This is cosh(u+v)",
+        "This is sinh(u−v)",
+        "Expansion of the exponential definitions gives the first expression.",
+        "Not the hyperbolic addition formula"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-249",
+      "chapterId": "tg-mathematics-18",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-009",
+      "source": {
+        "stream": "engineering",
+        "page": 2,
+        "cycle": 2026,
+        "heading": "Range"
+      },
+      "title": "Range",
+      "revision": "Range uses only the two extreme observations.",
+      "stem": "For observations 4,7,9,15, what is the range?",
+      "choices": [
+        "15",
+        "8.75",
+        "11",
+        "4"
+      ],
+      "correctIndex": 2,
+      "solution": "Range=max−min=15−4=11.",
+      "optionRationales": [
+        "Maximum alone",
+        "Mean rather than spread",
+        "Range=max−min=15−4=11.",
+        "Minimum alone"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-250",
+      "chapterId": "tg-mathematics-18",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-010",
+      "source": {
+        "stream": "engineering",
+        "page": 2,
+        "cycle": 2026,
+        "heading": "Mean absolute deviation"
+      },
+      "title": "Mean absolute deviation",
+      "revision": "Take absolute deviations before averaging.",
+      "stem": "Find mean deviation about the mean for 2,4,6.",
+      "choices": [
+        "0",
+        "4/3",
+        "8/3",
+        "2"
+      ],
+      "correctIndex": 1,
+      "solution": "Mean=4. Absolute deviations 2,0,2 have mean 4/3.",
+      "optionRationales": [
+        "Signed deviations cancel but absolute deviations do not",
+        "Mean=4. Absolute deviations 2,0,2 have mean 4/3.",
+        "This is population variance",
+        "This omits division by all three observations"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-math-251",
+      "chapterId": "tg-mathematics-18",
+      "subject": "mathematics",
+      "clauseId": "tg26-clause-011",
+      "source": {
+        "stream": "engineering",
+        "page": 2,
+        "cycle": 2026,
+        "heading": "Frequency-weighted variance"
+      },
+      "title": "Frequency-weighted variance",
+      "revision": "Use frequency weights for both mean and second moment.",
+      "stem": "Values 1 and 3 occur with frequencies 3 and 1 respectively. Find population variance.",
+      "choices": [
+        "3/4",
+        "1",
+        "3/2",
+        "1/4"
+      ],
+      "correctIndex": 0,
+      "solution": "Weighted mean=1.5; second moment=(3×1+1×9)/4=3. Variance=3−2.25=0.75.",
+      "optionRationales": [
+        "Weighted mean=1.5; second moment=(3×1+1×9)/4=3. Variance=3−2.25=0.75.",
+        "Unweighted variance",
+        "Mean rather than variance",
+        "Wrong second-moment subtraction"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-121",
+      "chapterId": "tg-botany-01",
+      "subject": "botany",
+      "clauseId": "tg26-clause-012",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Taxonomic aids"
+      },
+      "title": "Taxonomic aids",
+      "revision": "Voucher specimens link taxonomic identification to physical evidence.",
+      "stem": "Which resource preserves labelled dried plant specimens for identification and comparison?",
+      "choices": [
+        "Aquarium",
+        "Seedling tray",
+        "Weather station",
+        "Herbarium"
+      ],
+      "correctIndex": 3,
+      "solution": "A herbarium maintains preserved, documented specimens for taxonomic study.",
+      "optionRationales": [
+        "Aquaria maintain aquatic organisms",
+        "Seedling trays support cultivation, not preserved reference collections",
+        "Weather stations measure environmental conditions",
+        "A herbarium maintains preserved, documented specimens for taxonomic study."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-122",
+      "chapterId": "tg-botany-01",
+      "subject": "botany",
+      "clauseId": "tg26-clause-013",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Three-domain classification"
+      },
+      "title": "Three-domain classification",
+      "revision": "Domains are broader taxonomic groupings than kingdoms.",
+      "stem": "Which set lists the three domains of life?",
+      "choices": [
+        "Monera, Protista, Fungi",
+        "Plants, Animals, Viruses",
+        "Prokaryotes, Eukaryotes, Viroids",
+        "Bacteria, Archaea, Eukarya"
+      ],
+      "correctIndex": 3,
+      "solution": "The three-domain framework separates Bacteria, Archaea and Eukarya, based on major molecular differences.",
+      "optionRationales": [
+        "These are kingdoms from a different classification framework",
+        "Viruses are not domains of cellular life",
+        "Viroids are acellular infectious agents, not a domain",
+        "The three-domain framework separates Bacteria, Archaea and Eukarya, based on major molecular differences."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-123",
+      "chapterId": "tg-botany-01",
+      "subject": "botany",
+      "clauseId": "tg26-clause-014",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Viroids"
+      },
+      "title": "Viroids",
+      "revision": "Distinguish viroid RNA from prion protein and capsid-bearing viruses.",
+      "stem": "What distinguishes a typical viroid from a conventional virus?",
+      "choices": [
+        "DNA enclosed in a lipid membrane and capsid",
+        "A misfolded infectious protein without RNA",
+        "Small circular single-stranded RNA without a protein capsid",
+        "A bacterium with a cell wall"
+      ],
+      "correctIndex": 2,
+      "solution": "Viroids are infectious RNA agents lacking a protein coat.",
+      "optionRationales": [
+        "Describes features of some viruses, not viroids",
+        "Describes a prion",
+        "Viroids are infectious RNA agents lacking a protein coat.",
+        "Viroids are acellular"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-124",
+      "chapterId": "tg-botany-02",
+      "subject": "botany",
+      "clauseId": "tg26-clause-015",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Venation"
+      },
+      "title": "Venation",
+      "revision": "Venation describes veins within a leaf, not placement of leaves.",
+      "stem": "A leaf has a branching network of veins. What is the venation pattern?",
+      "choices": [
+        "Parallel",
+        "Reticulate",
+        "Whorled",
+        "Valvate"
+      ],
+      "correctIndex": 1,
+      "solution": "Reticulate venation forms a branching network.",
+      "optionRationales": [
+        "Parallel veins run mainly alongside one another",
+        "Reticulate venation forms a branching network.",
+        "Whorled describes leaf arrangement on a stem",
+        "Valvate describes arrangement of floral parts in a bud"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-125",
+      "chapterId": "tg-botany-02",
+      "subject": "botany",
+      "clauseId": "tg26-clause-016",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Phyllotaxy"
+      },
+      "title": "Phyllotaxy",
+      "revision": "Count leaves at a node to distinguish phyllotaxy types.",
+      "stem": "Three or more leaves arise at each stem node. Which phyllotaxy is this?",
+      "choices": [
+        "Whorled",
+        "Alternate",
+        "Opposite",
+        "Reticulate"
+      ],
+      "correctIndex": 0,
+      "solution": "Whorled phyllotaxy has three or more leaves per node.",
+      "optionRationales": [
+        "Whorled phyllotaxy has three or more leaves per node.",
+        "Alternate has one leaf per node",
+        "Opposite typically has two per node",
+        "Reticulate describes venation"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-126",
+      "chapterId": "tg-botany-02",
+      "subject": "botany",
+      "clauseId": "tg26-clause-017",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Aestivation"
+      },
+      "title": "Aestivation",
+      "revision": "Aestivation is the arrangement of floral members in a bud.",
+      "stem": "In a floral bud, petal margins touch but do not overlap. What is the aestivation?",
+      "choices": [
+        "Valvate",
+        "Twisted",
+        "Imbricate",
+        "Vexillary"
+      ],
+      "correctIndex": 0,
+      "solution": "Valvate margins meet without overlapping.",
+      "optionRationales": [
+        "Valvate margins meet without overlapping.",
+        "Twisted petals overlap in a regular direction",
+        "Imbricate petals overlap irregularly",
+        "Vexillary is a specialised imbricate arrangement"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-127",
+      "chapterId": "tg-botany-02",
+      "subject": "botany",
+      "clauseId": "tg26-clause-018",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Special inflorescences"
+      },
+      "title": "Special inflorescences",
+      "revision": "Special inflorescences may modify the receptacle extensively.",
+      "stem": "A fig has numerous small flowers on the inner wall of a hollow fleshy receptacle. Which inflorescence is represented?",
+      "choices": [
+        "Raceme",
+        "Spike",
+        "Corymb",
+        "Hypanthodium"
+      ],
+      "correctIndex": 3,
+      "solution": "Hypanthodium encloses flowers within a hollow receptacle, as in Ficus.",
+      "optionRationales": [
+        "A raceme has stalked flowers along an axis",
+        "A spike has sessile flowers along an axis",
+        "A corymb has flowers arranged near one level by stalk lengths",
+        "Hypanthodium encloses flowers within a hollow receptacle, as in Ficus."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-128",
+      "chapterId": "tg-plant-reproduction",
+      "subject": "botany",
+      "clauseId": "tg26-clause-019",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Outbreeding mechanisms"
+      },
+      "title": "Outbreeding mechanisms",
+      "revision": "Outbreeding devices reduce selfing through timing, anatomy or recognition.",
+      "stem": "Which mechanism directly prevents self-pollen fertilisation by genetically recognising incompatible pollen?",
+      "choices": [
+        "Geitonogamy",
+        "Cleistogamy",
+        "Self-incompatibility",
+        "Vegetative propagation"
+      ],
+      "correctIndex": 2,
+      "solution": "Self-incompatibility rejects incompatible self pollen through pollen-pistil recognition.",
+      "optionRationales": [
+        "Same-plant pollen transfer can still be self-pollination",
+        "Closed flowers commonly promote selfing",
+        "Self-incompatibility rejects incompatible self pollen through pollen-pistil recognition.",
+        "Vegetative propagation bypasses fertilisation"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-129",
+      "chapterId": "tg-plant-reproduction",
+      "subject": "botany",
+      "clauseId": "tg26-clause-020",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Pollen-pistil interactions"
+      },
+      "title": "Pollen-pistil interactions",
+      "revision": "Compatibility and directional pollen tube growth precede fertilisation.",
+      "stem": "After compatible pollen germinates on a typical angiosperm stigma, what usually carries male gametes toward the ovule?",
+      "choices": [
+        "Xylem vessel",
+        "Pollen tube",
+        "Root hair",
+        "Anther filament"
+      ],
+      "correctIndex": 1,
+      "solution": "The pollen tube grows through pistil tissues and delivers male gametes to the embryo sac.",
+      "optionRationales": [
+        "Xylem transports water and minerals",
+        "The pollen tube grows through pistil tissues and delivers male gametes to the embryo sac.",
+        "Root hairs absorb water and minerals",
+        "Filament supports the anther"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-130",
+      "chapterId": "tg-plant-reproduction",
+      "subject": "botany",
+      "clauseId": "tg26-clause-021",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Apomixis"
+      },
+      "title": "Apomixis",
+      "revision": "Apomixis concerns seed or embryo formation, not fruit alone.",
+      "stem": "A flowering plant produces seeds with embryos without fertilisation. Which process describes this?",
+      "choices": [
+        "Parthenocarpy",
+        "Apomixis",
+        "Double fertilisation",
+        "Cross-pollination"
+      ],
+      "correctIndex": 1,
+      "solution": "Apomixis is asexual seed formation without ordinary fertilisation of the embryo-forming cell.",
+      "optionRationales": [
+        "Parthenocarpy is fruit formation without fertilisation",
+        "Apomixis is asexual seed formation without ordinary fertilisation of the embryo-forming cell.",
+        "Double fertilisation requires gamete fusion",
+        "Cross-pollination is pollen transfer, not asexual embryo formation"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-131",
+      "chapterId": "tg-plant-reproduction",
+      "subject": "botany",
+      "clauseId": "tg26-clause-022",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Parthenocarpy"
+      },
+      "title": "Parthenocarpy",
+      "revision": "Fruit development and seed formation are separate processes.",
+      "stem": "A fruit develops without fertilisation, typically without mature seeds. What is the process?",
+      "choices": [
+        "Parthenocarpy",
+        "Polyembryony",
+        "Syngamy",
+        "Microsporogenesis"
+      ],
+      "correctIndex": 0,
+      "solution": "Parthenocarpic fruit development occurs without fertilisation.",
+      "optionRationales": [
+        "Parthenocarpic fruit development occurs without fertilisation.",
+        "Polyembryony produces multiple embryos in a seed",
+        "Syngamy is gamete fusion",
+        "Microsporogenesis produces microspores"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-bot-132",
+      "chapterId": "tg-plant-reproduction",
+      "subject": "botany",
+      "clauseId": "tg26-clause-023",
+      "source": {
+        "stream": "agriculture-pharmacy",
+        "page": 1,
+        "cycle": 2026,
+        "heading": "Polyembryony"
+      },
+      "title": "Polyembryony",
+      "revision": "More than one embryo in one seed is the defining observation.",
+      "stem": "Two viable embryos are observed within one seed. What phenomenon is this?",
+      "choices": [
+        "Polyspermy",
+        "Parthenocarpy",
+        "Plasmolysis",
+        "Polyembryony"
+      ],
+      "correctIndex": 3,
+      "solution": "Polyembryony means occurrence of multiple embryos within a seed.",
+      "optionRationales": [
+        "Polyspermy means entry of more than one sperm into an egg",
+        "Parthenocarpy concerns fruit formation",
+        "Plasmolysis is protoplast shrinkage after water loss",
+        "Polyembryony means occurrence of multiple embryos within a seed."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "publicationReady": false
+    }
+  ]
+}

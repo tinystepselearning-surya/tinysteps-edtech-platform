@@ -1,0 +1,57 @@
+name: Academy combined integration rehearsal (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'docs/architecture/evidence/EDX_24_4_REFRESHED_INTEGRATION_INPUTS.json'
+      - 'docs/architecture/evidence/EDX_24_4_CONSOLIDATED_SOURCE_INPUTS.json'
+      - 'docs/architecture/evidence/EDX_PLATFORM_R01_SOURCE_FREEZE.json'
+      - 'scripts/academy-materialized-release.mjs'
+      - 'docs/architecture/evidence/EDX_24_1_INTEGRATION_INPUTS.json'
+      - 'scripts/academy-combined-rehearsal.mjs'
+      - 'packages/academy/site/programme-registry.ts'
+      - '.github/workflows/academy-combined-rehearsal.yml'
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify materialized source or assemble historical disposable source
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT EDX_HOSTING_ACCESS_TOKEN
+          export CI=true FIREBASE_CLI_DISABLE_UPDATE_CHECK=true
+          if [ -f docs/architecture/evidence/EDX_24_4_CONSOLIDATED_SOURCE_INPUTS.json ]; then
+            node scripts/academy-materialized-release.mjs "$RUNNER_TEMP/academy-materialized-candidate"
+          else
+            node scripts/academy-combined-rehearsal.mjs
+          fi
+      - name: Exact-source TG EAPCET browser regressions
+        run: |
+          if [ -f docs/architecture/evidence/EDX_24_4_CONSOLIDATED_SOURCE_INPUTS.json ]; then
+            export TG_TOOL_DIR="$RUNNER_TEMP/tg-tools"
+            npm install --prefix "$TG_TOOL_DIR" --ignore-scripts --no-fund --no-audit playwright@1.65.1
+            "$TG_TOOL_DIR/node_modules/.bin/playwright" install --with-deps chromium
+            node node_modules/vite/bin/vite.js build apps/tg-eapcet-lab
+            node scripts/tg-eapcet-visual-smoke.mjs
+            node node_modules/vite/bin/vite.js build apps/tg-eapcet-test-centre
+            node scripts/tg-eapcet-test-centre-smoke.mjs
+            node node_modules/vite/bin/vite.js build apps/tg-eapcet-academy
+            node scripts/tg-eapcet-academy-build-audit.mjs
+            node scripts/tg-eapcet-academy-smoke.mjs
+          fi
+      - name: Capture combined integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-combined-rehearsal
+          path: release-evidence/academy-combined-rehearsal.json
+          if-no-files-found: error

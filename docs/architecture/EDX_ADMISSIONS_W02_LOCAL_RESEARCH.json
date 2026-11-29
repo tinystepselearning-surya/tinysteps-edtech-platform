@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "status": "research-only",
+  "researchDate": "2026-11-29",
+  "country": "IN",
+  "method": "public web discovery and competitor page inspection; not location-fixed Google ranking capture",
+  "metrics": {
+    "provider": "Ahrefs",
+    "status": "unavailable",
+    "reason": "Free workspace returned zero workspace API units; no paid keyword request made",
+    "volumeDefinition": "India-wide estimated monthly searches if later retrieved; not neighborhood demand",
+    "difficulty": null
+  },
+  "sources": [
+    {
+      "id": "sri-contact",
+      "url": "https://sriraama.in/contact-us/",
+      "kind": "existing-institution-site",
+      "observation": "Nine named campus/format entries. Gokul three formats share address and map link; Miyapur Boys A/C heading conflicts with Girls Campus address label, and two Miyapur residential entries share a short map link. Verify with institution; no automatic fact promotion."
+    },
+    {
+      "id": "sri-home",
+      "url": "https://sriraama.in/",
+      "kind": "existing-institution-site",
+      "observation": "Existing institution site markets intermediate and entrance preparation; coordinate distinct admissions purpose, official naming and cross-links."
+    },
+    {
+      "id": "kphb",
+      "url": "https://www.srinarayanagroup.com/best-junior-colleges-in-hyderabad.html",
+      "kind": "competitor",
+      "observation": "SriNarayana KPHB page connects streams, coaching, residential/day format and FAQ."
+    },
+    {
+      "id": "nizampet",
+      "url": "https://vignanjuniorcolleges.org/index.php/vignan-junior-college-nizampet",
+      "kind": "competitor",
+      "observation": "Vignan location page includes course links, campus address, campus tour, fee FAQ and hostel questions. Claims not independently audited."
+    },
+    {
+      "id": "mehdipatnam",
+      "url": "https://royaljuniorcollege.com/",
+      "kind": "competitor",
+      "observation": "Royal Junior College presents local identity, campus imagery, streams and admission/contact navigation."
+    },
+    {
+      "id": "miyapur",
+      "url": "https://dracademy.edu.in/miyapur.php",
+      "kind": "competitor",
+      "observation": "DR Academy uses a locality-specific intermediate and entrance-preparation landing page."
+    },
+    {
+      "id": "vr",
+      "url": "https://vrjuniorcollege.com/",
+      "kind": "competitor-search-snippet",
+      "observation": "Search excerpt identifies Miyapur and multiple residential/day options with stream and hostel FAQ content; full page not verified in this pass."
+    },
+    {
+      "id": "gbp",
+      "url": "https://support.google.com/business/answer/3038177",
+      "kind": "policy",
+      "observation": "One profile per eligible location; accurate real-world representation and signage."
+    },
+    {
+      "id": "duplicates",
+      "url": "https://support.google.com/business/answer/12756178?hl=en-IN",
+      "kind": "policy",
+      "observation": "Separate profiles at shared addresses require independently eligible distinct businesses."
+    },
+    {
+      "id": "spam",
+      "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+      "kind": "policy",
+      "observation": "Avoid doorway abuse and keyword stuffing."
+    }
+  ],
+  "campuses": [
+    {
+      "slug": "kukatpally",
+      "path": "/sri-rama/campuses/kukatpally/",
+      "primary": "junior college in kukatpally",
+      "branded": "sri raama kukatpally day campus",
+      "secondary": [
+        "intermediate colleges in kukatpally",
+        "day scholar junior college kukatpally"
+      ],
+      "benchmarkSourceIds": [
+        "kphb"
+      ],
+      "contentPriority": "Local commute, day timetable, approved streams, entrance preparation and exact campus entry.",
+      "locationGroup": "kukatpally",
+      "publicationHold": "Verify address, board affiliation, campus offerings and local contact.",
+      "volume": null,
+      "difficulty": null,
+      "indexEligible": false
+    },
+    {
+      "slug": "nizampet",
+      "path": "/sri-rama/campuses/nizampet/",
+      "primary": "junior college in nizampet",
+      "branded": "sri raama nizampet campus",
+      "secondary": [
+        "intermediate colleges in nizampet",
+        "semi residential junior college nizampet"
+      ],
+      "benchmarkSourceIds": [
+        "nizampet"
+      ],
+      "contentPriority": "Compare day and semi-residential timetable and fee inclusions; show confirmed visitor entrance.",
+      "locationGroup": "nizampet",
+      "publicationHold": "Verify format-specific offerings, fees and contact.",
+      "volume": null,
+      "difficulty": null,
+      "indexEligible": false
+    },
+    {
+      "slug": "mehdipatnam",
+      "path": "/sri-rama/campuses/mehdipatnam/",
+      "primary": "junior college in mehdipatnam",
+      "branded": "sri raama mehdipatnam day campus",
+      "secondary": [
+        "intermediate colleges in mehdipatnam",
+        "day scholar junior college mehdipatnam"
+      ],
+      "benchmarkSourceIds": [
+        "mehdipatnam"
+      ],
+      "contentPriority": "Bus depot access, verified class schedule, campus photos and approved stream comparison.",
+      "locationGroup": "mehdipatnam",
+      "publicationHold": "Verify official spelling, address, affiliation, and admissions contact.",
+      "volume": null,
+      "difficulty": null,
+      "indexEligible": false
+    },
+    {
+      "slug": "miyapur-ac",
+      "path": "/sri-rama/campuses/miyapur-ac/",
+      "primary": "residential junior college in miyapur",
+      "branded": "sri raama miyapur ac residential campus",
+      "secondary": [
+        "ac residential junior college miyapur",
+        "intermediate residential college mathrusree nagar"
+      ],
+      "benchmarkSourceIds": [
+        "miyapur",
+        "vr"
+      ],
+      "contentPriority": "Accommodation allocation, supervision, meals, study routine and verified location.",
+      "locationGroup": "miyapur-ac",
+      "publicationHold": "Resolve boys/girls label conflict and shared short map link; no gender-specific targeting until confirmed.",
+      "volume": null,
+      "difficulty": null,
+      "indexEligible": false
+    },
+    {
+      "slug": "gokul-non-ac",
+      "path": "/sri-rama/campuses/gokul-non-ac/",
+      "primary": "sri raama gokul non ac residential option",
+      "branded": "sri raama gokul boys non ac",
+      "secondary": [
+        "non ac accommodation gokul kukatpally"
+      ],
+      "benchmarkSourceIds": [
+        "kphb"
+      ],
+      "contentPriority": "Ventilation, fee inclusions and actual differences from other Gokul formats.",
+      "locationGroup": "gokul-shared",
+      "publicationHold": "Shared physical identity unresolved; format-specific preview only.",
+      "volume": null,
+      "difficulty": null,
+      "indexEligible": false
+    },
+    {
+      "slug": "gokul-ac",
+      "path": "/sri-rama/campuses/gokul-ac/",
+      "primary": "sri raama gokul ac residential option",
+      "branded": "sri raama gokul boys ac",
+      "secondary": [
+        "ac accommodation gokul kukatpally"
+      ],
+      "benchmarkSourceIds": [
+        "kphb"
+      ],
+      "contentPriority": "A/C coverage, allocation and charges compared with other formats.",
+      "locationGroup": "gokul-shared",
+      "publicationHold": "Shared physical identity unresolved; format-specific preview only.",
+      "volume": null,
+      "difficulty": null,
+      "indexEligible": false
+    },
+    {
+      "slug": "gokul-semi-ac",
+      "path": "/sri-rama/campuses/gokul-semi-ac/",
+      "primary": "sri raama gokul semi ac residential option",
+      "branded": "sri raama gokul boys semi ac",
+      "secondary": [
+        "semi ac accommodation gokul kukatpally"
+      ],
+      "benchmarkSourceIds": [
+        "kphb"
+      ],
+      "contentPriority": "Explain which spaces and hours are covered, and compare room arrangements.",
+      "locationGroup": "gokul-shared",
+      "publicationHold": "Shared physical identity unresolved; format-specific preview only.",
+      "volume": null,
+      "difficulty": null,
+      "indexEligible": false
+    },
+    {
+      "slug": "miyapur-girls",
+      "path": "/sri-rama/campuses/miyapur-girls/",
+      "primary": "girls residential junior college in miyapur",
+      "branded": "sri raama miyapur girls residential campus",
+      "secondary": [
+        "girls hostel intermediate college miyapur",
+        "semi ac girls residential college miyapur"
+      ],
+      "benchmarkSourceIds": [
+        "miyapur",
+        "vr"
+      ],
+      "contentPriority": "Verified girls accommodation, supervision and visiting policies, route and entrance.",
+      "locationGroup": "miyapur-girls",
+      "publicationHold": "Verify actual map link, campus identity, approved safety and accommodation facts.",
+      "volume": null,
+      "difficulty": null,
+      "indexEligible": false
+    },
+    {
+      "slug": "gudimalkapur",
+      "path": "/sri-rama/campuses/gudimalkapur/",
+      "primary": "junior college in gudimalkapur",
+      "branded": "sri raama gudimalkapur day campus",
+      "secondary": [
+        "intermediate college gudimalkapur",
+        "day college gudimalkapur"
+      ],
+      "benchmarkSourceIds": [
+        "mehdipatnam"
+      ],
+      "contentPriority": "Exact SBI Colony access, commute and verified programme/fee details.",
+      "locationGroup": "gudimalkapur",
+      "publicationHold": "No direct local competitor page confirmed in this search pass; Mehdipatnam is adjacent-market benchmark only.",
+      "volume": null,
+      "difficulty": null,
+      "indexEligible": false
+    }
+  ],
+  "sharedGroup": {
+    "id": "gokul-shared",
+    "candidatePrimary": "boys residential junior college kukatpally",
+    "preferredDisposition": "one verified location overview with distinct accommodation comparisons; separate indexable pages only if independent identities and substantial unique value verified",
+    "canonicalDecision": "held",
+    "gbpDecision": "held"
+  },
+  "programmePolicy": "Institution/programme pages own broad JEE NEET EAPCET and intermediate stream topics; campus pages target local programme modifiers only once campus availability confirmed.",
+  "publicIndexing": false
+}

@@ -1,0 +1,839 @@
+[
+  {
+    "id": "lesson-binomial-general-term",
+    "title": "Binomial theorem, coefficients and middle terms",
+    "conceptIds": [
+      "math-binomial-terms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For nonnegative integer n, multiplying n copies of (a+b) gives terms by choosing b from r factors and a from the others. There are C(n,r) ways to make that choice, so term r+1 is C(n,r)aⁿ⁻ʳbʳ for r=0 through n. There are n+1 terms before simplification. If n is even there is one middle term at r=n/2; if n is odd there are two. Keep signs and coefficients inside the powers when substituting."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Find the coefficient of x³ in (2−x)⁵. Set r=3. C(5,3)2²(−1)³=−40. The coefficient is −40, and the entire term is −40x³. In (a+b)⁶ the middle term is C(6,3)a³b³=20a³b³."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the coefficient of x² in (3+x)⁴ and the two middle terms of (a+b)⁵."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Coefficient C(4,2)3²=54. Middle terms are r=2 and r=3: 10a³b² and 10a²b³."
+        },
+        {
+          "kind": "misconception",
+          "text": "The r value is one less than the term number. A coefficient omits the variable factor; a term includes it."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Derive the general term by counting the choices of r factors containing b."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-binomial-identities",
+    "title": "Binomial identities and constant terms",
+    "conceptIds": [
+      "math-binomial-applications",
+      "math-binomial-terms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Substitution in a finite binomial identity can evaluate coefficient sums. For (1+x)ⁿ, x=1 gives total coefficient sum 2ⁿ; x=−1 gives alternating sum zero for positive integer n. Combining them shows even-index and odd-index sums each equal 2ⁿ⁻¹. For expressions containing reciprocal powers, write the general term and set the resulting exponent equal to the desired power, checking that r is an allowed integer."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Find the constant term in (x²+1/x)⁶. The exponent is 2(6−r)−r=12−3r. Zero requires r=4; coefficient C(6,4)=15. For (1+x)⁷ the sum of even-index coefficients is 2⁶=64."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Find the constant term in (2x+1/x)⁴, and the sum of odd-index coefficients in (1+x)⁸."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Exponent 4−2r=0 gives r=2. Coefficient C(4,2)2²=24. Odd sum is 2⁷=128."
+        },
+        {
+          "kind": "misconception",
+          "text": "An exponent equation may give a noninteger r, in which case the requested term is absent. Do not use the even/odd sum argument for n=0."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how evaluating a polynomial at 1 and −1 separates its even and odd coefficient sums."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-rotation-centre-torque",
+    "title": "Centre of mass, torque and equilibrium",
+    "conceptIds": [
+      "physics-centre-mass",
+      "physics-torque"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "The centre of mass position is the mass-weighted mean of constituent positions. For a force acting at displacement r from a chosen origin, torque is r×F, with magnitude rF sin θ. Use the perpendicular lever arm. In static equilibrium in an inertial frame, resultant force and resultant torque both vanish. Choose an origin that eliminates unknown reaction forces when possible."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Masses 2 kg at x=0 and 6 kg at x=4 m have centre x=(2×0+6×4)/8=3 m. A horizontal massless beam pivots at one end. A 30 N downward force 2 m from the pivot is balanced by a 20 N upward force 3 m away; torques are −60 and +60 N m, and the pivot supplies the remaining vertical force."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A uniform horizontal 4 m beam weighs 100 N. It is supported at its ends. A 60 N load is 1 m from the left end. Find the right support reaction."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Taking moments about the left end: 4R=100×2+60×1=260. R=65 N. Left reaction=160−65=95 N."
+        },
+        {
+          "kind": "misconception",
+          "text": "Zero net force alone does not prevent rotation. Torque depends on origin, force direction and lever arm, not just force magnitude."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why taking moments about one support removes that support's unknown reaction from the torque equation."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-rotation-inertia",
+    "title": "Moments of inertia and axis theorems",
+    "conceptIds": [
+      "physics-rotational-inertia"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Moment of inertia about an axis is the sum or integral of mass times squared perpendicular distance from that axis. For common uniform bodies, a thin ring about its central normal axis has I=MR², a solid disc I=MR²/2, and a thin rod about a perpendicular central axis I=ML²/12. The parallel-axis theorem is I=Icm+Md² for an axis parallel to one through the centre of mass. The perpendicular-axis theorem applies to a planar lamina: Iz=Ix+Iy for perpendicular in-plane axes through the same point."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A uniform 3 kg rod of length 2 m has central perpendicular inertia 3×4/12=1 kg m². About a parallel axis through an end, add 3×1² to obtain 4 kg m²."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A uniform disc has mass 4 kg and radius 0.5 m. Find inertia about its central normal axis and a parallel axis through its rim."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Central I=4×0.25/2=0.5 kg m². Rim I=0.5+4×0.25=1.5 kg m²."
+        },
+        {
+          "kind": "misconception",
+          "text": "The parallel-axis theorem requires a central reference axis and parallel axes. The perpendicular-axis theorem is not a general three-dimensional body formula."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Compare the inertia of a ring and disc of identical mass and radius; explain using mass distribution."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-rotation-angular",
+    "title": "Angular dynamics, momentum and rolling",
+    "conceptIds": [
+      "physics-angular-motion",
+      "physics-torque",
+      "physics-rotational-inertia"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For rotation about a fixed axis with constant inertia, the axial net torque equals Iα. Angular kinetic energy is Iω²/2; axial angular momentum is Iω. If external torque about the axis vanishes, angular momentum is conserved, even when inertia changes. For a rigid circular body rolling without slipping on a stationary surface, centre speed is Rω. Its total kinetic energy is Mv²/2+Icmω²/2."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A flywheel of inertia 2 kg m² starts from rest under constant axial torque 6 N m. α=3 rad/s², so after 4 s ω=12 rad/s and energy=144 J. A rolling solid disc descending through height h without loss has Mgh=3Mv²/4, giving v²=4gh/3."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A rotating body reduces its inertia from 6 to 2 kg m² with no external axial torque. Initial angular speed is 3 rad/s. Find final speed and compare kinetic energies."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Initial angular momentum=18 kg m²/s, final speed=9 rad/s. Initial kinetic energy=27 J, final=81 J. Internal work can change kinetic energy while conserving angular momentum."
+        },
+        {
+          "kind": "misconception",
+          "text": "Rolling without slipping is a constraint, not a universal relation for a sliding wheel. Angular momentum conservation does not imply constant rotational energy."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why a rolling ring and solid disc can reach different speeds after descending the same height."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-solution-concentration",
+    "title": "Concentration measures and dilution",
+    "conceptIds": [
+      "chem-concentration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Molarity is moles of solute per litre of solution. Molality is moles of solute per kilogram of solvent. Mole fraction is the amount of a component divided by the total amount. Mass percentage uses solute mass divided by solution mass times 100. Molarity depends on solution volume and hence can depend on temperature; molality uses masses. For dilution with no solute lost or added, initial and final solute amounts agree, giving M₁V₁=M₂V₂."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Dissolve 10 g of a solute of molar mass 50 g/mol in 190 g water. Amount=0.2 mol. Molality=0.2/0.190≈1.053 mol/kg; mass percentage=5%. If final solution volume is 200 mL, molarity=1 mol/L."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Dilute 50 mL of 2 mol/L solution to 250 mL. Calculate molarity. Separately dissolve 0.3 mol solute in 0.6 kg solvent; calculate molality."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Dilution gives 2×50/250=0.4 mol/L. Molality=0.3/0.6=0.5 mol/kg."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not use solvent volume in molarity or solution mass in molality. Volumes of mixed liquids need not add exactly."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain why molality is useful in freezing-point calculations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-solution-vapour",
+    "title": "Vapour pressure and ideal solutions",
+    "conceptIds": [
+      "chem-vapour-pressure",
+      "chem-concentration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For an ideal liquid mixture at fixed temperature, partial vapour pressure of each volatile component equals its liquid mole fraction times pure-component vapour pressure: pᵢ=xᵢpᵢ°. Total pressure is the sum of partial pressures. For a nonvolatile solute in an ideal solution, relative solvent vapour-pressure lowering equals solute mole fraction. Nonideal interactions can produce positive or negative deviations. Henry's law in its dilute gas-solubility form relates dissolved mole fraction to gas partial pressure at fixed temperature; the constant convention must be specified."
+        },
+        {
+          "kind": "worked-example",
+          "text": "An ideal mixture has liquid mole fractions 0.25 A and 0.75 B; pure pressures are 80 and 40 kPa. Partial pressures are 20 and 30 kPa; total 50 kPa. Vapour mole fraction of A is 20/50=0.4."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "An ideal solution contains nonvolatile solute mole fraction 0.1. Pure solvent pressure is 60 kPa. Find solution vapour pressure and relative lowering."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Solvent fraction=0.9, pressure=54 kPa. Relative lowering=(60−54)/60=0.1."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not substitute vapour mole fraction for liquid mole fraction in Raoult's law. Ideal and dilute assumptions matter."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is vapour richer in the more volatile component for an ideal binary mixture?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-solution-colligative",
+    "title": "Colligative properties and apparent molar mass",
+    "conceptIds": [
+      "chem-colligative-properties",
+      "chem-concentration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In the dilute ideal model, freezing-point depression ΔTf=iKfm, boiling-point elevation ΔTb=iKbm and osmotic pressure π=iCRT. The van't Hoff factor i represents effective solute particle count; ideal complete dissociation into two particles gives i≈2, while association reduces i. Use consistent units, solvent-specific constants and absolute temperature for osmotic pressure. Inferring molar mass from a colligative effect requires knowing or modelling i."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A dilute non-electrolyte solution has 0.2 mol/kg in water, Kf=1.86 K kg/mol. Depression=0.372 K. With ideal complete dissociation into two ions at same analytical molality, depression would be 0.744 K."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A non-electrolyte of mass 5 g in 0.1 kg solvent produces freezing depression 1 K. Given Kf=2 K kg/mol, find molar mass."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Molality=1/2=0.5 mol/kg; amount=0.05 mol, so molar mass=5/0.05=100 g/mol."
+        },
+        {
+          "kind": "misconception",
+          "text": "The analytical concentration is not necessarily the effective particle concentration. Real electrolyte factors vary with concentration."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Explain how unknown association can cause an apparently incorrect molar mass when i is assumed to be 1."
+        }
+      ]
+    }
+  },
+  {
+    "id": "question-binomial-cubic",
+    "title": "Coefficient of a specified power",
+    "conceptIds": [
+      "math-binomial-terms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the coefficient of x³ in (1+2x)⁶.",
+      "solution": "C(6,3)2³=20×8=160.",
+      "answer": {
+        "type": "numeric",
+        "value": "160"
+      }
+    }
+  },
+  {
+    "id": "question-binomial-middle",
+    "title": "Middle-term coefficient",
+    "conceptIds": [
+      "math-binomial-terms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find the middle-term coefficient of (1+x)⁸.",
+      "solution": "r=4; C(8,4)=70.",
+      "answer": {
+        "type": "numeric",
+        "value": "70"
+      }
+    }
+  },
+  {
+    "id": "question-binomial-number",
+    "title": "Number of terms",
+    "conceptIds": [
+      "math-binomial-terms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many nonzero terms are in (1+x)⁹?",
+      "solution": "Exponents range from zero to nine inclusive.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "9",
+            "rationale": "Excludes one endpoint."
+          },
+          {
+            "id": "choice-b",
+            "text": "10",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "8",
+            "rationale": "Excludes two endpoints."
+          },
+          {
+            "id": "choice-d",
+            "text": "11",
+            "rationale": "One too many."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-binomial-reciprocal",
+    "title": "Constant term with reciprocal powers",
+    "conceptIds": [
+      "math-binomial-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find the constant term of (x³+2/x)⁴.",
+      "solution": "Exponent 12−4r=0 gives r=3. C(4,3)2³=32.",
+      "answer": {
+        "type": "numeric",
+        "value": "32"
+      }
+    }
+  },
+  {
+    "id": "question-binomial-alternating",
+    "title": "Alternating coefficient sum",
+    "conceptIds": [
+      "math-binomial-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "What is the alternating sum of coefficients in (1+x)¹², starting with a positive constant term?",
+      "solution": "Evaluate at x=−1: (1−1)¹²=0.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "4096",
+            "rationale": "This is the ordinary sum."
+          },
+          {
+            "id": "choice-b",
+            "text": "2048",
+            "rationale": "This is an even-index sum."
+          },
+          {
+            "id": "choice-c",
+            "text": "0",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "1",
+            "rationale": "Not the evaluated polynomial."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-binomial-odd-sum",
+    "title": "Odd-index coefficient sum",
+    "conceptIds": [
+      "math-binomial-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find the sum of odd-index coefficients in (1+x)¹⁰.",
+      "solution": "Half of 2¹⁰, since alternating sum is zero: 512.",
+      "answer": {
+        "type": "numeric",
+        "value": "512"
+      }
+    }
+  },
+  {
+    "id": "question-rotation-cm",
+    "title": "Mass-weighted position",
+    "conceptIds": [
+      "physics-centre-mass"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Masses 1 kg and 3 kg sit at x=0 and x=8 m. Find centre of mass in metres.",
+      "solution": "(0+24)/4=6.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "question-rotation-beam",
+    "title": "Support reaction",
+    "conceptIds": [
+      "physics-torque"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A horizontal massless 5 m beam rests on supports at its ends. A 100 N downward load is 2 m from the left support. Find right reaction in N.",
+      "solution": "Moments about left: 5R=200, so R=40.",
+      "answer": {
+        "type": "numeric",
+        "value": "40"
+      }
+    }
+  },
+  {
+    "id": "question-rotation-axis",
+    "title": "Parallel-axis theorem",
+    "conceptIds": [
+      "physics-rotational-inertia"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A body has central-axis inertia I and mass M. A parallel axis is distance d away. What is its inertia?",
+      "solution": "The added term is Md².",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "I−Md²",
+            "rationale": "Wrong sign."
+          },
+          {
+            "id": "choice-b",
+            "text": "I+Md",
+            "rationale": "Wrong dimensions."
+          },
+          {
+            "id": "choice-c",
+            "text": "I+Md²",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "I/M",
+            "rationale": "Wrong dimensions."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-rotation-angular-speed",
+    "title": "Constant torque",
+    "conceptIds": [
+      "physics-angular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A fixed-axis rotor with inertia 4 kg m² starts from rest under 8 N m net torque. Find angular speed after 5 s in rad/s.",
+      "solution": "α=8/4=2; ω=2×5=10.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "question-rotation-momentum",
+    "title": "Conservation of angular momentum",
+    "conceptIds": [
+      "physics-angular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A rotor initially has inertia 8 kg m² and angular speed 3 rad/s. Inertia changes to 2 kg m² with zero external axial torque. Find new angular speed.",
+      "solution": "8×3=2ω, so ω=12.",
+      "answer": {
+        "type": "numeric",
+        "value": "12"
+      }
+    }
+  },
+  {
+    "id": "question-rotation-roll",
+    "title": "Rolling energy ratio",
+    "conceptIds": [
+      "physics-angular-motion",
+      "physics-rotational-inertia"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For a uniform solid disc rolling without slipping, what is rotational kinetic energy divided by translational kinetic energy?",
+      "solution": "I=MR²/2 and ω=v/R; ratio I/(MR²)=1/2.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "1",
+            "rationale": "This is the ring ratio."
+          },
+          {
+            "id": "choice-b",
+            "text": "1/2",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "2",
+            "rationale": "Inverts ratio."
+          },
+          {
+            "id": "choice-d",
+            "text": "0",
+            "rationale": "Disc rotates."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-solution-dilution",
+    "title": "Dilution molarity",
+    "conceptIds": [
+      "chem-concentration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "100 mL of 1.5 mol/L solution is diluted to 300 mL. Find final molarity.",
+      "solution": "1.5×100/300=0.5.",
+      "answer": {
+        "type": "numeric",
+        "value": "0.5"
+      }
+    }
+  },
+  {
+    "id": "question-solution-molality",
+    "title": "Mass-based concentration",
+    "conceptIds": [
+      "chem-concentration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "0.4 mol solute is dissolved in 200 g solvent. Find molality in mol/kg.",
+      "solution": "0.4/0.2=2.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "question-solution-temperature",
+    "title": "Temperature-independent concentration basis",
+    "conceptIds": [
+      "chem-concentration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which concentration measure uses solvent mass rather than solution volume?",
+      "solution": "Molality is moles solute per kg solvent.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-b",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "Molarity",
+            "rationale": "Uses solution volume."
+          },
+          {
+            "id": "choice-b",
+            "text": "Molality",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-c",
+            "text": "Mass concentration in g/L",
+            "rationale": "Uses solution volume."
+          },
+          {
+            "id": "choice-d",
+            "text": "Volume fraction",
+            "rationale": "Uses volumes."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "question-solution-raoult",
+    "title": "Ideal binary vapour pressure",
+    "conceptIds": [
+      "chem-vapour-pressure"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Ideal liquid mole fractions are 0.4 and 0.6, pure vapour pressures 100 and 50 kPa. Find total pressure in kPa.",
+      "solution": "0.4×100+0.6×50=70.",
+      "answer": {
+        "type": "numeric",
+        "value": "70"
+      }
+    }
+  },
+  {
+    "id": "question-solution-freezing",
+    "title": "Molar mass from freezing depression",
+    "conceptIds": [
+      "chem-colligative-properties"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A non-electrolyte of mass 6 g in 0.2 kg solvent lowers freezing point by 0.6 K. Kf=2 K kg/mol. Find molar mass in g/mol.",
+      "solution": "m=0.6/2=0.3; amount=0.3×0.2=0.06 mol; M=6/0.06=100.",
+      "answer": {
+        "type": "numeric",
+        "value": "100"
+      }
+    }
+  },
+  {
+    "id": "question-solution-factor",
+    "title": "Ideal dissociation factor",
+    "conceptIds": [
+      "chem-colligative-properties"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In the ideal complete-dissociation limit, what is i for CaCl₂?",
+      "solution": "One formula unit gives one calcium ion and two chloride ions, so i=3.",
+      "answer": {
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "1",
+            "rationale": "No dissociation."
+          },
+          {
+            "id": "choice-b",
+            "text": "2",
+            "rationale": "Misses one ion."
+          },
+          {
+            "id": "choice-c",
+            "text": "3",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-d",
+            "text": "4",
+            "rationale": "Overcounts particles."
+          }
+        ]
+      }
+    }
+  }
+]

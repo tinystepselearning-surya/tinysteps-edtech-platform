@@ -449,22 +449,22 @@
           {
             "id": "choice-a",
             "text": "π/4",
-            "rationale": "Wrong quadrant."
+            "rationale": "This angle lies in the first quadrant, whereas both components are negative."
           },
           {
             "id": "choice-b",
             "text": "3π/4",
-            "rationale": "Imaginary part would be positive."
+            "rationale": "This angle lies in the second quadrant and has positive imaginary component."
           },
           {
             "id": "choice-c",
             "text": "−3π/4",
-            "rationale": "Correct: both components negative."
+            "rationale": "Both components are negative and the principal argument is −3π/4."
           },
           {
             "id": "choice-d",
             "text": "−π/4",
-            "rationale": "Real part would be positive."
+            "rationale": "This angle lies in the fourth quadrant and has positive real component."
           }
         ]
       }
@@ -534,22 +534,22 @@
           {
             "id": "choice-a",
             "text": "(−3,2)",
-            "rationale": "Sign of centre reversed."
+            "rationale": "The centre is the complex number subtracted from z, not its negative."
           },
           {
             "id": "choice-b",
             "text": "(3,−2)",
-            "rationale": "Correct."
+            "rationale": "Rewrite z−3+2i as z−(3−2i), giving centre (3,−2)."
           },
           {
             "id": "choice-c",
             "text": "(3,2)",
-            "rationale": "Imaginary sign incorrect."
+            "rationale": "The imaginary coordinate of the centre must be negative two."
           },
           {
             "id": "choice-d",
             "text": "(0,0)",
-            "rationale": "Only for |z|=4."
+            "rationale": "The circle is shifted away from the origin by the given complex constant."
           }
         ]
       }
@@ -598,22 +598,22 @@
           {
             "id": "choice-a",
             "text": "k≥8",
-            "rationale": "k=8 repeats the root."
+            "rationale": "At k=8 the discriminant vanishes, so the roots are not distinct."
           },
           {
             "id": "choice-b",
             "text": "k less than −8",
-            "rationale": "Both roots negative."
+            "rationale": "A negative sum with positive product would make both real roots negative."
           },
           {
             "id": "choice-c",
             "text": "|k| greater than 8",
-            "rationale": "Includes negative roots."
+            "rationale": "This condition permits negative k values, which cannot give positive roots."
           },
           {
             "id": "choice-d",
             "text": "k greater than 8",
-            "rationale": "Correct: all constraints satisfied."
+            "rationale": "The discriminant is positive and the root sum positive precisely for k greater than eight."
           }
         ]
       }
@@ -811,22 +811,22 @@
           {
             "id": "choice-a",
             "text": "Acceleration is zero",
-            "rationale": "Direction of velocity changes."
+            "rationale": "The velocity direction changes continuously even when speed remains constant."
           },
           {
             "id": "choice-b",
             "text": "Acceleration points inward",
-            "rationale": "Correct."
+            "rationale": "The centripetal acceleration has magnitude v²/r and points toward the centre."
           },
           {
             "id": "choice-c",
             "text": "Acceleration is tangent",
-            "rationale": "Tangential acceleration is zero at constant speed."
+            "rationale": "The tangential acceleration vanishes because the speed is constant."
           },
           {
             "id": "choice-d",
             "text": "Acceleration points outward",
-            "rationale": "Centripetal acceleration points inward."
+            "rationale": "The radial acceleration points toward the centre, not away from it."
           }
         ]
       }
@@ -896,22 +896,22 @@
           {
             "id": "choice-a",
             "text": "1→4",
-            "rationale": "Absorption."
+            "rationale": "An upward transition requires absorption rather than photon emission."
           },
           {
             "id": "choice-b",
             "text": "3→2",
-            "rationale": "Small energy difference."
+            "rationale": "This downward transition has a smaller energy gap than the transition to level one."
           },
           {
             "id": "choice-c",
             "text": "4→1",
-            "rationale": "Correct: largest emission gap."
+            "rationale": "The transition from n=4 to n=1 has the largest energy decrease among the emission options."
           },
           {
             "id": "choice-d",
             "text": "2→1",
-            "rationale": "Emission but smaller gap than 4→1."
+            "rationale": "The transition from n=2 to n=1 releases less energy than n=4 to n=1."
           }
         ]
       }
@@ -939,22 +939,22 @@
           {
             "id": "choice-a",
             "text": "Triples",
-            "rationale": "Inverse relationship."
+            "rationale": "The wavelength is inversely proportional to momentum, not directly proportional."
           },
           {
             "id": "choice-b",
             "text": "Becomes one-third",
-            "rationale": "Correct."
+            "rationale": "Tripling momentum divides h/p by three, so wavelength becomes one third."
           },
           {
             "id": "choice-c",
             "text": "Unchanged",
-            "rationale": "Momentum changed."
+            "rationale": "A nonzero change in momentum changes the corresponding de Broglie wavelength."
           },
           {
             "id": "choice-d",
             "text": "Becomes nine times",
-            "rationale": "No squared dependence."
+            "rationale": "The wavelength dependence is inverse first power, not a squared dependence."
           }
         ]
       }
@@ -1003,22 +1003,22 @@
           {
             "id": "choice-a",
             "text": "(2,2,0,+1/2)",
-            "rationale": "l cannot equal n."
+            "rationale": "For n=2 the allowed orbital quantum numbers are zero and one only."
           },
           {
             "id": "choice-b",
             "text": "(3,1,2,−1/2)",
-            "rationale": "|mₗ| exceeds l."
+            "rationale": "The magnetic quantum number cannot have magnitude greater than l."
           },
           {
             "id": "choice-c",
             "text": "(1,0,0,0)",
-            "rationale": "Spin cannot be zero."
+            "rationale": "Electron spin projection must be positive or negative one half, not zero."
           },
           {
             "id": "choice-d",
             "text": "(3,2,−2,+1/2)",
-            "rationale": "Correct."
+            "rationale": "All four quantum numbers satisfy the allowed ranges for an electron."
           }
         ]
       }

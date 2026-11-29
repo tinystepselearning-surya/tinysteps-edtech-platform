@@ -1,0 +1,770 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "notes": "Targeted scope-depth review items, not verified absences. Original review-only teaching notes; faculty and source-content acceptance pending.",
+  "items": [
+    {
+      "id": "scope-review-01",
+      "unitId": "neet26-physics-02",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "conceptId": "physics-relative-circular-motion",
+      "topic": "Vector products and resolution",
+      "explanation": "A vector of magnitude 10 at 30° to +x has x-component 5√3 and y-component 5; dot product is scalar and cross product is a directed axial vector.",
+      "workedExample": "10×cos30°=5√3, 10×sin30°=5.",
+      "searchTerms": [
+        "vector product",
+        "cross product",
+        "scalar product"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-02",
+      "unitId": "neet26-physics-03",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "conceptId": "physics-centripetal-dynamics",
+      "topic": "Frictionless banked road",
+      "explanation": "For steady circular motion on an ideal frictionless bank, horizontal component of normal reaction supplies centripetal acceleration; vertical component balances weight.",
+      "workedExample": "At r=50 m and tanθ=0.2, g=10 m/s², design speed √(rg tanθ)=10 m/s.",
+      "searchTerms": [
+        "banked",
+        "banking"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-03",
+      "unitId": "neet26-physics-04",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "conceptId": "physics-collisions",
+      "topic": "Two-dimensional collision",
+      "explanation": "Conserve each Cartesian momentum component independently when external impulse is negligible. Kinetic energy is also conserved only for an elastic collision.",
+      "workedExample": "Two equal masses moving perpendicular at 4 and 3 m/s stick. Final velocity components are 2 and 1.5 m/s; speed=2.5 m/s.",
+      "searchTerms": [
+        "two dimensions",
+        "two-dimensional",
+        "oblique collision"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-04",
+      "unitId": "neet26-physics-05",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "conceptId": "physics-rotational-inertia",
+      "topic": "Perpendicular axes theorem",
+      "explanation": "For a plane lamina, inertia about an axis through a point normal to its plane equals the sum about two perpendicular axes in the plane through that point.",
+      "workedExample": "If Ix=2 and Iy=3 kg m², Iz=5 kg m².",
+      "searchTerms": [
+        "perpendicular axes",
+        "perpendicular axis"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-05",
+      "unitId": "neet26-physics-07",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "conceptId": "physics-elasticity",
+      "topic": "Bulk and shear elasticity",
+      "explanation": "Bulk modulus relates pressure change to fractional volume compression; shear modulus relates shear stress to shear strain within the elastic regime.",
+      "workedExample": "A pressure increase of 2 MPa causes a volume decrease of 0.001 of original volume. Bulk modulus=2 GPa.",
+      "searchTerms": [
+        "bulk modulus",
+        "shear modulus",
+        "rigidity"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-06",
+      "unitId": "neet26-physics-08",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "conceptId": "physics-thermo-processes",
+      "topic": "Second law and reversibility",
+      "explanation": "A reversible ideal process can be reversed with no net change to system and surroundings. Real irreversible processes produce entropy; heat does not spontaneously flow from cold to hot.",
+      "workedExample": "An isolated system undergoing a spontaneous irreversible change has positive total entropy change; a reversible ideal change has zero total entropy change.",
+      "searchTerms": [
+        "second law",
+        "irreversible",
+        "reversible"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-07",
+      "unitId": "neet26-physics-09",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "conceptId": "physics-molecular-motion",
+      "topic": "Molecular mean free path",
+      "explanation": "In a dilute hard-sphere gas, λ=1/(√2πd²n), where d is collision diameter and n number density. Hold temperature and composition fixed when comparing pressure.",
+      "workedExample": "At fixed temperature doubling ideal-gas pressure doubles n, so mean free path halves.",
+      "searchTerms": [
+        "mean free path"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-08",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "conceptId": "physics-electric-field",
+      "topic": "Gauss symmetry applications",
+      "explanation": "For a uniform infinite line use a cylindrical Gaussian surface; for an infinite sheet use a pillbox. A uniformly charged thin spherical shell produces zero internal field and behaves externally like a central point charge.",
+      "workedExample": "For a single infinite sheet with density σ in vacuum, flux through two pillbox faces gives E=σ/(2ε₀).",
+      "searchTerms": [
+        "infinite plane",
+        "infinite sheet",
+        "charged spherical shell",
+        "infinite line"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-09",
+      "unitId": "neet26-physics-13",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "conceptId": "physics-magnetic-fields",
+      "topic": "Solenoid and magnetic dipole",
+      "explanation": "A long ideal solenoid has interior field μ₀nI; far from a localized magnetic dipole the axial field is twice the equatorial magnitude at the same radius.",
+      "workedExample": "For n=1000 turns/m and I=2 A, ideal solenoid field≈2.51 mT.",
+      "searchTerms": [
+        "solenoid",
+        "equatorial",
+        "magnetic dipole"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-10",
+      "unitId": "neet26-physics-14",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "conceptId": "physics-induction",
+      "topic": "Eddy currents and inductance",
+      "explanation": "A changing magnetic flux can drive circulating currents in bulk conductors. Laminating suitable cores interrupts current paths and reduces eddy-current heating. Self-inductance opposes changes of its own current.",
+      "workedExample": "For constant inductance 0.2 H and current increasing at 5 A/s, induced emf magnitude L|dI/dt|=1 V.",
+      "searchTerms": [
+        "eddy current",
+        "mutual inductance",
+        "self-inductance"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-11",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-wave-optics",
+      "topic": "Huygens wavefront reasoning",
+      "explanation": "A wavefront connects points of equal phase. Secondary wavelets construct the subsequent wavefront; unequal propagation speeds across a boundary account for refraction.",
+      "workedExample": "If wave speed halves across a boundary at unchanged frequency, wavelength halves.",
+      "searchTerms": [
+        "huygens",
+        "wavefront"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-12",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "conceptId": "physics-polarization",
+      "topic": "Brewster angle",
+      "explanation": "For transparent nonmagnetic media, tan θB=n₂/n₁; at Brewster incidence reflected and refracted rays are perpendicular in the ideal model.",
+      "workedExample": "From air to glass of index 1.5, θB=arctan(1.5)≈56.3°.",
+      "searchTerms": [
+        "brewster"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-13",
+      "unitId": "neet26-chemistry-01",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "conceptId": "chem-combination-laws",
+      "topic": "Atomic theory and composition laws",
+      "explanation": "Dalton's historical model explains fixed whole-number atom ratios but isotopes and nuclear reactions limit its original postulates. For two compounds of the same elements, compare one element's mass at a fixed mass of the other.",
+      "workedExample": "CO and CO₂ contain 16 and 32 g oxygen per 12 g carbon, a 1:2 ratio.",
+      "searchTerms": [
+        "dalton",
+        "multiple proportions"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-14",
+      "unitId": "neet26-chemistry-02",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "conceptId": "chem-atomic-wave-model",
+      "topic": "Wavefunction and probability density",
+      "explanation": "ψ is a probability amplitude; |ψ|² is probability density. A radial node occurs where the radial wavefunction crosses zero, not wherever it changes sign alone without a zero.",
+      "workedExample": "The hydrogen 1s orbital has no radial node; 2s has one radial node.",
+      "searchTerms": [
+        "wavefunction",
+        "radial node",
+        "probability density"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-15",
+      "unitId": "neet26-chemistry-03",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "conceptId": "chem-lewis-bonding",
+      "topic": "Lattice enthalpy and Fajans reasoning",
+      "explanation": "Greater ionic charge and shorter separation generally strengthen lattice attraction; sign depends on formation versus dissociation convention. A small highly charged cation can polarise a large anion, increasing covalent character.",
+      "workedExample": "All else equal MgO has stronger electrostatic attraction than NaCl because its ionic charge product is larger.",
+      "searchTerms": [
+        "lattice enthalpy",
+        "lattice energy",
+        "fajan"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-16",
+      "unitId": "neet26-chemistry-04",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "conceptId": "chem-enthalpy",
+      "topic": "Reaction enthalpy conventions",
+      "explanation": "Define the reference process and state: atomisation creates separated gaseous atoms, hydration surrounds ions with water, and bond dissociation breaks a bond in a gaseous species.",
+      "workedExample": "Breaking H–H and Cl–Cl bonds costs energy; forming two H–Cl bonds releases energy. Approximate ΔH is total bond energies broken minus formed.",
+      "searchTerms": [
+        "atomization",
+        "atomisation",
+        "hydration enthalpy"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-17",
+      "unitId": "neet26-chemistry-06",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "conceptId": "chem-acid-base",
+      "topic": "Salt hydrolysis",
+      "explanation": "Ions derived from weak acids or weak bases can react with water. An acetate salt with a nonhydrolysing cation is basic; ammonium chloride is acidic in ordinary aqueous conditions.",
+      "workedExample": "For acetate, CH₃COO⁻+H₂O ⇌ CH₃COOH+OH⁻, and Kb=Kw/Ka.",
+      "searchTerms": [
+        "hydrolysis",
+        "acetate"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-18",
+      "unitId": "neet26-chemistry-07",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "conceptId": "chem-electrochemical-cell",
+      "topic": "Battery and fuel-cell principles",
+      "explanation": "Primary cells are generally not designed for recharge; rechargeable lead accumulators reverse electrode reactions under charging. Fuel cells generate electrical energy while reactants are continuously supplied.",
+      "workedExample": "A hydrogen–oxygen fuel cell overall converts hydrogen and oxygen to water; its electrical energy derives from a spontaneous redox reaction.",
+      "searchTerms": [
+        "dry cell",
+        "lead accumulator",
+        "fuel cell"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-19",
+      "unitId": "neet26-chemistry-11",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "conceptId": "chem-inner-transition",
+      "topic": "Actinoid oxidation states",
+      "explanation": "Actinoids display several oxidation states because 5f, 6d and 7s levels can have comparable energies, particularly early in the series; later actinoids often favour +3.",
+      "workedExample": "Do not infer a universal +3 state for every actinoid, unlike the common trivalent trend of lanthanoids.",
+      "searchTerms": [
+        "actinoid",
+        "actinide"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-20",
+      "unitId": "neet26-chemistry-12",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "conceptId": "chem-coordination-names",
+      "topic": "Werner model and ligand denticity",
+      "explanation": "Coordination number counts donor atoms bound to a centre, not simply ligand molecules. Chelation uses multiple donor atoms of a ligand.",
+      "workedExample": "Three bidentate ethylenediamine ligands give coordination number 6.",
+      "searchTerms": [
+        "werner",
+        "denticity",
+        "chelation"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-21",
+      "unitId": "neet26-chemistry-13",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "conceptId": "chem-organic-purification",
+      "topic": "Extraction and chromatography",
+      "explanation": "Differential extraction uses relative solubilities in immiscible phases; chromatography separates by differential interaction with stationary and mobile phases.",
+      "workedExample": "A TLC spot travels 3 cm while solvent front travels 5 cm; Rf=0.60 for that run.",
+      "searchTerms": [
+        "extraction",
+        "chromatography"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-22",
+      "unitId": "neet26-chemistry-14",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "conceptId": "chem-organic-electron-effects",
+      "topic": "Electromeric effect and hyperconjugation",
+      "explanation": "A temporary complete shift of π electron density during reagent interaction is described in the traditional electromeric model. Hyperconjugation describes delocalisation involving adjacent sigma bonds and a suitable orbital.",
+      "workedExample": "An alkyl-substituted carbocation can be stabilised by donation from adjacent C–H sigma bonds.",
+      "searchTerms": [
+        "electromeric",
+        "hyperconjugation"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-23",
+      "unitId": "neet26-chemistry-15",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "conceptId": "chem-alkene-alkyne",
+      "topic": "Peroxide-effect boundary",
+      "explanation": "In standard textbook radical addition to unsymmetrical alkenes, HBr can give the anti-Markovnikov orientation in the presence of peroxides; do not generalise to HCl or HI.",
+      "workedExample": "Propene under suitable HBr radical conditions gives mainly 1-bromopropane; ordinary ionic addition gives mainly 2-bromopropane.",
+      "searchTerms": [
+        "peroxide effect",
+        "anti-markovnikov"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-24",
+      "unitId": "neet26-chemistry-16",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "conceptId": "chem-halogen-bond",
+      "topic": "Halo-compound environmental effects",
+      "explanation": "Certain chlorofluorocarbons contribute to stratospheric ozone depletion after photochemical release of reactive chlorine species. DDT is persistent and can bioaccumulate; chloroform and iodoform have distinct use and safety profiles.",
+      "workedExample": "Persistence and accumulation concern environmental fate; they cannot be inferred solely from an organic molecule containing a halogen.",
+      "searchTerms": [
+        "freon",
+        "ddt",
+        "chloroform",
+        "iodoform"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-25",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "conceptId": "chem-alcohol-phenol",
+      "topic": "Phenol named transformations",
+      "explanation": "Phenol activates aromatic electrophilic substitution and generally directs ortho/para. Reimer–Tiemann formylation is a named phenol transformation; commonly the major product after workup is salicylaldehyde.",
+      "workedExample": "Ortho-hydroxybenzaldehyde contains adjacent OH and CHO groups on a benzene ring.",
+      "searchTerms": [
+        "reimer",
+        "sulphonation",
+        "sulfonation"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-26",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "conceptId": "chem-carbonyl-reactivity",
+      "topic": "Carbonyl named transformations",
+      "explanation": "Aldol chemistry requires an enolisable carbonyl partner; Cannizzaro disproportionation is characteristic of suitable non-enolisable aldehydes under strong base. Wolff–Kishner and Clemmensen reduce carbonyl carbon to methylene under different conditions.",
+      "workedExample": "Ethanal has α hydrogen and can participate in aldol addition; methanal lacks an α carbon.",
+      "searchTerms": [
+        "aldol",
+        "cannizzaro",
+        "clemmensen",
+        "wolff",
+        "haloform"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-27",
+      "unitId": "neet26-chemistry-19",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "conceptId": "chem-vitamins-hormones",
+      "topic": "Vitamin roles",
+      "explanation": "Water-soluble and fat-soluble classes differ in absorption and storage patterns. Vitamins A, D, E and K are fat-soluble; vitamin C and B-complex are generally water-soluble.",
+      "workedExample": "Vitamin K supports normal coagulation protein activation; vitamin C participates in collagen synthesis.",
+      "searchTerms": [
+        "vitamin k",
+        "vitamin c",
+        "fat-soluble"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-28",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "conceptId": "chem-practical-preparation",
+      "topic": "Named practical products",
+      "explanation": "Distinguish Mohr's salt and potash alum as different hydrated double salts; acetanilide, para-nitroacetanilide, aniline yellow and iodoform exemplify distinct organic functional-group transformations. Review conceptual identities without substituting unvalidated procedures.",
+      "workedExample": "Mohr's salt contains Fe²⁺; potash alum contains Al³⁺. They are not interchangeable in redox standardisation.",
+      "searchTerms": [
+        "mohr",
+        "potash alum",
+        "acetanilide",
+        "aniline yellow",
+        "iodoform"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-29",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "conceptId": "chem-practical-titration",
+      "topic": "Permanganate titration stoichiometry",
+      "explanation": "In acid, MnO₄⁻ gains five electrons to form Mn²⁺. Ferrous ions each lose one electron; oxalate loses two electrons per ion when oxidised to carbon dioxide.",
+      "workedExample": "One mol permanganate corresponds to five mol Fe²⁺ or 2.5 mol oxalate in the specified acidic redox model.",
+      "searchTerms": [
+        "permanganate",
+        "oxalic acid",
+        "mohr"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-30",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "conceptId": "chem-practical-salts",
+      "topic": "Prescribed ion checklist",
+      "explanation": "Track each listed cation and anion separately: Pb²⁺, Cu²⁺, Al³⁺, Fe³⁺, Zn²⁺, Ni²⁺, Ca²⁺, Ba²⁺, Mg²⁺, NH₄⁺; CO₃²⁻, S²⁻, SO₄²⁻, NO₃⁻, NO₂⁻, Cl⁻, Br⁻, I⁻. Exclude insoluble salts as specified.",
+      "workedExample": "AgCl is white, AgBr cream and AgI yellow in typical fresh silver-halide precipitation; these observations are not a complete identification scheme.",
+      "searchTerms": [
+        "salt analysis",
+        "silver chloride",
+        "barium sulfate",
+        "ammonium"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-31",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "conceptId": "chem-practical-energetics",
+      "topic": "Solution and neutralisation energetics",
+      "explanation": "Heat of dissolution depends on solvation and lattice interactions. For a strong acid and strong base in dilute aqueous solution, the essential reaction is H⁺+OH⁻→H₂O.",
+      "workedExample": "If the solution gains 570 J when 0.010 mol water forms, neglecting calorimeter heat capacity and losses, ΔH≈−57 kJ/mol.",
+      "searchTerms": [
+        "enthalpy of solution",
+        "neutralisation",
+        "neutralization"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-32",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "conceptId": "chem-practical-colloids-kinetics",
+      "topic": "Colloid types and kinetic observation",
+      "explanation": "Lyophilic sols have strong affinity for dispersion medium; lyophobic sols are generally less stable. In the listed iodide–peroxide kinetic experiment, compare rate evidence under controlled conditions; do not assume reaction order from stoichiometry.",
+      "workedExample": "A rate comparison holding other conditions fixed can reveal a concentration dependence; a balanced equation alone cannot determine empirical rate law.",
+      "searchTerms": [
+        "lyophilic",
+        "lyophobic",
+        "iodide",
+        "hydrogen peroxide"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-33",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "conceptId": "neet-bio-flowering-plant-morphology-04",
+      "topic": "Five family recognition anchors",
+      "explanation": "Compare mallow-family staminal column, mustard-family four-long/two-short stamens, pea-family legume, aster-family capitulum and grass-family spikelet. These are characteristic features rather than universal diagnostic rules.",
+      "workedExample": "A specimen with cruciform corolla and tetradynamous stamens supports mustard-family identification.",
+      "searchTerms": [
+        "brassicaceae",
+        "malvaceae",
+        "fabaceae",
+        "asteraceae",
+        "poaceae"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-34",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "conceptId": "neet-bio-animal-structure-03",
+      "topic": "Frog scope ambiguity",
+      "explanation": "The official document contains the phrase insect (Frog). Frogs are amphibian vertebrates, not insects. Retain frog anatomy as an explicitly flagged interpretation, seek official clarification, and avoid certifying insect coverage from frog material.",
+      "workedExample": "A frog has two atria and one ventricle; an insect has a different circulatory organisation.",
+      "searchTerms": [
+        "frog",
+        "insect"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-35",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "conceptId": "neet-bio-movement-05",
+      "topic": "Named muscular and skeletal disorders",
+      "explanation": "Distinguish myasthenia gravis (neuromuscular transmission), tetany (involuntary spasms often linked to low calcium), muscular dystrophies (progressive muscle disease), arthritis (joint inflammation), osteoporosis (reduced bone strength) and gout (urate crystal inflammation).",
+      "workedExample": "Reduced bone strength and fracture susceptibility point toward osteoporosis, not an autoimmune neuromuscular transmission disorder.",
+      "searchTerms": [
+        "myasthenia",
+        "tetany",
+        "muscular dystrophy",
+        "arthritis",
+        "osteoporosis",
+        "gout"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-36",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "conceptId": "neet-bio-endocrine-control-05",
+      "topic": "Named endocrine disorders",
+      "explanation": "Use historical syllabus terminology with medically current explanations: childhood growth-hormone deficiency, acromegaly, congenital hypothyroidism, goitre, Graves-related eye disease, diabetes and primary adrenal insufficiency.",
+      "workedExample": "Excess growth hormone after epiphyseal closure causes acromegaly, not excessive longitudinal growth characteristic of gigantism before closure.",
+      "searchTerms": [
+        "acromegaly",
+        "goitre",
+        "addison",
+        "congenital hypothyroidism"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-37",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "conceptId": "neet-bio-inheritance-08",
+      "topic": "Inherited disorder distinction",
+      "explanation": "Haemophilia and common red–green colour vision deficiency are classic X-linked examples. Thalassaemia involves reduced globin-chain production; distinguish it from the structural beta-globin change in sickle-cell disease. Down, Turner and Klinefelter syndromes involve chromosomal changes.",
+      "workedExample": "47,XXY is the classic Klinefelter karyotype; 45,X is associated with Turner syndrome.",
+      "searchTerms": [
+        "haemophilia",
+        "color blindness",
+        "colour blindness",
+        "thalassaemia",
+        "turner"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-38",
+      "unitId": "neet26-biology-08",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "conceptId": "neet-bio-health-disease-01",
+      "topic": "Named pathogen coverage",
+      "explanation": "Maintain a separate teaching matrix for malaria, filariasis, ascariasis, typhoid, pneumonia, common cold, amoebiasis, ringworm, dengue and chikungunya; pneumonia has multiple possible causes, so do not equate it with one universal organism.",
+      "workedExample": "Dengue and chikungunya are viral diseases spread by Aedes mosquitoes, unlike typhoid, caused by Salmonella Typhi.",
+      "searchTerms": [
+        "pneumonia",
+        "common cold",
+        "chikungunya",
+        "filariasis"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-39",
+      "unitId": "neet26-biology-09",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "conceptId": "neet-bio-biotech-applications-01",
+      "topic": "Recombinant vaccines",
+      "explanation": "Recombinant technology can produce selected antigen proteins in host cells; vaccine design uses safe antigen exposure to train adaptive immunity. Not all vaccines are recombinant.",
+      "workedExample": "A recombinant hepatitis B vaccine contains produced surface antigen rather than infectious whole hepatitis B virus.",
+      "searchTerms": [
+        "recombinant vaccine",
+        "hepatitis b"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    },
+    {
+      "id": "scope-review-40",
+      "unitId": "neet26-biology-10",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "conceptId": "neet-bio-biodiversity-04",
+      "topic": "Conservation categories",
+      "explanation": "In situ conservation protects wild populations in their natural habitats. National parks, sanctuaries, biosphere reserves and sacred groves have different management structures; seed banks and cryopreservation are ex situ.",
+      "workedExample": "A seed bank preserves genetic material outside the habitat, whereas a sacred grove protects a habitat in place.",
+      "searchTerms": [
+        "biosphere reserve",
+        "red data book",
+        "sacred grove"
+      ],
+      "status": "draft-supplement-authored-existing-resource-review-pending",
+      "publicationReady": false
+    }
+  ]
+}

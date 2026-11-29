@@ -1,0 +1,890 @@
+[
+  {
+    "id": "lesson-ray-optics-signs",
+    "title": "Reflection, refraction and imaging",
+    "conceptIds": [
+      "physics-ray-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Reflection obeys equality of incidence and reflection angles measured from the normal. Refraction at a boundary obeys n₁ sin i=n₂ sin r. Total internal reflection requires travel from higher to lower refractive index and incidence exceeding the critical angle, with sin ic=n₂/n₁. With the Cartesian sign convention and incident light travelling left to right, a thin lens obeys 1/f=1/v−1/u and transverse magnification m=v/u. Spherical mirrors instead obey 1/f=1/v+1/u and m=−v/u. Distances and focal lengths must be signed consistently."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A converging lens has f=+20 cm and object distance u=−30 cm. Then 1/v=1/20−1/30=1/60, so v=+60 cm and m=−2: real, inverted and enlarged."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For a converging lens with f=+10 cm and u=−20 cm, calculate v and magnification."
+        },
+        {
+          "kind": "worked-example",
+          "text": "1/v=1/10−1/20=1/20; v=+20 cm, m=−1."
+        },
+        {
+          "kind": "misconception",
+          "text": "Angles in Snell's law are measured from the normal, not the surface. Do not mix mirror and lens formulas."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does a converging lens form a virtual erect image when the object lies inside its focal length?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-optical-instruments",
+    "title": "Microscope and telescope magnification",
+    "conceptIds": [
+      "physics-optical-instruments"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "A simple magnifier uses a converging lens to produce a virtual enlarged view. For a relaxed eye and final image at infinity, its angular magnification is D/f, where D is the conventional near-point distance (often 25 cm). A compound microscope uses an objective to form a magnified real intermediate image and an eyepiece to magnify its angular size. An astronomical refracting telescope in normal adjustment has angular magnification magnitude fo/fe and tube length fo+fe for positive objective and eyepiece focal lengths. Its image is inverted."
+        },
+        {
+          "kind": "worked-example",
+          "text": "An astronomical telescope with fo=100 cm and fe=5 cm has magnification magnitude 20 and tube length 105 cm in normal adjustment."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "A simple magnifier has f=5 cm; take D=25 cm and final image at infinity. Find magnification."
+        },
+        {
+          "kind": "worked-example",
+          "text": "M=D/f=5."
+        },
+        {
+          "kind": "misconception",
+          "text": "Angular magnification is not generally the same as transverse magnification. State the final-image condition before selecting a formula."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does a longer objective focal length increase the magnification of a telescope with fixed eyepiece focal length?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-wave-optics-interference",
+    "title": "Interference and diffraction",
+    "conceptIds": [
+      "physics-wave-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Coherent waves maintain a stable phase relationship. In Young's double-slit experiment with equal-phase sources and small angles, constructive interference occurs at path difference mλ, destructive at (m+1/2)λ and fringe spacing β=λD/d, with screen distance D much larger than slit separation d. For Fraunhofer single-slit diffraction of width a, minima satisfy a sin θ=mλ for nonzero integer m; the central maximum spans approximately 2λD/a on a distant screen in the small-angle limit. Interference redistributes intensity; it does not destroy total energy."
+        },
+        {
+          "kind": "worked-example",
+          "text": "With λ=600 nm, D=1.5 m and d=0.5 mm, β=(600×10⁻⁹×1.5)/(0.5×10⁻³)=1.8 mm."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "If the slit separation doubles at fixed λ and D, what happens to double-slit fringe spacing?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "It halves."
+        },
+        {
+          "kind": "misconception",
+          "text": "Double-slit fringe spacing and single-slit central width are different quantities. Coherence is essential for stable fringes."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why does reducing a single slit width broaden its central diffraction maximum?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-optical-polarization",
+    "title": "Polarization and Brewster angle",
+    "conceptIds": [
+      "physics-polarization"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Polarization describes the direction or time evolution of the electric-field oscillation transverse to light propagation. An ideal linear polarizer transmits half the intensity of unpolarized incident light. For linearly polarized incident light, Malus's law gives I=I₀ cos²θ where θ is the angle between polarization and transmission axis. At Brewster incidence at a transparent nonmagnetic dielectric interface, reflected light is ideally linearly polarized perpendicular to the plane of incidence, and tan iB=n₂/n₁."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Unpolarized light of intensity 80 W/m² passes through an ideal polarizer and then an analyzer at 60° to it. Intensities become 40 and 40×(1/2)²=10 W/m²."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Linearly polarized light of intensity 20 W/m² enters an analyzer at 45°. Find transmitted intensity."
+        },
+        {
+          "kind": "worked-example",
+          "text": "I=20×1/2=10 W/m²."
+        },
+        {
+          "kind": "misconception",
+          "text": "The initial half-intensity rule applies to unpolarized light, not to all incident light. Brewster angle is not the critical angle."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can transverse waves be polarized but longitudinal pressure waves cannot be polarized in the same sense?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-carbon-halogen-bonding",
+    "title": "Carbon–halogen bonds and reactivity",
+    "conceptIds": [
+      "chem-halogen-bond"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Carbon–halogen bonds in typical haloalkanes are polar, with electron density displaced toward the more electronegative halogen. Bond strength, leaving-group ability, carbon structure, solvent and nucleophile all influence substitution rates. Aryl halides differ from haloalkanes: conjugation gives the aryl carbon–halogen bond partial double-bond character and ordinary SN1 or SN2 pathways are usually unfavourable. Some stable halogenated compounds persist in the environment; specific chlorofluorocarbons contribute to stratospheric ozone depletion after releasing chlorine radicals under ultraviolet radiation."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Bromoethane is a primary haloalkane; bromobenzene has bromine attached directly to an aromatic sp² carbon. These structures have different substitution behaviour under ordinary nucleophilic conditions."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Which has the halogen attached to an sp² carbon: chlorobenzene or chloroethane?"
+        },
+        {
+          "kind": "worked-example",
+          "text": "Chlorobenzene."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not infer substitution rate from polarity alone or assume all halogenated compounds have the same environmental effects."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why is ordinary backside SN2 attack unfavourable at an aryl carbon?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lesson-organic-substitution-pathways",
+    "title": "SN1 and SN2 substitution mechanisms",
+    "conceptIds": [
+      "chem-substitution-mechanisms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "lesson",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In a simple SN1 mechanism the rate-determining ionisation forms a carbocation, giving rate k[substrate]; tertiary substrates and polar protic solvents often favour this pathway when suitable. A simple SN2 mechanism is concerted backside attack with simultaneous leaving-group departure, giving rate k[substrate][nucleophile] and inversion at the reacting stereocentre. Less hindered methyl and primary substrates often favour SN2, especially with suitable nucleophiles in polar aprotic solvents. SN1 may give a mixture of stereochemical products, not necessarily exactly equal amounts; elimination and rearrangement can compete."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For a reaction following simple SN2 kinetics, doubling nucleophile concentration at fixed substrate concentration doubles initial rate. For simple SN1 kinetics, that change alone does not change initial rate."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Both substrate and nucleophile concentrations triple in a simple SN2 reaction. Find the rate factor."
+        },
+        {
+          "kind": "worked-example",
+          "text": "3×3=9."
+        },
+        {
+          "kind": "misconception",
+          "text": "Substrate classification alone does not prove the mechanism. Do not equate SN1 with guaranteed exact racemisation."
+        },
+        {
+          "kind": "retrieval",
+          "text": "How can rate measurements help distinguish simple SN1 from simple SN2?"
+        }
+      ]
+    }
+  },
+  {
+    "id": "q-matrix-parameter-solvability",
+    "title": "Parameter and unique linear solution",
+    "conceptIds": [
+      "math-determinant",
+      "math-linear-systems"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "For the equations kx+2y=3 and 2x+ky=4, which condition guarantees a unique real solution?",
+      "solution": "The coefficient determinant is k²−4; nonzero exactly when k differs from both 2 and −2.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "k=2 only",
+            "rationale": "Determinant vanishes."
+          },
+          {
+            "id": "choice-2",
+            "text": "k is neither 2 nor −2",
+            "rationale": "Correct: determinant nonzero."
+          },
+          {
+            "id": "choice-3",
+            "text": "k is nonzero",
+            "rationale": "Nonzero k can still yield zero determinant."
+          },
+          {
+            "id": "choice-4",
+            "text": "Every real k",
+            "rationale": "Fails at k=±2."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-calculus-stationary-minimum",
+    "title": "Stationary minimum value",
+    "conceptIds": [
+      "math-derivative-rules",
+      "math-derivative-applications"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Find the minimum value of x³−12x+5 on the closed interval [0,3].",
+      "solution": "f'=3x²−12; critical point x=2. f(0)=5, f(2)=−11, f(3)=−4. Minimum −11.",
+      "answer": {
+        "type": "numeric",
+        "value": "-11"
+      }
+    }
+  },
+  {
+    "id": "q-calculus-intersection-area",
+    "title": "Area between intersecting curves",
+    "conceptIds": [
+      "math-definite-integrals",
+      "math-curve-area"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Find the bounded area between y=x² and y=2x.",
+      "solution": "Intersections at 0 and 2; 2x−x² is nonnegative between them. Integral from 0 to 2 is [x²−x³/3]=4/3.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "8/3",
+            "rationale": "Integral of x² alone."
+          },
+          {
+            "id": "choice-2",
+            "text": "4",
+            "rationale": "Integral of 2x alone."
+          },
+          {
+            "id": "choice-3",
+            "text": "4/3",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "−4/3",
+            "rationale": "Area cannot be negative."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-space-lines-orthogonal-separation",
+    "title": "Skew-line separation",
+    "conceptIds": [
+      "math-space-lines",
+      "math-skew-distance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Line L₁=(t,0,0) and L₂=(0,s,3), with independent real parameters. Which statement is true?",
+      "solution": "Directions are perpendicular and nonparallel, and no point is common because their z coordinates differ. The common perpendicular joins (0,0,0) to (0,0,3); distance 3.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "They intersect at the origin",
+            "rationale": "L₂ has z=3."
+          },
+          {
+            "id": "choice-2",
+            "text": "They are parallel and distance 3",
+            "rationale": "Directions are perpendicular."
+          },
+          {
+            "id": "choice-3",
+            "text": "They are skew and distance 0",
+            "rationale": "They have no common point."
+          },
+          {
+            "id": "choice-4",
+            "text": "They are skew and distance 3",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-probability-conditional-union",
+    "title": "Conditional union probability",
+    "conceptIds": [
+      "math-probability-events",
+      "math-conditional-probability"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "P(A)=0.5, P(B)=0.4 and P(A∩B)=0.2. Given that A or B occurs, find the probability both occur.",
+      "solution": "P(A∪B)=0.7. Intersection is a subset of union, so conditional probability=0.2/0.7=2/7.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2/7",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "1/2",
+            "rationale": "Conditions on B only."
+          },
+          {
+            "id": "choice-3",
+            "text": "2/5",
+            "rationale": "Conditions on A only."
+          },
+          {
+            "id": "choice-4",
+            "text": "1/5",
+            "rationale": "Unconditional intersection."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-trig-composed-principal",
+    "title": "Identity and principal inverse",
+    "conceptIds": [
+      "math-trig-identities",
+      "math-inverse-trig"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Evaluate 12 arccos(1−2sin²(5π/6))/π.",
+      "solution": "The argument is cos(5π/3)=1/2. Principal arccos=π/3, so result=4.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "q-lens-converging-image",
+    "title": "Converging lens image distance",
+    "conceptIds": [
+      "physics-ray-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A thin converging lens has f=+15 cm and u=−30 cm in the Cartesian convention. Find v in centimetres.",
+      "solution": "1/v=1/15−1/30=1/30, hence v=+30 cm.",
+      "answer": {
+        "type": "numeric",
+        "value": "30"
+      }
+    }
+  },
+  {
+    "id": "q-refraction-critical-angle",
+    "title": "Total internal reflection condition",
+    "conceptIds": [
+      "physics-ray-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Light travels from glass of refractive index 1.5 toward air of index 1.0. At what incidence angle measured from the normal is total internal reflection possible?",
+      "solution": "Critical angle is arcsin(2/3), approximately 41.8°. Incidence must exceed it.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "30°",
+            "rationale": "Below critical."
+          },
+          {
+            "id": "choice-2",
+            "text": "60°",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "0°",
+            "rationale": "Normal incidence."
+          },
+          {
+            "id": "choice-4",
+            "text": "20°",
+            "rationale": "Below critical."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-telescope-normal-adjustment",
+    "title": "Telescope angular magnification",
+    "conceptIds": [
+      "physics-optical-instruments"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "An astronomical telescope in normal adjustment has objective focal length 80 cm and eyepiece focal length 4 cm. Find angular magnification magnitude.",
+      "solution": "|M|=fo/fe=20.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "84",
+            "rationale": "Tube length in cm."
+          },
+          {
+            "id": "choice-2",
+            "text": "76",
+            "rationale": "Difference of focal lengths."
+          },
+          {
+            "id": "choice-3",
+            "text": "20",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "1/20",
+            "rationale": "Ratio reversed."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-young-fringe-ratio",
+    "title": "Double-slit fringe scaling",
+    "conceptIds": [
+      "physics-wave-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In Young's experiment, wavelength increases by a factor of 1.5 while slit separation doubles; screen distance is unchanged. What is new fringe spacing divided by old?",
+      "solution": "β=λD/d; ratio=1.5/2=0.75.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "3",
+            "rationale": "Multiplies rather than divides separation."
+          },
+          {
+            "id": "choice-2",
+            "text": "1.5",
+            "rationale": "Ignores separation."
+          },
+          {
+            "id": "choice-3",
+            "text": "2/3",
+            "rationale": "Wrong ratio."
+          },
+          {
+            "id": "choice-4",
+            "text": "3/4",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-single-slit-width-mm",
+    "title": "Central diffraction width",
+    "conceptIds": [
+      "physics-wave-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A single slit has width 0.2 mm, screen distance 2 m, wavelength 500 nm. In the small-angle approximation, find central maximum width in millimetres.",
+      "solution": "2λD/a=2×500×10⁻⁹×2/(0.2×10⁻³)=0.01 m=10 mm.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "q-polarizer-three-axes",
+    "title": "Successive ideal polarizers",
+    "conceptIds": [
+      "physics-polarization"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Unpolarized light of intensity 160 W/m² passes through ideal polarizers with axes at 0°, 45° and 90° respectively. Find final intensity.",
+      "solution": "First transmits 80; second transmits 40; third transmits 20 using the successive relative angles.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "20 W/m²",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "0 W/m²",
+            "rationale": "Ignores intermediate polarizer."
+          },
+          {
+            "id": "choice-3",
+            "text": "40 W/m²",
+            "rationale": "Stops after second."
+          },
+          {
+            "id": "choice-4",
+            "text": "80 W/m²",
+            "rationale": "Stops after first."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  },
+  {
+    "id": "q-halogen-aryl-count",
+    "title": "Aryl halide identification count",
+    "conceptIds": [
+      "chem-halogen-bond"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Of chlorobenzene, chloroethane, benzyl chloride and vinyl chloride, how many have chlorine directly bonded to an aromatic ring carbon?",
+      "solution": "Only chlorobenzene. Benzyl chloride has chlorine on the side-chain carbon; vinyl chloride is not aromatic.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "q-halogen-bond-structure",
+    "title": "Aryl carbon bonding",
+    "conceptIds": [
+      "chem-halogen-bond"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which compound has a C–Cl bond directly on an aromatic ring?",
+      "solution": "Chlorobenzene has Cl on an aromatic sp² carbon.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Chloroethane",
+            "rationale": "Aliphatic carbon."
+          },
+          {
+            "id": "choice-2",
+            "text": "Chlorobenzene",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-3",
+            "text": "Benzyl chloride",
+            "rationale": "Side-chain carbon."
+          },
+          {
+            "id": "choice-4",
+            "text": "Chloromethane",
+            "rationale": "Aliphatic carbon."
+          }
+        ],
+        "correctId": "choice-2"
+      }
+    }
+  },
+  {
+    "id": "q-sn2-kinetic-ratio",
+    "title": "SN2 rate dependence",
+    "conceptIds": [
+      "chem-substitution-mechanisms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A reaction follows simple SN2 kinetics. Substrate concentration doubles and nucleophile concentration triples. What is the initial-rate factor?",
+      "solution": "Rate=k[substrate][nucleophile], factor 2×3=6.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "2",
+            "rationale": "Ignores nucleophile."
+          },
+          {
+            "id": "choice-2",
+            "text": "3",
+            "rationale": "Ignores substrate."
+          },
+          {
+            "id": "choice-3",
+            "text": "6",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-4",
+            "text": "5",
+            "rationale": "Factors multiply."
+          }
+        ],
+        "correctId": "choice-3"
+      }
+    }
+  },
+  {
+    "id": "q-sn1-intermediate",
+    "title": "SN1 intermediate",
+    "conceptIds": [
+      "chem-substitution-mechanisms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which intermediate is characteristic of the conventional stepwise SN1 substitution mechanism?",
+      "solution": "Leaving-group ionisation produces a carbocation.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Carbanion",
+            "rationale": "Wrong charge."
+          },
+          {
+            "id": "choice-2",
+            "text": "Free radical",
+            "rationale": "Not the conventional ionic mechanism."
+          },
+          {
+            "id": "choice-3",
+            "text": "Concerted transition state only",
+            "rationale": "Describes a one-step pathway, not the intermediate."
+          },
+          {
+            "id": "choice-4",
+            "text": "Carbocation",
+            "rationale": "Correct."
+          }
+        ],
+        "correctId": "choice-4"
+      }
+    }
+  },
+  {
+    "id": "q-sn1-rate-factor",
+    "title": "SN1 kinetic comparison",
+    "conceptIds": [
+      "chem-substitution-mechanisms"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A reaction follows simple SN1 kinetics. Substrate concentration increases by factor 3 and nucleophile concentration increases by factor 4. Find initial-rate factor.",
+      "solution": "Rate=k[substrate], so factor 3.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "q-aryl-sn2-reason",
+    "title": "Aryl versus alkyl substitution",
+    "conceptIds": [
+      "chem-halogen-bond"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Why is chlorobenzene generally resistant to ordinary SN2 substitution compared with a suitable primary haloalkane?",
+      "solution": "Backside attack at the aromatic sp² carbon is unfavourable and the C–Cl bond has partial double-bond character.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "choice-1",
+            "text": "Backside attack geometry and conjugation disfavour ordinary SN2",
+            "rationale": "Correct."
+          },
+          {
+            "id": "choice-2",
+            "text": "It has no C–Cl bond",
+            "rationale": "It does."
+          },
+          {
+            "id": "choice-3",
+            "text": "It always forms a stable phenyl carbocation",
+            "rationale": "Phenyl carbocations are unfavourable."
+          },
+          {
+            "id": "choice-4",
+            "text": "All halides react at equal rates",
+            "rationale": "Structure matters."
+          }
+        ],
+        "correctId": "choice-1"
+      }
+    }
+  }
+]

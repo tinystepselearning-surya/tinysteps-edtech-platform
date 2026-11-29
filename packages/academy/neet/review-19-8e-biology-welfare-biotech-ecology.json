@@ -1,0 +1,1177 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "neet-bio-19-4-health-disease-q-01",
+      "snapshot": {
+        "stem": "Which disease is caused by a protozoan parasite?",
+        "choices": [
+          {
+            "text": "Ringworm",
+            "rationale": null
+          },
+          {
+            "text": "Malaria",
+            "rationale": null
+          },
+          {
+            "text": "Typhoid",
+            "rationale": null
+          },
+          {
+            "text": "Dengue",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Malaria. Malaria involves Plasmodium; filariasis and ascariasis involve worms; typhoid is bacterial, pneumonia can have several causes, and amoebiasis is caused by Entamoeba histolytica. Ringworm is fungal; common cold, dengue and chikungunya are viral. Transmission routes vary.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-health-disease-01"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Malaria is caused by Plasmodium protozoan parasites",
+      "optionRationales": [
+        "Ringworm is a fungal infection",
+        "Malaria is caused by Plasmodium protozoan parasites",
+        "Typhoid is bacterial",
+        "Dengue is viral"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-health-disease-q-02",
+      "snapshot": {
+        "stem": "Which cells produce antibodies after differentiating into plasma cells?",
+        "choices": [
+          {
+            "text": "Erythrocytes",
+            "rationale": null
+          },
+          {
+            "text": "Platelets",
+            "rationale": null
+          },
+          {
+            "text": "B lymphocytes",
+            "rationale": null
+          },
+          {
+            "text": "Neutrophils",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "B lymphocytes. Innate immunity includes physical barriers, phagocytes and other rapid defences. Adaptive immunity includes antigen-specific B and T lymphocytes and immunological memory.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-health-disease-02"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "B lymphocytes differentiate into antibody-secreting plasma cells",
+      "optionRationales": [
+        "Erythrocytes transport oxygen",
+        "Platelets contribute to clotting",
+        "B lymphocytes differentiate into antibody-secreting plasma cells",
+        "Neutrophils principally phagocytose microbes"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-health-disease-q-03",
+      "snapshot": {
+        "stem": "What explains a faster antigen-specific response after appropriate vaccination?",
+        "choices": [
+          {
+            "text": "Permanent absence of all pathogens",
+            "rationale": null
+          },
+          {
+            "text": "Universal antibiotic resistance",
+            "rationale": null
+          },
+          {
+            "text": "Loss of lymphocytes",
+            "rationale": null
+          },
+          {
+            "text": "Immunological memory",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Immunological memory. Vaccination primes adaptive immune responses and can generate memory without requiring the person to experience the full disease. Protection and duration vary by vaccine and pathogen.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-health-disease-03"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Memory B and T cells support a faster antigen-specific recall response",
+      "optionRationales": [
+        "Vaccination does not eliminate every pathogen",
+        "Antibiotic resistance does not explain adaptive recall",
+        "Loss of lymphocytes can impair immunity",
+        "Memory B and T cells support a faster antigen-specific recall response"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-health-disease-q-04",
+      "snapshot": {
+        "stem": "Which cell population is a major target of HIV?",
+        "choices": [
+          {
+            "text": "CD4 T lymphocytes",
+            "rationale": null
+          },
+          {
+            "text": "Mature erythrocytes",
+            "rationale": null
+          },
+          {
+            "text": "Platelets",
+            "rationale": null
+          },
+          {
+            "text": "Bone matrix cells",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "CD4 T lymphocytes. Cancer involves uncontrolled cell growth and may invade or metastasise. HIV targets cells including CD4 T cells and can progress to AIDS without effective treatment.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-health-disease-04"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "HIV targets CD4-expressing immune cells including helper T lymphocytes",
+      "optionRationales": [
+        "HIV targets CD4-expressing immune cells including helper T lymphocytes",
+        "Mature erythrocytes lack the relevant cellular machinery",
+        "Platelets are not the major target",
+        "Bone matrix cells are not the principal target"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-health-disease-q-05",
+      "snapshot": {
+        "stem": "Which substance contributes substantially to dependence on tobacco?",
+        "choices": [
+          {
+            "text": "Cellulose",
+            "rationale": null
+          },
+          {
+            "text": "Nicotine",
+            "rationale": null
+          },
+          {
+            "text": "Haemoglobin",
+            "rationale": null
+          },
+          {
+            "text": "Starch",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Nicotine. Substance misuse during adolescence can affect neurological and physical health; tobacco smoke contains harmful compounds and nicotine can cause dependence. Prevention includes education and timely professional support.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-health-disease-05"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Nicotine acts on nicotinic acetylcholine receptors and promotes dependence",
+      "optionRationales": [
+        "Cellulose is a structural polysaccharide",
+        "Nicotine acts on nicotinic acetylcholine receptors and promotes dependence",
+        "Haemoglobin carries oxygen",
+        "Starch is a glucose storage polymer"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-microbes-q-01",
+      "snapshot": {
+        "stem": "Which microorganism is widely used in bread fermentation?",
+        "choices": [
+          {
+            "text": "Plasmodium falciparum",
+            "rationale": null
+          },
+          {
+            "text": "Ascaris lumbricoides",
+            "rationale": null
+          },
+          {
+            "text": "Saccharomyces cerevisiae",
+            "rationale": null
+          },
+          {
+            "text": "Taenia solium",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Saccharomyces cerevisiae. Lactic acid bacteria contribute to curd production, yeasts ferment sugars, and microbes produce industrial enzymes, organic acids and useful pharmaceuticals.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-microbes-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Baker's yeast Saccharomyces cerevisiae ferments sugars and releases CO2",
+      "optionRationales": [
+        "Plasmodium causes malaria",
+        "Ascaris is a parasitic roundworm",
+        "Baker's yeast Saccharomyces cerevisiae ferments sugars and releases CO2",
+        "Taenia is a parasitic tapeworm"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-microbes-q-02",
+      "snapshot": {
+        "stem": "Which process typically reduces BOD during secondary sewage treatment?",
+        "choices": [
+          {
+            "text": "Addition of untreated organic waste",
+            "rationale": null
+          },
+          {
+            "text": "Removal of only large floating objects",
+            "rationale": null
+          },
+          {
+            "text": "Increasing dissolved organic carbon",
+            "rationale": null
+          },
+          {
+            "text": "Microbial degradation of organic matter",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Microbial degradation of organic matter. Primary sewage treatment removes physical solids; secondary biological treatment uses microbes to degrade organic matter and lower biochemical oxygen demand (BOD).",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-microbes-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Microbial degradation reduces biodegradable organic matter and hence BOD",
+      "optionRationales": [
+        "Untreated organic waste generally adds oxygen demand",
+        "Screening large objects alone does not substantially remove dissolved biodegradable load",
+        "More biodegradable dissolved carbon can raise oxygen demand",
+        "Microbial degradation reduces biodegradable organic matter and hence BOD"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-microbes-q-03",
+      "snapshot": {
+        "stem": "Which organisms are directly responsible for methane formation in anaerobic digesters?",
+        "choices": [
+          {
+            "text": "Methanogenic archaea",
+            "rationale": null
+          },
+          {
+            "text": "Photosynthetic algae",
+            "rationale": null
+          },
+          {
+            "text": "Nitrifying bacteria exclusively",
+            "rationale": null
+          },
+          {
+            "text": "Mould spores exclusively",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Methanogenic archaea. Anaerobic microbial communities break down organic material and methanogenic archaea generate methane in biogas systems.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-microbes-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Methanogenic archaea produce methane in anaerobic conditions",
+      "optionRationales": [
+        "Methanogenic archaea produce methane in anaerobic conditions",
+        "Photosynthetic algae are not the direct methanogens",
+        "Nitrifying bacteria oxidise nitrogen compounds",
+        "Mould spores are not the direct producers of methane"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-microbes-q-04",
+      "snapshot": {
+        "stem": "Which organism forms nitrogen-fixing symbioses in many legume root nodules?",
+        "choices": [
+          {
+            "text": "Saccharomyces",
+            "rationale": null
+          },
+          {
+            "text": "Rhizobium",
+            "rationale": null
+          },
+          {
+            "text": "Plasmodium",
+            "rationale": null
+          },
+          {
+            "text": "Penicillium exclusively",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Rhizobium. Biocontrol uses natural organisms or biological products to manage pests; biofertilisers can improve nutrient availability, for example through symbiotic nitrogen fixation or mycorrhizal associations.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-microbes-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Rhizobium and related rhizobia form nitrogen-fixing symbioses in legumes",
+      "optionRationales": [
+        "Saccharomyces is yeast",
+        "Rhizobium and related rhizobia form nitrogen-fixing symbioses in legumes",
+        "Plasmodium is a parasite",
+        "Penicillium is a fungus, not the typical nodulating symbiont"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-principles-q-01",
+      "snapshot": {
+        "stem": "Which enzyme joins adjacent DNA ends by forming phosphodiester bonds?",
+        "choices": [
+          {
+            "text": "Restriction endonuclease",
+            "rationale": null
+          },
+          {
+            "text": "RNA polymerase",
+            "rationale": null
+          },
+          {
+            "text": "DNA ligase",
+            "rationale": null
+          },
+          {
+            "text": "Protease",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "DNA ligase. Restriction enzymes recognise particular DNA sequences; DNA ligase joins DNA fragments; vectors carry DNA; polymerases copy nucleic acids. These tools have different functions.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-biotech-principles-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "DNA ligase seals DNA backbone nicks by forming phosphodiester bonds",
+      "optionRationales": [
+        "Restriction endonucleases cut DNA",
+        "RNA polymerase synthesises RNA",
+        "DNA ligase seals DNA backbone nicks by forming phosphodiester bonds",
+        "Proteases cleave proteins"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-principles-q-02",
+      "snapshot": {
+        "stem": "What is the primary role of a cloning vector?",
+        "choices": [
+          {
+            "text": "Digest all cellular proteins",
+            "rationale": null
+          },
+          {
+            "text": "Replace every host chromosome",
+            "rationale": null
+          },
+          {
+            "text": "Act as a ribosome",
+            "rationale": null
+          },
+          {
+            "text": "Carry and maintain an inserted DNA sequence",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Carry and maintain an inserted DNA sequence. At a conceptual level gene cloning combines a desired DNA sequence with a carrier and uses an appropriate host to maintain or express it, followed by verification of the result.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-principles-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "A vector carries an insert and supports its maintenance or replication in a host",
+      "optionRationales": [
+        "Protein digestion is a protease function",
+        "A cloning vector need not replace host chromosomes",
+        "Ribosomes translate RNA",
+        "A vector carries an insert and supports its maintenance or replication in a host"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-principles-q-03",
+      "snapshot": {
+        "stem": "In standard agarose gel electrophoresis, why do shorter DNA fragments usually travel farther?",
+        "choices": [
+          {
+            "text": "They move more readily through gel pores",
+            "rationale": null
+          },
+          {
+            "text": "They carry a positive charge",
+            "rationale": null
+          },
+          {
+            "text": "They are always heavier",
+            "rationale": null
+          },
+          {
+            "text": "They contain no phosphate",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "They move more readily through gel pores. DNA gel electrophoresis separates fragments mainly by size under standard conditions; selectable markers distinguish vector-bearing cells, and analytical screening checks identity. Product purification separates desired material from impurities.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-principles-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Smaller fragments pass through agarose pores more readily",
+      "optionRationales": [
+        "Smaller fragments pass through agarose pores more readily",
+        "DNA is negatively charged",
+        "Shorter fragments have less mass",
+        "DNA fragments contain phosphate groups"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-01",
+      "snapshot": {
+        "stem": "Which human hormone is a classic example of recombinant pharmaceutical production?",
+        "choices": [
+          {
+            "text": "Adrenaline exclusively",
+            "rationale": null
+          },
+          {
+            "text": "Insulin",
+            "rationale": null
+          },
+          {
+            "text": "Melatonin exclusively",
+            "rationale": null
+          },
+          {
+            "text": "Cortisol exclusively",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Insulin. Recombinant technology can produce insulin and vaccine antigens. Medical products require quality control and clinical and regulatory evaluation.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-biotech-applications-01"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Insulin is a classic recombinant therapeutic protein",
+      "optionRationales": [
+        "Adrenaline is a small catecholamine, not the classic recombinant protein example",
+        "Insulin is a classic recombinant therapeutic protein",
+        "Melatonin is a small indoleamine",
+        "Cortisol is a steroid"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-02",
+      "snapshot": {
+        "stem": "What is the core aim of gene therapy?",
+        "choices": [
+          {
+            "text": "Provide only passive antibodies",
+            "rationale": null
+          },
+          {
+            "text": "Remove every chromosome from a patient",
+            "rationale": null
+          },
+          {
+            "text": "Modify genetic function to address disease",
+            "rationale": null
+          },
+          {
+            "text": "Replace all proteins with lipids",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Modify genetic function to address disease. Gene therapy aims to address disease by modifying genetic material or its expression in appropriate cells. Approaches differ in target, risks and durability.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-applications-02"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Gene therapy modifies genetic material or its expression to address disease",
+      "optionRationales": [
+        "Passive antibody administration is not gene therapy",
+        "Gene therapy does not aim to remove all chromosomes",
+        "Gene therapy modifies genetic material or its expression to address disease",
+        "It does not replace proteins with lipids"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-03",
+      "snapshot": {
+        "stem": "Which bacterium is the source of the proteins associated with Bt crops?",
+        "choices": [
+          {
+            "text": "Rhizobium leguminosarum",
+            "rationale": null
+          },
+          {
+            "text": "Lactobacillus acidophilus",
+            "rationale": null
+          },
+          {
+            "text": "Escherichia coli in all cases",
+            "rationale": null
+          },
+          {
+            "text": "Bacillus thuringiensis",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Bacillus thuringiensis. Bt crops express insecticidal proteins derived from Bacillus thuringiensis. Susceptible insects are affected after ingestion; efficacy depends on toxin type and target species.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-applications-03"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Bacillus thuringiensis produces insecticidal Bt proteins",
+      "optionRationales": [
+        "Rhizobium is associated with legume nitrogen fixation",
+        "Lactobacillus participates in fermentation",
+        "E. coli may be a production host but is not the original Bt toxin source",
+        "Bacillus thuringiensis produces insecticidal Bt proteins"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-04",
+      "snapshot": {
+        "stem": "Which purpose is a legitimate scientific application of transgenic animals?",
+        "choices": [
+          {
+            "text": "Studying effects of an introduced gene",
+            "rationale": null
+          },
+          {
+            "text": "Guaranteeing absence of all diseases",
+            "rationale": null
+          },
+          {
+            "text": "Eliminating every inherited trait",
+            "rationale": null
+          },
+          {
+            "text": "Making all species genetically identical",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Studying effects of an introduced gene. Transgenic animals carry introduced genetic material and may be used to study gene function, disease models or production of useful molecules under ethical oversight.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-biotech-applications-04"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Transgenic animal models can reveal effects of defined genes",
+      "optionRationales": [
+        "Transgenic animal models can reveal effects of defined genes",
+        "A transgene does not guarantee freedom from disease",
+        "Transgenic animals retain inherited traits",
+        "Introducing genes does not make all species identical"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biotech-applications-q-05",
+      "snapshot": {
+        "stem": "Which issue most directly concerns unauthorised appropriation of traditional biological knowledge?",
+        "choices": [
+          {
+            "text": "Translation",
+            "rationale": null
+          },
+          {
+            "text": "Biopiracy",
+            "rationale": null
+          },
+          {
+            "text": "Natural selection",
+            "rationale": null
+          },
+          {
+            "text": "Transpiration",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Biopiracy. Biosafety evaluates risks to health and environment; patents protect qualifying inventions subject to law; biopiracy concerns unfair appropriation of biological resources or traditional knowledge.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-applications-05"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Biopiracy concerns unauthorised exploitation of biological resources or associated traditional knowledge",
+      "optionRationales": [
+        "Translation is protein synthesis",
+        "Biopiracy concerns unauthorised exploitation of biological resources or associated traditional knowledge",
+        "Natural selection concerns differential fitness",
+        "Transpiration concerns plant water loss"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-populations-q-01",
+      "snapshot": {
+        "stem": "Which interaction benefits both interacting species?",
+        "choices": [
+          {
+            "text": "Competition",
+            "rationale": null
+          },
+          {
+            "text": "Predation",
+            "rationale": null
+          },
+          {
+            "text": "Mutualism",
+            "rationale": null
+          },
+          {
+            "text": "Parasitism",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Mutualism. Mutualism benefits both partners; competition reduces access to shared resources; predation involves consumption of prey; parasitism benefits the parasite at host expense.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-populations-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Mutualism benefits both interacting species",
+      "optionRationales": [
+        "Competition reduces resource access for both participants",
+        "Predation benefits predator at prey expense",
+        "Mutualism benefits both interacting species",
+        "Parasitism benefits parasite at host expense"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-populations-q-02",
+      "snapshot": {
+        "stem": "What happens to ideal logistic net growth at N = K?",
+        "choices": [
+          {
+            "text": "It is maximal",
+            "rationale": null
+          },
+          {
+            "text": "It becomes infinitely large",
+            "rationale": null
+          },
+          {
+            "text": "It equals K squared",
+            "rationale": null
+          },
+          {
+            "text": "It is zero",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "It is zero. Exponential growth occurs with constant per capita growth and unlimited resources in the ideal model. Logistic growth slows as population size approaches carrying capacity K.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-populations-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "At N=K, rN(1−N/K)=0",
+      "optionRationales": [
+        "Maximum logistic growth occurs at K/2",
+        "Finite K limits growth",
+        "K squared is not a growth rate",
+        "At N=K, rN(1−N/K)=0"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-populations-q-03",
+      "snapshot": {
+        "stem": "A population of 80 has 9 births and 3 deaths with no migration. What is its new size?",
+        "choices": [
+          {
+            "text": "86",
+            "rationale": null
+          },
+          {
+            "text": "92",
+            "rationale": null
+          },
+          {
+            "text": "74",
+            "rationale": null
+          },
+          {
+            "text": "68",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "86. Population change equals births plus immigration minus deaths and emigration. Per capita birth and death rates express events relative to population size.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-populations-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "80+9−3=86 individuals",
+      "optionRationales": [
+        "80+9−3=86 individuals",
+        "92 incorrectly adds deaths",
+        "74 incorrectly subtracts the net increase",
+        "68 incorrectly subtracts both births and deaths"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-populations-q-04",
+      "snapshot": {
+        "stem": "Which age structure generally suggests greater potential for future growth, other conditions equal?",
+        "choices": [
+          {
+            "text": "No young individuals",
+            "rationale": null
+          },
+          {
+            "text": "Large pre-reproductive fraction",
+            "rationale": null
+          },
+          {
+            "text": "Only post-reproductive individuals",
+            "rationale": null
+          },
+          {
+            "text": "No reproductive individuals and no young",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Large pre-reproductive fraction. Age distribution distinguishes pre-reproductive, reproductive and post-reproductive groups. Age structure helps interpret potential future growth but does not determine it alone.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-populations-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "A large pre-reproductive fraction can support future recruitment, conditional on survival and fertility",
+      "optionRationales": [
+        "Absence of young individuals reduces future recruitment",
+        "A large pre-reproductive fraction can support future recruitment, conditional on survival and fertility",
+        "Post-reproductive individuals do not directly add new births",
+        "No reproductive or young individuals limits future growth"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-01",
+      "snapshot": {
+        "stem": "Which role is filled by organisms that break down dead organic material?",
+        "choices": [
+          {
+            "text": "Primary producers exclusively",
+            "rationale": null
+          },
+          {
+            "text": "Abiotic components",
+            "rationale": null
+          },
+          {
+            "text": "Decomposers",
+            "rationale": null
+          },
+          {
+            "text": "Solar radiation",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Decomposers. Ecosystems include interacting biotic communities and abiotic surroundings. Producers, consumers and decomposers participate in food webs and nutrient cycling.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-ecosystems-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Decomposers enzymatically break down dead organic matter",
+      "optionRationales": [
+        "Primary producers fix energy and organic carbon",
+        "Abiotic components are nonliving",
+        "Decomposers enzymatically break down dead organic matter",
+        "Solar radiation is an energy input"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-02",
+      "snapshot": {
+        "stem": "GPP is 900 units and autotrophic respiration 350 units. What is NPP?",
+        "choices": [
+          {
+            "text": "1250",
+            "rationale": null
+          },
+          {
+            "text": "350",
+            "rationale": null
+          },
+          {
+            "text": "900",
+            "rationale": null
+          },
+          {
+            "text": "550",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "550. Gross primary productivity is total organic energy fixation; net primary productivity equals gross production minus producer respiration, with consistent units.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-ecosystems-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "NPP=900−350=550 units",
+      "optionRationales": [
+        "1250 adds rather than subtracts respiration",
+        "350 is respiration alone",
+        "900 is GPP",
+        "NPP=900−350=550 units"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-03",
+      "snapshot": {
+        "stem": "Which process releases inorganic nutrients from organic material?",
+        "choices": [
+          {
+            "text": "Mineralisation",
+            "rationale": null
+          },
+          {
+            "text": "Photosynthesis",
+            "rationale": null
+          },
+          {
+            "text": "Pollination",
+            "rationale": null
+          },
+          {
+            "text": "Transcription",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Mineralisation. Decomposition includes fragmentation, leaching, microbial catabolism, humification and mineralisation. Temperature, moisture, oxygen and litter chemistry affect rates.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-ecosystems-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Mineralisation converts organic nutrients to inorganic forms",
+      "optionRationales": [
+        "Mineralisation converts organic nutrients to inorganic forms",
+        "Photosynthesis fixes inorganic carbon into organic compounds",
+        "Pollination transfers pollen",
+        "Transcription synthesises RNA"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-04",
+      "snapshot": {
+        "stem": "If 1000 energy units enter a trophic level and transfer efficiency is 10 percent, how many reach the next level?",
+        "choices": [
+          {
+            "text": "10",
+            "rationale": null
+          },
+          {
+            "text": "100",
+            "rationale": null
+          },
+          {
+            "text": "900",
+            "rationale": null
+          },
+          {
+            "text": "1000",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "100. Energy transfer between trophic levels is inefficient because energy is respired, lost as heat and remains in unconsumed or unassimilated material. The ten percent rule is an approximation.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-ecosystems-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "1000×0.10=100 units",
+      "optionRationales": [
+        "10 units would represent 1%",
+        "1000×0.10=100 units",
+        "900 is the portion not transferred at that efficiency",
+        "1000 assumes 100% transfer"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-ecosystems-q-05",
+      "snapshot": {
+        "stem": "Which ecological pyramid cannot be inverted under standard energy-flow accounting?",
+        "choices": [
+          {
+            "text": "Number",
+            "rationale": null
+          },
+          {
+            "text": "Standing biomass",
+            "rationale": null
+          },
+          {
+            "text": "Energy",
+            "rationale": null
+          },
+          {
+            "text": "Number and biomass always",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Energy. Pyramids of number and biomass may be inverted in some ecosystems; an energy pyramid over a consistent area and interval remains upright.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-ecosystems-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Energy transfer decreases at successive levels under standard accounting",
+      "optionRationales": [
+        "Number pyramids can be inverted, such as tree–insect chains",
+        "Standing biomass may be inverted in some aquatic ecosystems",
+        "Energy transfer decreases at successive levels under standard accounting",
+        "Number and biomass are not always upright"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biodiversity-q-01",
+      "snapshot": {
+        "stem": "Which level describes variation among alleles within a species?",
+        "choices": [
+          {
+            "text": "Ecosystem diversity exclusively",
+            "rationale": null
+          },
+          {
+            "text": "Trophic level",
+            "rationale": null
+          },
+          {
+            "text": "Population density",
+            "rationale": null
+          },
+          {
+            "text": "Genetic diversity",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Genetic diversity. Biodiversity includes genetic, species and ecosystem diversity. Species richness often increases toward the tropics, though patterns have exceptions; diversity supports ecological functions and resilience.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-biodiversity-01"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Genetic diversity includes allelic variation within a species",
+      "optionRationales": [
+        "Ecosystem diversity concerns habitat and community types",
+        "Trophic level describes feeding position",
+        "Population density measures individuals per area or volume",
+        "Genetic diversity includes allelic variation within a species"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biodiversity-q-02",
+      "snapshot": {
+        "stem": "Which event is an example of co-extinction?",
+        "choices": [
+          {
+            "text": "A specialised parasite disappears after its sole host becomes extinct",
+            "rationale": null
+          },
+          {
+            "text": "A population migrates seasonally",
+            "rationale": null
+          },
+          {
+            "text": "A species expands its range",
+            "rationale": null
+          },
+          {
+            "text": "A plant produces more seeds",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "A specialised parasite disappears after its sole host becomes extinct. Habitat loss and fragmentation, overexploitation, invasive species and co-extinctions contribute to biodiversity decline. Extinction means permanent global loss of a species.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biodiversity-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Obligate dependence can cause a parasite to disappear when its sole host goes extinct",
+      "optionRationales": [
+        "Obligate dependence can cause a parasite to disappear when its sole host goes extinct",
+        "Seasonal movement is migration",
+        "Range expansion is colonisation or dispersal",
+        "Seed production is reproduction"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biodiversity-q-03",
+      "snapshot": {
+        "stem": "What does an endangered classification primarily indicate?",
+        "choices": [
+          {
+            "text": "Guaranteed extinction next year",
+            "rationale": null
+          },
+          {
+            "text": "High risk of extinction under assessment criteria",
+            "rationale": null
+          },
+          {
+            "text": "Presence only in zoos",
+            "rationale": null
+          },
+          {
+            "text": "High abundance everywhere",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "High risk of extinction under assessment criteria. Hotspots prioritise areas with high endemism and extensive habitat loss. Threat assessments such as the IUCN Red List evaluate extinction risk using defined criteria.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biodiversity-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Endangered indicates very high extinction risk under IUCN criteria",
+      "optionRationales": [
+        "Endangered status does not predict a certain extinction date",
+        "Endangered indicates very high extinction risk under IUCN criteria",
+        "Wild populations may still exist",
+        "High abundance everywhere is not the defining criterion"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-4-biodiversity-q-04",
+      "snapshot": {
+        "stem": "Which is an example of in situ conservation?",
+        "choices": [
+          {
+            "text": "Storing seeds in a seed bank",
+            "rationale": null
+          },
+          {
+            "text": "Maintaining a captive breeding colony outside its range",
+            "rationale": null
+          },
+          {
+            "text": "Protecting a species in its natural habitat within a national park",
+            "rationale": null
+          },
+          {
+            "text": "Cryopreserving gametes in a laboratory",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Protecting a species in its natural habitat within a national park. In situ conservation includes national parks, sanctuaries, biosphere reserves and sacred groves. Ex situ methods include seed banks, botanical gardens and captive conservation programmes.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-biodiversity-04"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Conserving species in their natural habitat is in situ",
+      "optionRationales": [
+        "Seed banking is ex situ preservation",
+        "Captive breeding outside the range is ex situ",
+        "Conserving species in their natural habitat is in situ",
+        "Laboratory cryopreservation is ex situ"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    }
+  ]
+}

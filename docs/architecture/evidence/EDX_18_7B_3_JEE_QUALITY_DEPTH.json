@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "phase": "18.7B.3",
+  "date": "2026-11-29",
+  "baselineCommit": "dde0e46c7cf5740505b352afcc30e61bf3aa69c3",
+  "baselineCI": 46240382949,
+  "method": "AI-assisted re-derivation from problem premises, explicit expected numerical results and selected answer texts, item-specific editorial explanations. Not blind independent human review or faculty certification.",
+  "counts": {
+    "legacyQuestions": 459,
+    "newQuestions": 12,
+    "activeQuestions": 471,
+    "lessons": 180,
+    "legacyWorkedSolutionsRewritten": 129,
+    "legacyMCQsRationalesRewritten": 105,
+    "choiceRationalesRewritten": 420,
+    "legacyStemsRefined": 5,
+    "legacyAnswerKeysChanged": 0,
+    "legacyChoiceTextsChanged": 0,
+    "previousDocumentedExpectedChecks": 276,
+    "additionalLegacyChecks": 183,
+    "newExpectedChecks": 12,
+    "documentedExpectedChecks": 471,
+    "newSuiteNumericChecks": 80,
+    "newSuiteMCQChecks": 115,
+    "shortSolutionsBefore": 105,
+    "shortSolutionsAfter": 0,
+    "shortMCQsBefore": 105,
+    "shortMCQsAfter": 0,
+    "shortRationalesBefore": 312,
+    "shortRationalesAfter": 0,
+    "bareCorrectBefore": 92,
+    "bareCorrectAfter": 0,
+    "singleQuestionConceptsBefore": 46,
+    "singleQuestionConceptsAfter": 34
+  },
+  "newConcepts": {
+    "mathematics": [
+      "math-set-membership",
+      "math-set-representation",
+      "math-function-graphs",
+      "math-data-centre"
+    ],
+    "physics": [
+      "physics-dimensional-formula",
+      "physics-measurement-units",
+      "physics-least-count",
+      "physics-measurement-error"
+    ],
+    "chemistry": [
+      "chem-amount-substance",
+      "chem-empirical-formula",
+      "chem-molecular-formula",
+      "chem-activation-energy"
+    ]
+  },
+  "readback": {
+    "legacyRecordsCompared": "all 11 changed legacy content files; only solution, stem and rationale permitted to differ",
+    "keysPreserved": true,
+    "metadataPreserved": true,
+    "thresholdsClearedInChangedRecords": true,
+    "baselineUnaffectedFlags": 0,
+    "fullIntegratedCI": "pending at report creation"
+  },
+  "limitations": [
+    "Length thresholds are screening heuristics, not quality certification.",
+    "All named expected-answer suites cover the active catalogue by ID partition; new tests still need CI execution.",
+    "MCQ alternative validity and every lesson, formula and model have not been independently human-reviewed.",
+    "Only 12 of the original 46 single-question concept gaps addressed; each now has two questions, not three or more.",
+    "No new complete NTA 2027 subtopic reconciliation, psychometric calibration, chapter blueprint or semantic-family enforcement."
+  ],
+  "facultyApproved": false,
+  "currentCycleVerified": false,
+  "publicationReady": false,
+  "merge": false,
+  "productionDeployment": false,
+  "test": "tests/academy-phase18-7b-3-quality-depth.test.mjs"
+}

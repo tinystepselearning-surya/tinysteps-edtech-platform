@@ -453,7 +453,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Values 2,4,8 have frequencies 1,2,1. Find the arithmetic mean.",
-      "solution": "Σfx=18, Σf=4, mean=4.5.",
+      "solution": "Multiply each value by its frequency to obtain 2×1+4×2+8×1=18. The total frequency is 1+2+1=4. Dividing gives the arithmetic mean 18/4=4.5, rather than averaging the three distinct values equally.",
       "answer": {
         "type": "numeric",
         "value": "4.5"
@@ -474,29 +474,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Population variance of X is 4. What is variance of 3X+7?",
-      "solution": "Adding 7 leaves variance unchanged; scaling by 3 multiplies variance by 9.",
+      "solution": "For Y=3X+7, deviations from its mean are three times the corresponding deviations of X. Squaring the deviations multiplies variance by 3²; the shift by 7 has no effect. Thus Var(Y)=9×4=36.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "12",
-            "rationale": "Variance scales quadratically."
+            "rationale": "This scales variance by 3 instead of squaring the scale factor."
           },
           {
             "id": "choice-2",
             "text": "36",
-            "rationale": "Correct: 9×4."
+            "rationale": "The shift cancels in deviations, while the squared scale factor gives 36."
           },
           {
             "id": "choice-3",
             "text": "19",
-            "rationale": "Shift does not affect spread."
+            "rationale": "This incorrectly treats variance as though it transformed like the mean."
           },
           {
             "id": "choice-4",
             "text": "43",
-            "rationale": "Do not add the shift."
+            "rationale": "Adding 7 to the scaled variance incorrectly counts a constant shift."
           }
         ],
         "correctId": "choice-2"
@@ -517,29 +517,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "P(A)=0.5, P(B)=0.4, P(A∩B)=0.2. Find P(A∪B).",
-      "solution": "0.5+0.4−0.2=0.7.",
+      "solution": "The addition rule is P(A∪B)=P(A)+P(B)−P(A∩B). The intersection was counted twice by the first two terms, so subtract it once: 0.5+0.4−0.2=0.7.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "0.9",
-            "rationale": "Double-counts intersection."
+            "rationale": "This adds the event probabilities without correcting their overlap."
           },
           {
             "id": "choice-2",
             "text": "0.2",
-            "rationale": "Intersection only."
+            "rationale": "This is only the intersection probability, not the union probability."
           },
           {
             "id": "choice-3",
             "text": "0.7",
-            "rationale": "Correct."
+            "rationale": "Subtracting the double-counted intersection gives 0.7."
           },
           {
             "id": "choice-4",
             "text": "0.1",
-            "rationale": "Not the union."
+            "rationale": "This is the difference between the marginal probabilities, not their union."
           }
         ],
         "correctId": "choice-3"
@@ -560,29 +560,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Choose bag A with probability 0.6, B with 0.4. Red probabilities are 0.5 and 0.25 respectively. Given red, find P(A|red).",
-      "solution": "P(red)=0.3+0.1=0.4; posterior=0.3/0.4=0.75.",
+      "solution": "The joint probability of choosing A and red is 0.6×0.5=0.3. Choosing B and red has probability 0.4×0.25=0.1. Total red probability is 0.4, so Bayes' rule gives P(A|red)=0.3/0.4=0.75.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "0.6",
-            "rationale": "Prior only."
+            "rationale": "0.6 is the prior probability of choosing A before observing red."
           },
           {
             "id": "choice-2",
             "text": "0.3",
-            "rationale": "Joint probability."
+            "rationale": "0.3 is the joint probability of A and red, before conditioning."
           },
           {
             "id": "choice-3",
             "text": "0.5",
-            "rationale": "Likelihood, not posterior."
+            "rationale": "0.5 is P(red|A), the conditional probability in the opposite direction."
           },
           {
             "id": "choice-4",
             "text": "0.75",
-            "rationale": "Correct."
+            "rationale": "Dividing the joint probability 0.3 by total red probability 0.4 gives 0.75."
           }
         ],
         "correctId": "choice-4"
@@ -603,7 +603,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "X takes 0,2,4 with probabilities 0.2,0.5,0.3. Find E(X).",
-      "solution": "0+1+1.2=2.2.",
+      "solution": "The expected value is the probability-weighted sum of outcomes. Thus E(X)=0×0.2+2×0.5+4×0.3=0+1+1.2=2.2. It need not be one of the possible outcomes of a single observation.",
       "answer": {
         "type": "numeric",
         "value": "2.2"
@@ -624,29 +624,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A and B are independent with P(A)=0.3 and P(B)=0.5. Find P(A|B).",
-      "solution": "Independence gives P(A∩B)=0.15; divide by 0.5 to obtain 0.3.",
+      "solution": "Independence implies P(A∩B)=P(A)P(B)=0.15. Since P(B)=0.5 is positive, P(A|B)=0.15/0.5=0.3. Observing B does not change the probability of A.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "0.3",
-            "rationale": "Correct."
+            "rationale": "Independence means P(A|B) equals the marginal probability P(A)."
           },
           {
             "id": "choice-2",
             "text": "0.15",
-            "rationale": "Joint probability."
+            "rationale": "0.15 is the intersection probability before division by P(B)."
           },
           {
             "id": "choice-3",
             "text": "0.5",
-            "rationale": "Probability of B."
+            "rationale": "0.5 is the marginal probability of the conditioning event B."
           },
           {
             "id": "choice-4",
             "text": "0.8",
-            "rationale": "Not conditional probability."
+            "rationale": "Adding the two probabilities does not compute a conditional probability."
           }
         ],
         "correctId": "choice-1"
@@ -666,8 +666,8 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "A long straight wire carries 10 A. At radius 0.2 m, find magnetic field in microtesla using μ₀=4π×10⁻⁷ H/m.",
-      "solution": "B=2×10⁻⁷×10/0.2 T=10 μT.",
+      "stem": "An ideal infinitely long straight wire in vacuum carries 10 A. At perpendicular distance 0.2 m, find magnetic field magnitude in microtesla using μ₀=4π×10⁻⁷ H/m.",
+      "solution": "For an ideal infinitely long straight wire, B=μ₀I/(2πr). Substituting the stated values gives B=(2×10⁻⁷)×10/0.2=10⁻⁵ T. Converting tesla to microtesla gives 10 μT.",
       "answer": {
         "type": "numeric",
         "value": "10"
@@ -688,29 +688,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which material class has weak negative magnetic susceptibility?",
-      "solution": "Diamagnetism opposes applied field.",
+      "solution": "A diamagnetic material develops an induced magnetisation that opposes the applied magnetic field, giving a small negative magnetic susceptibility. Paramagnetic materials have positive susceptibility, and ferromagnetic materials show strong nonlinear magnetic response.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Paramagnetic",
-            "rationale": "Weak positive susceptibility."
+            "rationale": "Paramagnets have a weak positive magnetic susceptibility."
           },
           {
             "id": "choice-2",
             "text": "Diamagnetic",
-            "rationale": "Correct."
+            "rationale": "Diamagnets have a weak negative response opposing the applied field."
           },
           {
             "id": "choice-3",
             "text": "Ferromagnetic",
-            "rationale": "Strong cooperative response."
+            "rationale": "Ferromagnets can exhibit strong positive and nonlinear response with hysteresis."
           },
           {
             "id": "choice-4",
             "text": "All three",
-            "rationale": "Their responses differ."
+            "rationale": "The three material classes do not share the same susceptibility sign."
           }
         ],
         "correctId": "choice-2"
@@ -731,29 +731,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A charge moves parallel to a uniform magnetic field. What is the magnetic force?",
-      "solution": "sin 0=0, so force vanishes.",
+      "solution": "The magnetic part of the Lorentz force is F=q(v×B). When velocity is parallel to the field, the angle is zero, so the cross product and its magnitude |q|vB sin θ both vanish.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "qvB",
-            "rationale": "Applies at 90° in magnitude."
+            "rationale": "This would be the force magnitude for perpendicular velocity when q denotes charge magnitude."
           },
           {
             "id": "choice-2",
             "text": "qB/v",
-            "rationale": "Incorrect relation."
+            "rationale": "Dividing field strength by velocity is not the magnetic-force law."
           },
           {
             "id": "choice-3",
             "text": "Zero",
-            "rationale": "Correct."
+            "rationale": "Parallel velocity and magnetic field give a zero cross product."
           },
           {
             "id": "choice-4",
             "text": "Along velocity",
-            "rationale": "Magnetic force is perpendicular when nonzero."
+            "rationale": "A nonzero magnetic force is perpendicular to velocity, never along it."
           }
         ],
         "correctId": "choice-3"
@@ -774,29 +774,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "An ideal circular coil doubles its turns and radius, keeping current fixed. How does central field change?",
-      "solution": "B∝NI/R, so factors cancel.",
+      "solution": "The centre field of an ideal N-turn circular coil is B=μ₀NI/(2R). Doubling both N and R with fixed I multiplies the field by 2/2=1. The opposing proportionalities cancel exactly.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Doubles",
-            "rationale": "Radius also doubles."
+            "rationale": "Doubling turns alone would double the field, but radius also doubles."
           },
           {
             "id": "choice-2",
             "text": "Halves",
-            "rationale": "Turns also double."
+            "rationale": "Doubling radius alone would halve the field, but turns also double."
           },
           {
             "id": "choice-3",
             "text": "Quadruples",
-            "rationale": "Factors divide."
+            "rationale": "The radius appears in the denominator, not the numerator."
           },
           {
             "id": "choice-4",
             "text": "Unchanged",
-            "rationale": "Correct."
+            "rationale": "The ratio N/R is unchanged, so the central field remains unchanged."
           }
         ],
         "correctId": "choice-4"
@@ -817,7 +817,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A galvanometer has G=80 Ω, Ig=2 mA. Find series resistance in ohms for 6 V full scale.",
-      "solution": "R=6/0.002−80=2920 Ω.",
+      "solution": "At full scale the galvanometer and series resistor carry 0.002 A. Total resistance required is V/Ig=6/0.002=3000 Ω. Subtract the existing galvanometer resistance of 80 Ω to obtain the added series resistance, 2920 Ω.",
       "answer": {
         "type": "numeric",
         "value": "2920"
@@ -837,30 +837,30 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "At what angle between magnetic moment and uniform field is torque magnitude maximal?",
-      "solution": "τ=mB sin θ reaches maximum at 90°.",
+      "stem": "For a nonzero magnetic moment in a nonzero uniform magnetic field, at what angle between the moment and field is torque magnitude maximal?",
+      "solution": "For a magnetic dipole in a uniform field, torque magnitude is mB sin θ, where θ is the angle between the dipole moment and field. With fixed nonzero magnitudes m and B, sin θ reaches one at 90°, maximising torque.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "90°",
-            "rationale": "Correct."
+            "rationale": "At 90° the sine factor equals one, so torque is maximal."
           },
           {
             "id": "choice-2",
             "text": "0°",
-            "rationale": "Torque zero."
+            "rationale": "At zero angle the moment is aligned with the field and torque vanishes."
           },
           {
             "id": "choice-3",
             "text": "180°",
-            "rationale": "Torque zero."
+            "rationale": "At 180° the moment is antiparallel and the instantaneous torque vanishes."
           },
           {
             "id": "choice-4",
             "text": "30°",
-            "rationale": "Only half maximum."
+            "rationale": "At 30° the torque magnitude is half its maximum."
           }
         ],
         "correctId": "choice-1"
@@ -881,7 +881,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A 0.40 g sample gives 0.44 g CO₂ in complete combustion. Find carbon mass percentage using C=12,O=16.",
-      "solution": "Carbon=0.44×12/44=0.12 g; 30%.",
+      "solution": "Complete combustion transfers the sample carbon into carbon dioxide. Using the given atomic masses, the carbon mass is 0.44×12/44=0.12 g. Divide by the original sample mass and multiply by 100: 100×0.12/0.40=30%.",
       "answer": {
         "type": "numeric",
         "value": "30"
@@ -902,29 +902,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A solid sublimes readily while its solid impurity is nonvolatile. Which method is suitable?",
-      "solution": "Sublimation separates the volatile solid from nonvolatile residue.",
+      "solution": "A sublimable solid changes directly into vapour under suitable conditions and can be recovered by deposition on a cooler surface. The stated nonvolatile solid impurity remains behind, making sublimation suitable.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Fractional distillation",
-            "rationale": "For volatile liquids."
+            "rationale": "Fractional distillation primarily separates liquids using different volatilities."
           },
           {
             "id": "choice-2",
             "text": "Sublimation",
-            "rationale": "Correct."
+            "rationale": "Sublimation separates the volatile solid from the nonvolatile solid residue."
           },
           {
             "id": "choice-3",
             "text": "Decantation",
-            "rationale": "Not based on sublimation."
+            "rationale": "Decantation requires separable phases such as a liquid and settled solid."
           },
           {
             "id": "choice-4",
             "text": "Simple filtration",
-            "rationale": "Does not separate mixed solids by volatility."
+            "rationale": "Simple filtration cannot separate the stated dry solid mixture by volatility."
           }
         ],
         "correctId": "choice-2"
@@ -945,29 +945,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Two miscible liquids have close boiling points and no azeotrope in the relevant composition range. Which method is usually preferable to simple distillation?",
-      "solution": "Fractionating column enables repeated vapour-liquid equilibration.",
+      "solution": "Miscible liquids with close boiling points are usually separated more effectively by repeated vapour-liquid equilibration in a fractionating column. The stated absence of an azeotrope avoids that particular limitation, though actual purity depends on relative volatility and column performance.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Sublimation",
-            "rationale": "For suitable solids."
+            "rationale": "Sublimation exploits a solid-to-vapour transition, not the stated liquid mixture."
           },
           {
             "id": "choice-2",
             "text": "Filtration",
-            "rationale": "Miscible liquids pass through."
+            "rationale": "Filtration cannot separate ordinary miscible liquids using their boiling points."
           },
           {
             "id": "choice-3",
             "text": "Fractional distillation",
-            "rationale": "Correct."
+            "rationale": "A fractionating column improves separation through repeated equilibration."
           },
           {
             "id": "choice-4",
             "text": "Recrystallisation",
-            "rationale": "Usually for solids."
+            "rationale": "Recrystallisation generally purifies a solid through differential solubility."
           }
         ],
         "correctId": "choice-3"
@@ -988,29 +988,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A 0.20 g sample yields 0.18 g H₂O in complete combustion. Find hydrogen mass percentage using H=1,O=16.",
-      "solution": "H mass=0.18×2/18=0.02 g; percentage=10%.",
+      "solution": "The hydrogen in water contributes 2 of its 18 mass units. Therefore hydrogen recovered from 0.18 g water is 0.18×2/18=0.02 g. Relative to the 0.20 g original sample, the mass percentage is 100×0.02/0.20=10%.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "90%",
-            "rationale": "Water mass is not hydrogen mass."
+            "rationale": "This uses the entire water mass instead of the hydrogen portion of that mass."
           },
           {
             "id": "choice-2",
             "text": "20%",
-            "rationale": "Incorrect hydrogen fraction."
+            "rationale": "This is twice the correctly calculated hydrogen percentage."
           },
           {
             "id": "choice-3",
             "text": "5%",
-            "rationale": "Incorrect division."
+            "rationale": "This is half the correctly calculated hydrogen percentage."
           },
           {
             "id": "choice-4",
             "text": "10%",
-            "rationale": "Correct."
+            "rationale": "The recovered hydrogen mass is 0.02 g, giving 10% of the sample."
           }
         ],
         "correctId": "choice-4"
@@ -1031,7 +1031,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A compound containing only C,H,O has 40% carbon and 6% hydrogen by mass. Find oxygen percentage.",
-      "solution": "100−40−6=54%.",
+      "solution": "Because the sample contains exclusively carbon, hydrogen and oxygen, their mass percentages must sum to 100. Subtract the measured carbon and hydrogen percentages: 100−40−6=54%. This method is invalid if other elements are present.",
       "answer": {
         "type": "numeric",
         "value": "54"
@@ -1052,29 +1052,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A high-boiling organic liquid decomposes near its normal boiling point but can be distilled at reduced pressure. Which method is appropriate?",
-      "solution": "Lower pressure lowers boiling temperature.",
+      "solution": "A liquid boils when its vapour pressure equals the external pressure. Lowering the external pressure reduces its boiling temperature, potentially allowing distillation below the decomposition temperature. The stated suitability for reduced-pressure distillation supports this method.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Reduced-pressure distillation",
-            "rationale": "Correct."
+            "rationale": "Reduced external pressure permits boiling at a lower temperature."
           },
           {
             "id": "choice-2",
             "text": "Atmospheric fractional distillation",
-            "rationale": "May still reach decomposition temperature."
+            "rationale": "Atmospheric distillation risks decomposition near the normal boiling point."
           },
           {
             "id": "choice-3",
             "text": "Filtration",
-            "rationale": "Does not exploit boiling point."
+            "rationale": "Filtration does not exploit the stated pressure-dependent boiling behaviour."
           },
           {
             "id": "choice-4",
             "text": "Sublimation",
-            "rationale": "Not the stated liquid process."
+            "rationale": "Sublimation concerns direct vaporisation of a solid, not this liquid."
           }
         ],
         "correctId": "choice-1"

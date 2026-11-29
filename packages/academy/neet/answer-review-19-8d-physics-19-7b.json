@@ -1,0 +1,2186 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "reviewMethod": "AI-assisted reasoned checks from key-omitted projections; known answer pattern precludes true blindness",
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "neet19-7-physics-b001",
+      "snapshot": {
+        "stem": "Which pair has identical SI dimensions?",
+        "choices": [
+          {
+            "text": "Impulse and momentum",
+            "rationale": "Both have units kg m s⁻¹."
+          },
+          {
+            "text": "Force and energy",
+            "rationale": "Force lacks the additional length factor."
+          },
+          {
+            "text": "Power and torque",
+            "rationale": "Power is energy per time; torque is force times length."
+          },
+          {
+            "text": "Pressure and density",
+            "rationale": "Pressure has dimensions M L⁻¹ T⁻², not M L⁻³."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-measurement-units"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Impulse ∫Fdt=Δp; both have dimensions MLT⁻¹.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b002",
+      "snapshot": {
+        "stem": "Which expression has dimensions of speed if g is acceleration and L is length?",
+        "choices": [
+          {
+            "text": "gL",
+            "rationale": "This has dimensions of speed squared."
+          },
+          {
+            "text": "√(gL)",
+            "rationale": "The product has dimensions L²T⁻²."
+          },
+          {
+            "text": "g/L",
+            "rationale": "This has dimensions T⁻²."
+          },
+          {
+            "text": "L/g",
+            "rationale": "This has dimensions T²."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dimensional-check"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "gL has dimensions L²T⁻²; its square root is LT⁻¹.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b003",
+      "snapshot": {
+        "stem": "Express one joule in SI base units.",
+        "choices": [
+          {
+            "text": "kg m s⁻²",
+            "rationale": "This is a newton."
+          },
+          {
+            "text": "kg m² s⁻³",
+            "rationale": "This is a watt."
+          },
+          {
+            "text": "kg m² s⁻²",
+            "rationale": "Work is force times displacement."
+          },
+          {
+            "text": "kg m⁻¹ s⁻²",
+            "rationale": "This is a pascal."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-si-units"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Energy is force times displacement.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b004",
+      "snapshot": {
+        "stem": "A screw gauge advances 0.5 mm per turn and has 50 circular divisions. What is its least count?",
+        "choices": [
+          {
+            "text": "0.1 mm",
+            "rationale": "This corresponds to only five divisions."
+          },
+          {
+            "text": "0.5 mm",
+            "rationale": "This is the pitch."
+          },
+          {
+            "text": "25 mm",
+            "rationale": "Multiplication by divisions is incorrect."
+          },
+          {
+            "text": "0.01 mm",
+            "rationale": "Pitch divided by divisions is 0.5/50."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-least-count"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Pitch divided by circular divisions=0.5/50.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b005",
+      "snapshot": {
+        "stem": "What are the dimensions of dynamic viscosity η in F=ηAv/d?",
+        "choices": [
+          {
+            "text": "M L⁻¹ T⁻¹",
+            "rationale": "Rearrange η=Fd/(Av)."
+          },
+          {
+            "text": "M L⁻¹ T⁻²",
+            "rationale": "These are pressure dimensions."
+          },
+          {
+            "text": "L² T⁻¹",
+            "rationale": "These are kinematic viscosity dimensions."
+          },
+          {
+            "text": "M L T⁻¹",
+            "rationale": "These are momentum dimensions."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dimensional-formula"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "η=Fd/(Av) has dimensions ML⁻¹T⁻¹.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b006",
+      "snapshot": {
+        "stem": "A pendulum period is proportional to Lᵃgᵇ. Dimensional consistency gives which exponents?",
+        "choices": [
+          {
+            "text": "a=1, b=−1",
+            "rationale": "This yields time squared."
+          },
+          {
+            "text": "a=1/2, b=−1/2",
+            "rationale": "Time dimension gives −2b=1; length gives a+b=0."
+          },
+          {
+            "text": "a=−1/2, b=1/2",
+            "rationale": "This yields inverse time."
+          },
+          {
+            "text": "a=1/2, b=1/2",
+            "rationale": "This yields speed."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dimensional-scaling"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "T=L^(a+b)T^(−2b), so a+b=0 and −2b=1.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b007",
+      "snapshot": {
+        "stem": "A train moves east at 18 m/s; a passenger walks west at 2 m/s relative to the train. What is passenger velocity relative to ground?",
+        "choices": [
+          {
+            "text": "20 m/s east",
+            "rationale": "Walking west reduces ground speed."
+          },
+          {
+            "text": "2 m/s west",
+            "rationale": "This is train-relative velocity."
+          },
+          {
+            "text": "16 m/s east",
+            "rationale": "Add signed velocities 18−2."
+          },
+          {
+            "text": "18 m/s east",
+            "rationale": "Walking changes the passenger's ground velocity."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-motion-reference"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Ground velocity is 18−2=16 m/s east.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b008",
+      "snapshot": {
+        "stem": "A velocity-time graph falls linearly from 8 m/s at t=0 to −4 m/s at t=6 s. What is signed displacement?",
+        "choices": [
+          {
+            "text": "36 m",
+            "rationale": "This incorrectly adds both speed magnitudes."
+          },
+          {
+            "text": "−12 m",
+            "rationale": "Positive area exceeds negative area."
+          },
+          {
+            "text": "48 m",
+            "rationale": "This assumes the initial velocity stays constant."
+          },
+          {
+            "text": "12 m",
+            "rationale": "Trapezoidal signed area is (8−4)×6/2."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-motion-graphs"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Signed area under graph=6×(8−4)/2=12 m.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b009",
+      "snapshot": {
+        "stem": "Two runners on a circular track have angular speeds 3 and 5 rad/s in the same direction. After starting together, when do they first meet again?",
+        "choices": [
+          {
+            "text": "π s",
+            "rationale": "Relative angular speed is 2 rad/s; gain 2π radians."
+          },
+          {
+            "text": "π/4 s",
+            "rationale": "This uses the sum of angular speeds."
+          },
+          {
+            "text": "2π s",
+            "rationale": "This is twice the first meeting interval."
+          },
+          {
+            "text": "1/2 s",
+            "rationale": "A full relative revolution requires 2π radians."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-relative-circular-motion"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Relative angular speed is 2 rad/s; next meeting after relative advance 2π.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b010",
+      "snapshot": {
+        "stem": "A projectile is launched horizontally from 45 m with speed 12 m/s. Take g=10 m/s². What horizontal distance is covered before landing?",
+        "choices": [
+          {
+            "text": "54 m",
+            "rationale": "This uses an incorrect falling time."
+          },
+          {
+            "text": "36 m",
+            "rationale": "Fall time √(2h/g)=3 s; distance 12×3."
+          },
+          {
+            "text": "12 m",
+            "rationale": "This assumes one second of flight."
+          },
+          {
+            "text": "45 m",
+            "rationale": "Height is not horizontal range."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-projectile"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Fall time √(2×45/10)=3 s; horizontal range 12×3.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b011",
+      "snapshot": {
+        "stem": "A 4 kg block hangs at rest from a light vertical string. Take g=10 m/s². What is tension?",
+        "choices": [
+          {
+            "text": "4 N",
+            "rationale": "Mass is not a force."
+          },
+          {
+            "text": "0 N",
+            "rationale": "Gravity must be balanced."
+          },
+          {
+            "text": "40 N",
+            "rationale": "Vertical equilibrium requires T=mg."
+          },
+          {
+            "text": "80 N",
+            "rationale": "There is only one upward supporting tension."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-force-diagrams"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Static equilibrium implies tension mg=4×10.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b012",
+      "snapshot": {
+        "stem": "A lift accelerates upward at 2 m/s² with a 50 kg person inside. Take g=10 m/s². What normal force acts on the person?",
+        "choices": [
+          {
+            "text": "400 N",
+            "rationale": "This would correspond to downward acceleration."
+          },
+          {
+            "text": "500 N",
+            "rationale": "This is weight, not apparent weight here."
+          },
+          {
+            "text": "100 N",
+            "rationale": "This is net force, not normal force."
+          },
+          {
+            "text": "600 N",
+            "rationale": "N−mg=ma; N=50×12."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-newton-dynamics"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "N−mg=ma, giving N=50(10+2).",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b013",
+      "snapshot": {
+        "stem": "A car of mass 1000 kg turns at 10 m/s on a level circular road of radius 50 m. What lateral force is needed?",
+        "choices": [
+          {
+            "text": "2000 N",
+            "rationale": "mv²/r=1000×100/50."
+          },
+          {
+            "text": "200 N",
+            "rationale": "A factor of ten is missing."
+          },
+          {
+            "text": "5000 N",
+            "rationale": "The given radius and speed do not yield this value."
+          },
+          {
+            "text": "0 N",
+            "rationale": "Velocity direction changes even at constant speed."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-centripetal-dynamics"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Centripetal force mv²/r=1000×100/50.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b014",
+      "snapshot": {
+        "stem": "A block slides on a horizontal surface with kinetic friction coefficient 0.2. With g=10 m/s² and no other horizontal force, what is its acceleration magnitude?",
+        "choices": [
+          {
+            "text": "0.2 m/s²",
+            "rationale": "The coefficient is dimensionless."
+          },
+          {
+            "text": "2 m/s²",
+            "rationale": "Friction μmg produces deceleration μg."
+          },
+          {
+            "text": "5 m/s²",
+            "rationale": "Dividing g by an unrelated factor is incorrect."
+          },
+          {
+            "text": "10 m/s²",
+            "rationale": "This is vertical gravitational acceleration."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-friction"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Kinetic friction μmg produces acceleration magnitude μg=2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b015",
+      "snapshot": {
+        "stem": "A 2 kg object starts at rest and falls 5 m; air resistance does −20 J work. Take g=10 m/s². What is final kinetic energy?",
+        "choices": [
+          {
+            "text": "100 J",
+            "rationale": "This ignores air resistance."
+          },
+          {
+            "text": "120 J",
+            "rationale": "Resistance removes energy."
+          },
+          {
+            "text": "80 J",
+            "rationale": "Gravity does 100 J; total work is 80 J."
+          },
+          {
+            "text": "20 J",
+            "rationale": "This is dissipated energy only."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-energy-balance"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Work-energy theorem: ΔK=mgh−20=100−20.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b016",
+      "snapshot": {
+        "stem": "An ideal spring of k=200 N/m is compressed 0.10 m. It launches a 0.5 kg block on a frictionless horizontal surface. What speed results at natural length?",
+        "choices": [
+          {
+            "text": "1 m/s",
+            "rationale": "This gives only 0.25 J."
+          },
+          {
+            "text": "4 m/s",
+            "rationale": "This gives 4 J, too much."
+          },
+          {
+            "text": "20 m/s",
+            "rationale": "Compression must be converted to metres."
+          },
+          {
+            "text": "2 m/s",
+            "rationale": "½kx²=1 J=½mv²."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-spring-vertical-energy"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Spring energy ½kx²=1 J equals ½mv², so v=2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b017",
+      "snapshot": {
+        "stem": "A motor raises 100 kg vertically by 6 m in 20 s at constant speed. With g=10 m/s², what useful average power is delivered?",
+        "choices": [
+          {
+            "text": "300 W",
+            "rationale": "mgh/t=6000/20."
+          },
+          {
+            "text": "6000 W",
+            "rationale": "This is work in joules."
+          },
+          {
+            "text": "30 W",
+            "rationale": "A factor of ten is missing."
+          },
+          {
+            "text": "1200 W",
+            "rationale": "Time is divided, not multiplied."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-work-power"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Useful power mgh/t=100×10×6/20.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b018",
+      "snapshot": {
+        "stem": "A 2 kg mass is at x=0 and a 6 kg mass at x=4 m. Where is their centre of mass?",
+        "choices": [
+          {
+            "text": "2 m",
+            "rationale": "Midpoint applies only to equal masses."
+          },
+          {
+            "text": "3 m",
+            "rationale": "Weighted position (2×0+6×4)/8=3."
+          },
+          {
+            "text": "4 m",
+            "rationale": "The lighter mass shifts the centre inward."
+          },
+          {
+            "text": "1 m",
+            "rationale": "This reverses the mass weighting."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-centre-mass"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Centre of mass (2×0+6×4)/(2+6)=3.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b019",
+      "snapshot": {
+        "stem": "A thin uniform ring and solid disc have equal mass and radius. Compare moments about central perpendicular axes.",
+        "choices": [
+          {
+            "text": "Disc has twice the ring's moment",
+            "rationale": "The ring has more mass farther from the axis."
+          },
+          {
+            "text": "They are equal",
+            "rationale": "Mass distribution matters."
+          },
+          {
+            "text": "Ring has twice the disc's moment",
+            "rationale": "Ring MR²; disc MR²/2."
+          },
+          {
+            "text": "Ring has half the disc's moment",
+            "rationale": "This reverses the ratio."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-rotational-inertia"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Ring I=MR²; solid disc I=MR²/2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b020",
+      "snapshot": {
+        "stem": "A spinning skater reduces moment of inertia to one-third with negligible external torque. What happens to angular speed?",
+        "choices": [
+          {
+            "text": "It falls to one-third",
+            "rationale": "Angular speed is inversely proportional to inertia."
+          },
+          {
+            "text": "It stays fixed",
+            "rationale": "The change in inertia changes angular speed."
+          },
+          {
+            "text": "It increases ninefold",
+            "rationale": "No squared dependence occurs in angular momentum."
+          },
+          {
+            "text": "It triples",
+            "rationale": "Angular momentum Iω is conserved."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-angular-motion"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Angular momentum Iω stays constant, so reducing I to one third triples ω.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b021",
+      "snapshot": {
+        "stem": "Assume uniform Earth density. At depth equal to half its radius, what is g relative to surface g₀?",
+        "choices": [
+          {
+            "text": "g₀/2",
+            "rationale": "Inside a uniform sphere, g is proportional to distance from centre."
+          },
+          {
+            "text": "g₀/4",
+            "rationale": "Inverse-square scaling does not apply inside the sphere."
+          },
+          {
+            "text": "2g₀",
+            "rationale": "Enclosed mass decreases toward centre."
+          },
+          {
+            "text": "g₀",
+            "rationale": "Uniform density does not imply uniform g."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-gravity-field"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Uniform-density interior g∝distance from centre; depth R/2 means radius R/2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b022",
+      "snapshot": {
+        "stem": "A satellite moves in a circular orbit with period T. What is period at four times orbital radius around the same planet?",
+        "choices": [
+          {
+            "text": "4T",
+            "rationale": "Period does not scale linearly with radius."
+          },
+          {
+            "text": "8T",
+            "rationale": "Kepler relation T∝r^(3/2)."
+          },
+          {
+            "text": "2T",
+            "rationale": "This applies a square root only."
+          },
+          {
+            "text": "16T",
+            "rationale": "The exponent is 3/2, not 2."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-orbits"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Kepler's law T∝r^(3/2); 4^(3/2)=8.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b023",
+      "snapshot": {
+        "stem": "The gravitational potential at a point is −6×10⁶ J/kg. What work must an external agent do to move a 2 kg mass slowly from that point to infinity?",
+        "choices": [
+          {
+            "text": "−12 MJ",
+            "rationale": "External work increases potential energy."
+          },
+          {
+            "text": "3 MJ",
+            "rationale": "Multiply by mass, not divide."
+          },
+          {
+            "text": "12 MJ",
+            "rationale": "Potential energy rises from −12 MJ to zero."
+          },
+          {
+            "text": "6 MJ",
+            "rationale": "This is the value per kg expressed in MJ."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-gravity-potential"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Initial potential energy −12 MJ; final zero; slow external work equals +12 MJ.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b024",
+      "snapshot": {
+        "stem": "A wire of length 2 m extends by 1 mm under tensile stress 2×10⁸ Pa. What is Young's modulus?",
+        "choices": [
+          {
+            "text": "2×10⁵ Pa",
+            "rationale": "This multiplies by extension rather than divides by strain."
+          },
+          {
+            "text": "1×10¹¹ Pa",
+            "rationale": "This uses an incorrect strain."
+          },
+          {
+            "text": "2×10⁸ Pa",
+            "rationale": "This is stress alone."
+          },
+          {
+            "text": "4×10¹¹ Pa",
+            "rationale": "Strain=0.001/2; modulus=stress/strain."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-elasticity"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Strain=0.001/2=0.0005; modulus=2×10⁸/0.0005.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b025",
+      "snapshot": {
+        "stem": "An incompressible liquid flows through a pipe whose cross-sectional area halves. How does flow speed change for steady flow?",
+        "choices": [
+          {
+            "text": "Doubles",
+            "rationale": "Continuity gives Av=constant."
+          },
+          {
+            "text": "Halves",
+            "rationale": "Smaller area requires larger speed."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Volume flow rate is constant, not speed."
+          },
+          {
+            "text": "Quadruples",
+            "rationale": "Area rather than radius halves."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-fluid-flow"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Continuity Av=constant for steady incompressible flow.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b026",
+      "snapshot": {
+        "stem": "A slab conducts heat steadily. If its thickness doubles while temperature difference and area remain fixed, what happens to conduction rate?",
+        "choices": [
+          {
+            "text": "Doubles",
+            "rationale": "Rate is inversely proportional to thickness."
+          },
+          {
+            "text": "Halves",
+            "rationale": "Fourier conduction rate is kAΔT/L."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Thickness affects thermal resistance."
+          },
+          {
+            "text": "Quadruples",
+            "rationale": "No squared thickness dependence here."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-thermal-transfer"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Fourier steady conduction rate kAΔT/d is inversely proportional to thickness.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b027",
+      "snapshot": {
+        "stem": "A hydraulic press has pistons of area 5 cm² and 100 cm². What ideal output force follows a 30 N input at the small piston?",
+        "choices": [
+          {
+            "text": "150 N",
+            "rationale": "This uses only one area numerically."
+          },
+          {
+            "text": "30 N",
+            "rationale": "Forces differ because piston areas differ."
+          },
+          {
+            "text": "600 N",
+            "rationale": "Equal pressure gives force ratio 100/5=20."
+          },
+          {
+            "text": "1.5 N",
+            "rationale": "This applies the inverse area ratio."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-fluid-pressure"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Equal pressure gives 30×100/5=600 N.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b028",
+      "snapshot": {
+        "stem": "Bodies A and B are each in thermal equilibrium with C. Which conclusion follows from the zeroth law?",
+        "choices": [
+          {
+            "text": "A and B have equal internal energies",
+            "rationale": "Internal energy also depends on amount and composition."
+          },
+          {
+            "text": "A and B must have equal masses",
+            "rationale": "Thermal equilibrium is independent of equal mass."
+          },
+          {
+            "text": "A and B exchange heat indefinitely",
+            "rationale": "No net heat exchange occurs at thermal equilibrium."
+          },
+          {
+            "text": "A and B are in thermal equilibrium with each other",
+            "rationale": "They share the same temperature."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-thermal-equilibrium"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Zeroth law makes thermal equilibrium transitive.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b029",
+      "snapshot": {
+        "stem": "A gas completes a thermodynamic cycle, absorbing net 350 J heat. What is net work done by the gas?",
+        "choices": [
+          {
+            "text": "350 J",
+            "rationale": "Internal energy returns to its initial value, so net Q=W."
+          },
+          {
+            "text": "0 J",
+            "rationale": "A cycle can deliver net work."
+          },
+          {
+            "text": "−350 J",
+            "rationale": "Positive net heat equals positive work by gas."
+          },
+          {
+            "text": "700 J",
+            "rationale": "No additional factor of two applies."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-first-law"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Internal energy returns to initial value over cycle, so net work equals net heat.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b030",
+      "snapshot": {
+        "stem": "An insulated gas is compressed rapidly by 200 J work done on it. Neglect heat exchange. What is internal energy change?",
+        "choices": [
+          {
+            "text": "−200 J",
+            "rationale": "This reverses the sign for work on gas."
+          },
+          {
+            "text": "+200 J",
+            "rationale": "Adiabatic compression adds work to internal energy."
+          },
+          {
+            "text": "0 J",
+            "rationale": "Adiabatic does not imply constant internal energy."
+          },
+          {
+            "text": "+400 J",
+            "rationale": "The energy supplied is 200 J only."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-thermo-processes"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "With Q=0, work done on gas raises internal energy by 200 J.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b031",
+      "snapshot": {
+        "stem": "A fixed amount of ideal gas at 300 K occupies 2 L. At constant pressure its temperature becomes 450 K. What is volume?",
+        "choices": [
+          {
+            "text": "1.33 L",
+            "rationale": "This inverts the temperature ratio."
+          },
+          {
+            "text": "2 L",
+            "rationale": "Volume is not fixed at constant pressure."
+          },
+          {
+            "text": "3 L",
+            "rationale": "Charles law gives V₂=2×450/300."
+          },
+          {
+            "text": "4.5 L",
+            "rationale": "This uses temperature without proper scaling."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-ideal-gas"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Constant pressure gives V/T constant; 2×450/300=3.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b032",
+      "snapshot": {
+        "stem": "At the same temperature, two ideal monatomic gases have different molecular masses. Compare their mean translational kinetic energy per molecule.",
+        "choices": [
+          {
+            "text": "Greater for heavier molecule",
+            "rationale": "Mass affects speed, not mean energy at fixed T."
+          },
+          {
+            "text": "Greater for lighter molecule",
+            "rationale": "Mean kinetic energy depends on temperature."
+          },
+          {
+            "text": "Zero for heavier molecule",
+            "rationale": "Both gases have thermal motion."
+          },
+          {
+            "text": "Equal",
+            "rationale": "Each has mean energy 3kT/2."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-equipartition"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Mean translational kinetic energy per molecule is 3kT/2 regardless of mass.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b033",
+      "snapshot": {
+        "stem": "Absolute temperature of a gas rises from 300 K to 1200 K. How does rms molecular speed change?",
+        "choices": [
+          {
+            "text": "Doubles",
+            "rationale": "Rms speed scales as √T."
+          },
+          {
+            "text": "Quadruples",
+            "rationale": "This ignores square-root scaling."
+          },
+          {
+            "text": "Halves",
+            "rationale": "Higher temperature increases speed."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Molecular speed depends on temperature."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-molecular-motion"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Rms speed ∝√T, and temperature quadruples.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b034",
+      "snapshot": {
+        "stem": "In an ideal spring oscillator of amplitude A, what fraction of total energy is kinetic at displacement A/2?",
+        "choices": [
+          {
+            "text": "1/4",
+            "rationale": "This is potential energy fraction."
+          },
+          {
+            "text": "3/4",
+            "rationale": "Potential fraction is x²/A²=1/4; remainder is kinetic."
+          },
+          {
+            "text": "1/2",
+            "rationale": "Energy depends on squared displacement."
+          },
+          {
+            "text": "0",
+            "rationale": "Kinetic energy vanishes at the turning points only."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-shm-energy"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Potential fraction x²/A²=1/4; remaining 3/4 is kinetic.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b035",
+      "snapshot": {
+        "stem": "A wave has frequency 50 Hz and wavelength 0.8 m. What is its phase speed?",
+        "choices": [
+          {
+            "text": "62.5 m/s",
+            "rationale": "This divides frequency by wavelength."
+          },
+          {
+            "text": "0.016 m/s",
+            "rationale": "This divides wavelength by frequency."
+          },
+          {
+            "text": "40 m/s",
+            "rationale": "v=fλ=50×0.8."
+          },
+          {
+            "text": "50 m/s",
+            "rationale": "Frequency is not speed."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-traveling-waves"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "v=fλ=50×0.8.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b036",
+      "snapshot": {
+        "stem": "A stretched string fixed at both ends vibrates in its third harmonic. How many internal nodes, excluding endpoints, are present?",
+        "choices": [
+          {
+            "text": "3",
+            "rationale": "This is number of antinodes."
+          },
+          {
+            "text": "4",
+            "rationale": "This includes the endpoint nodes."
+          },
+          {
+            "text": "1",
+            "rationale": "This fits the second harmonic."
+          },
+          {
+            "text": "2",
+            "rationale": "Third harmonic has three loops separated by two internal nodes."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-standing-waves"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Third harmonic has three antinodes and two internal nodes.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b037",
+      "snapshot": {
+        "stem": "Two charges exert force F at separation d. Both charges double and separation doubles. What is new force magnitude?",
+        "choices": [
+          {
+            "text": "F",
+            "rationale": "Charge product increases fourfold; distance squared also fourfold."
+          },
+          {
+            "text": "4F",
+            "rationale": "This ignores increased separation."
+          },
+          {
+            "text": "F/4",
+            "rationale": "This ignores increased charges."
+          },
+          {
+            "text": "2F",
+            "rationale": "The factors cancel exactly."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-electric-force"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Coulomb force numerator increases fourfold and denominator increases fourfold.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b038",
+      "snapshot": {
+        "stem": "A +2 μC test charge moves through a potential increase of 50 V. What is change in electric potential energy?",
+        "choices": [
+          {
+            "text": "25 μJ",
+            "rationale": "This incorrectly divides by charge."
+          },
+          {
+            "text": "100 μJ",
+            "rationale": "ΔU=qΔV=2×50 μJ."
+          },
+          {
+            "text": "−100 μJ",
+            "rationale": "A positive charge gains potential energy when potential increases."
+          },
+          {
+            "text": "100 J",
+            "rationale": "Microcoulomb conversion is required."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-electric-potential"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "ΔU=qΔV=2×10⁻⁶×50=100 μJ.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b039",
+      "snapshot": {
+        "stem": "Two capacitors 3 μF and 6 μF are in series. What is equivalent capacitance?",
+        "choices": [
+          {
+            "text": "9 μF",
+            "rationale": "This is parallel capacitance."
+          },
+          {
+            "text": "4.5 μF",
+            "rationale": "Averaging is not the series rule."
+          },
+          {
+            "text": "2 μF",
+            "rationale": "1/C=1/3+1/6=1/2."
+          },
+          {
+            "text": "18 μF",
+            "rationale": "Product alone has incorrect dimensions."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-capacitance"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Series equivalent=3×6/(3+6)=2 μF.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b040",
+      "snapshot": {
+        "stem": "A wire of fixed material and volume is stretched to twice its initial length. Assuming unchanged resistivity, what is new resistance?",
+        "choices": [
+          {
+            "text": "Twice original",
+            "rationale": "This overlooks area decrease."
+          },
+          {
+            "text": "Half original",
+            "rationale": "Resistance increases with both length and reduced area."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Constant volume does not preserve resistance."
+          },
+          {
+            "text": "Four times original",
+            "rationale": "Area halves; R=ρL/A increases fourfold."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-current-resistance"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Fixed volume halves cross-sectional area when length doubles; R=ρL/A quadruples.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b041",
+      "snapshot": {
+        "stem": "A cell of emf 12 V and internal resistance 1 Ω supplies a 5 Ω external resistor. What terminal voltage is measured?",
+        "choices": [
+          {
+            "text": "10 V",
+            "rationale": "Current=12/6=2 A; terminal voltage=12−2."
+          },
+          {
+            "text": "12 V",
+            "rationale": "This ignores internal voltage drop."
+          },
+          {
+            "text": "2 V",
+            "rationale": "This is the internal drop."
+          },
+          {
+            "text": "60 V",
+            "rationale": "Voltage does not equal emf times resistance."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dc-networks"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "I=12/(5+1)=2 A; terminal voltage=IR=10 V.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b042",
+      "snapshot": {
+        "stem": "Two resistors 2 Ω and 8 Ω carry the same current in series. What is ratio of their power losses P₂Ω:P₈Ω?",
+        "choices": [
+          {
+            "text": "4:1",
+            "rationale": "This would apply under equal voltage instead."
+          },
+          {
+            "text": "1:4",
+            "rationale": "At fixed current P=I²R."
+          },
+          {
+            "text": "1:1",
+            "rationale": "Equal current does not imply equal power."
+          },
+          {
+            "text": "1:16",
+            "rationale": "Power scales linearly with resistance here."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-electrical-power"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "At common current, P=I²R, so ratio 2:8.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b043",
+      "snapshot": {
+        "stem": "Which material is weakly repelled by a nonuniform magnetic field?",
+        "choices": [
+          {
+            "text": "Paramagnetic material",
+            "rationale": "It is weakly attracted."
+          },
+          {
+            "text": "Ferromagnetic material",
+            "rationale": "It can be strongly attracted."
+          },
+          {
+            "text": "Diamagnetic material",
+            "rationale": "Induced magnetisation opposes the applied field."
+          },
+          {
+            "text": "Every conductor regardless of conditions",
+            "rationale": "Conductivity alone does not determine susceptibility."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-magnetic-materials"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Negative susceptibility leads to motion toward weaker magnetic field.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b044",
+      "snapshot": {
+        "stem": "How is a galvanometer converted into an ammeter of larger current range?",
+        "choices": [
+          {
+            "text": "Connect a high resistance in series",
+            "rationale": "This is the voltmeter conversion."
+          },
+          {
+            "text": "Remove all resistance",
+            "rationale": "This does not provide a calibrated current divider."
+          },
+          {
+            "text": "Connect a capacitor in series",
+            "rationale": "This blocks steady DC rather than extending range."
+          },
+          {
+            "text": "Connect a low-resistance shunt in parallel",
+            "rationale": "Most current bypasses the galvanometer coil."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-meter-conversion"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Parallel shunt diverts most current and increases measurement range.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b045",
+      "snapshot": {
+        "stem": "A charged particle enters a uniform magnetic field parallel to its velocity. What magnetic force acts initially?",
+        "choices": [
+          {
+            "text": "Zero",
+            "rationale": "qvB sinθ=0 at θ=0."
+          },
+          {
+            "text": "qvB",
+            "rationale": "This is perpendicular-field force."
+          },
+          {
+            "text": "qB/v",
+            "rationale": "This is dimensionally incorrect."
+          },
+          {
+            "text": "Force along the field",
+            "rationale": "Magnetic force is perpendicular to both velocity and field when nonzero."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-magnetic-force"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Magnetic force qvB sinθ vanishes when v parallel to B.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b046",
+      "snapshot": {
+        "stem": "A sinusoidal current has peak value 10√2 A. What is its rms value?",
+        "choices": [
+          {
+            "text": "10√2 A",
+            "rationale": "This is peak current."
+          },
+          {
+            "text": "10 A",
+            "rationale": "Irms=Ipeak/√2."
+          },
+          {
+            "text": "20 A",
+            "rationale": "This multiplies rather than divides by √2."
+          },
+          {
+            "text": "5 A",
+            "rationale": "There is no extra factor of two."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-ac-circuit"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Sinusoidal rms=peak/√2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b047",
+      "snapshot": {
+        "stem": "A conducting loop approaches a magnet's north pole along its axis. What pole is induced on the near face while approaching?",
+        "choices": [
+          {
+            "text": "South",
+            "rationale": "Attraction would assist the approach instead of opposing flux change."
+          },
+          {
+            "text": "No pole under any motion",
+            "rationale": "Changing flux induces current in a closed loop."
+          },
+          {
+            "text": "North",
+            "rationale": "Lenz law opposes increasing flux by repelling the approaching north pole."
+          },
+          {
+            "text": "Both poles on the same face",
+            "rationale": "The induced loop acts as a dipole."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-induction"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Lenz law requires opposing the increasing flux by repelling the approaching north pole.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b048",
+      "snapshot": {
+        "stem": "For a series RLC circuit at resonance, which condition holds?",
+        "choices": [
+          {
+            "text": "XL=0 and XC=0",
+            "rationale": "The individual reactances can be nonzero."
+          },
+          {
+            "text": "Impedance is infinite",
+            "rationale": "Series resonance gives minimum impedance."
+          },
+          {
+            "text": "Current always leads voltage by 90°",
+            "rationale": "At resonance the net phase difference is zero."
+          },
+          {
+            "text": "XL=XC and impedance equals R",
+            "rationale": "Inductive and capacitive reactances cancel."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-ac-circuit"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Inductive and capacitive reactances cancel at series resonance.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b049",
+      "snapshot": {
+        "stem": "Which feature is common to all electromagnetic waves in vacuum?",
+        "choices": [
+          {
+            "text": "Same propagation speed c",
+            "rationale": "All travel at c in vacuum, irrespective of frequency."
+          },
+          {
+            "text": "Same wavelength",
+            "rationale": "Wavelength varies inversely with frequency."
+          },
+          {
+            "text": "Same photon energy",
+            "rationale": "Energy depends on frequency."
+          },
+          {
+            "text": "Need a material medium",
+            "rationale": "EM waves propagate in vacuum."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-em-spectrum"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "All vacuum electromagnetic waves propagate at c.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b050",
+      "snapshot": {
+        "stem": "An electromagnetic wave propagates along +x with electric field along +y. What is the magnetic field direction?",
+        "choices": [
+          {
+            "text": "−z",
+            "rationale": "This gives propagation along −x."
+          },
+          {
+            "text": "+z",
+            "rationale": "E×B must point along propagation, y×z=x."
+          },
+          {
+            "text": "+y",
+            "rationale": "Electric and magnetic fields are perpendicular."
+          },
+          {
+            "text": "+x",
+            "rationale": "Magnetic field is transverse."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-em-propagation"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "E×B must point +x; +y×+z=+x.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b051",
+      "snapshot": {
+        "stem": "A simple magnifier has focal length 5 cm. For a relaxed eye with near point 25 cm, what angular magnification is expected?",
+        "choices": [
+          {
+            "text": "6",
+            "rationale": "This is near-point image magnification."
+          },
+          {
+            "text": "0.2",
+            "rationale": "This is f/D."
+          },
+          {
+            "text": "5",
+            "rationale": "For final image at infinity, M=D/f."
+          },
+          {
+            "text": "25",
+            "rationale": "Near-point distance must be divided by focal length."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-optical-instruments"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Relaxed eye magnifier magnification D/f=25/5.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b052",
+      "snapshot": {
+        "stem": "Unpolarised light of intensity I₀ passes through an ideal polariser, then an analyser at 60° to it. What intensity emerges?",
+        "choices": [
+          {
+            "text": "I₀/4",
+            "rationale": "This omits the first polariser's factor of half."
+          },
+          {
+            "text": "I₀/2",
+            "rationale": "This ignores the analyser."
+          },
+          {
+            "text": "Zero",
+            "rationale": "Extinction occurs at 90°, not 60°."
+          },
+          {
+            "text": "I₀/8",
+            "rationale": "First polariser gives I₀/2; Malus law multiplies by cos²60°=1/4."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-polarization"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "First polariser transmits I₀/2; Malus law multiplies by cos²60°=1/4.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b053",
+      "snapshot": {
+        "stem": "Light travels from glass of refractive index 1.5 to air. What is the sine of the critical angle?",
+        "choices": [
+          {
+            "text": "2/3",
+            "rationale": "sin C=n_air/n_glass=1/1.5."
+          },
+          {
+            "text": "3/2",
+            "rationale": "A sine cannot exceed one."
+          },
+          {
+            "text": "1/2",
+            "rationale": "This uses an incorrect refractive-index ratio."
+          },
+          {
+            "text": "1",
+            "rationale": "This corresponds to 90°."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-ray-optics"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "sinθc=n_air/n_glass=1/1.5.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b054",
+      "snapshot": {
+        "stem": "In single-slit diffraction, slit width is doubled at fixed wavelength and screen distance. What happens to the central maximum width?",
+        "choices": [
+          {
+            "text": "Doubles",
+            "rationale": "Wider slit gives narrower diffraction pattern."
+          },
+          {
+            "text": "Halves",
+            "rationale": "Central width is approximately 2λD/a."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Slit width affects diffraction."
+          },
+          {
+            "text": "Quadruples",
+            "rationale": "Width is inversely proportional to slit width."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-wave-optics"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Central maximum width 2λD/a is inversely proportional to slit width.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b055",
+      "snapshot": {
+        "stem": "At fixed frequency above threshold, light intensity doubles in an ideal photoelectric experiment. Which quantity increases while stopping potential stays unchanged?",
+        "choices": [
+          {
+            "text": "Maximum kinetic energy",
+            "rationale": "This depends on frequency and work function."
+          },
+          {
+            "text": "Work function",
+            "rationale": "It is a material property."
+          },
+          {
+            "text": "Saturation photocurrent",
+            "rationale": "More photons per unit time release more electrons; energy per photon is unchanged."
+          },
+          {
+            "text": "Threshold frequency",
+            "rationale": "It is set by work function."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-photoelectric"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "More incident photons per unit time increase emission rate; energy per photon unchanged.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b056",
+      "snapshot": {
+        "stem": "An electron's nonrelativistic kinetic energy is increased by a factor of four. What happens to de Broglie wavelength?",
+        "choices": [
+          {
+            "text": "Quarters",
+            "rationale": "This assumes wavelength inversely proportional to energy."
+          },
+          {
+            "text": "Doubles",
+            "rationale": "Increased momentum reduces wavelength."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Momentum changes."
+          },
+          {
+            "text": "Halves",
+            "rationale": "p=√(2mK), so momentum doubles and wavelength halves."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-matter-waves"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "λ=h/√(2mK), so quadrupling K halves λ.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b057",
+      "snapshot": {
+        "stem": "Which hydrogen transition emits the longest wavelength among 2→1, 3→1, 3→2, and 4→3?",
+        "choices": [
+          {
+            "text": "4→3",
+            "rationale": "It has the smallest energy difference; λ=hc/ΔE."
+          },
+          {
+            "text": "2→1",
+            "rationale": "The energy gap is much larger."
+          },
+          {
+            "text": "3→1",
+            "rationale": "This has the largest gap among listed transitions."
+          },
+          {
+            "text": "3→2",
+            "rationale": "Its gap exceeds that of 4→3."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-atomic-model"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Energy gap 13.6(1/9−1/16) is smallest, giving longest wavelength.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b058",
+      "snapshot": {
+        "stem": "A nucleus of mass number 20 has total binding energy 160 MeV. What is binding energy per nucleon?",
+        "choices": [
+          {
+            "text": "160 MeV",
+            "rationale": "This is total binding energy."
+          },
+          {
+            "text": "8 MeV",
+            "rationale": "Divide total binding energy by nucleon number."
+          },
+          {
+            "text": "3200 MeV",
+            "rationale": "This multiplies rather than divides."
+          },
+          {
+            "text": "0.125 MeV",
+            "rationale": "This inverts the ratio."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-nuclear-binding"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "160/20=8 MeV per nucleon.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b059",
+      "snapshot": {
+        "stem": "In an idealised Zener voltage regulator, how is the Zener diode used in its normal regulating region?",
+        "choices": [
+          {
+            "text": "Forward biased as an open switch",
+            "rationale": "Forward bias is not the intended breakdown regulation mode."
+          },
+          {
+            "text": "In series with an open circuit",
+            "rationale": "No regulating current would flow."
+          },
+          {
+            "text": "Reverse biased in breakdown",
+            "rationale": "Its voltage remains approximately constant across a range of reverse currents."
+          },
+          {
+            "text": "With zero series current-limiting resistance on any supply",
+            "rationale": "A practical regulator requires current limiting."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-semiconductor-devices"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Zener diode maintains approximate constant reverse voltage in breakdown with suitable current limiting.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b060",
+      "snapshot": {
+        "stem": "Which logic gate produces output 1 exactly when its two inputs differ?",
+        "choices": [
+          {
+            "text": "AND",
+            "rationale": "AND is true only for 11."
+          },
+          {
+            "text": "OR",
+            "rationale": "OR is also true for 11."
+          },
+          {
+            "text": "NOR",
+            "rationale": "NOR is true only for 00."
+          },
+          {
+            "text": "XOR",
+            "rationale": "Exclusive OR is true for 01 and 10."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-logic-gates"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Exclusive OR outputs one for unequal inputs.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b061",
+      "snapshot": {
+        "stem": "In an ideal half-wave rectifier with a sinusoidal source and resistive load, which output is expected?",
+        "choices": [
+          {
+            "text": "One polarity of half-cycles passes; the other is blocked",
+            "rationale": "The diode conducts during its forward-biased half-cycle."
+          },
+          {
+            "text": "Both half-cycles pass unchanged",
+            "rationale": "That would not rectify."
+          },
+          {
+            "text": "Both half-cycles become positive without additional components",
+            "rationale": "That requires a full-wave arrangement."
+          },
+          {
+            "text": "A perfectly constant voltage appears without filtering",
+            "rationale": "Half-wave output is pulsating."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-semiconductor-diode"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "An ideal diode conducts in one bias polarity only.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b062",
+      "snapshot": {
+        "stem": "In a simple pendulum experiment, which graph should be approximately linear through the origin for small oscillations?",
+        "choices": [
+          {
+            "text": "T against L²",
+            "rationale": "Period scales as square root of length."
+          },
+          {
+            "text": "T² against length L",
+            "rationale": "T²=4π²L/g."
+          },
+          {
+            "text": "T² against 1/L",
+            "rationale": "This has inverse rather than direct dependence."
+          },
+          {
+            "text": "T against bob mass",
+            "rationale": "Period ideally does not depend on bob mass."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-mechanics"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Small-angle pendulum T²=4π²L/g.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b063",
+      "snapshot": {
+        "stem": "A small sphere falls at terminal speed in a viscous liquid under Stokes conditions. If sphere radius doubles while densities and viscosity remain fixed, how does terminal speed change?",
+        "choices": [
+          {
+            "text": "Twofold increase",
+            "rationale": "This misses the squared radius dependence."
+          },
+          {
+            "text": "Halves",
+            "rationale": "Larger radius increases terminal speed under these assumptions."
+          },
+          {
+            "text": "Fourfold increase",
+            "rationale": "Balancing effective weight and Stokes drag gives v∝r²."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Terminal speed depends on radius."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-fluids"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Stokes terminal speed 2(ρs−ρl)gr²/(9η) scales as r².",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b064",
+      "snapshot": {
+        "stem": "Two close tuning forks have frequencies 256 Hz and 260 Hz. What beat frequency is heard?",
+        "choices": [
+          {
+            "text": "516 Hz",
+            "rationale": "This is the sum of frequencies."
+          },
+          {
+            "text": "258 Hz",
+            "rationale": "This is the mean carrier frequency."
+          },
+          {
+            "text": "2 Hz",
+            "rationale": "The difference is not divided by two."
+          },
+          {
+            "text": "4 Hz",
+            "rationale": "Beat frequency is absolute difference."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-thermal-sound"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Beat frequency is |260−256|=4 Hz.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b065",
+      "snapshot": {
+        "stem": "A glass prism is set to minimum deviation. Which relation holds between incidence and emergence angles?",
+        "choices": [
+          {
+            "text": "They are equal",
+            "rationale": "At minimum deviation the ray path is symmetric."
+          },
+          {
+            "text": "Incidence is always zero",
+            "rationale": "It is generally nonzero."
+          },
+          {
+            "text": "Emergence is always 90°",
+            "rationale": "The emergent ray need not graze the surface."
+          },
+          {
+            "text": "Their sum is always 90°",
+            "rationale": "The sum depends on prism and refractive index."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-optics"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "At symmetric minimum deviation, incidence and emergence angles match.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-b066",
+      "snapshot": {
+        "stem": "In a diode I–V experiment, which axis arrangement directly plots current as a function of applied voltage?",
+        "choices": [
+          {
+            "text": "Current horizontal, resistance vertical",
+            "rationale": "This is not an I–V characteristic as requested."
+          },
+          {
+            "text": "Voltage horizontal, current vertical",
+            "rationale": "The independent variable is voltage and the measured response is current."
+          },
+          {
+            "text": "Time horizontal, voltage vertical",
+            "rationale": "This shows a waveform rather than a characteristic."
+          },
+          {
+            "text": "Frequency horizontal, power vertical",
+            "rationale": "These variables do not describe the diode DC characteristic."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-electronics"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Independent variable voltage on x-axis; current response on y-axis.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    }
+  ]
+}

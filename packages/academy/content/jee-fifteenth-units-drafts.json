@@ -213,29 +213,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Let A={1,{1},2}. Which statement is correct?",
-      "solution": "Both 1 and the singleton {1} occur as elements of A.",
+      "solution": "The outer set lists three distinct objects: the number 1, the singleton set {1}, and the number 2. A number and the set containing it are different objects, and both are listed.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Only 1 is an element of A",
-            "rationale": "The singleton is also listed."
+            "rationale": "The singleton set and the number 2 are also elements."
           },
           {
             "id": "choice-2",
             "text": "Both 1 and {1} are elements of A",
-            "rationale": "Correct."
+            "rationale": "Both the number 1 and its singleton set are explicitly listed."
           },
           {
             "id": "choice-3",
             "text": "The empty set is an element of A",
-            "rationale": "It is not listed."
+            "rationale": "The empty set is not among the three listed objects."
           },
           {
             "id": "choice-4",
             "text": "A has four elements",
-            "rationale": "There are three distinct elements."
+            "rationale": "There are three elements, not four; the singleton counts as one."
           }
         ],
         "correctId": "choice-2"
@@ -256,29 +256,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For integers x with x²=9 or x²=4, which roster represents the solution set?",
-      "solution": "Both positive and negative square roots satisfy the conditions.",
+      "solution": "Solve each equation separately: x²=9 gives −3 and 3; x²=4 gives −2 and 2. The word or requires their union, containing four distinct integers.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "{2,3}",
-            "rationale": "Negative roots omitted."
+            "rationale": "This omits the negative square roots of both equations."
           },
           {
             "id": "choice-2",
             "text": "{−3,3}",
-            "rationale": "Roots of x²=4 omitted."
+            "rationale": "This includes only the solutions to x²=9, omitting those of x²=4."
           },
           {
             "id": "choice-3",
             "text": "{−3,−2,2,3}",
-            "rationale": "Correct."
+            "rationale": "Both positive and negative square roots of nine and four are included."
           },
           {
             "id": "choice-4",
             "text": "{−2,0,2}",
-            "rationale": "Zero does not satisfy either equation."
+            "rationale": "Zero satisfies neither equation, and both roots of nine are missing."
           }
         ],
         "correctId": "choice-3"
@@ -299,7 +299,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "On A={1,2,3,4}, define R={(a,b): a divides b}. How many ordered pairs belong to R?",
-      "solution": "For a=1 there are 4 possible b; a=2 gives 2; a=3 and a=4 give 1 each. Total=8.",
+      "solution": "Count by first component: 1 divides all four elements, 2 divides 2 and 4, 3 divides only 3, and 4 divides only 4. The total number of ordered pairs is 4+2+1+1=8.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -320,29 +320,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which is the real domain of f(x)=√(x−1)/(x−3)?",
-      "solution": "The square root requires x at least 1 and the denominator excludes 3.",
+      "solution": "Real square roots require x−1 to be nonnegative, while the denominator excludes x=3. Both restrictions must hold, giving [1,3)∪(3,∞). The endpoint x=1 is allowed.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "All real x except 3",
-            "rationale": "Square-root restriction missing."
+            "rationale": "This ignores the restriction imposed by the square root."
           },
           {
             "id": "choice-2",
             "text": "[1,∞)",
-            "rationale": "Denominator zero at 3."
+            "rationale": "This includes the prohibited value x=3."
           },
           {
             "id": "choice-3",
             "text": "(1,3)",
-            "rationale": "Includes neither endpoint 1 nor valid x beyond 3."
+            "rationale": "This omits the allowed endpoint 1 and every allowed value above 3."
           },
           {
             "id": "choice-4",
             "text": "[1,3)∪(3,∞)",
-            "rationale": "Correct."
+            "rationale": "This retains all x at least one while excluding the zero denominator."
           }
         ],
         "correctId": "choice-4"
@@ -363,29 +363,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "How many distinct real solutions satisfy |x−2|=x/2+1?",
-      "solution": "For x at least 2, x−2=x/2+1 gives x=6. For x below 2, 2−x=x/2+1 gives x=2/3. Both satisfy their branch restrictions.",
+      "solution": "For x at least 2, x−2=x/2+1 gives x=6. For x below 2, 2−x=x/2+1 gives x=2/3. Both satisfy their own branch restrictions, so the equation has two distinct real solutions.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Two",
-            "rationale": "Correct."
+            "rationale": "Each linear branch produces one admissible root."
           },
           {
             "id": "choice-2",
             "text": "One",
-            "rationale": "Both branches give valid solutions."
+            "rationale": "Both branches yield valid roots, not only one."
           },
           {
             "id": "choice-3",
             "text": "Zero",
-            "rationale": "The graphs intersect twice."
+            "rationale": "Substitution verifies x=6 and x=2/3 in the original equation."
           },
           {
             "id": "choice-4",
             "text": "Three",
-            "rationale": "Each linear branch gives at most one solution."
+            "rationale": "There are only two linear branches, each with at most one root."
           }
         ],
         "correctId": "choice-1"
@@ -406,7 +406,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "F'(x)=3x²−4x+2 and F(1)=5. Find F(2).",
-      "solution": "F=x³−2x²+2x+C; F(1)=1+C=5 gives C=4; F(2)=8−8+4+4=8.",
+      "solution": "Integrate the given derivative to get F(x)=x³−2x²+2x+C. At x=1 the polynomial part equals 1, so C=4. Substituting x=2 gives 8−8+4+4=8.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -427,7 +427,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A vacuum electromagnetic wave has frequency 1.5×10⁸ Hz. Find its wavelength in metres using c=3×10⁸ m/s.",
-      "solution": "λ=c/f=2 m.",
+      "solution": "In vacuum c=fλ, so wavelength is λ=c/f. The given values yield (3×10⁸)/(1.5×10⁸)=2 m. The powers of ten cancel, leaving the requested SI length.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -448,29 +448,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which sequence is in increasing frequency?",
-      "solution": "Radio, infrared, visible, ultraviolet is an increasing-frequency subsequence.",
+      "solution": "Radio frequencies are below infrared; visible light lies above infrared and below ultraviolet. The sequence is therefore increasing even though intervening portions of the spectrum are omitted.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Visible, infrared, radio, ultraviolet",
-            "rationale": "First three are decreasing."
+            "rationale": "Visible frequencies exceed infrared frequencies, so the first step decreases."
           },
           {
             "id": "choice-2",
             "text": "Radio, infrared, visible, ultraviolet",
-            "rationale": "Correct."
+            "rationale": "The stated bands are ordered from lower to higher frequency."
           },
           {
             "id": "choice-3",
             "text": "Ultraviolet, visible, infrared, radio",
-            "rationale": "Decreasing frequency."
+            "rationale": "The sequence runs from higher to lower frequency."
           },
           {
             "id": "choice-4",
             "text": "Infrared, radio, ultraviolet, visible",
-            "rationale": "Radio should precede infrared."
+            "rationale": "Radio must precede infrared, and visible must precede ultraviolet."
           }
         ],
         "correctId": "choice-2"
@@ -491,29 +491,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "In a vacuum plane wave, E points along positive y and B along positive z. What is the propagation direction?",
-      "solution": "E×B points along positive x.",
+      "solution": "The energy propagation direction of a vacuum plane wave is along E×B. Applying the right-hand rule to positive y crossed with positive z gives positive x, perpendicular to both fields.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Positive z",
-            "rationale": "Parallel to B, not perpendicular."
+            "rationale": "Propagation is perpendicular to the magnetic field, not along it."
           },
           {
             "id": "choice-2",
             "text": "Negative x",
-            "rationale": "Cross product sign reversed."
+            "rationale": "Reversing the cross-product order incorrectly gives negative x."
           },
           {
             "id": "choice-3",
             "text": "Positive x",
-            "rationale": "Correct."
+            "rationale": "The right-hand rule for positive y crossed with positive z gives positive x."
           },
           {
             "id": "choice-4",
             "text": "Positive y",
-            "rationale": "Parallel to E."
+            "rationale": "Propagation is perpendicular to the electric field, not along it."
           }
         ],
         "correctId": "choice-3"
@@ -534,29 +534,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Between the plates of an ideal charging capacitor with a vacuum gap, which quantity accounts for the magnetic-field contribution in Maxwell's law?",
-      "solution": "Changing electric flux gives displacement current ε₀ dΦE/dt.",
+      "solution": "The electric flux in the charging capacitor gap changes with time. The Ampère–Maxwell law includes displacement current ε₀ dΦE/dt even where no conduction charge crosses the ideal vacuum gap.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Steady conduction of electrons across vacuum",
-            "rationale": "No such conduction in the ideal gap."
+            "rationale": "No conduction electrons cross the ideal vacuum gap between plates."
           },
           {
             "id": "choice-2",
             "text": "Constant magnetic flux alone",
-            "rationale": "Not Maxwell's correction."
+            "rationale": "The additional term depends on changing electric flux, not constant magnetic flux."
           },
           {
             "id": "choice-3",
             "text": "Zero current term in every surface",
-            "rationale": "Inconsistent with charging circuit."
+            "rationale": "Changing electric flux contributes a nonzero displacement current."
           },
           {
             "id": "choice-4",
             "text": "Displacement current from changing electric flux",
-            "rationale": "Correct."
+            "rationale": "The displacement-current term accounts for changing electric flux in the gap."
           }
         ],
         "correctId": "choice-4"
@@ -577,7 +577,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "An ideal plane wave in vacuum has electric field amplitude 900 V/m. Find magnetic amplitude in microtesla using c=3×10⁸ m/s.",
-      "solution": "B₀=900/(3×10⁸)=3×10⁻⁶ T=3 μT.",
+      "solution": "For a vacuum plane wave, E₀=cB₀. Hence B₀=900/(3×10⁸)=3×10⁻⁶ T. Converting tesla to microtesla yields a magnetic amplitude of 3 μT.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -598,29 +598,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Two photons in vacuum have wavelengths 400 nm and 800 nm. Find the ratio of the first photon energy to the second.",
-      "solution": "E=hc/λ, so E₁/E₂=800/400=2.",
+      "solution": "Photon energy is E=hc/λ in vacuum. Thus E₁/E₂=λ₂/λ₁=800/400=2. The shorter wavelength corresponds to the higher photon energy.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "2",
-            "rationale": "Correct."
+            "rationale": "The inverse wavelength relation gives a factor of two."
           },
           {
             "id": "choice-2",
             "text": "1/2",
-            "rationale": "Energy is inversely proportional to wavelength."
+            "rationale": "This reverses the requested energy ratio."
           },
           {
             "id": "choice-3",
             "text": "1",
-            "rationale": "Different wavelengths imply different energies."
+            "rationale": "Unequal wavelengths correspond to unequal photon energies."
           },
           {
             "id": "choice-4",
             "text": "4",
-            "rationale": "The dependence is inverse linear."
+            "rationale": "Photon energy varies inversely with wavelength, not its square."
           }
         ],
         "correctId": "choice-1"
@@ -640,8 +640,8 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "What is the smallest angle in degrees between a front C–H bond and the nearest rear C–H bond in staggered ethane viewed down C–C?",
-      "solution": "The nearest bonds differ by 60°.",
+      "stem": "In a Newman projection looking down the C–C bond of staggered ethane, what is the smallest dihedral angle in degrees between a front C–H bond and a rear C–H bond?",
+      "solution": "In a Newman projection, the rear bonds of staggered ethane lie halfway between adjacent front bonds. Since those front bonds are spaced 120° apart, the nearest front-to-rear dihedral angle is 60°.",
       "answer": {
         "type": "numeric",
         "value": "60"
@@ -662,29 +662,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Replacement of a hydrogen atom in methane by chlorine is what net reaction class?",
-      "solution": "One atom replaces another; substitution.",
+      "solution": "Replacement of one methane hydrogen by chlorine changes a C–H bond into a C–Cl bond. The carbon skeleton stays the same, so the net transformation is substitution.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Addition",
-            "rationale": "No multiple bond is consumed."
+            "rationale": "Addition joins atoms across a multiple bond, which methane lacks."
           },
           {
             "id": "choice-2",
             "text": "Substitution",
-            "rationale": "Correct."
+            "rationale": "One atom replaces another in the stated net transformation."
           },
           {
             "id": "choice-3",
             "text": "Elimination",
-            "rationale": "No multiple bond is formed."
+            "rationale": "Elimination removes groups to form a multiple bond."
           },
           {
             "id": "choice-4",
             "text": "Polymerisation",
-            "rationale": "No polymer is produced."
+            "rationale": "Polymerisation joins repeating monomer units rather than replacing hydrogen."
           }
         ],
         "correctId": "choice-2"
@@ -705,29 +705,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Under ordinary electrophilic addition conditions without radical initiators, which is the typical major product of propene with HBr?",
-      "solution": "Markovnikov orientation gives 2-bromopropane.",
+      "solution": "Under ordinary ionic electrophilic addition, protonation favours a secondary carbocation rather than a primary one. Bromide then attacks the intermediate, yielding 2-bromopropane as the typical major product.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "1,2-dibromopropane",
-            "rationale": "Requires addition of two bromine atoms."
+            "rationale": "Addition of HBr contributes one bromine, not two."
           },
           {
             "id": "choice-2",
             "text": "1-bromopropane",
-            "rationale": "Opposite orientation."
+            "rationale": "This orientation is associated with radical addition under suitable conditions."
           },
           {
             "id": "choice-3",
             "text": "2-bromopropane",
-            "rationale": "Correct."
+            "rationale": "The more stable secondary carbocation places bromine on carbon 2."
           },
           {
             "id": "choice-4",
             "text": "Propane",
-            "rationale": "Bromine incorporation is missing."
+            "rationale": "Hydrogenation requires hydrogen rather than hydrogen bromide."
           }
         ],
         "correctId": "choice-3"
@@ -748,7 +748,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "How many moles of H₂ are consumed in complete hydrogenation of 3 mol of ethyne to ethane?",
-      "solution": "Two moles H₂ per mole ethyne; 3×2=6 mol.",
+      "solution": "Complete hydrogenation converts C₂H₂ to C₂H₆. Balancing gives C₂H₂+2H₂→C₂H₆, requiring two moles of hydrogen per mole of ethyne. Three moles consume six moles of hydrogen.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -769,29 +769,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which describes chlorobenzene in typical electrophilic aromatic substitution relative to benzene?",
-      "solution": "Inductive withdrawal deactivates, while resonance donation favours ortho and para orientation.",
+      "solution": "Chlorine withdraws electron density inductively, decreasing the ring's reactivity relative to benzene. Its lone-pair resonance donation stabilises ortho and para substitution intermediates relative to meta, so directing preference and activation differ.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Activating and meta directing",
-            "rationale": "Incorrect on both."
+            "rationale": "Chlorine deactivates and favours ortho and para substitution."
           },
           {
             "id": "choice-2",
             "text": "Activating and ortho/para directing",
-            "rationale": "Direction correct but activation wrong."
+            "rationale": "The directing preference is right but chlorobenzene is less reactive."
           },
           {
             "id": "choice-3",
             "text": "Deactivating and meta directing",
-            "rationale": "Direction wrong."
+            "rationale": "The deactivation is right but resonance favours ortho and para."
           },
           {
             "id": "choice-4",
             "text": "Deactivating and ortho/para directing",
-            "rationale": "Correct."
+            "rationale": "Inductive withdrawal causes deactivation while resonance favours ortho and para."
           }
         ],
         "correctId": "choice-4"
@@ -812,29 +812,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which π-electron count meets the 4n+2 criterion for a planar cyclic fully conjugated ring?",
-      "solution": "Six π electrons satisfy 4(1)+2.",
+      "solution": "The Hückel count for a planar cyclic fully conjugated ring is 4n+2 π electrons, with n a nonnegative integer. Six equals 4×1+2; four, eight and twelve do not meet this count.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "6",
-            "rationale": "Correct."
+            "rationale": "Six corresponds to n=1 and satisfies the stated criterion."
           },
           {
             "id": "choice-2",
             "text": "4",
-            "rationale": "4n, not 4n+2."
+            "rationale": "Four is a multiple of four rather than a 4n+2 electron count."
           },
           {
             "id": "choice-3",
             "text": "8",
-            "rationale": "4n, not 4n+2."
+            "rationale": "Eight equals 4×2 and does not have the required remainder two."
           },
           {
             "id": "choice-4",
             "text": "12",
-            "rationale": "4n, not 4n+2."
+            "rationale": "Twelve equals 4×3 and does not satisfy the 4n+2 criterion."
           }
         ],
         "correctId": "choice-1"

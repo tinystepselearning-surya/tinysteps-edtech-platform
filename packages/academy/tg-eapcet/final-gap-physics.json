@@ -1,0 +1,1217 @@
+[
+  {
+    "id": "tg-phys-134",
+    "chapterId": "tg-physics-01",
+    "subject": "physics",
+    "clauseId": "tg26-p1-03",
+    "stem": "Which observation illustrates unification in physics?",
+    "choices": [
+      "A separate arbitrary law is needed for every falling object",
+      "The same gravitational law explains planetary orbits and falling objects",
+      "Physical laws cannot predict motion",
+      "Gravity acts only on Earth"
+    ],
+    "correctIndex": 1,
+    "solution": "Newtonian gravitation describes both terrestrial and celestial motion within its domain.",
+    "optionRationales": [
+      "Unification reduces separate laws",
+      "Newtonian gravitation describes both terrestrial and celestial motion within its domain.",
+      "Laws predict motion given conditions",
+      "Gravity acts between masses beyond Earth"
+    ],
+    "revision": "Unification seeks common principles behind apparently different phenomena.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-135",
+    "chapterId": "tg-physics-02",
+    "subject": "physics",
+    "clauseId": "tg26-p2-03",
+    "stem": "A balance reads 0.2 g with nothing on it. What type of error is this offset if it remains constant?",
+    "choices": [
+      "Random fluctuation",
+      "Parallax necessarily",
+      "Systematic zero error",
+      "No error"
+    ],
+    "correctIndex": 2,
+    "solution": "A fixed zero offset biases each reading in a consistent direction.",
+    "optionRationales": [
+      "Random error fluctuates",
+      "Parallax is a viewing-angle error",
+      "A fixed zero offset biases each reading in a consistent direction.",
+      "An unloaded balance should read zero"
+    ],
+    "revision": "Correct an established zero bias before interpreting measurements.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-136",
+    "chapterId": "tg-physics-04",
+    "subject": "physics",
+    "clauseId": "tg26-p4-02",
+    "stem": "A boat moves north at 4 m/s relative to water flowing east at 3 m/s. What is its ground speed?",
+    "choices": [
+      "7 m/s",
+      "1 m/s",
+      "12 m/s",
+      "5 m/s"
+    ],
+    "correctIndex": 3,
+    "solution": "Perpendicular velocity components combine by Pythagoras, √(16+9)=5.",
+    "optionRationales": [
+      "Adds perpendicular components as scalars",
+      "Subtracts perpendicular components",
+      "Product has wrong dimensions",
+      "Perpendicular velocity components combine by Pythagoras, √(16+9)=5."
+    ],
+    "revision": "Relative velocity is a vector sum.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-137",
+    "chapterId": "tg-physics-05",
+    "subject": "physics",
+    "clauseId": "tg26-p5-03",
+    "stem": "Two horizontal forces of 6 N east and 8 N north act on a particle. What additional force gives equilibrium?",
+    "choices": [
+      "10 N toward southwest along the opposite resultant",
+      "14 N west",
+      "2 N south",
+      "10 N toward northeast"
+    ],
+    "correctIndex": 0,
+    "solution": "The resultant is (6,8) N, so the balancing force is (−6,−8) N.",
+    "optionRationales": [
+      "The resultant is (6,8) N, so the balancing force is (−6,−8) N.",
+      "Incorrect magnitude and direction",
+      "Does not cancel both components",
+      "Reinforces resultant"
+    ],
+    "revision": "Equilibrium requires zero vector sum of forces.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-138",
+    "chapterId": "tg-physics-06",
+    "subject": "physics",
+    "clauseId": "tg26-p6-01",
+    "stem": "A constant 10 N force makes 60° with a 4 m displacement. Work done?",
+    "choices": [
+      "40 J",
+      "20 J",
+      "0 J",
+      "40√3 J"
+    ],
+    "correctIndex": 1,
+    "solution": "W=Fs cosθ=10×4×1/2=20 J.",
+    "optionRationales": [
+      "Assumes parallel force",
+      "W=Fs cosθ=10×4×1/2=20 J.",
+      "Assumes perpendicular force",
+      "Uses incorrect trigonometric factor"
+    ],
+    "revision": "Work is the dot product of force and displacement.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-139",
+    "chapterId": "tg-physics-06",
+    "subject": "physics",
+    "clauseId": "tg26-p6-03",
+    "stem": "A spring of constant 200 N/m is stretched 0.1 m from natural length. Stored energy?",
+    "choices": [
+      "2 J",
+      "20 J",
+      "1 J",
+      "10 J"
+    ],
+    "correctIndex": 2,
+    "solution": "U=kx²/2=200×0.01/2=1.",
+    "optionRationales": [
+      "Omits factor one-half",
+      "Uses force magnitude as energy",
+      "U=kx²/2=200×0.01/2=1.",
+      "Uses wrong extension power"
+    ],
+    "revision": "Spring energy depends on squared extension.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-140",
+    "chapterId": "tg-physics-06",
+    "subject": "physics",
+    "clauseId": "tg26-p6-04",
+    "stem": "A body released from rest falls 5 m with no drag, g=10 m/s². Speed before reaching the bottom?",
+    "choices": [
+      "5 m/s",
+      "50 m/s",
+      "100 m/s",
+      "10 m/s"
+    ],
+    "correctIndex": 3,
+    "solution": "mgh=mv²/2 gives v=√(100)=10.",
+    "optionRationales": [
+      "Omits factor and square root",
+      "gh is energy per mass",
+      "This is v²",
+      "mgh=mv²/2 gives v=√(100)=10."
+    ],
+    "revision": "Mechanical energy is conserved when only conservative forces do work.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-141",
+    "chapterId": "tg-physics-07",
+    "subject": "physics",
+    "clauseId": "tg26-p7-03",
+    "stem": "A flywheel starts from rest with constant angular acceleration 3 rad/s². Angular displacement in 4 s?",
+    "choices": [
+      "24 rad",
+      "12 rad",
+      "48 rad",
+      "6 rad"
+    ],
+    "correctIndex": 0,
+    "solution": "θ=αt²/2=3×16/2=24.",
+    "optionRationales": [
+      "θ=αt²/2=3×16/2=24.",
+      "This is final angular speed",
+      "Omits one-half",
+      "Uses time only once"
+    ],
+    "revision": "Constant-angular-acceleration equations parallel linear kinematics.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-142",
+    "chapterId": "tg-physics-08",
+    "subject": "physics",
+    "clauseId": "tg26-p8-01",
+    "stem": "An oscillator has x=A cos(ωt+π/2). At t=0 what is its displacement?",
+    "choices": [
+      "A",
+      "0",
+      "−A",
+      "A/2"
+    ],
+    "correctIndex": 1,
+    "solution": "cos(π/2)=0.",
+    "optionRationales": [
+      "Corresponds to zero phase",
+      "cos(π/2)=0.",
+      "Corresponds to phase π",
+      "Cosine is zero here"
+    ],
+    "revision": "Initial phase determines the starting position and velocity.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-143",
+    "chapterId": "tg-physics-09",
+    "subject": "physics",
+    "clauseId": "tg26-p9-05",
+    "stem": "Why does an astronaut in a freely orbiting spacecraft experience apparent weightlessness?",
+    "choices": [
+      "Gravity is exactly zero in orbit",
+      "The astronaut loses mass",
+      "Astronaut and spacecraft share gravitational free fall",
+      "Centripetal acceleration vanishes"
+    ],
+    "correctIndex": 2,
+    "solution": "Both accelerate together under gravity, so sustained support force can vanish.",
+    "optionRationales": [
+      "Gravity supplies orbital acceleration",
+      "Mass is unchanged",
+      "Both accelerate together under gravity, so sustained support force can vanish.",
+      "Orbit requires centripetal acceleration"
+    ],
+    "revision": "Apparent weight is a support force, not gravitational mass.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-144",
+    "chapterId": "tg-physics-10",
+    "subject": "physics",
+    "clauseId": "tg26-p10-01",
+    "stem": "Within its proportional limit, a wire's tensile stress doubles. What happens to strain?",
+    "choices": [
+      "Halves",
+      "Quadruples",
+      "Unchanged",
+      "Doubles"
+    ],
+    "correctIndex": 3,
+    "solution": "Hooke's law gives stress=Y×strain for fixed modulus.",
+    "optionRationales": [
+      "Inverts proportionality",
+      "Assumes a square law",
+      "Strain changes with stress",
+      "Hooke's law gives stress=Y×strain for fixed modulus."
+    ],
+    "revision": "Elastic proportionality is valid only in the linear regime.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-145",
+    "chapterId": "tg-physics-10",
+    "subject": "physics",
+    "clauseId": "tg26-p10-05",
+    "stem": "A wire volume is 2×10⁻⁶ m³, tensile stress 10⁸ Pa and strain 10⁻³ in the linear regime. Elastic energy stored?",
+    "choices": [
+      "0.1 J",
+      "0.2 J",
+      "100 J",
+      "0.01 J"
+    ],
+    "correctIndex": 0,
+    "solution": "Energy density=stress×strain/2=5×10⁴ J/m³, multiplied by volume gives 0.1.",
+    "optionRationales": [
+      "Energy density=stress×strain/2=5×10⁴ J/m³, multiplied by volume gives 0.1.",
+      "Omits half",
+      "Omits strain",
+      "Decimal error"
+    ],
+    "revision": "Elastic energy density is area under the linear stress–strain graph.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-146",
+    "chapterId": "tg-physics-11",
+    "subject": "physics",
+    "clauseId": "tg26-p11-04",
+    "stem": "A small opening is 1.25 m below a large water surface. Ignoring viscosity, g=10 m/s². Efflux speed?",
+    "choices": [
+      "12.5 m/s",
+      "5 m/s",
+      "25 m/s",
+      "2.5 m/s"
+    ],
+    "correctIndex": 1,
+    "solution": "Torricelli's result v=√(2gh)=√25=5.",
+    "optionRationales": [
+      "Uses gh without square root",
+      "Torricelli's result v=√(2gh)=√25=5.",
+      "This is v²",
+      "Incorrect square root"
+    ],
+    "revision": "Efflux speed depends on liquid head.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-147",
+    "chapterId": "tg-physics-11",
+    "subject": "physics",
+    "clauseId": "tg26-p11-07",
+    "stem": "For a liquid drop of radius 2 mm and surface tension 0.04 N/m, excess pressure inside?",
+    "choices": [
+      "20 Pa",
+      "80 Pa",
+      "40 Pa",
+      "0.08 Pa"
+    ],
+    "correctIndex": 2,
+    "solution": "One liquid interface gives ΔP=2T/r=0.08/0.002=40 Pa.",
+    "optionRationales": [
+      "Omits factor two",
+      "Uses soap-bubble formula",
+      "One liquid interface gives ΔP=2T/r=0.08/0.002=40 Pa.",
+      "Fails to divide by radius"
+    ],
+    "revision": "Liquid drops have one interface; soap bubbles have two.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-148",
+    "chapterId": "tg-physics-13",
+    "subject": "physics",
+    "clauseId": "tg26-p13-01",
+    "stem": "If A and B are separately in thermal equilibrium with C, what follows?",
+    "choices": [
+      "A is necessarily hotter than B",
+      "Their masses are equal",
+      "Their internal energies are equal",
+      "A and B are in thermal equilibrium with each other"
+    ],
+    "correctIndex": 3,
+    "solution": "Zeroth law establishes transitivity of thermal equilibrium.",
+    "optionRationales": [
+      "Temperatures are equal",
+      "Mass is irrelevant",
+      "Equal temperature does not imply equal internal energy",
+      "Zeroth law establishes transitivity of thermal equilibrium."
+    ],
+    "revision": "Thermal equilibrium defines a common temperature.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-149",
+    "chapterId": "tg-physics-14",
+    "subject": "physics",
+    "clauseId": "tg26-p14-03",
+    "stem": "For an ideal diatomic gas with two active rotational degrees and three translational degrees, with vibration frozen out, what is mean molecular internal thermal energy?",
+    "choices": [
+      "5kT/2",
+      "3kT/2",
+      "7kT/2",
+      "5kT"
+    ],
+    "correctIndex": 0,
+    "solution": "Five active quadratic degrees contribute kT/2 each, giving 5kT/2.",
+    "optionRationales": [
+      "Five active quadratic degrees contribute kT/2 each, giving 5kT/2.",
+      "Includes translation only",
+      "Includes a vibrational contribution excluded here",
+      "Omits equipartition factor one-half"
+    ],
+    "revision": "For a rigid diatomic molecule in the classical rotation regime, f=5 and mean thermal energy=fkT/2.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-150",
+    "chapterId": "tg-physics-14",
+    "subject": "physics",
+    "clauseId": "tg26-p14-04",
+    "stem": "For a classical monatomic ideal gas, what is molar Cv?",
+    "choices": [
+      "5R/2",
+      "3R/2",
+      "R",
+      "3R"
+    ],
+    "correctIndex": 1,
+    "solution": "U=3nRT/2, so molar Cv=3R/2.",
+    "optionRationales": [
+      "This is Cp",
+      "U=3nRT/2, so molar Cv=3R/2.",
+      "This is Cp−Cv",
+      "Omits one-half"
+    ],
+    "revision": "For an ideal gas Cp−Cv=R per mole.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-151",
+    "chapterId": "tg-physics-15",
+    "subject": "physics",
+    "clauseId": "tg26-p15-02",
+    "stem": "Two coherent waves each of amplitude 3 cm arrive in opposite phase at a point. Resultant amplitude?",
+    "choices": [
+      "6 cm",
+      "3 cm",
+      "0 cm",
+      "9 cm"
+    ],
+    "correctIndex": 2,
+    "solution": "Equal displacements of opposite phase cancel.",
+    "optionRationales": [
+      "In-phase sum",
+      "Ignores second wave",
+      "Equal displacements of opposite phase cancel.",
+      "Multiplies amplitudes"
+    ],
+    "revision": "Superposition adds instantaneous displacements.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-152",
+    "chapterId": "tg-physics-17",
+    "subject": "physics",
+    "clauseId": "tg26-p17-02",
+    "stem": "A plane wavefront reflects from a stationary plane mirror. Which angles are equal?",
+    "choices": [
+      "Incidence and refraction in every medium",
+      "Incidence and its complement always",
+      "Reflection and 90° always",
+      "Incidence and reflection measured from normal"
+    ],
+    "correctIndex": 3,
+    "solution": "Huygens construction for reflection gives equality of normal-referenced angles.",
+    "optionRationales": [
+      "Refraction follows Snell's law",
+      "Only equal at 45°",
+      "Not generally grazing",
+      "Huygens construction for reflection gives equality of normal-referenced angles."
+    ],
+    "revision": "Wavefront geometry yields the law of reflection.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-153",
+    "chapterId": "tg-physics-18",
+    "subject": "physics",
+    "clauseId": "tg26-p18-01",
+    "stem": "An isolated neutral conductor is brought near a positive charge without contact or grounding. Its total charge becomes?",
+    "choices": [
+      "Zero",
+      "Positive",
+      "Negative",
+      "Equal to the nearby charge"
+    ],
+    "correctIndex": 0,
+    "solution": "Induction redistributes charge, but no net charge enters or leaves.",
+    "optionRationales": [
+      "Induction redistributes charge, but no net charge enters or leaves.",
+      "No charge transferred",
+      "No grounding or transfer",
+      "Induction does not create equal net charge"
+    ],
+    "revision": "Charge separation is not net charging.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-154",
+    "chapterId": "tg-physics-18",
+    "subject": "physics",
+    "clauseId": "tg26-p18-03",
+    "stem": "Where is the electrostatic field strongest in a correctly drawn field-line diagram with uniform line convention?",
+    "choices": [
+      "Where lines cross",
+      "Where lines are most closely spaced",
+      "Where lines end without charges",
+      "Where lines are farthest apart"
+    ],
+    "correctIndex": 1,
+    "solution": "Line density represents field magnitude.",
+    "optionRationales": [
+      "A field has a unique direction at a nonzero-field point",
+      "Line density represents field magnitude.",
+      "Field lines terminate on charges or at infinity",
+      "Sparse lines indicate weaker field"
+    ],
+    "revision": "Field-line spacing is a qualitative magnitude indicator.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-155",
+    "chapterId": "tg-physics-18",
+    "subject": "physics",
+    "clauseId": "tg26-p18-06",
+    "stem": "An ideal infinite plane sheet carries uniform surface charge density σ in vacuum. Field magnitude on either side?",
+    "choices": [
+      "σ/ε₀",
+      "0",
+      "σ/(2ε₀)",
+      "σ/(4πε₀)"
+    ],
+    "correctIndex": 2,
+    "solution": "A pillbox has equal flux through two faces, 2EA=σA/ε₀.",
+    "optionRationales": [
+      "This corresponds to field just outside an isolated conductor surface with appropriate conditions",
+      "Nonzero charge produces field",
+      "A pillbox has equal flux through two faces, 2EA=σA/ε₀.",
+      "Incorrect geometrical factor"
+    ],
+    "revision": "Use symmetry and a Gaussian pillbox for a uniform infinite sheet.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-156",
+    "chapterId": "tg-physics-19",
+    "subject": "physics",
+    "clauseId": "tg26-p19-01",
+    "stem": "A point charge 2 μC is 0.3 m away. Potential relative to infinity, k=9×10⁹?",
+    "choices": [
+      "6000 V",
+      "200000 V",
+      "0 V",
+      "60000 V"
+    ],
+    "correctIndex": 3,
+    "solution": "V=kq/r=18000/0.3=60000 V.",
+    "optionRationales": [
+      "Decimal error",
+      "Uses inverse square numerical factor",
+      "Positive charge gives positive potential",
+      "V=kq/r=18000/0.3=60000 V."
+    ],
+    "revision": "Point-charge potential scales as 1/r, unlike field.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-157",
+    "chapterId": "tg-physics-19",
+    "subject": "physics",
+    "clauseId": "tg26-p19-02",
+    "stem": "A charge moves along an equipotential surface. Work done by the electrostatic field?",
+    "choices": [
+      "Zero",
+      "Always positive",
+      "Always negative",
+      "Depends only on path length"
+    ],
+    "correctIndex": 0,
+    "solution": "W=−qΔV and ΔV=0.",
+    "optionRationales": [
+      "W=−qΔV and ΔV=0.",
+      "No potential difference",
+      "No potential difference",
+      "Electrostatic work depends on endpoints"
+    ],
+    "revision": "Field is perpendicular to equipotential surfaces where nonzero.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-158",
+    "chapterId": "tg-physics-19",
+    "subject": "physics",
+    "clauseId": "tg26-p19-04",
+    "stem": "What is electric field inside the bulk of a conductor in electrostatic equilibrium?",
+    "choices": [
+      "Uniform nonzero for every conductor",
+      "Zero",
+      "Infinite",
+      "Equal to surface charge density"
+    ],
+    "correctIndex": 1,
+    "solution": "Free charges rearrange until internal electrostatic field vanishes.",
+    "optionRationales": [
+      "Would drive charge motion",
+      "Free charges rearrange until internal electrostatic field vanishes.",
+      "Not a physical equilibrium field",
+      "Charge density has different units"
+    ],
+    "revision": "Electrostatic equilibrium requires zero field in conducting material.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-159",
+    "chapterId": "tg-physics-19",
+    "subject": "physics",
+    "clauseId": "tg26-p19-06",
+    "stem": "What is the role of the insulating moving belt in a Van de Graaff generator?",
+    "choices": [
+      "Keep the terminal permanently uncharged",
+      "Produce a magnetic field as its main purpose",
+      "Transport charge to the high-voltage terminal",
+      "Convert the terminal into a resistor"
+    ],
+    "correctIndex": 2,
+    "solution": "The belt conveys charge to the conducting dome, increasing its potential.",
+    "optionRationales": [
+      "Opposite purpose",
+      "The device is electrostatic",
+      "The belt conveys charge to the conducting dome, increasing its potential.",
+      "The dome stores charge"
+    ],
+    "revision": "A Van de Graaff generator transfers charge to a large conducting terminal.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-160",
+    "chapterId": "tg-physics-20",
+    "subject": "physics",
+    "clauseId": "tg26-p20-06",
+    "stem": "A uniform potentiometer wire has potential gradient 0.02 V/cm. At balance length 75 cm, what emf is measured?",
+    "choices": [
+      "3.75 V",
+      "0.267 V",
+      "75 V",
+      "1.5 V"
+    ],
+    "correctIndex": 3,
+    "solution": "E=gradient×length=0.02×75=1.5 V.",
+    "optionRationales": [
+      "Incorrect ratio",
+      "Inverts length dependence",
+      "Length is not voltage",
+      "E=gradient×length=0.02×75=1.5 V."
+    ],
+    "revision": "At null balance a potentiometer measures emf without drawing current from the test cell.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-161",
+    "chapterId": "tg-physics-21",
+    "subject": "physics",
+    "clauseId": "tg26-p21-04",
+    "stem": "Two long parallel wires carry currents in the same direction. What is their mutual magnetic force?",
+    "choices": [
+      "Attractive",
+      "Repulsive",
+      "Zero at every separation",
+      "Perpendicular to their plane"
+    ],
+    "correctIndex": 0,
+    "solution": "Each wire experiences force toward the other by the right-hand rule.",
+    "optionRationales": [
+      "Each wire experiences force toward the other by the right-hand rule.",
+      "Opposite currents repel",
+      "Nonzero currents produce fields",
+      "Force lies along separation"
+    ],
+    "revision": "Parallel like-direction currents attract.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-162",
+    "chapterId": "tg-physics-21",
+    "subject": "physics",
+    "clauseId": "tg26-p21-05",
+    "stem": "A 10-turn coil of area 0.02 m² carries 2 A. Its magnetic moment magnitude?",
+    "choices": [
+      "0.04 A m²",
+      "0.4 A m²",
+      "4 A m²",
+      "0.2 A m²"
+    ],
+    "correctIndex": 1,
+    "solution": "m=NIA=10×2×0.02=0.4.",
+    "optionRationales": [
+      "Omits turns",
+      "m=NIA=10×2×0.02=0.4.",
+      "Decimal error",
+      "Omits current"
+    ],
+    "revision": "Coil moment equals number of turns times current times area.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-163",
+    "chapterId": "tg-physics-22",
+    "subject": "physics",
+    "clauseId": "tg26-p22-01",
+    "stem": "Far from a short bar magnet, the axial dipole field scales with distance r approximately how?",
+    "choices": [
+      "1/r",
+      "1/r²",
+      "1/r³",
+      "Constant"
+    ],
+    "correctIndex": 2,
+    "solution": "The leading magnetic dipole field varies as inverse cube of distance.",
+    "optionRationales": [
+      "Not dipole scaling",
+      "Monopole-like scaling",
+      "The leading magnetic dipole field varies as inverse cube of distance.",
+      "Field decreases with distance"
+    ],
+    "revision": "The far field of a bar magnet is approximately dipolar.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-164",
+    "chapterId": "tg-physics-22",
+    "subject": "physics",
+    "clauseId": "tg26-p22-05",
+    "stem": "Why is soft iron often used as an electromagnet core?",
+    "choices": [
+      "It retains maximum magnetism after current stops",
+      "It is strongly diamagnetic",
+      "It blocks all magnetic flux",
+      "High permeability and relatively low retentivity"
+    ],
+    "correctIndex": 3,
+    "solution": "Soft iron concentrates flux and can be readily demagnetised.",
+    "optionRationales": [
+      "Permanent magnets need stronger retentivity",
+      "Soft iron is ferromagnetic",
+      "High permeability supports flux",
+      "Soft iron concentrates flux and can be readily demagnetised."
+    ],
+    "revision": "Electromagnets benefit from reversible magnetisation.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-165",
+    "chapterId": "tg-physics-23",
+    "subject": "physics",
+    "clauseId": "tg26-p23-05",
+    "stem": "A rotating coil generator doubles angular speed while N, B and A are fixed. Peak induced emf changes how?",
+    "choices": [
+      "Doubles",
+      "Halves",
+      "Quadruples",
+      "Unchanged"
+    ],
+    "correctIndex": 0,
+    "solution": "For sinusoidal rotation εpeak=NBAω.",
+    "optionRationales": [
+      "For sinusoidal rotation εpeak=NBAω.",
+      "Inverts proportionality",
+      "Squares frequency",
+      "Speed determines flux-change rate"
+    ],
+    "revision": "Generator emf depends on rate of change of magnetic flux.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-166",
+    "chapterId": "tg-physics-24",
+    "subject": "physics",
+    "clauseId": "tg26-p24-01",
+    "stem": "A sinusoidal current has peak 10√2 A. What is its RMS value?",
+    "choices": [
+      "20 A",
+      "10 A",
+      "5 A",
+      "10√2 A"
+    ],
+    "correctIndex": 1,
+    "solution": "For a sinusoid Irms=Ipeak/√2.",
+    "optionRationales": [
+      "Multiplies instead of divides",
+      "For a sinusoid Irms=Ipeak/√2.",
+      "Uses wrong factor",
+      "Peak is not RMS"
+    ],
+    "revision": "RMS current gives equivalent heating in a resistor.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-167",
+    "chapterId": "tg-physics-24",
+    "subject": "physics",
+    "clauseId": "tg26-p24-02",
+    "stem": "In a purely capacitive AC circuit, current phase relative to voltage?",
+    "choices": [
+      "Lags by 90°",
+      "In phase",
+      "Leads by 90°",
+      "Opposite phase"
+    ],
+    "correctIndex": 2,
+    "solution": "i=C dv/dt, so sinusoidal current leads voltage by π/2.",
+    "optionRationales": [
+      "Inductive behaviour",
+      "Resistive behaviour",
+      "i=C dv/dt, so sinusoidal current leads voltage by π/2.",
+      "Not the derivative phase"
+    ],
+    "revision": "Capacitive current leads voltage.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-168",
+    "chapterId": "tg-physics-26",
+    "subject": "physics",
+    "clauseId": "tg26-p26-01",
+    "stem": "Which observation supports a threshold frequency in the photoelectric effect?",
+    "choices": [
+      "Any frequency ejects electrons if intensity is high enough in the ordinary regime",
+      "Emission requires heating to boiling",
+      "Threshold is independent of metal",
+      "Below threshold, increasing light intensity alone cannot eject photoelectrons in the ordinary single-photon regime"
+    ],
+    "correctIndex": 3,
+    "solution": "Each photon needs sufficient energy to overcome work function.",
+    "optionRationales": [
+      "Contradicts single-photon threshold",
+      "Photoemission is not boiling",
+      "Work function depends on material",
+      "Each photon needs sufficient energy to overcome work function."
+    ],
+    "revision": "Photoelectric threshold follows hf₀=work function.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-169",
+    "chapterId": "tg-physics-26",
+    "subject": "physics",
+    "clauseId": "tg26-p26-02",
+    "stem": "For fixed above-threshold frequency, increasing incident light intensity in a standard unsaturated photoelectric experiment primarily increases what?",
+    "choices": [
+      "Photoelectric saturation current",
+      "Maximum electron kinetic energy",
+      "Stopping potential magnitude",
+      "Work function"
+    ],
+    "correctIndex": 0,
+    "solution": "More photons per second produce more emitted electrons, while photon energy stays fixed.",
+    "optionRationales": [
+      "More photons per second produce more emitted electrons, while photon energy stays fixed.",
+      "Depends on frequency",
+      "Depends on maximum kinetic energy",
+      "Material property"
+    ],
+    "revision": "Intensity governs emission rate, frequency governs maximum kinetic energy.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-170",
+    "chapterId": "tg-physics-27",
+    "subject": "physics",
+    "clauseId": "tg26-p27-02",
+    "stem": "In the Bohr model of hydrogen, what is energy of the n=2 state if ground energy is −13.6 eV?",
+    "choices": [
+      "−6.8 eV",
+      "−3.4 eV",
+      "3.4 eV",
+      "−54.4 eV"
+    ],
+    "correctIndex": 1,
+    "solution": "En=−13.6/n² eV, giving −3.4.",
+    "optionRationales": [
+      "Uses inverse n",
+      "En=−13.6/n² eV, giving −3.4.",
+      "Bound-state energy is negative",
+      "Multiplies by n²"
+    ],
+    "revision": "Hydrogen Bohr energy scales as −1/n².",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-171",
+    "chapterId": "tg-physics-27",
+    "subject": "physics",
+    "clauseId": "tg26-p27-04",
+    "stem": "Bohr quantisation can be interpreted using which standing-wave condition for an electron orbit of radius r?",
+    "choices": [
+      "2πr=λ/n",
+      "πr=nλ always",
+      "2πr=nλ",
+      "2r=λ for all n"
+    ],
+    "correctIndex": 2,
+    "solution": "An integer number of wavelengths must fit the circumference.",
+    "optionRationales": [
+      "Inverts integer relation",
+      "Uses half circumference",
+      "An integer number of wavelengths must fit the circumference.",
+      "Does not express general quantisation"
+    ],
+    "revision": "The de Broglie standing-wave picture motivates quantised angular momentum.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-172",
+    "chapterId": "tg-physics-28",
+    "subject": "physics",
+    "clauseId": "tg26-p28-01",
+    "stem": "A nucleus has mass number 56 and atomic number 26. Neutron number?",
+    "choices": [
+      "26",
+      "56",
+      "82",
+      "30"
+    ],
+    "correctIndex": 3,
+    "solution": "N=A−Z=56−26=30.",
+    "optionRationales": [
+      "Proton count",
+      "Total nucleon count",
+      "Adds rather than subtracts",
+      "N=A−Z=56−26=30."
+    ],
+    "revision": "Mass number counts protons plus neutrons.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-173",
+    "chapterId": "tg-physics-29",
+    "subject": "physics",
+    "clauseId": "tg26-p29-01",
+    "stem": "Adding a small concentration of phosphorus to pure silicon typically produces which semiconductor?",
+    "choices": [
+      "n-type",
+      "p-type",
+      "An insulator in every case",
+      "A pure intrinsic crystal"
+    ],
+    "correctIndex": 0,
+    "solution": "Pentavalent phosphorus supplies donor electrons in silicon.",
+    "optionRationales": [
+      "Pentavalent phosphorus supplies donor electrons in silicon.",
+      "Trivalent acceptors produce p-type",
+      "Donors enhance conductivity",
+      "Doping makes it extrinsic"
+    ],
+    "revision": "Donor impurities increase electron concentration.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-174",
+    "chapterId": "tg-physics-29",
+    "subject": "physics",
+    "clauseId": "tg26-p29-03",
+    "stem": "An ideal full-wave rectifier receives a 50 Hz sinusoidal input. Fundamental repetition frequency of rectified pulses?",
+    "choices": [
+      "50 Hz",
+      "100 Hz",
+      "25 Hz",
+      "0 Hz"
+    ],
+    "correctIndex": 1,
+    "solution": "Both half-cycles become pulses of the same polarity, two per input cycle.",
+    "optionRationales": [
+      "Half-wave pulse rate",
+      "Both half-cycles become pulses of the same polarity, two per input cycle.",
+      "Incorrect division",
+      "Rectified output has ripple without filtering"
+    ],
+    "revision": "Full-wave rectification doubles pulse repetition frequency.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-175",
+    "chapterId": "tg-physics-29",
+    "subject": "physics",
+    "clauseId": "tg26-p29-04",
+    "stem": "Why is a Zener diode connected in reverse breakdown for voltage regulation?",
+    "choices": [
+      "It has zero current throughout breakdown",
+      "Its resistance is infinite in breakdown",
+      "Its voltage is approximately constant over a specified current range",
+      "It generates arbitrary voltage independent of circuit"
+    ],
+    "correctIndex": 2,
+    "solution": "The reverse breakdown voltage remains nearly constant with suitable series current limiting.",
+    "optionRationales": [
+      "Breakdown permits current",
+      "Dynamic resistance is small, not infinite",
+      "The reverse breakdown voltage remains nearly constant with suitable series current limiting.",
+      "Circuit and ratings constrain voltage"
+    ],
+    "revision": "Zener regulation requires controlled reverse current.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-176",
+    "chapterId": "tg-physics-29",
+    "subject": "physics",
+    "clauseId": "tg26-p29-06",
+    "stem": "For sustained oscillation in a basic feedback oscillator, what is required at the oscillation frequency in the ideal steady-state model?",
+    "choices": [
+      "Zero loop gain",
+      "Net phase shift π with positive loop gain magnitude one",
+      "No feedback path",
+      "Loop gain magnitude one and net phase shift 0 modulo 2π"
+    ],
+    "correctIndex": 3,
+    "solution": "The Barkhausen steady-state condition requires unity complex loop gain.",
+    "optionRationales": [
+      "No regenerative signal",
+      "Wrong net phase for regeneration",
+      "Feedback oscillator requires a loop",
+      "The Barkhausen steady-state condition requires unity complex loop gain."
+    ],
+    "revision": "Startup generally needs gain above unity, with nonlinear stabilisation.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-177",
+    "chapterId": "tg-physics-30",
+    "subject": "physics",
+    "clauseId": "tg26-p30-01",
+    "stem": "What is the principal function of a receiver in a communication system?",
+    "choices": [
+      "Recover information from the received signal",
+      "Erase the message before transmission",
+      "Create the original message at the transmitting source",
+      "Replace the channel with an unrelated signal"
+    ],
+    "correctIndex": 0,
+    "solution": "A receiver selects, processes and recovers transmitted information.",
+    "optionRationales": [
+      "A receiver selects, processes and recovers transmitted information.",
+      "Opposite communication goal",
+      "Source is at transmitter",
+      "Does not recover information"
+    ],
+    "revision": "A basic chain includes source, transmitter, channel and receiver.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-phys-178",
+    "chapterId": "tg-physics-30",
+    "subject": "physics",
+    "clauseId": "tg26-p30-04",
+    "stem": "What does an envelope detector recover from a conventional AM signal with adequate carrier and no overmodulation?",
+    "choices": [
+      "The carrier frequency alone as the message",
+      "The message waveform from the varying amplitude envelope",
+      "A constant DC level with no message variation",
+      "The instantaneous phase of an FM signal"
+    ],
+    "correctIndex": 1,
+    "solution": "The AM envelope follows message variations; detection and filtering recover baseband.",
+    "optionRationales": [
+      "Carrier is not the baseband message",
+      "The AM envelope follows message variations; detection and filtering recover baseband.",
+      "Envelope varies",
+      "FM requires frequency-sensitive detection"
+    ],
+    "revision": "Envelope detection is suitable for conventional AM under appropriate modulation conditions.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  }
+]

@@ -379,7 +379,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "How many three-position codes can be formed from digits 0–5 without repetition? Leading zero is allowed.",
-      "solution": "6×5×4=120.",
+      "solution": "The first position has six possible digits, including zero. The second has five remaining digits and the third has four. Multiply the independent counts: 6 × 5 × 4 = 120. A leading zero is permitted because this is a code, not an integer.",
       "answer": {
         "type": "numeric",
         "value": "120"
@@ -400,7 +400,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Using digits 0,1,2,3,4 without repetition, count three-digit even integers.",
-      "solution": "Units zero gives 4×3=12; units 2 or 4 gives 2×3×3=18; total 30.",
+      "solution": "Split into disjoint cases. With units digit 0, the hundreds and tens positions have 4 and 3 choices, giving 12. With units digit 2 or 4, there are 2 choices for units, 3 nonzero choices for hundreds and 3 for tens, giving 18. Total = 12 + 18 = 30.",
       "answer": {
         "type": "numeric",
         "value": "30"
@@ -421,7 +421,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Arrange seven distinct books on a shelf with two specified books adjacent. How many arrangements?",
-      "solution": "Six objects including the block: 6!×2=1440.",
+      "solution": "Treat the adjacent pair as one block, leaving six distinct objects to arrange in 6! ways. The two books can switch positions within the block in 2! ways. Hence 6! × 2! = 1440.",
       "answer": {
         "type": "numeric",
         "value": "1440"
@@ -442,7 +442,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find the number of distinct permutations of the letters in LEVEL.",
-      "solution": "5!/(2!2!)=30.",
+      "solution": "LEVEL contains five letters, with two identical Ls and two identical Es. Counting all five letters as distinct gives 5! but each arrangement is repeated 2! × 2! times. Divide to get 120/4 = 30.",
       "answer": {
         "type": "numeric",
         "value": "30"
@@ -463,7 +463,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Six distinct people sit at a round table; rotations equivalent, reflections distinct. Two specified people must not sit adjacent. Count arrangements.",
-      "solution": "All 5!=120; adjacent 4!×2=48; difference 72.",
+      "solution": "Fix one person to remove rotational equivalence, giving 5! = 120 circular arrangements. For adjacent arrangements treat the pair as a block among five objects, giving 4! × 2 = 48. Subtract the forbidden cases: 120−48 = 72.",
       "answer": {
         "type": "numeric",
         "value": "72"
@@ -484,7 +484,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "How many committees of three can be selected from eight distinct people?",
-      "solution": "8×7×6/(3×2×1)=56.",
+      "solution": "A committee is an unordered selection. The ordered choices number 8 × 7 × 6; each committee appears in 3! orders. Therefore C(8,3) = 336/6 = 56.",
       "answer": {
         "type": "numeric",
         "value": "56"
@@ -505,7 +505,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Choose four students from five girls and five boys, exactly two from each. Find the count.",
-      "solution": "C(5,2)²=100.",
+      "solution": "Choose two girls in C(5,2) = 10 ways and independently two boys in C(5,2) = 10 ways. Each resulting group has a unique pair of selections, so multiply to obtain 100.",
       "answer": {
         "type": "numeric",
         "value": "100"
@@ -526,7 +526,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A committee of four is chosen from ten people. Two specified people cannot both be excluded. Find the count.",
-      "solution": "C(10,4)−C(8,4)=210−70=140.",
+      "solution": "Count all C(10,4) = 210 committees. The forbidden ones exclude both specified people, so choose all four members from the other eight: C(8,4) = 70. The complement has 210−70 = 140 committees.",
       "answer": {
         "type": "numeric",
         "value": "140"
@@ -547,7 +547,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A 20 N constant force acts at 60° to a 5 m displacement. Find work in J.",
-      "solution": "20×5×0.5=50.",
+      "solution": "Work is the dot product W = Fs cos θ. Only the component of the force along the displacement contributes. Substitute θ = 60°: 20 × 5 × 1/2 = 50 J, positive because the parallel component points along the displacement.",
       "answer": {
         "type": "numeric",
         "value": "50"
@@ -568,7 +568,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "F(x)=4x N along the x-axis. Find work in J from x=1 m to x=3 m.",
-      "solution": "Integral of 4x is 2x²; difference 18−2=16.",
+      "solution": "For a variable force use W = ∫ F(x) dx over the given interval. An antiderivative of 4x is 2x². Evaluate at 3 and 1: 2(3²)−2(1²) = 18−2 = 16 J. Do not multiply the endpoint force by the entire displacement.",
       "answer": {
         "type": "numeric",
         "value": "16"
@@ -589,7 +589,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Force components (3,4) N act on a body with velocity (2,−1) m/s. Find power in W.",
-      "solution": "Dot product=6−4=2.",
+      "solution": "Instantaneous power is P = F · v. Multiply corresponding Cartesian components and add: 3×2 + 4×(−1) = 6−4 = 2 W. The negative y-component contribution reflects opposite force and velocity directions.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -610,7 +610,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A body starts from rest, loses 80 J of gravitational potential energy and experiences −30 J nonconservative work. Find final kinetic energy in J.",
-      "solution": "80−30=50.",
+      "solution": "The mechanical energy balance is ΔK + ΔU = W_nonconservative. Here ΔU = −80 J, W_nonconservative = −30 J and the initial kinetic energy is zero. Thus K_final = −30−(−80) = 50 J.",
       "answer": {
         "type": "numeric",
         "value": "50"
@@ -631,7 +631,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "An ideal spring of 300 N/m is compressed by 0.2 m. Find energy stored in J.",
-      "solution": "½×300×0.04=6.",
+      "solution": "For an ideal Hooke-law spring, stored energy relative to its relaxed state is U = kx²/2. Substitute k = 300 N/m and x = 0.2 m: 300(0.2)²/2 = 6 J. Equal extension and compression magnitudes store equal energy.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -652,7 +652,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A mass on a light string completes a frictionless vertical circle of radius 3 m. Taking g=10 m/s², find minimum bottom speed squared in m²/s².",
-      "solution": "At top v²=gr; energy difference gives bottom v²=gr+4gr=5gr=150.",
+      "solution": "At the top, the limiting taut-string case has zero tension, so mg = mv_top²/r and v_top² = gr. The top is 2r higher than the bottom. Energy conservation gives v_bottom² = v_top² + 4gr = 5gr = 150 m²/s².",
       "answer": {
         "type": "numeric",
         "value": "150"
@@ -673,7 +673,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A 3 kg body moving at 4 m/s strikes a stationary 1 kg body and sticks. Find kinetic energy lost in J.",
-      "solution": "Initial K=24 J. Common velocity=3 m/s. Final K=18 J. Loss=6 J.",
+      "solution": "Conservation of momentum gives 3×4 = (3+1)v, so the common speed is 3 m/s. Initial kinetic energy is 24 J; final kinetic energy is (1/2)×4×3² = 18 J. The loss is 24−18 = 6 J. Kinetic energy is not conserved in a perfectly inelastic collision.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -694,7 +694,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Two bodies approach at relative speed 10 m/s and coefficient of restitution 0.6. Find relative separation speed in m/s.",
-      "solution": "e×approach speed=0.6×10=6.",
+      "solution": "The restitution coefficient is relative separation speed divided by relative approach speed along the line of impact. Hence separation speed = 0.6 × 10 = 6 m/s, not the speed of either individual body.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -715,7 +715,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A system absorbs 500 J heat and does 200 J work on the surroundings. Find ΔU in J.",
-      "solution": "q=+500, w=−200, ΔU=300.",
+      "solution": "Use ΔU = q + w with work on the system positive. Heat absorbed gives q = +500 J; work performed by the system gives w = −200 J. Therefore ΔU = +300 J.",
       "answer": {
         "type": "numeric",
         "value": "300"
@@ -736,7 +736,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A system loses 150 J heat while 230 J work is done on it. Find ΔU in J.",
-      "solution": "−150+230=80.",
+      "solution": "Under the chemistry sign convention, heat leaving the system gives q = −150 J and work on it gives w = +230 J. The first law gives ΔU = q + w = +80 J.",
       "answer": {
         "type": "numeric",
         "value": "80"
@@ -757,7 +757,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A→B has ΔH=−45 kJ; B→C has ΔH=+20 kJ. Find ΔH for C→A in kJ.",
-      "solution": "A→C=−25; reverse=+25.",
+      "solution": "Enthalpy is a state function. Add the A→B and B→C changes to get ΔH(A→C) = −45 + 20 = −25 kJ. Reversing the process changes the sign, giving ΔH(C→A) = +25 kJ.",
       "answer": {
         "type": "numeric",
         "value": "25"
@@ -778,7 +778,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For A+2B→C, formation enthalpies are −10, −25, −90 kJ/mol. Find reaction enthalpy in kJ/mol of reaction.",
-      "solution": "−90−(−10−50)=−30.",
+      "solution": "Reaction enthalpy equals the stoichiometric sum of formation enthalpies of products minus reactants. Thus ΔH = −90−[(−10)+2(−25)] = −90+60 = −30 kJ/mol of reaction. Include the coefficient 2 on B.",
       "answer": {
         "type": "numeric",
         "value": "-30"
@@ -798,8 +798,8 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "For a reaction at constant temperature, ΔU=−50 kJ/mol, Δn_g=2 and RT=2.5 kJ/mol. Neglect condensed-phase PV changes. Find ΔH in kJ/mol.",
-      "solution": "−50+2×2.5=−45.",
+      "stem": "For a reaction involving ideal gases at constant temperature, ΔU=−50 kJ/mol, Δn_g=2 and RT=2.5 kJ/mol. Neglect condensed-phase PV changes. Find ΔH in kJ/mol.",
+      "solution": "For ideal gases at constant temperature with negligible condensed-phase PV changes, H = U + PV gives ΔH = ΔU + Δn_g RT. Here Δn_g is gaseous product moles minus reactant moles per mole of reaction. Substitute −50 + 2×2.5 = −45 kJ/mol.",
       "answer": {
         "type": "numeric",
         "value": "-45"
@@ -820,7 +820,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "At 300 K, ΔH=15 kJ/mol and ΔS=70 J/(mol K). Find ΔG in kJ/mol.",
-      "solution": "15−300×0.070=−6.",
+      "solution": "Use ΔG = ΔH−TΔS. First convert 70 J/(mol K) to 0.070 kJ/(mol K), so the units agree. Then ΔG = 15−300×0.070 = −6 kJ/mol.",
       "answer": {
         "type": "numeric",
         "value": "-6"
@@ -841,7 +841,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Assume ΔH=48 kJ/mol and ΔS=120 J/(mol K) are constant. Find the temperature in K where ΔG=0.",
-      "solution": "T=48/0.120=400.",
+      "solution": "Set ΔG = ΔH−TΔS = 0 and solve for T. Convert ΔS to 0.120 kJ/(mol K). With the stated constant-parameter assumption, the threshold is 48/0.120 = 400 K.",
       "answer": {
         "type": "numeric",
         "value": "400"
@@ -862,7 +862,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "At 500 K, ΔH=−40 kJ/mol and ΔS=−60 J/(mol K). Find ΔG in kJ/mol.",
-      "solution": "−40−500×(−0.060)=−10.",
+      "solution": "Convert −60 J/(mol K) to −0.060 kJ/(mol K). Then ΔG = −40−500(−0.060) = −40+30 = −10 kJ/mol. Negative entropy change raises ΔG relative to ΔH at positive temperature.",
       "answer": {
         "type": "numeric",
         "value": "-10"

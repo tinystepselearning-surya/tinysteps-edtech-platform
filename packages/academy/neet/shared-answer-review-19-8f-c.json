@@ -1,0 +1,2287 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "q-refraction-critical-angle",
+      "sourceFile": "jee-sixteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Light travels from glass of refractive index 1.5 toward air of index 1.0. At what incidence angle measured from the normal is total internal reflection possible?",
+        "choices": [
+          {
+            "text": "30°",
+            "rationale": "Below critical."
+          },
+          {
+            "text": "60°",
+            "rationale": "Correct."
+          },
+          {
+            "text": "0°",
+            "rationale": "Normal incidence."
+          },
+          {
+            "text": "20°",
+            "rationale": "Below critical."
+          }
+        ],
+        "correct": 1,
+        "solution": "Critical angle is arcsin(2/3), approximately 41.8°. Incidence must exceed it.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-ray-optics"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Critical angle arcsin(1/1.5)≈41.8°; of the options only 60° exceeds it.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-telescope-normal-adjustment",
+      "sourceFile": "jee-sixteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "An astronomical telescope in normal adjustment has objective focal length 80 cm and eyepiece focal length 4 cm. Find angular magnification magnitude.",
+        "choices": [
+          {
+            "text": "84",
+            "rationale": "Tube length in cm."
+          },
+          {
+            "text": "76",
+            "rationale": "Difference of focal lengths."
+          },
+          {
+            "text": "20",
+            "rationale": "Correct."
+          },
+          {
+            "text": "1/20",
+            "rationale": "Ratio reversed."
+          }
+        ],
+        "correct": 2,
+        "solution": "|M|=fo/fe=20.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-optical-instruments"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Normal adjustment magnification magnitude fo/fe=80/4=20.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-young-fringe-ratio",
+      "sourceFile": "jee-sixteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "In Young's experiment, wavelength increases by a factor of 1.5 while slit separation doubles; screen distance is unchanged. What is new fringe spacing divided by old?",
+        "choices": [
+          {
+            "text": "3",
+            "rationale": "Multiplies rather than divides separation."
+          },
+          {
+            "text": "1.5",
+            "rationale": "Ignores separation."
+          },
+          {
+            "text": "2/3",
+            "rationale": "Wrong ratio."
+          },
+          {
+            "text": "3/4",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "β=λD/d; ratio=1.5/2=0.75.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-wave-optics"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Fringe spacing β=λD/d; new/old=1.5/2=3/4.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-polarizer-three-axes",
+      "sourceFile": "jee-sixteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Unpolarized light of intensity 160 W/m² passes through ideal polarizers with axes at 0°, 45° and 90° respectively. Find final intensity.",
+        "choices": [
+          {
+            "text": "20 W/m²",
+            "rationale": "Correct."
+          },
+          {
+            "text": "0 W/m²",
+            "rationale": "Ignores intermediate polarizer."
+          },
+          {
+            "text": "40 W/m²",
+            "rationale": "Stops after second."
+          },
+          {
+            "text": "80 W/m²",
+            "rationale": "Stops after first."
+          }
+        ],
+        "correct": 0,
+        "solution": "First transmits 80; second transmits 40; third transmits 20 using the successive relative angles.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-polarization"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "First polarizer transmits 80 W/m²; successive 45° differences each multiply by cos²45°=1/2; final 20 W/m².",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-halogen-bond-structure",
+      "sourceFile": "jee-sixteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which compound has a C–Cl bond directly on an aromatic ring?",
+        "choices": [
+          {
+            "text": "Chloroethane",
+            "rationale": "Aliphatic carbon."
+          },
+          {
+            "text": "Chlorobenzene",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Benzyl chloride",
+            "rationale": "Side-chain carbon."
+          },
+          {
+            "text": "Chloromethane",
+            "rationale": "Aliphatic carbon."
+          }
+        ],
+        "correct": 1,
+        "solution": "Chlorobenzene has Cl on an aromatic sp² carbon.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-halogen-bond"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "In chlorobenzene Cl is bonded directly to an aromatic sp² carbon; benzyl chloride has a benzylic sp³ carbon.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-sn2-kinetic-ratio",
+      "sourceFile": "jee-sixteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A reaction follows simple SN2 kinetics. Substrate concentration doubles and nucleophile concentration triples. What is the initial-rate factor?",
+        "choices": [
+          {
+            "text": "2",
+            "rationale": "Ignores nucleophile."
+          },
+          {
+            "text": "3",
+            "rationale": "Ignores substrate."
+          },
+          {
+            "text": "6",
+            "rationale": "Correct."
+          },
+          {
+            "text": "5",
+            "rationale": "Factors multiply."
+          }
+        ],
+        "correct": 2,
+        "solution": "Rate=k[substrate][nucleophile], factor 2×3=6.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-substitution-mechanisms"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Rate=k[substrate][nucleophile]; factor 2×3=6.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-sn1-intermediate",
+      "sourceFile": "jee-sixteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which intermediate is characteristic of the conventional stepwise SN1 substitution mechanism?",
+        "choices": [
+          {
+            "text": "Carbanion",
+            "rationale": "Wrong charge."
+          },
+          {
+            "text": "Free radical",
+            "rationale": "Not the conventional ionic mechanism."
+          },
+          {
+            "text": "Concerted transition state only",
+            "rationale": "Describes a one-step pathway, not the intermediate."
+          },
+          {
+            "text": "Carbocation",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "Leaving-group ionisation produces a carbocation.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-substitution-mechanisms"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Conventional SN1 proceeds through carbocation formation followed by nucleophile attack.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-aryl-sn2-reason",
+      "sourceFile": "jee-sixteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Why is chlorobenzene generally resistant to ordinary SN2 substitution compared with a suitable primary haloalkane?",
+        "choices": [
+          {
+            "text": "Backside attack geometry and conjugation disfavour ordinary SN2",
+            "rationale": "Correct."
+          },
+          {
+            "text": "It has no C–Cl bond",
+            "rationale": "It does."
+          },
+          {
+            "text": "It always forms a stable phenyl carbocation",
+            "rationale": "Phenyl carbocations are unfavourable."
+          },
+          {
+            "text": "All halides react at equal rates",
+            "rationale": "Structure matters."
+          }
+        ],
+        "correct": 0,
+        "solution": "Backside attack at the aromatic sp² carbon is unfavourable and the C–Cl bond has partial double-bond character.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-halogen-bond"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Aryl sp² geometry and C–Cl conjugation disfavor ordinary backside SN2 attack.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-photoelectric-intensity",
+      "sourceFile": "jee-seventeenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For fixed photon frequency above threshold, what happens to maximum photoelectron kinetic energy when intensity doubles in the ordinary single-photon regime?",
+        "choices": [
+          {
+            "text": "Doubles",
+            "rationale": "Intensity changes photon arrival rate, not individual photon energy."
+          },
+          {
+            "text": "Remains unchanged",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Halves",
+            "rationale": "No inverse intensity dependence."
+          },
+          {
+            "text": "Becomes zero",
+            "rationale": "Frequency remains above threshold."
+          }
+        ],
+        "correct": 1,
+        "solution": "Kmax=hf−φ does not depend on intensity.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-photoelectric"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Kmax=hν−φ; intensity changes photon arrival rate rather than photon energy.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-matter-wave-momentum",
+      "sourceFile": "jee-seventeenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A particle's momentum magnitude triples. How does its de Broglie wavelength change?",
+        "choices": [
+          {
+            "text": "Triples",
+            "rationale": "Inverse relation."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Momentum changed."
+          },
+          {
+            "text": "Becomes one-third",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Becomes one-ninth",
+            "rationale": "Not inverse square."
+          }
+        ],
+        "correct": 2,
+        "solution": "λ=h/p, hence new wavelength is one-third the original.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-matter-waves"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "λ=h/p; tripling p reduces λ to one-third.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-electron-voltage-ratio",
+      "sourceFile": "jee-seventeenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Two electrons start from rest and gain kinetic energy through 25 V and 100 V respectively, remaining nonrelativistic. What is λ25/λ100?",
+        "choices": [
+          {
+            "text": "1/4",
+            "rationale": "Wrong dependence and direction."
+          },
+          {
+            "text": "1/2",
+            "rationale": "Ratio reversed."
+          },
+          {
+            "text": "4",
+            "rationale": "Not inverse linear in voltage."
+          },
+          {
+            "text": "2",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "λ proportional to 1/√V, so ratio=√(100/25)=2.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-matter-waves"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "For nonrelativistic electrons accelerated through V, λ∝1/√V; λ25/λ100=√(100/25)=2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-matter-wave-energy-mass",
+      "sourceFile": "jee-seventeenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Two nonrelativistic particles have equal kinetic energy and masses m and 4m. Find wavelength of the heavier divided by wavelength of the lighter.",
+        "choices": [
+          {
+            "text": "1/2",
+            "rationale": "Correct."
+          },
+          {
+            "text": "2",
+            "rationale": "Ratio reversed."
+          },
+          {
+            "text": "1/4",
+            "rationale": "Not inverse linear in mass."
+          },
+          {
+            "text": "1",
+            "rationale": "Equal energy does not imply equal momentum."
+          }
+        ],
+        "correct": 0,
+        "solution": "λ=h/√(2mK), so ratio=1/√4=1/2.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-matter-waves"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "At common K, λ=h/√(2mK); mass factor 4 gives wavelength factor 1/2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-alcohol-secondary-structure",
+      "sourceFile": "jee-seventeenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which compound is a secondary alcohol?",
+        "choices": [
+          {
+            "text": "Propan-1-ol",
+            "rationale": "Primary."
+          },
+          {
+            "text": "Propan-2-ol",
+            "rationale": "Correct."
+          },
+          {
+            "text": "2-methylpropan-2-ol",
+            "rationale": "Tertiary."
+          },
+          {
+            "text": "Phenol",
+            "rationale": "OH attached directly to aromatic carbon."
+          }
+        ],
+        "correct": 1,
+        "solution": "The OH-bearing carbon of propan-2-ol is bonded to two carbons.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-alcohol-phenol"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "The OH-bearing carbon of propan-2-ol has two carbon substituents.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-carbonyl-reduction-product",
+      "sourceFile": "jee-seventeenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Representative reduction of butan-2-one without carbon skeleton change gives which product?",
+        "choices": [
+          {
+            "text": "Butan-1-ol",
+            "rationale": "OH position wrong."
+          },
+          {
+            "text": "Butanal",
+            "rationale": "An aldehyde, not the expected reduction product."
+          },
+          {
+            "text": "Butan-2-ol",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Butanoic acid",
+            "rationale": "Not a reduction product."
+          }
+        ],
+        "correct": 2,
+        "solution": "Ketone carbonyl becomes CHOH, producing butan-2-ol.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-carbonyl-reactivity"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Ketone reduction converts C=O to CHOH while retaining skeleton, giving butan-2-ol.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-acid-inductive-position",
+      "sourceFile": "jee-seventeenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "In the same solvent and conditions, which is generally more acidic?",
+        "choices": [
+          {
+            "text": "4-chlorobutanoic acid only because its chain is longer",
+            "rationale": "Both have the same carbon count."
+          },
+          {
+            "text": "Butanoic acid",
+            "rationale": "Lacks the withdrawing chlorine."
+          },
+          {
+            "text": "Both chlorobutanoic acids necessarily have equal acidity",
+            "rationale": "Position matters."
+          },
+          {
+            "text": "2-chlorobutanoic acid compared with 4-chlorobutanoic acid",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "The closer chlorine substituent stabilises carboxylate more strongly through induction.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-carboxylic-acidity"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Electron-withdrawing chlorine stabilizes carboxylate more strongly when closer to COOH; 2-chloro is more acidic than 4-chloro.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-phenol-conjugate-base",
+      "sourceFile": "jee-seventeenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Why is phenol generally more acidic than cyclohexanol in comparable conditions?",
+        "choices": [
+          {
+            "text": "Phenoxide conjugate base has resonance stabilisation",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Cyclohexanol has no O–H bond",
+            "rationale": "It does."
+          },
+          {
+            "text": "Phenol is always fully dissociated in water",
+            "rationale": "It is a weak acid."
+          },
+          {
+            "text": "Cyclohexanol forms an aromatic conjugate base",
+            "rationale": "It does not."
+          }
+        ],
+        "correct": 0,
+        "solution": "Phenoxide has resonance delocalisation into the aromatic system; cyclohexoxide lacks that stabilisation.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-alcohol-phenol"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Phenoxide delocalises negative charge by resonance, stabilising the conjugate base relative to cyclohexoxide.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-rutherford-scattering-evidence",
+      "sourceFile": "jee-eighteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which observation in Rutherford scattering supported a small concentrated positive nucleus?",
+        "choices": [
+          {
+            "text": "Every alpha particle stopped",
+            "rationale": "Not observed."
+          },
+          {
+            "text": "A small fraction underwent large deflection",
+            "rationale": "Correct."
+          },
+          {
+            "text": "All particles passed without deflection",
+            "rationale": "Does not explain the rare large deflections."
+          },
+          {
+            "text": "The foil emitted only visible light",
+            "rationale": "Not the scattering observation."
+          }
+        ],
+        "correct": 1,
+        "solution": "Rare large-angle alpha scattering implies a strong localized repulsive interaction.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-atomic-model"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Rare large-angle alpha deflections support a small dense positively charged nucleus.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-hydrogen-balmer-energy",
+      "sourceFile": "jee-eighteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which hydrogen emission transition has the greater photon energy: n=3 to n=2 or n=2 to n=1?",
+        "choices": [
+          {
+            "text": "3 to 2",
+            "rationale": "Smaller energy gap."
+          },
+          {
+            "text": "Both equal",
+            "rationale": "Level spacing is not uniform."
+          },
+          {
+            "text": "2 to 1",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Neither emits",
+            "rationale": "Both end at lower energy levels."
+          }
+        ],
+        "correct": 2,
+        "solution": "The energy gaps are approximately 1.89 eV and 10.2 eV respectively.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-atomic-model"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Hydrogen 3→2 energy is about 1.89 eV; 2→1 is 10.2 eV.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-binding-energy-per-nucleon",
+      "sourceFile": "jee-eighteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Nucleus A has total binding energy 80 MeV and mass number 10; B has 140 MeV and mass number 20. Which has greater binding energy per nucleon?",
+        "choices": [
+          {
+            "text": "B",
+            "rationale": "Uses total binding energy."
+          },
+          {
+            "text": "Equal",
+            "rationale": "Ratios differ."
+          },
+          {
+            "text": "Cannot calculate",
+            "rationale": "Both mass numbers are given."
+          },
+          {
+            "text": "A",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "A has 8 MeV per nucleon, B has 7 MeV per nucleon.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-nuclear-binding"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "A: 80/10=8 MeV/nucleon; B: 140/20=7 MeV/nucleon.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-nuclear-radius-ratio",
+      "sourceFile": "jee-eighteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Using R=R₀A^(1/3), compare radii of nuclei with mass numbers 64 and 8. What is the ratio of the first to the second?",
+        "choices": [
+          {
+            "text": "2",
+            "rationale": "Correct."
+          },
+          {
+            "text": "8",
+            "rationale": "Radius does not scale linearly with mass number."
+          },
+          {
+            "text": "4",
+            "rationale": "Not a square-root dependence."
+          },
+          {
+            "text": "1/2",
+            "rationale": "Ratio reversed."
+          }
+        ],
+        "correct": 0,
+        "solution": "(64/8)^(1/3)=2.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-nuclear-binding"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Radius ratio (64/8)^(1/3)=2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-amine-nitrogen-groups",
+      "sourceFile": "jee-eighteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which is a secondary amine?",
+        "choices": [
+          {
+            "text": "CH₃NH₂",
+            "rationale": "Primary."
+          },
+          {
+            "text": "CH₃NHCH₂CH₃",
+            "rationale": "Correct."
+          },
+          {
+            "text": "(CH₃)₃N",
+            "rationale": "Tertiary."
+          },
+          {
+            "text": "NH₃",
+            "rationale": "No carbon groups."
+          }
+        ],
+        "correct": 1,
+        "solution": "CH₃NHCH₂CH₃ has two carbon groups directly bonded to nitrogen.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-amine-basicity"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "CH₃NHCH₂CH₃ has two alkyl substituents and one N–H bond.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-aniline-lone-pair-basicity",
+      "sourceFile": "jee-eighteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Why is aniline generally less basic than methylamine under comparable aqueous conditions?",
+        "choices": [
+          {
+            "text": "Aniline has no nitrogen",
+            "rationale": "It contains nitrogen."
+          },
+          {
+            "text": "Aniline cannot form a conjugate acid",
+            "rationale": "It can accept a proton."
+          },
+          {
+            "text": "Its nitrogen lone pair is delocalised into the ring",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Methylamine has three nitrogen atoms",
+            "rationale": "It has one."
+          }
+        ],
+        "correct": 2,
+        "solution": "Aniline's nitrogen lone pair participates in resonance with the aromatic ring, reducing its availability for protonation.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-amine-basicity"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Aniline lone-pair delocalisation into the ring reduces availability for protonation.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-diazonium-azo-linkage",
+      "sourceFile": "jee-eighteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which linkage identifies an azo compound formed through representative aromatic diazonium coupling?",
+        "choices": [
+          {
+            "text": "–O–",
+            "rationale": "Ether linkage."
+          },
+          {
+            "text": "–NH–",
+            "rationale": "Single nitrogen linkage."
+          },
+          {
+            "text": "–CO–",
+            "rationale": "Carbonyl group."
+          },
+          {
+            "text": "–N=N–",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "An azo linkage contains two nitrogen atoms connected by a double bond.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-diazonium"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Azo compounds contain the –N=N– linkage.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-diazonium-substitution-coupling",
+      "sourceFile": "jee-eighteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which distinction correctly compares representative diazonium substitution with azo coupling?",
+        "choices": [
+          {
+            "text": "Substitution may release N₂; coupling retains the nitrogen pair",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Both necessarily release all nitrogen atoms",
+            "rationale": "Coupling retains them."
+          },
+          {
+            "text": "Both necessarily retain a terminal diazonium group",
+            "rationale": "The product connectivity changes."
+          },
+          {
+            "text": "Azo coupling produces an ether linkage",
+            "rationale": "The characteristic linkage is –N=N–."
+          }
+        ],
+        "correct": 0,
+        "solution": "Representative substitution replaces the diazonium group with loss of N₂, whereas azo coupling retains the nitrogen pair in the azo product.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-diazonium"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Representative diazonium substitution can expel N₂, whereas azo coupling retains both nitrogens in the azo linkage.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-junction-forward-bias",
+      "sourceFile": "jee-nineteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which connection forward-biases a conventional p–n diode?",
+        "choices": [
+          {
+            "text": "p side at lower potential",
+            "rationale": "Reverse bias."
+          },
+          {
+            "text": "p side at higher potential",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Both sides necessarily at zero potential",
+            "rationale": "No applied bias."
+          },
+          {
+            "text": "Only connect one terminal",
+            "rationale": "No complete circuit."
+          }
+        ],
+        "correct": 1,
+        "solution": "Connect p side to higher potential than n side to reduce junction barrier.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-semiconductor-diode"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Forward bias raises p-side potential relative to n side, reducing the junction barrier.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-photodiode-device-role",
+      "sourceFile": "jee-nineteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which semiconductor device is commonly used to detect incident light through a light-dependent current?",
+        "choices": [
+          {
+            "text": "LED used as ordinary emitter",
+            "rationale": "Primary function is emission."
+          },
+          {
+            "text": "Zener shunt regulator",
+            "rationale": "Primary function is voltage regulation."
+          },
+          {
+            "text": "Photodiode",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Ideal rectifier with no optical access",
+            "rationale": "Not designed for optical detection."
+          }
+        ],
+        "correct": 2,
+        "solution": "A photodiode generates photocurrent in response to light.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-semiconductor-devices"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Photodiodes convert incident light into a light-dependent current.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-zener-regulator-function",
+      "sourceFile": "jee-nineteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "In a suitable shunt regulator, which diode operating region gives approximately constant reverse voltage within its ratings?",
+        "choices": [
+          {
+            "text": "Zero-bias region",
+            "rationale": "No regulation at the specified voltage."
+          },
+          {
+            "text": "Uncontrolled destructive overheating",
+            "rationale": "Not an operating region for regulation."
+          },
+          {
+            "text": "Ordinary forward blocking region",
+            "rationale": "Does not give the specified reverse voltage."
+          },
+          {
+            "text": "Rated Zener reverse-breakdown region",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "Specified reverse-breakdown region of a Zener diode.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-semiconductor-devices"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Rated reverse breakdown provides approximately constant Zener voltage with appropriate current limitation.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-logic-nand-tied",
+      "sourceFile": "jee-nineteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which Boolean function is equivalent to NAND(A,A)?",
+        "choices": [
+          {
+            "text": "NOT A",
+            "rationale": "Correct."
+          },
+          {
+            "text": "A",
+            "rationale": "Would be AND(A,A)."
+          },
+          {
+            "text": "Constant 1",
+            "rationale": "Output is zero when A=1."
+          },
+          {
+            "text": "Constant 0",
+            "rationale": "Output is one when A=0."
+          }
+        ],
+        "correct": 0,
+        "solution": "AND(A,A)=A; complement gives NOT A.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-logic-gates"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "NAND(A,A)=NOT(A AND A)=NOT A.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-sucrose-hydrolysis-products",
+      "sourceFile": "jee-nineteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which monosaccharides result from complete hydrolysis of sucrose?",
+        "choices": [
+          {
+            "text": "Two glucose",
+            "rationale": "Maltose gives two glucose."
+          },
+          {
+            "text": "Glucose and fructose",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Glucose and galactose",
+            "rationale": "Lactose gives these."
+          },
+          {
+            "text": "Two fructose",
+            "rationale": "Sucrose also contains glucose."
+          }
+        ],
+        "correct": 1,
+        "solution": "Sucrose contains glucose and fructose residues.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-carbohydrates"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Sucrose hydrolysis gives glucose and fructose.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-protein-denaturation-structure",
+      "sourceFile": "jee-nineteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which change is typical of protein denaturation without backbone hydrolysis?",
+        "choices": [
+          {
+            "text": "Every peptide bond is broken",
+            "rationale": "That is extensive hydrolysis."
+          },
+          {
+            "text": "All amino acids become glucose",
+            "rationale": "Not denaturation."
+          },
+          {
+            "text": "Loss of native folding with primary sequence retained",
+            "rationale": "Correct."
+          },
+          {
+            "text": "DNA bases replace amino acids",
+            "rationale": "Unrelated process."
+          }
+        ],
+        "correct": 2,
+        "solution": "Native folding is disrupted while the amino acid sequence can remain intact.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-proteins"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Denaturation disrupts native folding without necessarily breaking peptide bonds.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-rna-nucleotide-sugar",
+      "sourceFile": "jee-nineteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which pair is characteristic of RNA rather than standard DNA?",
+        "choices": [
+          {
+            "text": "Deoxyribose and thymine",
+            "rationale": "Standard DNA."
+          },
+          {
+            "text": "Ribose and thymine as standard pair",
+            "rationale": "Uracil is characteristic of RNA."
+          },
+          {
+            "text": "Deoxyribose and uracil as standard pair",
+            "rationale": "RNA sugar is ribose."
+          },
+          {
+            "text": "Ribose and uracil",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "RNA contains ribose and generally uracil instead of thymine.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-nucleic-acids"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "RNA conventionally contains ribose and uracil; DNA contains deoxyribose and thymine.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-vitamin-hormone-classification",
+      "sourceFile": "jee-nineteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which classification is correct?",
+        "choices": [
+          {
+            "text": "K fat-soluble; C water-soluble; insulin hormone",
+            "rationale": "Correct."
+          },
+          {
+            "text": "K water-soluble; C fat-soluble; insulin vitamin",
+            "rationale": "All three classifications wrong."
+          },
+          {
+            "text": "K and C both fat-soluble; insulin vitamin",
+            "rationale": "C is water-soluble and insulin a hormone."
+          },
+          {
+            "text": "K and C both hormones",
+            "rationale": "They are vitamins."
+          }
+        ],
+        "correct": 0,
+        "solution": "Vitamin K is fat-soluble, vitamin C water-soluble, and insulin is a peptide hormone.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-vitamins-hormones"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Vitamin K is fat-soluble, vitamin C water-soluble, and insulin is a peptide hormone.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-mechanics-damped-energy-ratio",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A linear spring oscillator has amplitude reduced to one-third its original value. What fraction of its original turning-point energy remains?",
+        "choices": [
+          {
+            "text": "1/3",
+            "rationale": "Amplitude ratio, not energy."
+          },
+          {
+            "text": "1/9",
+            "rationale": "Correct."
+          },
+          {
+            "text": "2/3",
+            "rationale": "Not the energy fraction."
+          },
+          {
+            "text": "8/9",
+            "rationale": "Fraction lost, not remaining."
+          }
+        ],
+        "correct": 1,
+        "solution": "Energy is kA²/2; ratio=1/9.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-mechanics"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Turning-point oscillator energy E=½kA²; amplitude factor 1/3 yields 1/9.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-fluid-capillary-radius-ratio",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Two ideal capillary tubes have radii r and 3r in the same liquid with equal contact angle. What is h(r)/h(3r)?",
+        "choices": [
+          {
+            "text": "1/3",
+            "rationale": "Ratio reversed."
+          },
+          {
+            "text": "9",
+            "rationale": "Not inverse-square dependence."
+          },
+          {
+            "text": "3",
+            "rationale": "Correct."
+          },
+          {
+            "text": "1",
+            "rationale": "Radius matters."
+          }
+        ],
+        "correct": 2,
+        "solution": "Rise varies inversely with radius, ratio=3.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-fluids"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "For nonzero capillary rise h=2γcosθ/(ρgr), h(r)/h(3r)=3.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-bridge-resistance-observation",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Unknown X in left gap balances a known 8 Ω right gap at 60 cm from the left end. Find X.",
+        "choices": [
+          {
+            "text": "8 Ω",
+            "rationale": "Equal balance would be at centre."
+          },
+          {
+            "text": "16 Ω",
+            "rationale": "Wrong ratio."
+          },
+          {
+            "text": "4 Ω",
+            "rationale": "Wrong ratio."
+          },
+          {
+            "text": "12 Ω",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "X/8=60/40=1.5; X=12 Ω.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-experiment-electric"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Meter bridge ratio X/8=60/40; X=12 Ω.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-electronics-ohmic-curve",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A measured voltage-current graph is linear through the origin at fixed temperature. Which interpretation is consistent?",
+        "choices": [
+          {
+            "text": "An ohmic resistor",
+            "rationale": "Correct."
+          },
+          {
+            "text": "An ideal rectifier conducting only on one polarity",
+            "rationale": "Its curve is asymmetric."
+          },
+          {
+            "text": "A component with necessarily zero resistance",
+            "rationale": "Slope need not be zero."
+          },
+          {
+            "text": "A component with necessarily infinite resistance",
+            "rationale": "Nonzero current is measured."
+          }
+        ],
+        "correct": 0,
+        "solution": "Constant V/I is consistent with an ohmic resistor.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-experiment-electronics"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "A linear V–I relation through the origin at fixed temperature is consistent with constant ohmic resistance.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-instrument-negative-zero",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A screw gauge observed reading is 2.56 mm and signed zero error is −0.04 mm. What is corrected reading?",
+        "choices": [
+          {
+            "text": "2.52 mm",
+            "rationale": "Subtracts magnitude incorrectly."
+          },
+          {
+            "text": "2.60 mm",
+            "rationale": "Correct."
+          },
+          {
+            "text": "2.56 mm",
+            "rationale": "No correction."
+          },
+          {
+            "text": "0.04 mm",
+            "rationale": "Only error magnitude."
+          }
+        ],
+        "correct": 1,
+        "solution": "Corrected=observed−signed error=2.60 mm.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-experiment-dimensions"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Corrected reading=observed−signed zero error=2.56−(−0.04)=2.60 mm.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-organic-reported-acid-test",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A sample known to be either ethanol or ethanoic acid gives reported carbonate effervescence. Which candidate is supported?",
+        "choices": [
+          {
+            "text": "Ethanol",
+            "rationale": "Ordinary ethanol does not produce this observation."
+          },
+          {
+            "text": "Ethanoic acid",
+            "rationale": "Correct within the stated candidate list."
+          },
+          {
+            "text": "Both must be present",
+            "rationale": "Not supported."
+          },
+          {
+            "text": "Neither could be present",
+            "rationale": "Acid is consistent."
+          }
+        ],
+        "correct": 1,
+        "solution": "Ethanoic acid is sufficiently acidic to react with carbonate.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-practical-organic"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Ethanoic acid reacts with carbonate releasing CO₂; ethanol does not ordinarily give this test.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-titration-equivalence-ratio",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For complete neutralisation of a diprotic acid by hydroxide, what is the hydroxide-to-acid mole ratio?",
+        "choices": [
+          {
+            "text": "1:2",
+            "rationale": "Ratio reversed."
+          },
+          {
+            "text": "1:1",
+            "rationale": "Only one proton counted."
+          },
+          {
+            "text": "2:1",
+            "rationale": "Correct."
+          },
+          {
+            "text": "3:1",
+            "rationale": "Too many hydroxides."
+          }
+        ],
+        "correct": 2,
+        "solution": "Two acidic protons are neutralised per acid molecule; ratio 2:1.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-practical-titration"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Complete neutralisation consumes two OH⁻ per diprotic acid molecule.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-salt-ionic-product",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For a hypothetical 1:1 salt, the supplied ionic product is 10⁻⁶ and Ksp is 10⁻⁸. What is predicted?",
+        "choices": [
+          {
+            "text": "Unsaturated solution",
+            "rationale": "Q would be below Ksp."
+          },
+          {
+            "text": "Exactly saturated",
+            "rationale": "Q would equal Ksp."
+          },
+          {
+            "text": "No possible solid phase",
+            "rationale": "Not supported."
+          },
+          {
+            "text": "Precipitation favoured",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "Q exceeds Ksp, so precipitation is thermodynamically favoured.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-practical-salts"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Ionic product exceeds Ksp, so precipitation is thermodynamically favoured.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-colloid-scattering-evidence",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A supplied observation reports a visible light-beam path through a dispersion. Which interpretation is appropriate?",
+        "choices": [
+          {
+            "text": "Consistent with particle scattering, not a unique identity test",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Proves the exact particle diameter",
+            "rationale": "Not from this observation alone."
+          },
+          {
+            "text": "Proves no dispersed phase exists",
+            "rationale": "Contrary to scattering interpretation."
+          },
+          {
+            "text": "Measures reaction enthalpy directly",
+            "rationale": "Unrelated."
+          }
+        ],
+        "correct": 0,
+        "solution": "Scattering by dispersed particles can produce a visible beam path; this is consistent with the Tyndall effect.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-practical-colloids-kinetics"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "A visible beam path is consistent with light scattering by dispersed particles, not uniquely diagnostic of particle identity or size.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-practical-yield-purity",
+      "sourceFile": "jee-twentieth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A reported isolated product mass exceeds theoretical yield. Which explanation should be investigated?",
+        "choices": [
+          {
+            "text": "Mass conservation has necessarily failed",
+            "rationale": "No such conclusion follows."
+          },
+          {
+            "text": "Retained solvent or impurities may inflate mass",
+            "rationale": "Correct."
+          },
+          {
+            "text": "The product is necessarily perfectly pure",
+            "rationale": "Not established."
+          },
+          {
+            "text": "The balanced equation no longer matters",
+            "rationale": "Stoichiometry remains essential."
+          }
+        ],
+        "correct": 1,
+        "solution": "Retained solvent or impurities may inflate the measured mass; check stoichiometry and measurement.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-practical-preparation"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Retained solvent, moisture or impurities may cause apparent mass above theoretical yield.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-si-base-unit",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which of the following is an SI base unit?",
+        "choices": [
+          {
+            "text": "newton",
+            "rationale": "The newton is derived from mass and acceleration."
+          },
+          {
+            "text": "kilogram",
+            "rationale": "Correct: the kilogram is the SI base unit of mass."
+          },
+          {
+            "text": "pascal",
+            "rationale": "The pascal is a derived unit of pressure."
+          },
+          {
+            "text": "watt",
+            "rationale": "The watt is a derived unit of power."
+          }
+        ],
+        "correct": 1,
+        "solution": "The kilogram is one of the seven SI base units. The newton, pascal and watt are derived from combinations of base units.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-si-units"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Kilogram is the SI base unit of mass; N, Pa and W are derived units.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-si-pressure",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which expression gives the SI base units of pressure?",
+        "choices": [
+          {
+            "text": "kg m s⁻²",
+            "rationale": "These are the base units of force."
+          },
+          {
+            "text": "kg m² s⁻²",
+            "rationale": "These are the base units of energy."
+          },
+          {
+            "text": "kg m⁻¹ s⁻²",
+            "rationale": "Correct: divide force by square metres."
+          },
+          {
+            "text": "kg m⁻² s⁻¹",
+            "rationale": "This does not follow from force divided by area."
+          }
+        ],
+        "correct": 2,
+        "solution": "Pressure is force divided by area. Force has units kg m s⁻², and area has units m². Dividing gives kg m⁻¹ s⁻².",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-si-units"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Pressure=force/area=(kg m s⁻²)/m²=kg m⁻¹ s⁻².",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-matter-element",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which sample consists only of a single element?",
+        "choices": [
+          {
+            "text": "Pure water",
+            "rationale": "Water is a compound of hydrogen and oxygen."
+          },
+          {
+            "text": "Pure sodium chloride",
+            "rationale": "Sodium chloride is a compound of sodium and chlorine."
+          },
+          {
+            "text": "Dry air",
+            "rationale": "Air contains a mixture of gases."
+          },
+          {
+            "text": "Pure nitrogen gas",
+            "rationale": "Correct: nitrogen molecules contain only nitrogen atoms."
+          }
+        ],
+        "correct": 3,
+        "solution": "Pure nitrogen gas contains N₂ molecules, each made only of nitrogen atoms. The other choices contain more than one element.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-matter-classification"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Pure N₂ contains nitrogen atoms only; water and NaCl are compounds and air is a mixture.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-matter-solution",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A student dissolves sodium chloride completely in water. Which classification best describes the resulting clear solution?",
+        "choices": [
+          {
+            "text": "Homogeneous mixture",
+            "rationale": "Correct: the components are uniformly distributed and composition can vary."
+          },
+          {
+            "text": "Pure compound",
+            "rationale": "A solution does not have a fixed chemical composition."
+          },
+          {
+            "text": "Pure element",
+            "rationale": "The sample contains several elements and substances."
+          },
+          {
+            "text": "Heterogeneous mixture",
+            "rationale": "No separate phases are present in the stated fully dissolved solution."
+          }
+        ],
+        "correct": 0,
+        "solution": "The dissolved salt and water form a single uniform phase, but their proportions can vary. The solution is therefore a homogeneous mixture.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-matter-classification"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Dissolved salt is uniformly distributed in the stated clear solution, a homogeneous mixture.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-matter-separation",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A sample contains insoluble sand, dissolved salt and water. Which sequence can recover the sand and then the salt?",
+        "choices": [
+          {
+            "text": "Evaporate first, then filter the dry residue",
+            "rationale": "Dry salt and sand are not separated by ordinary filtration."
+          },
+          {
+            "text": "Filter first, then evaporate the filtrate",
+            "rationale": "Correct: filtration removes sand and evaporation recovers salt."
+          },
+          {
+            "text": "Filter twice at room temperature",
+            "rationale": "Dissolved salt passes through ordinary filter paper both times."
+          },
+          {
+            "text": "Allow settling only",
+            "rationale": "Settling may separate sand but not dissolved salt from water."
+          }
+        ],
+        "correct": 1,
+        "solution": "Filtration first retains insoluble sand while the salt solution passes through. Evaporating the water from the filtrate then leaves the dissolved salt as a solid.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-matter-classification"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Filtration retains insoluble sand; evaporation of filtrate recovers dissolved salt.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-particles-coefficient",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which statement correctly describes 3CO₂?",
+        "choices": [
+          {
+            "text": "One molecule containing three carbon atoms and two oxygen atoms",
+            "rationale": "The coefficient applies to the entire molecule, not carbon alone."
+          },
+          {
+            "text": "Three molecules containing two oxygen atoms in total",
+            "rationale": "Each molecule contains two oxygen atoms, giving six in total."
+          },
+          {
+            "text": "Three molecules containing three carbon and six oxygen atoms in total",
+            "rationale": "Correct: multiply each atom count by the coefficient three."
+          },
+          {
+            "text": "Six molecules containing three carbon atoms in total",
+            "rationale": "The coefficient is three, not six."
+          }
+        ],
+        "correct": 2,
+        "solution": "The coefficient 3 multiplies the complete CO₂ formula. There are three molecules, each containing one carbon atom and two oxygen atoms, giving three carbon and six oxygen atoms.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-particle-model"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Three CO₂ molecules contain 3 C atoms and 6 O atoms.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-relative-mass-isotopes",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "An element has two isotopes with relative masses 10 and 11 and abundances 20% and 80%, respectively. What is its relative atomic mass?",
+        "choices": [
+          {
+            "text": "10.2",
+            "rationale": "This would result from reversing the two abundances."
+          },
+          {
+            "text": "10.5",
+            "rationale": "This is an unweighted mean, valid only for equal abundances."
+          },
+          {
+            "text": "11.0",
+            "rationale": "This ignores the less abundant isotope."
+          },
+          {
+            "text": "10.8",
+            "rationale": "Correct: weight each isotope mass by its stated fractional abundance."
+          }
+        ],
+        "correct": 3,
+        "solution": "Use the abundance-weighted mean: 0.20 × 10 + 0.80 × 11 = 2.0 + 8.8 = 10.8. The relative atomic mass is dimensionless.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-relative-mass"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Weighted average=0.20×10+0.80×11=10.8.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-newton-third-law",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A book rests on a horizontal table. Which force forms a Newton's third-law pair with the upward normal force of the table on the book?",
+        "choices": [
+          {
+            "text": "The book's downward contact force on the table",
+            "rationale": "Correct: the two forces are opposite forces of the same contact interaction."
+          },
+          {
+            "text": "The gravitational force of Earth on the book",
+            "rationale": "This acts on the book, not on the table, and comes from gravity."
+          },
+          {
+            "text": "The gravitational force of the book on Earth",
+            "rationale": "This pairs with Earth's gravitational force on the book."
+          },
+          {
+            "text": "The table's weight",
+            "rationale": "This is a different gravitational interaction."
+          }
+        ],
+        "correct": 0,
+        "solution": "Newton's third-law forces act on different bodies and arise from the same interaction. The partner is the downward contact force of the book on the table, not the weight of the book.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-newton-dynamics"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Third-law partners act on different bodies: table on book and book on table.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-friction-static",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A 4 kg block rests on a horizontal rough floor. A horizontal force of 8 N is applied. The coefficient of static friction is 0.5 and g = 10 m s⁻². What is the magnitude of static friction?",
+        "choices": [
+          {
+            "text": "20 N",
+            "rationale": "This is the maximum static friction, not its actual value here."
+          },
+          {
+            "text": "8 N",
+            "rationale": "Correct: static friction adjusts to balance the applied force."
+          },
+          {
+            "text": "0 N",
+            "rationale": "A nonzero opposing friction force is needed for equilibrium."
+          },
+          {
+            "text": "40 N",
+            "rationale": "This is the normal force, not the horizontal friction force."
+          }
+        ],
+        "correct": 1,
+        "solution": "The normal force is 40 N, so maximum static friction is 20 N. The applied 8 N is below this threshold; the block remains at rest and static friction balances it with magnitude 8 N.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-friction"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Maximum static friction μs mg=0.5×4×10=20 N. Applied 8 N is below threshold; static friction balances 8 N.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-work-perpendicular",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A force of constant magnitude 10 N acts perpendicular to a displacement of magnitude 3 m. How much work does this force do?",
+        "choices": [
+          {
+            "text": "30 J",
+            "rationale": "This assumes the force is parallel to displacement."
+          },
+          {
+            "text": "−30 J",
+            "rationale": "This assumes the force is antiparallel to displacement."
+          },
+          {
+            "text": "0 J",
+            "rationale": "Correct: the force has no component along the displacement."
+          },
+          {
+            "text": "10 J",
+            "rationale": "The force magnitude alone is not the work."
+          }
+        ],
+        "correct": 2,
+        "solution": "Work for a constant force is F s cos θ. Here θ = 90°, so cos θ = 0 and the work is zero regardless of the nonzero force and displacement magnitudes.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-work-power"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "W=Fs cos90°=0.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-collision-inelastic",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A 2 kg trolley moving at 6 m s⁻¹ collides with a stationary 4 kg trolley on a frictionless track and they stick together. What is the loss of kinetic energy?",
+        "choices": [
+          {
+            "text": "12 J",
+            "rationale": "This is the final kinetic energy, not the loss."
+          },
+          {
+            "text": "36 J",
+            "rationale": "This is the initial kinetic energy."
+          },
+          {
+            "text": "0 J",
+            "rationale": "Kinetic energy is not conserved in a perfectly inelastic collision."
+          },
+          {
+            "text": "24 J",
+            "rationale": "Correct: subtract the final 12 J from the initial 36 J."
+          }
+        ],
+        "correct": 3,
+        "solution": "Momentum is conserved: common speed = 12/6 = 2 m s⁻¹. Initial kinetic energy = ½ × 2 × 36 = 36 J. Final kinetic energy = ½ × 6 × 4 = 12 J. The loss is 24 J.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-collisions"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Momentum gives final speed (2×6)/(2+4)=2 m/s; initial K=36 J, final K=12 J, loss=24 J.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-chem-thermo-first-law",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A system absorbs 150 J of heat and does 40 J of work on its surroundings. With ΔU = q + w, where w is work done on the system, what is ΔU?",
+        "choices": [
+          {
+            "text": "+110 J",
+            "rationale": "Correct: add positive heat and negative work on the system."
+          },
+          {
+            "text": "+190 J",
+            "rationale": "This incorrectly treats work done by the system as positive."
+          },
+          {
+            "text": "−110 J",
+            "rationale": "This reverses the signs of both energy transfers."
+          },
+          {
+            "text": "−190 J",
+            "rationale": "This incorrectly makes absorbed heat negative."
+          }
+        ],
+        "correct": 0,
+        "solution": "Heat absorbed means q = +150 J. Work done by the system means w = −40 J. Therefore ΔU = 150 − 40 = +110 J.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-thermo-state"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "q=+150 J; work on system w=−40 J; ΔU=q+w=110 J.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-gap-chem-gibbs-temperature",
+      "sourceFile": "jee-targeted-gap-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For a reaction, ΔH = +30 kJ mol⁻¹ and ΔS = +100 J mol⁻¹ K⁻¹, both treated as temperature-independent. At which listed temperature is ΔG negative?",
+        "choices": [
+          {
+            "text": "200 K",
+            "rationale": "At 200 K, ΔG = +10 kJ mol⁻¹."
+          },
+          {
+            "text": "400 K",
+            "rationale": "Correct: ΔG = −10 kJ mol⁻¹."
+          },
+          {
+            "text": "300 K",
+            "rationale": "At 300 K, ΔG is zero rather than negative."
+          },
+          {
+            "text": "100 K",
+            "rationale": "At 100 K, ΔG = +20 kJ mol⁻¹."
+          }
+        ],
+        "correct": 1,
+        "solution": "Convert entropy to 0.100 kJ mol⁻¹ K⁻¹. ΔG = 30 − 0.100T in kJ mol⁻¹. It becomes negative for T above 300 K; among the options only 400 K qualifies.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-gibbs-energy"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "ΔG=30−0.100T kJ/mol; negative when T>300 K, so 400 K.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-com-origin-shift",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "The x-coordinates of all particles of a system are increased by 2 m without changing their masses or relative positions. How does the x-coordinate of the centre of mass change?",
+        "choices": [
+          {
+            "text": "It is unchanged",
+            "rationale": "The relative configuration is unchanged, but the coordinate is shifted."
+          },
+          {
+            "text": "It increases by 2 divided by total mass",
+            "rationale": "The total mass cancels in the common shift term."
+          },
+          {
+            "text": "It increases by 2 times the number of particles",
+            "rationale": "The weighted mean is normalized by total mass."
+          },
+          {
+            "text": "It increases by 2 m",
+            "rationale": "Correct: every particle coordinate and their weighted mean shift equally."
+          }
+        ],
+        "correct": 3,
+        "solution": "The mass-weighted mean becomes Σmᵢ(xᵢ+2)/Σmᵢ = xCM+2. A common coordinate shift therefore shifts the centre-of-mass coordinate by the same amount.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-centre-mass"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Mass-weighted mean x shifts by exactly the common translation +2 m.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-inertia-radius-gyration",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Two rigid bodies have the same mass about specified axes. Body A has twice the radius of gyration of body B. What is I_A/I_B?",
+        "choices": [
+          {
+            "text": "4",
+            "rationale": "Correct: moment of inertia scales with the square of radius of gyration at fixed mass."
+          },
+          {
+            "text": "2",
+            "rationale": "This incorrectly assumes a linear dependence on radius of gyration."
+          },
+          {
+            "text": "1/2",
+            "rationale": "This reverses the ratio and also omits the square."
+          },
+          {
+            "text": "1",
+            "rationale": "Equal mass does not imply equal moment of inertia about the axes."
+          }
+        ],
+        "correct": 0,
+        "solution": "For an axis, I=Mk² where k is radius of gyration. Since the masses are equal, the inertia ratio is the square of the radius-of-gyration ratio: 2²=4.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-rotational-inertia"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "I=Mk²; equal masses and kA=2kB give IA/IB=4.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-gravity-shell-potential",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For an ideal thin uniform spherical shell, with gravitational potential zero at infinity, what is true at points strictly inside the shell?",
+        "choices": [
+          {
+            "text": "Field and potential are both zero",
+            "rationale": "Zero field means constant potential, not necessarily zero potential."
+          },
+          {
+            "text": "Field is zero and potential is a negative constant",
+            "rationale": "Correct: the shell theorem and continuity at the surface give −GM/R."
+          },
+          {
+            "text": "Field increases linearly and potential is zero",
+            "rationale": "The linear field inside a uniform solid sphere does not apply to a thin shell."
+          },
+          {
+            "text": "Field is nonzero and potential varies with position",
+            "rationale": "An ideal uniform shell produces zero field throughout its interior."
+          }
+        ],
+        "correct": 1,
+        "solution": "The shell theorem gives zero gravitational field everywhere inside. The potential is constant there and equals −GM/R at the shell surface; it is negative, not zero.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-gravity-field",
+          "physics-gravity-potential"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Shell theorem gives zero field inside and constant potential −GM/R relative to infinity.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-orbit-escape-speed",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "At the same distance r from the centre of an isolated spherical planet, how does ideal escape speed compare with circular orbital speed?",
+        "choices": [
+          {
+            "text": "It is half the orbital speed",
+            "rationale": "This is inconsistent with the required positive escape energy."
+          },
+          {
+            "text": "It equals the orbital speed",
+            "rationale": "A circular orbit has negative total mechanical energy."
+          },
+          {
+            "text": "It is √2 times the orbital speed",
+            "rationale": "Correct: the squared escape speed is twice the squared circular speed."
+          },
+          {
+            "text": "It is twice the orbital speed",
+            "rationale": "The factor of two applies to squared speeds, not speeds."
+          }
+        ],
+        "correct": 2,
+        "solution": "Circular motion requires v_c²=GM/r. Escape with zero final speed at infinity requires v_e²=2GM/r by energy conservation. Taking positive square roots gives v_e=√2 v_c.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-orbits",
+          "physics-gravity-potential"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "v_escape=√(2GM/r), v_circular=√(GM/r), ratio √2 outside the spherical body.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-hydrostatic-equal-depth",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Two open containers hold the same stationary liquid to the same depth and are exposed to equal atmospheric pressure. What is true of the pressure at their bottoms?",
+        "choices": [
+          {
+            "text": "The pressures are equal",
+            "rationale": "Correct: pressure at depth depends on surface pressure and ρgh, not vessel shape."
+          },
+          {
+            "text": "The wider vessel has greater pressure",
+            "rationale": "A wider base may experience greater total force, not greater pressure at equal depth."
+          },
+          {
+            "text": "The vessel holding more liquid has greater pressure",
+            "rationale": "Total liquid mass does not determine the local pressure at a given depth."
+          },
+          {
+            "text": "Both pressures are zero",
+            "rationale": "Only gauge pressure at the free surface is zero; the bottom has a liquid head."
+          }
+        ],
+        "correct": 0,
+        "solution": "Hydrostatic pressure is p_atm+ρgh. Since surface pressure, liquid density, gravitational acceleration and depth are equal, bottom pressure is equal regardless of container shape.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-fluid-pressure"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Hydrostatic bottom pressure p_atm+ρgh is independent of container shape.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-capillary-depression",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A liquid has a contact angle of 120° measured through the liquid in a narrow vertical capillary. Compared with the surrounding free surface, what does the ideal capillary model predict?",
+        "choices": [
+          {
+            "text": "A rise",
+            "rationale": "A positive rise requires a positive cosine of the contact angle."
+          },
+          {
+            "text": "No change",
+            "rationale": "Zero capillary height corresponds to a 90° contact angle in this model."
+          },
+          {
+            "text": "A rise of twice the 60° case",
+            "rationale": "The cosine is negative at 120°, not twice the positive cosine at 60°."
+          },
+          {
+            "text": "A depression",
+            "rationale": "Correct: the negative cosine gives a negative height relative to the outside level."
+          }
+        ],
+        "correct": 3,
+        "solution": "Capillary height h=2γcosθ/(ρgr). Since cos120° is negative, the signed height is negative. The liquid level inside the capillary is therefore depressed.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-surface-tension"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "h∝cosθ; cos120°=−1/2, indicating capillary depression.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-raoult-deviation",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For a binary liquid mixture showing positive deviation from Raoult's law at a specified composition, how does its total vapour pressure compare with the ideal value at that composition and temperature?",
+        "choices": [
+          {
+            "text": "It is lower",
+            "rationale": "That describes negative deviation from the ideal pressure."
+          },
+          {
+            "text": "It is equal",
+            "rationale": "Equality describes ideal Raoult-law behaviour."
+          },
+          {
+            "text": "It is higher",
+            "rationale": "Correct: positive deviation means pressure above the ideal prediction."
+          },
+          {
+            "text": "It is always zero",
+            "rationale": "A liquid mixture generally has nonzero vapour pressure at the stated temperature."
+          }
+        ],
+        "correct": 2,
+        "solution": "Positive deviation means the measured total vapour pressure is above the Raoult-law ideal prediction. Weaker unlike intermolecular attractions can promote escape into the vapour phase.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-vapour-pressure"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Positive deviation means measured total vapour pressure exceeds the ideal Raoult value.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-vapour-enrichment",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "An ideal binary liquid has equal liquid mole fractions of A and B. Pure A has twice the vapour pressure of pure B at the same temperature. What is the mole fraction of A in the equilibrium vapour?",
+        "choices": [
+          {
+            "text": "1/2",
+            "rationale": "This is the liquid mole fraction; the vapour need not have the same composition."
+          },
+          {
+            "text": "2/3",
+            "rationale": "Correct: A contributes twice the partial pressure of B."
+          },
+          {
+            "text": "1/3",
+            "rationale": "This is the vapour mole fraction of B."
+          },
+          {
+            "text": "1",
+            "rationale": "B still contributes a nonzero partial pressure."
+          }
+        ],
+        "correct": 1,
+        "solution": "Raoult's law gives p_A=0.5×2p_B° and p_B=0.5p_B°. Dalton's law then gives y_A=p_A/(p_A+p_B)=1/(1+0.5)=2/3.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-vapour-pressure"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "pA=0.5×2pB°=pB°; pB=0.5pB°; yA=pA/(pA+pB)=2/3.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-equilibrium-pressure",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For the ideal-gas equilibrium N₂(g)+3H₂(g)⇌2NH₃(g), at constant temperature, which direction is initially favoured when the volume is decreased?",
+        "choices": [
+          {
+            "text": "Toward ammonia",
+            "rationale": "Correct: the product side has two gas moles versus four on the reactant side."
+          },
+          {
+            "text": "Toward nitrogen and hydrogen",
+            "rationale": "That increases gas mole count and is the direction favoured by expansion."
+          },
+          {
+            "text": "Neither direction",
+            "rationale": "Compression changes the reaction quotient for this gas-mole imbalance."
+          },
+          {
+            "text": "The direction is determined only by a change in K",
+            "rationale": "K stays constant at fixed temperature; the reaction quotient changes."
+          }
+        ],
+        "correct": 0,
+        "solution": "Compression raises each partial pressure. The reaction quotient becomes smaller relative to K because the product side has fewer gas moles. The system shifts toward ammonia until equilibrium is restored.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-dynamic-equilibrium"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Starting at equilibrium, compression multiplies each ideal gas partial pressure by the same factor f>1. Qp=pNH3²/(pN2 pH2³) becomes Kp/f², which is below Kp, so forward ammonia formation is favoured.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-equilibrium-henry",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "At fixed temperature, the partial pressure of a sparingly soluble gas over an ideal dilute solution doubles. Under Henry's law, what happens to its equilibrium dissolved mole fraction?",
+        "choices": [
+          {
+            "text": "It halves",
+            "rationale": "The dissolved mole fraction is proportional to partial pressure in this convention."
+          },
+          {
+            "text": "It remains unchanged",
+            "rationale": "The gas-liquid equilibrium responds to partial pressure."
+          },
+          {
+            "text": "It quadruples",
+            "rationale": "Henry's law is linear in this dilute model, not quadratic."
+          },
+          {
+            "text": "It doubles",
+            "rationale": "Correct: p and x are proportional at fixed temperature."
+          }
+        ],
+        "correct": 3,
+        "solution": "Henry's law in the form p=K_H x has constant K_H at fixed temperature for the stated dilute model. Therefore x=p/K_H and doubling partial pressure doubles the dissolved mole fraction.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-dynamic-equilibrium"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Henry law p=KHx at fixed T; doubling partial pressure doubles equilibrium mole fraction in dilute ideal limit.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-salt-bridge-role",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "In a working galvanic cell with a salt bridge and separate half-cells, what is the principal role of the salt bridge?",
+        "choices": [
+          {
+            "text": "Carry electrons between half-cells",
+            "rationale": "Ordinary salt bridges conduct through mobile ions, not external electrons."
+          },
+          {
+            "text": "Maintain charge balance by ion migration",
+            "rationale": "Correct: ionic transport prevents substantial charge accumulation in the half-cells."
+          },
+          {
+            "text": "Supply the entire electrical energy of the cell",
+            "rationale": "Energy comes from the spontaneous redox reaction, not the salt bridge."
+          },
+          {
+            "text": "Prevent all ions from moving",
+            "rationale": "Ion movement is necessary to maintain charge balance during operation."
+          }
+        ],
+        "correct": 1,
+        "solution": "Ions migrate through the bridge to maintain approximate electroneutrality in each half-cell and complete the internal ionic circuit. Electrons travel through the external metallic conductor.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-electrochemical-cell"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Salt bridge ion migration maintains electroneutrality of separated half-cells; electrons flow in external circuit.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-depth-kohlrausch-limit",
+      "sourceFile": "jee-assessment-depth-drafts.json",
+      "sourceSnapshot": {
+        "stem": "At a specified temperature, limiting ionic molar conductivities are λ°(Na⁺)=50 and λ°(Cl⁻)=76 S cm²/mol. What is the limiting molar conductivity of NaCl in the same units?",
+        "choices": [
+          {
+            "text": "26",
+            "rationale": "This subtracts ionic contributions instead of adding them."
+          },
+          {
+            "text": "63",
+            "rationale": "This is their arithmetic mean; one mole of NaCl produces one mole of each ion."
+          },
+          {
+            "text": "126",
+            "rationale": "Correct: both limiting ionic contributions add."
+          },
+          {
+            "text": "3800",
+            "rationale": "Multiplying the two conductivities does not give a molar conductivity."
+          }
+        ],
+        "correct": 2,
+        "solution": "Kohlrausch's law adds limiting ionic contributions weighted by the stoichiometric coefficients. NaCl gives one Na⁺ and one Cl⁻ per formula unit, so Λ°=50+76=126 S cm²/mol.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-electrolyte-conduction"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Kohlrausch law sums limiting ionic molar conductivities: 50+76=126 S cm²/mol.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    }
+  ]
+}

@@ -339,7 +339,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find the coefficient of x³ in (1+2x)⁶.",
-      "solution": "C(6,3)2³=20×8=160.",
+      "solution": "The x³ term must select 2x from exactly three of the six factors and 1 from the other three. There are C(6,3)=20 selections. Each contributes 2³x³=8x³. Thus the coefficient is 20×8=160, not merely the binomial coefficient.",
       "answer": {
         "type": "numeric",
         "value": "160"
@@ -360,7 +360,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find the middle-term coefficient of (1+x)⁸.",
-      "solution": "r=4; C(8,4)=70.",
+      "solution": "The expansion has 8+1=9 terms in ascending powers of x, so its middle term is the fifth, corresponding to r=4. Its coefficient is C(8,4)=8!/(4!4!)=70. Do not confuse term number 5 with exponent 4.",
       "answer": {
         "type": "numeric",
         "value": "70"
@@ -381,7 +381,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "How many nonzero terms are in (1+x)⁹?",
-      "solution": "Exponents range from zero to nine inclusive.",
+      "solution": "For (1+x)⁹ the term with exponent r has coefficient C(9,r), nonzero for every integer r from 0 through 9. These are ten distinct powers including the constant term and x⁹.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -389,22 +389,22 @@
           {
             "id": "choice-a",
             "text": "9",
-            "rationale": "Excludes one endpoint."
+            "rationale": "Counts only nine powers and omits one endpoint of the exponent range."
           },
           {
             "id": "choice-b",
             "text": "10",
-            "rationale": "Correct."
+            "rationale": "The ten exponents 0 through 9 each have a nonzero binomial coefficient."
           },
           {
             "id": "choice-c",
             "text": "8",
-            "rationale": "Excludes two endpoints."
+            "rationale": "Omits two of the ten distinct exponents, such as the constant and highest powers."
           },
           {
             "id": "choice-d",
             "text": "11",
-            "rationale": "One too many."
+            "rationale": "Includes an exponent beyond 9, which the ninth power cannot produce."
           }
         ]
       }
@@ -424,7 +424,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Find the constant term of (x³+2/x)⁴.",
-      "solution": "Exponent 12−4r=0 gives r=3. C(4,3)2³=32.",
+      "solution": "Choose 2/x from r factors and x³ from the other 4−r factors. The term is C(4,r)2ʳx^(12−4r). A constant term requires 12−4r=0, hence r=3. The coefficient is C(4,3)×8=32; x is nonzero in the original expression.",
       "answer": {
         "type": "numeric",
         "value": "32"
@@ -445,7 +445,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "What is the alternating sum of coefficients in (1+x)¹², starting with a positive constant term?",
-      "solution": "Evaluate at x=−1: (1−1)¹²=0.",
+      "solution": "Write P(x)=(1+x)¹². Evaluating P at x=−1 multiplies each coefficient of xʳ by (−1)ʳ, with the constant term positive. P(−1)=(1−1)¹²=0, so the alternating sum vanishes.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -453,22 +453,22 @@
           {
             "id": "choice-a",
             "text": "4096",
-            "rationale": "This is the ordinary sum."
+            "rationale": "4096 is P(1), the sum without alternating signs."
           },
           {
             "id": "choice-b",
             "text": "2048",
-            "rationale": "This is an even-index sum."
+            "rationale": "2048 is the sum of even-power coefficients, not their difference from odd-power coefficients."
           },
           {
             "id": "choice-c",
             "text": "0",
-            "rationale": "Correct."
+            "rationale": "P(−1)=0 gives exactly the alternating coefficient sum."
           },
           {
             "id": "choice-d",
             "text": "1",
-            "rationale": "Not the evaluated polynomial."
+            "rationale": "The constant coefficient alone is 1; the other signed coefficients must also be included."
           }
         ]
       }
@@ -487,8 +487,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "Find the sum of odd-index coefficients in (1+x)¹⁰.",
-      "solution": "Half of 2¹⁰, since alternating sum is zero: 512.",
+      "stem": "Find the sum of coefficients of odd powers of x in (1+x)¹⁰.",
+      "solution": "Let E and O be the sums of coefficients of even and odd powers, respectively. At x=1, E+O=2¹⁰=1024; at x=−1, E−O=0. Solving gives O=512. Here the index is the exponent r, not a one-based term number.",
       "answer": {
         "type": "numeric",
         "value": "512"
@@ -509,7 +509,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Masses 1 kg and 3 kg sit at x=0 and x=8 m. Find centre of mass in metres.",
-      "solution": "(0+24)/4=6.",
+      "solution": "Use the mass-weighted mean xCM=(m₁x₁+m₂x₂)/(m₁+m₂). The numerator is 1×0+3×8=24 kg m and the total mass is 4 kg. The centre of mass is at x=6 m, nearer the heavier mass as expected.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -529,8 +529,8 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "A horizontal massless 5 m beam rests on supports at its ends. A 100 N downward load is 2 m from the left support. Find right reaction in N.",
-      "solution": "Moments about left: 5R=200, so R=40.",
+      "stem": "A horizontal massless 5 m beam is in static equilibrium on supports at its ends. A 100 N downward load is 2 m from the left support. Find the upward right reaction in N.",
+      "solution": "Take moments about the left support so its reaction has zero lever arm. For static equilibrium the upward right reaction R gives moment 5R, balancing the downward load moment 100×2=200 N m. Therefore R=40 N. The remaining 60 N is supplied by the left support.",
       "answer": {
         "type": "numeric",
         "value": "40"
@@ -550,8 +550,8 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "A body has central-axis inertia I and mass M. A parallel axis is distance d away. What is its inertia?",
-      "solution": "The added term is Md².",
+      "stem": "A body of mass M has moment of inertia I about an axis through its centre of mass. A parallel axis is a perpendicular distance d away. What is its moment of inertia?",
+      "solution": "The parallel-axis theorem gives I_new=I_CM+Md², where d is the perpendicular separation of the two parallel axes and the reference axis passes through the centre of mass. The added term is nonnegative and has units kg m².",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -559,22 +559,22 @@
           {
             "id": "choice-a",
             "text": "I−Md²",
-            "rationale": "Wrong sign."
+            "rationale": "Subtracting Md² contradicts the theorem for an axis displaced from the centre of mass."
           },
           {
             "id": "choice-b",
             "text": "I+Md",
-            "rationale": "Wrong dimensions."
+            "rationale": "Md has units kg m, not the kg m² required for a moment of inertia."
           },
           {
             "id": "choice-c",
             "text": "I+Md²",
-            "rationale": "Correct."
+            "rationale": "The centre-of-mass moment plus Md² is precisely the parallel-axis theorem."
           },
           {
             "id": "choice-d",
             "text": "I/M",
-            "rationale": "Wrong dimensions."
+            "rationale": "Dividing I by M gives units m², not moment of inertia."
           }
         ]
       }
@@ -593,8 +593,8 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "A fixed-axis rotor with inertia 4 kg m² starts from rest under 8 N m net torque. Find angular speed after 5 s in rad/s.",
-      "solution": "α=8/4=2; ω=2×5=10.",
+      "stem": "A fixed-axis rotor with constant inertia 4 kg m² starts from rest under constant net torque 8 N m about its axis. Find angular speed after 5 s in rad/s.",
+      "solution": "For constant inertia, the fixed-axis equation τ=Iα gives α=8/4=2 rad/s². Starting from rest with constant torque, ω=ω₀+αt=0+2×5=10 rad/s. The result is angular speed, not angular displacement.",
       "answer": {
         "type": "numeric",
         "value": "10"
@@ -615,7 +615,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A rotor initially has inertia 8 kg m² and angular speed 3 rad/s. Inertia changes to 2 kg m² with zero external axial torque. Find new angular speed.",
-      "solution": "8×3=2ω, so ω=12.",
+      "solution": "Zero external torque about the fixed axis conserves the axial angular momentum Iω. Initially it is 8×3=24 kg m²/s; finally I=2 kg m². Hence ω=24/2=12 rad/s. Kinetic energy need not remain constant during an internal change of inertia.",
       "answer": {
         "type": "numeric",
         "value": "12"
@@ -636,8 +636,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "For a uniform solid disc rolling without slipping, what is rotational kinetic energy divided by translational kinetic energy?",
-      "solution": "I=MR²/2 and ω=v/R; ratio I/(MR²)=1/2.",
+      "stem": "For a uniform solid disc rolling without slipping at nonzero speed on its rim, what is rotational kinetic energy about its symmetry axis divided by translational kinetic energy?",
+      "solution": "For rolling without slipping, ω=v/R. A uniform solid disc has I_CM=MR²/2. Thus K_rot/K_trans=(Iω²/2)/(Mv²/2)=I/(MR²)=1/2. Assume nonzero rolling speed and rotation about the disc symmetry axis.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -645,22 +645,22 @@
           {
             "id": "choice-a",
             "text": "1",
-            "rationale": "This is the ring ratio."
+            "rationale": "A thin ring has I=MR², which would give this ratio, not a solid disc."
           },
           {
             "id": "choice-b",
             "text": "1/2",
-            "rationale": "Correct."
+            "rationale": "Substitution of I=MR²/2 and v=Rω gives a ratio of one half."
           },
           {
             "id": "choice-c",
             "text": "2",
-            "rationale": "Inverts ratio."
+            "rationale": "This is the reciprocal, translational energy divided by rotational energy."
           },
           {
             "id": "choice-d",
             "text": "0",
-            "rationale": "Disc rotates."
+            "rationale": "Rolling at nonzero speed includes rotation and therefore nonzero rotational energy."
           }
         ]
       }
@@ -680,7 +680,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "100 mL of 1.5 mol/L solution is diluted to 300 mL. Find final molarity.",
-      "solution": "1.5×100/300=0.5.",
+      "solution": "The amount of solute is conserved during dilution: n=C₁V₁=1.5×0.100=0.15 mol. The final volume is 0.300 L, so C₂=0.15/0.300=0.50 mol/L. The concentration decreases because only solvent is added.",
       "answer": {
         "type": "numeric",
         "value": "0.5"
@@ -701,7 +701,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "0.4 mol solute is dissolved in 200 g solvent. Find molality in mol/kg.",
-      "solution": "0.4/0.2=2.",
+      "solution": "Molality counts solute moles per kilogram of solvent. Convert 200 g solvent to 0.200 kg, then divide 0.4 mol by 0.200 kg to obtain 2 mol/kg. Do not use total solution mass or volume.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -722,7 +722,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which concentration measure uses solvent mass rather than solution volume?",
-      "solution": "Molality is moles solute per kg solvent.",
+      "solution": "Molality is defined as moles of solute per kilogram of solvent. Unlike molarity and mass concentration in g/L, it does not use solution volume. Volume fraction compares component and mixture volumes instead.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -730,22 +730,22 @@
           {
             "id": "choice-a",
             "text": "Molarity",
-            "rationale": "Uses solution volume."
+            "rationale": "Molarity divides solute moles by litres of solution, not kilograms of solvent."
           },
           {
             "id": "choice-b",
             "text": "Molality",
-            "rationale": "Correct."
+            "rationale": "Molality divides solute amount by solvent mass in kilograms."
           },
           {
             "id": "choice-c",
             "text": "Mass concentration in g/L",
-            "rationale": "Uses solution volume."
+            "rationale": "Mass concentration in g/L uses solute mass and solution volume."
           },
           {
             "id": "choice-d",
             "text": "Volume fraction",
-            "rationale": "Uses volumes."
+            "rationale": "Volume fraction is a ratio involving volumes rather than solvent mass."
           }
         ]
       }
@@ -765,7 +765,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Ideal liquid mole fractions are 0.4 and 0.6, pure vapour pressures 100 and 50 kPa. Find total pressure in kPa.",
-      "solution": "0.4×100+0.6×50=70.",
+      "solution": "For an ideal binary solution, Raoult's law gives p_A=x_Ap_A°=0.4×100=40 kPa and p_B=0.6×50=30 kPa. Dalton's law adds these partial pressures to obtain 70 kPa. Use liquid mole fractions, not vapour mole fractions.",
       "answer": {
         "type": "numeric",
         "value": "70"
@@ -785,8 +785,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "A non-electrolyte of mass 6 g in 0.2 kg solvent lowers freezing point by 0.6 K. Kf=2 K kg/mol. Find molar mass in g/mol.",
-      "solution": "m=0.6/2=0.3; amount=0.3×0.2=0.06 mol; M=6/0.06=100.",
+      "stem": "A non-associating, non-dissociating solute of mass 6 g in 0.2 kg solvent lowers the freezing point by 0.6 K. Assume ideal dilute behaviour and Kf=2 K kg/mol. Find molar mass in g/mol.",
+      "solution": "For a dilute ideal solution with no association or dissociation, ΔTf=Kfm. The molality is 0.6/2=0.3 mol/kg. With 0.2 kg solvent, n=0.3×0.2=0.06 mol; molar mass is 6/0.06=100 g/mol.",
       "answer": {
         "type": "numeric",
         "value": "100"
@@ -807,7 +807,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "In the ideal complete-dissociation limit, what is i for CaCl₂?",
-      "solution": "One formula unit gives one calcium ion and two chloride ions, so i=3.",
+      "solution": "In the ideal complete-dissociation limit, CaCl₂ gives Ca²⁺+2Cl⁻. Each initial formula unit produces three solute particles, so the van't Hoff factor i=3. Real solutions can deviate from this limiting value.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -815,22 +815,22 @@
           {
             "id": "choice-a",
             "text": "1",
-            "rationale": "No dissociation."
+            "rationale": "A factor of 1 would describe one effective particle per original formula unit."
           },
           {
             "id": "choice-b",
             "text": "2",
-            "rationale": "Misses one ion."
+            "rationale": "Two counts only two particles; there are two chloride ions plus one calcium ion."
           },
           {
             "id": "choice-c",
             "text": "3",
-            "rationale": "Correct."
+            "rationale": "Complete dissociation gives one calcium ion and two chloride ions, totalling three."
           },
           {
             "id": "choice-d",
             "text": "4",
-            "rationale": "Overcounts particles."
+            "rationale": "Four overcounts the particles produced by the balanced dissociation."
           }
         ]
       }

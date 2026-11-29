@@ -1,0 +1,680 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "checkedOn": "2026-11-29",
+  "source": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/01/202601081066816297.pdf",
+  "currentCycleVerified": false,
+  "publicationReady": false,
+  "method": "Historical unit topic screening against existing concept labels; reviewQueue identifies topics requiring explicit resource-level evidence, not confirmed omissions. No item approval.",
+  "units": [
+    {
+      "unitId": "neet26-physics-01",
+      "referenceConceptIds": [
+        "physics-measurement-units",
+        "physics-dimensional-check",
+        "physics-si-units",
+        "physics-least-count",
+        "physics-significant-figures",
+        "physics-measurement-error",
+        "physics-dimensional-formula",
+        "physics-dimensional-scaling"
+      ],
+      "scope": "SI units, precision, uncertainty, dimensional applications",
+      "reviewQueue": "Check instrument-specific uncertainty and significant-figure examples",
+      "sourceViewerPages": [
+        3,
+        3
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-02",
+      "referenceConceptIds": [
+        "physics-motion-reference",
+        "physics-motion-graphs",
+        "physics-constant-acceleration",
+        "physics-projectile",
+        "physics-relative-circular-motion"
+      ],
+      "scope": "Motion graphs, acceleration, relative velocity, projectile and circular motion",
+      "reviewQueue": "Vector products, resolution, instantaneous versus average quantities",
+      "sourceViewerPages": [
+        3,
+        3
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-03",
+      "referenceConceptIds": [
+        "physics-force-diagrams",
+        "physics-newton-dynamics",
+        "physics-momentum-impulse",
+        "physics-friction",
+        "physics-centripetal-dynamics"
+      ],
+      "scope": "Newton laws, impulse, friction and circular dynamics",
+      "reviewQueue": "Concurrent equilibrium, rolling friction, banked roads",
+      "sourceViewerPages": [
+        3,
+        3
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-04",
+      "referenceConceptIds": [
+        "physics-work-power",
+        "physics-energy-balance",
+        "physics-spring-vertical-energy",
+        "physics-collisions"
+      ],
+      "scope": "Work, power, mechanical energy and collisions",
+      "reviewQueue": "Variable-force integrals, vertical circle, two-dimensional collisions",
+      "sourceViewerPages": [
+        3,
+        3
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-05",
+      "referenceConceptIds": [
+        "physics-centre-mass",
+        "physics-torque",
+        "physics-rotational-inertia",
+        "physics-angular-motion"
+      ],
+      "scope": "Centre of mass, torque, inertia and rotation",
+      "reviewQueue": "Radius of gyration, axis theorems and rigid-body equilibrium",
+      "sourceViewerPages": [
+        3,
+        3
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-06",
+      "referenceConceptIds": [
+        "physics-gravity-field",
+        "physics-gravity-potential",
+        "physics-orbits"
+      ],
+      "scope": "Gravity field, potential and orbits",
+      "reviewQueue": "Altitude/depth variation, Kepler laws and escape energy",
+      "sourceViewerPages": [
+        4,
+        4
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-07",
+      "referenceConceptIds": [
+        "physics-elasticity",
+        "physics-fluid-pressure",
+        "physics-fluid-flow",
+        "physics-surface-tension",
+        "physics-thermal-transfer"
+      ],
+      "scope": "Elasticity, fluid mechanics, surface tension and heat",
+      "reviewQueue": "Bulk/shear modulus, viscosity, capillarity, latent heat and calorimetry",
+      "sourceViewerPages": [
+        4,
+        4
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-08",
+      "referenceConceptIds": [
+        "physics-thermal-equilibrium",
+        "physics-first-law",
+        "physics-thermo-processes"
+      ],
+      "scope": "Thermal equilibrium, first law and processes",
+      "reviewQueue": "Second law, reversibility and adiabatic assumptions",
+      "sourceViewerPages": [
+        4,
+        4
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-09",
+      "referenceConceptIds": [
+        "physics-ideal-gas",
+        "physics-molecular-motion",
+        "physics-equipartition"
+      ],
+      "scope": "Ideal gas, molecular speed and equipartition",
+      "reviewQueue": "Mean free path, degrees of freedom and compression work",
+      "sourceViewerPages": [
+        4,
+        4
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-10",
+      "referenceConceptIds": [
+        "physics-shm",
+        "physics-shm-energy",
+        "physics-traveling-waves",
+        "physics-standing-waves"
+      ],
+      "scope": "SHM, energy, progressive and standing waves",
+      "reviewQueue": "Pendulum derivation, phase, reflection, beats and organ pipes",
+      "sourceViewerPages": [
+        4,
+        4
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-11",
+      "referenceConceptIds": [
+        "physics-electric-force",
+        "physics-electric-field",
+        "physics-electric-potential",
+        "physics-capacitance"
+      ],
+      "scope": "Electric forces, fields, potentials and capacitance",
+      "reviewQueue": "Dipole torque, Gauss-law geometries, dielectrics and stored energy",
+      "sourceViewerPages": [
+        4,
+        5
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-12",
+      "referenceConceptIds": [
+        "physics-current-resistance",
+        "physics-dc-networks",
+        "physics-electrical-power"
+      ],
+      "scope": "Current, resistance, networks and power",
+      "reviewQueue": "Mobility, temperature dependence, internal resistance and bridge circuits",
+      "sourceViewerPages": [
+        5,
+        5
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-13",
+      "referenceConceptIds": [
+        "physics-magnetic-fields",
+        "physics-magnetic-force",
+        "physics-magnetic-materials",
+        "physics-meter-conversion"
+      ],
+      "scope": "Magnetic fields, force, materials and meters",
+      "reviewQueue": "Loop/solenoid, parallel currents, dipole axes and galvanometer sensitivity",
+      "sourceViewerPages": [
+        5,
+        5
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-14",
+      "referenceConceptIds": [
+        "physics-induction",
+        "physics-ac-circuit",
+        "physics-transformer"
+      ],
+      "scope": "Induction, alternating circuits and transformers",
+      "reviewQueue": "Mutual inductance, eddy currents, resonance, AC generator and power factor",
+      "sourceViewerPages": [
+        5,
+        5
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-15",
+      "referenceConceptIds": [
+        "physics-em-spectrum",
+        "physics-em-propagation"
+      ],
+      "scope": "EM propagation and spectrum",
+      "reviewQueue": "Displacement current and spectrum applications",
+      "sourceViewerPages": [
+        5,
+        5
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-16",
+      "referenceConceptIds": [
+        "physics-ray-optics",
+        "physics-optical-instruments",
+        "physics-wave-optics",
+        "physics-polarization"
+      ],
+      "scope": "Ray optics, instruments, interference and polarisation",
+      "reviewQueue": "Lens maker, prism, Huygens derivation, diffraction and Brewster law",
+      "sourceViewerPages": [
+        5,
+        6
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-17",
+      "referenceConceptIds": [
+        "physics-photoelectric",
+        "physics-matter-waves"
+      ],
+      "scope": "Photoelectric effect and matter waves",
+      "reviewQueue": "Experimental observations and stopping-potential graphs",
+      "sourceViewerPages": [
+        6,
+        6
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-18",
+      "referenceConceptIds": [
+        "physics-atomic-model",
+        "physics-nuclear-binding"
+      ],
+      "scope": "Atomic models and binding energy",
+      "reviewQueue": "Scattering, hydrogen spectrum, mass defect, fission and fusion",
+      "sourceViewerPages": [
+        6,
+        6
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-19",
+      "referenceConceptIds": [
+        "physics-semiconductor-diode",
+        "physics-semiconductor-devices",
+        "physics-logic-gates"
+      ],
+      "scope": "Diodes, semiconductor devices and logic",
+      "reviewQueue": "Device-specific characteristics, rectification and Zener regulation",
+      "sourceViewerPages": [
+        6,
+        6
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-physics-20",
+      "referenceConceptIds": [
+        "physics-experiment-dimensions",
+        "physics-experiment-mechanics",
+        "physics-experiment-fluids",
+        "physics-experiment-thermal-sound",
+        "physics-experiment-electric",
+        "physics-experiment-optics",
+        "physics-experiment-electronics"
+      ],
+      "scope": "Measurement, mechanics, fluids, heat, circuits and optics experiments",
+      "reviewQueue": "Individual verification for all 18 prescribed practical activities",
+      "sourceViewerPages": [
+        6,
+        7
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-01",
+      "referenceConceptIds": [
+        "chem-amount-substance",
+        "chem-stoichiometry",
+        "chem-matter-classification",
+        "chem-particle-model",
+        "chem-combination-laws",
+        "chem-relative-mass",
+        "chem-percent-composition",
+        "chem-empirical-formula",
+        "chem-molecular-formula",
+        "chem-balanced-equation"
+      ],
+      "scope": "Moles, composition, formulas and stoichiometry",
+      "reviewQueue": "Dalton theory and individual combination laws",
+      "sourceViewerPages": [
+        8,
+        8
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-02",
+      "referenceConceptIds": [
+        "chem-atomic-spectra",
+        "chem-quantum-orbitals",
+        "chem-electron-configuration",
+        "chem-atomic-wave-model"
+      ],
+      "scope": "Spectra, quantum orbitals and electron configuration",
+      "reviewQueue": "Bohr derivations, uncertainty, radial wavefunctions and spin",
+      "sourceViewerPages": [
+        8,
+        8
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-03",
+      "referenceConceptIds": [
+        "chem-lewis-bonding",
+        "chem-molecular-shape",
+        "chem-bond-orbitals",
+        "chem-intermolecular-bonding"
+      ],
+      "scope": "Lewis structures, geometry, orbitals and intermolecular forces",
+      "reviewQueue": "Lattice enthalpy, Fajan rule, MO configurations and metallic bonding",
+      "sourceViewerPages": [
+        8,
+        8
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-04",
+      "referenceConceptIds": [
+        "chem-thermo-state",
+        "chem-enthalpy",
+        "chem-gibbs-energy"
+      ],
+      "scope": "State quantities, enthalpy and Gibbs energy",
+      "reviewQueue": "Named enthalpy types, Hess law, entropy and equilibrium relation",
+      "sourceViewerPages": [
+        8,
+        9
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-05",
+      "referenceConceptIds": [
+        "chem-concentration",
+        "chem-vapour-pressure",
+        "chem-colligative-properties"
+      ],
+      "scope": "Concentration, vapour pressure and colligative properties",
+      "reviewQueue": "Non-ideal plots, molar mass and van't Hoff factor",
+      "sourceViewerPages": [
+        9,
+        9
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-06",
+      "referenceConceptIds": [
+        "chem-dynamic-equilibrium",
+        "chem-equilibrium-constant",
+        "chem-acid-base",
+        "chem-buffers-solubility"
+      ],
+      "scope": "Dynamic, chemical and ionic equilibrium",
+      "reviewQueue": "Acid-base models, common ion, buffers, solubility and hydrolysis",
+      "sourceViewerPages": [
+        9,
+        9
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-07",
+      "referenceConceptIds": [
+        "chem-redox",
+        "chem-electrochemical-cell",
+        "chem-electrolyte-conduction"
+      ],
+      "scope": "Redox, cells and conduction",
+      "reviewQueue": "Kohlrausch law, Nernst equation, dry cells, accumulators and fuel cells",
+      "sourceViewerPages": [
+        9,
+        9
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-08",
+      "referenceConceptIds": [
+        "chem-rate-law",
+        "chem-integrated-rate",
+        "chem-activation-energy"
+      ],
+      "scope": "Rate laws, integrated rates and activation energy",
+      "reviewQueue": "Molecularity, half-lives, catalyst and collision theory",
+      "sourceViewerPages": [
+        9,
+        10
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-09",
+      "referenceConceptIds": [
+        "chem-periodic-table",
+        "chem-periodic-trends"
+      ],
+      "scope": "Periodic classification and trends",
+      "reviewQueue": "Block classification, electron gain enthalpy, oxidation states",
+      "sourceViewerPages": [
+        10,
+        10
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-10",
+      "referenceConceptIds": [
+        "chem-p-block",
+        "chem-p-block-anomalies"
+      ],
+      "scope": "Group 13–18 trends and first-element anomalies",
+      "reviewQueue": "Group-specific electron configuration and representative trend examples",
+      "sourceViewerPages": [
+        10,
+        10
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-11",
+      "referenceConceptIds": [
+        "chem-transition-metals",
+        "chem-transition-oxidants",
+        "chem-inner-transition"
+      ],
+      "scope": "Transition metals, oxidants and inner transition elements",
+      "reviewQueue": "Dichromate/permanganate properties and lanthanoid contraction",
+      "sourceViewerPages": [
+        10,
+        10
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-12",
+      "referenceConceptIds": [
+        "chem-coordination-names",
+        "chem-coordination-isomers",
+        "chem-crystal-field"
+      ],
+      "scope": "Coordination names, isomers and crystal fields",
+      "reviewQueue": "Werner theory, denticity, chelation, valence bond and applications",
+      "sourceViewerPages": [
+        10,
+        10
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-13",
+      "referenceConceptIds": [
+        "chem-organic-purification",
+        "chem-organic-analysis"
+      ],
+      "scope": "Organic separation and analysis",
+      "reviewQueue": "Each purification method and quantitative elemental analysis",
+      "sourceViewerPages": [
+        10,
+        11
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-14",
+      "referenceConceptIds": [
+        "chem-organic-names",
+        "chem-organic-isomerism",
+        "chem-organic-electron-effects",
+        "chem-organic-reaction-types"
+      ],
+      "scope": "Organic nomenclature, isomerism, electronic effects and reactions",
+      "reviewQueue": "Electromeric effect, intermediates, homologous series and reaction types",
+      "sourceViewerPages": [
+        11,
+        11
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-15",
+      "referenceConceptIds": [
+        "chem-alkane-conformations",
+        "chem-alkene-alkyne",
+        "chem-aromaticity"
+      ],
+      "scope": "Alkane conformations, unsaturated compounds and aromaticity",
+      "reviewQueue": "Named addition reactions, ozonolysis, polymerisation and aromatic substitution",
+      "sourceViewerPages": [
+        11,
+        11
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-16",
+      "referenceConceptIds": [
+        "chem-halogen-bond",
+        "chem-substitution-mechanisms"
+      ],
+      "scope": "Carbon-halogen bond and substitution",
+      "reviewQueue": "Preparation, applications and environmental impacts",
+      "sourceViewerPages": [
+        11,
+        11
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-17",
+      "referenceConceptIds": [
+        "chem-alcohol-phenol",
+        "chem-ether-structure",
+        "chem-carbonyl-reactivity",
+        "chem-carboxylic-acidity"
+      ],
+      "scope": "Alcohols, phenols, ethers, carbonyls and acids",
+      "reviewQueue": "Named reactions, distinguishing tests, alpha hydrogen and acidity",
+      "sourceViewerPages": [
+        11,
+        12
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-18",
+      "referenceConceptIds": [
+        "chem-amine-basicity",
+        "chem-diazonium"
+      ],
+      "scope": "Amine basicity and diazonium chemistry",
+      "reviewQueue": "Amine classification, identification and preparation",
+      "sourceViewerPages": [
+        12,
+        12
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-19",
+      "referenceConceptIds": [
+        "chem-carbohydrates",
+        "chem-proteins",
+        "chem-nucleic-acids",
+        "chem-vitamins-hormones"
+      ],
+      "scope": "Carbohydrates, proteins, nucleic acids and vitamins/hormones",
+      "reviewQueue": "Enzymes, specified disaccharides and vitamin functions",
+      "sourceViewerPages": [
+        12,
+        12
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    },
+    {
+      "unitId": "neet26-chemistry-20",
+      "referenceConceptIds": [
+        "chem-practical-organic",
+        "chem-practical-preparation",
+        "chem-practical-titration",
+        "chem-practical-salts",
+        "chem-practical-energetics",
+        "chem-practical-colloids-kinetics"
+      ],
+      "scope": "Functional-group tests, preparations, titration and salt analysis",
+      "reviewQueue": "Specified ion list, preparations and individual calorimetry/colloid/kinetics activities",
+      "sourceViewerPages": [
+        12,
+        13
+      ],
+      "status": "unit-scope-screened",
+      "eligibleForPublication": false
+    }
+  ]
+}
