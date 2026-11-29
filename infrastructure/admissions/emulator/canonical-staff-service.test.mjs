@@ -42,6 +42,12 @@ test('canonical staff demo adapter: separate authority, scope, revisions, atomic
   await assert.rejects(()=>svc.detail(c.token,{personId:b.personId}),/unavailable/);
   await assert.rejects(()=>svc.detail(a.token,{personId:b.personId,tenantId:scope.tenantId}),/unavailable/);
   assert.deepEqual(await svc.detail(a.token,{personId:b.personId}),{personId:b.personId,displayName:'Sample Staff target',status:'active',revision:1,productionAuthorized:false});
+  await doc('organisationMemberships',b.organisationMembershipId).update({effectiveStartAt:new Date(Date.now()+86400000)});
+  await assert.rejects(()=>svc.detail(a.token,{personId:b.personId}),/unavailable/);
+  await doc('organisationMemberships',b.organisationMembershipId).update({effectiveStartAt:at});
+  const actorAlias=randomUUID();await put('authIdentities',actorAlias,{authIdentityId:actorAlias,personId:extra.personId,provider:'firebase',providerSubject:a.uid,status:'active'});
+  await assert.rejects(()=>svc.detail(a.token,{personId:b.personId}),/unavailable/);
+  await doc('authIdentities',actorAlias).delete();
   const foreignMembership=randomUUID();
   await put('tenantMemberships',foreignMembership,{tenantMembershipId:foreignMembership,tenantId:foreign.tenantId,personId:b.personId,status:'inactive',effectiveEndAt:at});
   await assert.rejects(()=>svc.detail(a.token,{personId:b.personId}),/unavailable/);
