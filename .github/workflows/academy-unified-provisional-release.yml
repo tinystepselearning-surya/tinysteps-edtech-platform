@@ -1,0 +1,39 @@
+name: Unified provisional release rehearsal (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'docs/architecture/evidence/EDX_24_2_PROVISIONAL_RELEASE_INPUTS.json'
+      - 'packages/academy/site/provisional-release-scope.mjs'
+      - 'scripts/academy-combined-rehearsal.mjs'
+      - 'scripts/rehearse-unified-provisional.sh'
+      - 'tests/academy-provisional-release-scope.test.mjs'
+      - '.github/workflows/academy-unified-provisional-release.yml'
+permissions:
+  contents: read
+jobs:
+  provisional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EDX_INSTALL_BROWSER_DEPS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Unified source, public artifact and demo Hosting validation
+        run: bash scripts/rehearse-unified-provisional.sh
+      - name: Capture unified release evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-unified-provisional-release
+          path: |
+            release-evidence/academy-combined-rehearsal.json
+            release-evidence/unified-provisional-release.json
+            release-evidence/unified-provisional-hosting.json
+          if-no-files-found: ignore
