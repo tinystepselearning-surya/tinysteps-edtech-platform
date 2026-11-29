@@ -23,6 +23,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Syntax check isolated staff workspace and tests
+        run: |
+          for file in infrastructure/admissions/emulator/*.mjs infrastructure/admissions/emulator/portal.js; do
+            node --check "$file" || exit 1
+          done
       - name: Install isolated pinned emulator tooling
         run: npm install --prefix infrastructure/admissions/emulator --ignore-scripts --no-audit --no-fund --no-package-lock
       - name: Run isolated Firebase integration tests
@@ -41,3 +46,25 @@ jobs:
           CI: 'true'
         run: |
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/owner-bootstrap-operator-wire.test.mjs"
+      - name: Install isolated browser verification tooling
+        run: |
+          mkdir -p "$RUNNER_TEMP/admissions-browser"
+          npm install --prefix "$RUNNER_TEMP/admissions-browser" --ignore-scripts --no-fund --no-audit playwright@1.65.1
+          "$RUNNER_TEMP/admissions-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify responsive workspace through fresh isolated emulators
+        env:
+          GCLOUD_PROJECT: demo-tiny-steps-admissions
+          FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
+          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+          CI: 'true'
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
+          export EDX_BROWSER_TOOL_DIR="$RUNNER_TEMP/admissions-browser"
+          infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/staff-browser.test.mjs"
+      - name: Capture fictional workspace browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admissions-staff-browser-evidence
+          path: release-evidence/admissions-staff-browser/
+          if-no-files-found: ignore
