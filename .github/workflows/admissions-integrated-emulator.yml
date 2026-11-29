@@ -64,4 +64,5 @@ jobs:
             public/release-evidence/admissions-multibrand/enterprise-integration.json
             public/release-evidence/admissions-multibrand/configuration-reconciliation.json
             public/release-evidence/admissions-multibrand/publication-review-proposal.json
+            public/release-evidence/admissions-multibrand/enterprise-security-acceptance.json
           retention-days: 7

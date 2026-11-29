@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {resolve,extname} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {request as httpRequest} from 'node:http';
 import {createReviewSessionGateway} from './admissions-enterprise-local-session.mjs';
 import {configurationCrosswalk,inspectScope,assertPublicationAuthorized} from './admissions-configuration-reconciliation.mjs';
 import {createReviewProposal,publish} from './admissions-publication-review.mjs';
@@ -30,6 +31,7 @@ const {seedAcademicPilot}=await load('seed-academic-pilot.mjs');
 assertEmulatorEnvironment();
 const crosswalk=configurationCrosswalk(admin);assert.throws(()=>assertPublicationAuthorized(crosswalk),/not allocated/);
 const manifest=JSON.parse(readFileSync(new URL('permanent-review-manifest.json',evidence),'utf8'));
+assert.equal(manifest.commit,execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),'Stale public review package');
 assert.equal(manifest.mode,'PERMANENT_PUBLIC_REVIEW_ONLY');assert.equal(manifest.productionAuthorized,false);assert.equal(manifest.routes.length,pin.publicRoutes);
 const publicRoot=new URL('review-site/',evidence),sha=b=>createHash('sha256').update(b).digest('hex');
 const files=new Map();
@@ -76,6 +78,15 @@ try{
    const r=await fetch(origin+path);assert.equal(r.status,200);assert.match(r.headers.get('content-security-policy'),/connect-src 'none'/);assert.match(r.headers.get('x-robots-tag'),/noindex/);
    assert.equal(sha(Buffer.from(await r.arrayBuffer())),sha(files.get(path).bytes));
   }
+  const securityChecks=[];
+  const check=(name,status,expected)=>{assert.equal(status,expected,name);securityChecks.push({name,status});};
+  // Use raw HTTP paths so client URL normalisation cannot hide alias tests.
+  const raw=(path,{method='GET',headers={},body}={})=>new Promise((ok,fail)=>{const req=httpRequest({hostname:'127.0.0.1',port:4178,path,method,headers},res=>{const parts=[];res.on('data',x=>parts.push(x));res.on('end',()=>ok({status:res.statusCode,headers:res.headers,body:Buffer.concat(parts)}));res.on('error',fail);});req.setTimeout(15000,()=>req.destroy(Error('Security probe timeout')));req.on('error',fail);req.end(body);});
+  for(const f of manifest.entries){const r=await raw('/'+f.path);assert.equal(r.status,200,f.path);assert.equal(sha(r.body),f.sha256,f.path);assert.equal(r.headers['set-cookie'],undefined);assert.match(r.headers['content-security-policy'],/connect-src 'none'/);}
+  for(const path of ['/configuration-reconciliation.json','/publication-review-proposal.json','/enterprise-integration.json','/release-evidence/admissions-multibrand/configuration-reconciliation.json','/.git/config','/surya/../configuration-reconciliation.json','/surya/%2e%2e/configuration-reconciliation.json','/surya//academic/','/surya/academic/?unexpected=1','/surya/api/list','/surya/api/publish','/surya/api/session','/__/firebase/init.json'])check('absent '+path,(await raw(path)).status,404);
+  check('wrong Host',(await raw('/',{headers:{Host:'example.invalid'}})).status,403);
+  check('public write',(await raw('/sri-rama/apply/',{method:'PUT'})).status,405);
+  check('private OPTIONS',(await raw('/surya/api/list',{method:'OPTIONS'})).status,404);
   for(const path of pin.adminPages){
    const r=await fetch(origin+path);assert.equal(r.status,200);assert.match(r.headers.get('content-security-policy'),/connect-src 'self'/);assert.equal(r.headers.get('cache-control'),'no-store');assert.match(r.headers.get('x-robots-tag'),/noindex/);
   }
@@ -84,7 +95,16 @@ try{
    assert.equal((await post(op,{},null,'https://example.invalid')).status,403);assert.equal((await post(op,{},null,origin,'Bearer '+fixture.idToken)).status,403);
   }
   const login=await post('login',{email:'sample-canonical-owner@example.invalid',password});assert.equal(login.status,200);
-  const session=await login.json();assert.deepEqual(session,{authenticated:true,productionAuthorized:false});const setCookie=login.headers.get('set-cookie');assert.match(setCookie,/HttpOnly; SameSite=Strict; Max-Age=1800/);assert.match(setCookie,/Path=\/surya\//);const handle=setCookie.split(';')[0];assert.equal((await post('review-session-status',{},handle)).status,200);assert.equal((await post('review-session-status',{},handle,'https://example.invalid')).status,403);
+  const session=await login.json();assert.deepEqual(session,{authenticated:true,productionAuthorized:false});const setCookie=login.headers.get('set-cookie');assert.match(setCookie,/HttpOnly; SameSite=Strict; Max-Age=1800/);assert.match(setCookie,/Path=\/surya\//);let handle=setCookie.split(';')[0];assert.equal((await post('review-session-status',{},handle)).status,200);assert.equal((await post('review-session-status',{},handle,'https://example.invalid')).status,403);
+  const statusHeaders={Origin:origin,Cookie:handle,'Content-Type':'application/json'};
+  for(const [label,body,extra,expected] of [['unexpected field','{"extra":1}',{},400],['oversized status',' '.repeat(65)+'{}',{},400],['wrong media type','{}',{'Content-Type':'text/plain'},400],['encoded body','{}',{'Content-Encoding':'gzip'},400],['duplicate cookie','{}',{Cookie:handle+'; '+handle},401],['missing Origin','{}',{Origin:'null'},403],['malformed cookie','{}',{Cookie:'ts_review_session=invalid'},401]]){
+   check(label,(await raw('/surya/api/review-session-status',{method:'POST',headers:{...statusHeaders,...extra,'Content-Length':Buffer.byteLength(body)},body})).status,expected);
+  }
+  check('malformed logout',(await post('review-session-logout',{extra:true},handle)).status,400);
+  check('valid handle retained',(await post('review-session-status',{},handle)).status,200);
+  const rotated=await post('login',{email:'sample-canonical-owner@example.invalid',password},handle);assert.equal(rotated.status,200);const oldHandle=handle;handle=rotated.headers.get('set-cookie').split(';')[0];assert.notEqual(handle,oldHandle);
+  check('rotated handle denied',(await post('list',{limit:8,after:null},oldHandle)).status,401);
+  check('replacement handle valid',(await post('review-session-status',{},handle)).status,200);
   const staff=await post('list',{limit:8,after:null},handle);assert.equal(staff.status,200);assert.ok(Array.isArray((await staff.json()).people));
   const institutions=await post('institution-context',{},handle);assert.equal(institutions.status,200);assert.ok((await institutions.json()).campusScopes.length>0);
   const academic=await post('academic-context',{},handle);assert.equal(academic.status,200);const scopes=(await academic.json()).scopes;assert.deepEqual(new Set(scopes.map(x=>x.channel)),new Set(['physical','online']));
@@ -156,9 +176,33 @@ try{
   // Fresh synthetic fixture only: revoke canonical actor grant and prove current authority wins over an existing session.
   const again=await post('login',{email:'sample-canonical-owner@example.invalid',password});assert.equal(again.status,200);const active=again.headers.get('set-cookie').split(';')[0];
   const user=await env.auth.getUserByEmail('sample-canonical-owner@example.invalid');const grant=env.db.collection(reviewCollections.grant).doc(reviewGrantKey(user.uid));
+  const actor=(await grant.get()).data();assert.ok(actor);
+  const physicalBase={organisationId:physical.organisationId,channel:'physical',limit:10,after:null},onlineBase={organisationId:online.organisationId,channel:'online',limit:10,after:null};
+  const revokeDomain=async(collection,permission)=>{const key=sha(Buffer.from(JSON.stringify([actor.personId,actor.tenantId,physical.organisationId,...(permission?[permission]:[])])));const ref=env.db.collection(collection).doc(key);assert.ok((await ref.get()).exists);await ref.update({status:'inactive',revision:2});};
+  // Revoke independent fictional grants in dependency order. Do not restore or
+  // automatically regrant; this is a disposable CI fixture.
+  await revokeDomain('reviewCommercialConfigurationGrants','commercial-configuration-physical-review');
+  check('revoked physical commercial',(await post('commercial-list',{...physicalBase,kind:'offer'},active)).status,403);
+  check('physical planning retained',(await post('planning-list',{...physicalBase,kind:'offering'},active)).status,200);
+  check('online commercial retained',(await post('commercial-list',{...onlineBase,kind:'offer'},active)).status,200);
+  await revokeDomain('reviewAcademicPlanningGrants','academic-planning-physical-review');
+  check('revoked physical planning',(await post('planning-list',{...physicalBase,kind:'offering'},active)).status,403);
+  check('physical catalogue retained',(await post('academic-list',physicalBase,active)).status,200);
+  check('online planning retained',(await post('planning-list',{...onlineBase,kind:'offering'},active)).status,200);
+  await revokeDomain('reviewAcademicCatalogueGrants','academic-catalogue-physical-review');
+  check('revoked physical catalogue',(await post('academic-list',physicalBase,active)).status,403);
+  check('online catalogue retained',(await post('academic-list',onlineBase,active)).status,200);
+  check('campus authority independent',(await post('campus-list',{organisationId:physical.organisationId,limit:10,after:null},active)).status,200);
+  await revokeDomain('reviewInstitutionAdministrationGrants',null);
+  check('revoked campus scope',(await post('campus-list',{organisationId:physical.organisationId,limit:10,after:null},active)).status,403);
+  check('staff authority retained',(await post('list',{limit:8,after:null},active)).status,200);
+  check('session valid after scoped revocations',(await post('review-session-status',{},active)).status,200);
   await grant.update({status:'revoked'});
   assert.equal((await post('list',{limit:8,after:null},active)).status,403);assert.equal((await post('review-session-status',{},active)).status,401);assert.equal((await post('list',{limit:8,after:null},active)).status,401);
-  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,configurationConnectivity:true,intakeConnectivity:true,crossChannelDependenciesDenied:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmAndProductionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
+  const securityEvidence={mode:'EMULATOR_ONLY',publicCommit:manifest.commit,adminCommit:pin.adminRef,publicFilesVerified:manifest.entries.length,probes:securityChecks,scopedRevocationVerified:true,productionAuthorized:false,publicationEnabled:false,limitations:['Local HTTP and synthetic identity only','No independent penetration test','No production role or IAM validation','No live CRM or publisher','No TLS or distributed session verification']};
+  writeFileSync(new URL('enterprise-security-acceptance.json',evidence),JSON.stringify(securityEvidence,null,2)+'\n');
+  console.log('W07.9C.5 security '+JSON.stringify({publicFilesVerified:securityEvidence.publicFilesVerified,probes:securityChecks.length,scopedRevocationVerified:true,productionAuthorized:false}));
+  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,scopedRevocationVerified:true,routeSecurityProbes:securityChecks.length,configurationConnectivity:true,intakeConnectivity:true,crossChannelDependenciesDenied:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmAndProductionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
   writeFileSync(new URL('enterprise-integration.json',evidence),JSON.stringify(result,null,2)+'\n');
   console.log('W07.9C verified '+JSON.stringify(result));
  }

@@ -7,6 +7,7 @@ const origin='http://127.0.0.1:4178',name='ts_review_session';
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const valid=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{43}$/.test(x);
 export function cookieHandle(value=''){
+ if(typeof value!=='string'||value.length>8192)return null;
  const matches=value.split(';').map(x=>x.trim()).filter(x=>x.startsWith(name+'='));
  const h=matches[0]?.slice(name.length+1);
  return matches.length===1&&valid(h)?h:null;
@@ -43,12 +44,14 @@ const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow, noa
 const send=(res,status,data,extra={})=>{res.writeHead(status,{...headers,'Content-Type':'application/json; charset=utf-8',...extra});res.end(JSON.stringify(data));};
 async function emptyBody(req){
  if(req.headers['content-type']!=='application/json'||req.headers['content-encoding'])return false;
+ const length=req.headers['content-length'];if(length!==undefined&&(!/^\d+$/.test(length)||Number(length)>64))return false;
  let n=0,parts=[];for await(const chunk of req){n+=chunk.length;if(n>64)return false;parts.push(chunk);}
- try{const x=JSON.parse(Buffer.concat(parts).toString('utf8'));return x!==null&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===0;}catch{return false;}
+ try{const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)));return x!==null&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===0;}catch{return false;}
 }
 export function createReviewSessionGateway({canonical,server,service,admin,assertEmulatorEnvironment,sessions=createReviewSessions()}){
  assertEmulatorEnvironment();
  const adapted=new Map(Object.entries(scripts).map(([url,[file,load,label]])=>[url,adaptWorkspace(readFileSync(resolve(admin,'infrastructure/admissions/emulator',file),'utf8'),load,label)]));
+ let statusInFlight=0;
  async function handle(req,res){
   try{
    assertEmulatorEnvironment();
@@ -77,10 +80,17 @@ export function createReviewSessionGateway({canonical,server,service,admin,asser
     sessions.revoke(h);return send(res,200,{authenticated:false,productionAuthorized:false},{'Set-Cookie':cookie('',0)});
    }
    if(path==='/surya/api/review-session-status'){
-    if(!await emptyBody(req))return send(res,400,{error:'Request denied'});
-    const token=sessions.lookup(h);
-    try{if(!token)throw Error('No session');await service.workspaceSession(token);return send(res,200,{authenticated:true,productionAuthorized:false});}
-    catch{sessions.revoke(h);return send(res,401,{error:'Sign-in required'},{'Set-Cookie':cookie('',0)});}
+    // Custom status requests do not enter the canonical server's own limiter.
+    // Bound them separately, including body parsing, and recheck the handle
+    // after the async authority lookup so a concurrent logout wins.
+    if(statusInFlight>=8)return send(res,429,{error:'Try again later'});
+    statusInFlight++;
+    try{
+     if(!await emptyBody(req))return send(res,400,{error:'Request denied'});
+     const token=sessions.lookup(h);
+     try{if(!token)throw Error('No session');await service.workspaceSession(token);if(sessions.lookup(h)!==token)throw Error('Session ended');return send(res,200,{authenticated:true,productionAuthorized:false});}
+     catch{sessions.revoke(h);return send(res,401,{error:'Sign-in required'},{'Set-Cookie':cookie('',0)});}
+    }finally{statusInFlight--;}
    }
    // Preserve canonical unknown-path response and no authority for public CRM.
    const token=sessions.lookup(h);
