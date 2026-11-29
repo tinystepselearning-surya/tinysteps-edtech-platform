@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {createPortalServer} from './portal-server.mjs';
+import {createSyntheticMailbox} from './synthetic-mailbox.mjs';
 import {projectId,collections,assertEmulatorEnvironment,openStaffEmulator,createStaffService} from './staff-service.mjs';
 const scope={tenant:'tenant-a',organisation:'org-a'},foreign={tenant:'tenant-b',organisation:'org-b'};
 async function signIn(auth,email,password){
@@ -293,6 +295,31 @@ test('one-time owner bootstrap, scoped delegation, protected accounts and pagina
   const recoveryHistory=await svc.auditHistory(owner.token,{personId:recovery.personId,limit:25,after:null});
   assert.ok(recoveryHistory.events.some(e=>e.action==='invitation-revoked'));assert.ok(recoveryHistory.events.some(e=>e.action==='invitation-delivery-uncertain'));
   assert.doesNotMatch(JSON.stringify(recoveryHistory),/synthetic transport uncertainty|secretDigest|password/);
+  // P05.4 actual local HTTP workflow with a separately configured synthetic mailbox.
+  const key=randomUUID(),mailbox=createSyntheticMailbox(key),portalSvc=createStaffService({...env,deliverInvitation:mailbox.deliverInvitation});
+  const server=createPortalServer(portalSvc,{mailbox});
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(4177,'127.0.0.1',resolve);});
+  try{
+   const base='http://127.0.0.1:4177';
+   const post=(path,input,token=null,origin=base)=>fetch(base+'/surya/api/'+path,{method:'POST',headers:{origin,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(input)});
+   const email='sample-workspace-staff@example.invalid',password=randomUUID();
+   let record=await portalSvc.execute(owner.token,cmd('create',{displayName:'Sample Staff Workspace',email}));
+   record=await portalSvc.execute(owner.token,cmd('map',{...target(record),role:'central-admissions',funnel:'physical',campus:null}));
+   const issue=await post('invitation-issue',target(record),owner.token);
+   assert.equal(issue.status,200);assert.equal((await issue.json()).deliveryState,'adapter-accepted');
+   const view=await post('invitation-status',{personId:record.personId},owner.token);assert.equal(view.status,200);
+   const state=await view.json();assert.equal(state.state,'issued');assert.doesNotMatch(JSON.stringify(state),/secretDigest|providerSubject|emailDigest/);
+   assert.equal((await post('accept',{email,mailboxKey:'incorrect',password})).status,403);
+   assert.equal((await post('accept',{email,mailboxKey:key,password},null,'https://example.test')).status,403);
+   const accept=await post('accept',{email,mailboxKey:key,password});
+   assert.equal(accept.status,200);assert.deepEqual(await accept.json(),{state:'completed',loginStatus:'disabled',productionAuthorized:false});
+   assert.equal((await post('accept',{email,mailboxKey:key,password})).status,403);
+   assert.equal((await auth.getUserByEmail(email)).disabled,true);
+   const completed=await post('invitation-status',{personId:record.personId},owner.token);assert.equal((await completed.json()).state,'completed');
+   const activation=await post('command',cmd('activate',target(record)),owner.token);assert.equal(activation.status,200);assert.equal((await activation.json()).provisioning,'enabled');
+   const page=await (await fetch(base+'/surya/')).text();
+   for(const id of ['staffSearch','profileMeta','inviteState','issueInvite','revokeInvite','acceptInvite','pageCount'])assert.match(page,new RegExp('id="'+id+'"'));
+  }finally{await new Promise(resolve=>server.close(resolve));}
   await doc('members',ownerPerson.personId).update({status:'inactive'});await assert.rejects(()=>svc.list(owner.token),/Owner identity unavailable/);await assert.rejects(()=>svc.bootstrapOwner(owner.token),/Owner identity unavailable/);
  }finally{await env.close();}
 });
