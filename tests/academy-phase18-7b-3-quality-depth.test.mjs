@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {allDrafts,fourteenthDrafts,fifteenthDrafts,sixteenthDrafts,seventeenthDrafts,eighteenthDrafts,nineteenthDrafts,twentiethDrafts,targetedGapDrafts,assessmentDepthDrafts,phase187b3Drafts} from '../packages/academy/content/draft-inventory.ts';
+import {allDrafts,initialDrafts,openingDrafts,secondDrafts,thirdDrafts,fourthDrafts,fifthDrafts,sixthDrafts,seventhDrafts,eighthDrafts,ninthDrafts,tenthDrafts,eleventhDrafts,twelfthDrafts,thirteenthDrafts,phase183Drafts,fourteenthDrafts,fifteenthDrafts,sixteenthDrafts,seventeenthDrafts,eighteenthDrafts,nineteenthDrafts,twentiethDrafts,targetedGapDrafts,assessmentDepthDrafts,phase187b3Drafts} from '../packages/academy/content/draft-inventory.ts';
 import {academicReference} from '../packages/academy/site/academic-pages.ts';
 import {ContentLibrary} from '../packages/academy/content/library.ts';
 import {validateReference} from '../packages/academy/knowledge/registry.ts';
@@ -239,4 +239,12 @@ test('catalogue-wide length screens clear without academic certification or new 
  assert.equal(a.summary.exactStemGroups,0);assert.equal(a.summary.exactSolutionGroups,0);assert.equal(a.summary.duplicateChoiceQuestions,0);
  assert.equal(a.summary.conceptsWithQuestions,205);assert.equal(a.priority.singleQuestionConcepts.length,34);
  assert.equal(a.facultyApproved,false);assert.equal(a.currentCycleVerified,false);assert.equal(a.publicationReady,false);
+});
+
+test('all 471 active question IDs are partitioned by the documented expected-answer suites',()=>{
+ const prior=[initialDrafts,openingDrafts,secondDrafts,thirdDrafts,fourthDrafts,fifthDrafts,sixthDrafts,seventhDrafts,eighthDrafts,ninthDrafts,tenthDrafts,eleventhDrafts,twelfthDrafts,thirteenthDrafts,phase183Drafts].flat().filter(d=>d.body.kind==='question').map(d=>d.id).concat([...priorB1]);
+ assert.equal(prior.length,276);
+ const covered=[...prior,...remaining.map(d=>d.id),...newItems.map(d=>d.id)];
+ assert.equal(covered.length,471);assert.equal(new Set(covered).size,471);
+ assert.deepEqual(covered.sort(),allDrafts.filter(d=>d.body.kind==='question').map(d=>d.id).sort());
 });
