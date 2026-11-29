@@ -4,10 +4,10 @@ import {draftBank} from '../packages/academy/advanced/assessment-bank.ts';
 import {AdvancedSession,createPlan,defaultConfig,eligible,validateBank} from '../packages/academy/advanced/assessment-engine.ts';
 const cfg=(p={})=>({...structuredClone(defaultConfig),...p});
 test('actual bank, deterministic filtered sampling, insufficiency and balanced disjoint dual papers',()=>{
- validateBank(draftBank);assert.equal(draftBank.length,218);const c=cfg({mode:'dual',count:18,minutes:180}),a=createPlan(draftBank,c),b=createPlan(draftBank,c);assert.deepEqual(a,b);assert.equal(new Set(a.papers.flatMap(p=>p.items.map(q=>q.id))).size,36);
+ validateBank(draftBank);assert.equal(draftBank.length,318);const c=cfg({mode:'dual',count:18,minutes:180}),a=createPlan(draftBank,c),b=createPlan(draftBank,c);assert.deepEqual(a,b);assert.equal(new Set(a.papers.flatMap(p=>p.items.map(q=>q.id))).size,36);
  for(const p of a.papers)for(const s of ['physics','chemistry','mathematics'])assert.equal(p.items.filter(q=>q.subject===s).length,6);
  const f=cfg({subject:'physics',chapterId:'ja26-physics-rotation',format:'numeric',count:1});assert.ok(eligible(draftBank,f).length>=1);assert.ok(createPlan(draftBank,f).papers[0].items.every(q=>q.subject==='physics'&&q.chapterId===f.chapterId&&q.format==='numeric'));
- assert.throws(()=>createPlan(draftBank,cfg({mode:'dual',count:90})),/Insufficient/);assert.throws(()=>createPlan(draftBank,cfg({mode:'dual',count:17})));assert.throws(()=>createPlan(draftBank,cfg({mode:'dual',format:'single-choice',count:3})),/Insufficient/);
+ assert.equal(createPlan(draftBank,cfg({mode:'dual',count:90})).papers[0].items.length,90);assert.throws(()=>createPlan(draftBank,cfg({mode:'dual',count:17})));assert.throws(()=>createPlan(draftBank,cfg({mode:'dual',format:'single-choice',count:90})),/Insufficient/);
 });
 test('timed sessions, saved review answers, blank, expiry, independent second paper and combined result',()=>{
  let now=1000;const s=new AdvancedSession(draftBank,cfg({mode:'dual',count:6,minutes:1}),()=>now);let v=s.startNext();assert.equal(v.remainingSeconds,60);assert.ok(v.items.every(q=>!('correct'in q)&&!('solution'in q)));assert.throws(()=>s.startNext());
