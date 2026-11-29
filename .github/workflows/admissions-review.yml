@@ -29,6 +29,8 @@ on:
       - 'scripts/verify-admissions-search-candidate.mjs'
       - 'scripts/verify-admissions-browser.mjs'
       - 'scripts/build-admissions-public.mjs'
+      - 'scripts/admissions-public-theme.css'
+      - 'scripts/verify-admissions-public-design.mjs'
       - 'scripts/admissions-public-content.mjs'
       - 'scripts/admissions-leadership-content.mjs'
       - 'scripts/admissions-brochure-content.mjs'
@@ -116,6 +118,7 @@ jobs:
           npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
           node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-browser.mjs
+      - run: node scripts/verify-admissions-public-design.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -123,6 +126,7 @@ jobs:
           path: |
             release-evidence/admissions-review/
             release-evidence/admissions-public/release-plan.json
+            release-evidence/admissions-public/design/
 
   owner-session-security-candidate:
     runs-on: ubuntu-24.04
