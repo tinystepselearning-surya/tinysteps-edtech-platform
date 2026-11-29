@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "ap26-revision-q-001",
+    "chapterId": "ap26-mathematics-trig-ratios",
+    "conceptId": "ap26-mathematics-trig-ratios-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Simplify sin 70°+sin 10°.",
+    "options": [
+      "2 sin 40° cos 30°",
+      "2 sin 30° cos 40°",
+      "sin 80°",
+      "2 cos 40° cos 30°"
+    ],
+    "answer": 0,
+    "solution": "The sum-to-product identity uses the half-sum 40° and half-difference 30°.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-002",
+    "chapterId": "ap26-mathematics-hyperbolic-functions",
+    "conceptId": "ap26-mathematics-hyperbolic-functions-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "On x≥0, solve cosh x=5/4.",
+    "options": [
+      "−ln 2",
+      "ln 2",
+      "ln 5",
+      "ln 4"
+    ],
+    "answer": 1,
+    "solution": "Set t=eˣ≥1. Then t+1/t=5/2, so 2t²−5t+2=0. The admissible root is t=2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-003",
+    "chapterId": "ap26-mathematics-triangles",
+    "conceptId": "ap26-mathematics-triangles-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A triangle has sides 5, 12 and 13. Find its inradius.",
+    "options": [
+      "5",
+      "6",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "solution": "The right triangle has area 30 and semiperimeter 15. Since Δ=rs, r=2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-004",
+    "chapterId": "ap26-mathematics-vector-addition",
+    "conceptId": "ap26-mathematics-vector-addition-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Which vector equation describes the line through (1,2,0) parallel to (3,−1,2)?",
+    "options": [
+      "r=(3,−1,2)+t(1,2,0)",
+      "r=t(1,2,0)",
+      "r=(1,2,0)+t(1,1,1)",
+      "r=(1,2,0)+t(3,−1,2)"
+    ],
+    "answer": 3,
+    "solution": "A line is its fixed point plus an arbitrary scalar multiple of its direction vector.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-005",
+    "chapterId": "ap26-mathematics-vector-products",
+    "conceptId": "ap26-mathematics-vector-products-topic-3",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "For a=(1,2,0), b=(0,1,1), c=(2,5,k), find k for coplanarity.",
+    "options": [
+      "1",
+      "2",
+      "−1",
+      "5"
+    ],
+    "answer": 0,
+    "solution": "If c=2a+b then its first two coordinates are (2,5), and its third is 1. Equivalently the scalar triple product is zero only for k=1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-006",
+    "chapterId": "ap26-mathematics-straight-lines",
+    "conceptId": "ap26-mathematics-straight-lines-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Which line passes through the intersection of x+y=4 and x−y=2?",
+    "options": [
+      "x+y=2",
+      "2x=6",
+      "2x=4",
+      "2y=6"
+    ],
+    "answer": 1,
+    "solution": "Add the given equations to obtain 2x=6, a member of their concurrent family.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-007",
+    "chapterId": "ap26-mathematics-circles",
+    "conceptId": "ap26-mathematics-circles-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Two circles of radii 4 and 7 have centres 11 units apart. How many distinct common tangents do they have?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "solution": "The separation equals the sum of radii, so they touch externally. Two direct tangents and one common tangent at contact remain.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-008",
+    "chapterId": "ap26-mathematics-ellipse",
+    "conceptId": "ap26-mathematics-ellipse-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the tangent to x²/9+y²/4=1 at (0,2).",
+    "options": [
+      "x=2",
+      "y=0",
+      "x=0",
+      "y=2"
+    ],
+    "answer": 3,
+    "solution": "Substitute (0,2) into xx₁/9+yy₁/4=1, giving y/2=1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-009",
+    "chapterId": "ap26-mathematics-space-coordinates",
+    "conceptId": "ap26-mathematics-space-coordinates-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the z-coordinate of the centroid of (1,0,2), (4,2,5), (0,3,8).",
+    "options": [
+      "5",
+      "4",
+      "8",
+      "15"
+    ],
+    "answer": 0,
+    "solution": "The centroid averages each coordinate, so z=(2+5+8)/3=5.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-010",
+    "chapterId": "ap26-mathematics-derivative-applications",
+    "conceptId": "ap26-mathematics-derivative-applications-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the tangent slope to y=x³−x at x=2.",
+    "options": [
+      "12",
+      "11",
+      "5",
+      "7"
+    ],
+    "answer": 1,
+    "solution": "Differentiate to obtain 3x²−1. At x=2, the slope is 12−1=11.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-011",
+    "chapterId": "ap26-mathematics-integration",
+    "conceptId": "ap26-mathematics-integration-topic-3",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "If Iₙ=∫₀^(π/2) sinⁿx dx, find I₄ given I₀=π/2 and Iₙ=(n−1)Iₙ₋₂/n.",
+    "options": [
+      "π/8",
+      "3π/8",
+      "3π/16",
+      "π/4"
+    ],
+    "answer": 2,
+    "solution": "Apply the recurrence twice: I₂=I₀/2=π/4; I₄=3I₂/4=3π/16.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-012",
+    "chapterId": "ap26-physics-physical-world",
+    "conceptId": "ap26-physics-physical-world-topic-2",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "Why is a physical model tested against measurements?",
+    "options": [
+      "To make its assumptions universally true",
+      "To avoid experimental uncertainty",
+      "To prove all future measurements exact",
+      "To check its predictions within a stated domain"
+    ],
+    "answer": 3,
+    "solution": "Agreement supports a model in the tested regime; discrepancies can expose limitations.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-013",
+    "chapterId": "ap26-physics-kinematics",
+    "conceptId": "ap26-physics-kinematics-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A car slows uniformly from 18 m/s to 6 m/s in 4 s. What distance does it travel?",
+    "options": [
+      "48 m",
+      "24 m",
+      "72 m",
+      "36 m"
+    ],
+    "answer": 0,
+    "solution": "Average velocity under constant acceleration is (18+6)/2=12 m/s, so displacement=48 m.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-014",
+    "chapterId": "ap26-physics-kinematics",
+    "conceptId": "ap26-physics-kinematics-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Two trains move east at 25 and 17 m/s. What is the velocity of the first relative to the second?",
+    "options": [
+      "17 m/s east",
+      "8 m/s east",
+      "42 m/s east",
+      "8 m/s west"
+    ],
+    "answer": 1,
+    "solution": "Subtract the second velocity from the first, retaining the sign and direction.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-015",
+    "chapterId": "ap26-physics-plane-motion",
+    "conceptId": "ap26-physics-plane-motion-topic-3",
+    "subject": "physics",
+    "difficulty": "challenge",
+    "stem": "A swimmer moves north at 3 m/s relative to water flowing east at 4 m/s. What is ground speed?",
+    "options": [
+      "1 m/s",
+      "12 m/s",
+      "5 m/s",
+      "7 m/s"
+    ],
+    "answer": 2,
+    "solution": "The perpendicular velocities add as vectors; magnitude=√(3²+4²)=5 m/s.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-016",
+    "chapterId": "ap26-physics-laws-motion",
+    "conceptId": "ap26-physics-laws-motion-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A car turns on a level circular road of radius 40 m at 10 m/s. Take g=10 m/s². Minimum static friction coefficient?",
+    "options": [
+      "0.4",
+      "0.1",
+      "2.5",
+      "0.25"
+    ],
+    "answer": 3,
+    "solution": "The required radial force is mv²/r; available friction ≤μmg. Thus μ≥100/400=0.25.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-017",
+    "chapterId": "ap26-physics-work-energy",
+    "conceptId": "ap26-physics-work-energy-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A force along x is F=4x N with x in metres. Find work from x=0 to 3 m.",
+    "options": [
+      "18 J",
+      "36 J",
+      "12 J",
+      "9 J"
+    ],
+    "answer": 0,
+    "solution": "Integrate force over displacement: ∫₀³4x dx=2×9=18 J.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-018",
+    "chapterId": "ap26-physics-rotation",
+    "conceptId": "ap26-physics-rotation-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Masses 2 kg and 3 kg lie at x=0 and x=5 m. Find their centre of mass.",
+    "options": [
+      "5 m",
+      "3 m",
+      "2 m",
+      "2.5 m"
+    ],
+    "answer": 1,
+    "solution": "The mass-weighted position is (2×0+3×5)/(2+3)=3 m.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-019",
+    "chapterId": "ap26-physics-rotation",
+    "conceptId": "ap26-physics-rotation-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A wheel of radius 0.4 m rolls without slipping at 5 rad/s. Find centre speed.",
+    "options": [
+      "0.08 m/s",
+      "5.4 m/s",
+      "2 m/s",
+      "12.5 m/s"
+    ],
+    "answer": 2,
+    "solution": "The no-slip constraint is v=Rω=0.4×5=2 m/s.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-020",
+    "chapterId": "ap26-physics-oscillations",
+    "conceptId": "ap26-physics-oscillations-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "An oscillator has angular frequency 4 rad/s and displacement 0.2 m. Find acceleration.",
+    "options": [
+      "+3.2 m/s²",
+      "−0.8 m/s²",
+      "+0.8 m/s²",
+      "−3.2 m/s²"
+    ],
+    "answer": 3,
+    "solution": "SHM acceleration is −ω²x=−16×0.2=−3.2 m/s².",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-021",
+    "chapterId": "ap26-physics-oscillations",
+    "conceptId": "ap26-physics-oscillations-topic-3",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "What happens to the free oscillation amplitude in a damped oscillator?",
+    "options": [
+      "It decreases over time",
+      "It increases indefinitely",
+      "It remains exactly constant",
+      "It changes only with mass"
+    ],
+    "answer": 0,
+    "solution": "Dissipative forces remove mechanical energy, reducing amplitude.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-022",
+    "chapterId": "ap26-physics-gravitation",
+    "conceptId": "ap26-physics-gravitation-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Two satellites orbit the same mass in circles of radii R and 4R. What is T₂/T₁?",
+    "options": [
+      "16",
+      "8",
+      "4",
+      "2"
+    ],
+    "answer": 1,
+    "solution": "Kepler's third law gives T² proportional to r³. The ratio is 4^(3/2)=8.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-023",
+    "chapterId": "ap26-physics-gravitation",
+    "conceptId": "ap26-physics-gravitation-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "At height equal to Earth's radius, neglect rotation. What fraction of surface gravity acts?",
+    "options": [
+      "1/8",
+      "2",
+      "1/4",
+      "1/2"
+    ],
+    "answer": 2,
+    "solution": "Distance from Earth's centre doubles, so inverse-square gravity becomes one quarter.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-024",
+    "chapterId": "ap26-physics-solids",
+    "conceptId": "ap26-physics-solids-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A Hookean material is under stress 4×10⁶ Pa and strain 0.002. Find stored elastic energy per volume.",
+    "options": [
+      "8000 J/m³",
+      "2000 J/m³",
+      "200 J/m³",
+      "4000 J/m³"
+    ],
+    "answer": 3,
+    "solution": "Elastic energy density equals half stress times strain: 0.5×4×10⁶×0.002=4000.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-025",
+    "chapterId": "ap26-physics-fluids",
+    "conceptId": "ap26-physics-fluids-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A liquid rises 6 cm in a capillary tube. If radius doubles while all other conditions stay fixed, what is the rise?",
+    "options": [
+      "3 cm",
+      "12 cm",
+      "6 cm",
+      "1.5 cm"
+    ],
+    "answer": 0,
+    "solution": "Capillary rise varies inversely with tube radius for fixed contact angle and liquid.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-026",
+    "chapterId": "ap26-physics-thermal",
+    "conceptId": "ap26-physics-thermal-topic-3",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "Why can radiation transfer heat through a vacuum?",
+    "options": [
+      "It depends on direct solid contact",
+      "It is carried by electromagnetic waves",
+      "It requires colliding air molecules",
+      "It requires fluid circulation"
+    ],
+    "answer": 1,
+    "solution": "Thermal radiation propagates electromagnetically without a material medium.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-027",
+    "chapterId": "ap26-physics-thermodynamics",
+    "conceptId": "ap26-physics-thermodynamics-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "For an isolated system undergoing an irreversible process, what happens to its entropy?",
+    "options": [
+      "It must remain zero",
+      "It always oscillates",
+      "It increases",
+      "It decreases"
+    ],
+    "answer": 2,
+    "solution": "The second law requires positive entropy production in an irreversible isolated-system process.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-028",
+    "chapterId": "ap26-physics-thermodynamics",
+    "conceptId": "ap26-physics-thermodynamics-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A reversible heat engine operates between 600 K and 300 K. What is its efficiency?",
+    "options": [
+      "25%",
+      "100%",
+      "75%",
+      "50%"
+    ],
+    "answer": 3,
+    "solution": "Carnot efficiency is 1−Tc/Th=1−300/600=0.5.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-029",
+    "chapterId": "ap26-physics-kinetic-theory",
+    "conceptId": "ap26-physics-kinetic-theory-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "At fixed absolute temperature, gas A has four times the molar mass of gas B. Find v_rms(A)/v_rms(B).",
+    "options": [
+      "1/2",
+      "1/4",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "solution": "RMS speed varies inversely as the square root of molar mass at fixed temperature.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-030",
+    "chapterId": "ap26-physics-kinetic-theory",
+    "conceptId": "ap26-physics-kinetic-theory-topic-3",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "For an idealized gas of hard spheres, what happens to mean free path as number density doubles at fixed collision cross-section?",
+    "options": [
+      "It quadruples",
+      "It halves",
+      "It doubles",
+      "It is unchanged"
+    ],
+    "answer": 1,
+    "solution": "Mean free path is inversely proportional to number density for fixed collision cross-section.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-031",
+    "chapterId": "ap26-physics-waves",
+    "conceptId": "ap26-physics-waves-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Two equal coherent waves meet with phase difference π at a point. What is the resultant amplitude?",
+    "options": [
+      "2A",
+      "√2 A",
+      "0",
+      "A"
+    ],
+    "answer": 2,
+    "solution": "The oscillations are opposite in phase and equal in magnitude, so their displacements cancel.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-032",
+    "chapterId": "ap26-physics-waves",
+    "conceptId": "ap26-physics-waves-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A sound source of 600 Hz approaches a stationary observer at 20 m/s. Sound speed is 340 m/s. Find observed frequency.",
+    "options": [
+      "566.7 Hz",
+      "600 Hz",
+      "620 Hz",
+      "637.5 Hz"
+    ],
+    "answer": 3,
+    "solution": "For an approaching source, f′=fv/(v−vs)=600×340/320=637.5 Hz.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-033",
+    "chapterId": "ap26-physics-ray-optics",
+    "conceptId": "ap26-physics-ray-optics-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Light travels from air into glass of refractive index 1.5. If sin i=0.6, find sin r.",
+    "options": [
+      "0.4",
+      "0.9",
+      "0.6",
+      "0.75"
+    ],
+    "answer": 0,
+    "solution": "Snell's law gives 1×0.6=1.5 sin r, hence sin r=0.4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-034",
+    "chapterId": "ap26-physics-ray-optics",
+    "conceptId": "ap26-physics-ray-optics-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "An astronomical telescope in normal adjustment has objective focal length 100 cm and eyepiece focal length 5 cm. Find magnification magnitude.",
+    "options": [
+      "0.05",
+      "20",
+      "5",
+      "100"
+    ],
+    "answer": 1,
+    "solution": "Angular magnification magnitude is fo/fe=100/5=20.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-035",
+    "chapterId": "ap26-physics-wave-optics",
+    "conceptId": "ap26-physics-wave-optics-topic-1",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "In Huygens' construction, what forms the later wavefront?",
+    "options": [
+      "Only the highest-frequency ray",
+      "The line joining all wavelet centres",
+      "The envelope of secondary wavelets",
+      "The individual source at rest"
+    ],
+    "answer": 2,
+    "solution": "Each point on an existing wavefront emits secondary wavelets; their forward envelope forms the next wavefront.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-036",
+    "chapterId": "ap26-physics-wave-optics",
+    "conceptId": "ap26-physics-wave-optics-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Plane-polarized light of intensity I₀ passes an ideal analyzer at 60° to its polarization. Find transmitted intensity.",
+    "options": [
+      "I₀/2",
+      "3I₀/4",
+      "I₀",
+      "I₀/4"
+    ],
+    "answer": 3,
+    "solution": "Malus's law gives I=I₀cos²60°=I₀/4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-037",
+    "chapterId": "ap26-physics-charges",
+    "conceptId": "ap26-physics-charges-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A closed surface encloses charge 2q; another charge q is outside. Find net electric flux.",
+    "options": [
+      "2q/ε₀",
+      "3q/ε₀",
+      "q/ε₀",
+      "0"
+    ],
+    "answer": 0,
+    "solution": "Gauss's law uses only enclosed charge. External charges contribute zero net flux through the closed surface.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-038",
+    "chapterId": "ap26-physics-capacitors",
+    "conceptId": "ap26-physics-capacitors-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "An isolated charged capacitor is completely filled with dielectric of relative permittivity 3. How does voltage change?",
+    "options": [
+      "It becomes nine times larger",
+      "It becomes one third",
+      "It triples",
+      "It stays fixed"
+    ],
+    "answer": 1,
+    "solution": "Charge remains fixed and capacitance triples, so V=Q/C becomes one third.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-039",
+    "chapterId": "ap26-physics-current",
+    "conceptId": "ap26-physics-current-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A balanced Wheatstone bridge has P=2 Ω, Q=6 Ω, R=5 Ω. Find S if P/Q=R/S.",
+    "options": [
+      "3 Ω",
+      "30 Ω",
+      "15 Ω",
+      "5/3 Ω"
+    ],
+    "answer": 2,
+    "solution": "Rearrange the balance relation to S=QR/P=6×5/2=15 Ω.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-040",
+    "chapterId": "ap26-physics-moving-charges",
+    "conceptId": "ap26-physics-moving-charges-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "At fixed current, what happens to the field of a very long straight wire when radial distance triples?",
+    "options": [
+      "It becomes one ninth",
+      "It triples",
+      "It stays fixed",
+      "It becomes one third"
+    ],
+    "answer": 3,
+    "solution": "The field B=μ₀I/(2πr) scales as 1/r.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-041",
+    "chapterId": "ap26-physics-moving-charges",
+    "conceptId": "ap26-physics-moving-charges-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A galvanometer of resistance 50 Ω reaches full scale at 2 mA. What series resistance converts it to a 10 V voltmeter?",
+    "options": [
+      "4950 Ω",
+      "5000 Ω",
+      "50 Ω",
+      "450 Ω"
+    ],
+    "answer": 0,
+    "solution": "Required total resistance=10/0.002=5000 Ω. Subtract the coil resistance of 50 Ω.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-042",
+    "chapterId": "ap26-physics-magnetism",
+    "conceptId": "ap26-physics-magnetism-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A magnetic dipole of moment 2 A m² makes 30° with a uniform 0.5 T field. Find torque magnitude.",
+    "options": [
+      "2 N m",
+      "0.5 N m",
+      "1 N m",
+      "0.25 N m"
+    ],
+    "answer": 1,
+    "solution": "Torque magnitude=mB sinθ=2×0.5×0.5=0.5 N m.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-043",
+    "chapterId": "ap26-physics-induction",
+    "conceptId": "ap26-physics-induction-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A 2 H inductor carries current increasing at 3 A/s. Find magnitude of self-induced emf.",
+    "options": [
+      "2 V",
+      "3 V",
+      "6 V",
+      "1.5 V"
+    ],
+    "answer": 2,
+    "solution": "Magnitude is L times the current rate of change: 2×3=6 V.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-044",
+    "chapterId": "ap26-physics-induction",
+    "conceptId": "ap26-physics-induction-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A coil of 100 turns and area 0.01 m² rotates at 20 rad/s in a 0.5 T field. Find peak generated emf.",
+    "options": [
+      "5 V",
+      "20 V",
+      "100 V",
+      "10 V"
+    ],
+    "answer": 3,
+    "solution": "The ideal rotating-coil peak emf is NBAω=100×0.5×0.01×20=10 V.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-045",
+    "chapterId": "ap26-physics-ac",
+    "conceptId": "ap26-physics-ac-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "At resonance in an ideal series RLC circuit, supply is 120 V RMS and R=30 Ω. Find average power.",
+    "options": [
+      "480 W",
+      "120 W",
+      "360 W",
+      "0 W"
+    ],
+    "answer": 0,
+    "solution": "At resonance reactive impedances cancel, current=120/30=4 A and power=120×4=480 W.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-046",
+    "chapterId": "ap26-physics-em-waves",
+    "conceptId": "ap26-physics-em-waves-topic-1",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "What produces displacement current between charging capacitor plates in Maxwell's description?",
+    "options": [
+      "Constant electric flux",
+      "Changing electric flux",
+      "Steady conduction of electrons through ideal dielectric",
+      "A stationary permanent magnet"
+    ],
+    "answer": 1,
+    "solution": "Displacement current is proportional to the time derivative of electric flux.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-047",
+    "chapterId": "ap26-physics-em-waves",
+    "conceptId": "ap26-physics-em-waves-topic-2",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "Which relation holds for a plane electromagnetic wave in vacuum?",
+    "options": [
+      "E is longitudinal and B is transverse",
+      "Only a magnetic field propagates",
+      "E and B are perpendicular and in phase",
+      "E and B are parallel"
+    ],
+    "answer": 2,
+    "solution": "In a vacuum plane wave, both fields are transverse and mutually perpendicular, with simultaneous oscillations.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-048",
+    "chapterId": "ap26-physics-dual-nature",
+    "conceptId": "ap26-physics-dual-nature-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A nonrelativistic electron's momentum doubles. How does its de Broglie wavelength change?",
+    "options": [
+      "It doubles",
+      "It quarters",
+      "It stays constant",
+      "It halves"
+    ],
+    "answer": 3,
+    "solution": "The wavelength λ=h/p is inversely proportional to momentum.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-049",
+    "chapterId": "ap26-physics-atoms",
+    "conceptId": "ap26-physics-atoms-topic-1",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "What did large-angle alpha scattering in Rutherford's experiment imply?",
+    "options": [
+      "Positive charge is concentrated in a small nucleus",
+      "Positive charge fills the atom uniformly",
+      "Atoms contain no empty space",
+      "Electrons have nuclear mass"
+    ],
+    "answer": 0,
+    "solution": "Rare strong deflections indicate a compact massive positively charged region.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-050",
+    "chapterId": "ap26-physics-atoms",
+    "conceptId": "ap26-physics-atoms-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A Franck–Hertz experiment shows current drops separated by about 4.9 V. What excitation energy does this indicate?",
+    "options": [
+      "4.9 J",
+      "4.9 eV",
+      "9.8 eV",
+      "2.45 eV"
+    ],
+    "answer": 1,
+    "solution": "An electron accelerated through 4.9 V gains 4.9 eV, transferred to the atom in an excitation collision.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-051",
+    "chapterId": "ap26-physics-nuclei",
+    "conceptId": "ap26-physics-nuclei-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A nucleus has mass defect 0.02 u. Use 1 u c²≈931.5 MeV. Find binding energy.",
+    "options": [
+      "0.02 MeV",
+      "931.5 MeV",
+      "18.63 MeV",
+      "46.58 MeV"
+    ],
+    "answer": 2,
+    "solution": "Mass defect times c² gives 0.02×931.5=18.63 MeV.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-052",
+    "chapterId": "ap26-physics-nuclei",
+    "conceptId": "ap26-physics-nuclei-topic-3",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "Why can fusion of light nuclei release energy?",
+    "options": [
+      "Products always contain more nucleons",
+      "Electric charge is destroyed",
+      "Nuclear mass always increases",
+      "Products can have greater binding energy per nucleon"
+    ],
+    "answer": 3,
+    "solution": "A more tightly bound final state has lower mass-energy, releasing the difference.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-revision-q-053",
+    "chapterId": "ap26-physics-semiconductors",
+    "conceptId": "ap26-physics-semiconductors-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A transistor in active mode has collector current 3 mA and base current 30 μA. Find current gain β.",
+    "options": [
+      "100",
+      "10",
+      "0.01",
+      "90"
+    ],
+    "answer": 0,
+    "solution": "Convert 3 mA to 3000 μA. Then β=IC/IB=3000/30=100.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]
