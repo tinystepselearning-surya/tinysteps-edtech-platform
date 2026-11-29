@@ -65,3 +65,39 @@ export function refineInstitutionalPage(html,page){
  }
  return html;
 }
+
+/* W07.8A: inner-page design system. Homepage output is deliberately unchanged. */
+const innerArt=(type)=>'<svg class="sr-inner-art" viewBox="0 0 320 180" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5">'+({
+ programmes:'<path d="M35 145H286M50 156V28M62 128Q150 10 280 106"/><path d="M180 22l47 22-16 55-48-21Z M180 22l31 77M227 44l-64 34"/><circle cx="112" cy="82" r="5" fill="currentColor"/><circle cx="255" cy="96" r="4" fill="currentColor"/>',
+ directory:'<path d="M25 42l85-22 100 29 85-22v113l-85 22-100-29-85 22Z M110 20v113M210 49v113 M35 107l61-25 72 18 113-47" stroke-dasharray="5 5"/><path d="M87 62c0-25 38-25 38 0 0 18-19 36-19 36S87 80 87 62Z M218 85c0-25 38-25 38 0 0 18-19 36-19 36S218 103 218 85Z"/><circle cx="106" cy="62" r="6"/><circle cx="237" cy="85" r="6"/>',
+ fees:'<rect x="100" y="15" width="126" height="150" rx="11"/><path d="M123 48h78M123 79h78M123 110h78M123 138h45"/><circle cx="216" cy="135" r="29" fill="#173d65"/><path d="m203 135 9 9 17-19" stroke-width="3"/>',
+ leadership:'<path d="M65 145h190M100 145V45h120v100M82 45l78-28 78 28Z M130 145V84h60v61M115 56h90"/><circle cx="160" cy="65" r="5" fill="currentColor"/>'
+}[type]||'')+'</svg>';
+const innerPanel=(type,kicker,title,links)=>'<aside class="sr-inner-panel" aria-label="'+esc(kicker)+'">'+innerArt(type)+'<p class="sr-kicker">'+esc(kicker)+'</p><strong>'+esc(title)+'</strong><div class="sr-inner-panel-links">'+links.map(([url,label])=>a(url,label)).join('')+'</div></aside>';
+export function refineInnerPage(html,page){
+ if(page.path==='/'||page.kind==='institution')return html;
+ assert.match(html,/<body class="[^"]+">/);
+ html=html.replace(/<body class="([^"]+)">/,'<body class="$1 sr-inner-page sr-inner-'+page.kind+'">');
+ const first=/<section class="content-section" id="section-1">[\s\S]*?<\/section>/;
+ const panels={
+  programmes:['ACADEMIC PATHWAYS','Choose the subjects that shape your next step.',[['#section-1','Compare seven pathways ↓'],[base+'special-programmes/','Integrated programmes →']]],
+  directory:['HYDERABAD CAMPUSES','Find a study location that works for you.',[['#section-1','Compare nine campus profiles ↓'],[base+'apply/','Arrange a campus visit →']]],
+  leadership:['OUR LEADERSHIP','Meet the people behind our academic direction.',[['#founder-profile','Meet the founder ↓'],['#director-profile','Meet the academic director ↓']]],
+  fees:['ADMISSION PLANNING','Know what your quotation includes.',[['#fee-components','Review fee components ↓'],['#fee-contact','Request fee information ↓']]]
+ };
+ if(panels[page.kind]){
+  const pattern=/<aside class="hero-visual[^"]*"[^>]*>[\s\S]*?<\/aside>/;
+  assert.match(html,pattern,'Missing hero panel '+page.path);
+  html=html.replace(pattern,()=>innerPanel(page.kind,...panels[page.kind]));
+ }
+ if(page.kind==='programmes'){
+  assert.match(html,first);
+  html=html.replace(first,()=>section('section-1','CHOOSE YOUR PATHWAY','Engineering, medicine and intermediate education','Compare the entrance preparation pathways and the four intermediate subject combinations.',programmes(),'sr-inner-programmes-grid'));
+ }
+ if(page.kind==='leadership'){
+  html=html.replace('data-leader="founder"','id="founder-profile" data-leader="founder"').replace('data-leader="academic-director"','id="director-profile" data-leader="academic-director"');
+  assert.ok(html.includes('id="founder-profile"')&&html.includes('id="director-profile"'));
+ }
+ // The original sourced content and links remain available on the remaining inner routes.
+ return html;
+}

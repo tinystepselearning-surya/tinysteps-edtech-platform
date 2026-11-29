@@ -19,7 +19,7 @@ assert.ok(!existsSync(new URL('sitemap.xml',out)));assert.match(readFileSync(new
 const server=await startPreview(0),origin='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
- for(const p of previewPages){const response=await fetch(origin+p.path);assert.equal(response.status,200,p.path);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');const h=await response.text();assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1);assert.match(h,/noindex,nofollow/);if(p.path!=='/'){assert.match(h,/sr-primary-brand/);assert.match(h,/Back to Tiny Steps/);assert.ok(!h.includes('ts-home'));if(heldLocations.includes(p.campus?.slug)||p.kind==='fees')assert.doesNotMatch(h,/rel="canonical"|type="application\/ld\+json"/);}else{assert.match(h,/Big ambitions/);assert.match(h,/href="\/sri-rama\/"/);assert.doesNotMatch(h,/CHOOSE YOUR PATHWAY/);}}
+ for(const p of previewPages){const response=await fetch(origin+p.path);assert.equal(response.status,200,p.path);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');const h=await response.text();assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1);assert.match(h,/noindex,nofollow/);if(p.path!=='/'){if(p.kind!=='institution')assert.match(h,/sr-inner-page/);else assert.doesNotMatch(h,/sr-inner-page/);assert.match(h,/sr-primary-brand/);assert.match(h,/Back to Tiny Steps/);assert.ok(!h.includes('ts-home'));if(heldLocations.includes(p.campus?.slug)||p.kind==='fees')assert.doesNotMatch(h,/rel="canonical"|type="application\/ld\+json"/);}else{assert.match(h,/Big ambitions/);assert.match(h,/href="\/sri-rama\/"/);assert.doesNotMatch(h,/CHOOSE YOUR PATHWAY/);}}
  for(const p of pages.filter(x=>x.campus)){
   const h=await (await fetch(origin+p.path)).text(),m=campusMaps[p.campus.slug];
   assert.match(h,/id="visit-campus"/);
@@ -41,6 +41,15 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
   assert.equal(await heroTitle.locator('.w77-title-sub').innerText(),'Educational Institutions');
   assert.ok(await heroTitle.evaluate(el=>{const a=el.querySelector('.w77-title-main'),b=el.querySelector('.w77-title-sub');return b.getBoundingClientRect().top>=a.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(b).fontSize)<parseFloat(getComputedStyle(a).fontSize)&&b.scrollWidth<=b.clientWidth+1;}),'Two-line institutional heading '+width);
   for(const p of previewPages){await tab.goto(origin+p.path);assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.path+' overflow at '+width+' '+JSON.stringify(await tab.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(el=>el.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(el).position!=='absolute').slice(0,10).map(el=>({tag:el.tagName,cls:el.className,right:Math.round(el.getBoundingClientRect().right)})))));if(p.path!=='/'){assert.equal(await tab.locator('.institution-logo').evaluate(el=>el.complete&&el.naturalWidth>0),true);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.doesNotMatch(await tab.locator('header.top').innerText(),/In partnership with Tiny Steps/i);}}
+  for(const path of ['/sri-rama/programmes/','/sri-rama/campuses/','/sri-rama/about-us/','/sri-rama/fees/']){
+   await tab.goto(origin+path);
+   assert.equal(await tab.locator('.sr-inner-panel').count(),1);
+   assert.equal(await tab.locator('.hero .hero-visual').count(),0);
+   for(const href of await tab.locator('.sr-inner-panel a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))){
+    assert.equal(await tab.locator(href).count(),1,path+' missing section '+href);
+   }
+   if(path.endsWith('/programmes/')){assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-pathway').count(),3);assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-stream-links a').count(),4);}
+  }
   for(const path of ['/sri-rama/','/sri-rama/campuses/']){
    await tab.goto(origin+path);assert.equal(await tab.locator('.sr-campus-tile').count(),9);
    assert.equal(await tab.locator('.sr-campus-tile .sr-map-action').count(),9);
