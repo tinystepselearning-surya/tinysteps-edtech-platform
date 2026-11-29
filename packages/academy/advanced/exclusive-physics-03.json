@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-exclusive-p-measurement-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A solid cylinder has mass m, radius r and height h. Worst-case independent measurement errors are 2%, 1.5% and 1% respectively. Find the worst-case first-order percentage error in density.",
+      "correct": "6",
+      "solution": "Density=m/(πr²h). Worst-case fractional contributions add: 2+2×1.5+1=6%. Errors in denominator may have signs opposite the mass error.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-measurement-04",
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A metre bridge balances at 40 cm from the unknown-resistor end, with 9 Ω in the other gap. The unknown wire has length 2 m and cross-sectional area 0.5 mm². Find its resistivity in units of 10⁻⁶ Ω m.",
+      "correct": "1.5",
+      "solution": "R/9=40/60 gives R=6 Ω. ρ=RA/L=6×0.5×10⁻⁶/2=1.5×10⁻⁶ Ω m.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-kinematics-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two projectiles are launched simultaneously from ground points 40 m apart toward each other. Their horizontal speeds are 12 and 8 m/s, and their upward speeds are 16 and 16 m/s. Ignore air resistance, g=10. Find height of their first meeting in metres.",
+      "correct": "12",
+      "solution": "Horizontal closing speed=20 m/s, meeting time=2 s. Their vertical positions are identical, y=16×2−5×4=12 m. Both remain airborne until 3.2 s.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-kinematics-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A particle follows x=2t², y=3t−t², in SI units. At t=1 s find the squared speed in m²/s².",
+      "correct": "17",
+      "solution": "Differentiate: vx=4t=4, vy=3−2t=1, so speed squared=16+1=17.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-dynamics-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A smooth wedge fixed inside a horizontally accelerating vehicle has an incline rising to the right, with sinθ=3/5, cosθ=4/5. The block is stationary relative to wedge. Find magnitude of vehicle acceleration in m/s² and its direction for g=10.",
+      "options": [
+        {
+          "id": "a",
+          "text": "7.5 rightward"
+        },
+        {
+          "id": "b",
+          "text": "7.5 leftward"
+        },
+        {
+          "id": "c",
+          "text": "6 rightward"
+        },
+        {
+          "id": "d",
+          "text": "13.333333 leftward"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "In the accelerating frame, the pseudo force is rightward for leftward acceleration. Its upslope component ma cosθ balances mg sinθ, hence a=g tanθ=7.5. Normal force is positive.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-dynamics-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A 5 kg crate on a horizontal surface is pulled horizontally with a force that slowly rises from zero to 25 N, then held constant. μs=.4, μk=.2, g=10. Which statements hold after the force reaches 25 N?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Static friction remains 20 N while it slides"
+        },
+        {
+          "id": "b",
+          "text": "Kinetic friction is 25 N"
+        },
+        {
+          "id": "c",
+          "text": "The crate slides"
+        },
+        {
+          "id": "d",
+          "text": "Its acceleration is 3 m/s²"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Static maximum 20 N; above it sliding starts. Kinetic friction 10 N, so net 15 N gives a=3 m/s².",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-dynamics-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "An ideal movable pulley supports a 6 kg load. One end of a massless rope is fixed to the ceiling; it runs under the movable pulley and over a fixed pulley to a hanging 4 kg mass. Both loads start at rest. With g=10 m/s², find magnitude of the 6 kg load's acceleration. Round to six decimals.",
+      "correct": "0.909091",
+      "solution": "Let load rise with a, free mass descend with 2a. Equations 2T−60=6a, 40−T=8a. Eliminate T: 80−16a−60=6a, so a=10/11=0.909091 m/s².",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-energy-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A 1 kg body starts at rest on a smooth horizontal track. A force 8 N acts along motion for 3 m, then a resisting force of 4 N acts until it stops. Find total distance travelled in metres.",
+      "correct": "9",
+      "solution": "First segment adds 24 J. Resistance removes 4 J per metre, so second distance 6 m. Total 9 m.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-energy-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A bead slides without friction on a fixed smooth circular guide in a vertical plane. Gravity is uniform; the guide exerts a normal reaction only. Which statements hold while the bead remains on the guide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Gravity does zero work over every arc"
+        },
+        {
+          "id": "b",
+          "text": "Kinetic energy is necessarily constant"
+        },
+        {
+          "id": "c",
+          "text": "The normal force does zero instantaneous work"
+        },
+        {
+          "id": "d",
+          "text": "Its mechanical energy is conserved"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Velocity is tangent to guide; normal is perpendicular. Gravity is conservative, so K+U constant. Changes in height cause changes in K; gravity need not do zero work.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-energy-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A 2 kg particle moving at 3 m/s encounters a constant force of 8 N making 60° with instantaneous velocity. At that instant find power delivered in watts.",
+      "correct": "12",
+      "solution": "Instantaneous P=F·v=8×3×cos60°=12 W. Mass is irrelevant to instantaneous power given velocity.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-collisions-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-collisions",
+      "conceptIds": [
+        "ja26-physics-collisions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A mass m moving with speed u strikes an initially stationary mass 3m head-on. After collision the first mass rebounds with speed u/2. Assume an isolated one-dimensional collision. Find coefficient of restitution.",
+      "correct": "1",
+      "solution": "Momentum mu=−mu/2+3mv₂ gives v₂=u/2. Restitution=(v₂−v₁)/u=(u/2+u/2)/u=1, consistent with elastic collision.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-collisions-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-collisions",
+      "conceptIds": [
+        "ja26-physics-collisions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two carts of mass 3 kg and 1 kg move with velocities +4 and −2 m/s respectively on a smooth line. They collide and stick. Find kinetic energy lost in J.",
+      "correct": "13.5",
+      "solution": "Momentum=12−2=10, final speed=2.5. Initial KE=24+2=26; final=½×4×6.25=12.5. Loss=13.5 J. Equivalently reduced mass .75 times relative speed squared divided by 2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-rotation-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A uniform solid cylinder and a thin hoop, both with mass m and radius R, roll without slipping from rest down the same fixed incline through vertical height h. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both have equal translational acceleration"
+        },
+        {
+          "id": "b",
+          "text": "Cylinder reaches a greater centre-of-mass speed"
+        },
+        {
+          "id": "c",
+          "text": "Static friction must dissipate mechanical energy in ideal rolling"
+        },
+        {
+          "id": "d",
+          "text": "The hoop has a larger fraction of total kinetic energy in rotation"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "I/(mR²)=1/2 for cylinder and 1 for hoop. v²=2gh/(1+κ), so cylinder faster. Rotational fraction κ/(1+κ) is larger for hoop. Fixed contact point at rest does no work.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-rotation-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A slender uniform rod of mass 4 kg and length 3 m rotates about a perpendicular axis 0.5 m from its midpoint. Two point masses of 1 kg are fixed at the rod ends. Find total moment of inertia in kg m².",
+      "correct": "9",
+      "solution": "Rod I_cm=4×9/12=3; shift adds 4×.25=1, giving 4. Ends are at distances 1 and 2 m from axis, adding 1+4=5. Total 9.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-rotation-04",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A horizontal uniform beam of length 4 m and weight 80 N is hinged at its left end. A vertical upward cable acts at 3 m from the hinge, and a 40 N load acts downward at the free end. Find cable tension in N, rounded to six decimals.",
+      "correct": "106.666667",
+      "solution": "Torque balance about hinge: 3T=80×2+40×4=320, so T=320/3. Vertical hinge force follows force balance; hinge contributes no moment about itself.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-oscillations-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A light rigid rod carries two point masses m at distance l and 2m at distance 2l below a fixed frictionless pivot. For small angular oscillations in a vertical plane, find 9lω²/g.",
+      "correct": "5",
+      "solution": "Restoring torque coefficient=mg l+2mg(2l)=5mgl. Inertia=ml²+2m(2l)²=9ml². Thus ω²=5g/(9l), scaled value 5.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-oscillations-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A harmonic oscillator has displacement x=A cosωt. At t=π/(3ω), which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kinetic energy is three quarters of total energy"
+        },
+        {
+          "id": "b",
+          "text": "Displacement is A/2"
+        },
+        {
+          "id": "c",
+          "text": "Restoring force points toward positive x"
+        },
+        {
+          "id": "d",
+          "text": "Velocity is positive"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "At phase π/3, x=A/2 and v=−√3 Aω/2. Potential fraction=x²/A²=1/4, kinetic=3/4. Force=−kx<0.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-gravitation-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A spherical planet of mass M and radius R has uniform density. A small mass falls from rest at its surface into a frictionless narrow radial tunnel. Find its speed squared at the centre in units of GM/R, ignoring rotation.",
+      "correct": "1",
+      "solution": "Inside, g(r)=GMr/R³. Work per unit mass from R to 0 is ∫₀ᴿGMr/R³ dr=GM/(2R); therefore v²=GM/R.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-gravitation-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A probe at distance 2R from a spherical planet's centre has speed equal to its surface circular orbital speed √(GM/R). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is necessarily in a circular orbit at 2R"
+        },
+        {
+          "id": "b",
+          "text": "Its specific mechanical energy is zero"
+        },
+        {
+          "id": "c",
+          "text": "Its specific energy is −GM/(2R)"
+        },
+        {
+          "id": "d",
+          "text": "Its speed equals local escape speed"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "Local escape speed √(2GM/(2R))=√(GM/R). Specific energy v²/2−GM/(2R)=0. Local circular speed is smaller by √2; direction affects trajectory.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-fluids-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two small rigid spheres of identical material settle at terminal speed in viscous liquid under Stokes drag. Their radii have ratio 2:1. In a second liquid viscosity is doubled, while density contrast stays the same. The larger sphere is placed in second liquid, the smaller in first. Find terminal speed ratio larger/smaller.",
+      "correct": "2",
+      "solution": "Balance effective weight ∝r³ with drag 6πηrv, yielding v_t∝r²/η. Ratio=4/2=2. Assumes low Reynolds number.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-waves-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-waves",
+      "conceptIds": [
+        "ja26-physics-waves-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A string fixed at both ends has length 1.2 m and wave speed 240 m/s. An open-closed air column of length 0.85 m has sound speed 340 m/s. Neglect end correction. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The string has only odd harmonics"
+        },
+        {
+          "id": "b",
+          "text": "The pipe's second allowed frequency is 200 Hz"
+        },
+        {
+          "id": "c",
+          "text": "The pipe fundamental is 100 Hz"
+        },
+        {
+          "id": "d",
+          "text": "The string fundamental is 100 Hz"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "String f_n=nv/(2L)=100n Hz. Closed-open pipe f_n=(2n−1)v/(4L)=100(2n−1), so second allowed is 300 Hz.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-waves-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-waves",
+      "conceptIds": [
+        "ja26-physics-waves-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A sound source emits 330 Hz and moves directly toward a stationary observer at 10 m/s in still air of sound speed 340 m/s. Observer also hears a separate stationary 335 Hz source. Find beat frequency in Hz.",
+      "correct": "5",
+      "solution": "Approaching source gives f′=330×340/(340−10)=340 Hz. Difference |340−335|=5 Hz. Use moving-source rather than moving-observer formula.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-thermal-04",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A reversible engine operates between 600 K and 300 K and absorbs 1200 J per cycle. It drives an ideal reversible refrigerator between 250 K and 300 K, with all engine work supplied to refrigerator. Find heat extracted from cold reservoir per cycle in joules.",
+      "correct": "3000",
+      "solution": "Carnot engine η=1−300/600=.5, work 600 J. Refrigerator COP=250/(300−250)=5, so extracted heat=3000 J. All temperatures absolute.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-electrostatic-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two fixed charges +4 μC and −1 μC lie at x=0 and x=3 m. A point on the x-axis to the right of both has zero electric field. Find its x-coordinate in metres.",
+      "correct": "6",
+      "solution": "For x>3, fields oppose; 4/x²=1/(x−3)² gives 2/x=1/(x−3), hence x=6. At that point potential need not vanish.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-capacitors-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Identical capacitors are initially charged to the same voltage V. One remains connected to an ideal source; the other is isolated. Each is then filled with dielectric κ=3. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both retain the same charge"
+        },
+        {
+          "id": "b",
+          "text": "Isolated capacitor energy falls to one third"
+        },
+        {
+          "id": "c",
+          "text": "Connected capacitor voltage falls to V/3"
+        },
+        {
+          "id": "d",
+          "text": "Connected capacitor charge triples"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "C increases by κ. Isolated Q fixed, U=Q²/(2C) falls; connected V fixed, Q=CV triples, U=CV²/2 triples. Energy supplied by source must be accounted for separately.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-capacitors-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A parallel-plate capacitor of initial capacitance C has half its plate area filled through the full plate spacing by dielectric κ=5, with the other half vacuum. Neglect edge effects. Find equivalent capacitance divided by C.",
+      "correct": "3",
+      "solution": "The two equal-area regions are parallel because they share plate voltage. Capacitances C/2 and 5C/2 sum to 3C.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-capacitors-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two isolated capacitors 2 μF and 4 μF are initially at 12 V and 3 V, respectively, with like-sign plates connected together. Find electrostatic energy lost on ideal charge redistribution in μJ.",
+      "correct": "54",
+      "solution": "Total charge=24+12=36 μC; final voltage=36/6=6 V. Initial energy=144+18=162 μJ, final=½×6×36=108 μJ, loss=54 μJ. Energy is dissipated or radiated in a real connection.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-current-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two cells of emf 12 V and 6 V, with internal resistances 1 Ω and 2 Ω respectively, are connected in parallel with same polarity and no external load. Find current magnitude in the internal loop in amperes.",
+      "correct": "2",
+      "solution": "The emfs oppose around the loop; difference 6 V drives current through total resistance 3 Ω, giving 2 A. Higher-emf cell drives current into lower-emf cell.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-current-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two ideal voltage sources maintain left and right nodes at 12 V and 3 V relative to ground. They connect via 3 Ω and 6 Ω respectively to a central node, which connects to ground through 2 Ω. Find central-node potential in volts.",
+      "correct": "4.5",
+      "solution": "KCL (V−12)/3+(V−3)/6+V/2=0. Multiply by 6: 2V−24+V−3+3V=0, giving V=4.5 V. All branch currents use consistent outward sign.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-current-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two equal resistors R can be placed in series or parallel across a source with emf E and internal resistance R. Find ratio of total external load power in parallel to that in series.",
+      "correct": "1",
+      "solution": "Series load 2R gives P=E²(2R)/(3R)²=2E²/(9R). Parallel load R/2 gives P=E²(R/2)/(1.5R)²=2E²/(9R). Source internal resistance prevents the simple ideal-voltage ratio.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-induction-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A capacitor C charges through resistance R from ideal voltage V. At time RC ln2 it is disconnected from source and discharged through resistance 2R. Find fraction of initial source-charging final equilibrium energy that remains stored after a further 2RC ln2.",
+      "correct": "0.0625",
+      "solution": "At switching voltage=V(1−1/2)=V/2. Discharge time equals one voltage-halving interval for time constant 2RC, leaving V/4. Energy relative to ½CV² is (1/4)²=1/16.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-induction-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A series RLC circuit has R=5 Ω and equal inductive and capacitive reactances X_L=X_C=12 Ω at the specified frequency. The rms source voltage is 20 V. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Net reactive impedance vanishes"
+        },
+        {
+          "id": "b",
+          "text": "Average power is 20 W"
+        },
+        {
+          "id": "c",
+          "text": "Rms current is 4 A"
+        },
+        {
+          "id": "d",
+          "text": "The power factor is zero"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "At series resonance X_L=X_C, impedance=R=5 Ω. Current 4 A, power factor 1, average power I²R=80 W.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-ray-optics-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A thin converging lens of focal length 15 cm forms an image of an object 30 cm to its left. A second converging lens of focal length 10 cm lies 50 cm to the right of the first. Find final image distance from the second lens, positive rightward, in cm.",
+      "correct": "20",
+      "solution": "First image v₁=1/(1/15−1/30)=30 cm right. It is 20 cm left of lens two, giving v₂=1/(1/10−1/20)=20 cm.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-ray-optics-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A concave mirror has focal length magnitude 12 cm. A small real object is placed 18 cm in front of it. Which statements hold under the paraxial approximation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Image is real and inverted"
+        },
+        {
+          "id": "b",
+          "text": "Image is erect with magnification +2"
+        },
+        {
+          "id": "c",
+          "text": "Image distance magnitude is 36 cm"
+        },
+        {
+          "id": "d",
+          "text": "Image lies behind mirror"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Using positive magnitudes for real object and real image, 1/12=1/18+1/v gives v=36. Magnification −v/u=−2. Real image is in front of mirror.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-wave-optics-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-wave-optics",
+      "conceptIds": [
+        "ja26-physics-wave-optics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A single slit of width a and a separate ideal double slit of separation 3a are illuminated at wavelength λ. In the far-field small-angle approximation, compare first single-slit minimum angle to first noncentral double-slit maximum angle. Find their ratio.",
+      "correct": "3",
+      "solution": "Single-slit minimum θ≈λ/a; double-slit maximum θ≈λ/(3a). Ratio 3. One concerns aperture width, other slit spacing.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-quantum-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-quantum",
+      "conceptIds": [
+        "ja26-physics-quantum-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A metal has work function 2 eV. Incident photons of energy 5 eV eject electrons. A retarding voltage of 2 V is applied. Which statements hold for the maximum-energy emitted electrons?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The stopping voltage magnitude is 2 V"
+        },
+        {
+          "id": "b",
+          "text": "Increasing intensity at fixed frequency increases maximum kinetic energy"
+        },
+        {
+          "id": "c",
+          "text": "Initial maximum kinetic energy is 3 eV"
+        },
+        {
+          "id": "d",
+          "text": "Their kinetic energy after traversing the retarding potential is 1 eV"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Photoelectric equation Kmax=hν−φ=3 eV. Retarding potential removes 2 eV; residual 1 eV. Stopping magnitude 3 V. Intensity changes emission rate in the elementary model, not Kmax.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-p-quantum-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-quantum",
+      "conceptIds": [
+        "ja26-physics-quantum-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "An electron in a hydrogen-like ion of nuclear charge Z has Bohr orbit n=2. Compare its de Broglie wavelength with that of the same ion at n=4. Find λ₄/λ₂.",
+      "correct": "2",
+      "solution": "Bohr r_n∝n²/Z and 2πr_n=nλ_n, so λ_n∝n/Z. Ratio 2. Equivalently speed∝Z/n, hence wavelength∝n/Z.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}
