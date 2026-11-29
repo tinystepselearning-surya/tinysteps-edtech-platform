@@ -379,7 +379,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For A=[[2,−1],[3,4]] and B=[[1,5],[2,−2]], find entry (2,2) of AB.",
-      "solution": "Row 2 dot column 2=3×5+4×(−2)=7.",
+      "solution": "The (2,2) entry of AB is the scalar product of the second row of A and the second column of B. These are (3,4) and (5,−2), giving 3×5+4×(−2)=15−8=7. Matrix multiplication is not elementwise multiplication.",
       "answer": {
         "type": "numeric",
         "value": "7"
@@ -400,7 +400,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A has shape 2 by 3 and B has shape 3 by 4. What is the shape of AB?",
-      "solution": "Inner dimensions match; outer dimensions give 2 by 4.",
+      "solution": "A product of an m×n matrix and an n×p matrix is defined when the two inner dimensions agree. Here both inner dimensions equal 3. The outer dimensions are 2 and 4, so AB has shape 2 by 4.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -443,7 +443,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find det [[3,2,1],[0,−2,4],[0,0,5]].",
-      "solution": "For a triangular matrix, multiply diagonal entries: 3×(−2)×5=−30.",
+      "solution": "The entries below the main diagonal are zero, so the matrix is upper triangular. Its determinant is the product of the main diagonal entries: 3×(−2)×5=−30. The nonzero entries above the diagonal do not affect this determinant.",
       "answer": {
         "type": "numeric",
         "value": "-30"
@@ -464,7 +464,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find area of a triangle with vertices (1,1),(5,2),(2,4).",
-      "solution": "Vectors (4,1),(1,3); determinant 12−1=11. Area=5.5.",
+      "solution": "Subtract vertex (1,1) from the other two vertices to obtain side vectors (4,1) and (1,3). Their two-dimensional determinant is 4×3−1×1=11, the signed area of the corresponding parallelogram. Triangle area is half its absolute value, giving 5.5 square units.",
       "answer": {
         "type": "numeric",
         "value": "5.5"
@@ -485,7 +485,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Given 3x+2y=16 and x−y=2, find x.",
-      "solution": "y=x−2; 3x+2x−4=16, so x=4.",
+      "solution": "From x−y=2, express y=x−2. Substitute into 3x+2y=16 to get 3x+2(x−2)=16, hence 5x=20 and x=4. The corresponding y=2 satisfies both equations, confirming the solution.",
       "answer": {
         "type": "numeric",
         "value": "4"
@@ -506,7 +506,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Classify x+2y=5 and 2x+4y=10.",
-      "solution": "Second equation is exactly twice the first; infinitely many solutions on the same line.",
+      "solution": "Divide the second equation by two to obtain x+2y=5, exactly the first equation. The two lines coincide and every point on that line solves both equations. Thus the system is consistent with infinitely many solutions, rather than inconsistent.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -549,7 +549,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A horizontal 24 N force pulls 2 kg and 4 kg blocks joined by a light string on a smooth table. Find acceleration in m/s².",
-      "solution": "Net external force 24 N; total mass 6 kg, acceleration 4.",
+      "solution": "Treat both connected blocks as one system of total mass 2+4=6 kg. String tension is internal and cancels in the total force balance; the smooth table exerts no horizontal friction. Newton's second law gives a=24/6=4 m/s².",
       "answer": {
         "type": "numeric",
         "value": "4"
@@ -571,7 +571,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "On a frictionless table, a 20 N force pulls a 3 kg block connected to a 2 kg trailing block. Find string tension in N.",
-      "solution": "Acceleration 20/5=4; trailing block tension=2×4=8.",
+      "solution": "The two blocks accelerate together at a=20/(3+2)=4 m/s². Now isolate the trailing 2 kg block: its only horizontal force is string tension. Newton's second law gives T=2×4=8 N, rather than the full applied 20 N.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -592,7 +592,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A stationary 8 kg block on a horizontal surface has μs=0.5. A horizontal 25 N force is applied. Take g=10 m/s². Find friction magnitude in N.",
-      "solution": "Maximum static friction=40 N; actual friction balances 25 N.",
+      "solution": "The normal force equals mg=8×10=80 N. Maximum static friction is μsN=0.5×80=40 N. The applied force is below this limit, so the stationary block remains at rest and static friction adjusts to 25 N opposite the applied force. It need not equal its maximum.",
       "answer": {
         "type": "numeric",
         "value": "25"
@@ -614,7 +614,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A sliding 5 kg block moves horizontally in the direction of a 35 N force. μk=0.3, g=10 m/s². Find acceleration in m/s².",
-      "solution": "Friction=15 N opposite motion; net=20 N, acceleration 4.",
+      "solution": "The normal reaction is 5×10=50 N. Since the block is already sliding, kinetic friction has magnitude μkN=0.3×50=15 N and opposes motion. Net horizontal force is 35−15=20 N, giving a=20/5=4 m/s² along the applied force.",
       "answer": {
         "type": "numeric",
         "value": "4"
@@ -635,7 +635,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A 3 kg body moving at 6 m/s hits a stationary 1 kg body and sticks. Neglect external impulse. Find common speed in m/s.",
-      "solution": "Momentum=18 kg m/s; combined mass 4 kg; speed 4.5.",
+      "solution": "The bodies stick, so their final velocities are equal. With negligible external impulse, initial momentum 3×6+1×0=18 kg m/s equals (3+1)v. The common speed is v=18/4=4.5 m/s. Kinetic energy is not generally conserved in this collision.",
       "answer": {
         "type": "numeric",
         "value": "4.5"
@@ -655,8 +655,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "A frictionless banked curve has radius 50 m. A car travels at 10 m/s; g=10 m/s². Find tan θ for equilibrium in the vertical direction.",
-      "solution": "tan θ=v²/(rg)=100/500=0.2.",
+      "stem": "A car travels at 10 m/s around a horizontal circular path of radius 50 m on a frictionless banked road. Take g=10 m/s². Find tan θ for steady circular motion, where θ is the banking angle above the horizontal.",
+      "solution": "Resolve the normal reaction N into components: N cosθ=mg vertically and N sinθ=mv²/r horizontally toward the circle centre. Divide the equations to obtain tanθ=v²/(rg)=100/(50×10)=0.2. Vertical equilibrium alone would not determine the banking angle.",
       "answer": {
         "type": "numeric",
         "value": "0.2"
@@ -677,7 +677,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "How many total valence electrons are in CO₃²⁻?",
-      "solution": "C contributes 4, oxygen 18, charge adds 2: 24.",
+      "solution": "Carbon contributes four valence electrons and each oxygen contributes six, for 4+3×6=22 electrons in the neutral atom count. The 2− charge adds two electrons. The carbonate ion therefore has 24 total valence electrons to distribute in its Lewis structures.",
       "answer": {
         "type": "numeric",
         "value": "24"
@@ -698,7 +698,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "What is the molecular geometry of NH₃ in VSEPR?",
-      "solution": "Four electron domains, three bonding and one lone pair, give trigonal pyramidal molecular shape.",
+      "solution": "Nitrogen has three N−H bonding pairs and one lone pair, giving four electron domains. VSEPR predicts tetrahedral electron-domain geometry, but molecular geometry describes only the bonded atoms. With one vertex occupied by a lone pair, NH₃ is trigonal pyramidal.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -741,7 +741,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Why is ideal linear CO₂ nonpolar?",
-      "solution": "Equal opposing C=O bond dipoles cancel.",
+      "solution": "The individual C=O bonds are polar. However, CO₂ has a symmetric linear O=C=O arrangement, so the two equal bond dipoles point in opposite directions and cancel as vectors. The net molecular dipole is zero despite polar bonds.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -784,7 +784,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A diatomic species has 10 bonding and 6 antibonding electrons. Find bond order.",
-      "solution": "(10−6)/2=2.",
+      "solution": "Molecular-orbital bond order is half the difference between bonding and antibonding electron counts. Here N_b=10 and N_a=6, giving (10−6)/2=2. Antibonding electrons reduce bond order rather than contribute positively to it.",
       "answer": {
         "type": "numeric",
         "value": "2"
@@ -804,8 +804,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "Which observation is explained by molecular-orbital theory for ground-state O₂?",
-      "solution": "Two unpaired electrons in antibonding pi orbitals produce paramagnetism.",
+      "stem": "Which electronic feature in molecular-orbital theory accounts for the paramagnetism of ground-state O₂?",
+      "solution": "Ground-state O₂ has two singly occupied degenerate π* antibonding molecular orbitals. Hund's rule accounts for their unpaired occupancy, and these unpaired electron magnetic moments explain the molecule's paramagnetism.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -848,7 +848,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which interaction helps explain why water has a higher boiling point than hydrogen sulfide?",
-      "solution": "Strong intermolecular hydrogen bonding in water increases energy required to separate molecules.",
+      "solution": "Water molecules form strong intermolecular hydrogen bonds because their polar O−H groups interact with lone pairs on neighbouring oxygen atoms. More energy is required to separate the molecules during boiling than in H₂S. Boiling does not normally break the covalent O−H bonds.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
