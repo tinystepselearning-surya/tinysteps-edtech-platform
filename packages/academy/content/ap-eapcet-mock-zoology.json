@@ -125,15 +125,15 @@
     "conceptId": "ap26-zoology-protozoa-topic-1",
     "subject": "zoology",
     "difficulty": "foundation",
-    "stem": "Which structure helps a freshwater Amoeba eliminate excess water?",
+    "stem": "During the effective stroke of a cilium, what movement contributes most directly to propulsion?",
     "options": [
-      "Nucleolus",
-      "Cilium",
-      "Contractile vacuole",
-      "Food vacuole only"
+      "The nucleus divides",
+      "The cilium bends close to the cell during recovery",
+      "The extended cilium sweeps against the surrounding fluid",
+      "The cell produces a new contractile vacuole"
     ],
     "answer": 2,
-    "solution": "A contractile vacuole collects excess water entering osmotically and periodically expels it.",
+    "solution": "During the effective stroke, the relatively extended cilium pushes fluid; the bent recovery stroke reduces opposing drag.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
