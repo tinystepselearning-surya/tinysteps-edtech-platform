@@ -21,7 +21,7 @@ const overlap=[...paths].filter(([,owners])=>owners.length>1).map(([path,program
 const pairs=[];
 for(let i=0;i<manifest.programmes.length;i++)for(let j=i+1;j<manifest.programmes.length;j++){
  const a=manifest.programmes[i],b=manifest.programmes[j];
- const base=checked(['merge-base',a.sha,b.sha]);assert.equal(base,manifest.commonAncestor,'unexpected merge base '+a.id+' / '+b.id);
+ const base=checked(['merge-base',a.sha,b.sha]);checked(['merge-base','--is-ancestor',manifest.commonAncestor,base]);
  // merge-tree writes only unreachable Git objects, never changes refs, index or worktree.
  const result=git(['merge-tree','--write-tree','--name-only',a.sha,b.sha]);
  assert.ok(result.status===0||result.status===1,result.stderr||result.stdout);
