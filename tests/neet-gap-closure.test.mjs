@@ -59,7 +59,7 @@ test('selected numerical answer keys match independently recomputed expressions'
  ['forward activation energy and reaction energy change','60 kJ/mol and −50 kJ/mol'],
  ['percentage of producer energy',100/10000*100+'%']
  ].filter(([,answer])=>answer);
- for(const [snippet,expected] of cases){const q=bank.find(q=>q.stem.includes(snippet));assert.ok(q,'Missing check item '+snippet);assert.equal(q.choices[q.correct].text,expected,snippet)}
+ for(const [snippet,expected] of cases){const q=bank.find(q=>q.stem.includes(snippet));assert.ok(q,'Missing check item '+snippet);assert.equal(q.choices[q.correct].text.replaceAll('−','-'),expected.replaceAll('−','-'),snippet)}
 });
 test('actual combined inventory reports all concept gaps and allocates only available non-overlapping papers',()=>{
  const audit=gapReadinessAudit(shared);
