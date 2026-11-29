@@ -1,0 +1,40 @@
+name: Academy R05 production acceptance observation (read only)
+on:
+  pull_request:
+    paths:
+      - 'scripts/academy-r05-production-audit.mjs'
+      - 'tests/academy-r05-production-audit.test.mjs'
+      - '.github/workflows/academy-r05-production-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node --test tests/academy-r05-production-audit.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: tinystepselearning-surya/tinysteps-edtech-platform
+          run-id: 46294856400
+          name: academy-unified-public-candidate
+          path: ${{ runner.temp }}/academy-production-baseline
+      - name: Unpack accepted release
+        run: tar -xzf "$RUNNER_TEMP/academy-production-baseline/academy-unified-public.tar.gz" -C "$RUNNER_TEMP/academy-production-baseline"
+      - name: Observe permanent public Hosting without writing to it
+        run: node scripts/academy-r05-production-audit.mjs "$RUNNER_TEMP/academy-production-baseline"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-r05-production-observation
+          path: release-evidence/academy-r05-production-audit/
+          if-no-files-found: ignore

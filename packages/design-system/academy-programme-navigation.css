@@ -1,0 +1,14 @@
+/* R05B: shared Academy programme navigation; scoped to avoid local workspace styles. */
+.academy-release-nav{box-sizing:border-box;display:block;background:#0b1c35;color:#eff8ff;border-top:1px solid #29415d;border-bottom:1px solid #29415d;font:650 14px/1.4 system-ui,sans-serif}
+.academy-release-nav .academy-release-inner{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:0 8px;max-width:1800px;margin:0 auto;padding:4px clamp(12px,2.5vw,40px)}
+.academy-release-nav .academy-release-inner>span{display:inline-flex;min-width:0}
+.academy-release-nav .academy-release-inner a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:7px 12px;color:#d8e9f9;background:transparent;border:1px solid transparent;border-radius:8px;text-decoration:none;white-space:normal;font:inherit;overflow-wrap:anywhere}
+.academy-release-nav .academy-release-inner .academy-release-home{color:#8ee9f6;font-weight:750}
+.academy-release-nav .academy-release-inner a:hover,.academy-release-nav .academy-release-inner [data-active="true"] a,.academy-release-nav .academy-release-inner a[aria-current]{color:#baf5ff;background:#173b56;border-color:#4f8eaa}
+.academy-release-nav .academy-release-inner a:focus-visible,.academy-programme-local a:focus-visible{outline:3px solid #7ce5f5;outline-offset:2px}
+.academy-programme-local{box-sizing:border-box;display:flex;flex-wrap:wrap;gap:6px 16px;padding:6px clamp(12px,2.5vw,40px);background:#eaf3f5;border-bottom:1px solid #c8dbe4;font:650 14px/1.4 system-ui,sans-serif}
+.academy-programme-local a{display:inline-flex;align-items:center;min-height:44px;color:#17405b;text-decoration:underline;text-underline-offset:3px}
+.academy-footer-programmes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.academy-public .academy-footer-programmes a{margin:0;min-height:36px;display:flex;align-items:center;overflow-wrap:anywhere}
+@media(max-width:600px){.academy-release-nav .academy-release-inner{gap:0 2px;padding-inline:8px}.academy-release-nav .academy-release-inner a{padding:6px 8px;font-size:.79rem}.academy-footer-programmes{grid-template-columns:1fr}}
+@media(min-width:921px){.academy-public .premium-header:has(.academy-release-nav)~main :is(h1,h2,h3,[id]){scroll-margin-top:205px}}

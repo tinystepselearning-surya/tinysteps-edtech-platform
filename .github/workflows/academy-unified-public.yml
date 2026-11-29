@@ -31,7 +31,7 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: node scripts/build-academy-unified-public.mjs
-      - run: node --test tests/search-release.test.mjs
+      - run: node --test tests/search-release.test.mjs tests/academy-public-indexing.test.mjs
       - name: Validate final Academy search artifact
         run: node scripts/search-release.mjs validate academy release-evidence/academy-unified-public/site release-evidence/academy-unified-public/manifest.json release-evidence/academy-unified-public/firebase.unified-public.json release-evidence/academy-unified-public/search-report.json
       - run: |
@@ -52,6 +52,7 @@ jobs:
           name: academy-unified-public-verification
           path: |
             release-evidence/academy-unified-public/manifest.json
+            release-evidence/academy-unified-public/academic-evidence.json
             release-evidence/academy-unified-public/search-report.json
             release-evidence/academy-unified-public/hosting-verification.json
             release-evidence/academy-unified-public/csp-diagnostics.json

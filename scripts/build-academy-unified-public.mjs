@@ -1,7 +1,6 @@
 // R04: compose an explicitly public student candidate from the exact source.
 // Never authenticates or deploys. The narrower JEE build and owner preview remain separate.
 import assert from 'node:assert/strict';
-import {writeIndexNowKey} from './indexnow-key.mjs';
 import {readFileSync,writeFileSync,mkdirSync,cpSync,rmSync,mkdtempSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {resolve,join,relative,sep,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -11,6 +10,11 @@ import {buildApProvisional} from './build-ap-eapcet-provisional.mjs';
 import {verifyIntegrated} from './verify-ap-integrated-release.mjs';
 import {buildProgrammeSubtrees} from './build-academy-owner-preview.mjs';
 import {programmeRegistry} from '../packages/academy/site/programme-registry.ts';
+import {candidateRoutes,routeById,children} from '../packages/academy/advanced/programme-routes.ts';
+import {publishStudentPage,verifyIndexablePage} from './academy-public-indexing.mjs';
+import {writeAcademicEvidence} from './academy-r05-academic-evidence.mjs';
+import {writeIndexNowKey} from './indexnow-key.mjs';
+import {sitemapUrls as validateSitemapUrls} from './search-release.mjs';
 const root=process.cwd(),out=resolve(process.argv[2]??'release-evidence/academy-unified-public'),site=join(out,'site');
 assert.ok(out!==root&&!existsSync(out),'Use a new output directory');
 const scratch=mkdtempSync(join(tmpdir(),'academy-unified-'));
@@ -51,7 +55,7 @@ try{
  assert.deepEqual(scan(join(site,'ap-eapcet')).map(f=>({...f,path:'ap-eapcet/'+f.path})),ap.files);
  // Student-only Advanced, NEET, TG full integrated Academy + test centre, and STEM.
  await buildProgrammeSubtrees({root,out:site,student:true});
- // Preserve the authored TG search teaching pages without promoting unapproved indexing.
+ // Preserve the authored TG teaching pages; final student indexing is decided below.
  run(process.execPath,['scripts/build-tg-eapcet-search-preview.mjs']);
  const tg=json('release-evidence/tg-eapcet-search-preview.json'),tgRoot=resolve('apps/tg-eapcet-search-preview/dist');
  assert.equal(tg.authored,135);assert.equal(tg.publiclyIndexable,0);assert.equal(tg.deployAuthorized,false);
@@ -65,36 +69,53 @@ try{
   writeFileSync(dest,html);guideCount++;
  }
  assert.equal(guideCount,135);
- const nav='<nav class="academy-release-nav" aria-label="All Academy programmes"><a href="/">Academy home</a>'+programmeRegistry.map(p=>'<a href="'+p.entry+'">'+p.title+'</a>').join('')+'<a href="/tg-eapcet/study-guides/">TG study guides</a><a href="/tg-eapcet/test-centre/">TG test centre</a></nav>';
- writeFileSync(join(site,'academy-navigation.css'),'.academy-release-nav{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:10px clamp(12px,3vw,42px);background:#10283f;color:#eff8ff;font:650 14px/1.4 system-ui,sans-serif}.academy-release-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;color:#e4f4ff;text-decoration:underline;text-underline-offset:3px}.academy-release-nav a:focus-visible{outline:3px solid #7ce5f5;outline-offset:2px}.academy-release-nav a:first-child{color:#8ee9f6;font-weight:750}');
+ // Shared programme navigation styling across all six student surfaces.
+ const navFor=path=>'<nav class="academy-release-nav" aria-label="All Academy programmes"><div class="academy-release-inner"><a class="academy-release-home" href="/">Academy home</a>'+programmeRegistry.map(p=>'<span data-programme-nav="'+p.id+'"'+(path.startsWith(p.entry)?' data-active="true"':'')+'><a href="'+p.entry+'"'+(path===p.entry?' aria-current="page"':path.startsWith(p.entry)?' aria-current="location"':'')+'>'+p.title+'</a></span>').join('')+'</div></nav>';
+ writeFileSync(join(site,'academy-navigation.css'),read(join(root,'packages/design-system/academy-programme-navigation.css')));
  const apSet=new Set(ap.indexable),baseSitemap=sitemapUrls(read(join(base,'sitemap.xml')));
- const indexable=[...baseSitemap,...ap.indexable];assert.equal(new Set(indexable).size,185);
+ const previousIndexable=[...baseSitemap,...ap.indexable];assert.equal(new Set(previousIndexable).size,185);
  for(const f of scan(site).filter(f=>f.path.endsWith('index.html')&&safeNames.some(n=>f.path.startsWith(n+'/')))){
   const p=join(site,f.path),path=route(f.path);let h=read(p);assert.ok(h.includes('</head>')&&h.includes('</body>'),path);
-  // Keep the already-reviewed AP public metadata; hold the four new academic namespaces
-  // out of search indexes until their separate editorial/current-cycle acceptance.
+  // Preserve historical builder isolation; final public indexing is applied after assembly.
   if(!path.startsWith('/ap-eapcet/')){
    h=h.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi,'').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,'').replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi,'');
    h=h.replace('</head>','<meta name="robots" content="noindex,follow"></head>');
   }else{
    assert.ok(h.includes('name="robots" content="'+(apSet.has(origin+path)?'index,follow':'noindex,follow')+'"'),path);
   }
-  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+(path.startsWith('/jee-advanced/')?'<noscript>'+nav+'</noscript>':nav));
+  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+(path.startsWith('/jee-advanced/')?'<noscript>'+navFor(path)+'</noscript>':navFor(path)));
+  if(path.startsWith('/tg-eapcet/'))h=h.replace('</nav>','</nav><nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/">TG EAPCET workspace</a><a href="/tg-eapcet/study-guides/">Study guides</a><a href="/tg-eapcet/test-centre/">Test centre</a></nav>');
   writeFileSync(p,h);
  }
- writeFileSync(join(site,'sitemap.xml'),read(join(base,'sitemap.xml')).replace('</urlset>',ap.indexable.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>'));
+ // Owner-directed indexing is applied only to the final assembled student artifact.
+ const advancedByPath=new Map(candidateRoutes.map(r=>[r.path,r]));
+ const allPages=scan(site).filter(f=>f.path.endsWith('index.html'));
+ const indexable=allPages.map(f=>origin+route(f.path)).sort();
+ assert.equal(indexable.length,786);assert.equal(new Set(indexable).size,786);
+ assert.ok(previousIndexable.every(u=>indexable.includes(u)),'Lost previously indexable route');
+ const staticFallbacks=[];
+ for(const f of allPages){
+  const path=route(f.path),file=join(site,f.path),advanced=advancedByPath.get(path);
+  const details=advanced?{title:advanced.title+(advanced.kind==='concept'?' · '+routeById(advanced.chapterId).title:'')+(advanced.subject?' · '+advanced.subject.charAt(0).toUpperCase()+advanced.subject.slice(1):'')+' | JEE Advanced | Tiny Steps Academy',heading:advanced.title,description:advanced.description.replace('Development preview of','Explore').replace('draft learning resources','provisional learning resources'),links:[...(advanced.parentId?[routeById(advanced.parentId)]:[]),...children(advanced.id)].map(r=>({path:r.path,title:r.title}))}:undefined;
+  const result=publishStudentPage(read(file),path,details);
+  verifyIndexablePage(result.html,path);
+  if(result.fallback)staticFallbacks.push(path);
+  writeFileSync(file,result.html);
+ }
+ writeFileSync(join(site,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+indexable.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n');
+ assert.match(read(join(site,'404.html')),/noindex/,'404 document must not be indexed');
  const indexNowKeyFile=writeIndexNowKey('academy',site);
  const files=scan(site),paths=new Set(files.map(f=>f.path)),routes=files.filter(f=>f.path.endsWith('index.html')).map(f=>route(f.path));
  const routeSet=new Set(routes);assert.equal(routes.length,786);assert.equal(routeSet.size,routes.length);
  for(const p of programmeRegistry)assert.ok(routeSet.has(p.entry),p.id+' missing programme');
  for(const u of indexable)assert.ok(routeSet.has(new URL(u).pathname),u);
- assert.deepEqual(sitemapUrls(read(join(site,'sitemap.xml'))),indexable);
+ assert.deepEqual(validateSitemapUrls(read(join(site,'sitemap.xml')),origin),indexable);
  const blocked=/(?:^|\/)(?:faculty|owner-review|review|content-studio|release-evidence|bitsat)(?:\/|$)|\.map$|\.json$/i;
  assert.ok(files.every(f=>!blocked.test(f.path)),'Unexpected private/review files');
  const home=read(join(site,'index.html'));
  for(const p of programmeRegistry)assert.ok(home.includes('href="'+p.entry+'"'),p.id+' missing homepage link');
  assert.doesNotMatch(home,/Resources under review|Coming soon/i);
- const noindexPaths=routes.filter(p=>!indexable.includes(origin+p));
+ const noindexPaths=routes.filter(p=>!indexable.includes(origin+p));assert.equal(noindexPaths.length,0);
  for(const f of files){
   if(f.path.endsWith('.js'))assert.doesNotMatch(read(join(site,f.path)),/Inspect expanded academic review|Inspect structural capacity|Faculty authoring · simulation|Master data management|HISTORICAL_NEET_COHORT_RECONCILIATION/,'Internal workbench leaked '+f.path);
   if(f.path.endsWith('index.html')){
@@ -113,7 +134,8 @@ try{
  writeFileSync(join(out,'firebase.unified-public.json'),JSON.stringify({hosting},null,2)+'\n');
  const {site:ignored,...local}=hosting;
  writeFileSync(join(out,'firebase.unified-emulator.json'),JSON.stringify({hosting:local,emulators:{hosting:{host:'127.0.0.1',port:5097},ui:{enabled:false},singleProjectMode:true}},null,2)+'\n');
- const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files ,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
+ const report={mode:'UNIFIED_STUDENT_PUBLIC_CANDIDATE_NO_DEPLOYMENT',sourceHead:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),ownerRequestedSixProgrammePublication:true,ownerRequestedAllPublicRoutesIndexable:true,previousIndexable:185,newlyIndexable:601,staticFallbacks,academicReviewStatus:'pending-independent-review',programmes:programmeRegistry.map(p=>({id:p.id,name:p.title,path:p.entry})),routes:routes.length,indexable:indexable.length,held:noindexPaths.length,tgAuthoredGuides:guideCount,schoolStemScope:'Classes 6–7 available; 8–10 planned',currentCycleVerified:false,independentFacultyApproved:false,files,indexNowKeyFile,productionBaselineVerified:false,deployAuthorized:false};
+ writeAcademicEvidence(root,out,report.sourceHead);
  writeFileSync(join(out,'manifest.json'),JSON.stringify(report,null,2)+'\n');
  console.log('Unified student candidate: '+routes.length+' routes; '+indexable.length+' sitemap entries; '+guideCount+' TG guides; six programmes. No deployment.');
 }finally{rmSync(scratch,{recursive:true,force:true});}
