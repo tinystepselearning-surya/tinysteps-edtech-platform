@@ -18,27 +18,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Dimensionless",
             "rationale": "The product gh has dimensions L²T⁻². Its square root has dimensions LT⁻¹, matching speed, so the multiplier must be dimensionless."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Length",
             "rationale": "Multiplying by another length would produce L²T⁻¹."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Time",
             "rationale": "A time factor would cancel the time exponent of speed."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Acceleration",
             "rationale": "This would introduce an extra factor of LT⁻²."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -82,27 +82,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Remains constant",
             "rationale": "The two positions have different electric potentials."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Must become zero",
             "rationale": "Only the change is fixed; the final absolute energy need not vanish."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Decreases",
             "rationale": "Electric potential energy change is q(Vfinal−Vinitial). The potential difference is negative, and the charge is positive, making the energy change negative."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Increases",
             "rationale": "This would require positive q times a positive potential difference."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -146,27 +146,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Mechanical energy decreases while total energy is conserved",
             "rationale": "Kinetic energy decreases as friction transfers energy into internal energy of the block and floor. With an isolated combined system the total energy remains conserved."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Total energy disappears",
             "rationale": "Friction transfers energy rather than destroying it."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Kinetic energy remains constant",
             "rationale": "The observed slowing implies a reduction in kinetic energy."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Gravitational potential energy increases",
             "rationale": "A horizontal floor maintains constant gravitational elevation."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -210,27 +210,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Maximum possible",
             "rationale": "Balance is a null condition rather than a maximum reading."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Always one ampere",
             "rationale": "The balance condition specifies zero, not a fixed nonzero current."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Zero",
             "rationale": "Balance means the two junctions connected by the galvanometer are at equal potential. With no potential difference across that branch, its ideal current is zero."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Equal to battery current",
             "rationale": "Battery current can flow through the bridge arms without galvanometer current."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -274,27 +274,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "15 Ω",
             "rationale": "A linear graph through the origin has constant V/I. The slope of V against I is resistance, so R=3/0.2=15 Ω."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "0.067 Ω",
             "rationale": "This is approximately I/V, the conductance in siemens."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "3 Ω",
             "rationale": "Voltage alone does not give resistance without current."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "0.6 Ω",
             "rationale": "Multiplying voltage and current gives power, not resistance."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -317,27 +317,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "The data uniquely identify a diode",
             "rationale": "Two measured points cannot uniquely establish the component type."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Its measured static resistance decreases from 2 kΩ to 1 kΩ",
             "rationale": "The resistance ratios V/I are 2/0.001=2000 Ω and 4/0.004=1000 Ω. They differ, so these points are inconsistent with a single constant resistance."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Its resistance is constant at 2 kΩ",
             "rationale": "The second point gives 1000 Ω, not 2000 Ω."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Its resistance doubles",
             "rationale": "The voltage doubles but the current quadruples, halving V/I."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -360,27 +360,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Zero rise for every radius",
             "rationale": "Nonzero surface tension and positive cosine give a nonzero rise."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Height independent of radius",
             "rationale": "The ideal capillary height varies inversely with tube radius."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Capillary rise",
             "rationale": "The capillary height is proportional to cos θ, which is positive for a contact angle less than 90°. The liquid level rises above the surrounding free surface."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Capillary depression only",
             "rationale": "Depression is associated with negative cosine of the contact angle."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -397,33 +397,33 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "Two liquids have equal density and zero contact angle in the same capillary. Their rises are 2 cm and 5 cm. What is the second liquid's surface tension divided by the first?",
+      "stem": "Two liquids have equal density and zero contact angle in the same narrow capillary. Under identical gravitational conditions their rises are 2 cm and 5 cm. What is the second liquid's surface tension divided by the first?",
       "solution": "In h=2γ cos θ/(ρgr), equal density, radius and contact angle cancel in the ratio. Surface tension is therefore proportional to the measured height, giving 5/2.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "2/5",
             "rationale": "This reverses the requested second-to-first ratio."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "25/4",
             "rationale": "The capillary rise depends linearly, not quadratically, on surface tension."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "1",
             "rationale": "Equal density alone does not imply equal surface tension."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "5/2",
             "rationale": "In h=2γ cos θ/(ρgr), equal density, radius and contact angle cancel in the ratio. Surface tension is therefore proportional to the measured height, giving 5/2."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   },
@@ -446,27 +446,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Mechanical energy is being dissipated",
             "rationale": "At a turning point the kinetic energy is zero and elastic energy equals kA²/2. A decreasing amplitude at fixed spring constant indicates a decreasing mechanical energy."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "The spring constant necessarily vanishes",
             "rationale": "A decrease in amplitude does not establish a change in spring constant."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Energy is added on each cycle",
             "rationale": "Decreasing turning-point energy indicates net loss rather than addition."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Total energy is destroyed",
             "rationale": "Mechanical energy can transfer into other forms without violating conservation."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -510,27 +510,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "No image",
             "rationale": "The premise explicitly reports a sharp image on the screen."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "An image necessarily of equal size",
             "rationale": "Image size depends on object and image distances."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Real image",
             "rationale": "A screen receives light at the position where rays actually converge. The sharp projected image is therefore real, rather than a virtual image formed by backward ray extensions."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Virtual image",
             "rationale": "A virtual image cannot be directly projected by that lens onto a screen."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -574,27 +574,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "A pronounced increase in sound amplitude",
             "rationale": "When the driving frequency matches an allowed mode, the air column responds strongly. A pronounced sound amplitude maximum is a practical indication of resonance."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "A change in the tuning fork frequency by definition",
             "rationale": "Resonance matches the applied frequency to an allowed natural frequency."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "A complete absence of pressure variations",
             "rationale": "A sounding longitudinal wave involves oscillating pressure."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Sound speed becomes infinite",
             "rationale": "Resonance does not imply an infinite propagation speed."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -638,27 +638,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "100 J",
             "rationale": "Heat release must be negative, not positive."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "−40 J",
             "rationale": "This reverses the net change of internal energy."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "40 J",
             "rationale": "With work done on the system positive, the first law is ΔU=Q+W_on. Heat release gives Q=−30 J and work input is +70 J, producing ΔU=40 J."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "−100 J",
             "rationale": "This assigns the wrong sign to work input."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -702,27 +702,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Opposite to the applied field",
             "rationale": "For a linear isotropic response M=χH. Negative χ makes M antiparallel to H, characteristic of a diamagnetic response."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Parallel to the applied field",
             "rationale": "A positive susceptibility would instead produce a parallel response."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Always perpendicular to the field",
             "rationale": "The stated isotropic linear law makes the vectors collinear."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Undefined for any nonzero field",
             "rationale": "The sign of susceptibility specifies the direction for a nonzero field."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -766,27 +766,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "A capacitor in series",
             "rationale": "A capacitor blocks steady DC rather than providing a current bypass."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "An open circuit across the coil",
             "rationale": "An open branch provides no alternative path for the excess current."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "A low-resistance shunt connected in parallel",
             "rationale": "The shunt diverts most of the current around the galvanometer while preserving its small full-scale current. Parallel connection gives equal voltage across both branches."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "A large resistor in series",
             "rationale": "A series multiplier is used for a voltmeter rather than a high-current ammeter."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -830,27 +830,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "The passenger moves east with the train",
             "rationale": "Velocity depends on the reference frame. The passenger has zero velocity relative to the train but shares the train's eastward velocity relative to the ground."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "The passenger is at rest relative to every frame",
             "rationale": "Rest is relative to the selected reference frame."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "The passenger moves west relative to the ground",
             "rationale": "The passenger shares the eastward train velocity."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "The passenger necessarily accelerates",
             "rationale": "Uniform straight-line train motion does not require acceleration."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -894,27 +894,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Eliminates the need for an eyepiece",
             "rationale": "The eyepiece is required for the usual visual telescope configuration."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Always forms an upright intermediate image",
             "rationale": "A simple converging objective produces an inverted real intermediate image."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Forms a real intermediate image near its focal plane",
             "rationale": "Nearly parallel rays from a distant point converge near the focal plane of the converging objective. The eyepiece then provides angular magnification of this intermediate image."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Forms a virtual image at its own centre",
             "rationale": "A converging objective focuses near-parallel rays into a real image."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -958,27 +958,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Its electric-field oscillations are transverse to propagation",
             "rationale": "Linear polarization specifies an electric-field oscillation direction in the plane perpendicular to the propagation direction. Such directional polarization is characteristic of transverse waves."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Its electric field is always parallel to propagation",
             "rationale": "A vacuum electromagnetic plane wave has transverse electric and magnetic fields."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "It has no magnetic field",
             "rationale": "Polarized electromagnetic light still contains a magnetic field."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "It cannot carry energy",
             "rationale": "Polarized light continues to carry electromagnetic energy."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -1022,27 +1022,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Both kinetic and spring potential energy vanish",
             "rationale": "Nonzero amplitude implies positive total mechanical energy."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Total energy becomes larger",
             "rationale": "The total mechanical energy is constant in the undamped model."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Kinetic energy",
             "rationale": "Displacement is zero at equilibrium so spring potential energy kx²/2 is minimum. Conservation of mechanical energy makes kinetic energy maximum there."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Spring potential energy",
             "rationale": "Elastic potential energy is largest at maximum displacement."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -1086,27 +1086,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "2",
             "rationale": "For multiplication of measured values, the usual significant-figure rule retains the least number of significant figures among factors. The second factor has two."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "1",
             "rationale": "Both measured factors have at least two significant figures."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "3",
             "rationale": "The factor 2.1 limits the reported precision to two."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "5",
             "rationale": "Significant-figure counts are not added during multiplication."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -1123,33 +1123,33 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "Measured lengths 12.34 cm and 0.6 cm are added, then the sum is multiplied by an exact factor 2. Using the decimal-place rule for addition, what result should be reported?",
-      "solution": "The sum is 12.94 cm, limited by the tenths-place measurement to 12.9 cm. Multiplication by exact two gives 25.8 cm at the precision implied by that sum.",
+      "stem": "Measured lengths 12.34 cm and 0.6 cm are added. First report their sum using the decimal-place rule for addition, then multiply that reported sum by an exact factor 2. What is the resulting value?",
+      "solution": "The unrounded sum is 12.94 cm. The less precise additive measurement is given to tenths, so the requested reported sum is 12.9 cm. Multiplying that reported value by exact two gives 25.8 cm.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "24.68 cm",
             "rationale": "This doubles the first measurement but omits the added 0.6 cm."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "25.8 cm",
             "rationale": "The sum is 12.94 cm, limited by the tenths-place measurement to 12.9 cm. Multiplication by exact two gives 25.8 cm at the precision implied by that sum."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "25.88 cm",
             "rationale": "This keeps hundredths unsupported by the least precise additive measurement."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "26 cm",
             "rationale": "This discards the supported tenths precision without a stated need."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -1172,27 +1172,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "A and B necessarily have equal internal energies",
             "rationale": "Internal energy depends on material, amount and state."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Heat must continuously flow from A to B",
             "rationale": "Thermal equilibrium implies no net heat flow due to a temperature difference."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "A and B have the same temperature",
             "rationale": "The zeroth law makes thermal equilibrium transitive. Equal thermometer readings indicate equal temperatures, although internal energies and masses can be different."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "A and B have identical masses",
             "rationale": "Temperature is not a measure of the amount of matter."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
