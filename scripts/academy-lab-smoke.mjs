@@ -117,6 +117,28 @@ try{
   await circuit.getByRole('img',{name:'Complete circuit, lamp glowing'}).waitFor();
   await page.setViewportSize({width:390,height:844});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Grade 7 STEM mobile overflow');
+  async function verifyStemCheckpoint(title){
+    const check=page.getByRole('region',{name:title,exact:true});
+    const submit=check.getByRole('button',{name:'Check answers',exact:true});
+    const reset=check.getByRole('button',{name:'Try checkpoint again',exact:true});
+    assert.equal(await check.locator('fieldset').count(),4);
+    assert.equal(await submit.isEnabled(),false);
+    await check.locator('fieldset').nth(0).getByRole('radio').nth(0).check();
+    assert.equal(await submit.isEnabled(),false);
+    for(const [i,answer] of [0,2,0,3].entries())await check.locator('fieldset').nth(i).getByRole('radio').nth(answer).check();
+    await submit.click();
+    assert.match(await check.getByRole('status').innerText(),/3 of 4 correct/);
+    assert.equal(await check.getByText(/Review this idea\./).count(),1);
+    assert.equal(await check.getByRole('radio').first().isEnabled(),false);
+    await reset.click();
+    assert.equal(await submit.isEnabled(),false);
+    assert.equal(await check.locator('input:checked').count(),0);
+    for(const [i,answer] of [1,2,0,3].entries())await check.locator('fieldset').nth(i).getByRole('radio').nth(answer).check();
+    await submit.click();
+    assert.match(await check.getByRole('status').innerText(),/4 of 4 correct/);
+    await reset.click();
+  }
+  await verifyStemCheckpoint('Heat transfer: concept checkpoint');
   const checkpoint=page.getByRole('region',{name:'Electric circuits: concept checkpoint',exact:true});
   assert.equal(await checkpoint.getByRole('button',{name:'Check answers',exact:true}).isEnabled(),false);
   for(const [i,answer] of [1,2,0,3].entries())await checkpoint.locator('fieldset').nth(i).getByRole('radio').nth(answer).check();
@@ -274,6 +296,8 @@ try{
   await ruler.getByRole('slider',{name:'Ruler start mark',exact:true}).fill('8');
   await ruler.getByRole('img',{name:'Object from 8 to 15 centimetres',exact:true}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'New Grade 6 lab overflow');
+  await verifyStemCheckpoint('Fractions: concept checkpoint');
+  await verifyStemCheckpoint('Lines and angles: concept checkpoint');
   const qa6=page.getByRole('region',{name:'STEM curriculum quality review',exact:true});
   assert.match(await qa6.getByRole('status').innerText(),/19 of 22 chapter references.*12 of 12 numerical answers/);
   await qa6.getByText('Inspect full question inventory quality',{exact:true}).click();
