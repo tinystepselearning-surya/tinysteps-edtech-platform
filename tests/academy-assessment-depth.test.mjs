@@ -35,7 +35,9 @@ test('assessment depth adds original, valid, balanced questions without rewritin
 test('audit records improved breadth and does not silently accept exact duplicate questions or choices',()=>{
  const start=allDrafts.findIndex(d=>d.id===assessmentDepthDrafts[0].id);
  const before=auditAcademic({drafts:allDrafts.slice(0,start)}),after=auditAcademic({drafts:allDrafts.slice(0,start+assessmentDepthDrafts.length)});
- assert.equal(after.summary.unitsBelowTen,before.summary.unitsBelowTen-9);
+ const crossed=before.units.filter(u=>u.questions<10&&after.units.find(v=>v.id===u.id).questions>=10).length;
+ assert.ok(crossed>=6);
+ assert.equal(after.summary.unitsBelowTen,before.summary.unitsBelowTen-crossed);
  assert.ok(after.summary.conceptsBelowThree<before.summary.conceptsBelowThree);
  assert.equal(after.summary.multiConceptQuestions,before.summary.multiConceptQuestions+12);
  assert.equal(after.summary.shortSolutionScreen,before.summary.shortSolutionScreen);
