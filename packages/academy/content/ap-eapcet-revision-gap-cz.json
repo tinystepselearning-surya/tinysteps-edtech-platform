@@ -765,15 +765,15 @@
     "conceptId": "ap26-zoology-physiology-2-topic-2",
     "subject": "zoology",
     "difficulty": "application",
-    "stem": "Heart rate is 80 beats/min and stroke volume 75 mL. Calculate cardiac output.",
+    "stem": "A ventricle has end-diastolic volume 120 mL and end-systolic volume 45 mL. At 80 beats/min, what is cardiac output?",
     "options": [
       "0.6 L/min",
       "60 L/min",
-      "5.5 L/min",
+      "9.6 L/min",
       "6 L/min"
     ],
     "answer": 3,
-    "solution": "Cardiac output=80×75=6000 mL/min=6 L/min.",
+    "solution": "Stroke volume=120−45=75 mL. Cardiac output=80×75=6000 mL/min=6 L/min.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
@@ -805,7 +805,7 @@
     "conceptId": "ap26-zoology-genetics-topic-2",
     "subject": "zoology",
     "difficulty": "application",
-    "stem": "In typical XX/XY inheritance, what sex chromosome does every egg carry?",
+    "stem": "In normal human XX/XY inheritance, which sex chromosome is carried by a chromosomally normal mature egg?",
     "options": [
       "Neither normally",
       "X",
@@ -813,7 +813,7 @@
       "Both X and Y"
     ],
     "answer": 1,
-    "solution": "A typical XX individual's eggs carry X; sperm may carry X or Y.",
+    "solution": "A normal haploid egg carries one X chromosome; normal sperm carry X or Y.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
