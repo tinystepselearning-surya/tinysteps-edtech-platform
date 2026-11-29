@@ -1,0 +1,25 @@
+name: TG EAPCET search preparation (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'packages/academy/tg-eapcet/**'
+      - 'packages/academy/site/**'
+      - 'tests/academy-tg-eapcet-search.test.mjs'
+      - 'scripts/build-tg-eapcet-search-preview.mjs'
+      - '.github/workflows/tg-eapcet-search.yml'
+permissions:
+  contents: read
+jobs:
+  search-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm run typecheck
+      - run: node --test tests/academy-tg-eapcet-search.test.mjs
+      - run: node scripts/build-tg-eapcet-search-preview.mjs

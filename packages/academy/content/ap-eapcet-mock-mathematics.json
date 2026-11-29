@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "ap26-mock-math-001",
+    "chapterId": "ap26-mathematics-functions",
+    "conceptId": "ap26-mathematics-functions-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the domain of ln(4−x²).",
+    "options": [
+      "−2<x<2",
+      "−2≤x≤2",
+      "x>2",
+      "All real x"
+    ],
+    "answer": 0,
+    "solution": "A real logarithm needs a positive argument: 4−x²>0.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-002",
+    "chapterId": "ap26-mathematics-functions",
+    "conceptId": "ap26-mathematics-functions-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "If f(x)=2x−3 and g(x)=x², find (g∘f)(2).",
+    "options": [
+      "−1",
+      "1",
+      "5",
+      "4"
+    ],
+    "answer": 1,
+    "solution": "First f(2)=1, then g(1)=1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-003",
+    "chapterId": "ap26-mathematics-induction",
+    "conceptId": "ap26-mathematics-induction-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "In an induction proof of 1+2+…+n=n(n+1)/2, which expression results from adding the next term to the induction hypothesis?",
+    "options": [
+      "k(k+1)/2+k",
+      "(k+1)²/2",
+      "(k+1)(k+2)/2",
+      "k(k+2)/2"
+    ],
+    "answer": 2,
+    "solution": "Add k+1 to k(k+1)/2. Factoring gives (k+1)(k+2)/2, which is the required formula at n=k+1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-004",
+    "chapterId": "ap26-mathematics-matrices",
+    "conceptId": "ap26-mathematics-matrices-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For A=[[2,1],[3,0]], find the trace of A².",
+    "options": [
+      "4",
+      "7",
+      "−6",
+      "10"
+    ],
+    "answer": 3,
+    "solution": "A² has diagonal entries 7 and 3. Their sum is 10.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-005",
+    "chapterId": "ap26-mathematics-matrices",
+    "conceptId": "ap26-mathematics-matrices-topic-3",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "If A=[[2,1],[1,1]], find the first component of A⁻¹(5,3)ᵀ.",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "5"
+    ],
+    "answer": 0,
+    "solution": "Solve 2x+y=5 and x+y=3. Subtract to get x=2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-006",
+    "chapterId": "ap26-mathematics-complex",
+    "conceptId": "ap26-mathematics-complex-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the real part of (2+i)²/(1+i).",
+    "options": [
+      "4",
+      "7/2",
+      "1/2",
+      "−1/2"
+    ],
+    "answer": 1,
+    "solution": "The numerator is 3+4i. Multiplication by 1−i gives (7+i)/2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-007",
+    "chapterId": "ap26-mathematics-complex",
+    "conceptId": "ap26-mathematics-complex-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the modulus of (1−i)³.",
+    "options": [
+      "4",
+      "8",
+      "2√2",
+      "√2"
+    ],
+    "answer": 2,
+    "solution": "The modulus of a product multiplies. (√2)³=2√2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-008",
+    "chapterId": "ap26-mathematics-demoivre",
+    "conceptId": "ap26-mathematics-demoivre-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "If ω is a nonreal cube root of unity, evaluate 1+ω+ω².",
+    "options": [
+      "1",
+      "−1",
+      "3",
+      "0"
+    ],
+    "answer": 3,
+    "solution": "Factor x³−1=(x−1)(x²+x+1). Since ω≠1, the second factor vanishes.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-009",
+    "chapterId": "ap26-mathematics-quadratic",
+    "conceptId": "ap26-mathematics-quadratic-topic-2",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "For what real k is x²−4x+k positive for every real x?",
+    "options": [
+      "k>4",
+      "k≥4",
+      "k<4",
+      "k>0"
+    ],
+    "answer": 0,
+    "solution": "Complete the square: (x−2)²+k−4 has minimum k−4, which must be strictly positive.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-010",
+    "chapterId": "ap26-mathematics-equations",
+    "conceptId": "ap26-mathematics-equations-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For roots α,β of 2x²−7x+3=0, find α²+β².",
+    "options": [
+      "3",
+      "37/4",
+      "49/4",
+      "43/4"
+    ],
+    "answer": 1,
+    "solution": "Sum=7/2, product=3/2. Thus α²+β²=49/4−3=37/4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-011",
+    "chapterId": "ap26-mathematics-counting",
+    "conceptId": "ap26-mathematics-counting-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Six distinct people sit around a round table. Count arrangements up to rotation.",
+    "options": [
+      "36",
+      "24",
+      "120",
+      "720"
+    ],
+    "answer": 2,
+    "solution": "Fix one person's position to remove rotational equivalence; arrange the other five in 5! ways.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-012",
+    "chapterId": "ap26-mathematics-counting",
+    "conceptId": "ap26-mathematics-counting-topic-2",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "How many 3-digit numbers with distinct digits can be formed using 0,1,2,3,4?",
+    "options": [
+      "60",
+      "36",
+      "24",
+      "48"
+    ],
+    "answer": 3,
+    "solution": "First digit has four nonzero choices; the next two have four and three choices. Product=48.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-013",
+    "chapterId": "ap26-mathematics-binomial",
+    "conceptId": "ap26-mathematics-binomial-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the constant term in (x+2/x)⁴.",
+    "options": [
+      "24",
+      "16",
+      "12",
+      "8"
+    ],
+    "answer": 0,
+    "solution": "General power of x is 4−2r; r=2 gives C(4,2)×2²=24.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-014",
+    "chapterId": "ap26-mathematics-partial-fractions",
+    "conceptId": "ap26-mathematics-partial-fractions-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Decompose (x+3)/[(x−1)(x²+1)] over the reals.",
+    "options": [
+      "1/(x−1)+(x+1)/(x²+1)",
+      "2/(x−1)+(−2x−1)/(x²+1)",
+      "2/(x−1)+(2x+1)/(x²+1)",
+      "1/(x−1)+(−x+2)/(x²+1)"
+    ],
+    "answer": 1,
+    "solution": "Set numerator x+3=A(x²+1)+(Bx+C)(x−1). At x=1, A=2. Comparing coefficients gives B=−2 and C=−1. Recombining yields x+3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-015",
+    "chapterId": "ap26-mathematics-trig-ratios",
+    "conceptId": "ap26-mathematics-trig-ratios-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "If tan A=1/2 and tan B=1/3, find tan(A+B).",
+    "options": [
+      "6/5",
+      "1/6",
+      "1",
+      "5/6"
+    ],
+    "answer": 2,
+    "solution": "Use (tan A+tan B)/(1−tan A tan B)=(5/6)/(5/6)=1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-016",
+    "chapterId": "ap26-mathematics-trig-ratios",
+    "conceptId": "ap26-mathematics-trig-ratios-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate cos 75°+cos 15°.",
+    "options": [
+      "√2/2",
+      "√3/2",
+      "1",
+      "√6/2"
+    ],
+    "answer": 3,
+    "solution": "Use 2cos45°cos30°=2×√2/2×√3/2=√6/2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-017",
+    "chapterId": "ap26-mathematics-trig-equations",
+    "conceptId": "ap26-mathematics-trig-equations-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "How many solutions of cos x=−1/2 lie in [0,4π)?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "6"
+    ],
+    "answer": 0,
+    "solution": "Each full period has two solutions, at 2π/3 and 4π/3 modulo 2π. Two periods give four.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-018",
+    "chapterId": "ap26-mathematics-inverse-trig",
+    "conceptId": "ap26-mathematics-inverse-trig-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate arccos(1/2)+arcsin(1/2).",
+    "options": [
+      "π",
+      "π/2",
+      "π/3",
+      "π/6"
+    ],
+    "answer": 1,
+    "solution": "Principal angles are π/3 and π/6, so the sum is π/2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-019",
+    "chapterId": "ap26-mathematics-hyperbolic-functions",
+    "conceptId": "ap26-mathematics-hyperbolic-functions-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the inverse image of 0 under sinh on the real line.",
+    "options": [
+      "−1",
+      "ln 2",
+      "0",
+      "1"
+    ],
+    "answer": 2,
+    "solution": "sinh x=0 implies eˣ=e⁻ˣ, hence x=0.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-020",
+    "chapterId": "ap26-mathematics-triangles",
+    "conceptId": "ap26-mathematics-triangles-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A triangle has sides 6,8,10. Find its circumradius.",
+    "options": [
+      "4",
+      "6",
+      "10",
+      "5"
+    ],
+    "answer": 3,
+    "solution": "It is right angled, so its hypotenuse is a diameter of the circumcircle.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-021",
+    "chapterId": "ap26-mathematics-vector-addition",
+    "conceptId": "ap26-mathematics-vector-addition-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A plane passes through the origin and is spanned by (1,0,0) and (0,1,0). Which equation describes it?",
+    "options": [
+      "z=0",
+      "x=0",
+      "y=0",
+      "x+y=0"
+    ],
+    "answer": 0,
+    "solution": "Both spanning vectors have zero z-coordinate, so all their linear combinations lie in z=0.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-022",
+    "chapterId": "ap26-mathematics-vector-products",
+    "conceptId": "ap26-mathematics-vector-products-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the projection length with sign of a=(3,4,0) onto b=(0,2,0).",
+    "options": [
+      "5",
+      "4",
+      "8",
+      "3"
+    ],
+    "answer": 1,
+    "solution": "Scalar projection is a·b divided by magnitude of b, equal to 8/2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-023",
+    "chapterId": "ap26-mathematics-dispersion",
+    "conceptId": "ap26-mathematics-dispersion-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A dataset has variance 9. Each value is multiplied by 2 and increased by 5. Find new variance.",
+    "options": [
+      "23",
+      "81",
+      "36",
+      "18"
+    ],
+    "answer": 2,
+    "solution": "Translation does not change variance; scaling by 2 multiplies variance by 2².",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-024",
+    "chapterId": "ap26-mathematics-probability",
+    "conceptId": "ap26-mathematics-probability-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For independent events A and B with P(A)=.4 and P(B)=.5, find probability neither occurs.",
+    "options": [
+      "0.2",
+      "0.5",
+      "0.9",
+      "0.3"
+    ],
+    "answer": 3,
+    "solution": "Complements are independent, so (1−.4)(1−.5)=.6×.5=.3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-025",
+    "chapterId": "ap26-mathematics-random-variables",
+    "conceptId": "ap26-mathematics-random-variables-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For a Poisson variable with mean 2, what is P(X=0)?",
+    "options": [
+      "e⁻²",
+      "2e⁻²",
+      "1−e⁻²",
+      "0"
+    ],
+    "answer": 0,
+    "solution": "Poisson probability is e⁻λ λˣ/x!; at x=0 it equals e⁻².",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-026",
+    "chapterId": "ap26-mathematics-locus",
+    "conceptId": "ap26-mathematics-locus-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the locus of points (x,y) whose distance from the x-axis is 4.",
+    "options": [
+      "y=0",
+      "y=4 or y=−4",
+      "x=4 or x=−4",
+      "x²+y²=16"
+    ],
+    "answer": 1,
+    "solution": "Distance from the x-axis equals the absolute value of y, so y=±4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-027",
+    "chapterId": "ap26-mathematics-axes",
+    "conceptId": "ap26-mathematics-axes-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "After shifting the origin to (−2,1), express old point (3,4) in the translated axes.",
+    "options": [
+      "(−5,−3)",
+      "(3,4)",
+      "(5,3)",
+      "(1,5)"
+    ],
+    "answer": 2,
+    "solution": "Subtract the new origin coordinatewise: (3+2,4−1).",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-028",
+    "chapterId": "ap26-mathematics-straight-lines",
+    "conceptId": "ap26-mathematics-straight-lines-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the acute angle between lines with slopes 1 and 0.",
+    "options": [
+      "90°",
+      "0°",
+      "30°",
+      "45°"
+    ],
+    "answer": 3,
+    "solution": "A slope-one line makes 45° with the horizontal line of slope zero.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-029",
+    "chapterId": "ap26-mathematics-line-pairs",
+    "conceptId": "ap26-mathematics-line-pairs-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Factor the homogeneous quadratic x²−5xy+6y².",
+    "options": [
+      "(x−2y)(x−3y)",
+      "(x+2y)(x+3y)",
+      "(x−y)(x−6y)",
+      "(x−2y)(x+3y)"
+    ],
+    "answer": 0,
+    "solution": "The cross coefficients add to −5 and product is 6.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-030",
+    "chapterId": "ap26-mathematics-circles",
+    "conceptId": "ap26-mathematics-circles-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the equation of the circle centered at (−2,3) with radius 4.",
+    "options": [
+      "x²+y²=16",
+      "(x+2)²+(y−3)²=16",
+      "(x−2)²+(y+3)²=16",
+      "(x+2)²+(y−3)²=4"
+    ],
+    "answer": 1,
+    "solution": "A circle satisfies squared distance from its centre equal to radius squared.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-031",
+    "chapterId": "ap26-mathematics-circle-systems",
+    "conceptId": "ap26-mathematics-circle-systems-topic-2",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "Circles with radii 5 and 12 intersect orthogonally. Find their centre separation.",
+    "options": [
+      "7",
+      "60",
+      "13",
+      "17"
+    ],
+    "answer": 2,
+    "solution": "At an orthogonal intersection the two radii are perpendicular, so d²=25+144.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-032",
+    "chapterId": "ap26-mathematics-parabola",
+    "conceptId": "ap26-mathematics-parabola-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For y²=16x, find the directrix.",
+    "options": [
+      "x=4",
+      "y=−4",
+      "x=−16",
+      "x=−4"
+    ],
+    "answer": 3,
+    "solution": "Standard form y²=4ax gives a=4 and directrix x=−a.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-033",
+    "chapterId": "ap26-mathematics-ellipse",
+    "conceptId": "ap26-mathematics-ellipse-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the foci of x²/36+y²/20=1.",
+    "options": [
+      "(±4,0)",
+      "(0,±4)",
+      "(±6,0)",
+      "(±√20,0)"
+    ],
+    "answer": 0,
+    "solution": "c²=a²−b²=36−20=16; foci lie along the major x-axis.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-034",
+    "chapterId": "ap26-mathematics-hyperbola",
+    "conceptId": "ap26-mathematics-hyperbola-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the vertices of y²/16−x²/9=1.",
+    "options": [
+      "(±3,0)",
+      "(0,±4)",
+      "(±4,0)",
+      "(0,±3)"
+    ],
+    "answer": 1,
+    "solution": "The transverse axis is vertical, and a=4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-035",
+    "chapterId": "ap26-mathematics-space-coordinates",
+    "conceptId": "ap26-mathematics-space-coordinates-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the point dividing (0,0,0) to (6,9,12) internally in ratio 1:2.",
+    "options": [
+      "(3,4.5,6)",
+      "(6,9,12)",
+      "(2,3,4)",
+      "(4,6,8)"
+    ],
+    "answer": 2,
+    "solution": "The point lies one third of the way from the first endpoint to the second.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-036",
+    "chapterId": "ap26-mathematics-direction-cosines",
+    "conceptId": "ap26-mathematics-direction-cosines-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the angle between direction vectors (1,1,0) and (1,−1,0).",
+    "options": [
+      "45°",
+      "0°",
+      "60°",
+      "90°"
+    ],
+    "answer": 3,
+    "solution": "Their dot product is 1−1=0, and both vectors are nonzero.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-037",
+    "chapterId": "ap26-mathematics-planes",
+    "conceptId": "ap26-mathematics-planes-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the distance from the origin to 2x−2y+z−9=0.",
+    "options": [
+      "3",
+      "9",
+      "1",
+      "27"
+    ],
+    "answer": 0,
+    "solution": "Distance equals absolute constant divided by normal magnitude, 9/√(4+4+1)=3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-038",
+    "chapterId": "ap26-mathematics-limits",
+    "conceptId": "ap26-mathematics-limits-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate lim x→3 (x²−9)/(x−3).",
+    "options": [
+      "9",
+      "6",
+      "3",
+      "0"
+    ],
+    "answer": 1,
+    "solution": "For x≠3 the expression equals x+3. Taking the limit gives 6.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-039",
+    "chapterId": "ap26-mathematics-derivatives",
+    "conceptId": "ap26-mathematics-derivatives-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Differentiate x²eˣ.",
+    "options": [
+      "x²eˣ",
+      "eˣ(x+2)",
+      "eˣ(x²+2x)",
+      "2xeˣ"
+    ],
+    "answer": 2,
+    "solution": "The product rule differentiates each factor in turn.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-040",
+    "chapterId": "ap26-mathematics-derivative-applications",
+    "conceptId": "ap26-mathematics-derivative-applications-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the normal slope to y=x² at x=2.",
+    "options": [
+      "4",
+      "1/4",
+      "−4",
+      "−1/4"
+    ],
+    "answer": 3,
+    "solution": "Tangent slope is 2x=4; a perpendicular normal has negative reciprocal slope.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-041",
+    "chapterId": "ap26-mathematics-integration",
+    "conceptId": "ap26-mathematics-integration-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate ∫xeˣ dx.",
+    "options": [
+      "eˣ(x−1)+C",
+      "xeˣ+C",
+      "eˣ(x+1)+C",
+      "x²eˣ/2+C"
+    ],
+    "answer": 0,
+    "solution": "Integration by parts with u=x gives xeˣ−∫eˣdx.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-042",
+    "chapterId": "ap26-mathematics-definite-integrals",
+    "conceptId": "ap26-mathematics-definite-integrals-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate ∫₋₂² (x³+1) dx.",
+    "options": [
+      "2",
+      "4",
+      "0",
+      "8"
+    ],
+    "answer": 1,
+    "solution": "The odd x³ term integrates to zero on symmetric bounds, while the constant contributes 4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-043",
+    "chapterId": "ap26-mathematics-differential-equations",
+    "conceptId": "ap26-mathematics-differential-equations-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Solve y′=3x² with y(1)=2.",
+    "options": [
+      "y=3x+1",
+      "y=x²+1",
+      "y=x³+1",
+      "y=x³+2"
+    ],
+    "answer": 2,
+    "solution": "Integrating gives y=x³+C. The initial value sets C=1.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-044",
+    "chapterId": "ap26-mathematics-functions",
+    "conceptId": "ap26-mathematics-functions-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the range of f(x)=x²+4 on real x.",
+    "options": [
+      "(4,∞)",
+      "ℝ",
+      "[0,∞)",
+      "[4,∞)"
+    ],
+    "answer": 3,
+    "solution": "The square has minimum zero at x=0 and is unbounded above.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-045",
+    "chapterId": "ap26-mathematics-induction",
+    "conceptId": "ap26-mathematics-induction-topic-1",
+    "subject": "mathematics",
+    "difficulty": "foundation",
+    "stem": "To establish P(n) for n≥0, after proving P(0), what implication is required?",
+    "options": [
+      "P(k)⇒P(k+1) for every k≥0",
+      "P(k+1)⇒P(k) only",
+      "P(1)⇒P(0) only",
+      "P(2) only"
+    ],
+    "answer": 0,
+    "solution": "Forward induction requires the implication at each integer from the initial value onward.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-046",
+    "chapterId": "ap26-mathematics-matrices",
+    "conceptId": "ap26-mathematics-matrices-topic-2",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "For which k is [[1,2],[2,k]] of rank one?",
+    "options": [
+      "−4",
+      "4",
+      "2",
+      "0"
+    ],
+    "answer": 1,
+    "solution": "The determinant k−4 must vanish; the nonzero first row guarantees rank at least one.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-047",
+    "chapterId": "ap26-mathematics-quadratic",
+    "conceptId": "ap26-mathematics-quadratic-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the sum of real roots of 3x²+6x−2=0.",
+    "options": [
+      "−6",
+      "−2/3",
+      "−2",
+      "2"
+    ],
+    "answer": 2,
+    "solution": "Vieta's relation gives −b/a=−6/3=−2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-048",
+    "chapterId": "ap26-mathematics-counting",
+    "conceptId": "ap26-mathematics-counting-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "From 7 distinct books choose 4 including one specified book. How many choices?",
+    "options": [
+      "35",
+      "15",
+      "24",
+      "20"
+    ],
+    "answer": 3,
+    "solution": "Fix the specified book and choose 3 of the remaining 6, C(6,3)=20.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-049",
+    "chapterId": "ap26-mathematics-binomial",
+    "conceptId": "ap26-mathematics-binomial-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Using linear approximation, estimate (1.02)³.",
+    "options": [
+      "1.06",
+      "1.02",
+      "1.08",
+      "1.12"
+    ],
+    "answer": 0,
+    "solution": "The linear binomial expansion is 1+3u, with u=.02.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-050",
+    "chapterId": "ap26-mathematics-probability",
+    "conceptId": "ap26-mathematics-probability-topic-2",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "A fair die is rolled. Given the result is even, what is the probability it exceeds 3?",
+    "options": [
+      "1/6",
+      "2/3",
+      "1/2",
+      "1/3"
+    ],
+    "answer": 1,
+    "solution": "The conditional sample space is {2,4,6}; two of its three outcomes exceed 3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-051",
+    "chapterId": "ap26-mathematics-random-variables",
+    "conceptId": "ap26-mathematics-random-variables-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "A variable takes −1 and 3 with equal probability. Find its variance.",
+    "options": [
+      "2",
+      "5",
+      "4",
+      "1"
+    ],
+    "answer": 2,
+    "solution": "Mean=1; both squared deviations equal 4, giving variance 4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-052",
+    "chapterId": "ap26-mathematics-vector-products",
+    "conceptId": "ap26-mathematics-vector-products-topic-2",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "Find the volume of the parallelepiped spanned by (2,0,0),(1,3,0),(0,1,4).",
+    "options": [
+      "12",
+      "9",
+      "6",
+      "24"
+    ],
+    "answer": 3,
+    "solution": "The scalar triple product is the determinant of a triangular matrix, 2×3×4=24.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-053",
+    "chapterId": "ap26-mathematics-trig-equations",
+    "conceptId": "ap26-mathematics-trig-equations-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Solve tan x=−1 in [0,π).",
+    "options": [
+      "3π/4",
+      "π/4",
+      "π/2",
+      "0"
+    ],
+    "answer": 0,
+    "solution": "Tangent is negative in quadrant II; reference angle π/4 yields 3π/4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-054",
+    "chapterId": "ap26-mathematics-circles",
+    "conceptId": "ap26-mathematics-circles-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the length of the tangent from (13,0) to x²+y²=25.",
+    "options": [
+      "5",
+      "12",
+      "8",
+      "13"
+    ],
+    "answer": 1,
+    "solution": "The radius to the tangency point is perpendicular to the tangent; length=√(169−25)=12.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-055",
+    "chapterId": "ap26-mathematics-parabola",
+    "conceptId": "ap26-mathematics-parabola-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "For y²=8x, find the x-coordinate of the endpoints of the latus rectum.",
+    "options": [
+      "8",
+      "0",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "solution": "The latus rectum passes through the focus (a,0), where a=2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-056",
+    "chapterId": "ap26-mathematics-ellipse",
+    "conceptId": "ap26-mathematics-ellipse-topic-3",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "Find the slope of the tangent to x²/4+y²=1 at (√2,1/√2).",
+    "options": [
+      "1/2",
+      "−2",
+      "2",
+      "−1/2"
+    ],
+    "answer": 3,
+    "solution": "Implicit differentiation gives y′=−x/(4y). Substituting gives −1/2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-057",
+    "chapterId": "ap26-mathematics-hyperbola",
+    "conceptId": "ap26-mathematics-hyperbola-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the slope of the tangent to x²/4−y²/9=1 at (2√2,3).",
+    "options": [
+      "3√2/2",
+      "−3√2/2",
+      "√2/3",
+      "0"
+    ],
+    "answer": 0,
+    "solution": "Differentiate implicitly: y′=9x/(4y)=18√2/12.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-058",
+    "chapterId": "ap26-mathematics-derivatives",
+    "conceptId": "ap26-mathematics-derivatives-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Find the second derivative of sin(2x).",
+    "options": [
+      "4cos(2x)",
+      "−4sin(2x)",
+      "2cos(2x)",
+      "−2sin(2x)"
+    ],
+    "answer": 1,
+    "solution": "First derivative is 2cos(2x); differentiating again yields −4sin(2x).",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-059",
+    "chapterId": "ap26-mathematics-integration",
+    "conceptId": "ap26-mathematics-integration-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "stem": "Evaluate ∫1/(x²−4) dx for x>2.",
+    "options": [
+      "ln(x²−4)+C",
+      "1/(2x)+C",
+      "¼ ln((x−2)/(x+2))+C",
+      "½ ln((x−2)/(x+2))+C"
+    ],
+    "answer": 2,
+    "solution": "Partial fractions give 1/4 times [1/(x−2)−1/(x+2)], then integrate.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-math-060",
+    "chapterId": "ap26-mathematics-differential-equations",
+    "conceptId": "ap26-mathematics-differential-equations-topic-3",
+    "subject": "mathematics",
+    "difficulty": "challenge",
+    "stem": "Solve y′−2y=0 with y(0)=4.",
+    "options": [
+      "4e^(−2x)",
+      "2e^(4x)",
+      "4+2x",
+      "4e^(2x)"
+    ],
+    "answer": 3,
+    "solution": "Separate dy/y=2dx. The initial value fixes the multiplicative constant at 4.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]

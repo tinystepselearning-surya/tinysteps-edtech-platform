@@ -1,0 +1,1503 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-exclusive-c-stoichiometry-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "In acidic aqueous bookkeeping, 0.02 mol MnO₄⁻ is fully reduced to Mn²⁺ by Fe²⁺. Ignore all side reactions. Find the total moles of H⁺ consumed in the net ionic reaction.",
+      "correct": "0.16",
+      "solution": "Each MnO₄⁻ accepts 5e⁻ and consumes 8H⁺ to yield Mn²⁺ and 4H₂O. Fe²⁺ loses one electron. Thus 0.02×8=0.16 mol H⁺; 0.10 mol Fe²⁺ is oxidized.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-stoichiometry-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Mix 100 mL of 0.30 M BaCl₂ and 150 mL of 0.12 M Na₂SO₄. In the ideal complete precipitation limit, find the remaining analytical Ba²⁺ concentration, assuming additive solution volumes, in mol/L.",
+      "correct": "0.048",
+      "solution": "Ba amount=.030 mol, sulfate=.018 mol; 1:1 precipitation leaves .012 mol Ba²⁺ in .250 L, giving .048 M. Sulfate is limiting.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-thermo-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-thermo",
+      "conceptIds": [
+        "ja26-chemistry-thermo-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "At a specified temperature, hypothetical standard enthalpies of formation of liquid X and gaseous product Y are −80 and −110 kJ/mol. Vaporization of X requires 25 kJ/mol. For balanced X(g)→Y(g) with identical elemental composition, find reaction enthalpy in kJ/mol.",
+      "correct": "-55",
+      "solution": "Formation of X(g) is −80+25=−55 kJ/mol. Products minus reactants=−110−(−55)=−55. Hess's law includes the phase change.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-equilibrium-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For a reaction at fixed T with K=10⁴, Q=10⁶. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ΔG/(RT)=ln 100"
+        },
+        {
+          "id": "b",
+          "text": "ΔG/(RT)=−ln 100"
+        },
+        {
+          "id": "c",
+          "text": "Reverse progress is thermodynamically favoured at this composition"
+        },
+        {
+          "id": "d",
+          "text": "A catalyst can make ΔG negative at the same T and composition"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "ΔG=RT ln(Q/K)=RT ln100>0. Reverse progress reduces Gibbs energy. A catalyst changes rates, not state-function differences.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-equilibrium-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "At pH=6 an ideal buffer has total analytical HA plus A⁻ concentration 0.11 M, with Ka=10⁻⁵. A sparingly soluble salt MA has Ksp=5×10⁻⁹. Neglect changes in buffer composition at precipitation onset. Find 10⁸ times the free M⁺ concentration in mol/L at onset.",
+      "correct": "5",
+      "solution": "At pH 6, [A⁻]/[HA]=Ka/[H⁺]=10. Mass balance gives [A⁻]=.11×10/11=.10 M. At onset [M⁺][A⁻]=Ksp, so [M⁺]=5×10⁻⁸ M.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-kinetics-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "At constant volume a reactant concentration falls from 0.40 to 0.20 M in 10 s and from 0.20 to 0.10 M in a further 20 s. Assume a single integer-order rate law with constant k. Which order fits these observations?",
+      "options": [
+        {
+          "id": "a",
+          "text": "First order"
+        },
+        {
+          "id": "b",
+          "text": "Third order"
+        },
+        {
+          "id": "c",
+          "text": "Second order"
+        },
+        {
+          "id": "d",
+          "text": "Zero order"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "For second order 1/[A] increases linearly: increments 2.5 and 5 M⁻¹ over 10 and 20 s. Thus k=.25 M⁻¹s⁻¹. First-order half-lives would be equal; zero-order intervals would halve.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-kinetics-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two first-order reactions have identical pre-exponential factors. At T, reaction A has activation energy greater than B by RT ln 4. Find the ratio t½,A/t½,B at this T.",
+      "correct": "4",
+      "solution": "Arrhenius gives k_A/k_B=e^(−ln4)=1/4. First-order half-life ln2/k, so ratio=4.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-solids-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solids",
+      "conceptIds": [
+        "ja26-chemistry-solids-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A hard-sphere body-centred cubic crystal has edge a. At contact along the body diagonal, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cell contains two atoms after boundary sharing"
+        },
+        {
+          "id": "b",
+          "text": "Packing fraction is π/6"
+        },
+        {
+          "id": "c",
+          "text": "r=√3 a/4"
+        },
+        {
+          "id": "d",
+          "text": "Contact occurs along the face diagonal"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "4r=√3a; eight corners contribute one atom and body centre another. Packing fraction=2(4πr³/3)/a³=√3π/8, not π/6.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-solids-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solids",
+      "conceptIds": [
+        "ja26-chemistry-solids-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "An ideal ionic crystal has 4 formula units of MX per conventional cell. A Schottky-defect model removes 5% of M sites and 5% of X sites, with unchanged edge and no other defects. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The vacancies necessarily give net crystal charge"
+        },
+        {
+          "id": "b",
+          "text": "Density rises by 5%"
+        },
+        {
+          "id": "c",
+          "text": "The overall M:X ratio remains 1:1"
+        },
+        {
+          "id": "d",
+          "text": "Density falls to 95% of ideal"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Equal cation and anion vacancy fractions remove 5% of each mass at fixed volume and preserve stoichiometry and charge neutrality.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-solutions-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solutions",
+      "conceptIds": [
+        "ja26-chemistry-solutions-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "An ideal binary solution has pure-component vapour pressures P_A°=300 and P_B°=100 mmHg. Total pressure is 180 mmHg. Find mole fraction of A in the equilibrium vapour, rounded to six decimals.",
+      "correct": "0.666667",
+      "solution": "Raoult: 180=300x+100(1−x), x_A=.4. Partial pressure A=120. Dalton gives y_A=120/180=2/3.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-solutions-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solutions",
+      "conceptIds": [
+        "ja26-chemistry-solutions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A solute dimerizes in an ideal dilute solution. The observed freezing depression is 70% of the value calculated for undissociated monomer at equal analytical molality. Find percentage of monomer units incorporated into dimers.",
+      "correct": "60",
+      "solution": "For fraction α of monomer units in dimers, i=(1−α)+α/2=1−α/2. i=.70 implies α=.60. This counts monomer units, not fraction of particles.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-periodicity-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-periodicity",
+      "conceptIds": [
+        "ja26-chemistry-periodicity-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Compare neutral Na and Mg, then their isoelectronic ions Na⁺ and Mg²⁺. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na has larger first ionization energy than Mg"
+        },
+        {
+          "id": "b",
+          "text": "Na⁺ and Mg²⁺ have different electron counts"
+        },
+        {
+          "id": "c",
+          "text": "Mg generally has smaller neutral atomic radius than Na"
+        },
+        {
+          "id": "d",
+          "text": "Mg²⁺ is smaller than Na⁺"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Across the period increased effective nuclear attraction shrinks Mg and raises its first ionization energy. Both ions have 10 electrons; higher Z shrinks Mg²⁺.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-periodicity-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-periodicity",
+      "conceptIds": [
+        "ja26-chemistry-periodicity-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "The first ionization energies of Be, B, N and O show exceptions to a simple increasing trend. Which statements explain them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B's first ionization necessarily exceeds Be's because Z is larger"
+        },
+        {
+          "id": "b",
+          "text": "B loses a 2p electron rather than Be's 2s electron"
+        },
+        {
+          "id": "c",
+          "text": "O's first ionization necessarily exceeds N's because Z is larger"
+        },
+        {
+          "id": "d",
+          "text": "O has paired-electron repulsion in a 2p orbital absent in half-filled N"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "Be's filled 2s subshell and N's half-filled 2p configuration explain the exceptions Be>B and N>O. Orbital energy and pairing compete with nuclear charge.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-hydrogen-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "conceptIds": [
+        "ja26-chemistry-hydrogen-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Compare NaH and CH₄ in elementary hydride classification. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CH₄ is a molecular covalent hydride"
+        },
+        {
+          "id": "b",
+          "text": "Both contain identical free hydride ions"
+        },
+        {
+          "id": "c",
+          "text": "NaH is predominantly ionic with formal H⁻"
+        },
+        {
+          "id": "d",
+          "text": "Hydrogen has formal oxidation state −1 in CH₄"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "NaH has Na⁺/H⁻. Carbon is more electronegative than hydrogen in CH₄, so H is formally +1. Molecular covalent bonds are not free hydride ions.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-s-block-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-s-block",
+      "conceptIds": [
+        "ja26-chemistry-s-block-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Which comparisons explain anomalous lithium behaviour?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lithium compounds must always have the same solubility pattern as sodium compounds"
+        },
+        {
+          "id": "b",
+          "text": "Li⁺ polarizes anions less than Cs⁺"
+        },
+        {
+          "id": "c",
+          "text": "Li₂CO₃ more readily undergoes thermal decomposition than Na₂CO₃"
+        },
+        {
+          "id": "d",
+          "text": "Li⁺ has greater charge density than Na⁺"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Small Li⁺ strongly polarizes anions and is strongly hydrated. Lithium carbonate can decompose to oxide and carbon dioxide more readily than sodium carbonate.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-s-block-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-s-block",
+      "conceptIds": [
+        "ja26-chemistry-s-block-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "In an idealized aqueous hardness-removal accounting, 0.012 mol Ca²⁺ and 0.008 mol Mg²⁺ are fully precipitated as their carbonates. Find mmol of carbonate ions consumed, assuming 1:1 metal-to-carbonate stoichiometry and no other reactions.",
+      "correct": "20",
+      "solution": "Each divalent cation consumes one CO₃²⁻. Total .020 mol=20 mmol. This is a stoichiometric model, not a claim about actual aqueous Mg precipitate speciation.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-p-block-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-p-block",
+      "conceptIds": [
+        "ja26-chemistry-p-block-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Compare H₃PO₂, H₃PO₃ and H₃PO₄ using their usual structures. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "H₃PO₃ is dibasic"
+        },
+        {
+          "id": "b",
+          "text": "H₃PO₂ is monobasic despite three hydrogen atoms"
+        },
+        {
+          "id": "c",
+          "text": "P–H hydrogens are counted as ordinary acidic O–H groups"
+        },
+        {
+          "id": "d",
+          "text": "All three acids are tribasic"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "H₃PO₂ has one O–H, H₃PO₃ two, H₃PO₄ three. P–H bonds do not contribute ordinary ionizable protons in this classification.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-p-block-04",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-p-block",
+      "conceptIds": [
+        "ja26-chemistry-p-block-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Use elementary VSEPR for isolated XeF₂ and XeF₄. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "XeF₂ is bent with one lone pair"
+        },
+        {
+          "id": "b",
+          "text": "XeF₄ has tetrahedral molecular shape"
+        },
+        {
+          "id": "c",
+          "text": "XeF₂ is linear with three equatorial lone pairs"
+        },
+        {
+          "id": "d",
+          "text": "XeF₄ is square planar with two opposite lone pairs"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "XeF₂ is AX₂E₃ with trigonal-bipyramidal electron domains. XeF₄ is AX₄E₂ with octahedral electron domains and trans lone pairs.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-d-block-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-d-block",
+      "conceptIds": [
+        "ja26-chemistry-d-block-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For a hypothetical standard reduction couple M³⁺/M²⁺ with E°=+0.60 V and another X²⁺/X with E°=−0.20 V, consider electron transfer under standard conditions. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cell voltage is +1.40 V because two electrons are transferred"
+        },
+        {
+          "id": "b",
+          "text": "M³⁺ can thermodynamically oxidize X to X²⁺"
+        },
+        {
+          "id": "c",
+          "text": "X²⁺ is the stronger standard oxidant of these two oxidized species"
+        },
+        {
+          "id": "d",
+          "text": "E°cell for this direction is +0.80 V"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "M³⁺ reduction at cathode and X oxidation at anode give E°=.60−(−.20)=.80 V. Potentials are intensive; balance electrons without multiplying E°.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-d-block-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-d-block",
+      "conceptIds": [
+        "ja26-chemistry-d-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "In an ideal acidic redox accounting, 0.015 mol Cr₂O₇²⁻ and 0.010 mol MnO₄⁻ are completely reduced to Cr³⁺ and Mn²⁺. Find mmol of electrons accepted.",
+      "correct": "140",
+      "solution": "Dichromate consumes 6e⁻ per ion, permanganate 5e⁻. Total .015×6+.010×5=.140 mol=140 mmol.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-coordination-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For [Co(NH₃)₅Cl]Cl₂, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The complex is necessarily square planar"
+        },
+        {
+          "id": "b",
+          "text": "All three chlorides are coordinated to Co"
+        },
+        {
+          "id": "c",
+          "text": "The complex cation has coordination number six"
+        },
+        {
+          "id": "d",
+          "text": "Cobalt has oxidation state +3"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Two counterions require complex charge +2; NH₃ is neutral, coordinated Cl⁻ is −1, so Co is +3. Five ammines plus one chlorido give six coordination sites, commonly octahedral.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-environment-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-environment",
+      "conceptIds": [
+        "ja26-chemistry-environment-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A lake receives a nutrient-rich discharge; later, a large algal bloom decays. Which causal inferences are valid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Microbial decomposition can consume dissolved oxygen"
+        },
+        {
+          "id": "b",
+          "text": "Decomposition necessarily raises dissolved oxygen"
+        },
+        {
+          "id": "c",
+          "text": "High nutrient loading can contribute to eutrophication"
+        },
+        {
+          "id": "d",
+          "text": "Nutrient enrichment is identical to thermal pollution"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Nutrient enrichment can drive biomass growth; microbial oxidation of dead organic matter consumes oxygen. Temperature pollution is a distinct mechanism.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-environment-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-environment",
+      "conceptIds": [
+        "ja26-chemistry-environment-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Process A yields 60 g of desired product and 40 g unavoidable waste. Process B yields 60 g product and 10 g waste for the same function, before considering energy and solvent. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mass comparison alone cannot establish total environmental impact"
+        },
+        {
+          "id": "b",
+          "text": "Waste-to-product mass ratio is lower for B"
+        },
+        {
+          "id": "c",
+          "text": "A has lower waste-to-product mass ratio"
+        },
+        {
+          "id": "d",
+          "text": "B necessarily has zero environmental impact"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Ratios A=40/60, B=10/60. Energy, toxicity, water and upstream effects require additional evidence.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-benzene-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-benzene",
+      "conceptIds": [
+        "ja26-chemistry-benzene-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Consider further electrophilic aromatic substitution of p-nitrotoluene. Number methyl carbon 1 and nitro carbon 4. Which positions are favoured by both directing effects in the simple directing model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only 4"
+        },
+        {
+          "id": "b",
+          "text": "Only 1"
+        },
+        {
+          "id": "c",
+          "text": "2 and 6"
+        },
+        {
+          "id": "d",
+          "text": "3 and 5"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Methyl directs ortho/para (2,6,4); nitro directs meta (2,6). Unoccupied common positions 2 and 6 are symmetry equivalent. Actual yields depend on conditions.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-benzene-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-benzene",
+      "conceptIds": [
+        "ja26-chemistry-benzene-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "In electrophilic aromatic substitution, compare the σ-complex intermediate with the final substituted ring. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The σ-complex necessarily retains the full aromatic six-π-electron ring"
+        },
+        {
+          "id": "b",
+          "text": "Formation of the σ-complex disrupts aromaticity temporarily"
+        },
+        {
+          "id": "c",
+          "text": "Electrophilic addition without rearomatization is identical to substitution"
+        },
+        {
+          "id": "d",
+          "text": "Loss of a proton can restore aromatic conjugation"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "Electrophile attachment produces a nonaromatic arenium intermediate. Deprotonation restores the conjugated aromatic ring and completes substitution.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-phenols-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-phenols",
+      "conceptIds": [
+        "ja26-chemistry-phenols-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "In the textbook directing model, compare electrophilic substitution of phenol and anisole. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Both normally direct further substitution ortho/para"
+        },
+        {
+          "id": "b",
+          "text": "Replacing OH by OCH₃ removes all resonance donation"
+        },
+        {
+          "id": "c",
+          "text": "Both oxygen substituents can donate a lone pair into the ring"
+        },
+        {
+          "id": "d",
+          "text": "Both direct exclusively meta because oxygen is electronegative"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Oxygen lone-pair conjugation stabilizes ortho/para σ-complexes. Inductive withdrawal does not negate the directing resonance effect.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-phenols-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-phenols",
+      "conceptIds": [
+        "ja26-chemistry-phenols-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Compare phenol, p-nitrophenol and p-cresol under ordinary aqueous acid-base conditions. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A para methyl group strongly withdraws electron density by resonance"
+        },
+        {
+          "id": "b",
+          "text": "A para nitro group destabilizes phenoxide by net resonance donation"
+        },
+        {
+          "id": "c",
+          "text": "p-Cresol is generally less acidic than phenol"
+        },
+        {
+          "id": "d",
+          "text": "p-Nitrophenol is generally more acidic than phenol"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Nitro withdraws inductively and by resonance, stabilizing phenoxide. Methyl is electron donating, tending to destabilize the anion. This comparison addresses equilibrium acidity.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-alkyl-halides-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alkyl-halides",
+      "conceptIds": [
+        "ja26-chemistry-alkyl-halides-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A hypothetical substitution pathway involves ionization of a secondary alkyl halide adjacent to a more substituted carbon bearing hydrogen. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A 1,2-hydride shift may yield a more stable carbocation"
+        },
+        {
+          "id": "b",
+          "text": "A carbocation rearrangement is obligatory in every SN2 reaction"
+        },
+        {
+          "id": "c",
+          "text": "A concerted SN2 mechanism does not require a discrete carbocation"
+        },
+        {
+          "id": "d",
+          "text": "All ionization pathways must retain the original skeletal attachment"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Carbocations may rearrange if energetically accessible; the hydride shift moves the positive centre. SN2 occurs in one concerted displacement. Product selectivity depends on substrate and conditions.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-alkyl-halides-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alkyl-halides",
+      "conceptIds": [
+        "ja26-chemistry-alkyl-halides-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "At an enantiopure stereocentre, ideal backside SN2 displacement replaces Br by a nucleophile. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The R/S label must be reassigned using product priorities"
+        },
+        {
+          "id": "b",
+          "text": "The spatial arrangement at the reacting carbon inverts"
+        },
+        {
+          "id": "c",
+          "text": "A freely planar carbocation is required"
+        },
+        {
+          "id": "d",
+          "text": "The R/S letter always changes irrespective of priority changes"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Walden inversion is geometric; CIP labels depend on substituent order, so the letter may or may not change. Concerted SN2 lacks a free carbocation.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-alcohols-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alcohols",
+      "conceptIds": [
+        "ja26-chemistry-alcohols-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Which alcohol classes can be oxidized to aldehyde or ketone without breaking carbon-carbon bonds in the elementary oxidation model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tertiary alcohols directly to ketones with unchanged carbon skeleton at the same OH carbon"
+        },
+        {
+          "id": "b",
+          "text": "Every alcohol gives an aldehyde"
+        },
+        {
+          "id": "c",
+          "text": "Primary alcohols to aldehydes"
+        },
+        {
+          "id": "d",
+          "text": "Secondary alcohols to ketones"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Primary and secondary OH carbons possess hydrogen that can be removed during carbonyl formation. Tertiary OH carbons lack such hydrogen; carbonyl formation there requires cleavage.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-alcohols-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-alcohols",
+      "conceptIds": [
+        "ja26-chemistry-alcohols-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "An idealized sequence oxidizes 0.20 mol ethanol completely to ethanoic acid with 80% yield, then esterifies 75% of the isolated acid with excess methanol. Find mmol of methyl ethanoate isolated.",
+      "correct": "120",
+      "solution": "Oxidation preserves the two-carbon skeleton and gives .16 mol acid. Esterification 1:1 yields .12 mol methyl ethanoate=120 mmol.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-carbonyls-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "conceptIds": [
+        "ja26-chemistry-carbonyls-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A conceptual organomagnesium addition to a ketone is followed by protonation. The isolated alcohol is 2-methylpropan-2-ol. Which ketone and added carbon fragment are consistent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ethanal and ethyl"
+        },
+        {
+          "id": "b",
+          "text": "Butan-2-one and methyl"
+        },
+        {
+          "id": "c",
+          "text": "Propanone and methyl"
+        },
+        {
+          "id": "d",
+          "text": "Methanal and propyl"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "The tertiary alcohol has three methyl groups on its OH carbon. Remove one methyl as the added fragment and replace OH by C=O, leaving propanone.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-carbonyls-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "conceptIds": [
+        "ja26-chemistry-carbonyls-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Which two observations distinguish ethanal from benzaldehyde in ideal textbook carbonyl chemistry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Benzaldehyde is a methyl ketone"
+        },
+        {
+          "id": "b",
+          "text": "Both lack α-hydrogen"
+        },
+        {
+          "id": "c",
+          "text": "Benzaldehyde lacks enolizable α-hydrogen and can undergo Cannizzaro"
+        },
+        {
+          "id": "d",
+          "text": "Ethanal has an α-hydrogen and can self-aldol"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Ethanal CH₃CHO can enolize; benzaldehyde PhCHO has no enolizable α-H. Neither benzaldehyde nor its phenyl substituent constitutes a methyl ketone.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-carbonyls-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "conceptIds": [
+        "ja26-chemistry-carbonyls-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "An unknown among propanone, propanal and propan-1-ol gives a carbonyl-positive observation and a negative aldehyde-selective oxidation observation in ideal tests. Which inference is justified?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Propanone"
+        },
+        {
+          "id": "b",
+          "text": "Propan-1-ol"
+        },
+        {
+          "id": "c",
+          "text": "Propanal"
+        },
+        {
+          "id": "d",
+          "text": "All three equally"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Carbonyl observation excludes propan-1-ol; aldehyde-negative result excludes propanal under stated ideal assumptions. Propanone is the remaining ketone.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-carboxylic-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carboxylic",
+      "conceptIds": [
+        "ja26-chemistry-carboxylic-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Compare hydrolysis of CH₃CH₂CN and oxidation of CH₃CH₂CH₂OH, assuming complete conversion to corresponding carboxylic acid with no skeletal cleavage. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nitrile carbon becomes carboxyl carbon"
+        },
+        {
+          "id": "b",
+          "text": "Both yield propanoic acid"
+        },
+        {
+          "id": "c",
+          "text": "Alcohol oxidation adds one carbon atom"
+        },
+        {
+          "id": "d",
+          "text": "Nitrile hydrolysis yields ethanoic acid"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Both initial skeletons contain three carbons. Nitrile hydrolysis retains nitrile carbon; primary alcohol oxidation changes the terminal functional group without adding carbon.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-amines-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-amines",
+      "conceptIds": [
+        "ja26-chemistry-amines-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Which conceptual pathways give ethylamine with the stated carbon-count accounting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hofmann degradation of ethanamide"
+        },
+        {
+          "id": "b",
+          "text": "Reduction of propanenitrile"
+        },
+        {
+          "id": "c",
+          "text": "Reduction of ethanenitrile"
+        },
+        {
+          "id": "d",
+          "text": "Hofmann degradation of propanamide"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Nitrile reduction retains carbon count (C₂→C₂). Hofmann degradation removes the amide carbonyl carbon (C₃→C₂). The distractors yield methylamine or propylamine respectively.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-amines-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-amines",
+      "conceptIds": [
+        "ja26-chemistry-amines-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "An aromatic diazonium group on a benzene ring is replaced by OH in a conceptual hydrolysis. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The aromatic product necessarily retains both nitrogen atoms"
+        },
+        {
+          "id": "b",
+          "text": "The organic product is phenol"
+        },
+        {
+          "id": "c",
+          "text": "Hydrolysis necessarily destroys the six-carbon ring"
+        },
+        {
+          "id": "d",
+          "text": "The two diazonium nitrogen atoms can leave as N₂"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "Replacement of aryl diazonium functionality by OH yields phenol and nitrogen gas; the aromatic carbon skeleton is retained. This is product reasoning, not experimental instructions.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-amines-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-amines",
+      "conceptIds": [
+        "ja26-chemistry-amines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A primary amine RNH₂ is transformed into RNHCOCH₃ by acylation. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The nitrogen retains one N–H bond"
+        },
+        {
+          "id": "b",
+          "text": "The transformation must break the R–N bond"
+        },
+        {
+          "id": "c",
+          "text": "The product contains an amide group"
+        },
+        {
+          "id": "d",
+          "text": "The product is a tertiary amine without a carbonyl"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Acylation replaces one N–H hydrogen by an acetyl group, forming a secondary amide. The R–N bond remains and the carbonyl is present.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-biomolecules-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-biomolecules",
+      "conceptIds": [
+        "ja26-chemistry-biomolecules-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Compare maltose and sucrose before and after complete hydrolysis. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Maltose hydrolysis produces fructose only"
+        },
+        {
+          "id": "b",
+          "text": "Sucrose is reducing before hydrolysis because both anomeric centres are free"
+        },
+        {
+          "id": "c",
+          "text": "Sucrose hydrolysis gives glucose and fructose"
+        },
+        {
+          "id": "d",
+          "text": "Maltose has a free anomeric centre and is reducing"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Maltose links two glucose residues with one free anomeric centre. Sucrose links both anomeric centres of glucose and fructose, and is nonreducing before hydrolysis.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-biomolecules-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-biomolecules",
+      "conceptIds": [
+        "ja26-chemistry-biomolecules-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "An ideal linear polypeptide has 12 amino-acid residues and no crosslinks. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has 11 backbone peptide linkages"
+        },
+        {
+          "id": "b",
+          "text": "It necessarily contains 12 backbone peptide bonds"
+        },
+        {
+          "id": "c",
+          "text": "Cleavage of all backbone peptide bonds consumes 11 water molecules per chain"
+        },
+        {
+          "id": "d",
+          "text": "Primary structure is defined solely by alpha-helical shape"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Linear chain n residues contains n−1 peptide bonds. Hydrolysis uses one water per bond. Primary structure is sequence; secondary structure describes local folding.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-biomolecules-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-biomolecules",
+      "conceptIds": [
+        "ja26-chemistry-biomolecules-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A hypothetical double-stranded DNA segment contains 80 base pairs, of which 30 are G–C pairs. Find total hydrogen bonds under the canonical Watson–Crick count.",
+      "correct": "190",
+      "solution": "There are 50 A–T pairs with two H bonds each and 30 G–C with three. Total 100+90=190. RNA generally uses uracil and ribose rather than thymine and deoxyribose.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-polymers-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-polymers",
+      "conceptIds": [
+        "ja26-chemistry-polymers-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A polymer repeat unit is –CH₂–CH(CN)–. Which monomer and polymerization type match the ideal chain-growth model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CH₂=CH₂, condensation"
+        },
+        {
+          "id": "b",
+          "text": "CH₂=CHCl, addition"
+        },
+        {
+          "id": "c",
+          "text": "CH₂=CHCN, addition"
+        },
+        {
+          "id": "d",
+          "text": "CH₃CH₂CN, condensation"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Reinsert a double bond between repeat-backbone carbons, preserving nitrile substituent. Acrylonitrile adds across C=C without eliminating small molecules.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-polymers-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-polymers",
+      "conceptIds": [
+        "ja26-chemistry-polymers-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A simplified linear condensation chain forms from 20 bifunctional monomer molecules joined without rings or branching, each linkage eliminating one water molecule. Find water molecules eliminated.",
+      "correct": "19",
+      "solution": "Joining n initially separate units into one acyclic linear chain requires n−1 links, so 19 water molecules. Addition polymerization need not eliminate any small molecule.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-practical-organic-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-practical-organic",
+      "conceptIds": [
+        "ja26-chemistry-practical-organic-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A compound restricted to acetone, ethanol, benzaldehyde and phenol is carbonyl-negative but iodoform-positive under ideal test assumptions. Which candidate fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Acetone"
+        },
+        {
+          "id": "b",
+          "text": "Phenol"
+        },
+        {
+          "id": "c",
+          "text": "Ethanol"
+        },
+        {
+          "id": "d",
+          "text": "Benzaldehyde"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Carbonyl-negative excludes acetone and benzaldehyde. Ethanol is oxidizable in the iodoform test to ethanal; phenol does not give that characteristic result.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-c-practical-organic-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-practical-organic",
+      "conceptIds": [
+        "ja26-chemistry-practical-organic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "An unknown is restricted to ethanol and propanone. Two observations are recorded: carbonyl-negative and aldehyde-specific positive. Both are stipulated ideal tests without interference. What is justified?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first observation proves propanone"
+        },
+        {
+          "id": "b",
+          "text": "Ethanol must be an aldehyde because the second result is positive"
+        },
+        {
+          "id": "c",
+          "text": "Propanone satisfies both"
+        },
+        {
+          "id": "d",
+          "text": "Neither candidate is consistent with both observations"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Ethanol is carbonyl-negative but aldehyde-specific negative; propanone is carbonyl-positive and aldehyde-specific negative. Contradictory evidence requires checking identity, method or record rather than forcing a match.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}

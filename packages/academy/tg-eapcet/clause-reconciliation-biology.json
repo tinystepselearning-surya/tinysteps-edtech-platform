@@ -1,0 +1,2762 @@
+[
+  {
+    "questionId": "tg-bot-001",
+    "clauseId": "tg26-b3-04",
+    "expectedStem": "In a typical diploid angiosperm, one male gamete fuses with two haploid polar nuclei. What is the ploidy of the primary endosperm nucleus?",
+    "expectedChoices": [
+      "3n",
+      "2n",
+      "n",
+      "4n"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "The three haploid nuclei contribute one set each: n+n+n=3n.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-002",
+    "clauseId": "tg26-b3-05",
+    "expectedStem": "Which structure normally develops into the seed after fertilisation in a flowering plant?",
+    "expectedChoices": [
+      "Ovary wall",
+      "Stigma",
+      "Anther",
+      "Ovule"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "The fertilised ovule develops into the seed; the ovary usually develops into the fruit.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-003",
+    "clauseId": "tg26-b7-01",
+    "expectedStem": "Which feature commonly reduces water loss in xerophytes?",
+    "expectedChoices": [
+      "Very thin cuticle",
+      "Large exposed stomatal pores",
+      "Complete absence of vascular tissue",
+      "Thick waxy cuticle"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "A waxy cuticle reduces evaporation from plant surfaces.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-004",
+    "clauseId": "tg26-b7-01",
+    "expectedStem": "Which tissue with large air spaces often aids buoyancy in aquatic plants?",
+    "expectedChoices": [
+      "Sclerenchyma fibres",
+      "Aerenchyma",
+      "Cork cambium",
+      "Secondary xylem"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Air-filled spaces reduce tissue density and facilitate internal gas movement.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-005",
+    "clauseId": "tg26-b6-04",
+    "expectedStem": "Which tissue is produced inward by vascular cambium?",
+    "expectedChoices": [
+      "Cork",
+      "Secondary phloem",
+      "Epidermis",
+      "Secondary xylem"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Xylem is added towards the centre.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-006",
+    "clauseId": "tg26-b6-04",
+    "expectedStem": "Which lateral meristem forms cork?",
+    "expectedChoices": [
+      "Apical meristem",
+      "Intercalary meristem",
+      "Phellogen",
+      "Procambium only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Phellogen is cork cambium.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-007",
+    "clauseId": "tg26-b8-02",
+    "expectedStem": "Ψs=−0.7 MPa, Ψp=0.3 MPa. Find Ψw.",
+    "expectedChoices": [
+      "−1 MPa",
+      "−0.4 MPa",
+      "1 MPa",
+      "0.4 MPa"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Add both potentials.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-008",
+    "clauseId": "tg26-b8-02",
+    "expectedStem": "Water tends to move in which direction?",
+    "expectedChoices": [
+      "−0.1 MPa to −0.5 MPa",
+      "−0.5 MPa to −0.1 MPa",
+      "Equal potentials with net flow always",
+      "Lower to higher always"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Higher to lower water potential.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-009",
+    "clauseId": "tg26-b8-05",
+    "expectedStem": "Deficiency of a mobile nutrient commonly first appears in?",
+    "expectedChoices": [
+      "Young leaves always",
+      "Root cap only",
+      "Older leaves",
+      "Flowers only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Older leaves supply mobile nutrients to sinks.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-010",
+    "clauseId": "tg26-b8-05",
+    "expectedStem": "Which nutrient is relatively poorly remobilised in phloem?",
+    "expectedChoices": [
+      "Nitrogen",
+      "Calcium",
+      "Potassium",
+      "Magnesium"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Calcium has limited phloem mobility.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-011",
+    "clauseId": "tg26-b9-02",
+    "expectedStem": "Which uses free extracellular DNA?",
+    "expectedChoices": [
+      "Transformation",
+      "Transduction",
+      "Conjugation",
+      "Mitosis"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Transformation involves uptake of DNA.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-012",
+    "clauseId": "tg26-b9-02",
+    "expectedStem": "Which agent mediates transduction?",
+    "expectedChoices": [
+      "Pollen tube",
+      "Ribosome",
+      "Chloroplast",
+      "Bacteriophage"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Phages transfer bacterial genetic material.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-013",
+    "clauseId": "tg26-b1-01",
+    "expectedStem": "Rank immediately containing related genera?",
+    "expectedChoices": [
+      "Species",
+      "Family",
+      "Order",
+      "Class"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Genera grouped into families.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-014",
+    "clauseId": "tg26-b2-01",
+    "expectedStem": "Potato tuber is modified which organ?",
+    "expectedChoices": [
+      "Stem",
+      "Root",
+      "Leaf",
+      "Flower"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Eyes are buds on underground stem.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-015",
+    "clauseId": "tg26-b3-03",
+    "expectedStem": "Transfer of pollen from anther to stigma?",
+    "expectedChoices": [
+      "Germination",
+      "Fertilisation",
+      "Pollination",
+      "Transpiration"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Transfer precedes possible gamete fusion.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-016",
+    "clauseId": "tg26-b4-03",
+    "expectedStem": "Typical Liliaceae flower feature?",
+    "expectedChoices": [
+      "Papilionaceous corolla",
+      "Six tepals",
+      "Five epipetalous stamens",
+      "No perianth in all species"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Two whorls of three tepals.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-017",
+    "clauseId": "tg26-b5-07",
+    "expectedStem": "When do homologous chromosomes separate during meiosis?",
+    "expectedChoices": [
+      "Anaphase I",
+      "Anaphase II",
+      "Metaphase II",
+      "Prophase II"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Homologs disjoin first division.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-018",
+    "clauseId": "tg26-b6-01",
+    "expectedStem": "Tissue transporting assimilates from source to sink?",
+    "expectedChoices": [
+      "Xylem",
+      "Cork",
+      "Collenchyma",
+      "Phloem"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Phloem translocates sugars.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-019",
+    "clauseId": "tg26-b7-02",
+    "expectedStem": "Ecological succession means what?",
+    "expectedChoices": [
+      "Daily stomatal opening",
+      "Directional community change over time",
+      "Movement of one animal",
+      "Immediate unchanging equilibrium"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Community composition changes over time.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-020",
+    "clauseId": "tg26-b8-09",
+    "expectedStem": "Direct CO₂ acceptor in Calvin cycle?",
+    "expectedChoices": [
+      "RuBP",
+      "PEP in every C3 chloroplast",
+      "Glucose",
+      "Oxygen"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Rubisco adds CO₂ to ribulose-1,5-bisphosphate.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-021",
+    "clauseId": "tg26-b9-05",
+    "expectedStem": "Temperate bacteriophage in lysogeny does what?",
+    "expectedChoices": [
+      "Always immediately lyses host",
+      "Becomes chloroplast",
+      "Replicates independently of host",
+      "Persists with host genetic material"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Prophage persists without immediate lysis.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-022",
+    "clauseId": "tg26-b10-01",
+    "expectedStem": "Aa×Aa complete dominance. Recessive phenotype fraction?",
+    "expectedChoices": [
+      "1/2",
+      "3/4",
+      "1/4",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Only aa among AA,Aa,Aa,aa.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-023",
+    "clauseId": "tg26-b11-03",
+    "expectedStem": "Enzyme synthesising DNA from DNA template?",
+    "expectedChoices": [
+      "DNA polymerase",
+      "RNA polymerase",
+      "Pepsin",
+      "Lipase"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Extends DNA using deoxyribonucleotides.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-024",
+    "clauseId": "tg26-b12-03",
+    "expectedStem": "Principal use of PCR?",
+    "expectedChoices": [
+      "Translate mRNA",
+      "Measure water potential",
+      "Dissect xylem",
+      "Amplify selected DNA region"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Repeated denaturation, annealing, extension amplify DNA.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-025",
+    "clauseId": "tg26-b13-07",
+    "expectedStem": "Typical nitrogen-fixing association in legume root nodules?",
+    "expectedChoices": [
+      "Yeast",
+      "Lichen photobiont only",
+      "Rhizobia",
+      "Malaria parasite"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Rhizobia fix nitrogen in compatible nodules.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-026",
+    "clauseId": "tg26-b8-02",
+    "expectedStem": "Cell Ψs=−0.8 MPa, Ψp=0.3 MPa; external Ψw=−0.7 MPa. Cell potential and initial water movement?",
+    "expectedChoices": [
+      "−1.1 MPa inward",
+      "−0.5 MPa outward",
+      "−0.5 MPa inward",
+      "−0.7 MPa no movement"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Cell Ψw=−0.5; water moves to lower external potential.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-027",
+    "clauseId": "tg26-b10-03",
+    "expectedStem": "AaBb×aabb testcross with independent assortment and complete dominance. Fraction dominant A, recessive b phenotype?",
+    "expectedChoices": [
+      "1/4",
+      "1/2",
+      "3/4",
+      "1/16"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Only Ab gamete from heterozygote yields Aabb; four equally likely gametes.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-057",
+    "clauseId": "tg26-b1-01",
+    "expectedStem": "Which two organisms must share the same genus?",
+    "expectedChoices": [
+      "Mangifera indica and Azadirachta indica",
+      "Solanum tuberosum and Ipomoea batatas",
+      "Mangifera indica and Mangifera sylvatica",
+      "Zea mays and Oryza sativa"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "First word identifies genus, second specific epithet.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-058",
+    "clauseId": "tg26-b1-03",
+    "expectedStem": "In Whittaker classification which feature distinguishes fungi from plants most directly?",
+    "expectedChoices": [
+      "Multicellularity alone",
+      "Absorptive heterotrophy",
+      "Presence of nuclei",
+      "Presence of cell walls alone"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Fungi absorb organic nutrients, unlike typical photoautotrophic plants.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-059",
+    "clauseId": "tg26-b1-06",
+    "expectedStem": "Which group has naked ovules rather than ovules enclosed in an ovary?",
+    "expectedChoices": [
+      "Gymnosperms",
+      "Angiosperms",
+      "Bryophytes",
+      "Ferns"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Gymnosperm ovules are not enclosed in an ovary.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-060",
+    "clauseId": "tg26-b1-06",
+    "expectedStem": "A vascular plant reproduces by spores and has independent dominant sporophyte. Best match?",
+    "expectedChoices": [
+      "Moss",
+      "Flowering plant",
+      "Yeast",
+      "Fern"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Ferns possess vascular tissue and spore-based reproduction.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-061",
+    "clauseId": "tg26-b1-04",
+    "expectedStem": "Why is a prion unlike a conventional virus?",
+    "expectedChoices": [
+      "Contains both DNA and RNA always",
+      "Lacks a nucleic acid genome",
+      "Has a bacterial cell wall",
+      "Has photosynthetic organelles"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Prion infectivity arises from abnormal protein conformation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-062",
+    "clauseId": "tg26-b2-01",
+    "expectedStem": "Sweet potato stores food mainly in which modified organ?",
+    "expectedChoices": [
+      "Root",
+      "Stem tuber",
+      "Leaf",
+      "Flower stalk"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Sweet potato is a tuberous storage root.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-063",
+    "clauseId": "tg26-b2-01",
+    "expectedStem": "Which observation identifies potato tuber as modified stem?",
+    "expectedChoices": [
+      "It absorbs water only",
+      "It has no nodes",
+      "It lacks storage tissue",
+      "Eyes are axillary buds"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Buds and nodes are stem characteristics.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-064",
+    "clauseId": "tg26-b2-03",
+    "expectedStem": "In cymose inflorescence, main axis ends in a flower. Which flower generally opens first?",
+    "expectedChoices": [
+      "Youngest basal flower always",
+      "All simultaneously",
+      "Terminal flower",
+      "No flower opens"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Terminal flower is formed first and restricts further axial growth.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-065",
+    "clauseId": "tg26-b2-04",
+    "expectedStem": "An ovary with ovules attached to a central axis and septa dividing locules shows which placentation?",
+    "expectedChoices": [
+      "Axile",
+      "Marginal",
+      "Free-central",
+      "Basal"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Axile placentation places ovules centrally within septate ovary.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-066",
+    "clauseId": "tg26-b3-01",
+    "expectedStem": "Why does propagation by stem cutting preserve a desirable genotype better than ordinary seed propagation?",
+    "expectedChoices": [
+      "Requires random fertilisation",
+      "Always creates tetraploids",
+      "Changes every allele",
+      "Usually involves mitosis without meiotic recombination"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Vegetative offspring are generally clonal barring mutation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-067",
+    "clauseId": "tg26-b3-02",
+    "expectedStem": "In a typical diploid angiosperm, megaspore mother cell has 24 chromosomes. Number in functional megaspore and egg?",
+    "expectedChoices": [
+      "24 and 12",
+      "12 and 24",
+      "12 and 12",
+      "24 and 24"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Meiosis halves chromosome number; gametophyte develops by mitosis.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-068",
+    "clauseId": "tg26-b3-03",
+    "expectedStem": "Pollen from an anther reaches stigma of another flower on same plant. Term?",
+    "expectedChoices": [
+      "Autogamy",
+      "Geitonogamy",
+      "Xenogamy",
+      "Apomixis"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Geitonogamy occurs between flowers of same individual.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-069",
+    "clauseId": "tg26-b3-04",
+    "expectedStem": "Diploid angiosperm has 2n=18. Typical embryo and primary endosperm nuclear chromosome counts after double fertilisation?",
+    "expectedChoices": [
+      "9 and 18",
+      "18 and 18",
+      "27 and 18",
+      "18 and 27"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Egg+n sperm yields 2n=18, two polar nuclei+n sperm yields 3n=27.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-070",
+    "clauseId": "tg26-b3-05",
+    "expectedStem": "Following fertilisation, ovule integuments usually develop into what?",
+    "expectedChoices": [
+      "Pericarp",
+      "Cotyledons",
+      "Seed coat",
+      "Pollen tube"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Integuments form protective seed coverings.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-071",
+    "clauseId": "tg26-b4-01",
+    "expectedStem": "A derived character occurs in plants B and C, but not A or the outgroup. Under a simple parsimony model with no reversals or convergence, which grouping is best supported?",
+    "expectedChoices": [
+      "A and B as a clade",
+      "B and C as a clade",
+      "A and C as a clade",
+      "All four form a clade to the exclusion of none"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "A shared derived character supports a common ancestor of B and C after divergence from A and the outgroup.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-072",
+    "clauseId": "tg26-b4-03",
+    "expectedStem": "Pea flower has nine stamens fused and one free. Term for this arrangement?",
+    "expectedChoices": [
+      "Diadelphous",
+      "Monadelphous",
+      "Polyandrous",
+      "Epipetalous only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Stamen filaments arranged in two bundles, 9+1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-073",
+    "clauseId": "tg26-b4-03",
+    "expectedStem": "A typical Solanaceae flower has epipetalous stamens. Meaning?",
+    "expectedChoices": [
+      "Stamens fused with sepals only",
+      "Stamens absent",
+      "Stamens attached to petals",
+      "Petals attached to ovules"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Epipetalous means stamens borne on corolla.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-074",
+    "clauseId": "tg26-b5-03",
+    "expectedStem": "Which structure is directly responsible for translation of mRNA?",
+    "expectedChoices": [
+      "Golgi apparatus",
+      "Ribosome",
+      "Lysosome",
+      "Nucleolus only"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Ribosome catalyses polypeptide synthesis.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-075",
+    "clauseId": "tg26-b5-03",
+    "expectedStem": "A plant cell secretes polysaccharides for cell wall. Which organelle sorts and packages many of them?",
+    "expectedChoices": [
+      "Golgi apparatus",
+      "Centromere",
+      "Nucleoid",
+      "Centriole"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Golgi modifies and packages wall components in vesicles.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-076",
+    "clauseId": "tg26-b5-07",
+    "expectedStem": "Diploid cell has 2n=10. After S phase before mitosis, chromosome and chromatid counts?",
+    "expectedChoices": [
+      "20 and 20",
+      "10 and 10",
+      "5 and 10",
+      "10 and 20"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "DNA replication doubles chromatids but chromosome count by centromeres remains 10.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-077",
+    "clauseId": "tg26-b5-06",
+    "expectedStem": "Why can humans digest starch more readily than cellulose?",
+    "expectedChoices": [
+      "Cellulose has no glucose",
+      "Digestive enzymes hydrolyse α linkages but lack cellulase for β(1→4) linkages",
+      "Starch has peptide bonds",
+      "Cellulose is a lipid"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Both glucose polymers differ in glycosidic bonds.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-078",
+    "clauseId": "tg26-b5-07",
+    "expectedStem": "Cell 2n=16 undergoes normal meiosis. Chromosomes per product after meiosis II?",
+    "expectedChoices": [
+      "8",
+      "16",
+      "32",
+      "4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Meiosis I separates homologues, meiosis II chromatids, final haploid n=8.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-079",
+    "clauseId": "tg26-b5-07",
+    "expectedStem": "Crossing over between homologous chromosomes occurs mainly during which stage?",
+    "expectedChoices": [
+      "Metaphase II",
+      "Anaphase II",
+      "Telophase I",
+      "Pachytene of prophase I"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Synapsed homologues exchange segments in pachytene.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-080",
+    "clauseId": "tg26-b6-01",
+    "expectedStem": "Which tissue contains sieve tube elements and companion cells in angiosperms?",
+    "expectedChoices": [
+      "Xylem",
+      "Collenchyma",
+      "Phloem",
+      "Epidermis"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "These living transport cells translocate assimilates.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-081",
+    "clauseId": "tg26-b6-03",
+    "expectedStem": "A typical dorsiventral dicot leaf has tightly packed elongated chloroplast-rich cells beneath upper epidermis. Which tissue?",
+    "expectedChoices": [
+      "Palisade mesophyll",
+      "Spongy mesophyll",
+      "Xylem vessel",
+      "Cork"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Palisade layer specialises in photosynthesis.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-082",
+    "clauseId": "tg26-b6-03",
+    "expectedStem": "Radial vascular bundles with alternating xylem and phloem are typical of which organ?",
+    "expectedChoices": [
+      "Dicot stem only",
+      "Leaf blade only",
+      "Petal only",
+      "Root"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "In roots xylem and phloem lie on alternating radii.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-083",
+    "clauseId": "tg26-b6-04",
+    "expectedStem": "In a temperate dicot tree, spring wood generally has wider vessel lumens than autumn wood. Which explanation is most appropriate?",
+    "expectedChoices": [
+      "The vascular cambium produces cork only in spring",
+      "Autumn wood is produced exclusively by root apical meristem",
+      "Seasonal cambial activity and growth conditions differ",
+      "Each annual ring consists only of secondary phloem"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Seasonal water availability and cambial activity influence vessel dimensions; early wood commonly has wider conducting elements than late wood.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-084",
+    "clauseId": "tg26-b7-01",
+    "expectedStem": "Which adaptation helps floating aquatic plants exchange gases with atmosphere?",
+    "expectedChoices": [
+      "Stomata restricted to submerged lower surface",
+      "Stomata on upper leaf surface",
+      "No air spaces ever",
+      "Thick woody bark on leaf"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Upper surface contacts air in floating leaves.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-085",
+    "clauseId": "tg26-b7-02",
+    "expectedStem": "Lichens colonising bare rock after formation of new volcanic substrate represent which succession?",
+    "expectedChoices": [
+      "Secondary only",
+      "Cyclic flowering",
+      "No succession",
+      "Primary"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Colonisation starts on substrate without developed soil.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-086",
+    "clauseId": "tg26-b7-03",
+    "expectedStem": "Why can vegetation along a stream reduce sediment entry?",
+    "expectedChoices": [
+      "Plants eliminate gravity",
+      "Leaves dissolve all sediment",
+      "Roots stabilise soil and vegetation slows runoff",
+      "Water flow always stops"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Root networks and surface cover reduce erosion and trap particles.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-087",
+    "clauseId": "tg26-b8-02",
+    "expectedStem": "Cell Ψs=−0.9 MPa, Ψp=0.4 MPa. External solution Ψw=−0.3 MPa. Initial water movement?",
+    "expectedChoices": [
+      "Out of cell",
+      "Into cell",
+      "No net flow",
+      "Cannot compare potentials"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Cell Ψw=−0.5; higher external potential −0.3 drives inward movement.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-088",
+    "clauseId": "tg26-b8-02",
+    "expectedStem": "When an initially turgid plant cell is placed in sufficiently hypertonic solution, what may happen?",
+    "expectedChoices": [
+      "Plasmolysis",
+      "Increased turgor indefinitely",
+      "Cell wall dissolves",
+      "Chloroplasts become bacteria"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Water leaves and protoplast may retract from wall.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-089",
+    "clauseId": "tg26-b8-05",
+    "expectedStem": "Chlorosis appears first on older leaves when nitrogen deficient. Why?",
+    "expectedChoices": [
+      "Nitrogen cannot move in plant",
+      "Older leaves have no chlorophyll normally",
+      "Nitrogen can be remobilised to younger tissues",
+      "Nitrogen is produced by roots from light"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Mobile nitrogen is redistributed to growing tissues.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-090",
+    "clauseId": "tg26-b8-05",
+    "expectedStem": "Which element is central to chlorophyll molecule?",
+    "expectedChoices": [
+      "Iron",
+      "Magnesium",
+      "Sodium",
+      "Calcium"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Mg²⁺ lies at centre of chlorophyll porphyrin-like ring.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-091",
+    "clauseId": "tg26-b8-07",
+    "expectedStem": "Competitive inhibitor concentration rises at fixed enzyme and substrate levels. What can overcome its effect in simple Michaelis-Menten model?",
+    "expectedChoices": [
+      "Increasing substrate concentration sufficiently",
+      "Removing all substrate",
+      "Cooling to absolute zero",
+      "Removing enzyme"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Substrate competes for active site; Vmax attainable in limit.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-092",
+    "clauseId": "tg26-b8-07",
+    "expectedStem": "Why does very high temperature often decrease enzyme activity after initial rise?",
+    "expectedChoices": [
+      "Activation energy becomes zero",
+      "All substrates become enzymes",
+      "DNA replication always stops reaction",
+      "Protein folding may be disrupted"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Heat can denature enzymes and alter active site.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-093",
+    "clauseId": "tg26-b8-08",
+    "expectedStem": "Which molecule supplies electrons during oxygenic photosynthesis, releasing O₂?",
+    "expectedChoices": [
+      "Carbon dioxide",
+      "Water",
+      "Glucose directly",
+      "NADPH alone"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Photosystem II water oxidation produces oxygen.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-094",
+    "clauseId": "tg26-b8-09",
+    "expectedStem": "Calvin cycle net production of one triose phosphate requires fixation of how many CO₂ molecules?",
+    "expectedChoices": [
+      "3",
+      "1",
+      "2",
+      "6"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Triose phosphate contains three carbons and net fixation is three CO₂.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-095",
+    "clauseId": "tg26-b8-09",
+    "expectedStem": "Why do C4 plants often show lower photorespiration in hot conditions?",
+    "expectedChoices": [
+      "Rubisco absent entirely",
+      "No stomata ever",
+      "They do not use Calvin cycle",
+      "CO₂ concentrated near Rubisco in bundle sheath"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "C4 carbon-concentrating pathway increases CO₂ around Rubisco.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-096",
+    "clauseId": "tg26-b8-10",
+    "expectedStem": "During aerobic respiration in plant mitochondria, final electron acceptor in electron transport chain?",
+    "expectedChoices": [
+      "Glucose",
+      "Pyruvate",
+      "Oxygen",
+      "Carbon dioxide"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Oxygen reduced to water at terminal oxidase.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-097",
+    "clauseId": "tg26-b8-10",
+    "expectedStem": "Complete oxidation of glucose has respiratory quotient approximately 1. Why?",
+    "expectedChoices": [
+      "Equal molar CO₂ released and O₂ consumed",
+      "No oxygen consumed",
+      "Twice as much CO₂ released",
+      "No carbon dioxide produced"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "C₆H₁₂O₆+6O₂→6CO₂+6H₂O.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-098",
+    "clauseId": "tg26-b8-11",
+    "expectedStem": "A seedling bends toward unilateral light. Which explanation fits typical shoot phototropism?",
+    "expectedChoices": [
+      "Equal elongation on both sides",
+      "Shaded side stops growing entirely",
+      "Roots convert to flowers",
+      "More auxin-driven elongation on shaded side"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Differential elongation bends shoot toward light.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-099",
+    "clauseId": "tg26-b8-12",
+    "expectedStem": "Which plant hormone commonly helps break dormancy and promote germination in many seeds?",
+    "expectedChoices": [
+      "Abscisic acid only",
+      "Ethylene never",
+      "Gibberellin",
+      "Cytokinin as only universal cause"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Gibberellins can promote reserve mobilisation and germination.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-100",
+    "clauseId": "tg26-b9-01",
+    "expectedStem": "Why do antibiotics targeting bacterial peptidoglycan not directly target plant cell walls?",
+    "expectedChoices": [
+      "Plants lack cell walls",
+      "Plant walls mainly contain cellulose, not peptidoglycan",
+      "Plant cells contain no carbon",
+      "All antibiotics target chlorophyll"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Wall polymer chemistry differs.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-101",
+    "clauseId": "tg26-b9-02",
+    "expectedStem": "Bacterial DNA transfer through direct contact via conjugative plasmid is termed?",
+    "expectedChoices": [
+      "Transduction",
+      "Transformation",
+      "Binary fission",
+      "Conjugation"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Conjugation transfers DNA through cell contact.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-102",
+    "clauseId": "tg26-b9-05",
+    "expectedStem": "Lytic bacteriophage releases progeny by what process in typical lytic cycle?",
+    "expectedChoices": [
+      "Plant meiosis",
+      "Spore germination only",
+      "Host lysis",
+      "Mitochondrial division"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Phage replication culminates in disruption of host.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-103",
+    "clauseId": "tg26-b10-01",
+    "expectedStem": "Aa×aa testcross with complete dominance. Expected dominant phenotype proportion?",
+    "expectedChoices": [
+      "3/4",
+      "1/2",
+      "1/4",
+      "1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Aa parent gives A or a equally, other gives a.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-104",
+    "clauseId": "tg26-b10-04",
+    "expectedStem": "Testcross of coupling-phase AB/ab with ab/ab yields 10% total recombinants. Frequency of Ab offspring class?",
+    "expectedChoices": [
+      "5%",
+      "10%",
+      "45%",
+      "90%"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Reciprocal recombinant gametes Ab and aB each half of 10%.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-105",
+    "clauseId": "tg26-b10-05",
+    "expectedStem": "Insertion of one nucleotide within protein-coding reading frame generally causes?",
+    "expectedChoices": [
+      "No change in reading frame always",
+      "Only chromosome-number doubling",
+      "Frameshift downstream",
+      "Deletion of whole chromosome"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Single-base insertion shifts triplet reading frame.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-106",
+    "clauseId": "tg26-b11-03",
+    "expectedStem": "DNA template strand 3′-TACGGA-5′. Complementary newly synthesised DNA 5′ to 3′?",
+    "expectedChoices": [
+      "AUGCCU",
+      "ATGCCT",
+      "TACGGA",
+      "TCCGTA"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Complementary antiparallel DNA pairs A–T,G–C.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-107",
+    "clauseId": "tg26-b11-04",
+    "expectedStem": "Which RNA sequence is transcribed from DNA template 3′-TAC-5′?",
+    "expectedChoices": [
+      "5′-AUG-3′",
+      "5′-ATG-3′",
+      "5′-UAC-3′",
+      "5′-GUA-3′"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "RNA complements template using U instead of T.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-108",
+    "clauseId": "tg26-b11-05",
+    "expectedStem": "What signals termination of translation at UAA, UAG or UGA?",
+    "expectedChoices": [
+      "Aminoacyl tRNA carrying common amino acid at every stop",
+      "DNA polymerase",
+      "Cellulose synthase",
+      "Release factors"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Stop codons recruit release factors in standard translation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-109",
+    "clauseId": "tg26-b11-06",
+    "expectedStem": "Classic lac operon: lactose present and glucose low. Expected transcription compared with no lactose?",
+    "expectedChoices": [
+      "Absent because allolactose strengthens repressor binding",
+      "High, because repression relieved and CAP activation favoured",
+      "High only if glucose also high",
+      "Unchanged regardless of sugars"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Inducer releases repression and low glucose raises cAMP-CAP activation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-110",
+    "clauseId": "tg26-b12-01",
+    "expectedStem": "Why use restriction enzymes and DNA ligase together in cloning?",
+    "expectedChoices": [
+      "Cut DNA and join compatible fragments",
+      "Both only copy RNA",
+      "Both destroy all DNA indiscriminately",
+      "Ligase separates chromosomes"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Restriction enzymes recognise sites; ligase seals backbone.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-111",
+    "clauseId": "tg26-b12-03",
+    "expectedStem": "Starting with one double-stranded target DNA molecule, ideal PCR after five cycles yields how many copies assuming perfect doubling?",
+    "expectedChoices": [
+      "10",
+      "25",
+      "5",
+      "32"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "2⁵=32.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-112",
+    "clauseId": "tg26-b12-05",
+    "expectedStem": "Why are Bt Cry proteins effective against susceptible insect larvae?",
+    "expectedChoices": [
+      "They cause all organisms to stop photosynthesis",
+      "They target plant ribosomes exclusively",
+      "Activated toxin can disrupt midgut epithelial cells",
+      "They act as fertiliser only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Specific susceptible insect gut conditions and receptors mediate toxicity.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-113",
+    "clauseId": "tg26-b12-07",
+    "expectedStem": "Which study is particularly relevant to assessing gene flow risk from transgenic crop?",
+    "expectedChoices": [
+      "Cross-pollination with compatible nearby relatives",
+      "Counting only package labels",
+      "Measuring unrelated ocean depth",
+      "Ignoring wild relatives"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Pollen-mediated gene flow may transfer trait to compatible plants.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-114",
+    "clauseId": "tg26-b13-01",
+    "expectedStem": "What is a main purpose of backcrossing selected hybrid with recurrent parent?",
+    "expectedChoices": [
+      "Eliminate all genes of recurrent parent",
+      "Prevent all inheritance",
+      "Make every offspring unrelated",
+      "Recover recurrent-parent genetic background while retaining selected trait"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Repeated backcrossing enriches recurrent-parent genome with selection.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-115",
+    "clauseId": "tg26-b13-03",
+    "expectedStem": "Why maintain aseptic conditions during plant tissue culture?",
+    "expectedChoices": [
+      "Eliminate plant cell mitosis",
+      "Remove all water from medium",
+      "Prevent microbial contamination competing for nutrients",
+      "Prevent uptake of minerals"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Contaminants can overgrow cultures.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-116",
+    "clauseId": "tg26-b13-04",
+    "expectedStem": "What is role of yeast in bread dough rising?",
+    "expectedChoices": [
+      "Creates oxygen by photosynthesis",
+      "Ferments sugars to release CO₂",
+      "Converts starch directly into nitrogen",
+      "Removes all gas"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "CO₂ bubbles expand dough.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-117",
+    "clauseId": "tg26-b13-05",
+    "expectedStem": "A fall in biochemical oxygen demand during secondary sewage treatment indicates what generally?",
+    "expectedChoices": [
+      "More oxygen required for decomposition",
+      "More untreated waste necessarily",
+      "No change in organic load",
+      "Reduced biodegradable organic load"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Microbes degrade organics, reducing oxygen demand.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-118",
+    "clauseId": "tg26-b13-07",
+    "expectedStem": "Which association can improve phosphorus uptake by plant roots?",
+    "expectedChoices": [
+      "Malaria parasite",
+      "Tobacco mosaic virus",
+      "Mycorrhiza",
+      "Yeast in bread"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Fungal hyphae extend soil exploration and improve phosphate acquisition.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-119",
+    "clauseId": "tg26-b5-03",
+    "expectedStem": "Which plant cell compartment maintains turgor through accumulation of water and solutes?",
+    "expectedChoices": [
+      "Nucleolus",
+      "Central vacuole",
+      "Ribosome",
+      "Centromere"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Large vacuole contributes osmotic potential and pressure.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-120",
+    "clauseId": "tg26-b8-09",
+    "expectedStem": "If light reactions cease but CO₂ remains available, why does Calvin cycle eventually slow?",
+    "expectedChoices": [
+      "ATP and NADPH supplies fall",
+      "Rubisco instantly becomes oxygen gas",
+      "Carbon dioxide becomes nitrogen",
+      "Cell wall vanishes"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Carbon fixation depends on energy and reducing power from light reactions.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-001",
+    "clauseId": "tg26-z10-03",
+    "expectedStem": "A heart beats 75 times per minute with a stroke volume of 80 mL. What is its cardiac output?",
+    "expectedChoices": [
+      "0.6 L/min",
+      "6 L/min",
+      "60 L/min",
+      "1.55 L/min"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Cardiac output =75×80=6000 mL/min=6 L/min.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-002",
+    "clauseId": "tg26-z10-02",
+    "expectedStem": "Which vessel transports blood from the right ventricle towards the lungs?",
+    "expectedChoices": [
+      "Aorta",
+      "Pulmonary vein",
+      "Pulmonary artery",
+      "Superior vena cava"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The pulmonary artery carries blood from the right ventricle towards the lungs; pulmonary veins return it to the left atrium.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-003",
+    "clauseId": "tg26-z5-01",
+    "expectedStem": "Which structure chiefly propels a typical Amoeba?",
+    "expectedChoices": [
+      "Jointed appendages",
+      "Setae",
+      "Wings",
+      "Pseudopodia"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Temporary cytoplasmic extensions support amoeboid locomotion.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-004",
+    "clauseId": "tg26-z5-04",
+    "expectedStem": "Which process usually produces two daughter Paramecium individuals from one parent?",
+    "expectedChoices": [
+      "Conjugation",
+      "Binary fission",
+      "Pollination",
+      "Fragmentation of a multicellular body"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Asexual binary fission divides the parent into two individuals.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-005",
+    "clauseId": "tg26-z7-02",
+    "expectedStem": "Which system delivers oxygen directly to tissues in a cockroach?",
+    "expectedChoices": [
+      "Tracheae and tracheoles",
+      "Closed blood vessels",
+      "Lung alveoli",
+      "Gills"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "The tracheal system conducts air through branching tubes to tissues.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-006",
+    "clauseId": "tg26-z7-02",
+    "expectedStem": "What is a major nitrogenous waste of cockroaches?",
+    "expectedChoices": [
+      "Ammonia exclusively",
+      "Glucose",
+      "Uric acid",
+      "Carbon dioxide exclusively"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Uric acid excretion conserves water compared with highly soluble nitrogenous waste.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-007",
+    "clauseId": "tg26-z3-03",
+    "expectedStem": "Excretory structures in earthworms?",
+    "expectedChoices": [
+      "Malpighian tubules",
+      "Nephridia",
+      "Flame cells",
+      "Green glands"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Nephridia remove wastes.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-008",
+    "clauseId": "tg26-z3-03",
+    "expectedStem": "Typical earthworm circulatory system?",
+    "expectedChoices": [
+      "Closed",
+      "Open",
+      "Absent",
+      "Only lymphatic"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Blood remains within vessels.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-009",
+    "clauseId": "tg26-z9-02",
+    "expectedStem": "Which enzyme initiates starch digestion in the mouth?",
+    "expectedChoices": [
+      "Pepsin",
+      "Lipase",
+      "Trypsin",
+      "Salivary amylase"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Amylase hydrolyses starch.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-010",
+    "clauseId": "tg26-z9-02",
+    "expectedStem": "Major role of bile in fat digestion?",
+    "expectedChoices": [
+      "Protein hydrolysis",
+      "DNA replication",
+      "Emulsification",
+      "Starch hydrolysis"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Bile salts disperse fat droplets.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-011",
+    "clauseId": "tg26-z11-05",
+    "expectedStem": "Which photoreceptors are most sensitive in dim light?",
+    "expectedChoices": [
+      "Rods",
+      "Cones",
+      "Ganglion cells only",
+      "Bipolar cells only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Rods support scotopic vision.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-012",
+    "clauseId": "tg26-z11-05",
+    "expectedStem": "Why is optic disc a blind spot?",
+    "expectedChoices": [
+      "Too many cones",
+      "Only rods",
+      "Covered by iris",
+      "No photoreceptors"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Optic nerve fibres exit there.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-013",
+    "clauseId": "tg26-z14-05",
+    "expectedStem": "Which chromosome does a typical male transmit to sons?",
+    "expectedChoices": [
+      "X only",
+      "Both X and Y",
+      "Y",
+      "Neither"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Sons receive paternal Y.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-014",
+    "clauseId": "tg26-z14-06",
+    "expectedStem": "For an X-linked recessive trait, a heterozygous carrier female XᴬXᵃ and an unaffected male XᴬY have children. What fraction of their sons is expected to express the recessive trait?",
+    "expectedChoices": [
+      "1/4",
+      "1/2",
+      "All",
+      "None"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Sons receive Y from the father and either Xᴬ or Xᵃ from the mother with equal probability. XᵃY sons express the trait, so the fraction among sons is 1/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-015",
+    "clauseId": "tg26-z1-02",
+    "expectedStem": "Genus in Panthera leo?",
+    "expectedChoices": [
+      "leo",
+      "Panthera",
+      "Both words together",
+      "Neither"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "First word genus, second specific epithet.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-016",
+    "clauseId": "tg26-z2-03",
+    "expectedStem": "True coelom is completely lined by tissue derived from?",
+    "expectedChoices": [
+      "Ectoderm only",
+      "Endoderm only",
+      "No tissue",
+      "Mesoderm"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Mesodermal lining defines true coelom.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-017",
+    "clauseId": "tg26-z3-01",
+    "expectedStem": "Phylum characterised by jointed appendages and chitinous exoskeleton?",
+    "expectedChoices": [
+      "Annelida",
+      "Cnidaria",
+      "Arthropoda",
+      "Porifera"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Characteristic arthropod features.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-018",
+    "clauseId": "tg26-z4-04",
+    "expectedStem": "Number of chambers in typical adult frog heart?",
+    "expectedChoices": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Two atria, one ventricle.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-019",
+    "clauseId": "tg26-z5-01",
+    "expectedStem": "Typical Paramecium locomotory structures?",
+    "expectedChoices": [
+      "Cilia",
+      "Pseudopodia only",
+      "Tube feet",
+      "Jointed legs"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Cilia beat in coordinated patterns.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-020",
+    "clauseId": "tg26-z6-02",
+    "expectedStem": "Pathogen causing tuberculosis?",
+    "expectedChoices": [
+      "Plasmodium vivax",
+      "Influenza virus",
+      "Mycobacterium tuberculosis",
+      "Entamoeba histolytica"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Bacteria of M. tuberculosis complex cause TB.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-021",
+    "clauseId": "tg26-z7-03",
+    "expectedStem": "Ommatidium is what?",
+    "expectedChoices": [
+      "Excretory tubule",
+      "Visual unit of compound eye",
+      "Respiratory opening",
+      "Digestive enzyme"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Compound eyes have repeated optical units.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-022",
+    "clauseId": "tg26-z8-04",
+    "expectedStem": "Why does energy generally decline at successive trophic levels?",
+    "expectedChoices": [
+      "Metabolism and heat dissipation",
+      "Energy entirely recycled",
+      "Consumers create energy",
+      "Producers absorb no energy"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Only part of consumed energy becomes new biomass.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-023",
+    "clauseId": "tg26-z9-05",
+    "expectedStem": "Most oxygen in normal human blood carried by?",
+    "expectedChoices": [
+      "Dissolved plasma only",
+      "Platelets",
+      "Fibrin",
+      "Haemoglobin in erythrocytes"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Oxygen reversibly binds haemoglobin.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-024",
+    "clauseId": "tg26-z10-05",
+    "expectedStem": "Where does glomerular filtration begin?",
+    "expectedChoices": [
+      "Collecting duct only",
+      "Glomerulus into Bowman capsule",
+      "Loop of Henle only",
+      "Ureter"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Pressure drives filtrate into Bowman space.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-025",
+    "clauseId": "tg26-z11-03",
+    "expectedStem": "Ion entering during typical axonal depolarisation?",
+    "expectedChoices": [
+      "Na⁺",
+      "K⁺ predominantly",
+      "Cl⁻ predominantly",
+      "CaCO₃"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Voltage-gated sodium channels permit influx.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-026",
+    "clauseId": "tg26-z12-01",
+    "expectedStem": "Hormone lowering blood glucose through uptake and storage?",
+    "expectedChoices": [
+      "Glucagon",
+      "Adrenaline",
+      "Cortisol",
+      "Insulin"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Insulin promotes uptake and storage.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-027",
+    "clauseId": "tg26-z13-03",
+    "expectedStem": "Temporary organ mediating maternal-fetal exchange?",
+    "expectedChoices": [
+      "Ovary",
+      "Pituitary",
+      "Placenta",
+      "Ureter"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Placenta supports gas, nutrient and waste exchange.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-028",
+    "clauseId": "tg26-z14-03",
+    "expectedStem": "Parents Iᴬi and Iᴮi. Possible ABO phenotypes?",
+    "expectedChoices": [
+      "A B AB O",
+      "A B only",
+      "AB only",
+      "O only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Four combinations yield all four phenotypes.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-029",
+    "clauseId": "tg26-z15-04",
+    "expectedStem": "Hardy–Weinberg population q=0.2. Recessive homozygote frequency?",
+    "expectedChoices": [
+      "0.2",
+      "0.16",
+      "0.8",
+      "0.04"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "q²=0.04.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-030",
+    "clauseId": "tg26-z16-03",
+    "expectedStem": "Imaging technique using high-frequency sound?",
+    "expectedChoices": [
+      "Plain X-ray",
+      "CT",
+      "Ultrasonography",
+      "MRI"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Reflected acoustic waves form images.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-031",
+    "clauseId": "tg26-z14-03",
+    "expectedStem": "Parents Iᴬi and Iᴮi have two children. Probability both group O under independent inheritance?",
+    "expectedChoices": [
+      "1/4",
+      "1/2",
+      "1/16",
+      "3/16"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Each probability 1/4, product 1/16.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-032",
+    "clauseId": "tg26-z15-04",
+    "expectedStem": "Hardy–Weinberg recessive phenotype frequency 0.09. Heterozygote frequency?",
+    "expectedChoices": [
+      "0.30",
+      "0.42",
+      "0.49",
+      "0.21"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "q=0.3, p=0.7, 2pq=0.42.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-033",
+    "clauseId": "tg26-z10-03",
+    "expectedStem": "Heart rate 70/min, stroke volume 70 mL at rest; exercise 120/min and 90 mL. Increase in cardiac output?",
+    "expectedChoices": [
+      "5.9 L/min",
+      "10.8 L/min",
+      "4.9 L/min",
+      "0.59 L/min"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Rest 4.9, exercise 10.8 L/min, difference 5.9.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-061",
+    "clauseId": "tg26-z1-02",
+    "expectedStem": "In Canis lupus and Canis familiaris as conventionally named, what does shared first word indicate?",
+    "expectedChoices": [
+      "Same specific epithet",
+      "Same genus",
+      "Same individual",
+      "Different kingdoms"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "First word is genus regardless of taxonomic treatment of domestic dog.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-062",
+    "clauseId": "tg26-z1-03",
+    "expectedStem": "On a rooted phylogenetic tree, species A and B share a more recent common ancestor than A and C. What follows?",
+    "expectedChoices": [
+      "A and B are more closely related in this tree",
+      "A and C must be identical",
+      "B evolved directly from living A",
+      "Branch lengths always equal"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Recency of common ancestry defines cladistic relatedness.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-063",
+    "clauseId": "tg26-z1-05",
+    "expectedStem": "Why can wildlife corridors help fragmented populations?",
+    "expectedChoices": [
+      "Guarantee elimination of every predator",
+      "Prevent all migration",
+      "Make populations genetically identical instantly",
+      "Allow movement and gene flow between habitat patches"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Corridors may improve connectivity and reduce isolation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-064",
+    "clauseId": "tg26-z2-02",
+    "expectedStem": "A sea anemone typically has which symmetry about oral-aboral axis?",
+    "expectedChoices": [
+      "Bilateral only",
+      "Asymmetrical always",
+      "Radial",
+      "No symmetry"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Body parts arranged around central axis.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-065",
+    "clauseId": "tg26-z2-03",
+    "expectedStem": "A flatworm has no fluid-filled body cavity between body wall and gut. Classification?",
+    "expectedChoices": [
+      "Acoelomate",
+      "Pseudocoelomate",
+      "Coelomate",
+      "Diploblastic solely for that reason"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Acoelomates lack a body cavity between gut and body wall.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-066",
+    "clauseId": "tg26-z2-04",
+    "expectedStem": "Which epithelial type is particularly suitable for rapid diffusion across alveolar walls?",
+    "expectedChoices": [
+      "Stratified keratinised squamous",
+      "Transitional",
+      "Ciliated pseudostratified columnar",
+      "Simple squamous"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "A thin single layer minimises diffusion distance.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-067",
+    "clauseId": "tg26-z2-04",
+    "expectedStem": "Ligaments typically connect which structures?",
+    "expectedChoices": [
+      "Muscle to bone",
+      "Nerve to neuron only",
+      "Bone to bone",
+      "Skin to hair shaft"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Ligaments stabilise joints by joining bones.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-068",
+    "clauseId": "tg26-z3-01",
+    "expectedStem": "Which nonchordate phylum has water vascular system for locomotion and feeding?",
+    "expectedChoices": [
+      "Arthropoda",
+      "Echinodermata",
+      "Annelida",
+      "Mollusca"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Tube feet driven by water vascular system are characteristic echinoderm structures.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-069",
+    "clauseId": "tg26-z3-01",
+    "expectedStem": "Which feature distinguishes cnidarians from sponges most directly?",
+    "expectedChoices": [
+      "Absence of all specialised cells",
+      "Choanocytes characteristic of sponges",
+      "True vertebral column",
+      "Cnidocytes bearing nematocysts"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Cnidarians possess specialised stinging cells.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-070",
+    "clauseId": "tg26-z3-03",
+    "expectedStem": "Why is moist skin important for earthworm gas exchange?",
+    "expectedChoices": [
+      "Skin acts as external lungs with alveoli",
+      "Dry skin absorbs oxygen faster always",
+      "Gases dissolve and diffuse across moist surface",
+      "Earthworms use gills inside water vascular system"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Moist vascular skin enables cutaneous respiration.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-071",
+    "clauseId": "tg26-z4-01",
+    "expectedStem": "Which chordate feature is present at least at some developmental stage in all chordates?",
+    "expectedChoices": [
+      "Feathers",
+      "Notochord",
+      "Four limbs",
+      "External shell"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Notochord is a defining chordate feature.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-072",
+    "clauseId": "tg26-z4-03",
+    "expectedStem": "Which feature generally distinguishes cartilaginous fishes from bony fishes?",
+    "expectedChoices": [
+      "Endoskeleton predominantly cartilage",
+      "Absence of gills",
+      "Presence of feathers",
+      "No vertebral elements"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Chondrichthyans have cartilaginous skeletons.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-073",
+    "clauseId": "tg26-z4-04",
+    "expectedStem": "A frog can breathe through moist skin and which organ as an adult on land?",
+    "expectedChoices": [
+      "Swim bladder",
+      "Tracheoles like insects",
+      "Lungs",
+      "Water vascular system"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Adult frogs use pulmonary and cutaneous respiration.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-074",
+    "clauseId": "tg26-z5-03",
+    "expectedStem": "A Paramecium can reverse its swimming direction after touching an obstacle. Which change most directly accounts for this response?",
+    "expectedChoices": [
+      "Formation of a new set of jointed legs",
+      "Reversal of the effective stroke of its cilia",
+      "Permanent loss of all cilia",
+      "Development of a vertebrate motor neuron"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "A change in ciliary beat direction reverses propulsion, allowing the cell to avoid an obstacle.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-075",
+    "clauseId": "tg26-z5-01",
+    "expectedStem": "Amoeba surrounds food particle with temporary cytoplasmic extensions. Process and structure?",
+    "expectedChoices": [
+      "Phagocytosis by pseudopodia",
+      "Photosynthesis by cilia",
+      "Osmosis through setae",
+      "Pinocytosis by feathers"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Pseudopodia engulf solid particles into food vacuoles.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-076",
+    "clauseId": "tg26-z5-04",
+    "expectedStem": "Why does conjugation in Paramecium promote genetic variation without immediately increasing individual number?",
+    "expectedChoices": [
+      "Both cells become four offspring instantly",
+      "No genetic exchange occurs",
+      "Only chloroplasts divide",
+      "Exchange of micronuclear genetic material between partners"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Conjugation involves nuclear exchange and reorganisation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-077",
+    "clauseId": "tg26-z6-01",
+    "expectedStem": "Which malaria parasite stage is taken up by mosquito from infected human blood?",
+    "expectedChoices": [
+      "Sporozoites injected by mosquito",
+      "Gametocytes",
+      "Ookinete from mosquito gut",
+      "Oocyst on mosquito gut wall"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Mosquito ingests gametocytes that develop sexually in vector.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-078",
+    "clauseId": "tg26-z6-02",
+    "expectedStem": "Why are antibiotics targeting bacterial ribosomes generally ineffective against influenza virus itself?",
+    "expectedChoices": [
+      "Viruses lack their own ribosomes",
+      "Influenza is a multicellular bacterium",
+      "Antibiotics target all proteins equally",
+      "Viruses have peptidoglycan walls"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Virus uses host machinery for protein synthesis.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-079",
+    "clauseId": "tg26-z6-03",
+    "expectedStem": "What does tolerance to a substance generally mean?",
+    "expectedChoices": [
+      "Every exposure has stronger effect indefinitely",
+      "Withdrawal is always absent",
+      "Dependence is impossible",
+      "Reduced response to same dose after repeated exposure"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Physiological adaptation may reduce response at a given dose.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-080",
+    "clauseId": "tg26-z7-01",
+    "expectedStem": "Which body region of cockroach bears three pairs of walking legs?",
+    "expectedChoices": [
+      "Head",
+      "Abdomen only",
+      "Thorax",
+      "Antennae"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Each of three thoracic segments bears a leg pair.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-081",
+    "clauseId": "tg26-z7-02",
+    "expectedStem": "If the spiracles of an active cockroach remain completely closed for an unusually prolonged period, which immediate physiological limitation is most directly expected?",
+    "expectedChoices": [
+      "Reduced gas exchange with the atmosphere through the tracheal system",
+      "Increased oxygen delivery by haemoglobin-rich red blood cells",
+      "Loss of all digestive enzymes immediately",
+      "Increased oxygen diffusion through vertebrate lungs"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Spiracles connect the tracheal system to the atmosphere. Prolonged closure limits oxygen entry and carbon dioxide removal.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-082",
+    "clauseId": "tg26-z7-03",
+    "expectedStem": "What advantage does compound-eye organisation provide to many insects?",
+    "expectedChoices": [
+      "Perfect human-like high acuity at all distances",
+      "Ability to photosynthesise",
+      "No need for light",
+      "Wide visual field and sensitivity to motion"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Many ommatidia sample different directions; motion often detected effectively.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-083",
+    "clauseId": "tg26-z8-07",
+    "expectedStem": "Population 200 increases to 250 in one year with no migration. Percentage net growth relative to initial population?",
+    "expectedChoices": [
+      "20%",
+      "50%",
+      "25%",
+      "125%"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Net gain=50, divide by initial 200 ×100.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-084",
+    "clauseId": "tg26-z8-07",
+    "expectedStem": "In simple logistic growth model, net population growth approaches zero as N approaches K. K represents?",
+    "expectedChoices": [
+      "Initial mutation rate",
+      "Carrying capacity",
+      "Number of predators always",
+      "Per-capita birth rate"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "K is environment's modelled sustainable population level.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-085",
+    "clauseId": "tg26-z8-08",
+    "expectedStem": "Excess nutrient input causes dense algal bloom followed by decomposition. Why may lake oxygen decline?",
+    "expectedChoices": [
+      "Nitrogen atoms turn into oxygen",
+      "All algae stop metabolism instantly",
+      "Decomposition releases unlimited oxygen",
+      "Microbial respiration consumes dissolved oxygen"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Decomposition raises oxygen demand, potentially causing hypoxia.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-086",
+    "clauseId": "tg26-z8-04",
+    "expectedStem": "Producer trophic level stores 20000 kJ; assume exactly 10% transfer efficiency each step. Energy available at secondary consumer level?",
+    "expectedChoices": [
+      "2000 kJ",
+      "20 kJ",
+      "200 kJ",
+      "18000 kJ"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Primary consumers 2000, secondary consumers 200 kJ.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-087",
+    "clauseId": "tg26-z8-06",
+    "expectedStem": "Which microbial process converts nitrate into gaseous nitrogen under suitable low-oxygen conditions?",
+    "expectedChoices": [
+      "Nitrification",
+      "Denitrification",
+      "Nitrogen fixation",
+      "Ammonification"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Denitrifiers reduce nitrate toward N₂ and other gaseous products.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-088",
+    "clauseId": "tg26-z9-02",
+    "expectedStem": "Why do intestinal villi and microvilli improve absorption?",
+    "expectedChoices": [
+      "Increase surface area facing intestinal contents",
+      "Reduce all epithelial permeability to zero",
+      "Replace blood supply with air sacs",
+      "Digest food solely by muscle contraction"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Increased surface area supports nutrient uptake.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-089",
+    "clauseId": "tg26-z9-02",
+    "expectedStem": "Which gastric enzyme begins major protein digestion in acidic stomach?",
+    "expectedChoices": [
+      "Salivary amylase",
+      "Pancreatic lipase",
+      "Pepsin",
+      "Lactase"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Pepsin hydrolyses proteins at acidic pH.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-090",
+    "clauseId": "tg26-z9-04",
+    "expectedStem": "During quiet inhalation, thoracic volume increases. How does alveolar pressure change relative to atmospheric pressure while air enters?",
+    "expectedChoices": [
+      "Rises above atmospheric pressure",
+      "Falls below atmospheric pressure",
+      "Remains equal throughout airflow",
+      "Becomes absolute zero"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Expansion transiently lowers pressure, driving inward airflow.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-091",
+    "clauseId": "tg26-z9-05",
+    "expectedStem": "Most carbon dioxide transported in human blood is carried in which form?",
+    "expectedChoices": [
+      "Bicarbonate ions",
+      "Oxygen bound to haemoglobin",
+      "Dissolved nitrogen gas",
+      "Glucose molecules"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Carbonic anhydrase facilitates conversion of CO₂ to bicarbonate.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-092",
+    "clauseId": "tg26-z10-02",
+    "expectedStem": "Which heart chamber pumps oxygenated blood into systemic circulation?",
+    "expectedChoices": [
+      "Right ventricle",
+      "Right atrium",
+      "Left atrium directly into aorta",
+      "Left ventricle"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Left ventricle ejects through aortic valve.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-093",
+    "clauseId": "tg26-z10-03",
+    "expectedStem": "Cardiac output 5.4 L/min, heart rate 90/min. Stroke volume?",
+    "expectedChoices": [
+      "48.6 mL",
+      "60 mL",
+      "600 mL",
+      "90 mL"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "5400 mL/min divided by 90 beats/min=60 mL.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-094",
+    "clauseId": "tg26-z10-06",
+    "expectedStem": "Which nephron process returns useful glucose from tubular fluid to blood under normal conditions?",
+    "expectedChoices": [
+      "Tubular reabsorption",
+      "Glomerular filtration only",
+      "Urine storage",
+      "Tubular secretion of glucose normally"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Transport in proximal tubule recovers filtered glucose.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-095",
+    "clauseId": "tg26-z10-06",
+    "expectedStem": "When plasma osmolarity rises during dehydration, normal ADH response tends to cause what?",
+    "expectedChoices": [
+      "Decreased water reabsorption",
+      "Loss of all glucose in urine",
+      "No change in urine concentration",
+      "Increased renal water reabsorption"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "ADH increases collecting duct water permeability.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-096",
+    "clauseId": "tg26-z11-01",
+    "expectedStem": "During skeletal muscle contraction, actin and myosin filaments primarily do what?",
+    "expectedChoices": [
+      "Both become shorter molecules",
+      "Convert entirely to glycogen",
+      "Slide past each other",
+      "Leave sarcomere permanently"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Sliding increases overlap while filament lengths stay essentially constant.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-097",
+    "clauseId": "tg26-z11-02",
+    "expectedStem": "Which joint type permits movement in multiple planes including rotation at human shoulder?",
+    "expectedChoices": [
+      "Ball-and-socket",
+      "Hinge",
+      "Fibrous suture",
+      "Fixed syndesmosis only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Spherical head articulates in socket permitting multiaxial movement.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-098",
+    "clauseId": "tg26-z11-03",
+    "expectedStem": "Why does myelination increase conduction speed along many axons?",
+    "expectedChoices": [
+      "Myelin removes every ion channel",
+      "Axon becomes solid bone",
+      "Neurotransmitter crosses whole axon exterior",
+      "Action potentials regenerate mainly at nodes of Ranvier"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Saltatory conduction between nodes speeds signal propagation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-099",
+    "clauseId": "tg26-z11-05",
+    "expectedStem": "Which part of human eye adjusts pupil diameter and controls entering light?",
+    "expectedChoices": [
+      "Retina",
+      "Optic nerve",
+      "Iris",
+      "Cornea only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Iris muscles change pupil aperture.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-100",
+    "clauseId": "tg26-z11-05",
+    "expectedStem": "Which inner-ear structures mainly detect rotational head acceleration?",
+    "expectedChoices": [
+      "Cochlea only",
+      "Semicircular canals",
+      "Tympanic membrane",
+      "External auditory canal"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Fluid movement in semicircular canals stimulates vestibular receptors.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-101",
+    "clauseId": "tg26-z12-01",
+    "expectedStem": "Which hormone commonly raises blood glucose during fasting by stimulating hepatic glycogen breakdown and gluconeogenesis?",
+    "expectedChoices": [
+      "Insulin",
+      "Melatonin",
+      "Oxytocin",
+      "Glucagon"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Glucagon promotes hepatic glucose production.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-102",
+    "clauseId": "tg26-z12-02",
+    "expectedStem": "Insufficient insulin action can cause which physiological change?",
+    "expectedChoices": [
+      "Blood glucose always zero",
+      "Complete cessation of breathing",
+      "Elevated blood glucose",
+      "Excessive calcium in every case"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Impaired glucose uptake/regulation may lead to hyperglycaemia.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-103",
+    "clauseId": "tg26-z12-03",
+    "expectedStem": "Why can booster vaccination produce a faster and stronger antibody response?",
+    "expectedChoices": [
+      "All antibodies are inherited unchanged",
+      "Memory lymphocytes respond to previously encountered antigen",
+      "No immune cells involved",
+      "Pathogen must cause severe disease first"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Immune memory accelerates secondary response.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-104",
+    "clauseId": "tg26-z12-04",
+    "expectedStem": "Which cells typically recognise and kill infected host cells through antigen-specific adaptive response?",
+    "expectedChoices": [
+      "Cytotoxic T cells",
+      "Erythrocytes",
+      "Platelets",
+      "Osteocytes"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "CD8 cytotoxic T cells target infected cells presenting appropriate antigen.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-105",
+    "clauseId": "tg26-z13-02",
+    "expectedStem": "What is the direct product of first meiotic division of primary spermatocyte?",
+    "expectedChoices": [
+      "Four mature sperm instantly",
+      "Two diploid primary spermatocytes",
+      "Two haploid secondary spermatocytes with replicated chromosomes",
+      "One diploid zygote"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Homologous chromosomes separate in meiosis I.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-106",
+    "clauseId": "tg26-z13-03",
+    "expectedStem": "What helps prevent polyspermy after sperm fusion with mammalian oocyte?",
+    "expectedChoices": [
+      "Immediate replication of all sperm in oocyte",
+      "Cortical granule-mediated changes to zona pellucida",
+      "Loss of all cell membranes",
+      "Ovulation of additional identical oocytes"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Cortical reaction modifies zona and reduces further sperm entry.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-107",
+    "clauseId": "tg26-z13-03",
+    "expectedStem": "Which hormone produced by early trophoblast helps maintain corpus luteum in early human pregnancy?",
+    "expectedChoices": [
+      "hCG",
+      "FSH alone",
+      "ADH",
+      "Calcitonin"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "hCG supports progesterone production by corpus luteum initially.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-108",
+    "clauseId": "tg26-z13-05",
+    "expectedStem": "Which action best supports early detection and management of sexually transmitted infections?",
+    "expectedChoices": [
+      "Assume symptoms are always present",
+      "Share prescribed antibiotics with everyone",
+      "Avoid testing if no symptoms",
+      "Appropriate testing and professional care"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Some infections are asymptomatic; testing enables diagnosis and treatment.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-109",
+    "clauseId": "tg26-z14-06",
+    "expectedStem": "X-linked recessive allele: carrier female XᴬXᵃ and unaffected male XᴬY. Assuming equal sex probability, fraction of all children affected?",
+    "expectedChoices": [
+      "1/2",
+      "1/4",
+      "3/4",
+      "0"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Half of sons affected, sons half of all offspring; 1/4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-110",
+    "clauseId": "tg26-z14-03",
+    "expectedStem": "Which genotype produces AB blood group under standard ABO model?",
+    "expectedChoices": [
+      "IᴬIᴮ",
+      "Iᴬi",
+      "Iᴮi",
+      "ii"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Iᴬ and Iᴮ are codominant.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-111",
+    "clauseId": "tg26-z14-05",
+    "expectedStem": "Typical bird sex chromosome pattern differs from mammals how?",
+    "expectedChoices": [
+      "Females XX, males XY in all birds",
+      "Both sexes always ZW",
+      "No sex chromosomes in birds",
+      "Females ZW, males ZZ"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "In birds females are heterogametic ZW.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-112",
+    "clauseId": "tg26-z14-07",
+    "expectedStem": "A common chromosomal basis of Down syndrome is what?",
+    "expectedChoices": [
+      "Monosomy X only",
+      "Extra chromosome 18 always",
+      "Trisomy 21",
+      "Single base change in haemoglobin alone"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Most cases arise from extra chromosome 21 material.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-113",
+    "clauseId": "tg26-z15-01",
+    "expectedStem": "Wings of insects and birds serve flight but originate from very different structures. As flight organs they illustrate?",
+    "expectedChoices": [
+      "Analogy",
+      "Homology of wing structure as a whole",
+      "Identical ancestry of wings",
+      "No evolution"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Similar function independently evolved, an analogous adaptation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-114",
+    "clauseId": "tg26-z15-02",
+    "expectedStem": "Why can antibiotic resistance increase in a bacterial population during antibiotic exposure?",
+    "expectedChoices": [
+      "All bacteria intentionally acquire required mutation",
+      "Antibiotic creates beneficial genes in every cell",
+      "Natural selection stops",
+      "Resistant variants survive and reproduce disproportionately"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Selection changes relative success of heritable variants.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-115",
+    "clauseId": "tg26-z15-04",
+    "expectedStem": "In Hardy-Weinberg population, p=0.8 and q=0.2. Frequency of homozygous dominant genotype?",
+    "expectedChoices": [
+      "0.32",
+      "0.16",
+      "0.64",
+      "0.8"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "p²=0.64.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-116",
+    "clauseId": "tg26-z15-07",
+    "expectedStem": "After separated populations evolve, which observation directly supports reproductive isolation?",
+    "expectedChoices": [
+      "They live in separate cages temporarily",
+      "They cannot produce fertile offspring under normal mating conditions",
+      "Their body sizes differ slightly",
+      "Their food intake differs on one day"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Reproductive barriers impede gene exchange.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-117",
+    "clauseId": "tg26-z16-02",
+    "expectedStem": "Why is selective breeding used in livestock improvement?",
+    "expectedChoices": [
+      "Guarantee every offspring has identical performance",
+      "Eliminate environmental influence completely",
+      "Change traits without inheritance",
+      "Increase frequency of desirable heritable traits over generations"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Selected parents transmit genetic variants affecting traits.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-118",
+    "clauseId": "tg26-z16-03",
+    "expectedStem": "Which diagnostic imaging modality does not use ionising X-rays and uses strong magnetic fields with radiofrequency signals?",
+    "expectedChoices": [
+      "CT",
+      "Plain radiograph",
+      "MRI",
+      "Fluoroscopy"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "MRI uses magnetic resonance and radiofrequency.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-119",
+    "clauseId": "tg26-z16-04",
+    "expectedStem": "Why must recombinant insulin production include purification and quality checks?",
+    "expectedChoices": [
+      "Make every contaminant medically useful",
+      "Ensure correct product identity, purity and activity",
+      "Avoid verifying dosage or quality",
+      "Replace all manufacturing standards"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Biopharmaceutical production requires controlled product quality.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-120",
+    "clauseId": "tg26-z16-06",
+    "expectedStem": "Adult tissue-specific stem cells are often multipotent. What does this mean?",
+    "expectedChoices": [
+      "Can generate several related cell types within a lineage",
+      "Can generate every embryonic and extraembryonic tissue",
+      "Cannot self-renew",
+      "Can only produce one identical cell forever"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Multipotency permits limited lineage differentiation and self-renewal.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  }
+]

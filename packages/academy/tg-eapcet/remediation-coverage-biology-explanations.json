@@ -1,0 +1,954 @@
+[
+  {
+    "id": "tg-bot-028",
+    "expectedChoices": [
+      "Protista",
+      "Fungi",
+      "Plantae",
+      "Monera"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Monera is the historical kingdom for prokaryotes in this system.",
+    "optionRationales": [
+      "Protista consists primarily of eukaryotic organisms",
+      "Fungi are eukaryotic heterotrophs in Whittaker's system",
+      "Plantae contains eukaryotic plants",
+      "Monera is the historical kingdom for prokaryotes in this system."
+    ]
+  },
+  {
+    "id": "tg-bot-029",
+    "expectedChoices": [
+      "Angiosperms",
+      "Gymnosperms",
+      "Bryophytes",
+      "Most ferns"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Bryophyte sporophyte is nutritionally dependent on gametophyte.",
+    "optionRationales": [
+      "Angiosperms have a dominant sporophyte and highly reduced gametophytes",
+      "Gymnosperms have a dominant sporophyte",
+      "Bryophyte sporophyte is nutritionally dependent on gametophyte.",
+      "Most ferns have a dominant independent sporophyte"
+    ]
+  },
+  {
+    "id": "tg-bot-030",
+    "expectedChoices": [
+      "Double-stranded DNA virus",
+      "Misfolded protein",
+      "Bacterium",
+      "Polysaccharide"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Prions propagate aberrant protein conformations without nucleic acid genome.",
+    "optionRationales": [
+      "Prions lack a DNA genome",
+      "Prions propagate aberrant protein conformations without nucleic acid genome.",
+      "Prions are acellular proteins rather than bacterial cells",
+      "Polysaccharides are carbohydrate polymers rather than infectious protein conformers"
+    ]
+  },
+  {
+    "id": "tg-bot-031",
+    "expectedChoices": [
+      "Continues growth with younger flowers toward apex",
+      "Terminates in oldest central flower always",
+      "Produces no flowers",
+      "Becomes a root"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Racemose inflorescence has indeterminate axis and acropetal flowering.",
+    "optionRationales": [
+      "Racemose inflorescence has indeterminate axis and acropetal flowering.",
+      "A terminal oldest flower is characteristic of determinate cymose growth",
+      "Racemose inflorescences do produce flowers",
+      "The reproductive axis does not become a root"
+    ]
+  },
+  {
+    "id": "tg-bot-032",
+    "expectedChoices": [
+      "Anther",
+      "Stigma only",
+      "Ovary",
+      "Sepal only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Ovary develops into fruit after fertilisation.",
+    "optionRationales": [
+      "The anther produces pollen rather than developing into the fruit",
+      "The stigma receives pollen but is not the main tissue forming a tomato",
+      "Ovary develops into fruit after fertilisation.",
+      "Sepals may persist around the fruit but do not form its main body"
+    ]
+  },
+  {
+    "id": "tg-bot-033",
+    "expectedChoices": [
+      "Fusion of gametes",
+      "Stem cutting",
+      "Cross-pollination",
+      "Meiosis alone"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "A stem cutting can develop into new genetically similar plant.",
+    "optionRationales": [
+      "Gamete fusion is sexual reproduction",
+      "A stem cutting can develop into new genetically similar plant.",
+      "Cross-pollination transfers pollen for sexual reproduction",
+      "Meiosis produces reduced chromosome sets rather than a clonal plant"
+    ]
+  },
+  {
+    "id": "tg-bot-034",
+    "expectedChoices": [
+      "Male gametophyte",
+      "Diploid embryo",
+      "Female gametophyte",
+      "Triploid endosperm"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Microspore develops into haploid male gametophyte.",
+    "optionRationales": [
+      "Microspore develops into haploid male gametophyte.",
+      "The embryo is a diploid young sporophyte",
+      "The female gametophyte is the embryo sac",
+      "Endosperm generally forms after double fertilisation"
+    ]
+  },
+  {
+    "id": "tg-bot-035",
+    "expectedChoices": [
+      "Only plant height",
+      "Alphabetical order",
+      "Only habitat colour",
+      "Evolutionary relationships"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Phylogenetic systems group taxa by common ancestry.",
+    "optionRationales": [
+      "Plant height alone does not establish common ancestry",
+      "Alphabetical order is not an evolutionary criterion",
+      "Habitat colour alone may group unrelated organisms",
+      "Phylogenetic systems group taxa by common ancestry."
+    ]
+  },
+  {
+    "id": "tg-bot-036",
+    "expectedChoices": [
+      "Nucleus",
+      "Chloroplast",
+      "Golgi apparatus",
+      "Peroxisome"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Light-dependent photosynthetic reactions occur on thylakoid membranes.",
+    "optionRationales": [
+      "The nucleus houses genetic material and lacks thylakoids",
+      "Light-dependent photosynthetic reactions occur on thylakoid membranes.",
+      "The Golgi apparatus modifies and sorts cell products",
+      "Peroxisomes carry out oxidative metabolic reactions, not thylakoid photosynthesis"
+    ]
+  },
+  {
+    "id": "tg-bot-037",
+    "expectedChoices": [
+      "Centromere region",
+      "Cell wall",
+      "Nucleolus only",
+      "Plasma membrane"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Cohesion at centromeres persists until appropriate separation stage.",
+    "optionRationales": [
+      "Cohesion at centromeres persists until appropriate separation stage.",
+      "The cell wall lies outside the plasma membrane",
+      "The nucleolus produces ribosomal components rather than linking chromatids",
+      "The plasma membrane surrounds the cell rather than joining sister chromatids"
+    ]
+  },
+  {
+    "id": "tg-bot-038",
+    "expectedChoices": [
+      "Starch amylose",
+      "Protein",
+      "DNA",
+      "Cellulose"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Cellulose chains contain β-linked glucose units.",
+    "optionRationales": [
+      "Amylose has primarily α(1→4) glucose linkages",
+      "Proteins consist of amino acids linked by peptide bonds",
+      "DNA consists of nucleotides",
+      "Cellulose chains contain β-linked glucose units."
+    ]
+  },
+  {
+    "id": "tg-bot-039",
+    "expectedChoices": [
+      "Epidermis only",
+      "Pith",
+      "Endodermis",
+      "Cork of mature bark only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Casparian strips restrict apoplastic passage at root endodermis.",
+    "optionRationales": [
+      "The epidermis absorbs water but lacks the specified endodermal Casparian strips",
+      "Pith is central ground tissue",
+      "Casparian strips restrict apoplastic passage at root endodermis.",
+      "Cork is a protective secondary tissue rather than the root endodermal barrier"
+    ]
+  },
+  {
+    "id": "tg-bot-040",
+    "expectedChoices": [
+      "Pollination enabling crop reproduction",
+      "Eliminating all pathogens",
+      "Stopping all erosion instantly",
+      "Creating energy from nothing"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Animal-mediated pollination supports seed and fruit formation in many crops.",
+    "optionRationales": [
+      "Animal-mediated pollination supports seed and fruit formation in many crops.",
+      "Pollination does not eliminate all pathogens",
+      "Vegetation may reduce erosion but cannot stop all erosion instantly",
+      "Photosynthetic organisms convert energy rather than create it"
+    ]
+  },
+  {
+    "id": "tg-bot-041",
+    "expectedChoices": [
+      "Overall equilibrium constant",
+      "Atomic numbers",
+      "Net standard Gibbs energy change",
+      "Activation energy"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Enzymes lower effective activation barriers without changing equilibrium.",
+    "optionRationales": [
+      "Catalysis does not change the equilibrium constant at fixed temperature",
+      "Enzymes do not change atomic numbers",
+      "Standard Gibbs energy change depends on reactants and products, not the catalytic pathway",
+      "Enzymes lower effective activation barriers without changing equilibrium."
+    ]
+  },
+  {
+    "id": "tg-bot-042",
+    "expectedChoices": [
+      "Thylakoid lumen",
+      "Cell wall",
+      "Cytosol",
+      "Nucleolus"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Glycolytic enzymes act in cytosol.",
+    "optionRationales": [
+      "The thylakoid lumen participates in photosynthetic proton gradients",
+      "The cell wall is an extracellular structural layer",
+      "Glycolytic enzymes act in cytosol.",
+      "The nucleolus is involved in ribosome production"
+    ]
+  },
+  {
+    "id": "tg-bot-043",
+    "expectedChoices": [
+      "Gibberellin only",
+      "Abscisic acid",
+      "Auxin only",
+      "Ethylene only"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "ABA supports dormancy and stress responses including closure.",
+    "optionRationales": [
+      "Gibberellins commonly promote germination and counter aspects of dormancy",
+      "ABA supports dormancy and stress responses including closure.",
+      "Auxin is best known for growth and tropic responses",
+      "Ethylene is associated with processes such as fruit ripening and senescence"
+    ]
+  },
+  {
+    "id": "tg-bot-044",
+    "expectedChoices": [
+      "Cellulose exclusively",
+      "Chitin exclusively",
+      "Starch",
+      "Peptidoglycan"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Peptidoglycan is characteristic of bacterial walls.",
+    "optionRationales": [
+      "Cellulose is characteristic of plant walls rather than most bacterial walls",
+      "Chitin is typical of fungal cell walls",
+      "Starch is an energy storage polysaccharide",
+      "Peptidoglycan is characteristic of bacterial walls."
+    ]
+  },
+  {
+    "id": "tg-bot-045",
+    "expectedChoices": [
+      "0.08 cM",
+      "80 cM",
+      "8 cM",
+      "50 cM"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "For small distances, percent recombination approximates centimorgans.",
+    "optionRationales": [
+      "A recombination percentage of eight corresponds approximately to eight map units",
+      "80 cM greatly exceeds the stated short-distance estimate",
+      "For small distances, percent recombination approximates centimorgans.",
+      "50 cM is not supported by eight percent recombination"
+    ]
+  },
+  {
+    "id": "tg-bot-046",
+    "expectedChoices": [
+      "Translation",
+      "Mutation",
+      "Transpiration",
+      "Pollination"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Mutation is a change in genetic sequence.",
+    "optionRationales": [
+      "Translation synthesises polypeptide from an RNA template",
+      "Mutation is a change in genetic sequence.",
+      "Transpiration involves loss of water vapour from plants",
+      "Pollination transfers pollen to receptive floral structures"
+    ]
+  },
+  {
+    "id": "tg-bot-047",
+    "expectedChoices": [
+      "RNA polymerase",
+      "DNA ligase",
+      "Ribosome",
+      "ATP synthase"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "RNA polymerase copies DNA sequence into RNA.",
+    "optionRationales": [
+      "RNA polymerase copies DNA sequence into RNA.",
+      "DNA ligase joins DNA fragments",
+      "Ribosomes translate mRNA into polypeptide",
+      "ATP synthase catalyses ATP production"
+    ]
+  },
+  {
+    "id": "tg-bot-048",
+    "expectedChoices": [
+      "rRNA alone",
+      "DNA ligase",
+      "tRNA",
+      "Cellulose"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Transfer RNA bears an anticodon and a corresponding amino acid.",
+    "optionRationales": [
+      "rRNA provides structural and catalytic ribosomal functions but does not by itself carry the specific amino acid",
+      "DNA ligase seals breaks in the DNA backbone",
+      "Transfer RNA bears an anticodon and a corresponding amino acid.",
+      "Cellulose is a structural polysaccharide"
+    ]
+  },
+  {
+    "id": "tg-bot-049",
+    "expectedChoices": [
+      "Destroying RNA polymerase",
+      "Binding repressor and reducing its operator binding",
+      "Binding ribosome to stop all translation",
+      "Deleting lac genes"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Inducer changes repressor conformation, reducing operator affinity.",
+    "optionRationales": [
+      "Induction does not require destroying RNA polymerase",
+      "Inducer changes repressor conformation, reducing operator affinity.",
+      "Allolactose acts through lac repressor rather than shutting down translation",
+      "Lac genes remain present when their transcription is induced"
+    ]
+  },
+  {
+    "id": "tg-bot-050",
+    "expectedChoices": [
+      "DNA ligase",
+      "Restriction endonuclease only",
+      "Pepsin",
+      "Lipase"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Ligase seals DNA backbone.",
+    "optionRationales": [
+      "Ligase seals DNA backbone.",
+      "Restriction endonucleases cut DNA at recognised sites",
+      "Pepsin hydrolyses proteins",
+      "Lipase hydrolyses lipids"
+    ]
+  },
+  {
+    "id": "tg-bot-051",
+    "expectedChoices": [
+      "Rhizobium leguminosarum",
+      "Saccharomyces cerevisiae",
+      "Plasmodium",
+      "Bacillus thuringiensis"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Bt cry genes originate from B. thuringiensis.",
+    "optionRationales": [
+      "Rhizobium is known for symbiotic nitrogen fixation",
+      "Saccharomyces is a yeast used in fermentation",
+      "Plasmodium is a parasitic protist",
+      "Bt cry genes originate from B. thuringiensis."
+    ]
+  },
+  {
+    "id": "tg-bot-052",
+    "expectedChoices": [
+      "Guarantee every crop is identical",
+      "Evaluate ecological risks",
+      "Avoid all evidence collection",
+      "Prove no mutation ever occurs"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Biosafety assessment examines intended and unintended environmental effects.",
+    "optionRationales": [
+      "Ecological assessment does not guarantee genetic uniformity of every crop",
+      "Biosafety assessment examines intended and unintended environmental effects.",
+      "Risk assessment requires collecting relevant evidence",
+      "No study can establish that mutations will never occur"
+    ]
+  },
+  {
+    "id": "tg-bot-053",
+    "expectedChoices": [
+      "Hybridisation",
+      "Transpiration",
+      "Seed dormancy",
+      "Photolysis"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Plant breeding uses controlled crosses to combine traits.",
+    "optionRationales": [
+      "Plant breeding uses controlled crosses to combine traits.",
+      "Transpiration is water vapour loss rather than a breeding cross",
+      "Dormancy is a temporary suspension of growth",
+      "Photolysis is light-driven molecular splitting"
+    ]
+  },
+  {
+    "id": "tg-bot-054",
+    "expectedChoices": [
+      "Pure mineral salt only",
+      "Carbon dioxide gas only",
+      "Dead lignin only",
+      "Explant"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Explant is living plant material used to establish culture.",
+    "optionRationales": [
+      "Mineral salts supply nutrients but are not living starting material",
+      "Carbon dioxide alone cannot initiate a plant tissue culture",
+      "Dead lignified tissue alone does not contain viable cells for propagation",
+      "Explant is living plant material used to establish culture."
+    ]
+  },
+  {
+    "id": "tg-bot-055",
+    "expectedChoices": [
+      "Oxygen and cellulose",
+      "Urea and oxygen",
+      "Ethanol and CO₂",
+      "Starch and nitrogen"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Anaerobic alcoholic fermentation regenerates NAD⁺ and produces ethanol and CO₂.",
+    "optionRationales": [
+      "Alcoholic fermentation is not oxygen production or cellulose synthesis",
+      "Urea and oxygen are not the characteristic fermentation products",
+      "Anaerobic alcoholic fermentation regenerates NAD⁺ and produces ethanol and CO₂.",
+      "Starch and nitrogen are not the stated fermentation products"
+    ]
+  },
+  {
+    "id": "tg-bot-056",
+    "expectedChoices": [
+      "Aerobic microorganisms degrading organic matter",
+      "Immediate evaporation of all wastewater",
+      "Photosynthesis exclusively",
+      "Sterilisation by boiling"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Aerobic microbes reduce biodegradable organic load.",
+    "optionRationales": [
+      "Aerobic microbes reduce biodegradable organic load.",
+      "Aeration adds oxygen rather than evaporating all water",
+      "Secondary treatment depends on microbial metabolism rather than photosynthesis alone",
+      "Aeration is not boiling or sterilisation"
+    ]
+  },
+  {
+    "id": "tg-zoo-034",
+    "expectedChoices": [
+      "A fixed absolute age without scale",
+      "A living organism always",
+      "A habitat boundary",
+      "Common ancestor of descendant lineages"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Branch point represents ancestral lineage splitting.",
+    "optionRationales": [
+      "An absolute divergence time requires an appropriate time scale or calibration",
+      "A node usually denotes ancestral divergence, not necessarily a living species",
+      "Habitat boundaries do not define phylogenetic nodes",
+      "Branch point represents ancestral lineage splitting."
+    ]
+  },
+  {
+    "id": "tg-zoo-035",
+    "expectedChoices": [
+      "Seed bank alone",
+      "Captive breeding alone",
+      "Protected natural habitat",
+      "Museum specimen storage"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "In situ conservation protects organisms in native ecosystems.",
+    "optionRationales": [
+      "Seed banks preserve genetic resources outside their native habitat",
+      "Captive breeding is primarily ex situ conservation",
+      "In situ conservation protects organisms in native ecosystems.",
+      "Museum storage preserves specimens rather than wild populations in habitat"
+    ]
+  },
+  {
+    "id": "tg-zoo-036",
+    "expectedChoices": [
+      "Radial",
+      "Bilateral",
+      "Spherical",
+      "Asymmetry"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Bilateral symmetry has a single principal mirror plane.",
+    "optionRationales": [
+      "Radial symmetry permits multiple planes around an axis",
+      "Bilateral symmetry has a single principal mirror plane.",
+      "Spherical symmetry permits planes through a centre in many orientations",
+      "Asymmetry lacks the specified mirror plane"
+    ]
+  },
+  {
+    "id": "tg-zoo-037",
+    "expectedChoices": [
+      "Nervous tissue",
+      "Simple squamous epithelium",
+      "Cardiac muscle",
+      "Dense regular connective tissue"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Parallel collagen bundles resist tensile forces.",
+    "optionRationales": [
+      "Nervous tissue transmits signals rather than forming the load-bearing tendon",
+      "Simple squamous epithelium provides a thin lining",
+      "Cardiac muscle contracts in the heart and is not a tendon",
+      "Parallel collagen bundles resist tensile forces."
+    ]
+  },
+  {
+    "id": "tg-zoo-038",
+    "expectedChoices": [
+      "Reptilia other than birds in traditional classification",
+      "Amphibia",
+      "Aves",
+      "Mammalia"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Feathers are characteristic of birds.",
+    "optionRationales": [
+      "Traditional non-avian reptile classification excludes feather-bearing birds",
+      "Amphibians do not characteristically possess feathers",
+      "Feathers are characteristic of birds.",
+      "Mammals characteristically possess hair rather than feathers"
+    ]
+  },
+  {
+    "id": "tg-zoo-039",
+    "expectedChoices": [
+      "Gametocyte",
+      "Sporozoite",
+      "Ookinete",
+      "Oocyst"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Sporozoites travel to liver after mosquito transmission.",
+    "optionRationales": [
+      "Gametocytes are taken up by the mosquito from infected blood",
+      "Sporozoites travel to liver after mosquito transmission.",
+      "Ookinetes develop in the mosquito gut",
+      "Oocysts form on the mosquito gut wall"
+    ]
+  },
+  {
+    "id": "tg-zoo-040",
+    "expectedChoices": [
+      "Difficulty controlling use despite harmful consequences",
+      "Every occasional use always implies dependence",
+      "Permanent immunity to drug effects",
+      "Guaranteed improved health"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Dependence can involve impaired control and persistent use despite harm.",
+    "optionRationales": [
+      "Dependence can involve impaired control and persistent use despite harm.",
+      "Occasional use alone does not establish dependence",
+      "Tolerance and dependence do not confer permanent immunity to a substance",
+      "Dependence can have adverse health effects rather than guaranteeing improved health"
+    ]
+  },
+  {
+    "id": "tg-zoo-041",
+    "expectedChoices": [
+      "Two",
+      "Four",
+      "Three",
+      "Five"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "One pair attaches to each of three thoracic segments.",
+    "optionRationales": [
+      "Two pairs would account for only two of the three thoracic segments",
+      "Four pairs is typical of adult arachnids rather than insects",
+      "One pair attaches to each of three thoracic segments.",
+      "Five pairs is not the normal insect thoracic plan"
+    ]
+  },
+  {
+    "id": "tg-zoo-042",
+    "expectedChoices": [
+      "120",
+      "110",
+      "100",
+      "140"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "100+20−8+5−7=110.",
+    "optionRationales": [
+      "Ignores deaths and net migration effects",
+      "100+20−8+5−7=110.",
+      "Ignores the positive net change of ten individuals",
+      "Adds losses or otherwise overcounts the net increase"
+    ]
+  },
+  {
+    "id": "tg-zoo-043",
+    "expectedChoices": [
+      "Phytoplankton",
+      "Carnivorous fish",
+      "Zooplankton only",
+      "Decomposer bacteria only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Photosynthetic plankton fix carbon and support food webs.",
+    "optionRationales": [
+      "Photosynthetic plankton fix carbon and support food webs.",
+      "Carnivorous fish occupy consumer trophic levels",
+      "Zooplankton are generally consumers rather than the main photosynthetic producers",
+      "Decomposers recycle organic matter rather than supplying primary production by themselves"
+    ]
+  },
+  {
+    "id": "tg-zoo-044",
+    "expectedChoices": [
+      "Denitrification",
+      "Nitrogen fixation",
+      "Transpiration",
+      "Nitrification"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Nitrifying microbes oxidise reduced inorganic nitrogen.",
+    "optionRationales": [
+      "Denitrification reduces oxidised nitrogen compounds toward gaseous forms",
+      "Nitrogen fixation converts atmospheric nitrogen into biologically available reduced compounds",
+      "Transpiration is plant water loss, not nitrogen oxidation",
+      "Nitrifying microbes oxidise reduced inorganic nitrogen."
+    ]
+  },
+  {
+    "id": "tg-zoo-045",
+    "expectedChoices": [
+      "Relaxes and domes upward",
+      "Contracts and flattens",
+      "Does not move",
+      "Contracts and raises thoracic floor"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Contraction increases thoracic volume and lowers alveolar pressure.",
+    "optionRationales": [
+      "Relaxation and upward doming occur in ordinary expiration",
+      "Contraction increases thoracic volume and lowers alveolar pressure.",
+      "Diaphragm movement contributes substantially to quiet inspiration",
+      "Contraction lowers and flattens the diaphragm rather than raising the thoracic floor"
+    ]
+  },
+  {
+    "id": "tg-zoo-046",
+    "expectedChoices": [
+      "Collecting ducts",
+      "Glomerular capillary only",
+      "Bowman capsule only",
+      "Ureter"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "ADH promotes aquaporin insertion in collecting duct principal cells.",
+    "optionRationales": [
+      "ADH promotes aquaporin insertion in collecting duct principal cells.",
+      "Glomerular capillaries are primarily filtration sites",
+      "Bowman capsule receives filtrate rather than regulating final water reabsorption through ADH",
+      "The ureter transports urine to the bladder"
+    ]
+  },
+  {
+    "id": "tg-zoo-047",
+    "expectedChoices": [
+      "I band",
+      "H zone",
+      "All bands shorten equally",
+      "A band"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Thick filament length stays constant while overlap increases.",
+    "optionRationales": [
+      "The I band shortens as filament overlap increases",
+      "The H zone narrows with greater overlap",
+      "The A band remains constant while the I band and H zone shorten",
+      "Thick filament length stays constant while overlap increases."
+    ]
+  },
+  {
+    "id": "tg-zoo-048",
+    "expectedChoices": [
+      "Uncontrolled increase in metabolism always",
+      "No physiological change",
+      "Reduced metabolic rate",
+      "Excess insulin secretion always"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Thyroid hormones regulate basal metabolic activity.",
+    "optionRationales": [
+      "Increased basal metabolic activity is associated more closely with excess thyroid hormone",
+      "Thyroid hormones influence many physiological processes",
+      "Thyroid hormones regulate basal metabolic activity.",
+      "Excess insulin secretion is not an obligatory consequence of hypothyroidism"
+    ]
+  },
+  {
+    "id": "tg-zoo-049",
+    "expectedChoices": [
+      "Plasma cells",
+      "Erythrocytes",
+      "Platelets",
+      "Skeletal muscle fibres"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Activated B cells differentiate into antibody-secreting plasma cells.",
+    "optionRationales": [
+      "Activated B cells differentiate into antibody-secreting plasma cells.",
+      "Erythrocytes transport respiratory gases",
+      "Platelets contribute to haemostasis",
+      "Skeletal muscle fibres are contractile cells, not antibody-secreting lymphocyte derivatives"
+    ]
+  },
+  {
+    "id": "tg-zoo-050",
+    "expectedChoices": [
+      "One",
+      "Two",
+      "Eight",
+      "Four"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Meiosis I and II produce four haploid products.",
+    "optionRationales": [
+      "Two meiotic divisions produce more than a single cell",
+      "Two secondary spermatocytes are the intermediate products after meiosis I",
+      "Meiosis II produces four spermatids, not eight",
+      "Meiosis I and II produce four haploid products."
+    ]
+  },
+  {
+    "id": "tg-zoo-051",
+    "expectedChoices": [
+      "Cervix",
+      "Ovary surface always",
+      "Ampulla of uterine tube",
+      "Vagina"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Sperm and oocyte typically meet in the ampullary region.",
+    "optionRationales": [
+      "The cervix is part of the passage toward the uterus, not the usual fertilisation site",
+      "The ovary releases the oocyte, which enters the uterine tube",
+      "Sperm and oocyte typically meet in the ampullary region.",
+      "The vagina receives semen but is not the usual site of gamete fusion"
+    ]
+  },
+  {
+    "id": "tg-zoo-052",
+    "expectedChoices": [
+      "Copper IUD alone",
+      "Condom",
+      "Oral hormonal pill alone",
+      "Calendar method alone"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Barrier condoms reduce contact and exchange of infectious fluids.",
+    "optionRationales": [
+      "A copper IUD prevents pregnancy but does not act as a barrier against STI transmission",
+      "Barrier condoms reduce contact and exchange of infectious fluids.",
+      "Hormonal pills prevent pregnancy but do not provide a physical barrier to infections",
+      "Calendar methods do not prevent pathogen transmission"
+    ]
+  },
+  {
+    "id": "tg-zoo-053",
+    "expectedChoices": [
+      "Oocyte",
+      "Both always carry Y",
+      "Neither gamete",
+      "Sperm"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Oocyte normally carries X, sperm can carry X or Y.",
+    "optionRationales": [
+      "A typical oocyte contributes an X chromosome",
+      "Typical oocytes do not carry Y chromosomes",
+      "The sperm's X or Y chromosome determines the paternal contribution",
+      "Oocyte normally carries X, sperm can carry X or Y."
+    ]
+  },
+  {
+    "id": "tg-zoo-054",
+    "expectedChoices": [
+      "Collagen type I",
+      "Insulin A chain",
+      "β-globin",
+      "Actin only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "A variant of HBB alters the β-globin chain.",
+    "optionRationales": [
+      "Type I collagen mutations affect connective tissue rather than defining sickle-cell haemoglobin",
+      "Insulin is a glucose-regulating hormone",
+      "A variant of HBB alters the β-globin chain.",
+      "Actin is a cytoskeletal protein rather than the affected haemoglobin chain"
+    ]
+  },
+  {
+    "id": "tg-zoo-055",
+    "expectedChoices": [
+      "Analogy only",
+      "Homology",
+      "No shared ancestry",
+      "Identical functions always"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Shared structural plan reflects common ancestry.",
+    "optionRationales": [
+      "Analogy describes similar function without the relevant shared structural origin",
+      "Shared structural plan reflects common ancestry.",
+      "The conserved bone arrangement supports common ancestry",
+      "Homologous structures can have very different functions"
+    ]
+  },
+  {
+    "id": "tg-zoo-056",
+    "expectedChoices": [
+      "Increase its frequency over generations",
+      "Guarantee all individuals acquire it instantly",
+      "Remove all variation",
+      "Stop inheritance"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Differential reproduction changes allele frequencies over generations.",
+    "optionRationales": [
+      "Differential reproduction changes allele frequencies over generations.",
+      "Selection changes population frequencies across generations rather than instantly changing every individual",
+      "Selection does not necessarily eliminate all variation",
+      "Heritable variation is required for evolutionary response"
+    ]
+  },
+  {
+    "id": "tg-zoo-057",
+    "expectedChoices": [
+      "Complete unrestricted gene flow forever",
+      "Identical selection with constant interbreeding only",
+      "Geographic isolation reducing gene flow",
+      "No heritable variation ever"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Physical isolation can permit divergence and reproductive isolation.",
+    "optionRationales": [
+      "Unrestricted gene flow tends to oppose divergence between populations",
+      "Constant interbreeding does not provide the geographic barrier specified",
+      "Physical isolation can permit divergence and reproductive isolation.",
+      "Heritable variation is needed for genetic divergence"
+    ]
+  },
+  {
+    "id": "tg-zoo-058",
+    "expectedChoices": [
+      "Inbreeding",
+      "Outcrossing",
+      "Interspecific hybridisation",
+      "Cloning"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Outcrossing can increase heterozygosity within a breed.",
+    "optionRationales": [
+      "Inbreeding involves mating more closely related individuals",
+      "Outcrossing can increase heterozygosity within a breed.",
+      "Interspecific hybridisation crosses individuals of different species",
+      "Cloning produces genetically similar copies without this mating arrangement"
+    ]
+  },
+  {
+    "id": "tg-zoo-059",
+    "expectedChoices": [
+      "Engineered cells expressing human insulin-related sequences",
+      "Extracting insulin from rocks",
+      "Turning antibodies into DNA without enzymes",
+      "Producing hormones solely by filtration"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Recombinant DNA permits host cells to express target protein sequences.",
+    "optionRationales": [
+      "Recombinant DNA permits host cells to express target protein sequences.",
+      "Rocks do not contain a biological supply of human insulin",
+      "Antibodies are proteins and are not directly converted into DNA without a biological synthesis process",
+      "Filtration may purify a product but cannot synthesise insulin"
+    ]
+  },
+  {
+    "id": "tg-zoo-060",
+    "expectedChoices": [
+      "Can form only red blood cells",
+      "Cannot divide",
+      "Always form complete organism including placenta",
+      "Can differentiate into derivatives of all three embryonic germ layers"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Pluripotency allows diverse body-cell lineages but not full totipotent development.",
+    "optionRationales": [
+      "Pluripotent cells can form far more than the blood lineage",
+      "Stem cells are capable of self-renewing division",
+      "Generating all extraembryonic and embryonic tissues is the broader totipotency criterion",
+      "Pluripotency allows diverse body-cell lineages but not full totipotent development."
+    ]
+  }
+]

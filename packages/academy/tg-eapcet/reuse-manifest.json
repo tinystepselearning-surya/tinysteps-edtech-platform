@@ -1,0 +1,299 @@
+{
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "neetCommit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+  "mappings": [
+    {
+      "conceptId": "tg-functions-c2",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "math-functions"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-mathematics-03-c1",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "math-matrix-operations"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-mathematics-03-c2",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "math-determinant"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-mathematics-04-c1",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "math-complex-plane"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-mathematics-13-c2",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "math-inverse-trig"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-mathematics-17-c1",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "math-dot-product",
+        "math-cross-product"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-linear-motion-c3",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "physics-constant-acceleration"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-physics-08-c1",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "physics-shm"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-physics-18-c1",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "physics-electric-force"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-physics-19-c3",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "physics-capacitance"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-physics-20-c3",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "physics-dc-networks"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-atomic-structure-c3",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "chem-quantum-orbitals"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-chemistry-03-c2",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "chem-molecular-shape"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-chemistry-15-c3",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "chem-colligative-properties"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-chemistry-16-c3",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "chem-rate-law"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-chemistry-22-c1",
+      "programme": "jee-main",
+      "sourceConceptIds": [
+        "chem-carbohydrates"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-botany-05-c1",
+      "programme": "neet-ug",
+      "sourceConceptIds": [
+        "neet-bio-cell-06"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-botany-08-c4",
+      "programme": "neet-ug",
+      "sourceConceptIds": [
+        "neet-bio-photosynthesis-02",
+        "neet-bio-photosynthesis-03",
+        "neet-bio-photosynthesis-05"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-circulation-c1",
+      "programme": "neet-ug",
+      "sourceConceptIds": [
+        "neet-bio-circulation-03",
+        "neet-bio-circulation-06"
+      ],
+      "review": "candidate-only"
+    },
+    {
+      "conceptId": "tg-circulation-c2",
+      "programme": "neet-ug",
+      "sourceConceptIds": [
+        "neet-bio-circulation-04"
+      ],
+      "review": "candidate-only"
+    }
+  ],
+  "neetResources": [
+    {
+      "id": "neet-bio-lesson-001",
+      "chapterId": "neet-bio-cell",
+      "conceptIds": [
+        "neet-bio-cell-02",
+        "neet-bio-cell-03",
+        "neet-bio-cell-06"
+      ],
+      "kind": "lesson"
+    },
+    {
+      "id": "neet-bio-lesson-002",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptIds": [
+        "neet-bio-photosynthesis-02",
+        "neet-bio-photosynthesis-03",
+        "neet-bio-photosynthesis-05"
+      ],
+      "kind": "lesson"
+    },
+    {
+      "id": "neet-bio-lesson-003",
+      "chapterId": "neet-bio-circulation",
+      "conceptIds": [
+        "neet-bio-circulation-03",
+        "neet-bio-circulation-04",
+        "neet-bio-circulation-06"
+      ],
+      "kind": "lesson"
+    },
+    {
+      "id": "neet-bio-q-001",
+      "chapterId": "neet-bio-cell",
+      "conceptIds": [
+        "neet-bio-cell-02"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-002",
+      "chapterId": "neet-bio-cell",
+      "conceptIds": [
+        "neet-bio-cell-03"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-003",
+      "chapterId": "neet-bio-cell",
+      "conceptIds": [
+        "neet-bio-cell-06"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-004",
+      "chapterId": "neet-bio-cell",
+      "conceptIds": [
+        "neet-bio-cell-06"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-005",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptIds": [
+        "neet-bio-photosynthesis-02"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-006",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptIds": [
+        "neet-bio-photosynthesis-03"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-007",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptIds": [
+        "neet-bio-photosynthesis-05"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-008",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptIds": [
+        "neet-bio-photosynthesis-05"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-009",
+      "chapterId": "neet-bio-circulation",
+      "conceptIds": [
+        "neet-bio-circulation-03"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-010",
+      "chapterId": "neet-bio-circulation",
+      "conceptIds": [
+        "neet-bio-circulation-04"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-011",
+      "chapterId": "neet-bio-circulation",
+      "conceptIds": [
+        "neet-bio-circulation-06"
+      ],
+      "kind": "question"
+    },
+    {
+      "id": "neet-bio-q-012",
+      "chapterId": "neet-bio-circulation",
+      "conceptIds": [
+        "neet-bio-circulation-04"
+      ],
+      "kind": "question"
+    }
+  ]
+}

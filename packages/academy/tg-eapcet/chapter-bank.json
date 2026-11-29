@@ -1,0 +1,3844 @@
+{
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "publicationReady": false,
+  "facultyReview": "pending",
+  "questions": [
+    {
+      "id": "tg-math-031",
+      "chapterId": "tg-functions",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-functions-c1"
+      ],
+      "stem": "Domain of 1/(x²−9) over real numbers?",
+      "choices": [
+        "R except 3",
+        "All real numbers",
+        "R except ±3",
+        "x>3 only"
+      ],
+      "correctIndex": 2,
+      "solution": "Denominator vanishes at both 3 and −3.",
+      "optionRationales": [
+        "Misses −3",
+        "Includes poles",
+        "Denominator vanishes at both 3 and −3.",
+        "Excludes valid inputs"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-032",
+      "chapterId": "tg-mathematics-02",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-02-c3"
+      ],
+      "stem": "Which expression equals 8ᵏ⁺¹−1 and supports induction for divisibility by 7?",
+      "choices": [
+        "8(8ᵏ−1)−7",
+        "8(8ᵏ−1)+7",
+        "7(8ᵏ)+1",
+        "(8ᵏ−1)+8"
+      ],
+      "correctIndex": 1,
+      "solution": "Expand first expression. Both terms are multiples of 7 if hypothesis holds.",
+      "optionRationales": [
+        "Wrong constant",
+        "Expand first expression. Both terms are multiples of 7 if hypothesis holds.",
+        "Wrong coefficient",
+        "Wrong power"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-033",
+      "chapterId": "tg-mathematics-03",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-03-c4"
+      ],
+      "stem": "Solve 2x+y=7 and x−y=2. Find x.",
+      "choices": [
+        "3",
+        "5",
+        "2",
+        "7"
+      ],
+      "correctIndex": 0,
+      "solution": "Adding gives 3x=9.",
+      "optionRationales": [
+        "Adding gives 3x=9.",
+        "Does not satisfy both",
+        "Difference not x",
+        "Right side not x"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-034",
+      "chapterId": "tg-mathematics-04",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-04-c2"
+      ],
+      "stem": "Modulus of −5+12i?",
+      "choices": [
+        "17",
+        "7",
+        "169",
+        "13"
+      ],
+      "correctIndex": 3,
+      "solution": "√(25+144)=13.",
+      "optionRationales": [
+        "Sum of components' magnitudes",
+        "Difference",
+        "Squared modulus",
+        "√(25+144)=13."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-035",
+      "chapterId": "tg-mathematics-05",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-05-c2"
+      ],
+      "stem": "Sum of four distinct fourth roots of unity?",
+      "choices": [
+        "1",
+        "0",
+        "4",
+        "−1"
+      ],
+      "correctIndex": 1,
+      "solution": "1+i−1−i=0.",
+      "optionRationales": [
+        "One root",
+        "1+i−1−i=0.",
+        "Count not sum",
+        "One root"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-036",
+      "chapterId": "tg-mathematics-06",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-06-c3"
+      ],
+      "stem": "Minimum of x²−6x+11?",
+      "choices": [
+        "2",
+        "11",
+        "−9",
+        "3"
+      ],
+      "correctIndex": 0,
+      "solution": "Complete square (x−3)²+2.",
+      "optionRationales": [
+        "Complete square (x−3)²+2.",
+        "Value at zero",
+        "Omits constant",
+        "Minimizer not value"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-037",
+      "chapterId": "tg-mathematics-07",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-07-c1"
+      ],
+      "stem": "Sum of roots of 2x²−5x+3=0?",
+      "choices": [
+        "3/2",
+        "−5/2",
+        "5",
+        "5/2"
+      ],
+      "correctIndex": 3,
+      "solution": "Vieta: −b/a=5/2.",
+      "optionRationales": [
+        "Product",
+        "Wrong sign",
+        "Omits leading coefficient",
+        "Vieta: −b/a=5/2."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-038",
+      "chapterId": "tg-mathematics-08",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-08-c3"
+      ],
+      "stem": "Three-character strings from A,B,C,D with repetition allowed?",
+      "choices": [
+        "24",
+        "12",
+        "64",
+        "81"
+      ],
+      "correctIndex": 2,
+      "solution": "Four choices for each position: 4³.",
+      "optionRationales": [
+        "No repetition",
+        "Two-position count",
+        "Four choices for each position: 4³.",
+        "Reverses base and exponent"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-039",
+      "chapterId": "tg-mathematics-09",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-09-c1"
+      ],
+      "stem": "Coefficient of x³ in (1+2x)⁵?",
+      "choices": [
+        "80",
+        "10",
+        "40",
+        "160"
+      ],
+      "correctIndex": 0,
+      "solution": "C(5,3)2³=80.",
+      "optionRationales": [
+        "C(5,3)2³=80.",
+        "Omits 2³",
+        "Uses 2²",
+        "Doubles coefficient"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-040",
+      "chapterId": "tg-mathematics-10",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-10-c3"
+      ],
+      "stem": "General partial-fraction numerator over x²+1?",
+      "choices": [
+        "A only",
+        "Ax²+B",
+        "A/(x+1)",
+        "Ax+B"
+      ],
+      "correctIndex": 3,
+      "solution": "Degree must be less than 2.",
+      "optionRationales": [
+        "Too restrictive",
+        "Degree too high",
+        "Introduces extra denominator",
+        "Degree must be less than 2."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-041",
+      "chapterId": "tg-mathematics-11",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-11-c3"
+      ],
+      "stem": "Simplify sin75°+sin15°.",
+      "choices": [
+        "√2/2",
+        "√3",
+        "√6/2",
+        "1"
+      ],
+      "correctIndex": 2,
+      "solution": "2 sin45° cos30°=√6/2.",
+      "optionRationales": [
+        "Omits factors",
+        "Wrong product",
+        "2 sin45° cos30°=√6/2.",
+        "Complementary sines do not sum to one"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-042",
+      "chapterId": "tg-mathematics-12",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-12-c1"
+      ],
+      "stem": "Number of solutions sin x=1/2 in 0≤x<2π?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 1,
+      "solution": "π/6 and 5π/6 only.",
+      "optionRationales": [
+        "Misses quadrant II",
+        "π/6 and 5π/6 only.",
+        "Adds false root",
+        "Includes negative sine"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-043",
+      "chapterId": "tg-mathematics-13",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-13-c2"
+      ],
+      "stem": "Principal arccos(−1/2)?",
+      "choices": [
+        "−2π/3",
+        "π/3",
+        "4π/3",
+        "2π/3"
+      ],
+      "correctIndex": 3,
+      "solution": "Range [0,π], cosine −1/2.",
+      "optionRationales": [
+        "Outside range",
+        "Positive cosine",
+        "Outside range",
+        "Range [0,π], cosine −1/2."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-044",
+      "chapterId": "tg-mathematics-14",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-14-c2"
+      ],
+      "stem": "Real arsinh(0)?",
+      "choices": [
+        "1",
+        "−1",
+        "0",
+        "π/2"
+      ],
+      "correctIndex": 2,
+      "solution": "sinh 0=0 and sinh strictly increases.",
+      "optionRationales": [
+        "Nonzero sinh",
+        "Nonzero sinh",
+        "sinh 0=0 and sinh strictly increases.",
+        "Confuses circular functions"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-045",
+      "chapterId": "tg-mathematics-15",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-15-c2"
+      ],
+      "stem": "Triangle area with sides 5,8 enclosing 30°?",
+      "choices": [
+        "20",
+        "10",
+        "40",
+        "5"
+      ],
+      "correctIndex": 1,
+      "solution": "ab sin C/2=5×8×0.5/2.",
+      "optionRationales": [
+        "Omits 1/2",
+        "ab sin C/2=5×8×0.5/2.",
+        "Omits both factors",
+        "Wrong product"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-046",
+      "chapterId": "tg-mathematics-16",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-16-c2"
+      ],
+      "stem": "For a=(2,−1,3), b=(1,4,−2), find 2a+b.",
+      "choices": [
+        "(5,2,4)",
+        "(3,3,1)",
+        "(5,6,8)",
+        "(4,−2,6)"
+      ],
+      "correctIndex": 0,
+      "solution": "2a=(4,−2,6), add b.",
+      "optionRationales": [
+        "2a=(4,−2,6), add b.",
+        "Only a+b",
+        "Wrong signs",
+        "Omits b"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-047",
+      "chapterId": "tg-mathematics-17",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-17-c2"
+      ],
+      "stem": "Scalar triple product i·(j×k)?",
+      "choices": [
+        "0",
+        "−1",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2,
+      "solution": "j×k=i, so dot product 1.",
+      "optionRationales": [
+        "Noncoplanar vectors",
+        "Wrong orientation",
+        "j×k=i, so dot product 1.",
+        "Not dimension count"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-048",
+      "chapterId": "tg-mathematics-18",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-18-c1"
+      ],
+      "stem": "Population variance of 2,4,6?",
+      "choices": [
+        "4",
+        "8/3",
+        "2",
+        "8"
+      ],
+      "correctIndex": 1,
+      "solution": "Mean 4, squared deviations sum 8, divide by 3.",
+      "optionRationales": [
+        "Sample denominator",
+        "Mean 4, squared deviations sum 8, divide by 3.",
+        "Wrong mean squared deviation",
+        "No division"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-049",
+      "chapterId": "tg-mathematics-19",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-19-c3"
+      ],
+      "stem": "Equally likely boxes A (3 red,1 blue) and B (1 red,3 blue). Given red, probability of A?",
+      "choices": [
+        "3/4",
+        "1/2",
+        "1/4",
+        "3/8"
+      ],
+      "correctIndex": 0,
+      "solution": "Bayes: (0.5×0.75)/(0.5×0.75+0.5×0.25)=0.75.",
+      "optionRationales": [
+        "Bayes: (0.5×0.75)/(0.5×0.75+0.5×0.25)=0.75.",
+        "Prior only",
+        "Posterior B",
+        "Joint probability"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-050",
+      "chapterId": "tg-mathematics-20",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-20-c2"
+      ],
+      "stem": "Variance of Binomial(5,0.2)?",
+      "choices": [
+        "1",
+        "4",
+        "0.2",
+        "0.8"
+      ],
+      "correctIndex": 3,
+      "solution": "np(1−p)=0.8.",
+      "optionRationales": [
+        "Mean",
+        "n(1−p)",
+        "Probability",
+        "np(1−p)=0.8."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-051",
+      "chapterId": "tg-mathematics-21",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-21-c2"
+      ],
+      "stem": "Locus equidistant from (−2,0),(2,0)?",
+      "choices": [
+        "y=0",
+        "x=0",
+        "x²+y²=4",
+        "x=2"
+      ],
+      "correctIndex": 1,
+      "solution": "Equal squared distances imply x=0.",
+      "optionRationales": [
+        "Joins points",
+        "Equal squared distances imply x=0.",
+        "Not equidistant generally",
+        "Contains one given point"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-052",
+      "chapterId": "tg-mathematics-22",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-22-c2"
+      ],
+      "stem": "Axes rotate anticlockwise 90° about origin. Old coordinates in terms of new X,Y?",
+      "choices": [
+        "x=−Y and y=X",
+        "x=Y and y=−X",
+        "x=X and y=Y",
+        "x=−X and y=−Y"
+      ],
+      "correctIndex": 0,
+      "solution": "New basis vectors are (0,1),(−1,0).",
+      "optionRationales": [
+        "New basis vectors are (0,1),(−1,0).",
+        "Clockwise rotation",
+        "No rotation",
+        "180° rotation"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-053",
+      "chapterId": "tg-mathematics-23",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-23-c2"
+      ],
+      "stem": "Smaller angle between lines with slopes 1 and −1?",
+      "choices": [
+        "45°",
+        "0°",
+        "60°",
+        "90°"
+      ],
+      "correctIndex": 3,
+      "solution": "Slope product −1 implies perpendicularity.",
+      "optionRationales": [
+        "Angle to x-axis",
+        "Parallel angle",
+        "Not perpendicular",
+        "Slope product −1 implies perpendicularity."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-054",
+      "chapterId": "tg-mathematics-24",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-24-c2"
+      ],
+      "stem": "Angle bisectors of coordinate axes?",
+      "choices": [
+        "x=1 and y=1",
+        "x=0 and y=0",
+        "y=±x",
+        "y=±2x"
+      ],
+      "correctIndex": 2,
+      "solution": "Bisectors make ±45° with x-axis.",
+      "optionRationales": [
+        "Not through origin",
+        "Original axes",
+        "Bisectors make ±45° with x-axis.",
+        "Wrong angles"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-055",
+      "chapterId": "tg-mathematics-25",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-25-c1"
+      ],
+      "stem": "Centre of x²+y²−8x+6y+9=0?",
+      "choices": [
+        "(4,−3)",
+        "(−4,3)",
+        "(8,−6)",
+        "(4,3)"
+      ],
+      "correctIndex": 0,
+      "solution": "Complete squares (x−4)²+(y+3)²=16.",
+      "optionRationales": [
+        "Complete squares (x−4)²+(y+3)²=16.",
+        "Wrong signs",
+        "Full coefficients",
+        "Wrong y sign"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-056",
+      "chapterId": "tg-mathematics-26",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-26-c2"
+      ],
+      "stem": "Circles of radii 3,4 and centre separation 5 intersect. Angle between tangents at intersection?",
+      "choices": [
+        "30°",
+        "45°",
+        "0°",
+        "90°"
+      ],
+      "correctIndex": 3,
+      "solution": "Radii form 3–4–5 right triangle, hence perpendicular tangents.",
+      "optionRationales": [
+        "Not right angle",
+        "Not right angle",
+        "Not tangent circles",
+        "Radii form 3–4–5 right triangle, hence perpendicular tangents."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-057",
+      "chapterId": "tg-mathematics-27",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-27-c1"
+      ],
+      "stem": "Focus of y²=12x?",
+      "choices": [
+        "(0,3)",
+        "(12,0)",
+        "(3,0)",
+        "(−3,0)"
+      ],
+      "correctIndex": 2,
+      "solution": "4a=12 gives a=3.",
+      "optionRationales": [
+        "Wrong axis",
+        "Uses 4a",
+        "4a=12 gives a=3.",
+        "Wrong direction"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-058",
+      "chapterId": "tg-mathematics-28",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-28-c1"
+      ],
+      "stem": "Eccentricity of x²/25+y²/9=1?",
+      "choices": [
+        "3/5",
+        "4/5",
+        "5/4",
+        "16/25"
+      ],
+      "correctIndex": 1,
+      "solution": "c=√(25−9)=4; e=c/a.",
+      "optionRationales": [
+        "b/a",
+        "c=√(25−9)=4; e=c/a.",
+        "Inverts ratio",
+        "e squared"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-059",
+      "chapterId": "tg-mathematics-29",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-29-c1"
+      ],
+      "stem": "Eccentricity of x²/16−y²/9=1?",
+      "choices": [
+        "3/4",
+        "4/5",
+        "1",
+        "5/4"
+      ],
+      "correctIndex": 3,
+      "solution": "c=√(16+9)=5, a=4.",
+      "optionRationales": [
+        "b/a",
+        "Inverts ratio",
+        "Parabola eccentricity",
+        "c=√(16+9)=5, a=4."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-060",
+      "chapterId": "tg-mathematics-30",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-30-c1"
+      ],
+      "stem": "Midpoint of (2,−4,6) and (8,2,0)?",
+      "choices": [
+        "(10,−2,6)",
+        "(3,3,−3)",
+        "(5,−1,3)",
+        "(5,1,3)"
+      ],
+      "correctIndex": 2,
+      "solution": "Average corresponding coordinates.",
+      "optionRationales": [
+        "Sum",
+        "Half-difference",
+        "Average corresponding coordinates.",
+        "Wrong y sign"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-061",
+      "chapterId": "tg-mathematics-31",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-31-c1"
+      ],
+      "stem": "Direction cosines for vector (2,−2,1)?",
+      "choices": [
+        "(2,−2,1)",
+        "(2/3,−2/3,1/3)",
+        "(1/2,−1/2,1/4)",
+        "(2/5,−2/5,1/5)"
+      ],
+      "correctIndex": 1,
+      "solution": "Norm √(4+4+1)=3.",
+      "optionRationales": [
+        "Not normalized",
+        "Norm √(4+4+1)=3.",
+        "Wrong norm",
+        "Wrong norm"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-062",
+      "chapterId": "tg-mathematics-32",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-32-c2"
+      ],
+      "stem": "Vector parallel to plane 2x+y−z=4?",
+      "choices": [
+        "(1,0,2)",
+        "(2,1,−1)",
+        "(0,1,0)",
+        "(1,1,1)"
+      ],
+      "correctIndex": 0,
+      "solution": "Dot with normal (2,1,−1) is zero.",
+      "optionRationales": [
+        "Dot with normal (2,1,−1) is zero.",
+        "Normal itself",
+        "Dot 1",
+        "Dot 2"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-063",
+      "chapterId": "tg-mathematics-33",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-33-c1"
+      ],
+      "stem": "Limit sin(3x)/x as x→0 in radians?",
+      "choices": [
+        "1",
+        "0",
+        "3",
+        "1/3"
+      ],
+      "correctIndex": 2,
+      "solution": "3 times standard sine limit.",
+      "optionRationales": [
+        "Omits factor",
+        "Indeterminate not zero",
+        "3 times standard sine limit.",
+        "Inverts factor"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-064",
+      "chapterId": "tg-mathematics-34",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-34-c3"
+      ],
+      "stem": "Derivative of sinh(2x)?",
+      "choices": [
+        "cosh(2x)",
+        "2cosh(2x)",
+        "2sinh(2x)",
+        "−2cosh(2x)"
+      ],
+      "correctIndex": 1,
+      "solution": "Chain rule gives factor 2.",
+      "optionRationales": [
+        "Omits chain factor",
+        "Chain rule gives factor 2.",
+        "Wrong function",
+        "Wrong sign"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-065",
+      "chapterId": "tg-mathematics-35",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-35-c4"
+      ],
+      "stem": "Absolute maximum of x³−3x on [−2,2]?",
+      "choices": [
+        "2",
+        "−2",
+        "1",
+        "4"
+      ],
+      "correctIndex": 0,
+      "solution": "Check −2,−1,1,2; values −2,2,−2,2.",
+      "optionRationales": [
+        "Check −2,−1,1,2; values −2,2,−2,2.",
+        "Minimum",
+        "Critical coordinate",
+        "Not attained"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-066",
+      "chapterId": "tg-mathematics-36",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-36-c1"
+      ],
+      "stem": "Integral of 2x/(1+x²) dx?",
+      "choices": [
+        "2ln(1+x²)+C",
+        "arctan x+C",
+        "x²/(1+x²)+C",
+        "ln(1+x²)+C"
+      ],
+      "correctIndex": 3,
+      "solution": "u=1+x², du=2x dx.",
+      "optionRationales": [
+        "Extra factor",
+        "Wrong derivative",
+        "Wrong derivative",
+        "u=1+x², du=2x dx."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-067",
+      "chapterId": "tg-mathematics-37",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-37-c3"
+      ],
+      "stem": "Area under y=x² above x-axis from 0 to 3?",
+      "choices": [
+        "27",
+        "9",
+        "3",
+        "18"
+      ],
+      "correctIndex": 1,
+      "solution": "Integral [x³/3]₀³=9.",
+      "optionRationales": [
+        "No division by 3",
+        "Integral [x³/3]₀³=9.",
+        "Wrong integral",
+        "Doubles area"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-068",
+      "chapterId": "tg-mathematics-38",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-38-c2"
+      ],
+      "stem": "Solve dy/dx=2xy, y(0)=3.",
+      "choices": [
+        "y=3e^(x²)",
+        "y=3e^(2x)",
+        "y=3+x²",
+        "y=e^(x²)+2"
+      ],
+      "correctIndex": 0,
+      "solution": "Separate variables and integrate ln y=x²+C.",
+      "optionRationales": [
+        "Separate variables and integrate ln y=x²+C.",
+        "Wrong exponent",
+        "Fails equation",
+        "Additive constant invalid"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-015",
+      "chapterId": "tg-physics-01",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-01-c2"
+      ],
+      "stem": "Interaction primarily binding quarks in protons?",
+      "choices": [
+        "Weak",
+        "Electromagnetic",
+        "Gravity",
+        "Strong"
+      ],
+      "correctIndex": 3,
+      "solution": "Strong interaction confines quarks.",
+      "optionRationales": [
+        "Beta decay",
+        "Not primary confinement",
+        "Negligible at this scale",
+        "Strong interaction confines quarks."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-016",
+      "chapterId": "tg-physics-02",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-02-c4"
+      ],
+      "stem": "Dimensions of pressure?",
+      "choices": [
+        "MLT⁻²",
+        "ML²T⁻²",
+        "ML⁻¹T⁻²",
+        "M⁻¹LT²"
+      ],
+      "correctIndex": 2,
+      "solution": "Force divided by area.",
+      "optionRationales": [
+        "Force",
+        "Energy",
+        "Force divided by area.",
+        "Inverse pressure"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-017",
+      "chapterId": "tg-linear-motion",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-linear-motion-c1"
+      ],
+      "stem": "Runner moves 40 m east then 15 m west. Displacement?",
+      "choices": [
+        "25 m east",
+        "55 m east",
+        "25 m west",
+        "55 m west"
+      ],
+      "correctIndex": 0,
+      "solution": "Signed sum 40−15 east.",
+      "optionRationales": [
+        "Signed sum 40−15 east.",
+        "Distance not displacement",
+        "Wrong direction",
+        "Wrong magnitude and direction"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-018",
+      "chapterId": "tg-physics-04",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-04-c2"
+      ],
+      "stem": "Horizontal launch at 6 m/s from height 20 m, g=10 m/s², no drag. Range?",
+      "choices": [
+        "6 m",
+        "20 m",
+        "24 m",
+        "12 m"
+      ],
+      "correctIndex": 3,
+      "solution": "Fall time √(2h/g)=2 s; range 12 m.",
+      "optionRationales": [
+        "Uses 1 s",
+        "Height not range",
+        "Uses 4 s",
+        "Fall time √(2h/g)=2 s; range 12 m."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-019",
+      "chapterId": "tg-physics-05",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-05-c3"
+      ],
+      "stem": "5 kg block slides on level surface, kinetic friction coefficient 0.2, g=10. Friction?",
+      "choices": [
+        "1 N",
+        "25 N",
+        "10 N",
+        "50 N"
+      ],
+      "correctIndex": 2,
+      "solution": "μmg=0.2×5×10.",
+      "optionRationales": [
+        "Wrong multiplication",
+        "Wrong coefficient",
+        "μmg=0.2×5×10.",
+        "Normal force"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-020",
+      "chapterId": "tg-physics-06",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-06-c3"
+      ],
+      "stem": "2 kg body at 6 m/s sticks to stationary 4 kg body. Frictionless track. KE lost?",
+      "choices": [
+        "12 J",
+        "24 J",
+        "36 J",
+        "0 J"
+      ],
+      "correctIndex": 1,
+      "solution": "Momentum gives speed 2; initial 36 J, final 12 J, difference 24 J.",
+      "optionRationales": [
+        "Final KE",
+        "Momentum gives speed 2; initial 36 J, final 12 J, difference 24 J.",
+        "Initial KE",
+        "Inelastic collision"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-021",
+      "chapterId": "tg-physics-07",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-07-c2"
+      ],
+      "stem": "Perpendicular 12 N force at distance 0.5 m from pivot. Torque?",
+      "choices": [
+        "24 N m",
+        "12 N m",
+        "0 N m",
+        "6 N m"
+      ],
+      "correctIndex": 3,
+      "solution": "rF=0.5×12.",
+      "optionRationales": [
+        "Divides by arm",
+        "Omits arm",
+        "Parallel force only",
+        "rF=0.5×12."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-022",
+      "chapterId": "tg-physics-08",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-08-c2"
+      ],
+      "stem": "Ideal small-angle pendulum length quadruples at fixed g. Period factor?",
+      "choices": [
+        "4",
+        "1/2",
+        "2",
+        "1"
+      ],
+      "correctIndex": 2,
+      "solution": "T∝√L.",
+      "optionRationales": [
+        "Linear dependence",
+        "Wrong direction",
+        "T∝√L.",
+        "Ignores length"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-023",
+      "chapterId": "tg-physics-09",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-09-c3"
+      ],
+      "stem": "Circular orbit radius quadruples at same central mass. Speed factor?",
+      "choices": [
+        "2",
+        "1/2",
+        "1/4",
+        "1"
+      ],
+      "correctIndex": 1,
+      "solution": "v∝r⁻¹/².",
+      "optionRationales": [
+        "Wrong direction",
+        "v∝r⁻¹/².",
+        "Inverse linear",
+        "Ignores radius"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-024",
+      "chapterId": "tg-physics-10",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-10-c2"
+      ],
+      "stem": "Stress 2×10⁸ Pa, strain 0.001 in elastic region. Young modulus?",
+      "choices": [
+        "2×10¹¹ Pa",
+        "2×10⁵ Pa",
+        "2×10⁸ Pa",
+        "5×10⁻¹² Pa"
+      ],
+      "correctIndex": 0,
+      "solution": "Stress divided by strain.",
+      "optionRationales": [
+        "Stress divided by strain.",
+        "Multiplies",
+        "Omits strain",
+        "Reciprocal"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-025",
+      "chapterId": "tg-physics-11",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-11-c1"
+      ],
+      "stem": "Pressure increase 3 m below water surface, density 1000 kg/m³, g=10?",
+      "choices": [
+        "3000 Pa",
+        "10000 Pa",
+        "30000 Pa",
+        "300 Pa"
+      ],
+      "correctIndex": 2,
+      "solution": "ρgh=30000 Pa.",
+      "optionRationales": [
+        "Omits g",
+        "Omits depth",
+        "ρgh=30000 Pa.",
+        "Omits density"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-026",
+      "chapterId": "tg-physics-12",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-12-c2"
+      ],
+      "stem": "Heat raises 0.5 kg water by 10 K, c=4200 J/kg/K. Amount?",
+      "choices": [
+        "42000 J",
+        "21000 J",
+        "2100 J",
+        "84000 J"
+      ],
+      "correctIndex": 1,
+      "solution": "Q=mcΔT.",
+      "optionRationales": [
+        "Omits mass",
+        "Q=mcΔT.",
+        "Omits ΔT",
+        "Uses 2 kg"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-027",
+      "chapterId": "tg-physics-13",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-13-c1"
+      ],
+      "stem": "Gas absorbs 500 J and does 200 J work. Change in internal energy?",
+      "choices": [
+        "+300 J",
+        "+700 J",
+        "−300 J",
+        "−700 J"
+      ],
+      "correctIndex": 0,
+      "solution": "ΔU=Q−W=300 J.",
+      "optionRationales": [
+        "ΔU=Q−W=300 J.",
+        "Adds work",
+        "Wrong sign",
+        "Wrong sign and operation"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-028",
+      "chapterId": "tg-physics-14",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-14-c2"
+      ],
+      "stem": "Mean translational kinetic energy per ideal gas molecule?",
+      "choices": [
+        "kBT/2",
+        "3RT/2",
+        "3kBT",
+        "3kBT/2"
+      ],
+      "correctIndex": 3,
+      "solution": "Three translational degrees each kBT/2.",
+      "optionRationales": [
+        "One degree",
+        "Per mole",
+        "Factor two too large",
+        "Three translational degrees each kBT/2."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-029",
+      "chapterId": "tg-physics-15",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-15-c3"
+      ],
+      "stem": "Beat frequency of forks 256 Hz and 260 Hz?",
+      "choices": [
+        "258 Hz",
+        "4 Hz",
+        "516 Hz",
+        "2 Hz"
+      ],
+      "correctIndex": 1,
+      "solution": "Absolute difference 4.",
+      "optionRationales": [
+        "Average",
+        "Absolute difference 4.",
+        "Sum",
+        "Half difference"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-030",
+      "chapterId": "tg-physics-16",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-16-c2"
+      ],
+      "stem": "Thin converging lens f=10 cm, real object distance 20 cm. Image distance magnitude?",
+      "choices": [
+        "20 cm",
+        "10 cm",
+        "5 cm",
+        "40 cm"
+      ],
+      "correctIndex": 0,
+      "solution": "1/v=1/10−1/20=1/20.",
+      "optionRationales": [
+        "1/v=1/10−1/20=1/20.",
+        "Focus for distant object",
+        "Wrong reciprocal",
+        "Wrong reciprocal"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-031",
+      "chapterId": "tg-physics-17",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-17-c2"
+      ],
+      "stem": "Young double-slit separation doubles, other parameters fixed. Fringe width factor?",
+      "choices": [
+        "2",
+        "4",
+        "1",
+        "1/2"
+      ],
+      "correctIndex": 3,
+      "solution": "β=λD/d.",
+      "optionRationales": [
+        "Direct dependence",
+        "Squared dependence",
+        "Ignores d",
+        "β=λD/d."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-032",
+      "chapterId": "tg-physics-18",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-18-c1"
+      ],
+      "stem": "Point charge separation triples, force magnitude factor?",
+      "choices": [
+        "1/3",
+        "9",
+        "1/9",
+        "3"
+      ],
+      "correctIndex": 2,
+      "solution": "Inverse square law.",
+      "optionRationales": [
+        "Inverse linear",
+        "Wrong direction",
+        "Inverse square law.",
+        "Wrong direction"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-033",
+      "chapterId": "tg-physics-19",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-19-c3"
+      ],
+      "stem": "Two 6 μF capacitors in series. Equivalent?",
+      "choices": [
+        "3 μF",
+        "12 μF",
+        "6 μF",
+        "36 μF"
+      ],
+      "correctIndex": 0,
+      "solution": "Reciprocal sum 1/3.",
+      "optionRationales": [
+        "Reciprocal sum 1/3.",
+        "Parallel",
+        "One capacitor",
+        "Product"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-034",
+      "chapterId": "tg-physics-20",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-20-c3"
+      ],
+      "stem": "4 Ω resistor carries 3 A. Power?",
+      "choices": [
+        "12 W",
+        "48 W",
+        "9 W",
+        "36 W"
+      ],
+      "correctIndex": 3,
+      "solution": "I²R=9×4.",
+      "optionRationales": [
+        "Voltage",
+        "Incorrect product",
+        "Omits R",
+        "I²R=9×4."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-035",
+      "chapterId": "tg-physics-21",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-21-c1"
+      ],
+      "stem": "2 μC charge moves perpendicular to 0.5 T field at 3 m/s. Force magnitude?",
+      "choices": [
+        "6 μN",
+        "1 μN",
+        "3 μN",
+        "0 μN"
+      ],
+      "correctIndex": 2,
+      "solution": "qvB=2×3×0.5 μN.",
+      "optionRationales": [
+        "Omits B",
+        "Omits v",
+        "qvB=2×3×0.5 μN.",
+        "Perpendicular force not zero"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-036",
+      "chapterId": "tg-physics-22",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-22-c3"
+      ],
+      "stem": "Which class is generally weakly repelled in a magnetic field gradient?",
+      "choices": [
+        "Paramagnetic",
+        "Diamagnetic",
+        "Ferromagnetic",
+        "Perfectly nonmagnetic"
+      ],
+      "correctIndex": 1,
+      "solution": "Induced response opposes field.",
+      "optionRationales": [
+        "Weak attraction",
+        "Induced response opposes field.",
+        "Strong attraction",
+        "No magnetic response"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-037",
+      "chapterId": "tg-physics-23",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-23-c2"
+      ],
+      "stem": "Flux linkage changes 0.12 Wb-turn in 0.04 s. Average emf magnitude?",
+      "choices": [
+        "0.0048 V",
+        "0.48 V",
+        "30 V",
+        "3 V"
+      ],
+      "correctIndex": 3,
+      "solution": "Δ flux linkage / Δt.",
+      "optionRationales": [
+        "Multiplies",
+        "Wrong decimal",
+        "Factor ten",
+        "Δ flux linkage / Δt."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-038",
+      "chapterId": "tg-physics-24",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-24-c3"
+      ],
+      "stem": "Ideal transformer N₁=500, N₂=100, V₁=240 V RMS. V₂?",
+      "choices": [
+        "1200 V",
+        "240 V",
+        "48 V",
+        "24 V"
+      ],
+      "correctIndex": 2,
+      "solution": "Turns ratio 1/5.",
+      "optionRationales": [
+        "Inverts ratio",
+        "Ignores turns",
+        "Turns ratio 1/5.",
+        "Factor ten"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-039",
+      "chapterId": "tg-physics-25",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-25-c2"
+      ],
+      "stem": "Radiation with higher frequency than visible light?",
+      "choices": [
+        "Infrared",
+        "Ultraviolet",
+        "Microwaves",
+        "Radio waves"
+      ],
+      "correctIndex": 1,
+      "solution": "UV has shorter wavelength than visible.",
+      "optionRationales": [
+        "Longer wavelength",
+        "UV has shorter wavelength than visible.",
+        "Longer wavelength",
+        "Longer wavelength"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-040",
+      "chapterId": "tg-physics-26",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-26-c1"
+      ],
+      "stem": "Frequency f above threshold doubles. Change in maximum photoelectron KE?",
+      "choices": [
+        "Increases by hf",
+        "Always exactly doubles",
+        "Unchanged",
+        "Becomes zero"
+      ],
+      "correctIndex": 0,
+      "solution": "K=hf−φ, difference hf.",
+      "optionRationales": [
+        "K=hf−φ, difference hf.",
+        "Ignores work function",
+        "Frequency affects KE",
+        "Still above threshold"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-041",
+      "chapterId": "tg-physics-27",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-27-c2"
+      ],
+      "stem": "Which hydrogen transition emits Balmer photon?",
+      "choices": [
+        "n=2 to 1",
+        "n=2 to 3",
+        "n=3 to 2",
+        "n=4 to 3"
+      ],
+      "correctIndex": 2,
+      "solution": "Balmer transitions end at n=2.",
+      "optionRationales": [
+        "Lyman",
+        "Absorption",
+        "Balmer transitions end at n=2.",
+        "Paschen"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-042",
+      "chapterId": "tg-physics-28",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-28-c2"
+      ],
+      "stem": "Half-life 6 h. Fraction remaining after 18 h?",
+      "choices": [
+        "1/3",
+        "1/8",
+        "1/6",
+        "1/2"
+      ],
+      "correctIndex": 1,
+      "solution": "Three half-lives (1/2)³.",
+      "optionRationales": [
+        "Time ratio",
+        "Three half-lives (1/2)³.",
+        "Uses half-life value",
+        "One half-life"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-043",
+      "chapterId": "tg-physics-29",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-29-c4"
+      ],
+      "stem": "NAND output for inputs 1,1?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "Undefined"
+      ],
+      "correctIndex": 0,
+      "solution": "Negation of AND gives zero.",
+      "optionRationales": [
+        "Negation of AND gives zero.",
+        "AND output",
+        "Not binary",
+        "Defined"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-044",
+      "chapterId": "tg-physics-30",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-30-c4"
+      ],
+      "stem": "Quarter-wave antenna at 100 MHz, c=3×10⁸ m/s. Length?",
+      "choices": [
+        "3 m",
+        "1.5 m",
+        "0.3 m",
+        "0.75 m"
+      ],
+      "correctIndex": 3,
+      "solution": "λ=3 m, λ/4=0.75 m.",
+      "optionRationales": [
+        "Full wavelength",
+        "Half wavelength",
+        "Wrong conversion",
+        "λ=3 m, λ/4=0.75 m."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-029",
+      "chapterId": "tg-atomic-structure",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-atomic-structure-c4"
+      ],
+      "stem": "Electron configuration of Mg, Z=12?",
+      "choices": [
+        "[Ne]3p²",
+        "[Ne]3s²",
+        "[Ar]3s²",
+        "[Ne]3s¹"
+      ],
+      "correctIndex": 1,
+      "solution": "10 core electrons, two in 3s.",
+      "optionRationales": [
+        "Fills 3p first",
+        "10 core electrons, two in 3s.",
+        "Core too large",
+        "Only 11 electrons"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-030",
+      "chapterId": "tg-chemistry-02",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-02-c2"
+      ],
+      "stem": "Effective nuclear charge on valence electrons generally does what across a period?",
+      "choices": [
+        "Increases",
+        "Decreases",
+        "Exactly constant",
+        "Becomes zero"
+      ],
+      "correctIndex": 0,
+      "solution": "Rising nuclear charge partly shielded by same-shell electrons.",
+      "optionRationales": [
+        "Rising nuclear charge partly shielded by same-shell electrons.",
+        "Opposite trend",
+        "Shielding incomplete",
+        "Attraction persists"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-031",
+      "chapterId": "tg-chemistry-03",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-03-c2"
+      ],
+      "stem": "Ideal isolated molecule with trigonal planar geometry?",
+      "choices": [
+        "NH₃",
+        "H₂O",
+        "CH₄",
+        "BF₃"
+      ],
+      "correctIndex": 3,
+      "solution": "Three bonding domains, no central lone pair.",
+      "optionRationales": [
+        "Pyramidal",
+        "Bent",
+        "Tetrahedral",
+        "Three bonding domains, no central lone pair."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-032",
+      "chapterId": "tg-chemistry-04",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-04-c1"
+      ],
+      "stem": "Ideal gas at constant pressure occupies 6 L at 300 K. Volume at 400 K?",
+      "choices": [
+        "4.5 L",
+        "6 L",
+        "8 L",
+        "24 L"
+      ],
+      "correctIndex": 2,
+      "solution": "6×400/300.",
+      "optionRationales": [
+        "Inverts ratio",
+        "Ignores temperature",
+        "6×400/300.",
+        "Incorrect ratio"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-033",
+      "chapterId": "tg-chemistry-05",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-05-c1"
+      ],
+      "stem": "Moles in 36 g water, M=18 g/mol?",
+      "choices": [
+        "2 mol",
+        "18 mol",
+        "648 mol",
+        "0.5 mol"
+      ],
+      "correctIndex": 0,
+      "solution": "36/18=2.",
+      "optionRationales": [
+        "36/18=2.",
+        "Molar mass",
+        "Multiplies",
+        "Inverts ratio"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-034",
+      "chapterId": "tg-chemistry-06",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-06-c2"
+      ],
+      "stem": "Reaction ΔH=−80 kJ/mol. Reverse reaction ΔH?",
+      "choices": [
+        "−80 kJ/mol",
+        "0 kJ/mol",
+        "+160 kJ/mol",
+        "+80 kJ/mol"
+      ],
+      "correctIndex": 3,
+      "solution": "Reverse sign, same magnitude.",
+      "optionRationales": [
+        "Fails to reverse",
+        "Not zero",
+        "Doubles",
+        "Reverse sign, same magnitude."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-035",
+      "chapterId": "tg-chemistry-07",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-07-c3"
+      ],
+      "stem": "pH of ideal dilute 0.001 M HCl at 25°C ignoring water autoionisation?",
+      "choices": [
+        "11",
+        "1",
+        "3",
+        "0.001"
+      ],
+      "correctIndex": 2,
+      "solution": "−log₁₀(10⁻³)=3.",
+      "optionRationales": [
+        "pOH",
+        "Wrong exponent",
+        "−log₁₀(10⁻³)=3.",
+        "Concentration"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-036",
+      "chapterId": "tg-chemistry-08",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-08-c3"
+      ],
+      "stem": "Oxidation state of oxygen in H₂O₂?",
+      "choices": [
+        "−2",
+        "−1",
+        "0",
+        "+1"
+      ],
+      "correctIndex": 1,
+      "solution": "Two H contribute +2, so each O −1.",
+      "optionRationales": [
+        "Normal oxide not peroxide",
+        "Two H contribute +2, so each O −1.",
+        "Violates neutrality",
+        "Wrong sign"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-037",
+      "chapterId": "tg-chemistry-09",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-09-c2"
+      ],
+      "stem": "Which element forms typical alkaline-earth chloride MCl₂?",
+      "choices": [
+        "Sodium",
+        "Potassium",
+        "Lithium",
+        "Strontium"
+      ],
+      "correctIndex": 3,
+      "solution": "Sr forms Sr²⁺.",
+      "optionRationales": [
+        "Group 1",
+        "Group 1",
+        "Group 1",
+        "Sr forms Sr²⁺."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-038",
+      "chapterId": "tg-chemistry-10",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-10-c1"
+      ],
+      "stem": "Which group 13 element is a metalloid?",
+      "choices": [
+        "Aluminium",
+        "Gallium",
+        "Boron",
+        "Indium"
+      ],
+      "correctIndex": 2,
+      "solution": "Boron is a metalloid.",
+      "optionRationales": [
+        "Metal",
+        "Metal",
+        "Boron is a metalloid.",
+        "Metal"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-039",
+      "chapterId": "tg-chemistry-11",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-11-c2"
+      ],
+      "stem": "Which carbon allotrope consists of layered sp² carbon?",
+      "choices": [
+        "Diamond",
+        "Graphite",
+        "Solid neon",
+        "Quartz"
+      ],
+      "correctIndex": 1,
+      "solution": "Graphene-like sheets stack in graphite.",
+      "optionRationales": [
+        "sp³ network",
+        "Graphene-like sheets stack in graphite.",
+        "Not carbon",
+        "Silicon dioxide"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-040",
+      "chapterId": "tg-chemistry-12",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-12-c3"
+      ],
+      "stem": "Core principle of green chemistry?",
+      "choices": [
+        "Prevent waste at source",
+        "Maximise waste before treatment",
+        "Ignore solvent hazards",
+        "Default to energy-intensive processes"
+      ],
+      "correctIndex": 0,
+      "solution": "Design processes to prevent waste and reduce hazards.",
+      "optionRationales": [
+        "Design processes to prevent waste and reduce hazards.",
+        "Waste prevention preferred",
+        "Hazards matter",
+        "Efficiency matters"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-041",
+      "chapterId": "tg-chemistry-13",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-13-c2"
+      ],
+      "stem": "Which pair are constitutional isomers?",
+      "choices": [
+        "Ethane and ethene",
+        "Methane and ethane",
+        "Ethanol and dimethyl ether",
+        "Propane and propene"
+      ],
+      "correctIndex": 2,
+      "solution": "Both C₂H₆O with different connectivity.",
+      "optionRationales": [
+        "Different formulas",
+        "Different carbon count",
+        "Both C₂H₆O with different connectivity.",
+        "Different hydrogen count"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-042",
+      "chapterId": "tg-chemistry-14",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-14-c2"
+      ],
+      "stem": "Ideal FCC equal-sphere packing efficiency approximately?",
+      "choices": [
+        "52%",
+        "74%",
+        "68%",
+        "100%"
+      ],
+      "correctIndex": 1,
+      "solution": "π/(3√2)≈0.74.",
+      "optionRationales": [
+        "Simple cubic",
+        "π/(3√2)≈0.74.",
+        "BCC",
+        "Voids remain"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-043",
+      "chapterId": "tg-chemistry-15",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-15-c3"
+      ],
+      "stem": "Dilute ideal non-electrolyte molality doubles. Freezing depression factor?",
+      "choices": [
+        "2",
+        "4",
+        "1/2",
+        "1"
+      ],
+      "correctIndex": 0,
+      "solution": "ΔTf=Kf m.",
+      "optionRationales": [
+        "ΔTf=Kf m.",
+        "Squared dependence",
+        "Wrong direction",
+        "Ignores molality"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-044",
+      "chapterId": "tg-chemistry-16",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-16-c1"
+      ],
+      "stem": "Cathode E°red=+0.80 V, anode E°red=−0.20 V. E°cell?",
+      "choices": [
+        "0.60 V",
+        "−1.00 V",
+        "−0.60 V",
+        "1.00 V"
+      ],
+      "correctIndex": 3,
+      "solution": "Subtract anode potential.",
+      "optionRationales": [
+        "Adds potentials",
+        "Reverses electrodes",
+        "Wrong signs",
+        "Subtract anode potential."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-045",
+      "chapterId": "tg-chemistry-17",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-17-c3"
+      ],
+      "stem": "Characteristic observation of many colloidal dispersions?",
+      "choices": [
+        "Never interacts with light",
+        "Tyndall scattering",
+        "Instant complete sedimentation",
+        "All particles are individual ions"
+      ],
+      "correctIndex": 1,
+      "solution": "Colloidal particles scatter light.",
+      "optionRationales": [
+        "Scattering occurs",
+        "Colloidal particles scatter light.",
+        "Often stable",
+        "True solution"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-046",
+      "chapterId": "tg-chemistry-18",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-18-c3"
+      ],
+      "stem": "What does a conventional Ellingham diagram plot?",
+      "choices": [
+        "Standard Gibbs energy of oxide formation versus temperature",
+        "Atomic mass versus atomic number",
+        "pH versus concentration",
+        "Current versus voltage"
+      ],
+      "correctIndex": 0,
+      "solution": "Compares oxide thermodynamic stability with temperature.",
+      "optionRationales": [
+        "Compares oxide thermodynamic stability with temperature.",
+        "Periodic data",
+        "Acid-base data",
+        "Electrical data"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-047",
+      "chapterId": "tg-chemistry-20",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-20-c2"
+      ],
+      "stem": "Co oxidation state in [Co(NH₃)₆]³⁺?",
+      "choices": [
+        "0",
+        "+6",
+        "+3",
+        "−3"
+      ],
+      "correctIndex": 2,
+      "solution": "NH₃ neutral, charge +3 belongs to Co.",
+      "optionRationales": [
+        "Ignores charge",
+        "Coordination number",
+        "NH₃ neutral, charge +3 belongs to Co.",
+        "Wrong sign"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-048",
+      "chapterId": "tg-chemistry-21",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-21-c3"
+      ],
+      "stem": "Monomer of natural rubber?",
+      "choices": [
+        "Isoprene",
+        "Ethene",
+        "Styrene",
+        "Tetrafluoroethene"
+      ],
+      "correctIndex": 0,
+      "solution": "Natural rubber is predominantly cis-1,4-polyisoprene.",
+      "optionRationales": [
+        "Natural rubber is predominantly cis-1,4-polyisoprene.",
+        "Polyethylene",
+        "Polystyrene",
+        "PTFE"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-049",
+      "chapterId": "tg-chemistry-22",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-22-c2"
+      ],
+      "stem": "Linkage joining amino acids in protein?",
+      "choices": [
+        "Glycosidic",
+        "Phosphodiester",
+        "Metallic",
+        "Peptide"
+      ],
+      "correctIndex": 3,
+      "solution": "Amide linkage between amino and carboxyl groups.",
+      "optionRationales": [
+        "Sugar linkage",
+        "Nucleotide linkage",
+        "Not protein backbone",
+        "Amide linkage between amino and carboxyl groups."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-050",
+      "chapterId": "tg-chemistry-23",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-23-c2"
+      ],
+      "stem": "Intended role of a food preservative?",
+      "choices": [
+        "Provide every essential nutrient",
+        "Sterilise every food instantly",
+        "Delay spoilage",
+        "Replace refrigeration in all cases"
+      ],
+      "correctIndex": 2,
+      "solution": "Inhibits particular spoilage processes under intended conditions.",
+      "optionRationales": [
+        "Not primary role",
+        "Overstates effect",
+        "Inhibits particular spoilage processes under intended conditions.",
+        "Storage still matters"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-051",
+      "chapterId": "tg-chemistry-24",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-24-c1"
+      ],
+      "stem": "Shortest C–halogen bond in methyl halides?",
+      "choices": [
+        "C–Cl",
+        "C–F",
+        "C–Br",
+        "C–I"
+      ],
+      "correctIndex": 1,
+      "solution": "F is smallest halogen.",
+      "optionRationales": [
+        "Larger atom",
+        "F is smallest halogen.",
+        "Larger atom",
+        "Largest listed"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-052",
+      "chapterId": "tg-chemistry-25",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-25-c2"
+      ],
+      "stem": "Functional group of ethanal?",
+      "choices": [
+        "Ketone",
+        "Carboxylic acid",
+        "Ether",
+        "Aldehyde"
+      ],
+      "correctIndex": 3,
+      "solution": "CH₃CHO has terminal –CHO.",
+      "optionRationales": [
+        "Internal carbonyl",
+        "–COOH",
+        "C–O–C",
+        "CH₃CHO has terminal –CHO."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-053",
+      "chapterId": "tg-chemistry-26",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-26-c1"
+      ],
+      "stem": "Primary amine?",
+      "choices": [
+        "(CH₃)₂NH",
+        "(CH₃)₃N",
+        "CH₃NH₂",
+        "CH₃CONH₂"
+      ],
+      "correctIndex": 2,
+      "solution": "One organic group on N, two H.",
+      "optionRationales": [
+        "Secondary",
+        "Tertiary",
+        "One organic group on N, two H.",
+        "Amide"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-013",
+      "chapterId": "tg-botany-01",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-01-c1"
+      ],
+      "stem": "Rank immediately containing related genera?",
+      "choices": [
+        "Species",
+        "Family",
+        "Order",
+        "Class"
+      ],
+      "correctIndex": 1,
+      "solution": "Genera grouped into families.",
+      "optionRationales": [
+        "Below genus",
+        "Genera grouped into families.",
+        "Contains families",
+        "Contains orders"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-014",
+      "chapterId": "tg-botany-02",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-02-c1"
+      ],
+      "stem": "Potato tuber is modified which organ?",
+      "choices": [
+        "Stem",
+        "Root",
+        "Leaf",
+        "Flower"
+      ],
+      "correctIndex": 0,
+      "solution": "Eyes are buds on underground stem.",
+      "optionRationales": [
+        "Eyes are buds on underground stem.",
+        "Sweet potato is root",
+        "Not leaf",
+        "Not flower"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-015",
+      "chapterId": "tg-plant-reproduction",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-plant-reproduction-c3"
+      ],
+      "stem": "Transfer of pollen from anther to stigma?",
+      "choices": [
+        "Germination",
+        "Fertilisation",
+        "Pollination",
+        "Transpiration"
+      ],
+      "correctIndex": 2,
+      "solution": "Transfer precedes possible gamete fusion.",
+      "optionRationales": [
+        "Growth",
+        "Gamete fusion",
+        "Transfer precedes possible gamete fusion.",
+        "Water vapour loss"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-016",
+      "chapterId": "tg-botany-04",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-04-c2"
+      ],
+      "stem": "Typical Liliaceae flower feature?",
+      "choices": [
+        "Papilionaceous corolla",
+        "Six tepals",
+        "Five epipetalous stamens",
+        "No perianth in all species"
+      ],
+      "correctIndex": 1,
+      "solution": "Two whorls of three tepals.",
+      "optionRationales": [
+        "Papilionoid Fabaceae",
+        "Two whorls of three tepals.",
+        "Typical Solanaceae",
+        "Perianth usually present"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-017",
+      "chapterId": "tg-botany-05",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-05-c4"
+      ],
+      "stem": "When do homologous chromosomes separate during meiosis?",
+      "choices": [
+        "Anaphase I",
+        "Anaphase II",
+        "Metaphase II",
+        "Prophase II"
+      ],
+      "correctIndex": 0,
+      "solution": "Homologs disjoin first division.",
+      "optionRationales": [
+        "Homologs disjoin first division.",
+        "Sister chromatids",
+        "Alignment",
+        "Preparatory stage"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-018",
+      "chapterId": "tg-botany-06",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-06-c1"
+      ],
+      "stem": "Tissue transporting assimilates from source to sink?",
+      "choices": [
+        "Xylem",
+        "Cork",
+        "Collenchyma",
+        "Phloem"
+      ],
+      "correctIndex": 3,
+      "solution": "Phloem translocates sugars.",
+      "optionRationales": [
+        "Water and minerals mainly",
+        "Protection",
+        "Support",
+        "Phloem translocates sugars."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-019",
+      "chapterId": "tg-botany-07",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-07-c2"
+      ],
+      "stem": "Ecological succession means what?",
+      "choices": [
+        "Daily stomatal opening",
+        "Directional community change over time",
+        "Movement of one animal",
+        "Immediate unchanging equilibrium"
+      ],
+      "correctIndex": 1,
+      "solution": "Community composition changes over time.",
+      "optionRationales": [
+        "Physiological response",
+        "Community composition changes over time.",
+        "Individual movement",
+        "Succession entails change"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-020",
+      "chapterId": "tg-botany-08",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-08-c4"
+      ],
+      "stem": "Direct CO₂ acceptor in Calvin cycle?",
+      "choices": [
+        "RuBP",
+        "PEP in every C3 chloroplast",
+        "Glucose",
+        "Oxygen"
+      ],
+      "correctIndex": 0,
+      "solution": "Rubisco adds CO₂ to ribulose-1,5-bisphosphate.",
+      "optionRationales": [
+        "Rubisco adds CO₂ to ribulose-1,5-bisphosphate.",
+        "Initial C4 acceptor",
+        "Not direct acceptor",
+        "Not carbon acceptor"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-021",
+      "chapterId": "tg-botany-09",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-09-c3"
+      ],
+      "stem": "Temperate bacteriophage in lysogeny does what?",
+      "choices": [
+        "Always immediately lyses host",
+        "Becomes chloroplast",
+        "Replicates independently of host",
+        "Persists with host genetic material"
+      ],
+      "correctIndex": 3,
+      "solution": "Prophage persists without immediate lysis.",
+      "optionRationales": [
+        "Lytic cycle",
+        "Unrelated organelle",
+        "Host machinery required",
+        "Prophage persists without immediate lysis."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-022",
+      "chapterId": "tg-botany-10",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-10-c1"
+      ],
+      "stem": "Aa×Aa complete dominance. Recessive phenotype fraction?",
+      "choices": [
+        "1/2",
+        "3/4",
+        "1/4",
+        "1"
+      ],
+      "correctIndex": 2,
+      "solution": "Only aa among AA,Aa,Aa,aa.",
+      "optionRationales": [
+        "Heterozygotes",
+        "Dominant phenotype",
+        "Only aa among AA,Aa,Aa,aa.",
+        "Not all"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-023",
+      "chapterId": "tg-botany-11",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-11-c1"
+      ],
+      "stem": "Enzyme synthesising DNA from DNA template?",
+      "choices": [
+        "DNA polymerase",
+        "RNA polymerase",
+        "Pepsin",
+        "Lipase"
+      ],
+      "correctIndex": 0,
+      "solution": "Extends DNA using deoxyribonucleotides.",
+      "optionRationales": [
+        "Extends DNA using deoxyribonucleotides.",
+        "Synthesises RNA",
+        "Protein digestion",
+        "Lipid digestion"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-024",
+      "chapterId": "tg-botany-12",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-12-c2"
+      ],
+      "stem": "Principal use of PCR?",
+      "choices": [
+        "Translate mRNA",
+        "Measure water potential",
+        "Dissect xylem",
+        "Amplify selected DNA region"
+      ],
+      "correctIndex": 3,
+      "solution": "Repeated denaturation, annealing, extension amplify DNA.",
+      "optionRationales": [
+        "Ribosome function",
+        "Not osmosis assay",
+        "Not dissection",
+        "Repeated denaturation, annealing, extension amplify DNA."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-025",
+      "chapterId": "tg-botany-13",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-13-c5"
+      ],
+      "stem": "Typical nitrogen-fixing association in legume root nodules?",
+      "choices": [
+        "Yeast",
+        "Lichen photobiont only",
+        "Rhizobia",
+        "Malaria parasite"
+      ],
+      "correctIndex": 2,
+      "solution": "Rhizobia fix nitrogen in compatible nodules.",
+      "optionRationales": [
+        "Fermentation",
+        "Not typical nodule association",
+        "Rhizobia fix nitrogen in compatible nodules.",
+        "Unrelated parasite"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-015",
+      "chapterId": "tg-zoology-01",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-01-c1"
+      ],
+      "stem": "Genus in Panthera leo?",
+      "choices": [
+        "leo",
+        "Panthera",
+        "Both words together",
+        "Neither"
+      ],
+      "correctIndex": 1,
+      "solution": "First word genus, second specific epithet.",
+      "optionRationales": [
+        "Epithet",
+        "First word genus, second specific epithet.",
+        "Species name",
+        "Genus present"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-016",
+      "chapterId": "tg-zoology-02",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-02-c2"
+      ],
+      "stem": "True coelom is completely lined by tissue derived from?",
+      "choices": [
+        "Ectoderm only",
+        "Endoderm only",
+        "No tissue",
+        "Mesoderm"
+      ],
+      "correctIndex": 3,
+      "solution": "Mesodermal lining defines true coelom.",
+      "optionRationales": [
+        "Wrong germ layer",
+        "Wrong germ layer",
+        "No complete lining",
+        "Mesodermal lining defines true coelom."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-017",
+      "chapterId": "tg-zoology-03",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-03-c1"
+      ],
+      "stem": "Phylum characterised by jointed appendages and chitinous exoskeleton?",
+      "choices": [
+        "Annelida",
+        "Cnidaria",
+        "Arthropoda",
+        "Porifera"
+      ],
+      "correctIndex": 2,
+      "solution": "Characteristic arthropod features.",
+      "optionRationales": [
+        "Segmented worms",
+        "Stinging cells",
+        "Characteristic arthropod features.",
+        "Sponges"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-018",
+      "chapterId": "tg-zoology-04",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-04-c2"
+      ],
+      "stem": "Number of chambers in typical adult frog heart?",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "correctIndex": 1,
+      "solution": "Two atria, one ventricle.",
+      "optionRationales": [
+        "Typical fish",
+        "Two atria, one ventricle.",
+        "Typical mammals/birds",
+        "Not frog"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-019",
+      "chapterId": "tg-zoology-05",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-05-c1"
+      ],
+      "stem": "Typical Paramecium locomotory structures?",
+      "choices": [
+        "Cilia",
+        "Pseudopodia only",
+        "Tube feet",
+        "Jointed legs"
+      ],
+      "correctIndex": 0,
+      "solution": "Cilia beat in coordinated patterns.",
+      "optionRationales": [
+        "Cilia beat in coordinated patterns.",
+        "Amoeboid",
+        "Echinoderm",
+        "Arthropod"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-020",
+      "chapterId": "tg-zoology-06",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-06-c2"
+      ],
+      "stem": "Pathogen causing tuberculosis?",
+      "choices": [
+        "Plasmodium vivax",
+        "Influenza virus",
+        "Mycobacterium tuberculosis",
+        "Entamoeba histolytica"
+      ],
+      "correctIndex": 2,
+      "solution": "Bacteria of M. tuberculosis complex cause TB.",
+      "optionRationales": [
+        "Malaria",
+        "Influenza",
+        "Bacteria of M. tuberculosis complex cause TB.",
+        "Amoebiasis"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-021",
+      "chapterId": "tg-zoology-07",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-07-c3"
+      ],
+      "stem": "Ommatidium is what?",
+      "choices": [
+        "Excretory tubule",
+        "Visual unit of compound eye",
+        "Respiratory opening",
+        "Digestive enzyme"
+      ],
+      "correctIndex": 1,
+      "solution": "Compound eyes have repeated optical units.",
+      "optionRationales": [
+        "Malpighian tubule",
+        "Compound eyes have repeated optical units.",
+        "Spiracle",
+        "Not enzyme"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-022",
+      "chapterId": "tg-zoology-08",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-08-c3"
+      ],
+      "stem": "Why does energy generally decline at successive trophic levels?",
+      "choices": [
+        "Metabolism and heat dissipation",
+        "Energy entirely recycled",
+        "Consumers create energy",
+        "Producers absorb no energy"
+      ],
+      "correctIndex": 0,
+      "solution": "Only part of consumed energy becomes new biomass.",
+      "optionRationales": [
+        "Only part of consumed energy becomes new biomass.",
+        "Matter cycles, energy flows",
+        "Violates conservation",
+        "Producers capture energy"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-023",
+      "chapterId": "tg-zoology-09",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-09-c3"
+      ],
+      "stem": "Most oxygen in normal human blood carried by?",
+      "choices": [
+        "Dissolved plasma only",
+        "Platelets",
+        "Fibrin",
+        "Haemoglobin in erythrocytes"
+      ],
+      "correctIndex": 3,
+      "solution": "Oxygen reversibly binds haemoglobin.",
+      "optionRationales": [
+        "Small fraction dissolved",
+        "Clotting cells",
+        "Clotting protein",
+        "Oxygen reversibly binds haemoglobin."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-024",
+      "chapterId": "tg-circulation",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-circulation-c3"
+      ],
+      "stem": "Where does glomerular filtration begin?",
+      "choices": [
+        "Collecting duct only",
+        "Glomerulus into Bowman capsule",
+        "Loop of Henle only",
+        "Ureter"
+      ],
+      "correctIndex": 1,
+      "solution": "Pressure drives filtrate into Bowman space.",
+      "optionRationales": [
+        "Later processing",
+        "Pressure drives filtrate into Bowman space.",
+        "Later processing",
+        "Final urine transport"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-025",
+      "chapterId": "tg-zoology-11",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-11-c2"
+      ],
+      "stem": "Ion entering during typical axonal depolarisation?",
+      "choices": [
+        "Na⁺",
+        "K⁺ predominantly",
+        "Cl⁻ predominantly",
+        "CaCO₃"
+      ],
+      "correctIndex": 0,
+      "solution": "Voltage-gated sodium channels permit influx.",
+      "optionRationales": [
+        "Voltage-gated sodium channels permit influx.",
+        "K efflux commonly repolarises",
+        "Often hyperpolarising",
+        "Not channel ion"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-026",
+      "chapterId": "tg-zoology-12",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-12-c1"
+      ],
+      "stem": "Hormone lowering blood glucose through uptake and storage?",
+      "choices": [
+        "Glucagon",
+        "Adrenaline",
+        "Cortisol",
+        "Insulin"
+      ],
+      "correctIndex": 3,
+      "solution": "Insulin promotes uptake and storage.",
+      "optionRationales": [
+        "Raises glucose",
+        "Often raises glucose",
+        "Promotes glucose production",
+        "Insulin promotes uptake and storage."
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-027",
+      "chapterId": "tg-zoology-13",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-13-c3"
+      ],
+      "stem": "Temporary organ mediating maternal-fetal exchange?",
+      "choices": [
+        "Ovary",
+        "Pituitary",
+        "Placenta",
+        "Ureter"
+      ],
+      "correctIndex": 2,
+      "solution": "Placenta supports gas, nutrient and waste exchange.",
+      "optionRationales": [
+        "Oocytes/hormones",
+        "Endocrine gland",
+        "Placenta supports gas, nutrient and waste exchange.",
+        "Urine transport"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-028",
+      "chapterId": "tg-zoology-14",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-14-c2"
+      ],
+      "stem": "Parents Iᴬi and Iᴮi. Possible ABO phenotypes?",
+      "choices": [
+        "A B AB O",
+        "A B only",
+        "AB only",
+        "O only"
+      ],
+      "correctIndex": 0,
+      "solution": "Four combinations yield all four phenotypes.",
+      "optionRationales": [
+        "Four combinations yield all four phenotypes.",
+        "Misses AB/O",
+        "Misses three",
+        "Misses three"
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-029",
+      "chapterId": "tg-zoology-15",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-15-c3"
+      ],
+      "stem": "Hardy–Weinberg population q=0.2. Recessive homozygote frequency?",
+      "choices": [
+        "0.2",
+        "0.16",
+        "0.8",
+        "0.04"
+      ],
+      "correctIndex": 3,
+      "solution": "q²=0.04.",
+      "optionRationales": [
+        "Allele frequency",
+        "Incorrect square",
+        "Dominant allele frequency",
+        "q²=0.04."
+      ],
+      "difficulty": "application",
+      "targetSeconds": 65,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-030",
+      "chapterId": "tg-zoology-16",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-16-c2"
+      ],
+      "stem": "Imaging technique using high-frequency sound?",
+      "choices": [
+        "Plain X-ray",
+        "CT",
+        "Ultrasonography",
+        "MRI"
+      ],
+      "correctIndex": 2,
+      "solution": "Reflected acoustic waves form images.",
+      "optionRationales": [
+        "Ionising radiation",
+        "X-rays",
+        "Reflected acoustic waves form images.",
+        "Magnetic fields and radiofrequency"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-054",
+      "chapterId": "tg-chemistry-19",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-19-c2"
+      ],
+      "stem": "Which listed gas is a noble gas?",
+      "choices": [
+        "Chlorine",
+        "Argon",
+        "Nitrogen",
+        "Oxygen"
+      ],
+      "correctIndex": 1,
+      "solution": "Argon belongs to group 18.",
+      "optionRationales": [
+        "Halogen",
+        "Argon belongs to group 18.",
+        "Group 15",
+        "Group 16"
+      ],
+      "difficulty": "foundation",
+      "targetSeconds": 45,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-069",
+      "chapterId": "tg-mathematics-15",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-15-c3"
+      ],
+      "stem": "Triangle sides 5,5,6. Find inradius.",
+      "choices": [
+        "1.5",
+        "2",
+        "4",
+        "3"
+      ],
+      "correctIndex": 0,
+      "solution": "Altitude=4, area=12, semiperimeter=8, r=12/8.",
+      "optionRationales": [
+        "Altitude=4, area=12, semiperimeter=8, r=12/8.",
+        "Half altitude",
+        "Altitude",
+        "Half base"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-070",
+      "chapterId": "tg-mathematics-20",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-20-c1"
+      ],
+      "stem": "X takes 0,1,2 with probabilities 1/4,1/2,1/4. Variance?",
+      "choices": [
+        "1",
+        "3/2",
+        "1/4",
+        "1/2"
+      ],
+      "correctIndex": 3,
+      "solution": "Mean 1, second moment 1.5, variance 0.5.",
+      "optionRationales": [
+        "Mean",
+        "Second moment",
+        "Wrong subtraction",
+        "Mean 1, second moment 1.5, variance 0.5."
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-math-071",
+      "chapterId": "tg-mathematics-26",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-26-c1"
+      ],
+      "stem": "Circles x²+y²=25 and (x−6)²+y²=25 intersect. Common chord length?",
+      "choices": [
+        "6",
+        "10",
+        "8",
+        "4"
+      ],
+      "correctIndex": 2,
+      "solution": "Radical axis x=3; y=±4; length 8.",
+      "optionRationales": [
+        "Centre separation",
+        "Diameter",
+        "Radical axis x=3; y=±4; length 8.",
+        "Half chord"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-045",
+      "chapterId": "tg-physics-04",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-04-c2"
+      ],
+      "stem": "Projectile at 20 m/s and 30° above level ground, g=10 m/s², no drag. Max height and flight time?",
+      "choices": [
+        "5 m and 2 s",
+        "10 m and 2 s",
+        "5 m and 1 s",
+        "20 m and 4 s"
+      ],
+      "correctIndex": 0,
+      "solution": "Vertical speed=10; H=100/20=5, T=2×10/10=2.",
+      "optionRationales": [
+        "Vertical speed=10; H=100/20=5, T=2×10/10=2.",
+        "Omits factor 2",
+        "Time to peak",
+        "Uses full launch speed"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-046",
+      "chapterId": "tg-physics-08",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-08-c1"
+      ],
+      "stem": "0.5 kg mass on spring k=200 N/m oscillates with amplitude 0.1 m. Max speed and energy?",
+      "choices": [
+        "4 m/s and 1 J",
+        "2 m/s and 2 J",
+        "20 m/s and 1 J",
+        "2 m/s and 1 J"
+      ],
+      "correctIndex": 3,
+      "solution": "ω=20 rad/s, vmax=ωA=2, E=kA²/2=1.",
+      "optionRationales": [
+        "Wrong speed",
+        "Omits half in energy",
+        "Angular not linear speed",
+        "ω=20 rad/s, vmax=ωA=2, E=kA²/2=1."
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-phys-047",
+      "chapterId": "tg-physics-19",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-19-c3"
+      ],
+      "stem": "Two 4 μF capacitors in parallel across 12 V. Stored energy?",
+      "choices": [
+        "288 μJ",
+        "1152 μJ",
+        "576 μJ",
+        "48 μJ"
+      ],
+      "correctIndex": 2,
+      "solution": "Ceq=8 μF; E=CV²/2.",
+      "optionRationales": [
+        "One capacitor",
+        "Omits half",
+        "Ceq=8 μF; E=CV²/2.",
+        "Charge magnitude not energy"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-055",
+      "chapterId": "tg-chemistry-05",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-05-c3"
+      ],
+      "stem": "4 g H₂ and 16 g O₂ react to completion. Molar masses 2,32,18 g/mol respectively for H₂,O₂,H₂O. Water mass?",
+      "choices": [
+        "36 g",
+        "18 g",
+        "20 g",
+        "9 g"
+      ],
+      "correctIndex": 1,
+      "solution": "2 mol H₂ and 0.5 mol O₂; oxygen limits formation to 1 mol water.",
+      "optionRationales": [
+        "Assumes all H₂ reacts",
+        "2 mol H₂ and 0.5 mol O₂; oxygen limits formation to 1 mol water.",
+        "Includes excess H₂",
+        "Wrong mole ratio"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-056",
+      "chapterId": "tg-chemistry-07",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-07-c3"
+      ],
+      "stem": "100 mL 0.10 M HCl mixed with 100 mL 0.08 M NaOH; ideal dilute solution at 25°C, additive volumes. pH?",
+      "choices": [
+        "1",
+        "7",
+        "12",
+        "2"
+      ],
+      "correctIndex": 3,
+      "solution": "Excess H⁺=0.002 mol in 0.2 L, concentration 0.01 M.",
+      "optionRationales": [
+        "Ignores neutralisation",
+        "Acid remains",
+        "Basic result",
+        "Excess H⁺=0.002 mol in 0.2 L, concentration 0.01 M."
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-chem-057",
+      "chapterId": "tg-chemistry-15",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-15-c3"
+      ],
+      "stem": "18 g glucose (180 g/mol) in 0.5 kg water; Kf=1.86 K kg/mol, ideal dilute. Freezing depression?",
+      "choices": [
+        "0.186 K",
+        "1.86 K",
+        "0.372 K",
+        "3.72 K"
+      ],
+      "correctIndex": 2,
+      "solution": "0.1 mol / 0.5 kg=0.2 molal; multiply Kf.",
+      "optionRationales": [
+        "Uses moles only",
+        "Assumes 1 molal",
+        "0.1 mol / 0.5 kg=0.2 molal; multiply Kf.",
+        "Factor ten"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-026",
+      "chapterId": "tg-botany-08",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-08-c1"
+      ],
+      "stem": "Cell Ψs=−0.8 MPa, Ψp=0.3 MPa; external Ψw=−0.7 MPa. Cell potential and initial water movement?",
+      "choices": [
+        "−1.1 MPa inward",
+        "−0.5 MPa outward",
+        "−0.5 MPa inward",
+        "−0.7 MPa no movement"
+      ],
+      "correctIndex": 1,
+      "solution": "Cell Ψw=−0.5; water moves to lower external potential.",
+      "optionRationales": [
+        "Subtracts pressure",
+        "Cell Ψw=−0.5; water moves to lower external potential.",
+        "Reverses gradient",
+        "Assumes equilibrium"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-bot-027",
+      "chapterId": "tg-botany-10",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-10-c1"
+      ],
+      "stem": "AaBb×aabb testcross with independent assortment and complete dominance. Fraction dominant A, recessive b phenotype?",
+      "choices": [
+        "1/4",
+        "1/2",
+        "3/4",
+        "1/16"
+      ],
+      "correctIndex": 0,
+      "solution": "Only Ab gamete from heterozygote yields Aabb; four equally likely gametes.",
+      "optionRationales": [
+        "Only Ab gamete from heterozygote yields Aabb; four equally likely gametes.",
+        "Counts two gametes",
+        "Counts three",
+        "Wrong cross denominator"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-031",
+      "chapterId": "tg-zoology-14",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-14-c2"
+      ],
+      "stem": "Parents Iᴬi and Iᴮi have two children. Probability both group O under independent inheritance?",
+      "choices": [
+        "1/4",
+        "1/2",
+        "1/16",
+        "3/16"
+      ],
+      "correctIndex": 2,
+      "solution": "Each probability 1/4, product 1/16.",
+      "optionRationales": [
+        "One child",
+        "Adds probabilities",
+        "Each probability 1/4, product 1/16.",
+        "First O second non-O"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-032",
+      "chapterId": "tg-zoology-15",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-15-c3"
+      ],
+      "stem": "Hardy–Weinberg recessive phenotype frequency 0.09. Heterozygote frequency?",
+      "choices": [
+        "0.30",
+        "0.42",
+        "0.49",
+        "0.21"
+      ],
+      "correctIndex": 1,
+      "solution": "q=0.3, p=0.7, 2pq=0.42.",
+      "optionRationales": [
+        "q only",
+        "q=0.3, p=0.7, 2pq=0.42.",
+        "p²",
+        "Omits factor 2"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    },
+    {
+      "id": "tg-zoo-033",
+      "chapterId": "tg-circulation",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-circulation-c2"
+      ],
+      "stem": "Heart rate 70/min, stroke volume 70 mL at rest; exercise 120/min and 90 mL. Increase in cardiac output?",
+      "choices": [
+        "5.9 L/min",
+        "10.8 L/min",
+        "4.9 L/min",
+        "0.59 L/min"
+      ],
+      "correctIndex": 0,
+      "solution": "Rest 4.9, exercise 10.8 L/min, difference 5.9.",
+      "optionRationales": [
+        "Rest 4.9, exercise 10.8 L/min, difference 5.9.",
+        "Exercise total",
+        "Rest total",
+        "Conversion error"
+      ],
+      "difficulty": "multi-step",
+      "targetSeconds": 90,
+      "review": "draft",
+      "authoring": "independent-original",
+      "referenceCycle": 2026
+    }
+  ]
+}

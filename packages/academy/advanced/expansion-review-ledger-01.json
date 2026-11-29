@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "sourceBenchmark": [
+    {
+      "url": "https://jeeadv.ac.in/past_qps/2025_1_English.pdf",
+      "reviewedPages": [
+        3,
+        13,
+        23
+      ],
+      "note": "Representative mathematics spatial constraints, marking instructions, chemistry electronic structure questions."
+    },
+    {
+      "url": "https://jeeadv.ac.in/past_qps/2025_2_English.pdf",
+      "reviewedPages": [
+        3,
+        10,
+        17
+      ],
+      "note": "Representative matrix constraints, electrostatic state changes and organic reaction sequences."
+    }
+  ],
+  "rubric": {
+    "modelSelection": "0 supplied formula/recall; 1 choose one applicable model; 2 choose or reconcile competing models",
+    "reasoningChain": "0 direct; 1 two linked deductions; 2 at least three linked deductions or non-routine argument",
+    "constraints": "0 routine domain; 1 one explicit constraint; 2 coupled constraints, cases or edge conditions",
+    "representation": "0 standard presentation; 1 interpret or transform representation; 2 non-routine translation or cross-check",
+    "bands": "0–3 bridge, 4–6 Advanced candidate, 7–8 stretch candidate; no empirical calibration"
+  },
+  "authorBands": {
+    "bridge": 54,
+    "advanced-candidate": 46
+  },
+  "independentlyRated": 0,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "duplicateScreen": {
+    "exactNormalizedDuplicates": 0,
+    "method": "case/space normalization plus number-masked token-set Jaccard >=0.65 across same-subject historical and new questions; heuristic, not semantic deduplication",
+    "overlaps": []
+  },
+  "records": [
+    {
+      "id": "ja-exp-p-measurement-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-kinematics-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-dynamics-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-energy-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-collisions-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-rotation-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-oscillations-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-elasticity-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-gravitation-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-fluids-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-waves-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-thermal-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-electrostatic-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-capacitors-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-current-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-magnetism-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-induction-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-em-waves-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-ray-optics-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-wave-optics-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-nuclear-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-quantum-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-stoichiometry-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-gas-liquid-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-atomic-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-bonding-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-thermo-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-equilibrium-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-electrochem-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-kinetics-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-solids-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-solutions-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-surfaces-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-periodicity-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-hydrogen-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-s-block-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-p-block-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-d-block-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-f-block-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-coordination-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-metallurgy-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-qualitative-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-environment-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-organic-basics-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-alkanes-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-unsaturated-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-benzene-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-phenols-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-alkyl-halides-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-alcohols-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-ethers-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-carbonyls-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-carboxylic-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-amines-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-haloarenes-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-biomolecules-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-polymers-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-everyday-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-practical-organic-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-sets-functions-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-complex-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-quadratics-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-progressions-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-logarithms-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-counting-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-binomial-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-matrices-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-probability-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-statistics-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-trigonometry-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-lines-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-circles-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-conics-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-spatial-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-limits-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-differential-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-integral-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-ode-01",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Requires at least one intermediate inference, linked constraints or selection of an appropriate model; exam-level complexity remains unverified.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-vectors-01",
+      "authorBand": "bridge",
+      "authorRationale": "Standard concept or familiar two-step application; retain as preparation bridge, not certified Advanced difficulty.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-energy-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Identify energy changes across two different surface regimes.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-rotation-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Combine torque, translational dynamics and friction inequality.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-gravitation-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Apply conserved energy and angular momentum at radial turning points.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-thermal-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Distinguish net cycle work from total positive heat input.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-capacitors-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Distinguish source energy, stored-field energy and mechanical work.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-magnetism-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Infer an unknown particle property using two distinct field regimes.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-p-wave-optics-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Link optical path delay to interference geometry.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-stoichiometry-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Track acid equivalents through consecutive neutralization steps.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-electrochem-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Use equilibrium condition and nonstandard reaction quotient together.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-kinetics-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Use competing kinetic rates and conservation of reacted material.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-coordination-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Connect electron occupancy, spin state and pairing energy.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-unsaturated-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Combine cleavage evidence, functional-group test and constitutional enumeration.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-carbonyls-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Interpret overlapping selective-test evidence and stoichiometry.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-c-carboxylic-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Infer mixture composition from functional group equivalents.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-counting-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Combine required block, two forbidden events and overlap correction.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-probability-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Use hypergeometric likelihood, posterior probability and updated sample composition.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-complex-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Connect roots-of-unity factorization and multiplicativity of modulus.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-matrices-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Use singularity conditions and compatibility, not determinant alone.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-conics-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Combine focal geometry, parameter or implicit tangent calculation.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-integral-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Infer a parameter from signed integral and then compute absolute area.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    },
+    {
+      "id": "ja-exp-m-differential-02",
+      "authorBand": "advanced-candidate",
+      "authorRationale": "Combine differentiability at a junction with constrained global optimization.",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "pilotStatistics": null
+    }
+  ]
+}

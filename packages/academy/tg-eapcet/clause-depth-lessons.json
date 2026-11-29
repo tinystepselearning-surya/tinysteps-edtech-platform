@@ -1,0 +1,122 @@
+[
+  {
+    "id": "tg-depth-001",
+    "clauseId": "tg26-m17-06",
+    "title": "Vector triple products",
+    "explanation": "The cross product of two vectors returns a vector perpendicular to their plane. When one operand is itself a cross product, use a×(b×c)=b(a·c)−c(a·b). Changing parentheses changes the calculation, so the cross product is not associative.",
+    "workedExample": "Let a=(1,0,0), b=(0,1,0), c=(1,1,0). Then a·c=1 and a·b=0. Therefore a×(b×c)=b=(0,1,0).",
+    "practice": "With a=(1,0,0), b=(0,1,0), c=(0,0,1), evaluate a×(b×c).",
+    "practiceAnswer": "Zero: b×c=a, so a×a=0.",
+    "misconception": "Do not apply the scalar associative law to vector cross products.",
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-depth-002",
+    "clauseId": "tg26-m24-06",
+    "title": "Homogenising line-pair equations",
+    "explanation": "When a quadratic curve meets a line ax+by=k with k≠0, replace constants by powers of (ax+by)/k as needed to make all terms degree two. The homogeneous equation then represents directions from the origin to the intersection points, with real distinct lines only when those directions are real and distinct.",
+    "workedExample": "For x+y=2 and x²+y²=4, substitute 4=(x+y)². Cancellation gives xy=0, the two coordinate-axis directions.",
+    "practice": "For x=2 and x²+y²=8, homogenise the second equation using x=2.",
+    "practiceAnswer": "Use 8=2x² on the given line, giving y²−x²=0 or y=±x.",
+    "misconception": "The resulting lines are directions through the origin, not the original curve or the cutting line.",
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-depth-003",
+    "clauseId": "tg26-p10-04",
+    "title": "Poisson ratio and elastic strain",
+    "explanation": "Under small elastic deformation, longitudinal strain is change in length divided by original length. Transverse strain measures the fractional lateral size change. Poisson ratio is −εtransverse/εlongitudinal; positive ν describes lateral contraction under tension.",
+    "workedExample": "A wire has tensile strain 0.002 and ν=0.30. Its lateral strain is −0.30×0.002=−0.0006.",
+    "practice": "A sample is stretched by longitudinal strain 0.004 with ν=0.25. Find lateral strain.",
+    "practiceAnswer": "−0.001; the lateral dimension decreases by 0.1%.",
+    "misconception": "Strain is dimensionless, and the minus sign is essential.",
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-depth-004",
+    "clauseId": "tg26-p20-04",
+    "title": "Internal resistance and terminal voltage",
+    "explanation": "A real cell can be represented by an ideal emf E in series with internal resistance r. With external resistance R, the current is E/(R+r). Under discharge, the load voltage is IR=E−Ir. Power is dissipated internally as I²r.",
+    "workedExample": "A 12 V cell with r=2 Ω and R=4 Ω supplies I=2 A and terminal voltage 8 V. Internal power loss is 8 W.",
+    "practice": "A 9 V cell has r=1 Ω and R=2 Ω. Find current and terminal voltage.",
+    "practiceAnswer": "I=3 A and V=6 V.",
+    "misconception": "Do not use emf as load voltage when a cell is delivering current through internal resistance.",
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-depth-005",
+    "clauseId": "tg26-c3-08",
+    "title": "Intra- and intermolecular hydrogen bonding",
+    "explanation": "Hydrogen bonding is an attractive interaction involving an appropriate H-bond donor and acceptor. It may occur within a molecule or between molecules. Intramolecular bonding can compete with intermolecular association, changing physical properties. The relative boiling or volatility trend still depends on the complete molecular structure.",
+    "workedExample": "In ortho-nitrophenol, adjacent OH and nitro groups permit an internal hydrogen bond; the para arrangement cannot form the same short internal contact.",
+    "practice": "Which arrangement of donor and acceptor generally favours an internal hydrogen bond: neighbouring groups positioned for a five- or six-membered loop, or groups far apart on a rigid molecule?",
+    "practiceAnswer": "Neighbouring, suitably oriented groups favour the internal contact.",
+    "misconception": "Do not assume every molecule with oxygen automatically has a hydrogen-bond donor.",
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-depth-006",
+    "clauseId": "tg26-c16-07",
+    "title": "Integrated first-order kinetics",
+    "explanation": "For a first-order process at constant temperature and rate constant k, concentration follows [A]t=[A]0e^(−kt). Its half-life ln2/k is independent of initial concentration. Fractions remaining after n half-lives are (1/2)^n.",
+    "workedExample": "If t½=8 min, 75% completion leaves 25%=1/4, requiring two half-lives or 16 min.",
+    "practice": "If t½=12 min, how long until 96.875% completion?",
+    "practiceAnswer": "Five half-lives because 3.125%=1/32 remains, so 60 min.",
+    "misconception": "Calculate reactant remaining before counting half-lives.",
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-depth-007",
+    "clauseId": "tg26-b8-06",
+    "title": "Nitrogen fixation in legume nodules",
+    "explanation": "Symbiotic bacteria convert atmospheric nitrogen into reduced nitrogen compounds using nitrogenase and an energy supply. Nitrogenase is sensitive to oxygen, yet respiration is required to produce energy. Leghemoglobin helps buffer free oxygen in the nodule.",
+    "workedExample": "A root nodule with an effective symbiont maintains suitable oxygen conditions, supporting both nitrogenase activity and respiration.",
+    "practice": "Why would unrestricted exposure of active nitrogenase to high oxygen concentrations be problematic?",
+    "practiceAnswer": "Excess oxygen can inactivate nitrogenase; the nodule regulates oxygen availability.",
+    "misconception": "Plants do not directly absorb atmospheric N₂ as ordinary mineral nutrition.",
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-depth-008",
+    "clauseId": "tg26-b8-04",
+    "title": "Source-to-sink phloem pressure flow",
+    "explanation": "A source exports assimilates; a sink consumes or stores them. Loading sucrose lowers water potential in source phloem, so water can enter from xylem, raising pressure. Unloading at the sink lowers pressure, driving bulk flow between regions.",
+    "workedExample": "A mature illuminated leaf exports sucrose to a developing fruit. Water entry near the leaf helps establish pressure higher at the source than the fruit.",
+    "practice": "If a growing root becomes an active sink, what pressure relationship favours transport from a mature leaf?",
+    "practiceAnswer": "Higher phloem hydrostatic pressure at leaf source than root sink.",
+    "misconception": "Phloem transport follows source-sink relationships, not an invariant upward direction.",
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-depth-009",
+    "clauseId": "tg26-z2-03",
+    "title": "Body cavity organisation",
+    "explanation": "An acoelomate lacks a fluid-filled cavity between gut and body wall. A pseudocoelom has a cavity not fully lined by mesoderm; a true coelom is fully mesoderm-lined. In many textbook examples, the developmental origin distinguishes these conditions.",
+    "workedExample": "A typical nematode has a pseudocoelom, while a typical annelid has a true coelom.",
+    "practice": "An animal has a body cavity entirely lined by mesoderm. Which category does this describe?",
+    "practiceAnswer": "Eucoelomate, possessing a true coelom.",
+    "misconception": "A body cavity alone does not establish a true coelom.",
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-depth-010",
+    "clauseId": "tg26-z10-04",
+    "title": "Hepatic portal circulation",
+    "explanation": "A portal circulation connects one capillary network to another before returning blood to the heart. The hepatic portal vein drains much of the gastrointestinal tract to liver sinusoids, allowing processing of absorbed nutrients. Hepatic veins carry blood from the liver toward systemic venous return.",
+    "workedExample": "After intestinal glucose absorption, portal venous blood carries much of the absorbed glucose to the liver before it reaches systemic circulation.",
+    "practice": "Trace the route from intestinal capillaries to the inferior vena cava.",
+    "practiceAnswer": "Intestinal capillaries → hepatic portal vein → liver sinusoids → hepatic veins → inferior vena cava.",
+    "misconception": "The hepatic artery is a separate arterial supply and is not the portal vein.",
+    "review": "draft",
+    "publicationReady": false
+  }
+]

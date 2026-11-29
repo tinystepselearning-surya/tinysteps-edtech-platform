@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "exam": "jee-advanced",
+  "targetCycle": 2027,
+  "referenceCycle": 2026,
+  "checkedOn": "2026-11-29",
+  "currentSyllabusVerified": false,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "scope": "pilot concept crosswalk, not exhaustive",
+  "sources": {
+    "syllabus2026": "https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf",
+    "syllabus2027": "https://jeeadv.ac.in/syllabus.html",
+    "brochure2026": "https://jeeadv.ac.in/documents/IBEnglish_2026.pdf",
+    "announcement2027": "https://jeeadv.ac.in/documents/JEEAdv2027PressRelease.pdf"
+  },
+  "examDate": "2027-05-23",
+  "calculator2027": "basic-non-scientific",
+  "historicalPaperDurationMinutes": 180,
+  "historicalPaperCount": 2,
+  "marking2027": "unconfirmed",
+  "chapters": [
+    {
+      "id": "ja-rotation-collisions",
+      "subject": "physics",
+      "title": "Angular momentum and rigid-body collisions",
+      "sourceHeading": "Mechanics",
+      "mainConceptIds": [
+        "physics-collisions",
+        "physics-rotational-inertia",
+        "physics-angular-motion"
+      ],
+      "concepts": [
+        {
+          "id": "ja-impulsive-rotation",
+          "objective": "Combine angular impulse with energy accounting for inelastic impacts."
+        },
+        {
+          "id": "ja-rolling-impact",
+          "objective": "Relate rolling constraints to angular momentum after impulses."
+        }
+      ]
+    },
+    {
+      "id": "ja-equilibrium-coupling",
+      "subject": "chemistry",
+      "title": "Coupled chemical and ionic equilibria",
+      "sourceHeading": "Chemical Equilibrium",
+      "mainConceptIds": [
+        "chem-equilibrium-constant",
+        "chem-acid-base",
+        "chem-buffers-solubility"
+      ],
+      "concepts": [
+        {
+          "id": "ja-common-ion",
+          "objective": "Combine mass balance and solubility constraints under common-ion conditions."
+        },
+        {
+          "id": "ja-buffer-coupling",
+          "objective": "Connect neutralisation stoichiometry with acid-base equilibrium."
+        }
+      ]
+    },
+    {
+      "id": "ja-calculus-geometry",
+      "subject": "mathematics",
+      "title": "Calculus and functional reasoning",
+      "sourceHeading": "Differential Calculus / Integral Calculus",
+      "mainConceptIds": [
+        "math-functions",
+        "math-derivative-applications",
+        "math-antiderivatives"
+      ],
+      "concepts": [
+        {
+          "id": "ja-extrema-roots",
+          "objective": "Use extrema and monotonicity to count real roots."
+        },
+        {
+          "id": "ja-integral-extrema",
+          "objective": "Connect differentiation with areas and extrema."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+[
+  {
+    "id": "tg-math-265",
+    "chapterId": "tg-mathematics-02",
+    "subject": "mathematics",
+    "clauseId": "tg26-m2-02",
+    "stem": "In an induction proof of 1+2+⋯+n=n(n+1)/2, what expression follows by adding k+1 to the hypothesis?",
+    "choices": [
+      "(k+1)(k+2)/2",
+      "k(k+2)/2",
+      "k(k+1)/2",
+      "(k+1)²/2"
+    ],
+    "correctIndex": 0,
+    "solution": "Adding k+1 gives k(k+1)/2+(k+1)=(k+1)(k+2)/2.",
+    "optionRationales": [
+      "Adding k+1 gives k(k+1)/2+(k+1)=(k+1)(k+2)/2.",
+      "Fails to add the complete next term",
+      "This is the hypothesis itself",
+      "The second factor is k+2, not k+1"
+    ],
+    "revision": "The induction step derives the next case from the hypothesis.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-266",
+    "chapterId": "tg-mathematics-03",
+    "subject": "mathematics",
+    "clauseId": "tg26-m3-01",
+    "stem": "For A=[[2,−1],[0,3]], which is 2A−I₂?",
+    "choices": [
+      "[[4,−2],[0,6]]",
+      "[[3,−2],[0,5]]",
+      "[[3,−3],[−1,5]]",
+      "[[1,−2],[0,2]]"
+    ],
+    "correctIndex": 1,
+    "solution": "Double every entry, then subtract one from each diagonal entry only.",
+    "optionRationales": [
+      "This is 2A before subtracting I",
+      "Double every entry, then subtract one from each diagonal entry only.",
+      "Subtracts one from off-diagonal entries too",
+      "Does not double both diagonal entries"
+    ],
+    "revision": "The identity matrix has ones on its diagonal and zeros elsewhere.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-267",
+    "chapterId": "tg-mathematics-04",
+    "subject": "mathematics",
+    "clauseId": "tg26-m4-01",
+    "stem": "Under the identification (a,b) ↔ a+ib, which ordered pair represents (2−3i)+(−4+i)?",
+    "choices": [
+      "(6,−4)",
+      "(−2,−4)",
+      "(−2,−2)",
+      "(−6,2)"
+    ],
+    "correctIndex": 2,
+    "solution": "Add real parts 2−4=−2 and imaginary coefficients −3+1=−2.",
+    "optionRationales": [
+      "Subtracts rather than adds the second complex number",
+      "Subtracts imaginary coefficients",
+      "Add real parts 2−4=−2 and imaginary coefficients −3+1=−2.",
+      "Incorrect signs and magnitudes"
+    ],
+    "revision": "Complex addition is componentwise.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-268",
+    "chapterId": "tg-mathematics-07",
+    "subject": "mathematics",
+    "clauseId": "tg26-m7-02",
+    "stem": "If α,β solve x²−4x+1=0, find the monic polynomial with roots 2α and 2β.",
+    "choices": [
+      "x²−8x+2",
+      "x²−4x+4",
+      "x²−2x+1/4",
+      "x²−8x+4"
+    ],
+    "correctIndex": 3,
+    "solution": "New sum=8, product=4, so x²−8x+4.",
+    "optionRationales": [
+      "Product scales by four, not two",
+      "Sum also scales by two",
+      "Corresponds to halving roots",
+      "New sum=8, product=4, so x²−8x+4."
+    ],
+    "revision": "Scaling roots by a scales their sum by a and product by a².",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-269",
+    "chapterId": "tg-mathematics-08",
+    "subject": "mathematics",
+    "clauseId": "tg26-m8-01",
+    "stem": "A student chooses one of 3 shirts, one of 4 trousers and one of 2 pairs of shoes. How many outfits if every combination is allowed?",
+    "choices": [
+      "24",
+      "9",
+      "12",
+      "18"
+    ],
+    "correctIndex": 0,
+    "solution": "Successive choices give 3×4×2=24.",
+    "optionRationales": [
+      "Successive choices give 3×4×2=24.",
+      "Adds counts",
+      "Omits the shoes",
+      "Uses an incorrect product"
+    ],
+    "revision": "Multiply the numbers of successive choices.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-270",
+    "chapterId": "tg-mathematics-11",
+    "subject": "mathematics",
+    "clauseId": "tg26-m11-01",
+    "stem": "Which transformation takes y=sin x to y=sin x+2?",
+    "choices": [
+      "Horizontal shift right by 2",
+      "Translation upward by 2",
+      "Vertical stretch by factor 2",
+      "Reflection across x-axis"
+    ],
+    "correctIndex": 1,
+    "solution": "Adding 2 to every output shifts all points vertically upward.",
+    "optionRationales": [
+      "Changes the input",
+      "Adding 2 to every output shifts all points vertically upward.",
+      "Multiplication changes amplitude",
+      "Reflection negates outputs"
+    ],
+    "revision": "An outside additive constant changes midline, not period.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-271",
+    "chapterId": "tg-mathematics-15",
+    "subject": "mathematics",
+    "clauseId": "tg26-m15-03",
+    "stem": "In a triangle with sides a=5,b=4,c=3, find sin(A/2), where A is opposite a.",
+    "choices": [
+      "1/2",
+      "3/5",
+      "√2/2",
+      "4/5"
+    ],
+    "correctIndex": 2,
+    "solution": "The triangle is right at A because 5²=4²+3²; A/2=45°.",
+    "optionRationales": [
+      "Corresponds to 30°",
+      "Side ratio, not sin45°",
+      "The triangle is right at A because 5²=4²+3²; A/2=45°.",
+      "Side ratio, not sin45°"
+    ],
+    "revision": "sin(A/2)=√((s−b)(s−c)/(bc)).",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-272",
+    "chapterId": "tg-mathematics-17",
+    "subject": "mathematics",
+    "clauseId": "tg26-m17-02",
+    "stem": "Find the acute or right angle between planes x+y=1 and x−y+√2z=3.",
+    "choices": [
+      "45°",
+      "60°",
+      "30°",
+      "90°"
+    ],
+    "correctIndex": 3,
+    "solution": "Normals (1,1,0) and (1,−1,√2) have dot product zero.",
+    "optionRationales": [
+      "45° requires nonzero dot product",
+      "60° requires absolute cosine 1/2",
+      "30° requires absolute cosine √3/2",
+      "Normals (1,1,0) and (1,−1,√2) have dot product zero."
+    ],
+    "revision": "Interplane angle comes from the absolute cosine between normals.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-273",
+    "chapterId": "tg-mathematics-19",
+    "subject": "mathematics",
+    "clauseId": "tg26-m19-01",
+    "stem": "One fair die is rolled once. Which events are complementary?",
+    "choices": [
+      "An even result and an odd result",
+      "A result above 3 and a result below 3",
+      "A prime result and a result below 4",
+      "A result of 6 and an even result"
+    ],
+    "correctIndex": 0,
+    "solution": "Even and odd outcomes are disjoint and cover all six outcomes.",
+    "optionRationales": [
+      "Even and odd outcomes are disjoint and cover all six outcomes.",
+      "Both omit 3",
+      "They overlap and omit outcomes",
+      "6 is contained in even results"
+    ],
+    "revision": "Complementary events partition the sample space.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-274",
+    "chapterId": "tg-mathematics-19",
+    "subject": "mathematics",
+    "clauseId": "tg26-m19-02",
+    "stem": "A fair coin is tossed twice. Which probability assignment for 0,1,2 heads is correct?",
+    "choices": [
+      "1/3,1/2,1/3",
+      "1/4,1/2,1/4",
+      "−1/4,1,1/4",
+      "1/2,1/2,1/2"
+    ],
+    "correctIndex": 1,
+    "solution": "HH,HT,TH,TT are equally likely, giving counts 1,2,1.",
+    "optionRationales": [
+      "Sum exceeds one",
+      "HH,HT,TH,TT are equally likely, giving counts 1,2,1.",
+      "Negative probability is invalid",
+      "Sum exceeds one"
+    ],
+    "revision": "Probabilities are nonnegative and total one.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-275",
+    "chapterId": "tg-mathematics-21",
+    "subject": "mathematics",
+    "clauseId": "tg26-m21-01",
+    "stem": "A point moves at constant perpendicular distance 3 from the x-axis in the xy-plane. Which locus describes it?",
+    "choices": [
+      "x=3 or x=−3",
+      "x²+y²=9",
+      "y=3 or y=−3",
+      "y=0"
+    ],
+    "correctIndex": 2,
+    "solution": "Distance to the x-axis is absolute y, so y=±3.",
+    "optionRationales": [
+      "Distance from y-axis",
+      "Distance from origin",
+      "Distance to the x-axis is absolute y, so y=±3.",
+      "Distance zero"
+    ],
+    "revision": "A locus encodes every point satisfying the constraint.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-276",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "clauseId": "tg26-m23-01",
+    "stem": "Which normal-form equation has perpendicular distance 4 from origin and unit normal at 60° to positive x-axis?",
+    "choices": [
+      "√3x/2+y/2=4",
+      "x+y=4",
+      "2x+2√3y=4",
+      "x/2+√3y/2=4"
+    ],
+    "correctIndex": 3,
+    "solution": "Normal form x cosθ+y sinθ=p gives x/2+√3y/2=4.",
+    "optionRationales": [
+      "Swaps cosine and sine",
+      "Normal is not unit length",
+      "Normalising gives distance 1",
+      "Normal form x cosθ+y sinθ=p gives x/2+√3y/2=4."
+    ],
+    "revision": "Normal form uses a unit normal.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-277",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "clauseId": "tg26-m23-06",
+    "stem": "Find the median from A=(0,0) in triangle A,B=(6,0),C=(2,4).",
+    "choices": [
+      "x−2y=0",
+      "2x−y=0",
+      "x+y=6",
+      "y=4"
+    ],
+    "correctIndex": 0,
+    "solution": "Midpoint of BC is (4,2). The median through A has slope 1/2.",
+    "optionRationales": [
+      "Midpoint of BC is (4,2). The median through A has slope 1/2.",
+      "Slope 2",
+      "Does not pass through A",
+      "Does not pass through A"
+    ],
+    "revision": "A median joins a vertex to the opposite midpoint.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-278",
+    "chapterId": "tg-mathematics-24",
+    "subject": "mathematics",
+    "clauseId": "tg26-m24-04",
+    "stem": "Which pair of lines is represented by x²−y²−2x+1=0?",
+    "choices": [
+      "x+1=y and x+1=−y",
+      "x−1=y and x−1=−y",
+      "x=1 and y=0",
+      "x=−1 and y=0"
+    ],
+    "correctIndex": 1,
+    "solution": "Complete the square: (x−1)²−y²=0, then factor.",
+    "optionRationales": [
+      "Wrong sign in square",
+      "Complete the square: (x−1)²−y²=0, then factor.",
+      "These do not give the factored quadratic",
+      "These do not give the factored quadratic"
+    ],
+    "revision": "Factorable quadratics can represent line pairs.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-279",
+    "chapterId": "tg-mathematics-33",
+    "subject": "mathematics",
+    "clauseId": "tg26-m33-01",
+    "stem": "Which is the punctured δ-neighbourhood of 3 for δ=0.2?",
+    "choices": [
+      "[2.8,3.2]",
+      "(3,3.2)",
+      "(2.8,3)∪(3,3.2)",
+      "(2.8,3.2)"
+    ],
+    "correctIndex": 2,
+    "solution": "Exclude the centre and endpoints of the open interval.",
+    "optionRationales": [
+      "Includes centre and endpoints",
+      "Omits left half",
+      "Exclude the centre and endpoints of the open interval.",
+      "Includes centre"
+    ],
+    "revision": "A punctured neighbourhood excludes the limiting point.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-280",
+    "chapterId": "tg-mathematics-34",
+    "subject": "mathematics",
+    "clauseId": "tg26-m34-01",
+    "stem": "Differentiate f(x)=4x³−5x+7.",
+    "choices": [
+      "4x²−5",
+      "12x²−5x",
+      "12x²+7",
+      "12x²−5"
+    ],
+    "correctIndex": 3,
+    "solution": "Apply power, linear and constant derivative rules.",
+    "optionRationales": [
+      "Omits exponent multiplier",
+      "Does not differentiate linear term",
+      "Constant derivative is zero",
+      "Apply power, linear and constant derivative rules."
+    ],
+    "revision": "Differentiate polynomials term by term.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-281",
+    "chapterId": "tg-mathematics-34",
+    "subject": "mathematics",
+    "clauseId": "tg26-m34-02",
+    "stem": "For real x, find the derivative of arctan(3x).",
+    "choices": [
+      "3/(1+9x²)",
+      "1/(1+9x²)",
+      "3/(1+3x²)",
+      "−3/(1+9x²)"
+    ],
+    "correctIndex": 0,
+    "solution": "Chain rule with u=3x gives u′/(1+u²).",
+    "optionRationales": [
+      "Chain rule with u=3x gives u′/(1+u²).",
+      "Omits inner derivative",
+      "Does not square 3x correctly",
+      "Arctangent derivative is positive"
+    ],
+    "revision": "Multiply by the derivative of the inner argument.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-282",
+    "chapterId": "tg-mathematics-36",
+    "subject": "mathematics",
+    "clauseId": "tg26-m36-01",
+    "stem": "Which is a general antiderivative of 5x⁴−2?",
+    "choices": [
+      "20x³+C",
+      "x⁵−2x+C",
+      "x⁵−2+C",
+      "5x⁵−2x+C"
+    ],
+    "correctIndex": 1,
+    "solution": "Integrate term by term and add a constant.",
+    "optionRationales": [
+      "Differentiates 5x⁴",
+      "Integrate term by term and add a constant.",
+      "Integral of −2 is −2x",
+      "Fails to divide by five"
+    ],
+    "revision": "Check antiderivatives by differentiation.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-math-283",
+    "chapterId": "tg-mathematics-36",
+    "subject": "mathematics",
+    "clauseId": "tg26-m36-03",
+    "stem": "Evaluate ∫(sec²x+eˣ) dx on an interval where cos x is nonzero.",
+    "choices": [
+      "sec x+eˣ+C",
+      "tan x+xeˣ+C",
+      "tan x+eˣ+C",
+      "−tan x+eˣ+C"
+    ],
+    "correctIndex": 2,
+    "solution": "Derivative of tan x is sec²x and derivative of eˣ is eˣ.",
+    "optionRationales": [
+      "Derivative of sec x is sec x tan x",
+      "Derivative of xeˣ is (x+1)eˣ",
+      "Derivative of tan x is sec²x and derivative of eˣ is eˣ.",
+      "Wrong sign for sec²x"
+    ],
+    "revision": "Use linearity and standard transcendental antiderivatives.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  }
+]

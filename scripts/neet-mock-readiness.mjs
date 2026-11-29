@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+import {finalTargetAudit,allocateFinalBlueprints,finalLexicalReview} from '../packages/academy/neet/final-target-19-7c.mjs';
+const source=readFileSync(new URL('../packages/academy/content/draft-inventory.ts',import.meta.url),'utf8');
+const files=[...source.matchAll(/import\s+\w+\s+from\s+'\.\/(.+?\.json)'/g)].map(m=>m[1]);
+if(!files.length||new Set(files).size!==files.length)throw Error('Cannot resolve shared inventory');
+const records=files.flatMap(f=>JSON.parse(readFileSync(new URL('../packages/academy/content/'+f,import.meta.url),'utf8')));
+const audit=finalTargetAudit(records);
+const {rows,...summary}=audit;
+const requested=process.argv[2];
+const result=requested==='--lexical-review'?{summary,lexicalHints:finalLexicalReview(records)}:requested===undefined?{summary}:{summary,offlineBlueprints:allocateFinalBlueprints(records,Number(requested))};
+console.log(JSON.stringify(result,null,2));

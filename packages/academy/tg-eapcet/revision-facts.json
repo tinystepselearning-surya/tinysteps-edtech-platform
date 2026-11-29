@@ -1,0 +1,149 @@
+[
+  {
+    "id": "tg-quick-01",
+    "lessonId": "tg-mathematics-02-lesson-01",
+    "title": "Induction",
+    "expression": "P(1), P(k) ⇒ P(k+1)",
+    "condition": "For arbitrary k≥1; both base and implication needed."
+  },
+  {
+    "id": "tg-quick-02",
+    "lessonId": "tg-mathematics-05-lesson-01",
+    "title": "Complex roots",
+    "expression": "zₖ=r^(1/n) cis((θ+2πk)/n)",
+    "condition": "r>0; k=0,…,n−1, n positive integer."
+  },
+  {
+    "id": "tg-quick-03",
+    "lessonId": "tg-mathematics-14-lesson-01",
+    "title": "Hyperbolic identity",
+    "expression": "cosh²x − sinh²x = 1",
+    "condition": "Real x."
+  },
+  {
+    "id": "tg-quick-04",
+    "lessonId": "tg-mathematics-15-lesson-01",
+    "title": "Cosine rule",
+    "expression": "c²=a²+b²−2ab cos C",
+    "condition": "C is included angle opposite c."
+  },
+  {
+    "id": "tg-quick-05",
+    "lessonId": "tg-mathematics-22-lesson-01",
+    "title": "Translated coordinates",
+    "expression": "X=x−h, Y=y−k",
+    "condition": "Parallel axes; new origin (h,k)."
+  },
+  {
+    "id": "tg-quick-06",
+    "lessonId": "tg-mathematics-32-lesson-01",
+    "title": "Point–plane distance",
+    "expression": "d=abs(Ax₀+By₀+Cz₀+D)/√(A²+B²+C²)",
+    "condition": "Nonzero normal (A,B,C)."
+  },
+  {
+    "id": "tg-quick-07",
+    "lessonId": "tg-mathematics-20-c3-lesson-01",
+    "title": "Poisson probability",
+    "expression": "P(X=k)=e^(−λ)λᵏ/k!",
+    "condition": "λ>0; k nonnegative integer."
+  },
+  {
+    "id": "tg-quick-08",
+    "lessonId": "tg-mathematics-08-c2-lesson-01",
+    "title": "Circular permutations",
+    "expression": "(n−1)!",
+    "condition": "Distinct objects, rotations equivalent only."
+  },
+  {
+    "id": "tg-quick-09",
+    "lessonId": "tg-physics-30-lesson-01",
+    "title": "AM bandwidth",
+    "expression": "B=2fₘ",
+    "condition": "Conventional AM with a nonzero single-tone message."
+  },
+  {
+    "id": "tg-quick-10",
+    "lessonId": "tg-physics-05-c4-lesson-01",
+    "title": "Frictionless bank",
+    "expression": "tan θ=v²/(rg)",
+    "condition": "Frictionless design speed."
+  },
+  {
+    "id": "tg-quick-11",
+    "lessonId": "tg-physics-07-c4-lesson-01",
+    "title": "Rolling energy",
+    "expression": "K=mv²/2+Iω²/2; v=ωR",
+    "condition": "Rolling without slipping."
+  },
+  {
+    "id": "tg-quick-12",
+    "lessonId": "tg-physics-12-c4-lesson-01",
+    "title": "Newton cooling",
+    "expression": "T−Tₐ=(T₀−Tₐ)e^(−kt)",
+    "condition": "Constant ambient and cooling coefficient; approximate model."
+  },
+  {
+    "id": "tg-quick-13",
+    "lessonId": "tg-physics-15-c4-lesson-01",
+    "title": "Moving source Doppler",
+    "expression": "f′=fv/(v−vₛ)",
+    "condition": "Stationary observer; positive vₛ towards observer; still medium."
+  },
+  {
+    "id": "tg-quick-14",
+    "lessonId": "tg-chemistry-04-lesson-01",
+    "title": "Ideal gas equation",
+    "expression": "PV=nRT",
+    "condition": "Ideal gas; absolute temperature."
+  },
+  {
+    "id": "tg-quick-15",
+    "lessonId": "tg-chemistry-14-lesson-01",
+    "title": "Cubic crystal density",
+    "expression": "ρ=ZM/(Nₐa³)",
+    "condition": "Consistent units; ideal fully occupied cell."
+  },
+  {
+    "id": "tg-quick-16",
+    "lessonId": "tg-chemistry-10-c2-lesson-01",
+    "title": "Diborane bonds",
+    "expression": "4 terminal 2c–2e; 2 bridge 3c–2e",
+    "condition": "B₂H₆ molecular bonding model."
+  },
+  {
+    "id": "tg-quick-17",
+    "lessonId": "tg-chemistry-19-c2-lesson-01",
+    "title": "Phosphorus oxoacid basicity",
+    "expression": "H₃PO₂:1; H₃PO₃:2; H₃PO₄:3",
+    "condition": "Count ionisable P–OH groups."
+  },
+  {
+    "id": "tg-quick-18",
+    "lessonId": "tg-botany-08-c1-lesson-01",
+    "title": "Water potential",
+    "expression": "Ψw=Ψs+Ψp",
+    "condition": "Simplified cell model; omit gravity and matric terms."
+  },
+  {
+    "id": "tg-quick-19",
+    "lessonId": "tg-botany-06-c3-lesson-01",
+    "title": "Vascular cambium products",
+    "expression": "Xylem inward; phloem outward",
+    "condition": "Typical secondary growth in dicot stem."
+  },
+  {
+    "id": "tg-quick-20",
+    "lessonId": "tg-zoology-14-c1-lesson-01",
+    "title": "X-linked recessive probability",
+    "expression": "P(affected son among sons)=maternal recessive X copies/2",
+    "condition": "Typical XX/XY inheritance, full penetrance."
+  },
+  {
+    "id": "tg-quick-21",
+    "lessonId": "tg-zoology-09-c1-lesson-01",
+    "title": "Bile function",
+    "expression": "Emulsification ≠ enzymatic hydrolysis",
+    "condition": "Bile salts aid fat digestion; bile is not an enzyme."
+  }
+]

@@ -1,0 +1,1197 @@
+{
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "facultyReview": "pending",
+  "lessons": [
+    {
+      "id": "tg-mathematics-03-c3-lesson-01",
+      "chapterId": "tg-mathematics-03",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-03-c3"
+      ],
+      "title": "Matrix rank and invertibility",
+      "explanation": "Rank is the dimension of the column space. A square matrix has an inverse exactly when its determinant is nonzero.",
+      "workedExample": "[[2,1],[4,2]] has rank one: its nonzero rows are proportional.",
+      "practice": "Find the rank of [[1,2],[3,5]].",
+      "practiceAnswer": "Two; determinant is −1.",
+      "speedTip": "Check determinant before calculating an inverse.",
+      "misconception": "Zero determinant does not imply zero rank.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-07-c3-lesson-01",
+      "chapterId": "tg-mathematics-07",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-07-c3"
+      ],
+      "title": "Reciprocal polynomials",
+      "explanation": "A polynomial with symmetric coefficients satisfies xⁿP(1/x)=P(x). Nonzero roots occur in reciprocal pairs. Divide an even-degree equation by x^(n/2) and substitute t=x+1/x.",
+      "workedExample": "x⁴−5x²+1=0 becomes t²−7=0.",
+      "practice": "Reduce x⁴−3x³+4x²−3x+1=0.",
+      "practiceAnswer": "t²−3t+2=0.",
+      "speedTip": "Use x²+1/x²=t²−2.",
+      "misconception": "Reciprocal roots need not be real.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-08-c2-lesson-01",
+      "chapterId": "tg-mathematics-08",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-08-c2"
+      ],
+      "title": "Circular permutations",
+      "explanation": "For distinct people around a circle with rotations equivalent and reflections distinct, fix one person, giving (n−1)! arrangements.",
+      "workedExample": "Six people have 5!=120 circular arrangements.",
+      "practice": "Find the count for five people.",
+      "practiceAnswer": "24.",
+      "speedTip": "Fix one reference person.",
+      "misconception": "Do not divide by two unless reflections are equivalent.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-09-c2-lesson-01",
+      "chapterId": "tg-mathematics-09",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-09-c2"
+      ],
+      "title": "Generalised binomial series",
+      "explanation": "For real α and abs(x) less than 1, (1+x)^α=1+αx+α(α−1)x²/2!+… . A nonnegative integer exponent gives a finite polynomial.",
+      "workedExample": "For α=−1, expansion is 1−x+x²−x³+… .",
+      "practice": "Find the x² coefficient in (1+x)^(1/2).",
+      "practiceAnswer": "−1/8.",
+      "speedTip": "Use α(α−1)/2.",
+      "misconception": "The infinite expansion has a convergence restriction.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-20-c3-lesson-01",
+      "chapterId": "tg-mathematics-20",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-20-c3"
+      ],
+      "title": "Poisson distribution",
+      "explanation": "For mean λ>0, P(X=k)=e^(−λ)λ^k/k! for nonnegative integers k. Mean and variance equal λ.",
+      "workedExample": "For λ=2, P(0)=e^(−2) and P(1)=2e^(−2).",
+      "practice": "For λ=3 find P(2)/P(1).",
+      "practiceAnswer": "3/2.",
+      "speedTip": "Use P(k+1)/P(k)=λ/(k+1).",
+      "misconception": "Zero events can have positive probability.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-25-c3-lesson-01",
+      "chapterId": "tg-mathematics-25",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-25-c3"
+      ],
+      "title": "Polar and chord of contact",
+      "explanation": "For x²+y²=a², polar of (u,v) is ux+vy=a². For an exterior point it joins the two tangent contact points.",
+      "workedExample": "For radius 5 and point (10,0), polar is x=5/2.",
+      "practice": "Find polar of (0,6) for radius 3.",
+      "practiceAnswer": "y=3/2.",
+      "speedTip": "Substitute u and v directly.",
+      "misconception": "The polar is a tangent only for a point on the circle.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-physics-05-c4-lesson-01",
+      "chapterId": "tg-physics-05",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-05-c4"
+      ],
+      "title": "Frictionless banking",
+      "explanation": "For circular motion on a frictionless bank, N cosθ=mg and N sinθ=mv²/r, so tanθ=v²/(rg).",
+      "workedExample": "r=50 m, v=10 m/s, g=10 m/s² gives tanθ=0.2.",
+      "practice": "Find design speed for r=40 m and tanθ=0.25, g=10.",
+      "practiceAnswer": "10 m/s.",
+      "speedTip": "Use v²=rg tanθ.",
+      "misconception": "This is the frictionless design speed, not every possible speed.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-physics-07-c4-lesson-01",
+      "chapterId": "tg-physics-07",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-07-c4"
+      ],
+      "title": "Pure rolling energy",
+      "explanation": "For rolling without slipping on a stationary surface, v=ωR. Total kinetic energy is mv²/2+Iω²/2.",
+      "workedExample": "For a solid cylinder I=mR²/2, energy is 3mv²/4.",
+      "practice": "Find energy of a thin ring rolling at speed v.",
+      "practiceAnswer": "mv².",
+      "speedTip": "Replace ω by v/R.",
+      "misconception": "Do not omit rotational energy.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-physics-12-c4-lesson-01",
+      "chapterId": "tg-physics-12",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-12-c4"
+      ],
+      "title": "Newton cooling",
+      "explanation": "For small temperature differences under stable conditions, excess temperature T−Tₐ decays exponentially.",
+      "workedExample": "A 40 K excess halves twice to 10 K.",
+      "practice": "Room 25°C, object 65°C; after two excess half-times find temperature.",
+      "practiceAnswer": "35°C.",
+      "speedTip": "Calculate excess, then add ambient.",
+      "misconception": "Cooling rate is not constant.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-physics-15-c4-lesson-01",
+      "chapterId": "tg-physics-15",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-15-c4"
+      ],
+      "title": "Doppler effect in sound",
+      "explanation": "In still air, approaching source and stationary observer give f′=fv/(v−vₛ); approaching observer and stationary source give f′=f(v+vₒ)/v.",
+      "workedExample": "Source 500 Hz approaches at 20 m/s, v=340 m/s: 531.25 Hz.",
+      "practice": "Observer approaches stationary 600 Hz source at 34 m/s, v=340.",
+      "practiceAnswer": "660 Hz.",
+      "speedTip": "Approaching motion raises frequency.",
+      "misconception": "Source and observer formulas differ.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-10-c2-lesson-01",
+      "chapterId": "tg-chemistry-10",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-10-c2"
+      ],
+      "title": "Diborane bonding",
+      "explanation": "B₂H₆ contains four terminal two-centre two-electron B–H bonds and two bridging three-centre two-electron B–H–B bonds.",
+      "workedExample": "The two bridge H atoms each connect both boron atoms.",
+      "practice": "Count terminal and bridge H atoms.",
+      "practiceAnswer": "Four terminal, two bridging.",
+      "speedTip": "Remember the 4+2 arrangement.",
+      "misconception": "Not all B–H interactions are ordinary two-centre bonds.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-11-c3-lesson-01",
+      "chapterId": "tg-chemistry-11",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-11-c3"
+      ],
+      "title": "Silicate structures",
+      "explanation": "SiO₄ tetrahedra share corner oxygen atoms. A shared oxygen counts once overall; single chains have Si:O=1:3.",
+      "workedExample": "Two tetrahedra sharing one oxygen give Si₂O₇⁶⁻.",
+      "practice": "Find Si:O in isolated tetrahedra.",
+      "practiceAnswer": "1:4.",
+      "speedTip": "Subtract shared oxygen from the sum.",
+      "misconception": "Silicates have different ratios.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-19-c2-lesson-01",
+      "chapterId": "tg-chemistry-19",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-19-c2"
+      ],
+      "title": "Phosphorus oxoacid basicity",
+      "explanation": "H₃PO₄ has three P–OH groups; H₃PO₃ two P–OH and one P–H; H₃PO₂ one P–OH and two P–H. Ordinary acid-base ionisation involves O–H.",
+      "workedExample": "H₃PO₃ is diprotic.",
+      "practice": "State basicity of H₃PO₂.",
+      "practiceAnswer": "One.",
+      "speedTip": "Count P–OH groups.",
+      "misconception": "Total H count is not basicity.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-24-c3-lesson-01",
+      "chapterId": "tg-chemistry-24",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-24-c3"
+      ],
+      "title": "Beta elimination",
+      "explanation": "Hot alcoholic KOH commonly favours dehydrohalogenation of haloalkanes with a beta hydrogen. Aqueous hydroxide typically favours substitution; substrate and conditions matter.",
+      "workedExample": "Bromoethane plus hot alcoholic KOH gives ethene.",
+      "practice": "Predict product from 1-bromopropane under elimination conditions.",
+      "practiceAnswer": "Propene.",
+      "speedTip": "Find a beta hydrogen and form the adjacent double bond.",
+      "misconception": "Reaction conditions affect product proportions.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-botany-06-c3-lesson-01",
+      "chapterId": "tg-botany-06",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-06-c3"
+      ],
+      "title": "Secondary growth",
+      "explanation": "Vascular cambium forms secondary xylem inward and secondary phloem outward; cork cambium forms cork outward and phelloderm inward.",
+      "workedExample": "A woody dicot stem accumulates secondary xylem.",
+      "practice": "Name the meristem forming secondary xylem.",
+      "practiceAnswer": "Vascular cambium.",
+      "speedTip": "Xylem inside, phloem outside.",
+      "misconception": "Primary growth increases length.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-botany-08-c1-lesson-01",
+      "chapterId": "tg-botany-08",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-08-c1"
+      ],
+      "title": "Water potential",
+      "explanation": "Water moves across a selectively permeable membrane from higher to lower water potential. In the usual cell model Ψw=Ψs+Ψp.",
+      "workedExample": "Cell −0.6 MPa, solution −0.2 MPa: water enters initially.",
+      "practice": "Cell −0.3 MPa, solution −0.8 MPa: predict flow.",
+      "practiceAnswer": "Water leaves the cell.",
+      "speedTip": "Compare signed values.",
+      "misconception": "More negative means lower potential.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-botany-08-c2-lesson-01",
+      "chapterId": "tg-botany-08",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-08-c2"
+      ],
+      "title": "Mineral nutrient mobility",
+      "explanation": "Mobile nutrients such as nitrogen are remobilised from older leaves to younger tissues. Calcium is relatively poorly remobilised; deficiency often affects growing tissues first.",
+      "workedExample": "Nitrogen deficiency commonly causes older-leaf chlorosis.",
+      "practice": "Why can calcium deficiency affect root tips?",
+      "practiceAnswer": "Calcium is poorly redistributed and young tissues require it.",
+      "speedTip": "Check older versus younger leaves.",
+      "misconception": "Symptoms alone do not uniquely diagnose a deficiency.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-botany-09-c2-lesson-01",
+      "chapterId": "tg-botany-09",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-09-c2"
+      ],
+      "title": "Bacterial gene transfer",
+      "explanation": "Transformation is uptake of extracellular DNA, transduction is phage-mediated transfer and conjugation uses direct cell contact.",
+      "workedExample": "A plasmid transferred during cell contact illustrates conjugation.",
+      "practice": "Name phage-mediated transfer.",
+      "practiceAnswer": "Transduction.",
+      "speedTip": "Identify the transfer vehicle.",
+      "misconception": "Gene transfer is not binary fission.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-zoology-03-c2-lesson-01",
+      "chapterId": "tg-zoology-03",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-03-c2"
+      ],
+      "title": "Earthworm systems",
+      "explanation": "Earthworms exchange gases through moist skin, have closed circulation and excrete through nephridia. Muscles and setae aid locomotion.",
+      "workedExample": "Circular and longitudinal muscles change segment shape while setae anchor the body.",
+      "practice": "Name principal excretory organs.",
+      "practiceAnswer": "Nephridia.",
+      "speedTip": "Skin–respiration; nephridia–excretion.",
+      "misconception": "Earthworms lack lungs.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-zoology-09-c1-lesson-01",
+      "chapterId": "tg-zoology-09",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-09-c1"
+      ],
+      "title": "Digestion and absorption",
+      "explanation": "Salivary amylase initiates starch digestion. Pepsin acts in the acidic stomach; pancreatic and intestinal enzymes complete much digestion. Bile emulsifies fats; most nutrient absorption occurs in the small intestine.",
+      "workedExample": "Bile increases fat surface area for lipase without hydrolysing fat itself.",
+      "practice": "Where are most amino acids absorbed?",
+      "practiceAnswer": "Small intestine.",
+      "speedTip": "Distinguish emulsification from hydrolysis.",
+      "misconception": "Bile is not an enzyme.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-zoology-11-c3-lesson-01",
+      "chapterId": "tg-zoology-11",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-11-c3"
+      ],
+      "title": "Eye sensory physiology",
+      "explanation": "Rods support dim-light vision; cones support colour and high acuity. The fovea has high cone density; the optic disc lacks photoreceptors.",
+      "workedExample": "Colour discrimination decreases in dim light because rods dominate.",
+      "practice": "Which region supports highest acuity?",
+      "practiceAnswer": "Fovea.",
+      "speedTip": "Rods dim light, cones colour.",
+      "misconception": "Blind spot is not the fovea.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-zoology-14-c1-lesson-01",
+      "chapterId": "tg-zoology-14",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-14-c1"
+      ],
+      "title": "X-linked Drosophila inheritance",
+      "explanation": "White eye is a classic X-linked recessive trait. A male with one X expresses its recessive allele; females normally require two recessive copies.",
+      "workedExample": "White-eyed male × homozygous red-eyed female: all offspring red-eyed under simple dominance.",
+      "practice": "Carrier female × normal male: fraction of sons white-eyed?",
+      "practiceAnswer": "One-half.",
+      "speedTip": "Track maternal X in sons.",
+      "misconception": "Father does not transmit X to sons.",
+      "review": "draft"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tg-math-019",
+      "chapterId": "tg-mathematics-03",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-03-c3"
+      ],
+      "stem": "Rank of [[3,6],[1,2]]?",
+      "choices": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correctIndex": 2,
+      "solution": "Rows are nonzero and proportional.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-020",
+      "chapterId": "tg-mathematics-03",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-03-c3"
+      ],
+      "stem": "Which condition guarantees a 3×3 matrix is invertible?",
+      "choices": [
+        "Trace nonzero",
+        "Determinant nonzero",
+        "Rank two",
+        "All entries positive"
+      ],
+      "correctIndex": 1,
+      "solution": "Nonzero determinant implies full rank.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-021",
+      "chapterId": "tg-mathematics-07",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-07-c3"
+      ],
+      "stem": "If r is a root of x⁴−3x³+4x²−3x+1, which is also a root?",
+      "choices": [
+        "1/r",
+        "−r",
+        "r²",
+        "−1/r"
+      ],
+      "correctIndex": 0,
+      "solution": "The polynomial is reciprocal and has nonzero constant term.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-022",
+      "chapterId": "tg-mathematics-07",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-07-c3"
+      ],
+      "stem": "If x+1/x=3, find x²+1/x².",
+      "choices": [
+        "5",
+        "6",
+        "9",
+        "7"
+      ],
+      "correctIndex": 3,
+      "solution": "Square and subtract 2.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-023",
+      "chapterId": "tg-mathematics-08",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-08-c2"
+      ],
+      "stem": "Four distinct people sit at a round table, rotations equivalent only. How many orders?",
+      "choices": [
+        "24",
+        "6",
+        "12",
+        "4"
+      ],
+      "correctIndex": 1,
+      "solution": "3!=6.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-024",
+      "chapterId": "tg-mathematics-08",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-08-c2"
+      ],
+      "stem": "Six people sit around a table, with two specified people adjacent; rotations equivalent only. Count orders.",
+      "choices": [
+        "48",
+        "24",
+        "120",
+        "240"
+      ],
+      "correctIndex": 0,
+      "solution": "Treat the pair as one block: 4!×2=48.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-025",
+      "chapterId": "tg-mathematics-09",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-09-c2"
+      ],
+      "stem": "Coefficient of x in (1+x)^−3?",
+      "choices": [
+        "3",
+        "−1",
+        "1/3",
+        "−3"
+      ],
+      "correctIndex": 3,
+      "solution": "The linear coefficient is α.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-026",
+      "chapterId": "tg-mathematics-09",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-09-c2"
+      ],
+      "stem": "Coefficient of x² in (1+x)^−2?",
+      "choices": [
+        "−2",
+        "2",
+        "3",
+        "−3"
+      ],
+      "correctIndex": 2,
+      "solution": "(-2)(-3)/2=3.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-027",
+      "chapterId": "tg-mathematics-20",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-20-c3"
+      ],
+      "stem": "A Poisson variable has mean 4. Variance?",
+      "choices": [
+        "4",
+        "2",
+        "8",
+        "16"
+      ],
+      "correctIndex": 0,
+      "solution": "Variance equals mean.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-028",
+      "chapterId": "tg-mathematics-20",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-20-c3"
+      ],
+      "stem": "For λ=2 find P(X=2).",
+      "choices": [
+        "e^(−2)",
+        "4e^(−2)",
+        "1−e^(−2)",
+        "2e^(−2)"
+      ],
+      "correctIndex": 3,
+      "solution": "2²e^(−2)/2!=2e^(−2).",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-029",
+      "chapterId": "tg-mathematics-25",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-25-c3"
+      ],
+      "stem": "Find polar of (4,0) for x²+y²=16.",
+      "choices": [
+        "y=4",
+        "x=16",
+        "x=4",
+        "y=0"
+      ],
+      "correctIndex": 2,
+      "solution": "4x=16.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-030",
+      "chapterId": "tg-mathematics-25",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-25-c3"
+      ],
+      "stem": "Find chord of contact from (3,4) to x²+y²=4.",
+      "choices": [
+        "3x+4y=25",
+        "3x+4y=4",
+        "4x+3y=4",
+        "x+y=4"
+      ],
+      "correctIndex": 1,
+      "solution": "Substitute point into the polar formula.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-007",
+      "chapterId": "tg-physics-05",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-05-c4"
+      ],
+      "stem": "At fixed angle, doubling radius multiplies speed by?",
+      "choices": [
+        "2",
+        "4",
+        "1/2",
+        "√2"
+      ],
+      "correctIndex": 3,
+      "solution": "Speed is proportional to √r.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-008",
+      "chapterId": "tg-physics-05",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-05-c4"
+      ],
+      "stem": "v=20 m/s, r=80 m, g=10 m/s². Find tanθ.",
+      "choices": [
+        "2",
+        "1/4",
+        "1/2",
+        "1"
+      ],
+      "correctIndex": 2,
+      "solution": "400/800=1/2.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-009",
+      "chapterId": "tg-physics-07",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-07-c4"
+      ],
+      "stem": "For solid sphere I=2mR²/5, find total rolling energy.",
+      "choices": [
+        "mv²/2",
+        "7mv²/10",
+        "3mv²/5",
+        "mv²"
+      ],
+      "correctIndex": 1,
+      "solution": "Add mv²/2 and mv²/5.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-010",
+      "chapterId": "tg-physics-07",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-07-c4"
+      ],
+      "stem": "Wheel radius 0.4 m rolls at 2 m/s. Angular speed?",
+      "choices": [
+        "5 rad/s",
+        "0.8 rad/s",
+        "2.4 rad/s",
+        "0.2 rad/s"
+      ],
+      "correctIndex": 0,
+      "solution": "ω=2/0.4.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-011",
+      "chapterId": "tg-physics-12",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-12-c4"
+      ],
+      "stem": "Excess falls 60 K to 30 K in 5 min. After another 5 min?",
+      "choices": [
+        "0 K",
+        "20 K",
+        "15 K",
+        "25 K"
+      ],
+      "correctIndex": 2,
+      "solution": "The excess halves again.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-012",
+      "chapterId": "tg-physics-12",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-12-c4"
+      ],
+      "stem": "Ambient 20°C, excess 15 K. Object temperature?",
+      "choices": [
+        "15°C",
+        "35°C",
+        "20°C",
+        "30°C"
+      ],
+      "correctIndex": 1,
+      "solution": "Add ambient and excess.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-013",
+      "chapterId": "tg-physics-15",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-15-c4"
+      ],
+      "stem": "400 Hz source approaches stationary observer at 20 m/s, v=340. Frequency?",
+      "choices": [
+        "425 Hz",
+        "375 Hz",
+        "400 Hz",
+        "450 Hz"
+      ],
+      "correctIndex": 0,
+      "solution": "400×340/320=425.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-014",
+      "chapterId": "tg-physics-15",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-15-c4"
+      ],
+      "stem": "Observer recedes from stationary 500 Hz source at 34 m/s, v=340. Frequency?",
+      "choices": [
+        "550 Hz",
+        "500 Hz",
+        "475 Hz",
+        "450 Hz"
+      ],
+      "correctIndex": 3,
+      "solution": "500×306/340=450.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-021",
+      "chapterId": "tg-chemistry-10",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-10-c2"
+      ],
+      "stem": "How many bridging H atoms in diborane?",
+      "choices": [
+        "1",
+        "2",
+        "4",
+        "6"
+      ],
+      "correctIndex": 1,
+      "solution": "Two H atoms occupy bridging positions.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-022",
+      "chapterId": "tg-chemistry-10",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-10-c2"
+      ],
+      "stem": "Which bond model describes B–H–B?",
+      "choices": [
+        "Three-centre two-electron",
+        "Two-centre four-electron",
+        "Ionic only",
+        "Hydrogen bond only"
+      ],
+      "correctIndex": 0,
+      "solution": "One electron pair is shared across three atoms.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-023",
+      "chapterId": "tg-chemistry-11",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-11-c3"
+      ],
+      "stem": "Formula of two tetrahedra sharing one oxygen?",
+      "choices": [
+        "Si₂O₈",
+        "SiO₂",
+        "Si₂O₅",
+        "Si₂O₇"
+      ],
+      "correctIndex": 3,
+      "solution": "4+4−1=7.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-024",
+      "chapterId": "tg-chemistry-11",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-11-c3"
+      ],
+      "stem": "Single-chain silicate Si:O ratio?",
+      "choices": [
+        "1:4",
+        "1:2",
+        "1:3",
+        "2:5"
+      ],
+      "correctIndex": 2,
+      "solution": "Each tetrahedron effectively contributes three oxygens.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-025",
+      "chapterId": "tg-chemistry-19",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-19-c2"
+      ],
+      "stem": "Basicity of H₃PO₄?",
+      "choices": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correctIndex": 0,
+      "solution": "Three ionisable P–OH hydrogens.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-026",
+      "chapterId": "tg-chemistry-19",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-19-c2"
+      ],
+      "stem": "Which is monoprotic?",
+      "choices": [
+        "H₃PO₄",
+        "H₃PO₃",
+        "H₄P₂O₇",
+        "H₃PO₂"
+      ],
+      "correctIndex": 3,
+      "solution": "Only one P–OH group.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-027",
+      "chapterId": "tg-chemistry-24",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-24-c3"
+      ],
+      "stem": "Major organic product from bromoethane with aqueous KOH under substitution conditions?",
+      "choices": [
+        "Ethene",
+        "Ethane",
+        "Ethanol",
+        "Ethanal"
+      ],
+      "correctIndex": 2,
+      "solution": "OH replaces Br.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-028",
+      "chapterId": "tg-chemistry-24",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-24-c3"
+      ],
+      "stem": "Which cannot undergo ordinary beta elimination of HBr?",
+      "choices": [
+        "Bromoethane",
+        "Bromomethane",
+        "1-bromopropane",
+        "2-bromopropane"
+      ],
+      "correctIndex": 1,
+      "solution": "Bromomethane has no beta carbon.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-005",
+      "chapterId": "tg-botany-06",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-06-c3"
+      ],
+      "stem": "Which tissue is produced inward by vascular cambium?",
+      "choices": [
+        "Cork",
+        "Secondary phloem",
+        "Epidermis",
+        "Secondary xylem"
+      ],
+      "correctIndex": 3,
+      "solution": "Xylem is added towards the centre.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-006",
+      "chapterId": "tg-botany-06",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-06-c3"
+      ],
+      "stem": "Which lateral meristem forms cork?",
+      "choices": [
+        "Apical meristem",
+        "Intercalary meristem",
+        "Phellogen",
+        "Procambium only"
+      ],
+      "correctIndex": 2,
+      "solution": "Phellogen is cork cambium.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-007",
+      "chapterId": "tg-botany-08",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-08-c1"
+      ],
+      "stem": "Ψs=−0.7 MPa, Ψp=0.3 MPa. Find Ψw.",
+      "choices": [
+        "−1 MPa",
+        "−0.4 MPa",
+        "1 MPa",
+        "0.4 MPa"
+      ],
+      "correctIndex": 1,
+      "solution": "Add both potentials.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-008",
+      "chapterId": "tg-botany-08",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-08-c1"
+      ],
+      "stem": "Water tends to move in which direction?",
+      "choices": [
+        "−0.1 MPa to −0.5 MPa",
+        "−0.5 MPa to −0.1 MPa",
+        "Equal potentials with net flow always",
+        "Lower to higher always"
+      ],
+      "correctIndex": 0,
+      "solution": "Higher to lower water potential.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-009",
+      "chapterId": "tg-botany-08",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-08-c2"
+      ],
+      "stem": "Deficiency of a mobile nutrient commonly first appears in?",
+      "choices": [
+        "Young leaves always",
+        "Root cap only",
+        "Older leaves",
+        "Flowers only"
+      ],
+      "correctIndex": 2,
+      "solution": "Older leaves supply mobile nutrients to sinks.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-010",
+      "chapterId": "tg-botany-08",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-08-c2"
+      ],
+      "stem": "Which nutrient is relatively poorly remobilised in phloem?",
+      "choices": [
+        "Nitrogen",
+        "Calcium",
+        "Potassium",
+        "Magnesium"
+      ],
+      "correctIndex": 1,
+      "solution": "Calcium has limited phloem mobility.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-011",
+      "chapterId": "tg-botany-09",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-09-c2"
+      ],
+      "stem": "Which uses free extracellular DNA?",
+      "choices": [
+        "Transformation",
+        "Transduction",
+        "Conjugation",
+        "Mitosis"
+      ],
+      "correctIndex": 0,
+      "solution": "Transformation involves uptake of DNA.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-012",
+      "chapterId": "tg-botany-09",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-09-c2"
+      ],
+      "stem": "Which agent mediates transduction?",
+      "choices": [
+        "Pollen tube",
+        "Ribosome",
+        "Chloroplast",
+        "Bacteriophage"
+      ],
+      "correctIndex": 3,
+      "solution": "Phages transfer bacterial genetic material.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-007",
+      "chapterId": "tg-zoology-03",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-03-c2"
+      ],
+      "stem": "Excretory structures in earthworms?",
+      "choices": [
+        "Malpighian tubules",
+        "Nephridia",
+        "Flame cells",
+        "Green glands"
+      ],
+      "correctIndex": 1,
+      "solution": "Nephridia remove wastes.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-008",
+      "chapterId": "tg-zoology-03",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-03-c2"
+      ],
+      "stem": "Typical earthworm circulatory system?",
+      "choices": [
+        "Closed",
+        "Open",
+        "Absent",
+        "Only lymphatic"
+      ],
+      "correctIndex": 0,
+      "solution": "Blood remains within vessels.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-009",
+      "chapterId": "tg-zoology-09",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-09-c1"
+      ],
+      "stem": "Which enzyme initiates starch digestion in the mouth?",
+      "choices": [
+        "Pepsin",
+        "Lipase",
+        "Trypsin",
+        "Salivary amylase"
+      ],
+      "correctIndex": 3,
+      "solution": "Amylase hydrolyses starch.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-010",
+      "chapterId": "tg-zoology-09",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-09-c1"
+      ],
+      "stem": "Major role of bile in fat digestion?",
+      "choices": [
+        "Protein hydrolysis",
+        "DNA replication",
+        "Emulsification",
+        "Starch hydrolysis"
+      ],
+      "correctIndex": 2,
+      "solution": "Bile salts disperse fat droplets.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-011",
+      "chapterId": "tg-zoology-11",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-11-c3"
+      ],
+      "stem": "Which photoreceptors are most sensitive in dim light?",
+      "choices": [
+        "Rods",
+        "Cones",
+        "Ganglion cells only",
+        "Bipolar cells only"
+      ],
+      "correctIndex": 0,
+      "solution": "Rods support scotopic vision.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-012",
+      "chapterId": "tg-zoology-11",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-11-c3"
+      ],
+      "stem": "Why is optic disc a blind spot?",
+      "choices": [
+        "Too many cones",
+        "Only rods",
+        "Covered by iris",
+        "No photoreceptors"
+      ],
+      "correctIndex": 3,
+      "solution": "Optic nerve fibres exit there.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-013",
+      "chapterId": "tg-zoology-14",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-14-c1"
+      ],
+      "stem": "Which chromosome does a typical male transmit to sons?",
+      "choices": [
+        "X only",
+        "Both X and Y",
+        "Y",
+        "Neither"
+      ],
+      "correctIndex": 2,
+      "solution": "Sons receive paternal Y.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-014",
+      "chapterId": "tg-zoology-14",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-14-c1"
+      ],
+      "stem": "Carrier female × normal male: fraction of sons with recessive phenotype?",
+      "choices": [
+        "1/4",
+        "1/2",
+        "All",
+        "None"
+      ],
+      "correctIndex": 1,
+      "solution": "Half receive recessive maternal X.",
+      "review": "draft",
+      "targetSeconds": 60
+    }
+  ]
+}

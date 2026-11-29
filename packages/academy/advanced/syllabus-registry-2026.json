@@ -1,0 +1,2702 @@
+{
+  "schemaVersion": 1,
+  "exam": "jee-advanced",
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "reviewedOn": "2026-11-29",
+  "source": {
+    "pdf": "https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf",
+    "target": "https://jeeadv.ac.in/syllabus.html",
+    "pageCount": 16,
+    "pagesVisuallyChecked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "verification": "extracted text and every page visually inspected; original teaching decomposition, not verbatim clauses",
+    "binarySha256": null
+  },
+  "baselineCommit": "0de0e371bc5f51b8290e652b484629331dfddfea",
+  "scope": "all major historical topic families indexed; clause-level signoff pending",
+  "currentSyllabusVerified": false,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "chapters": [
+    {
+      "id": "ja26-chemistry-stoichiometry",
+      "subject": "chemistry",
+      "title": "Stoichiometric reasoning",
+      "pages": [
+        1
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-01",
+        "jm26-chemistry-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-stoichiometry-01",
+          "objective": "Balance coupled redox and neutralisation equations",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-stoichiometry-02",
+          "objective": "Calculate limiting reagents with mixed concentration units",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-stoichiometry-03",
+          "objective": "Track yield and conservation in sequential reactions",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-gas-liquid",
+      "subject": "chemistry",
+      "title": "Gas and liquid behaviour",
+      "pages": [
+        1
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-01",
+        "jm26-chemistry-05"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No dedicated Main unit; existing links are prerequisites only.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-gas-liquid-01",
+          "objective": "Compare real and ideal gas predictions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-gas-liquid-02",
+          "objective": "Infer molecular speed distributions and diffusion ratios",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-gas-liquid-03",
+          "objective": "Relate molecular attraction to vapour pressure and liquid properties",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-atomic",
+      "subject": "chemistry",
+      "title": "Atomic structure",
+      "pages": [
+        1
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-02"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-atomic-01",
+          "objective": "Connect hydrogen spectra to quantised energies",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-atomic-02",
+          "objective": "Interpret orbital probability plots and quantum numbers",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-atomic-03",
+          "objective": "Construct electron configurations under competing constraints",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-bonding",
+      "subject": "chemistry",
+      "title": "Molecular bonding",
+      "pages": [
+        1,
+        2
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-03"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-bonding-01",
+          "objective": "Infer bond order and magnetism from orbital filling",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-bonding-02",
+          "objective": "Predict geometries and polarity from electron domains",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-bonding-03",
+          "objective": "Compare covalency and intermolecular hydrogen bonding",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-thermo",
+      "subject": "chemistry",
+      "title": "Chemical energetics",
+      "pages": [
+        2
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-04"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-thermo-01",
+          "objective": "Combine enthalpy cycles with phase changes",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-thermo-02",
+          "objective": "Distinguish state functions and path-dependent work",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-thermo-03",
+          "objective": "Test spontaneity through entropy and Gibbs energy",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-equilibrium",
+      "subject": "chemistry",
+      "title": "Chemical and ionic equilibrium",
+      "pages": [
+        2
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-06",
+        "jm26-chemistry-04"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [
+        "ja-common-ion",
+        "ja-buffer-coupling"
+      ],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-equilibrium-01",
+          "objective": "Relate reaction quotient to Gibbs energy",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-equilibrium-02",
+          "objective": "Solve coupled buffer, salt hydrolysis and precipitation balances",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-equilibrium-03",
+          "objective": "Predict shifts under temperature, pressure and concentration changes",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-electrochem",
+      "subject": "chemistry",
+      "title": "Electrochemical reasoning",
+      "pages": [
+        2
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-electrochem-01",
+          "objective": "Combine Nernst potentials with reaction direction",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-electrochem-02",
+          "objective": "Connect electrolysis charge to competing stoichiometry",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-electrochem-03",
+          "objective": "Interpret conductivity, cell types and corrosion",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-kinetics",
+      "subject": "chemistry",
+      "title": "Reaction kinetics",
+      "pages": [
+        2
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-08"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-kinetics-01",
+          "objective": "Infer reaction order from concentration-time data",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-kinetics-02",
+          "objective": "Compare activation energies and half-lives",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-kinetics-03",
+          "objective": "Interpret catalytic selectivity and enzyme behaviour",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-solids",
+      "subject": "chemistry",
+      "title": "Crystal structures",
+      "pages": [
+        3
+      ],
+      "mainUnitIds": [],
+      "reuseStatus": "no-unit-linked",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No dedicated Main unit; new authoring required.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-solids-01",
+          "objective": "Determine cell contents and packing fractions from geometry",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-solids-02",
+          "objective": "Relate ionic size to neighbour coordination",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-solids-03",
+          "objective": "Infer density or composition changes from point defects",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-solutions",
+      "subject": "chemistry",
+      "title": "Solution properties",
+      "pages": [
+        3
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-05"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-solutions-01",
+          "objective": "Combine vapour pressure and composition constraints",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-solutions-02",
+          "objective": "Infer association or dissociation using colligative data",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-solutions-03",
+          "objective": "Distinguish gas solubility and ideal solution models",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-surfaces",
+      "subject": "chemistry",
+      "title": "Interfaces and colloids",
+      "pages": [
+        3
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-08"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No dedicated Main unit; kinetics is prerequisite only.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-surfaces-01",
+          "objective": "Interpret adsorption curves with changing pressure",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-surfaces-02",
+          "objective": "Distinguish surface binding mechanisms",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-surfaces-03",
+          "objective": "Classify dispersed systems and everyday interfaces",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-periodicity",
+      "subject": "chemistry",
+      "title": "Periodic reasoning",
+      "pages": [
+        3
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-09"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-periodicity-01",
+          "objective": "Explain competing size and ionisation trends",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-periodicity-02",
+          "objective": "Predict oxidation state and reactivity patterns",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-periodicity-03",
+          "objective": "Resolve apparent exceptions using electronic structure",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-hydrogen",
+      "subject": "chemistry",
+      "title": "Hydrogen chemistry",
+      "pages": [
+        3
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-03",
+        "jm26-chemistry-09"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No dedicated Main unit; links are prerequisites only.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-hydrogen-01",
+          "objective": "Compare hydride bonding and reactivity",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-hydrogen-02",
+          "objective": "Explain water and heavy-water properties",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-hydrogen-03",
+          "objective": "Trace peroxide redox behaviour and hydrogen applications",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-s-block",
+      "subject": "chemistry",
+      "title": "Alkali and alkaline-earth chemistry",
+      "pages": [
+        3,
+        4
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-09"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No dedicated Main unit; periodicity is prerequisite only.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-s-block-01",
+          "objective": "Explain group trends and anomalous first members",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-s-block-02",
+          "objective": "Distinguish characteristic salts and reaction products",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-s-block-03",
+          "objective": "Compare reduction behaviour and practical compounds",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-p-block",
+      "subject": "chemistry",
+      "title": "Main-group chemistry",
+      "pages": [
+        4
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-10"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Compound-specific chemistry needs expansion beyond a trends-only mapping.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-p-block-01",
+          "objective": "Trace boron and carbon compound transformations",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-p-block-02",
+          "objective": "Compare nitrogen and phosphorus oxo-compounds",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-p-block-03",
+          "objective": "Predict oxygen and sulphur species",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-p-block-04",
+          "objective": "Distinguish halogen and xenon compound chemistry",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-p-block-05",
+          "objective": "Connect group-specific anomalies to bonding",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-d-block",
+      "subject": "chemistry",
+      "title": "Transition metals",
+      "pages": [
+        4,
+        5
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-11"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-d-block-01",
+          "objective": "Compare oxidation state stability and electrode potentials",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-d-block-02",
+          "objective": "Explain alloy and catalytic properties",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-d-block-03",
+          "objective": "Track chromium and manganese oxoanion transformations",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-f-block",
+      "subject": "chemistry",
+      "title": "Inner transition metals",
+      "pages": [
+        5
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-11"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-f-block-01",
+          "objective": "Explain contraction across the f series",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-f-block-02",
+          "objective": "Compare oxidation states and general properties",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-coordination",
+      "subject": "chemistry",
+      "title": "Coordination chemistry",
+      "pages": [
+        5
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-12"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-coordination-01",
+          "objective": "Enumerate allowed coordination isomers",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-coordination-02",
+          "objective": "Relate ligand fields to spin and magnetic response",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-coordination-03",
+          "objective": "Connect geometry, nomenclature and stability",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-coordination-04",
+          "objective": "Interpret metal carbonyl bonding",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-metallurgy",
+      "subject": "chemistry",
+      "title": "Metallurgical principles",
+      "pages": [
+        5
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-04",
+        "jm26-chemistry-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No dedicated Main unit; linked concepts are prerequisites.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-metallurgy-01",
+          "objective": "Select separation methods from ore properties",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-metallurgy-02",
+          "objective": "Compare reduction feasibility from thermodynamics",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-metallurgy-03",
+          "objective": "Explain electrochemical extraction and refining principles",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-qualitative",
+      "subject": "chemistry",
+      "title": "Qualitative inorganic analysis",
+      "pages": [
+        5
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-06",
+        "jm26-chemistry-20"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-qualitative-01",
+          "objective": "Predict selective precipitation from competing equilibria",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-qualitative-02",
+          "objective": "Interpret prescribed cation and anion test observations",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-qualitative-03",
+          "objective": "Distinguish interfering ions using evidence",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-environment",
+      "subject": "chemistry",
+      "title": "Environmental chemistry",
+      "pages": [
+        5
+      ],
+      "mainUnitIds": [],
+      "reuseStatus": "no-unit-linked",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No dedicated Main unit; new authoring required.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-environment-01",
+          "objective": "Trace pollutant sources and consequences",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-environment-02",
+          "objective": "Compare waste-control and green-chemistry strategies",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-organic-basics",
+      "subject": "chemistry",
+      "title": "Organic reasoning and isomerism",
+      "pages": [
+        5,
+        6
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-13",
+        "jm26-chemistry-14"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Respect the source exclusions for stereochemical notation and formula determination.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-organic-basics-01",
+          "objective": "Compare resonance, inductive and hyperconjugative stability",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-organic-basics-02",
+          "objective": "Enumerate structural and permitted stereoisomers",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-organic-basics-03",
+          "objective": "Connect bond cleavage to reactive intermediates",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-organic-basics-04",
+          "objective": "Infer molecular formula and systematic names",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-organic-basics-05",
+          "objective": "Rank acidity and basicity with competing effects",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-alkanes",
+      "subject": "chemistry",
+      "title": "Alkanes",
+      "pages": [
+        6
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-15"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-alkanes-01",
+          "objective": "Compare conformational energies and branching effects",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-alkanes-02",
+          "objective": "Predict products from synthesis and radical substitution",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-alkanes-03",
+          "objective": "Track combustion and oxidation stoichiometry",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-unsaturated",
+      "subject": "chemistry",
+      "title": "Alkenes and alkynes",
+      "pages": [
+        6
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-15"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Respect source exclusions for addition/elimination stereochemistry.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-unsaturated-01",
+          "objective": "Predict addition and elimination outcomes under stated conditions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-unsaturated-02",
+          "objective": "Use oxidative cleavage to infer parent structures",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-unsaturated-03",
+          "objective": "Compare reduction, acetylide and polymerisation reactions",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-benzene",
+      "subject": "chemistry",
+      "title": "Aromatic hydrocarbons",
+      "pages": [
+        6
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-15",
+        "jm26-chemistry-14"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-benzene-01",
+          "objective": "Use directing effects to predict substitution products",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-benzene-02",
+          "objective": "Compare electrophilic substitution routes and aromatic stability",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-phenols",
+      "subject": "chemistry",
+      "title": "Phenolic chemistry",
+      "pages": [
+        6,
+        7
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-17"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-phenols-01",
+          "objective": "Predict substitution in activated aromatic systems",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-phenols-02",
+          "objective": "Connect phenol conversions to target products",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-phenols-03",
+          "objective": "Compare acidity with redox and derivative formation",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-alkyl-halides",
+      "subject": "chemistry",
+      "title": "Alkyl halides",
+      "pages": [
+        7
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-16"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-alkyl-halides-01",
+          "objective": "Predict substitution and rearrangement outcomes",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-alkyl-halides-02",
+          "objective": "Use organomagnesium reagents in linked transformations",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-alkyl-halides-03",
+          "objective": "Distinguish stereochemical consequences of substitution",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-alcohols",
+      "subject": "chemistry",
+      "title": "Alcohol chemistry",
+      "pages": [
+        7
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-17"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-alcohols-01",
+          "objective": "Choose transformations by alcohol class",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-alcohols-02",
+          "objective": "Predict competing dehydration and substitution products",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-alcohols-03",
+          "objective": "Track oxidation products and ester formation",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-ethers",
+      "subject": "chemistry",
+      "title": "Ether chemistry",
+      "pages": [
+        7
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-17"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-ethers-01",
+          "objective": "Design Williamson synthesis with suitable substrates",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-ethers-02",
+          "objective": "Predict cleavage products from ether structure",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-carbonyls",
+      "subject": "chemistry",
+      "title": "Aldehydes and ketones",
+      "pages": [
+        7
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-17"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-carbonyls-01",
+          "objective": "Infer reactants and products from carbonyl additions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-carbonyls-02",
+          "objective": "Distinguish condensation, disproportionation and haloform reactions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-carbonyls-03",
+          "objective": "Connect preparation, redox and derivative tests",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-carboxylic",
+      "subject": "chemistry",
+      "title": "Carboxylic acids",
+      "pages": [
+        7
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-17"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-carboxylic-01",
+          "objective": "Trace acid formation from multiple precursor types",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-carboxylic-02",
+          "objective": "Compare acid derivative transformations",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-carboxylic-03",
+          "objective": "Predict reduction and halogenation outcomes",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-amines",
+      "subject": "chemistry",
+      "title": "Amine chemistry",
+      "pages": [
+        7
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-18"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-amines-01",
+          "objective": "Compare amine preparations and distinguishing reactions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-amines-02",
+          "objective": "Trace aromatic diazonium conversions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-amines-03",
+          "objective": "Predict product classes from nitrogen functionalisation",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-haloarenes",
+      "subject": "chemistry",
+      "title": "Aryl halides",
+      "pages": [
+        8
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-16"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Exclude benzyne and cine substitution.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-haloarenes-01",
+          "objective": "Explain activated aromatic substitution within source limits",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-haloarenes-02",
+          "objective": "Distinguish coupling products from aryl and alkyl substrates",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-biomolecules",
+      "subject": "chemistry",
+      "title": "Biomolecular chemistry",
+      "pages": [
+        8
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-19"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-biomolecules-01",
+          "objective": "Infer carbohydrate reducing behaviour and glycoside products",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-biomolecules-02",
+          "objective": "Relate peptide linkage to protein structure",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-biomolecules-03",
+          "objective": "Compare DNA and RNA composition",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-polymers",
+      "subject": "chemistry",
+      "title": "Polymer chemistry",
+      "pages": [
+        8
+      ],
+      "mainUnitIds": [],
+      "reuseStatus": "no-unit-linked",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No dedicated Main unit; new authoring required.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-polymers-01",
+          "objective": "Infer repeating units from monomers",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-polymers-02",
+          "objective": "Distinguish addition and condensation products",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-polymers-03",
+          "objective": "Relate polymer structure to representative uses",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-everyday",
+      "subject": "chemistry",
+      "title": "Applied everyday chemistry",
+      "pages": [
+        8
+      ],
+      "mainUnitIds": [],
+      "reuseStatus": "no-unit-linked",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No dedicated Main unit; no drug structures or medical advice.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-everyday-01",
+          "objective": "Classify drug action and representative examples",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-everyday-02",
+          "objective": "Explain cleansing through amphiphilic structures",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-everyday-03",
+          "objective": "Recognise sweetener names within syllabus scope",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-chemistry-practical-organic",
+      "subject": "chemistry",
+      "title": "Organic qualitative analysis",
+      "pages": [
+        8
+      ],
+      "mainUnitIds": [
+        "jm26-chemistry-13",
+        "jm26-chemistry-20"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-chemistry-practical-organic-01",
+          "objective": "Infer functional groups from distinguishing observations",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-practical-organic-02",
+          "objective": "Interpret elemental detection results",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-chemistry-practical-organic-03",
+          "objective": "Resolve conflicting test evidence",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-sets-functions",
+      "subject": "mathematics",
+      "title": "Sets, relations and mappings",
+      "pages": [
+        9
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-01",
+        "jm26-mathematics-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-sets-functions-01",
+          "objective": "Combine finite set identities and counting arguments",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-sets-functions-02",
+          "objective": "Classify equivalence relations through properties",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-sets-functions-03",
+          "objective": "Determine inverse and composition domains",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-sets-functions-04",
+          "objective": "Analyse piecewise, floor and modulus function behaviour",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-complex",
+      "subject": "mathematics",
+      "title": "Complex numbers",
+      "pages": [
+        9
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-02"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-complex-01",
+          "objective": "Translate modulus and argument constraints into loci",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-complex-02",
+          "objective": "Apply roots of unity to geometric configurations",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-complex-03",
+          "objective": "Use conjugation and triangle inequality in proofs",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-quadratics",
+      "subject": "mathematics",
+      "title": "Quadratic equations",
+      "pages": [
+        9
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-02"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-quadratics-01",
+          "objective": "Infer parameter ranges from root constraints",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-quadratics-02",
+          "objective": "Construct equations using symmetric root expressions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-quadratics-03",
+          "objective": "Use algebraic root existence carefully",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-progressions",
+      "subject": "mathematics",
+      "title": "Sequences and series",
+      "pages": [
+        9
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-06"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-progressions-01",
+          "objective": "Evaluate finite and convergent geometric sums",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-progressions-02",
+          "objective": "Combine arithmetic and geometric mean constraints",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-progressions-03",
+          "objective": "Transform sums of powers into useful expressions",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-logarithms",
+      "subject": "mathematics",
+      "title": "Logarithmic reasoning",
+      "pages": [
+        9
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-01",
+        "jm26-mathematics-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "No separate Main unit; review exact existing concept coverage.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-logarithms-01",
+          "objective": "Solve logarithmic equations with explicit domains",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-logarithms-02",
+          "objective": "Use monotonicity to compare logarithmic expressions",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-counting",
+      "subject": "mathematics",
+      "title": "Combinatorics",
+      "pages": [
+        9
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-04"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-counting-01",
+          "objective": "Count constrained arrangements without overcounting",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-counting-02",
+          "objective": "Partition cases using complementary counting",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-binomial",
+      "subject": "mathematics",
+      "title": "Binomial reasoning",
+      "pages": [
+        9
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-05"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-binomial-01",
+          "objective": "Extract coefficients under combined constraints",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-binomial-02",
+          "objective": "Prove coefficient identities and compare neighbouring terms",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-matrices",
+      "subject": "mathematics",
+      "title": "Matrices and determinants",
+      "pages": [
+        10
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-03"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-matrices-01",
+          "objective": "Use elementary transformations to simplify determinants",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-matrices-02",
+          "objective": "Classify parameter-dependent linear systems",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-matrices-03",
+          "objective": "Exploit symmetric and skew-symmetric properties",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-probability",
+      "subject": "mathematics",
+      "title": "Probability",
+      "pages": [
+        10
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-13",
+        "jm26-mathematics-04"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-probability-01",
+          "objective": "Build conditional probability models from case partitions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-probability-02",
+          "objective": "Use Bayes and independence without conflating them",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-probability-03",
+          "objective": "Compute expectation and variance of discrete random variables",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-statistics",
+      "subject": "mathematics",
+      "title": "Statistical reasoning",
+      "pages": [
+        10
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-13"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-statistics-01",
+          "objective": "Compare distributions with equal means",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-statistics-02",
+          "objective": "Compute grouped and ungrouped dispersion",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-statistics-03",
+          "objective": "Infer how transformations affect summary measures",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-trigonometry",
+      "subject": "mathematics",
+      "title": "Trigonometry",
+      "pages": [
+        10
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-14",
+        "jm26-mathematics-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-trigonometry-01",
+          "objective": "Solve trigonometric equations with periodic solution sets",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-trigonometry-02",
+          "objective": "Combine multiple-angle identities and graphs",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-trigonometry-03",
+          "objective": "Respect principal branches of inverse functions",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-lines",
+      "subject": "mathematics",
+      "title": "Lines and triangle geometry",
+      "pages": [
+        10,
+        11
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-10"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-lines-01",
+          "objective": "Use coordinate shifts and section ratios",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-lines-02",
+          "objective": "Construct concurrent lines and angle bisectors",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-lines-03",
+          "objective": "Derive triangle centres from geometric constraints",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-circles",
+      "subject": "mathematics",
+      "title": "Circle geometry",
+      "pages": [
+        11
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-10"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-circles-01",
+          "objective": "Analyse chords and tangent-normal relationships",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-circles-02",
+          "objective": "Construct circle families through common intersections",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-circles-03",
+          "objective": "Translate moving geometric constraints to loci",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-conics",
+      "subject": "mathematics",
+      "title": "Conic sections",
+      "pages": [
+        11
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-10"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-conics-01",
+          "objective": "Combine focal and directrix conditions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-conics-02",
+          "objective": "Derive parametric tangent and normal constraints",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-conics-03",
+          "objective": "Solve locus problems involving multiple conics",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-spatial",
+      "subject": "mathematics",
+      "title": "Three-dimensional geometry",
+      "pages": [
+        11
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-11",
+        "jm26-mathematics-12"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Plane equations and relationships require dedicated scope review.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-spatial-01",
+          "objective": "Compute skew-line distances and coplanarity",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-spatial-02",
+          "objective": "Relate plane equations to point distances",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-spatial-03",
+          "objective": "Solve line-plane and plane-plane angle constraints",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-limits",
+      "subject": "mathematics",
+      "title": "Limits and continuity",
+      "pages": [
+        11
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-limits-01",
+          "objective": "Compare limiting behaviours at piecewise boundaries",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-limits-02",
+          "objective": "Use L’Hôpital only under valid conditions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-limits-03",
+          "objective": "Apply intermediate values to root existence",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-differential",
+      "subject": "mathematics",
+      "title": "Differential calculus",
+      "pages": [
+        11,
+        12
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [
+        "ja-extrema-roots"
+      ],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-differential-01",
+          "objective": "Use first and second implicit derivatives",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-differential-02",
+          "objective": "Derive tangents, normals and monotonicity intervals",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-differential-03",
+          "objective": "Apply Rolle and mean-value hypotheses to root counts",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-differential-04",
+          "objective": "Optimise functions with endpoint and stationary checks",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-integral",
+      "subject": "mathematics",
+      "title": "Integral calculus",
+      "pages": [
+        12
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-08",
+        "jm26-mathematics-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [
+        "ja-integral-extrema"
+      ],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-integral-01",
+          "objective": "Interpret integrals as limits and accumulated change",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-integral-02",
+          "objective": "Select substitution, parts or partial fractions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-integral-03",
+          "objective": "Use symmetry and fundamental theorem to calculate integrals",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-integral-04",
+          "objective": "Compute areas with correctly split intersections",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-ode",
+      "subject": "mathematics",
+      "title": "Differential equations",
+      "pages": [
+        12
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-09"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-ode-01",
+          "objective": "Form equations by eliminating constants",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-ode-02",
+          "objective": "Distinguish separable, homogeneous and linear first-order methods",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-ode-03",
+          "objective": "Check solution domains and initial conditions",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-mathematics-vectors",
+      "subject": "mathematics",
+      "title": "Vector reasoning",
+      "pages": [
+        12
+      ],
+      "mainUnitIds": [
+        "jm26-mathematics-12",
+        "jm26-mathematics-11"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Review triple-product depth beyond Main mapping.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-mathematics-vectors-01",
+          "objective": "Use dot and cross products geometrically",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-mathematics-vectors-02",
+          "objective": "Apply scalar and vector triple products to spatial constraints",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-measurement",
+      "subject": "physics",
+      "title": "Measurement and uncertainty",
+      "pages": [
+        13
+      ],
+      "mainUnitIds": [
+        "jm26-physics-01",
+        "jm26-physics-20"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-measurement-01",
+          "objective": "Test dimensional consistency and significant digits",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-measurement-02",
+          "objective": "Propagate uncertainty from instrument readings",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-measurement-03",
+          "objective": "Interpret mechanical, thermal, optical and electrical experiment data",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-measurement-04",
+          "objective": "Derive specific resistance and bridge measurement relationships",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-kinematics",
+      "subject": "physics",
+      "title": "Kinematics",
+      "pages": [
+        13
+      ],
+      "mainUnitIds": [
+        "jm26-physics-02"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-kinematics-01",
+          "objective": "Combine relative velocities and projectile constraints",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-kinematics-02",
+          "objective": "Resolve planar motion in Cartesian coordinates",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-kinematics-03",
+          "objective": "Analyse uniform circular motion under changing frames",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-dynamics",
+      "subject": "physics",
+      "title": "Force and motion",
+      "pages": [
+        13
+      ],
+      "mainUnitIds": [
+        "jm26-physics-03"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-dynamics-01",
+          "objective": "Build free-body diagrams in accelerated frames",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-dynamics-02",
+          "objective": "Distinguish static and kinetic friction regimes",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-dynamics-03",
+          "objective": "Solve constrained multi-body motion",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-energy",
+      "subject": "physics",
+      "title": "Work and energy",
+      "pages": [
+        13
+      ],
+      "mainUnitIds": [
+        "jm26-physics-04",
+        "jm26-physics-03"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-energy-01",
+          "objective": "Construct piecewise work-energy balances",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-energy-02",
+          "objective": "Determine conditions for mechanical energy conservation",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-energy-03",
+          "objective": "Relate force, displacement and power",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-collisions",
+      "subject": "physics",
+      "title": "Systems and collisions",
+      "pages": [
+        13
+      ],
+      "mainUnitIds": [
+        "jm26-physics-04",
+        "jm26-physics-05"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-collisions-01",
+          "objective": "Track centre-of-mass motion under external impulse",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-collisions-02",
+          "objective": "Analyse elastic and inelastic collision constraints",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-collisions-03",
+          "objective": "Combine momentum conservation and energy loss",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-rotation",
+      "subject": "physics",
+      "title": "Rigid-body rotation",
+      "pages": [
+        13
+      ],
+      "mainUnitIds": [
+        "jm26-physics-05",
+        "jm26-physics-04"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [
+        "ja-impulsive-rotation",
+        "ja-rolling-impact"
+      ],
+      "objectives": [
+        {
+          "id": "ja26-physics-rotation-01",
+          "objective": "Combine angular impulse and energy accounting",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-rotation-02",
+          "objective": "Apply rolling constraints to translation and rotation",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-rotation-03",
+          "objective": "Compute composite inertias using axis theorems",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-rotation-04",
+          "objective": "Solve equilibrium and point-mass impacts on rigid bodies",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-oscillations",
+      "subject": "physics",
+      "title": "Oscillatory systems",
+      "pages": [
+        13,
+        14
+      ],
+      "mainUnitIds": [
+        "jm26-physics-10"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Driven and damped response needs explicit Advanced enrichment.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-oscillations-01",
+          "objective": "Derive linear and angular small-oscillation conditions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-oscillations-02",
+          "objective": "Compare driven and damped response and resonance",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-oscillations-03",
+          "objective": "Connect phase, energy and restoring torque",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-elasticity",
+      "subject": "physics",
+      "title": "Elasticity",
+      "pages": [
+        14
+      ],
+      "mainUnitIds": [
+        "jm26-physics-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-elasticity-01",
+          "objective": "Relate deformation and elastic energy",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-elasticity-02",
+          "objective": "Distinguish Young, shear and bulk moduli",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-gravitation",
+      "subject": "physics",
+      "title": "Gravitation",
+      "pages": [
+        14
+      ],
+      "mainUnitIds": [
+        "jm26-physics-06"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-gravitation-01",
+          "objective": "Combine gravitational fields with orbital energy",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-gravitation-02",
+          "objective": "Compare circular satellite and geostationary conditions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-gravitation-03",
+          "objective": "Derive escape and orbital velocity constraints",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-fluids",
+      "subject": "physics",
+      "title": "Fluid mechanics",
+      "pages": [
+        14
+      ],
+      "mainUnitIds": [
+        "jm26-physics-07"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Poiseuille equation excluded.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-fluids-01",
+          "objective": "Combine pressure, buoyancy and flow constraints",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-fluids-02",
+          "objective": "Relate surface energy to capillarity and curvature",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-fluids-03",
+          "objective": "Evaluate terminal motion under Stokes drag",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-fluids-04",
+          "objective": "Apply continuity and Bernoulli with stated assumptions",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-waves",
+      "subject": "physics",
+      "title": "Mechanical waves",
+      "pages": [
+        14
+      ],
+      "mainUnitIds": [
+        "jm26-physics-10"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Plane waves and sound Doppler only.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-waves-01",
+          "objective": "Combine travelling and standing wave boundary conditions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-waves-02",
+          "objective": "Analyse string and air-column resonance",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-waves-03",
+          "objective": "Solve beat and acoustic Doppler scenarios",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-thermal",
+      "subject": "physics",
+      "title": "Thermal physics",
+      "pages": [
+        14
+      ],
+      "mainUnitIds": [
+        "jm26-physics-07",
+        "jm26-physics-08",
+        "jm26-physics-09"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-thermal-01",
+          "objective": "Connect expansion and calorimetry to phase changes",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-thermal-02",
+          "objective": "Analyse one-dimensional conduction and cooling",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-thermal-03",
+          "objective": "Compare ideal-gas processes and heat capacities",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-thermal-04",
+          "objective": "Calculate reversible cycle efficiency and assess irreversibility",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-thermal-05",
+          "objective": "Interpret blackbody spectra and radiative power",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-electrostatic",
+      "subject": "physics",
+      "title": "Electrostatics",
+      "pages": [
+        14,
+        15
+      ],
+      "mainUnitIds": [
+        "jm26-physics-11"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-electrostatic-01",
+          "objective": "Use superposition for field, potential and energy",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-electrostatic-02",
+          "objective": "Select symmetry surfaces for Gauss reasoning",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-electrostatic-03",
+          "objective": "Analyse dipole energy and field-line flux",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-capacitors",
+      "subject": "physics",
+      "title": "Capacitance",
+      "pages": [
+        15
+      ],
+      "mainUnitIds": [
+        "jm26-physics-11"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-capacitors-01",
+          "objective": "Compare isolated and voltage-controlled capacitors",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-capacitors-02",
+          "objective": "Predict dielectric effects and equivalent capacitance",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-capacitors-03",
+          "objective": "Account for stored energy after network changes",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-current",
+      "subject": "physics",
+      "title": "DC circuits",
+      "pages": [
+        15
+      ],
+      "mainUnitIds": [
+        "jm26-physics-12"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-current-01",
+          "objective": "Solve linked cell and resistance networks",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-current-02",
+          "objective": "Apply Kirchhoff rules with consistent signs",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-current-03",
+          "objective": "Compare power dissipation under alternative connections",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-magnetism",
+      "subject": "physics",
+      "title": "Magnetic fields and forces",
+      "pages": [
+        15
+      ],
+      "mainUnitIds": [
+        "jm26-physics-13"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-magnetism-01",
+          "objective": "Combine field contributions from wires and loops",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-magnetism-02",
+          "objective": "Analyse charged-particle trajectories",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-magnetism-03",
+          "objective": "Relate loop torque to magnetic moment and meter calibration",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-induction",
+      "subject": "physics",
+      "title": "Induction and time-dependent circuits",
+      "pages": [
+        15
+      ],
+      "mainUnitIds": [
+        "jm26-physics-14",
+        "jm26-physics-12"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "RC/LR/LC transients require separate scope review.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-induction-01",
+          "objective": "Predict induction polarity and energy transfer",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-induction-02",
+          "objective": "Derive transient RC and LR response",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-induction-03",
+          "objective": "Analyse LC exchange and series LCR behaviour",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-induction-04",
+          "objective": "Compare AC and DC sources under stated conditions",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-em-waves",
+      "subject": "physics",
+      "title": "Electromagnetic radiation",
+      "pages": [
+        15
+      ],
+      "mainUnitIds": [
+        "jm26-physics-15"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-em-waves-01",
+          "objective": "Relate wavelength, frequency and wave characteristics",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-em-waves-02",
+          "objective": "Compare spectrum regions and representative uses",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-ray-optics",
+      "subject": "physics",
+      "title": "Geometrical optics",
+      "pages": [
+        15
+      ],
+      "mainUnitIds": [
+        "jm26-physics-16"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-ray-optics-01",
+          "objective": "Trace rays through multiple spherical surfaces",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-ray-optics-02",
+          "objective": "Analyse mirror-lens combinations and magnification",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-ray-optics-03",
+          "objective": "Relate prism deviation and dispersion to refraction",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-ray-optics-04",
+          "objective": "Determine total internal reflection conditions",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-wave-optics",
+      "subject": "physics",
+      "title": "Wave optics",
+      "pages": [
+        15,
+        16
+      ],
+      "mainUnitIds": [
+        "jm26-physics-16"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-wave-optics-01",
+          "objective": "Predict double-slit interference under changed conditions",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-wave-optics-02",
+          "objective": "Compare single-slit diffraction and interference patterns",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-wave-optics-03",
+          "objective": "Apply polarisation and Brewster geometry",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-nuclear",
+      "subject": "physics",
+      "title": "Nuclear physics",
+      "pages": [
+        16
+      ],
+      "mainUnitIds": [
+        "jm26-physics-18"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "Check clause-level overlap and create deeper reasoning tasks.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-nuclear-01",
+          "objective": "Solve radioactive decay and mean-life relationships",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-nuclear-02",
+          "objective": "Calculate binding-energy and reaction-energy balances",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-nuclear-03",
+          "objective": "Compare fission and fusion energy accounting",
+          "review": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ja26-physics-quantum",
+      "subject": "physics",
+      "title": "Atomic and quantum physics",
+      "pages": [
+        16
+      ],
+      "mainUnitIds": [
+        "jm26-physics-17",
+        "jm26-physics-18"
+      ],
+      "reuseStatus": "candidate-only",
+      "scopeReview": "pending",
+      "facultyReview": "pending",
+      "gapNote": "X-ray and Moseley coverage needs targeted authoring.",
+      "pilotConceptIds": [],
+      "objectives": [
+        {
+          "id": "ja26-physics-quantum-01",
+          "objective": "Combine photon energy and photoelectron constraints",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-quantum-02",
+          "objective": "Use hydrogen-like energy levels and matter wavelengths",
+          "review": "pending"
+        },
+        {
+          "id": "ja26-physics-quantum-03",
+          "objective": "Interpret characteristic and continuous X-ray spectra using Moseley relations",
+          "review": "pending"
+        }
+      ]
+    }
+  ]
+}

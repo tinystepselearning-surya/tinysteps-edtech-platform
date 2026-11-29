@@ -1,0 +1,23 @@
+.adv-assessment{min-width:0;overflow-wrap:anywhere;background:#0d2037;color:#eaf4ff;border:1px solid #36516f;border-radius:18px;padding:clamp(12px,2vw,24px)}
+.adv-assessment h2,.adv-assessment h3,.adv-assessment h4,.adv-assessment p,.adv-assessment legend,.adv-assessment summary{color:#eaf4ff}
+.adv-fields,.adv-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:12px 0}
+.adv-assessment label{display:grid;gap:6px;min-width:0}
+.adv-assessment input:not([type=radio]):not([type=checkbox]),.adv-assessment select{width:100%;box-sizing:border-box;min-width:0;background:#132b45;color:#fff;border:1px solid #7189a2;border-radius:8px;padding:9px;min-height:44px;font:inherit}
+.adv-assessment button{min-height:44px;max-width:100%;overflow-wrap:anywhere;color:#eaf4ff;background:#233e5a;border:1px solid #7193b5;border-radius:8px;padding:8px 12px}
+.adv-assessment button.inst-primary{background:#b5efff;color:#102136;border-color:#b5efff}
+.adv-assessment :focus-visible{outline:3px solid #a9efff;outline-offset:3px}
+.adv-assessment details,.adv-assessment fieldset{border:1px solid #36516f;border-radius:9px;padding:12px;margin:10px 0;min-width:0}
+.adv-assessment summary{cursor:pointer;min-height:36px}
+.adv-exam-head,.adv-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.adv-exam-head output,.adv-calculator output{font-size:1.5rem;font-variant-numeric:tabular-nums;color:#a9efff;display:block}
+.adv-exam-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.adv-exam-grid>*{min-width:0;background:#132b45;padding:14px;border-radius:12px}
+.adv-assessment .adv-option{display:flex;gap:10px;align-items:center;border:1px solid #36516f;border-radius:8px;padding:12px;margin:8px 0;min-height:44px}
+.adv-option input{flex:none;accent-color:#7ce5f5}
+.adv-palette,.adv-calculator>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.adv-palette button{padding:5px;display:grid;place-items:center}
+.adv-palette button[aria-current=step]{outline:2px solid #7ce5f5}
+.adv-palette button[data-state="Answered"]{background:#175e49}.adv-palette button[data-state*="review"],.adv-palette button[data-state*="Review"]{background:#5f427b}
+.adv-metrics>div{display:grid;gap:6px;background:#132b45;border:1px solid #36516f;border-radius:10px;padding:12px}
+.adv-metrics strong{color:#a9efff;font-size:1.25rem}.adv-metrics span,.adv-metrics small{font-size:.85rem}
+@media(max-width:760px){.adv-exam-grid{grid-template-columns:1fr}.adv-actions{justify-content:flex-start}}

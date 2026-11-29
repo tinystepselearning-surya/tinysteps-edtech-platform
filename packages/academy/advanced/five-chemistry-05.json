@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-five-c-stoichiometry-01",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-01",
+        "ja26-chemistry-stoichiometry-02",
+        "ja26-chemistry-stoichiometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 12 g mixture of Na₂CO₃ and NaHCO₃ requires 0.20 mol H⁺ for complete conversion to CO₂ and water. Using molar masses 106 and 84 respectively, find total moles of CO₂ formed multiplied by 3100.",
+      "correct": "380",
+      "solution": "Let x,y be carbonate and bicarbonate moles. 106x+84y=12 and 2x+y=.20. Eliminating y gives −62x=−4.8, x=12/155; y=7/155. Each produces one CO₂, so total=19/155 mol; scaled by 3100 gives 380.",
+      "alternativeSolution": "Eliminate x using acid equivalents: each carbonate produces one CO₂ per two acid equivalents; solve the mass constraint.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-equilibrium-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01",
+        "ja26-chemistry-equilibrium-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Two hypothetical monovalent ions M⁺ and N⁺ each have total dissolved concentration 0.010 M before any precipitation. Only M⁺ complexes with a neutral ligand L, with formation constant β=900 M⁻¹ and fixed free [L]=0.010 M. The salts MX and NX have Ksp 2×10⁻⁸ and 1×10⁻⁷, respectively. At the onset of the first precipitate, find 10⁶ times the free [X⁻] in M.",
+      "correct": "10",
+      "solution": "Before precipitation free [M⁺]=.010/(1+900×.010)=.001 M; free [N⁺]=.010 M. Threshold [X⁻] for MX is 2e−8/.001=2e−5; for NX it is 1e−7/.010=1e−5 M. NX precipitates first; scaled threshold 10.",
+      "alternativeSolution": "Compare saturation thresholds Ksp/[free cation], not Ksp alone; ligand complexation raises the threshold of MX.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-electrochem-03",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-electrochem",
+      "conceptIds": [
+        "ja26-chemistry-electrochem-01",
+        "ja26-chemistry-electrochem-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Two ideal galvanic cells at 298 K are connected in opposing series. Cell A transfers two electrons per reaction and has E°=.236 V, Q=100. Cell B transfers one electron and has E°=.177 V, Q=10. Use the Nernst coefficient .059 V. Find net emf in millivolts in the direction driven by A.",
+      "correct": "59",
+      "solution": "E_A=.236−.059/2×2=.177 V; E_B=.177−.059×1=.118 V. Opposing series emf=.059 V=59 mV.",
+      "alternativeSolution": "Compute each nonstandard cell voltage separately before subtracting; electron counts are not multipliers of emf.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-kinetics-04",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-01",
+        "ja26-chemistry-kinetics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A first-order reaction has a half-life of 30 min at T₁ and 10 min at T₂. A sample initially containing 0.96 mol A spends 60 min at T₁, then 20 min at T₂. Find millimoles of unreacted A, assuming abrupt temperature changes and no volume effects.",
+      "correct": "60",
+      "solution": "First interval is two half-lives, remaining .24 mol. Second is two more half-lives, remaining .06 mol =60 mmol.",
+      "alternativeSolution": "Survival factors multiply: .96×2^(−60/30−20/10).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-thermo-05",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-thermo",
+      "conceptIds": [
+        "ja26-chemistry-thermo-01",
+        "ja26-chemistry-thermo-02",
+        "ja26-chemistry-thermo-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For a hypothetical reversible phase transition at 400 K, ΔH=20 kJ/mol and ΔS=50 J/(mol K). Assume these remain constant over a narrow temperature range. At 450 K, a pressure-dependent contribution raises ΔG by 1.0 kJ/mol relative to the value at the reference pressure. Find ΔG in kJ/mol.",
+      "correct": "-1.5",
+      "solution": "Reference ΔG=20−450×.050=−2.5 kJ/mol; added pressure contribution +1 yields −1.5.",
+      "alternativeSolution": "At 400 K reference ΔG=0. A 50 K increase changes it by −50×.050=−2.5; add 1.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-solutions-06",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solutions",
+      "conceptIds": [
+        "ja26-chemistry-solutions-01",
+        "ja26-chemistry-solutions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A monomeric nonelectrolyte X associates into dimers, while salt Y dissociates into three ions per formula unit. In one ideal dilute solution, analytical amounts are 0.10 mol X and 0.05 mol Y. The observed total effective particle amount is 0.19 mol. Exactly 40% of X monomer units are incorporated in dimers. Find percentage dissociation of Y.",
+      "correct": "60",
+      "solution": "X contributes .10(1−.40/2)=.08 mol particles. Y contributes .19−.08=.11 mol particles. Its van't Hoff factor=2.2=1+2α, so α=.60.",
+      "alternativeSolution": "Compare observed particle excess over .15 mol; association removes .02, so salt dissociation adds .06=2α×.05.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-solids-07",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solids",
+      "conceptIds": [
+        "ja26-chemistry-solids-01",
+        "ja26-chemistry-solids-02",
+        "ja26-chemistry-solids-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An ideal FCC crystal has four atoms per conventional cell. A defect removes 1/8 of occupied sites and a substitution replaces 1/4 of the remaining atoms of mass m by atoms of mass 2m. Cell volume is unchanged. Find density ratio defective/original multiplied by 32.",
+      "correct": "35",
+      "solution": "Occupancy fraction=7/8; mean occupied-site mass=(3/4)m+(1/4)2m=5m/4. Density factor=(7/8)(5/4)=35/32.",
+      "alternativeSolution": "Compute expected cell mass: 4×7/8×5m/4=35m/8 versus original 4m.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-coordination-08",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-01",
+        "ja26-chemistry-coordination-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A mixture contains 0.20 mol of octahedral high-spin d⁵ complexes and 0.30 mol of low-spin d⁶ complexes, each with one metal centre. In the spin-only approximation, find the mole-weighted mean of squared magnetic moments in BM².",
+      "correct": "14",
+      "solution": "High-spin d⁵ has five unpaired electrons, μ²=5(5+2)=35. Low-spin d⁶ has zero. Mole-weighted mean=(.20×35+.30×0)/.50=14.",
+      "alternativeSolution": "This asks for the arithmetic mole-weighted mean of μ², not the arithmetic mean of μ or a full magnetic susceptibility model.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-unsaturated-09",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-unsaturated",
+      "conceptIds": [
+        "ja26-chemistry-unsaturated-01",
+        "ja26-chemistry-unsaturated-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An acyclic monoalkene C₇H₁₄ gives methanal and a methyl ketone on ideal reductive ozonolysis. The methyl ketone has six carbons. Count possible constitutional isomers of the parent alkene (ignore stereoisomers).",
+      "correct": "4",
+      "solution": "Parent CH₂=C(CH₃)R, with R a four-carbon alkyl group. Four constitutional butyl groups exist: n-butyl, sec-butyl, isobutyl, tert-butyl. Each gives a distinct parent skeleton. Terminal CH₂ excludes E/Z.",
+      "alternativeSolution": "Reverse cleavage of the four possible CH₃CO–C₄H₉ methyl ketones.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-carbonyls-10",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "conceptIds": [
+        "ja26-chemistry-carbonyls-01",
+        "ja26-chemistry-carbonyls-02",
+        "ja26-chemistry-carbonyls-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An idealized mixture of ethanal and cyclohexanone contains 0.25 mol total carbonyl compounds. Complete carbonyl reduction consumes one mole H₂ per mole of either. A separate equivalent sample gives 0.09 mol iodoform, with one mole per mole ethanal and none from cyclohexanone. Using molar masses 44 and 98, find mass in grams.",
+      "correct": "19.64",
+      "solution": "Ethanal=.09 mol; cyclohexanone=.16 mol. Mass=.09×44+.16×98=3.96+15.68=19.64 g.",
+      "alternativeSolution": "Total molar amount from carbonyl accounting, subtract iodoform-active aldehyde fraction. Cyclohexanone lacks CH₃CO group.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-organic-basics-11",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "conceptIds": [
+        "ja26-chemistry-organic-basics-02",
+        "ja26-chemistry-organic-basics-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "For molecular formula C₅H₁₂O, count acyclic saturated ether constitutional isomers, excluding alcohols and stereoisomers.",
+      "correct": "6",
+      "solution": "Partition five carbons between alkyl groups: 1+4 gives four butyl variants with methyl; 2+3 gives two propyl variants with ethyl. Total six, with no double-counting by exchange of groups.",
+      "alternativeSolution": "Oxygen separates two alkyl fragments, so unordered carbon-size partition uniquely classifies each ether.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-c-electrochem-12",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-electrochem",
+      "conceptIds": [
+        "ja26-chemistry-electrochem-02",
+        "ja26-chemistry-electrochem-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An ideal current of 2 A passes for 9650 s through a cell where 75% of charge deposits Cu from Cu²⁺ and the rest reduces Ag⁺ to Ag. Assume the stated current efficiencies and no other reactions. Using F=96500 C/mol, Cu=64 and Ag=108 g/mol, find total mass of deposited metals in grams.",
+      "correct": "10.2",
+      "solution": "Total charge=19300 C=.20 mol electrons. Cu receives .15 mol electrons, giving .075 mol=4.8 g. Ag receives .05 mol electrons, giving .05 mol=5.4 g. Total 10.2 g.",
+      "alternativeSolution": "Use mass per electron mole 32 g for Cu and 108 g for Ag, with weighted allocation .20(.75×32+.25×108).",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "baseline": "b11d44c2ff79166004575a501cedf465a2e85e0f",
+  "revision": "22A.3D.5.1",
+  "publicationReady": false,
+  "patches": [
+    {
+      "id": "tg-phys-007",
+      "expected": {
+        "stem": "At fixed angle, doubling radius multiplies speed by?",
+        "choices": [
+          "2",
+          "4",
+          "1/2",
+          "√2"
+        ],
+        "correctIndex": 3,
+        "solution": "Speed is proportional to √r.",
+        "conceptIds": [
+          "tg-physics-05-c4"
+        ]
+      },
+      "changes": {
+        "stem": "A vehicle travels at the design speed on a frictionless banked circular road. At a fixed banking angle and fixed g, doubling the radius multiplies the design speed by?",
+        "solution": "For frictionless banking, tanθ=v²/(rg). Thus v=√(rg tanθ), so the ratio is √2."
+      }
+    },
+    {
+      "id": "tg-phys-008",
+      "expected": {
+        "stem": "v=20 m/s, r=80 m, g=10 m/s². Find tanθ.",
+        "choices": [
+          "2",
+          "1/4",
+          "1/2",
+          "1"
+        ],
+        "correctIndex": 2,
+        "solution": "400/800=1/2.",
+        "conceptIds": [
+          "tg-physics-05-c4"
+        ]
+      },
+      "changes": {
+        "stem": "A vehicle travels at the design speed on a frictionless banked circular road with v=20 m/s, r=80 m and g=10 m/s². Find tanθ.",
+        "solution": "The horizontal normal-force component supplies centripetal acceleration; dividing by its vertical component gives tanθ=v²/(rg)=400/800=1/2."
+      }
+    },
+    {
+      "id": "tg-phys-112",
+      "expected": {
+        "stem": "2 kg block pulled horizontally by 12 N on level ground, kinetic friction coefficient 0.25, g=10 m/s². Acceleration?",
+        "choices": [
+          "6 m/s²",
+          "3.5 m/s²",
+          "2.5 m/s²",
+          "8.5 m/s²"
+        ],
+        "correctIndex": 1,
+        "solution": "Friction=5 N, net force 7 N, divide by mass.",
+        "conceptIds": [
+          "tg-physics-05-c3"
+        ]
+      },
+      "changes": {
+        "stem": "A 2 kg block is already sliding in the direction of a 12 N horizontal pull on level ground. The kinetic friction coefficient is 0.25 and g=10 m/s². What is its acceleration?",
+        "solution": "Normal force=mg=20 N, kinetic friction=0.25×20=5 N opposite motion. Net force=7 N in pull direction; a=7/2=3.5 m/s².",
+        "optionRationales": [
+          "Ignores friction",
+          "Normal force=mg=20 N, kinetic friction=0.25×20=5 N opposite motion. Net force=7 N in pull direction; a=7/2=3.5 m/s².",
+          "Friction acceleration only",
+          "Adds friction"
+        ]
+      }
+    },
+    {
+      "id": "tg-zoo-014",
+      "expected": {
+        "stem": "Carrier female × normal male: fraction of sons with recessive phenotype?",
+        "choices": [
+          "1/4",
+          "1/2",
+          "All",
+          "None"
+        ],
+        "correctIndex": 1,
+        "solution": "Half receive recessive maternal X.",
+        "conceptIds": [
+          "tg-zoology-14-c1"
+        ]
+      },
+      "changes": {
+        "stem": "For an X-linked recessive trait, a heterozygous carrier female XᴬXᵃ and an unaffected male XᴬY have children. What fraction of their sons is expected to express the recessive trait?",
+        "solution": "Sons receive Y from the father and either Xᴬ or Xᵃ from the mother with equal probability. XᵃY sons express the trait, so the fraction among sons is 1/2."
+      }
+    },
+    {
+      "id": "tg-phys-009",
+      "expected": {
+        "stem": "For solid sphere I=2mR²/5, find total rolling energy.",
+        "choices": [
+          "mv²/2",
+          "7mv²/10",
+          "3mv²/5",
+          "mv²"
+        ],
+        "correctIndex": 1,
+        "solution": "Add mv²/2 and mv²/5.",
+        "conceptIds": [
+          "tg-physics-07-c4"
+        ]
+      },
+      "changes": {
+        "stem": "A uniform solid sphere of mass m and radius R rolls without slipping at centre-of-mass speed v on a stationary surface. Given I=2mR²/5 about its centre, find its total kinetic energy.",
+        "solution": "For no-slip rolling, ω=v/R. K=mv²/2+Iω²/2=mv²/2+mv²/5=7mv²/10."
+      }
+    },
+    {
+      "id": "tg-phys-010",
+      "expected": {
+        "stem": "Wheel radius 0.4 m rolls at 2 m/s. Angular speed?",
+        "choices": [
+          "5 rad/s",
+          "0.8 rad/s",
+          "2.4 rad/s",
+          "0.2 rad/s"
+        ],
+        "correctIndex": 0,
+        "solution": "ω=2/0.4.",
+        "conceptIds": [
+          "tg-physics-07-c4"
+        ]
+      },
+      "changes": {
+        "stem": "A wheel of radius 0.4 m rolls without slipping on a stationary surface at centre-of-mass speed 2 m/s. Find its angular speed.",
+        "solution": "No slip gives v=ωR, hence ω=2/0.4=5 rad/s."
+      }
+    },
+    {
+      "id": "tg-phys-011",
+      "expected": {
+        "stem": "Excess falls 60 K to 30 K in 5 min. After another 5 min?",
+        "choices": [
+          "0 K",
+          "20 K",
+          "15 K",
+          "25 K"
+        ],
+        "correctIndex": 2,
+        "solution": "The excess halves again.",
+        "conceptIds": [
+          "tg-physics-12-c4"
+        ]
+      },
+      "changes": {
+        "stem": "An object obeys Newton's cooling model with constant ambient temperature and constant cooling coefficient. Its excess temperature falls from 60 K to 30 K in 5 min. What is the excess after another 5 min?",
+        "solution": "Excess temperature follows ΔT(t)=ΔT₀e^(−kt). Each equal 5-min interval multiplies excess by 1/2, giving 15 K."
+      }
+    },
+    {
+      "id": "tg-chem-023",
+      "expected": {
+        "stem": "Formula of two tetrahedra sharing one oxygen?",
+        "choices": [
+          "Si₂O₈",
+          "SiO₂",
+          "Si₂O₅",
+          "Si₂O₇"
+        ],
+        "correctIndex": 3,
+        "solution": "4+4−1=7.",
+        "conceptIds": [
+          "tg-chemistry-11-c3"
+        ]
+      },
+      "changes": {
+        "stem": "Two isolated silicate SiO₄⁴⁻ tetrahedra share one oxygen atom. What is the formula and charge of the resulting disilicate ion?",
+        "choices": [
+          "Si₂O₈⁸⁻",
+          "SiO₂",
+          "Si₂O₅²⁻",
+          "Si₂O₇⁶⁻"
+        ],
+        "solution": "Two Si and seven O remain. Formal total charge is 2(+4)+7(−2)=−6, giving Si₂O₇⁶⁻.",
+        "optionRationales": [
+          "Represents two unlinked tetrahedra",
+          "SiO₂ is an extended network stoichiometry, not this dimer",
+          "Five oxygens do not represent two tetrahedra sharing just one oxygen",
+          "Two Si and seven O remain. Formal total charge is 2(+4)+7(−2)=−6, giving Si₂O₇⁶⁻."
+        ]
+      }
+    },
+    {
+      "id": "tg-phys-034",
+      "expected": {
+        "stem": "4 Ω resistor carries 3 A. Power?",
+        "choices": [
+          "12 W",
+          "48 W",
+          "9 W",
+          "36 W"
+        ],
+        "correctIndex": 3,
+        "solution": "I²R=9×4.",
+        "conceptIds": [
+          "tg-physics-20-c3"
+        ]
+      },
+      "changes": {
+        "conceptIds": [
+          "tg-physics-20-c4"
+        ]
+      }
+    },
+    {
+      "id": "tg-chem-027",
+      "expected": {
+        "stem": "Major organic product from bromoethane with aqueous KOH under substitution conditions?",
+        "choices": [
+          "Ethene",
+          "Ethane",
+          "Ethanol",
+          "Ethanal"
+        ],
+        "correctIndex": 2,
+        "solution": "OH replaces Br.",
+        "conceptIds": [
+          "tg-chemistry-24-c3"
+        ]
+      },
+      "changes": {
+        "conceptIds": [
+          "tg-chemistry-24-c2"
+        ]
+      }
+    },
+    {
+      "id": "tg-chem-035",
+      "expected": {
+        "stem": "pH of ideal dilute 0.001 M HCl at 25°C ignoring water autoionisation?",
+        "choices": [
+          "11",
+          "1",
+          "3",
+          "0.001"
+        ],
+        "correctIndex": 2,
+        "solution": "−log₁₀(10⁻³)=3.",
+        "conceptIds": [
+          "tg-chemistry-07-c3"
+        ]
+      },
+      "changes": {
+        "conceptIds": [
+          "tg-chemistry-07-c2"
+        ]
+      }
+    },
+    {
+      "id": "tg-chem-056",
+      "expected": {
+        "stem": "100 mL 0.10 M HCl mixed with 100 mL 0.08 M NaOH; ideal dilute solution at 25°C, additive volumes. pH?",
+        "choices": [
+          "1",
+          "7",
+          "12",
+          "2"
+        ],
+        "correctIndex": 3,
+        "solution": "Excess H⁺=0.002 mol in 0.2 L, concentration 0.01 M.",
+        "conceptIds": [
+          "tg-chemistry-07-c3"
+        ]
+      },
+      "changes": {
+        "conceptIds": [
+          "tg-chemistry-07-c2"
+        ],
+        "solution": "HCl supplies 0.010 mol H⁺ and NaOH 0.008 mol OH⁻. After neutralisation 0.002 mol H⁺ remains in 0.200 L, so [H⁺]=0.010 M and pH=−log₁₀(0.010)=2.",
+        "optionRationales": [
+          "Ignores neutralisation",
+          "Acid remains",
+          "Basic result",
+          "HCl supplies 0.010 mol H⁺ and NaOH 0.008 mol OH⁻. After neutralisation 0.002 mol H⁺ remains in 0.200 L, so [H⁺]=0.010 M and pH=−log₁₀(0.010)=2."
+        ]
+      }
+    },
+    {
+      "id": "tg-math-228",
+      "expected": {
+        "stem": "Real solution to cosh x=1?",
+        "choices": [
+          "x=1 only",
+          "x=±1",
+          "x=0 only",
+          "All x"
+        ],
+        "correctIndex": 2,
+        "solution": "cosh has unique minimum 1 at zero.",
+        "conceptIds": [
+          "tg-mathematics-14-c2"
+        ]
+      },
+      "changes": {
+        "conceptIds": [
+          "tg-mathematics-14-c1"
+        ]
+      }
+    },
+    {
+      "id": "tg-math-225",
+      "expected": {
+        "stem": "Find A in 7/((x−2)(x+5))=A/(x−2)+B/(x+5).",
+        "choices": [
+          "7",
+          "1",
+          "−1",
+          "1/7"
+        ],
+        "correctIndex": 1,
+        "solution": "Multiply denominator, set x=2: 7=7A.",
+        "conceptIds": [
+          "tg-mathematics-10-c1"
+        ]
+      },
+      "changes": {
+        "stem": "For x≠−2,1, the identity (2x+7)/((x−1)(x+2))=A/(x−1)+B/(x+2) holds. Find A−B.",
+        "choices": [
+          "2",
+          "4",
+          "3",
+          "−4"
+        ],
+        "solution": "At x=1 after clearing denominators, 9=3A so A=3. At x=−2, 3=−3B so B=−1. Therefore A−B=4.",
+        "optionRationales": [
+          "Gives A+B instead",
+          "At x=1 after clearing denominators, 9=3A so A=3. At x=−2, 3=−3B so B=−1. Therefore A−B=4.",
+          "Gives A alone",
+          "Reverses the requested subtraction"
+        ]
+      }
+    },
+    {
+      "id": "tg-math-173",
+      "expected": {
+        "stem": "Points equally distant from x-axis and y-axis satisfy which locus?",
+        "choices": [
+          "y=±x",
+          "x=y only",
+          "x+y=1",
+          "x²+y²=1"
+        ],
+        "correctIndex": 0,
+        "solution": "Distances abs(y),abs(x) equal, so y²=x².",
+        "conceptIds": [
+          "tg-mathematics-21-c1"
+        ]
+      },
+      "changes": {
+        "stem": "A moving point has an x-coordinate twice its signed y-coordinate, and lies above the x-axis. Which describes its locus?",
+        "choices": [
+          "x=2y with y>0",
+          "x=2y for all real y",
+          "y=2x with x>0",
+          "x²+y²=4"
+        ],
+        "solution": "The signed relation is x=2y; above the x-axis imposes y>0. This selects only an open ray in the first quadrant.",
+        "optionRationales": [
+          "The signed relation is x=2y; above the x-axis imposes y>0. This selects only an open ray in the first quadrant.",
+          "Includes points on or below the axis",
+          "Reverses the coordinate relation",
+          "A circle imposes a fixed distance instead"
+        ]
+      }
+    },
+    {
+      "id": "tg-bot-071",
+      "expected": {
+        "stem": "A classification based on common ancestry rather than a few convenient characters is called?",
+        "choices": [
+          "Artificial",
+          "Phylogenetic",
+          "Alphabetical",
+          "Habit-only"
+        ],
+        "correctIndex": 1,
+        "solution": "Phylogenetic classification seeks evolutionary relationships.",
+        "conceptIds": [
+          "tg-botany-04-c1"
+        ]
+      },
+      "changes": {
+        "stem": "A derived character occurs in plants B and C, but not A or the outgroup. Under a simple parsimony model with no reversals or convergence, which grouping is best supported?",
+        "choices": [
+          "A and B as a clade",
+          "B and C as a clade",
+          "A and C as a clade",
+          "All four form a clade to the exclusion of none"
+        ],
+        "solution": "A shared derived character supports a common ancestor of B and C after divergence from A and the outgroup.",
+        "optionRationales": [
+          "A lacks the derived character",
+          "A shared derived character supports a common ancestor of B and C after divergence from A and the outgroup.",
+          "A lacks the derived character",
+          "The character supports a narrower B–C group, not that uninformative grouping"
+        ]
+      }
+    },
+    {
+      "id": "tg-bot-083",
+      "expected": {
+        "stem": "Which meristem forms cork outward and phelloderm inward?",
+        "choices": [
+          "Apical meristem",
+          "Vascular cambium",
+          "Cork cambium",
+          "Intercalary meristem"
+        ],
+        "correctIndex": 2,
+        "solution": "Phellogen produces periderm derivatives.",
+        "conceptIds": [
+          "tg-botany-06-c3"
+        ]
+      },
+      "changes": {
+        "stem": "In a temperate dicot tree, spring wood generally has wider vessel lumens than autumn wood. Which explanation is most appropriate?",
+        "choices": [
+          "The vascular cambium produces cork only in spring",
+          "Autumn wood is produced exclusively by root apical meristem",
+          "Seasonal cambial activity and growth conditions differ",
+          "Each annual ring consists only of secondary phloem"
+        ],
+        "solution": "Seasonal water availability and cambial activity influence vessel dimensions; early wood commonly has wider conducting elements than late wood.",
+        "optionRationales": [
+          "Cork arises from phellogen rather than vascular cambium",
+          "Stem secondary xylem arises from vascular cambium",
+          "Seasonal water availability and cambial activity influence vessel dimensions; early wood commonly has wider conducting elements than late wood.",
+          "Growth rings are principally secondary xylem"
+        ]
+      }
+    },
+    {
+      "id": "tg-zoo-074",
+      "expected": {
+        "stem": "In Paramecium, coordinated beating of many short structures contributes to locomotion. Structures?",
+        "choices": [
+          "Pseudopodia",
+          "Cilia",
+          "Setae",
+          "Tube feet"
+        ],
+        "correctIndex": 1,
+        "solution": "Ciliary movement propels cell.",
+        "conceptIds": [
+          "tg-zoology-05-c1"
+        ]
+      },
+      "changes": {
+        "stem": "A Paramecium can reverse its swimming direction after touching an obstacle. Which change most directly accounts for this response?",
+        "choices": [
+          "Formation of a new set of jointed legs",
+          "Reversal of the effective stroke of its cilia",
+          "Permanent loss of all cilia",
+          "Development of a vertebrate motor neuron"
+        ],
+        "solution": "A change in ciliary beat direction reverses propulsion, allowing the cell to avoid an obstacle.",
+        "optionRationales": [
+          "Paramecium is unicellular and has no legs",
+          "A change in ciliary beat direction reverses propulsion, allowing the cell to avoid an obstacle.",
+          "Loss of cilia would impair propulsion",
+          "No vertebrate nervous system exists in Paramecium"
+        ]
+      }
+    },
+    {
+      "id": "tg-zoo-081",
+      "expected": {
+        "stem": "Why is haemolymph not the principal oxygen transport medium in cockroach?",
+        "choices": [
+          "Tracheal tubes deliver air directly near tissues",
+          "Cockroach has no circulating fluid",
+          "Haemolymph contains haemoglobin as in humans",
+          "Lungs supply haemolymph directly"
+        ],
+        "correctIndex": 0,
+        "solution": "Tracheal network bypasses circulatory oxygen delivery for most tissues.",
+        "conceptIds": [
+          "tg-zoology-07-c2"
+        ]
+      },
+      "changes": {
+        "stem": "If the spiracles of an active cockroach remain completely closed for an unusually prolonged period, which immediate physiological limitation is most directly expected?",
+        "choices": [
+          "Reduced gas exchange with the atmosphere through the tracheal system",
+          "Increased oxygen delivery by haemoglobin-rich red blood cells",
+          "Loss of all digestive enzymes immediately",
+          "Increased oxygen diffusion through vertebrate lungs"
+        ],
+        "solution": "Spiracles connect the tracheal system to the atmosphere. Prolonged closure limits oxygen entry and carbon dioxide removal.",
+        "optionRationales": [
+          "Spiracles connect the tracheal system to the atmosphere. Prolonged closure limits oxygen entry and carbon dioxide removal.",
+          "Cockroaches do not use vertebrate erythrocytes for oxygen transport",
+          "Digestive enzymes are not directly removed by spiracle closure",
+          "Cockroaches have no vertebrate lungs"
+        ]
+      }
+    }
+  ]
+}

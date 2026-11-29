@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-exclusive-challenge-p-dynamics-1",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-02",
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 1 kg block lies on a 3 kg plank on a frictionless floor. The block-plank coefficients are μs=0.5 and μk=0.3. A horizontal 16 N force is applied to the block for 1 s, then removed. Both bodies start at rest, g=10 m/s²; the block never leaves the plank. Find the additional time in seconds after removal until relative motion ceases.",
+      "correct": "3",
+      "solution": "If no slip during forcing, common acceleration 4 m/s² requires 12 N on plank, exceeding 5 N. Sliding friction 3 N yields block a=13 and plank a=1, relative speed 12 m/s after 1 s. After removal friction still acts opposite relative motion, giving relative deceleration 3+1=4 m/s². Time=12/4=3 s.",
+      "alternativeSolution": "Relative momentum after forcing divided by kinetic-friction impulse rate gives same result; after velocities equal, no horizontal force is required.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-p-current-2",
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-01",
+        "ja26-physics-current-02",
+        "ja26-physics-current-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A Wheatstone bridge has left arm resistors 2 Ω and 4 Ω in series, right arm 3 Ω and 6 Ω in series, and a 5 Ω link between midpoints. Apply 12 V across top and bottom nodes. Then replace the bottom right 6 Ω by 3 Ω. Find the new link current magnitude in amperes, rounded to six decimals.",
+      "correct": "0.255319",
+      "solution": "Initially bridge balanced. After change, let midpoint potentials V₁,V₂. KCL: (V₁−12)/2+V₁/4+(V₁−V₂)/5=0 and (V₂−12)/3+V₂/3+(V₂−V₁)/5=0. Equivalently 19V₁−4V₂=120 and −3V₁+13V₂=60. Solve V₁=1800/235=7.659574,V₂=1500/235=6.382979; difference/5=60/235=.255319.",
+      "alternativeSolution": "Open-circuit midpoint voltages 8 and 6 V, Thevenin resistance (2||4)+(3||3)=4/3+3/2=17/6 Ω. Link current=2/(5+17/6)=12/47.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-p-thermal-3",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-02",
+        "ja26-physics-thermal-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An insulated composite device uses a reversible engine between 600 K and a reservoir at 400 K to drive a reversible heat pump between 300 K and the same 400 K reservoir. The engine absorbs 900 J from 600 K. All work drives pump. Find total heat delivered to the 400 K reservoir per cycle in joules.",
+      "correct": "1800",
+      "solution": "Engine work=900(1−400/600)=300 J; rejected heat=600 J. Pump heating COP=400/(400−300)=4, delivering 1200 J to 400 K. Total=1800 J.",
+      "alternativeSolution": "Overall entropy balance 900/600+Q_c/300=Q_400/400, with energy Q_400=900+Q_c. Solving gives Q_c=900 and Q_400=1800.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-p-rotation-4",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-01",
+        "ja26-physics-rotation-03",
+        "ja26-physics-rotation-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A uniform rod of mass 2 kg and length 3 m pivots frictionlessly at one end in a vertical plane. Initially stationary and hanging vertically, it is struck at its lower tip by a 1 kg particle moving horizontally at 12 m/s that sticks. With g=10 m/s², find the cosine of the maximum angular displacement from the downward vertical on its first swing.",
+      "correct": "0.28",
+      "solution": "Total inertia=2×9/3+1×9=15 kg m². Angular momentum about pivot=36, so ω=2.4 and rotational energy just after impact=43.2 J. During the subsequent swing mechanical energy is conserved. At turning point potential gain=(2g×1.5+1g×3)(1−cosθ)=60(1−cosθ)=43.2 J, hence cosθ=0.28.",
+      "alternativeSolution": "After the inelastic impact, use K=L²/(2I)=1296/30=43.2 J, then equate to the increase in gravitational energy of both masses. Energy is not conserved across the impact itself.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-c-equilibrium-5",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01",
+        "ja26-chemistry-equilibrium-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A hypothetical ideal solution at pH 9 contains total uncomplexed HA plus A⁻ concentration 0.020 M with pKa=9. Metal M²⁺ forms solid MA₂, Ksp=10⁻¹². Before precipitation the free metal also complexes with ligand L: ML²⁺ with formation constant β=10³ M⁻¹, and free [L]=0.010 M. Find total dissolved metal concentration at onset in units of 10⁻⁸ M. Ignore other species.",
+      "correct": "11",
+      "solution": "At pH=pKa, [A⁻]=.010 M. Onset [M²⁺]=10⁻¹²/(.010)²=10⁻⁸ M. Complex ratio β[L]=10, total metal=11×10⁻⁸ M, scaled value 11.",
+      "alternativeSolution": "Write solubility onset using free metal and ligand balance using total dissolved metal; the factor 1+β[L]=11.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-c-solutions-6",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-solutions",
+      "conceptIds": [
+        "ja26-chemistry-solutions-01",
+        "ja26-chemistry-solutions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "An ideal dilute solute partially dimerizes. At analytical molality 0.10, observed freezing depression is 0.080K_f; at analytical molality 0.20 it is 0.140K_f. Which statements are consistent with a monomer-dimer-only model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fraction of monomer units in dimers is 0.4 at the lower molality"
+        },
+        {
+          "id": "b",
+          "text": "Fraction of monomer units in dimers is 0.6 at the higher molality"
+        },
+        {
+          "id": "c",
+          "text": "Number of solute particles per analytical mole is larger at the higher molality"
+        },
+        {
+          "id": "d",
+          "text": "The data imply complete dissociation into ions"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Effective i=0.8 and 0.7. For dimerization i=1−α/2; hence α=.4,.6. Particle count per analytical mole decreases with increasing dimerization. This model describes association rather than dissociation.",
+      "alternativeSolution": "Compute effective particle molality and subtract from analytical molality; each dimer formation reduces particle count by one.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-c-stoichiometry-7",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-01",
+        "ja26-chemistry-stoichiometry-02",
+        "ja26-chemistry-stoichiometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An ideal gas mixture contains only CO and CO₂, total 0.50 mol. Complete oxidation of CO increases mixture mass by 3.2 g with no loss of gas carbon. Then all CO₂ is captured stoichiometrically as CaCO₃, with 80% isolated yield. Using O=16, C=12, Ca=40, find grams of CaCO₃ isolated.",
+      "correct": "40",
+      "solution": "Each CO oxidized gains one O atom, so CO=.2 mol, initial CO₂=.3 mol. Oxidation preserves one carbon-containing molecule per initial molecule: total CO₂=.5 mol. Yield .8 gives .4 mol CaCO₃=40 g.",
+      "alternativeSolution": "Carbon mole balance alone determines final CO₂; mass gain independently establishes mixture composition.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-c-coordination-8",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-01",
+        "ja26-chemistry-coordination-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "In a simplified octahedral d⁵ comparison, high spin t₂g³e_g² and low spin t₂g⁵ compete. Energies per electron are −0.4Δ and +0.6Δ respectively; each pair costs P. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "High-spin orbital stabilization is zero"
+        },
+        {
+          "id": "b",
+          "text": "Low-spin state has one unpaired electron"
+        },
+        {
+          "id": "c",
+          "text": "E_low−E_high=2P−2Δ"
+        },
+        {
+          "id": "d",
+          "text": "Low spin is always favoured regardless of Δ and P"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "High-spin CFSE=−1.2Δ+1.2Δ=0, no pairs. Low spin CFSE=−2Δ with two pairs and one unpaired electron. Difference=2P−2Δ; favoured only when Δ>P in this simplified model.",
+      "alternativeSolution": "Explicitly count pairs as well as electrons in each level; comparing orbital energies alone omits pairing cost.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-m-counting-9",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "How many six-digit positive integers use each digit 0,1,2,3,4,5 exactly once, are divisible by 5, and have digit 2 immediately before digit 3?",
+      "options": [
+        {
+          "id": "a",
+          "text": "36"
+        },
+        {
+          "id": "b",
+          "text": "42"
+        },
+        {
+          "id": "c",
+          "text": "48"
+        },
+        {
+          "id": "d",
+          "text": "24"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Last digit 0 or 5. If 0 last, arrange block 23 plus 1,4,5: 4!=24. If 5 last, arrange block 23 plus 0,1,4: 4!−3!=18 to forbid leading zero. Total 42.",
+      "alternativeSolution": "Count by final digit; no overlap between cases and the ordered block has only one internal order.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-m-probability-10",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A fair die is rolled twice. Given the sum is divisible by 3, find 12 times the probability that at least one roll equals 6.",
+      "correct": "3",
+      "solution": "There are 12 ordered pairs with sum divisible by 3 (each residue class has two faces). With first roll 6 the other must be 3 or 6: two pairs; similarly second roll 6: two pairs, subtract overlap (6,6). Favourable 3, scaled conditional probability 3.",
+      "alternativeSolution": "Enumerate by residues modulo 3: (0,0),(1,2),(2,1) each supply four ordered pairs.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-m-differential-11",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-02",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "For real parameter a, the function f(x)=x³−3x+a has exactly two distinct zeros in the closed interval [−2,2]. Which values of a satisfy the condition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only 0"
+        },
+        {
+          "id": "b",
+          "text": "−2 and 2"
+        },
+        {
+          "id": "c",
+          "text": "All a with |a|>2"
+        },
+        {
+          "id": "d",
+          "text": "All a in (−2,2)"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "At x=−2,−1,1,2 values a−2,a+2,a−2,a+2. For |a|<2, monotonicity on three segments yields three distinct zeros. At a=±2 one endpoint and one repeated stationary zero give exactly two distinct roots. For |a|>2 no zeros on interval.",
+      "alternativeSolution": "Factor boundary cubics: x³−3x+2=(x−1)²(x+2); x³−3x−2=(x+1)²(x−2).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-challenge-m-integral-12",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For a>0, the region bounded by y=x(a−x) and the x-axis on [0,a] has area 9/2. A vertical line x=a/2 divides it into equal areas. Find the integral of x times y over [0,a].",
+      "correct": "6.75",
+      "solution": "Area=a³/6=9/2 so a=3. Symmetry about x=a/2 gives ∫xy dx=(a/2)∫y dx=1.5×4.5=6.75. The two equal areas follow from symmetry.",
+      "alternativeSolution": "Direct integration ∫₀³(3x²−x³)dx=27−81/4=27/4.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}

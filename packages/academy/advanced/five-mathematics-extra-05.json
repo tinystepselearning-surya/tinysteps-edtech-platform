@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-five-m-extra-sets-functions-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-03",
+        "ja26-mathematics-sets-functions-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Define f(x)=x²−4x on the restricted domain x≥2. Define g(x)=√(x+1) on its natural real domain. What is the domain of g∘f⁻¹, with f⁻¹ the inverse of the restricted f?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[2,∞)"
+        },
+        {
+          "id": "b",
+          "text": "[−4,∞)"
+        },
+        {
+          "id": "c",
+          "text": "(−4,∞)"
+        },
+        {
+          "id": "d",
+          "text": "[−1,∞)"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Restricted f=(x−2)²−4 is strictly increasing on [2,∞) and maps onto [−4,∞). Its inverse 2+√(x+4) always outputs at least 2, inside g's domain [−1,∞). Thus the composition has exactly f inverse's domain [−4,∞).",
+      "alternativeSolution": "Solve for the positive-root inverse and require both radicals: x+4≥0 and 3+√(x+4)≥0; the second is automatic.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-complex-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "The complex numbers z with |z−2|+|z+2|=6 trace a locus. What is the greatest possible value of |z−2|·|z+2| on this locus?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "12"
+        },
+        {
+          "id": "c",
+          "text": "9"
+        },
+        {
+          "id": "d",
+          "text": "6"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "If distances d₁,d₂ sum to 6, their product ≤9 by AM–GM, attained when equal. On the imaginary axis z=±i√5 gives both distances 3, so equality is feasible.",
+      "alternativeSolution": "Use d₁d₂=9−(d₁−d₂)²/4 and show the perpendicular bisector meets the ellipse.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-quadratics-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02",
+        "ja26-mathematics-quadratics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "For real t, the equation x²−tx+t−1=0 has two distinct roots. For how many integer values t do both roots belong to [0,3] and have product strictly greater than 1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "1"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Factor (x−1)(x−(t−1)). The second root belongs to [0,3] iff 1≤t≤4. Product t−1>1 gives t>2. Distinct excludes t=2 already. Integers t=3,4: two values.",
+      "alternativeSolution": "One root is forced by f(1)=0; use the other root and interval constraints directly.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-counting-04",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "Seven distinct letters include A,B,C,D. In a row arrangement, A and B are adjacent, C is before D, and neither C nor D is adjacent to the AB block. How many arrangements are possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "288"
+        },
+        {
+          "id": "b",
+          "text": "360"
+        },
+        {
+          "id": "c",
+          "text": "144"
+        },
+        {
+          "id": "d",
+          "text": "480"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Collapse AB into a block with two orientations, so six units remain. For one block position, choose C,D from positions not neighbouring the block, in increasing order, and permute remaining three units. At either end there are 4 available positions; at four interior positions there are 3. Count 2 orientations × 3! × [2C(4,2)+4C(3,2)]=12×24=288.",
+      "alternativeSolution": "Partition by endpoint vs interior placement of the AB block; the C-before-D condition fixes their order once positions are selected.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-binomial-05",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-01",
+        "ja26-mathematics-binomial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A product of five identical polynomials (1+x+x²) is expanded. Each term is formed by choosing one monomial from each factor. What is the coefficient attached to x⁵?",
+      "options": [
+        {
+          "id": "a",
+          "text": "31"
+        },
+        {
+          "id": "b",
+          "text": "51"
+        },
+        {
+          "id": "c",
+          "text": "40"
+        },
+        {
+          "id": "d",
+          "text": "61"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "If a factors supply x² and b supply x, then 2a+b=5 and a+b≤5. For a=0,b=5 there is one selection. For a=1,b=3, choose the squared factor and three of the other four: 5·4=20. For a=2,b=1, choose two squared factors and one of the other three: 10·3=30. Total 51.",
+      "alternativeSolution": "Write 1+x+x²=(1−x³)/(1−x). The x⁵ coefficient of (1−x³)^5(1−x)^−5 is C(9,4)−5C(6,4)=126−75=51.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-matrices-06",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02",
+        "ja26-mathematics-matrices-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Let A be a 3×3 matrix with diagonal entries t and all off-diagonal entries 1. Suppose the system Ax=(1,1,1)ᵀ has infinitely many solutions. What is the sum of the components of every solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "−1"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "A=(t−1)I+J is singular at t=1 or −2. At t=−2, summing equations gives 0=3, inconsistent. At t=1 every equation is x₁+x₂+x₃=1, so infinite solutions and fixed sum 1.",
+      "alternativeSolution": "Subtract equations to see for t≠1 all components equal; the t=−2 case cannot satisfy the sum equation.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-probability-07",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A fair coin is tossed until the first head or until four tosses have occurred, whichever happens earlier. Given at least one head occurs, find the conditional expected number of tosses.",
+      "options": [
+        {
+          "id": "a",
+          "text": "15/8"
+        },
+        {
+          "id": "b",
+          "text": "26/15"
+        },
+        {
+          "id": "c",
+          "text": "13/8"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "First head at k=1,2,3,4 has probability 2^−k; condition probability=15/16. Conditional mean=(8+8+6+4)/15=26/15.",
+      "alternativeSolution": "Enumerate successful four-toss extensions: first head positions have multiplicities 8,4,2,1, so weighted average 26/15.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-conics-08",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01",
+        "ja26-mathematics-conics-02",
+        "ja26-mathematics-conics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A chord of parabola y²=4x has endpoints at parameters t and −2t, t>0. Its line passes through the focus (1,0). What is the squared length of the chord?",
+      "options": [
+        {
+          "id": "a",
+          "text": "9"
+        },
+        {
+          "id": "b",
+          "text": "81/2"
+        },
+        {
+          "id": "c",
+          "text": "81/4"
+        },
+        {
+          "id": "d",
+          "text": "25"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Chord relation for parameters u,v is (u+v)y=2x+2uv. At focus, 0=2+2uv, so uv=−1; here −2t²=−1, t²=1/2. Endpoints (t²,2t) and (4t²,−4t), squared separation=(3t²)²+(6t)²=9/4+18=81/4.",
+      "alternativeSolution": "Intersect line through focus with parameter points; focal chord condition uv=−1 follows from equal slopes. Use coordinates for length.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-differential-09",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-02",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A rectangle with sides parallel to the axes lies beneath y=9−x² in the first quadrant, with lower left vertex at the origin. A constraint requires its width x≥2. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The constrained maximum area is 18"
+        },
+        {
+          "id": "b",
+          "text": "The constrained maximum is at x=√3"
+        },
+        {
+          "id": "c",
+          "text": "The constrained maximum is at x=2"
+        },
+        {
+          "id": "d",
+          "text": "The unconstrained maximum is at x=√3"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "A=x(9−x²), x∈[2,3]. Derivative 9−3x²<0 on [2,3], so maximum at x=2, area 10. Without lower bound, derivative zero x=√3 gives maximum.",
+      "alternativeSolution": "The cubic area decreases strictly after √3. Imposing x≥2 eliminates the unconstrained optimizer.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-integral-10",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let a>0. The signed integral ∫₀²(x²−a)dx equals half the magnitude of its negative-area contribution on [0,2]. Which statements must hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a<4/3"
+        },
+        {
+          "id": "b",
+          "text": "The signed integral is positive"
+        },
+        {
+          "id": "c",
+          "text": "The curve crosses the x-axis inside (0,2)"
+        },
+        {
+          "id": "d",
+          "text": "a=4/3"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Negative contribution magnitude is positive because f(0)=−a. Thus signed integral 8/3−2a>0, giving a<4/3. Consequently √a∈(0,2). At a=4/3 signed integral zero, impossible.",
+      "alternativeSolution": "For a≥4 the curve is nonpositive throughout, contradictory; for 0<a<4, negative area is (2/3)a^(3/2), so 8/3−2a=(1/3)a^(3/2)>0.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-spatial-11",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-01",
+        "ja26-mathematics-spatial-02",
+        "ja26-mathematics-spatial-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Planes x+y+z=3 and x−y=1 intersect in a line L. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The point (1,0,2) lies on L"
+        },
+        {
+          "id": "b",
+          "text": "A direction vector for L is (1,1,−2)"
+        },
+        {
+          "id": "c",
+          "text": "L is parallel to the x-axis"
+        },
+        {
+          "id": "d",
+          "text": "L is perpendicular to the vector (1,1,1)"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "The cross product of normals (1,1,1) and (1,−1,0) is (1,1,−2). The point satisfies both equations. The direction is orthogonal to both plane normals, not parallel to x-axis.",
+      "alternativeSolution": "Parametrize y=s, x=s+1, z=2−2s. This yields the same point and direction.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-vectors-12",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-vectors",
+      "conceptIds": [
+        "ja26-mathematics-vectors-01",
+        "ja26-mathematics-vectors-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Vectors a,b have |a|=2, |b|=3 and a·b=3. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "|a+b|²=13"
+        },
+        {
+          "id": "b",
+          "text": "a×(a×b) is parallel to a"
+        },
+        {
+          "id": "c",
+          "text": "|a×b|²=27"
+        },
+        {
+          "id": "d",
+          "text": "(a+b)·(a−b)=−5"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Cross square=|a|²|b|²−(a·b)²=36−9=27. Difference dot=4−9=−5. Sum square=4+9+6=19. Double cross is perpendicular to a and nonzero, so not parallel.",
+      "alternativeSolution": "Decompose b into component along a and perpendicular component; b_parallel has length 1.5 and perpendicular square 6.75, so cross square=4×6.75.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-counting-13",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A lattice path from (0,0) to (4,4) uses only unit steps right and up. It must pass through exactly one of A=(1,2) and B=(3,2). Find the number of such paths.",
+      "correct": "42",
+      "solution": "Paths through A number C(3,1)C(5,3)=30. Paths through B number C(5,3)C(3,1)=30. Paths through both must visit A first, then take two right steps to B: 3·1·3=9. Exactly one means 30+30−2·9=42.",
+      "alternativeSolution": "Of the 30 paths through A, remove nine visiting B; similarly remove nine from the 30 through B. The two surviving sets are disjoint.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-probability-14",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Choose uniformly one of three coins with head probabilities 1/4, 1/2 and 3/4. Toss it twice and observe one head and one tail. Find 34 times the conditional probability of heads on the third toss.",
+      "correct": "17",
+      "solution": "Likelihood of one head and one tail is 2p(1−p): 3/8,1/2,3/8. Weighted posterior predictive p averages symmetric values 1/4 and 3/4 with equal weights, plus central 1/2; result 1/2, scaled 17.",
+      "alternativeSolution": "The observation is invariant under swapping head and tail, and prior coin probabilities are symmetric under p↔1−p, so posterior predictive probability is 1/2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-ode-15",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-02",
+        "ja26-mathematics-ode-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "On x>0 a function solves xy′−y=x² with y(1)=2. Find the unique positive x for which y(x)/x=5.",
+      "correct": "4",
+      "solution": "Let v=y/x. Then xy′−y=x²v′=x², so v′=1. Initial v(1)=2 gives v=x+1. v=5 implies x=4.",
+      "alternativeSolution": "Divide equation by x² to recognize derivative (y/x)′=1; integrate from 1.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-m-extra-integral-16",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For a>0, the curve y=x(a−x) on [0,a] has total area 36. A vertical line at x=a/3 cuts off a left portion. Find the left portion's area multiplied by 27.",
+      "correct": "252",
+      "solution": "Total area a³/6=36, so a³=216. Left area=∫₀^{a/3}(ax−x²)dx=a³(1/18−1/81)=7a³/162=28/3. Multiply by 27 gives 252.",
+      "alternativeSolution": "Scaling x=at gives left fraction [t²/2−t³/3]₀^{1/3}/(1/6)=7/27; 36×7=252.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}

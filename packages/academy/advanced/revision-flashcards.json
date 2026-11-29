@@ -1,0 +1,713 @@
+[
+  {
+    "id": "ja-review-physics-measurement",
+    "chapterId": "ja26-physics-measurement",
+    "subject": "physics",
+    "prompt": "Why does a diameter error count twice in inferred wire resistivity?",
+    "answer": "ρ=πRd²/(4L), so first-order fractional diameter error enters with coefficient 2.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-kinematics",
+    "chapterId": "ja26-physics-kinematics",
+    "subject": "physics",
+    "prompt": "What horizontal speed matters when intercepting a uniformly moving target?",
+    "answer": "The relative horizontal speed ux−w. For equal launch and landing heights, time is 2uy/g.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-dynamics",
+    "chapterId": "ja26-physics-dynamics",
+    "subject": "physics",
+    "prompt": "How do you decide if a block slips on an accelerating horizontal platform?",
+    "answer": "Required static friction is mA; no slip is possible if |A|≤μs g. If sliding occurs, use kinetic friction.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-energy",
+    "chapterId": "ja26-physics-energy",
+    "subject": "physics",
+    "prompt": "When does applied work differ from kinetic energy gained?",
+    "answer": "Whenever other forces do work; sum all work or account for changes in potential energy consistently.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-collisions",
+    "chapterId": "ja26-physics-collisions",
+    "subject": "physics",
+    "prompt": "What part of two-body kinetic energy is affected by restitution?",
+    "answer": "The relative kinetic energy ½μ(u1−u2)² becomes e² times itself; centre-of-mass kinetic energy is unchanged for an isolated collision.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-rotation",
+    "chapterId": "ja26-physics-rotation",
+    "subject": "physics",
+    "prompt": "Why can static friction accelerate rotation without doing work on a rolling body?",
+    "answer": "On a fixed surface with no slip, the instantaneous contact velocity is zero; friction can still exert torque about the centre.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-oscillations",
+    "chapterId": "ja26-physics-oscillations",
+    "subject": "physics",
+    "prompt": "At the undamped natural frequency, what is the amplitude under positive viscous damping?",
+    "answer": "A=F₀/(bω₀), with displacement lag π/2. The maximum displacement amplitude need not occur exactly at ω₀.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-elasticity",
+    "chapterId": "ja26-physics-elasticity",
+    "subject": "physics",
+    "prompt": "What adds when two elastic wire segments are in series?",
+    "answer": "Compliances add: 1/k_eq=1/k₁+1/k₂. Both segments carry the same tension.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-gravitation",
+    "chapterId": "ja26-physics-gravitation",
+    "subject": "physics",
+    "prompt": "How do circular speed and period scale with orbital radius?",
+    "answer": "For a fixed central mass, v∝r⁻¹ᐟ² and T∝r³ᐟ²; escape speed at that radius is √2 times circular speed.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-fluids",
+    "chapterId": "ja26-physics-fluids",
+    "subject": "physics",
+    "prompt": "What happens to ideal fluid pressure in a horizontal contraction?",
+    "answer": "Continuity increases speed as area decreases; Bernoulli along a streamline gives lower static pressure.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-waves",
+    "chapterId": "ja26-physics-waves",
+    "subject": "physics",
+    "prompt": "Why is the second mode of an ideal closed-open pipe its third harmonic?",
+    "answer": "Allowed frequencies are (2n−1)v/(4L); only odd harmonics meet the closed-end node and open-end antinode conditions.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-thermal",
+    "chapterId": "ja26-physics-thermal",
+    "subject": "physics",
+    "prompt": "What limits the efficiency of an engine between two fixed heat reservoirs?",
+    "answer": "Carnot efficiency η=1−Tc/Th, using absolute temperatures; irreversible engines cannot exceed it.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-electrostatic",
+    "chapterId": "ja26-physics-electrostatic",
+    "subject": "physics",
+    "prompt": "Can electric potential vanish while electric field is nonzero?",
+    "answer": "Yes. At the midpoint of equal opposite charges scalar potentials cancel but vector fields reinforce.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-capacitors",
+    "chapterId": "ja26-physics-capacitors",
+    "subject": "physics",
+    "prompt": "What is conserved when a dielectric fills an isolated charged capacitor?",
+    "answer": "Charge is fixed. Capacitance increases by κ; voltage and stored energy decrease by 1/κ.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-current",
+    "chapterId": "ja26-physics-current",
+    "subject": "physics",
+    "prompt": "Why does maximum load power not mean maximum efficiency?",
+    "answer": "For a source with series internal resistance r, load power peaks at R=r, where efficiency is 50%.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-magnetism",
+    "chapterId": "ja26-physics-magnetism",
+    "subject": "physics",
+    "prompt": "Which velocity component determines a charged particle's helical radius?",
+    "answer": "The perpendicular component: r=mv⊥/(|q|B). The parallel component determines pitch v∥T.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-induction",
+    "chapterId": "ja26-physics-induction",
+    "subject": "physics",
+    "prompt": "At one RC time constant, what fractions of final charge and initial current remain?",
+    "answer": "Charge reaches 1−e⁻¹≈63.2% of final; current falls to e⁻¹≈36.8% of initial.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-em-waves",
+    "chapterId": "ja26-physics-em-waves",
+    "subject": "physics",
+    "prompt": "How do frequency and wavelength change for waves in vacuum?",
+    "answer": "c=fλ is fixed, so doubling frequency halves wavelength.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-ray-optics",
+    "chapterId": "ja26-physics-ray-optics",
+    "subject": "physics",
+    "prompt": "How do you find the second lens's object distance?",
+    "answer": "With light left to right and separation D, u₂=v₁−D. Use the signed intermediate image position, not the original object.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-wave-optics",
+    "chapterId": "ja26-physics-wave-optics",
+    "subject": "physics",
+    "prompt": "Which distances determine fringe spacing and diffraction minima?",
+    "answer": "Interference spacing β=λD/d uses slit separation d; first diffraction minimum y≈λD/a uses slit width a.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-nuclear",
+    "chapterId": "ja26-physics-nuclear",
+    "subject": "physics",
+    "prompt": "How are mean lifetime and half-life related?",
+    "answer": "τ=1/λ; T½=ln2/λ. They are not equal.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-physics-quantum",
+    "chapterId": "ja26-physics-quantum",
+    "subject": "physics",
+    "prompt": "What sets an X-ray tube's continuous-spectrum cutoff wavelength?",
+    "answer": "Maximum photon energy equals eV for an electron accelerated through V; λmin=hc/(eV).",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-stoichiometry",
+    "chapterId": "ja26-chemistry-stoichiometry",
+    "subject": "chemistry",
+    "prompt": "How do you find limiting reaction extent?",
+    "answer": "Divide each initial reactant amount by its stoichiometric coefficient; the smallest ratio sets maximum extent.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-gas-liquid",
+    "chapterId": "ja26-chemistry-gas-liquid",
+    "subject": "chemistry",
+    "prompt": "Do equal-temperature ideal gases have equal rms speeds?",
+    "answer": "No. They have equal mean translational kinetic energy; vrms=√(3RT/M) varies with molar mass.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-atomic",
+    "chapterId": "ja26-chemistry-atomic",
+    "subject": "chemistry",
+    "prompt": "How do you calculate a hydrogenic emission energy?",
+    "answer": "ΔE=13.6Z²(1/nf²−1/ni²) eV for ni>nf.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-bonding",
+    "chapterId": "ja26-chemistry-bonding",
+    "subject": "chemistry",
+    "prompt": "What happens to O₂ bond order when one antibonding electron is removed?",
+    "answer": "It increases from 2 to 2.5; one unpaired electron remains in the elementary MO model.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-thermo",
+    "chapterId": "ja26-chemistry-thermo",
+    "subject": "chemistry",
+    "prompt": "Why can an exothermic reaction become unfavorable as temperature increases?",
+    "answer": "If ΔS<0, ΔG=ΔH−TΔS rises with T; a negative ΔH alone is insufficient.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-equilibrium",
+    "chapterId": "ja26-chemistry-equilibrium",
+    "subject": "chemistry",
+    "prompt": "What determines the forward thermodynamic direction?",
+    "answer": "ΔG=RT ln(Q/K); Q<K gives negative ΔG for the stated forward reaction.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-electrochem",
+    "chapterId": "ja26-chemistry-electrochem",
+    "subject": "chemistry",
+    "prompt": "How does increasing Q affect galvanic voltage at fixed temperature?",
+    "answer": "E=E°−RT ln Q/(nF); E decreases as Q increases.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-kinetics",
+    "chapterId": "ja26-chemistry-kinetics",
+    "subject": "chemistry",
+    "prompt": "Why is first-order half-life independent of starting concentration?",
+    "answer": "ln([A]₀/[A])=kt; when [A]=[A]₀/2, t½=ln2/k.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-solids",
+    "chapterId": "ja26-chemistry-solids",
+    "subject": "chemistry",
+    "prompt": "How do vacancies affect density if unit-cell volume stays fixed?",
+    "answer": "Density is proportional to occupied-site fraction; 2% vacancies reduce density to 0.98 of full occupancy.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-solutions",
+    "chapterId": "ja26-chemistry-solutions",
+    "subject": "chemistry",
+    "prompt": "How does incomplete dissociation change the van't Hoff factor?",
+    "answer": "For ν particles per dissociated unit and fraction α, i=1+(ν−1)α under ideal assumptions.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-surfaces",
+    "chapterId": "ja26-chemistry-surfaces",
+    "subject": "chemistry",
+    "prompt": "What is the slope of a log–log Freundlich adsorption plot?",
+    "answer": "1/n in ln(x/m)=ln k+(1/n)ln P. The empirical model is limited in pressure range.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-periodicity",
+    "chapterId": "ja26-chemistry-periodicity",
+    "subject": "chemistry",
+    "prompt": "Why is Mg²⁺ smaller than Na⁺?",
+    "answer": "Both have ten electrons, but Mg²⁺ has greater nuclear charge and stronger attraction.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-hydrogen",
+    "chapterId": "ja26-chemistry-hydrogen",
+    "subject": "chemistry",
+    "prompt": "When does hydrogen have oxidation number −1?",
+    "answer": "In saline hydrides such as NaH, hydrogen is formally H⁻.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-s-block",
+    "chapterId": "ja26-chemistry-s-block",
+    "subject": "chemistry",
+    "prompt": "Why does lithium carbonate decompose more readily than sodium carbonate?",
+    "answer": "Small Li⁺ has stronger polarizing power, destabilizing carbonate relative to larger alkali cations.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-p-block",
+    "chapterId": "ja26-chemistry-p-block",
+    "subject": "chemistry",
+    "prompt": "How many ionizable acidic O–H groups does H₃PO₃ have?",
+    "answer": "Two. Its remaining hydrogen is bonded to phosphorus, so H₃PO₃ is dibasic.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-d-block",
+    "chapterId": "ja26-chemistry-d-block",
+    "subject": "chemistry",
+    "prompt": "What is the d-electron count of Fe³⁺?",
+    "answer": "d⁵: remove the two 4s electrons and one 3d electron from neutral Fe.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-f-block",
+    "chapterId": "ja26-chemistry-f-block",
+    "subject": "chemistry",
+    "prompt": "What causes lanthanoid contraction?",
+    "answer": "Increasing nuclear charge is incompletely shielded by added 4f electrons; ionic radii generally decrease across the series.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-coordination",
+    "chapterId": "ja26-chemistry-coordination",
+    "subject": "chemistry",
+    "prompt": "How many unpaired electrons occur in high-spin and low-spin octahedral d⁶?",
+    "answer": "Four in high spin; zero in low spin. Ligand field splitting relative to pairing energy determines occupancy.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-metallurgy",
+    "chapterId": "ja26-chemistry-metallurgy",
+    "subject": "chemistry",
+    "prompt": "Why does favorable reduction Gibbs energy not guarantee easy extraction?",
+    "answer": "Thermodynamic feasibility does not determine reaction rate, transport limitations or practical operating conditions.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-qualitative",
+    "chapterId": "ja26-chemistry-qualitative",
+    "subject": "chemistry",
+    "prompt": "Why is precipitate colour alone weak evidence of ion identity?",
+    "answer": "Multiple ions can yield similar colours; use independent observations and solubility equilibria to discriminate.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-environment",
+    "chapterId": "ja26-chemistry-environment",
+    "subject": "chemistry",
+    "prompt": "How can excess nutrients reduce oxygen in a water body?",
+    "answer": "Nutrient enrichment promotes biomass growth, and its decomposition consumes dissolved oxygen.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-organic-basics",
+    "chapterId": "ja26-chemistry-organic-basics",
+    "subject": "chemistry",
+    "prompt": "Why is acetate more resonance-stabilized than ethoxide?",
+    "answer": "Acetate has equivalent contributors distributing charge across two oxygen atoms.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-alkanes",
+    "chapterId": "ja26-chemistry-alkanes",
+    "subject": "chemistry",
+    "prompt": "How do anti and gauche butane differ?",
+    "answer": "Their methyl groups are 180° and 60° apart respectively; anti generally has lower steric energy.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-unsaturated",
+    "chapterId": "ja26-chemistry-unsaturated",
+    "subject": "chemistry",
+    "prompt": "How do you reconstruct an alkene from reductive ozonolysis fragments?",
+    "answer": "Rejoin the carbonyl carbons of the fragments as the original C=C bond, preserving substituents.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-benzene",
+    "chapterId": "ja26-chemistry-benzene",
+    "subject": "chemistry",
+    "prompt": "Why are halogens ortho/para directing despite deactivation?",
+    "answer": "Inductive withdrawal deactivates the ring, but lone-pair resonance donation stabilizes ortho/para intermediates.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-phenols",
+    "chapterId": "ja26-chemistry-phenols",
+    "subject": "chemistry",
+    "prompt": "Why is phenol more acidic than ethanol?",
+    "answer": "Phenoxide has resonance stabilization unavailable to the simple ethoxide ion.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-alkyl-halides",
+    "chapterId": "ja26-chemistry-alkyl-halides",
+    "subject": "chemistry",
+    "prompt": "What distinguishes elementary SN2 substitution from SN1?",
+    "answer": "SN2 is concerted backside attack; SN1 involves ionization to a carbocation and may permit rearrangement.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-alcohols",
+    "chapterId": "ja26-chemistry-alcohols",
+    "subject": "chemistry",
+    "prompt": "Why does a tertiary alcohol not form a simple carbonyl by ordinary oxidation?",
+    "answer": "Its OH-bearing carbon has no attached hydrogen; carbonyl formation there requires C–C cleavage.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-ethers",
+    "chapterId": "ja26-chemistry-ethers",
+    "subject": "chemistry",
+    "prompt": "Which electrophile is generally preferred for Williamson synthesis?",
+    "answer": "An unhindered methyl or primary alkyl electrophile, because the usual route is SN2.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-carbonyls",
+    "chapterId": "ja26-chemistry-carbonyls",
+    "subject": "chemistry",
+    "prompt": "What structural distinction guides aldol versus Cannizzaro reasoning?",
+    "answer": "Self-aldol needs an enolizable α-hydrogen; Cannizzaro is characteristic of suitable aldehydes without one.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-carboxylic",
+    "chapterId": "ja26-chemistry-carboxylic",
+    "subject": "chemistry",
+    "prompt": "Does the nitrile carbon survive hydrolysis to a carboxylic acid?",
+    "answer": "Yes. It becomes the carboxyl carbon; include it in chain length.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-amines",
+    "chapterId": "ja26-chemistry-amines",
+    "subject": "chemistry",
+    "prompt": "How does Hofmann amide degradation differ from nitrile reduction in carbon count?",
+    "answer": "Hofmann degradation loses the amide carbonyl carbon; nitrile reduction retains the nitrile carbon.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-haloarenes",
+    "chapterId": "ja26-chemistry-haloarenes",
+    "subject": "chemistry",
+    "prompt": "Why can a para nitro group activate aromatic nucleophilic substitution?",
+    "answer": "It stabilizes the anionic addition intermediate by resonance in the addition–elimination model.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-biomolecules",
+    "chapterId": "ja26-chemistry-biomolecules",
+    "subject": "chemistry",
+    "prompt": "Why is sucrose nonreducing before hydrolysis?",
+    "answer": "Its glycosidic linkage engages both anomeric centres, preventing ordinary ring opening to a reducing form.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-polymers",
+    "chapterId": "ja26-chemistry-polymers",
+    "subject": "chemistry",
+    "prompt": "How can you recover a vinyl monomer from a two-carbon repeat unit?",
+    "answer": "Restore a double bond between the repeat's backbone carbons while retaining their substituents.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-everyday",
+    "chapterId": "ja26-chemistry-everyday",
+    "subject": "chemistry",
+    "prompt": "What makes surfactants interact with oil and water?",
+    "answer": "An amphiphilic structure: hydrophilic head and hydrophobic region.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-chemistry-practical-organic",
+    "chapterId": "ja26-chemistry-practical-organic",
+    "subject": "chemistry",
+    "prompt": "Can a shared carbonyl-positive observation distinguish aldehydes from ketones?",
+    "answer": "No. Combine it with an independently distinguishing observation and the known candidate set.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-sets-functions",
+    "chapterId": "ja26-mathematics-sets-functions",
+    "subject": "mathematics",
+    "prompt": "Why must a quadratic be domain-restricted before finding a functional inverse?",
+    "answer": "It is not injective on all real numbers; restrict to a monotonic branch and choose the matching square-root sign.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-complex",
+    "chapterId": "ja26-mathematics-complex",
+    "subject": "mathematics",
+    "prompt": "What locus does |z−a|=|z−b| define for distinct complex a,b?",
+    "answer": "The perpendicular bisector of the segment connecting a and b in the Argand plane.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-quadratics",
+    "chapterId": "ja26-mathematics-quadratics",
+    "subject": "mathematics",
+    "prompt": "When do x²−sx+p=0 have two positive real roots counting multiplicity?",
+    "answer": "s>0, p>0 and s²−4p≥0.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-progressions",
+    "chapterId": "ja26-mathematics-progressions",
+    "subject": "mathematics",
+    "prompt": "When does a nonzero infinite geometric series converge?",
+    "answer": "Exactly when |r|<1; its sum is a/(1−r).",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-logarithms",
+    "chapterId": "ja26-mathematics-logarithms",
+    "subject": "mathematics",
+    "prompt": "Why must log arguments be checked before combining terms?",
+    "answer": "A positive product can arise from two negative factors, but their individual real logarithms are undefined.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-counting",
+    "chapterId": "ja26-mathematics-counting",
+    "subject": "mathematics",
+    "prompt": "How can two specified objects be kept nonadjacent in a permutation?",
+    "answer": "Subtract adjacent block arrangements from all arrangements, or choose distinct gaps.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-binomial",
+    "chapterId": "ja26-mathematics-binomial",
+    "subject": "mathematics",
+    "prompt": "How do you extract xᵏ from a product of polynomials?",
+    "answer": "Sum products of coefficients whose exponents add to k; discard out-of-range terms.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-matrices",
+    "chapterId": "ja26-mathematics-matrices",
+    "subject": "mathematics",
+    "prompt": "Does a zero determinant prove a linear system has no solution?",
+    "answer": "No. A singular system may be inconsistent or have infinitely many solutions; check consistency.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-probability",
+    "chapterId": "ja26-mathematics-probability",
+    "subject": "mathematics",
+    "prompt": "How do you reverse conditional probability for disjoint exhaustive sources?",
+    "answer": "Bayes: P(Bj|E)=P(Bj)P(E|Bj)/ΣP(Bi)P(E|Bi), if P(E)>0.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-statistics",
+    "chapterId": "ja26-mathematics-statistics",
+    "subject": "mathematics",
+    "prompt": "How does variance change under y=ax+b?",
+    "answer": "Var(y)=a²Var(x); translation does not affect dispersion.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-trigonometry",
+    "chapterId": "ja26-mathematics-trigonometry",
+    "subject": "mathematics",
+    "prompt": "Why is dividing sin2x=sin x by sin x risky?",
+    "answer": "It loses solutions where sin x=0. Factor as sin x(2cos x−1)=0 instead.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-lines",
+    "chapterId": "ja26-mathematics-lines",
+    "subject": "mathematics",
+    "prompt": "How can the circumcentre of a triangle be obtained algebraically?",
+    "answer": "Equate squared distances to its vertices and subtract to obtain linear perpendicular-bisector equations.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-circles",
+    "chapterId": "ja26-mathematics-circles",
+    "subject": "mathematics",
+    "prompt": "How do you find the radical axis of two nonconcentric circles?",
+    "answer": "Subtract their normalized equations to eliminate x²+y².",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-conics",
+    "chapterId": "ja26-mathematics-conics",
+    "subject": "mathematics",
+    "prompt": "Where do tangents at distinct parameters t₁,t₂ meet on y²=4ax?",
+    "answer": "At (at₁t₂, a(t₁+t₂)). The tangent equation is ty=x+at².",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-spatial",
+    "chapterId": "ja26-mathematics-spatial",
+    "subject": "mathematics",
+    "prompt": "How is distance from a point p to plane n·r=c calculated?",
+    "answer": "d=|n·p−c|/|n| for nonzero normal n.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-limits",
+    "chapterId": "ja26-mathematics-limits",
+    "subject": "mathematics",
+    "prompt": "What is needed for continuity at a piecewise junction?",
+    "answer": "Both one-sided limits must exist, agree with each other and equal the defined function value.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-differential",
+    "chapterId": "ja26-mathematics-differential",
+    "subject": "mathematics",
+    "prompt": "Why do stationary points alone not establish extrema?",
+    "answer": "A derivative zero may occur at a stationary inflection. Check sign changes, sufficient second-derivative conditions and endpoints.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-integral",
+    "chapterId": "ja26-mathematics-integral",
+    "subject": "mathematics",
+    "prompt": "How does geometric area differ from a signed integral?",
+    "answer": "Integrate |f−g|, splitting at crossings. Signed integrals can cancel.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-ode",
+    "chapterId": "ja26-mathematics-ode",
+    "subject": "mathematics",
+    "prompt": "What can be lost by dividing y′=g(x)h(y) by h(y)?",
+    "answer": "Equilibrium solutions with h(y)=0. Check them before separating variables.",
+    "review": "pending",
+    "provenance": "original-draft"
+  },
+  {
+    "id": "ja-review-mathematics-vectors",
+    "chapterId": "ja26-mathematics-vectors",
+    "subject": "mathematics",
+    "prompt": "What does a zero scalar triple product establish?",
+    "answer": "The three vectors are linearly dependent in R³; the associated parallelepiped has zero volume.",
+    "review": "pending",
+    "provenance": "original-draft"
+  }
+]

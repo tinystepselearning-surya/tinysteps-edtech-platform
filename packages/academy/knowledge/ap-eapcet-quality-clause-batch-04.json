@@ -1,0 +1,174 @@
+[
+  {
+    "id": "ap26-clause-qa04-001",
+    "unitId": "ap26-mathematics-circle-systems",
+    "clause": "Radical centre of three circles",
+    "sourcePages": {
+      "engineering": [
+        3
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-041"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa04-002",
+    "unitId": "ap26-mathematics-hyperbola",
+    "clause": "Rectangular hyperbola",
+    "sourcePages": {
+      "engineering": [
+        3
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-042"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa04-003",
+    "unitId": "ap26-physics-dual-nature",
+    "clause": "Stopping potential in the photoelectric effect",
+    "sourcePages": {
+      "engineering": [
+        7
+      ],
+      "agriculture-pharmacy": [
+        12
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-043"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa04-004",
+    "unitId": "ap26-physics-communications",
+    "clause": "Quarter-wavelength antenna estimate",
+    "sourcePages": {
+      "engineering": [
+        7
+      ],
+      "agriculture-pharmacy": [
+        12
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-044"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa04-005",
+    "unitId": "ap26-chemistry-bonding",
+    "clause": "Polarising power and covalent character",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-045"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa04-006",
+    "unitId": "ap26-chemistry-electro-kinetics",
+    "clause": "Arrhenius temperature dependence",
+    "sourcePages": {
+      "engineering": [
+        11
+      ],
+      "agriculture-pharmacy": [
+        16
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-046"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa04-007",
+    "unitId": "ap26-botany-molecular",
+    "clause": "Experimental evidence for DNA replication",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        3
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-047"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa04-008",
+    "unitId": "ap26-botany-microbiology",
+    "clause": "Bacteriophage-mediated gene transfer",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        3
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-048"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa04-009",
+    "unitId": "ap26-zoology-evolution",
+    "clause": "Directional natural selection",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        8
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-049"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  },
+  {
+    "id": "ap26-clause-qa04-010",
+    "unitId": "ap26-zoology-applied",
+    "clause": "Magnetic resonance imaging principle",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        8
+      ]
+    },
+    "questionIds": [
+      "ap26-quality-q-050"
+    ],
+    "status": "linked-to-new-draft",
+    "faculty": "pending",
+    "publicationEligible": false
+  }
+]

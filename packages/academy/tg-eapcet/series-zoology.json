@@ -1,0 +1,1683 @@
+[
+  {
+    "id": "tg-zoo-061",
+    "chapterId": "tg-zoology-01",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-01-c1"
+    ],
+    "stem": "In Canis lupus and Canis familiaris as conventionally named, what does shared first word indicate?",
+    "choices": [
+      "Same specific epithet",
+      "Same genus",
+      "Same individual",
+      "Different kingdoms"
+    ],
+    "correctIndex": 1,
+    "solution": "First word is genus regardless of taxonomic treatment of domestic dog.",
+    "optionRationales": [
+      "Second words differ",
+      "First word is genus regardless of taxonomic treatment of domestic dog.",
+      "Species names not individuals",
+      "Same genus implies shared higher ranks"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-062",
+    "chapterId": "tg-zoology-01",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-01-c2"
+    ],
+    "stem": "On a rooted phylogenetic tree, species A and B share a more recent common ancestor than A and C. What follows?",
+    "choices": [
+      "A and B are more closely related in this tree",
+      "A and C must be identical",
+      "B evolved directly from living A",
+      "Branch lengths always equal"
+    ],
+    "correctIndex": 0,
+    "solution": "Recency of common ancestry defines cladistic relatedness.",
+    "optionRationales": [
+      "Recency of common ancestry defines cladistic relatedness.",
+      "Not implied",
+      "Sister lineages share ancestor",
+      "Lengths depend on tree convention"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-063",
+    "chapterId": "tg-zoology-01",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-01-c3"
+    ],
+    "stem": "Why can wildlife corridors help fragmented populations?",
+    "choices": [
+      "Guarantee elimination of every predator",
+      "Prevent all migration",
+      "Make populations genetically identical instantly",
+      "Allow movement and gene flow between habitat patches"
+    ],
+    "correctIndex": 3,
+    "solution": "Corridors may improve connectivity and reduce isolation.",
+    "optionRationales": [
+      "Not guaranteed",
+      "Facilitate movement",
+      "Gene flow gradual",
+      "Corridors may improve connectivity and reduce isolation."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-064",
+    "chapterId": "tg-zoology-02",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-02-c1"
+    ],
+    "stem": "A sea anemone typically has which symmetry about oral-aboral axis?",
+    "choices": [
+      "Bilateral only",
+      "Asymmetrical always",
+      "Radial",
+      "No symmetry"
+    ],
+    "correctIndex": 2,
+    "solution": "Body parts arranged around central axis.",
+    "optionRationales": [
+      "Single principal plane not typical",
+      "Multiple radial planes",
+      "Body parts arranged around central axis.",
+      "Symmetry present"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-065",
+    "chapterId": "tg-zoology-02",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-02-c2"
+    ],
+    "stem": "A flatworm has no fluid-filled body cavity between body wall and gut. Classification?",
+    "choices": [
+      "Acoelomate",
+      "Pseudocoelomate",
+      "Coelomate",
+      "Diploblastic solely for that reason"
+    ],
+    "correctIndex": 0,
+    "solution": "Acoelomates lack a body cavity between gut and body wall.",
+    "optionRationales": [
+      "Acoelomates lack a body cavity between gut and body wall.",
+      "False coelom present",
+      "True coelom present",
+      "Cavity does not specify germ layer count"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-066",
+    "chapterId": "tg-zoology-02",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-02-c3"
+    ],
+    "stem": "Which epithelial type is particularly suitable for rapid diffusion across alveolar walls?",
+    "choices": [
+      "Stratified keratinised squamous",
+      "Transitional",
+      "Ciliated pseudostratified columnar",
+      "Simple squamous"
+    ],
+    "correctIndex": 3,
+    "solution": "A thin single layer minimises diffusion distance.",
+    "optionRationales": [
+      "Thick protective layer",
+      "Distensible urinary lining",
+      "Airway clearance rather than alveolar exchange",
+      "A thin single layer minimises diffusion distance."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-067",
+    "chapterId": "tg-zoology-02",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-02-c3"
+    ],
+    "stem": "Ligaments typically connect which structures?",
+    "choices": [
+      "Muscle to bone",
+      "Nerve to neuron only",
+      "Bone to bone",
+      "Skin to hair shaft"
+    ],
+    "correctIndex": 2,
+    "solution": "Ligaments stabilise joints by joining bones.",
+    "optionRationales": [
+      "Tendon function",
+      "Neural connection",
+      "Ligaments stabilise joints by joining bones.",
+      "Not ligament"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-068",
+    "chapterId": "tg-zoology-03",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-03-c1"
+    ],
+    "stem": "Which nonchordate phylum has water vascular system for locomotion and feeding?",
+    "choices": [
+      "Arthropoda",
+      "Echinodermata",
+      "Annelida",
+      "Mollusca"
+    ],
+    "correctIndex": 1,
+    "solution": "Tube feet driven by water vascular system are characteristic echinoderm structures.",
+    "optionRationales": [
+      "Jointed limbs",
+      "Tube feet driven by water vascular system are characteristic echinoderm structures.",
+      "Segmented worms",
+      "Muscular foot in many species"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-069",
+    "chapterId": "tg-zoology-03",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-03-c1"
+    ],
+    "stem": "Which feature distinguishes cnidarians from sponges most directly?",
+    "choices": [
+      "Absence of all specialised cells",
+      "Choanocytes characteristic of sponges",
+      "True vertebral column",
+      "Cnidocytes bearing nematocysts"
+    ],
+    "correctIndex": 3,
+    "solution": "Cnidarians possess specialised stinging cells.",
+    "optionRationales": [
+      "Cnidarians have specialised cells",
+      "Sponge feature",
+      "Neither vertebrate",
+      "Cnidarians possess specialised stinging cells."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-070",
+    "chapterId": "tg-zoology-03",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-03-c2"
+    ],
+    "stem": "Why is moist skin important for earthworm gas exchange?",
+    "choices": [
+      "Skin acts as external lungs with alveoli",
+      "Dry skin absorbs oxygen faster always",
+      "Gases dissolve and diffuse across moist surface",
+      "Earthworms use gills inside water vascular system"
+    ],
+    "correctIndex": 2,
+    "solution": "Moist vascular skin enables cutaneous respiration.",
+    "optionRationales": [
+      "No alveoli",
+      "Moisture needed",
+      "Moist vascular skin enables cutaneous respiration.",
+      "No water vascular system"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-071",
+    "chapterId": "tg-zoology-04",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-04-c1"
+    ],
+    "stem": "Which chordate feature is present at least at some developmental stage in all chordates?",
+    "choices": [
+      "Feathers",
+      "Notochord",
+      "Four limbs",
+      "External shell"
+    ],
+    "correctIndex": 1,
+    "solution": "Notochord is a defining chordate feature.",
+    "optionRationales": [
+      "Bird-specific",
+      "Notochord is a defining chordate feature.",
+      "Not universal",
+      "Not diagnostic"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-072",
+    "chapterId": "tg-zoology-04",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-04-c1"
+    ],
+    "stem": "Which feature generally distinguishes cartilaginous fishes from bony fishes?",
+    "choices": [
+      "Endoskeleton predominantly cartilage",
+      "Absence of gills",
+      "Presence of feathers",
+      "No vertebral elements"
+    ],
+    "correctIndex": 0,
+    "solution": "Chondrichthyans have cartilaginous skeletons.",
+    "optionRationales": [
+      "Chondrichthyans have cartilaginous skeletons.",
+      "Gills present",
+      "Not fish feature",
+      "Vertebral elements present"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-073",
+    "chapterId": "tg-zoology-04",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-04-c2"
+    ],
+    "stem": "A frog can breathe through moist skin and which organ as an adult on land?",
+    "choices": [
+      "Swim bladder",
+      "Tracheoles like insects",
+      "Lungs",
+      "Water vascular system"
+    ],
+    "correctIndex": 2,
+    "solution": "Adult frogs use pulmonary and cutaneous respiration.",
+    "optionRationales": [
+      "Not frog respiratory organ",
+      "Insect system",
+      "Adult frogs use pulmonary and cutaneous respiration.",
+      "Echinoderm structure"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-074",
+    "chapterId": "tg-zoology-05",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-05-c1"
+    ],
+    "stem": "In Paramecium, coordinated beating of many short structures contributes to locomotion. Structures?",
+    "choices": [
+      "Pseudopodia",
+      "Cilia",
+      "Setae",
+      "Tube feet"
+    ],
+    "correctIndex": 1,
+    "solution": "Ciliary movement propels cell.",
+    "optionRationales": [
+      "Amoeboid extensions",
+      "Ciliary movement propels cell.",
+      "Annelid bristles",
+      "Echinoderm organs"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-075",
+    "chapterId": "tg-zoology-05",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-05-c2"
+    ],
+    "stem": "Amoeba surrounds food particle with temporary cytoplasmic extensions. Process and structure?",
+    "choices": [
+      "Phagocytosis by pseudopodia",
+      "Photosynthesis by cilia",
+      "Osmosis through setae",
+      "Pinocytosis by feathers"
+    ],
+    "correctIndex": 0,
+    "solution": "Pseudopodia engulf solid particles into food vacuoles.",
+    "optionRationales": [
+      "Pseudopodia engulf solid particles into food vacuoles.",
+      "Not photosynthesis",
+      "Osmosis water movement",
+      "Feathers absent"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-076",
+    "chapterId": "tg-zoology-05",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-05-c3"
+    ],
+    "stem": "Why does conjugation in Paramecium promote genetic variation without immediately increasing individual number?",
+    "choices": [
+      "Both cells become four offspring instantly",
+      "No genetic exchange occurs",
+      "Only chloroplasts divide",
+      "Exchange of micronuclear genetic material between partners"
+    ],
+    "correctIndex": 3,
+    "solution": "Conjugation involves nuclear exchange and reorganisation.",
+    "optionRationales": [
+      "Not immediate multiplication",
+      "Exchange occurs",
+      "No chloroplasts typical",
+      "Conjugation involves nuclear exchange and reorganisation."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-077",
+    "chapterId": "tg-zoology-06",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-06-c1"
+    ],
+    "stem": "Which malaria parasite stage is taken up by mosquito from infected human blood?",
+    "choices": [
+      "Sporozoites injected by mosquito",
+      "Gametocytes",
+      "Ookinete from mosquito gut",
+      "Oocyst on mosquito gut wall"
+    ],
+    "correctIndex": 1,
+    "solution": "Mosquito ingests gametocytes that develop sexually in vector.",
+    "optionRationales": [
+      "Human-infective stage",
+      "Mosquito ingests gametocytes that develop sexually in vector.",
+      "Develops in vector",
+      "Develops in vector"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-078",
+    "chapterId": "tg-zoology-06",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-06-c2"
+    ],
+    "stem": "Why are antibiotics targeting bacterial ribosomes generally ineffective against influenza virus itself?",
+    "choices": [
+      "Viruses lack their own ribosomes",
+      "Influenza is a multicellular bacterium",
+      "Antibiotics target all proteins equally",
+      "Viruses have peptidoglycan walls"
+    ],
+    "correctIndex": 0,
+    "solution": "Virus uses host machinery for protein synthesis.",
+    "optionRationales": [
+      "Virus uses host machinery for protein synthesis.",
+      "Virus not bacterium",
+      "Targets selective",
+      "No bacterial wall"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-079",
+    "chapterId": "tg-zoology-06",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-06-c3"
+    ],
+    "stem": "What does tolerance to a substance generally mean?",
+    "choices": [
+      "Every exposure has stronger effect indefinitely",
+      "Withdrawal is always absent",
+      "Dependence is impossible",
+      "Reduced response to same dose after repeated exposure"
+    ],
+    "correctIndex": 3,
+    "solution": "Physiological adaptation may reduce response at a given dose.",
+    "optionRationales": [
+      "Opposite",
+      "Tolerance can coexist with withdrawal",
+      "Can coexist with dependence",
+      "Physiological adaptation may reduce response at a given dose."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-080",
+    "chapterId": "tg-zoology-07",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-07-c1"
+    ],
+    "stem": "Which body region of cockroach bears three pairs of walking legs?",
+    "choices": [
+      "Head",
+      "Abdomen only",
+      "Thorax",
+      "Antennae"
+    ],
+    "correctIndex": 2,
+    "solution": "Each of three thoracic segments bears a leg pair.",
+    "optionRationales": [
+      "Sensory region",
+      "No walking legs in adult abdomen",
+      "Each of three thoracic segments bears a leg pair.",
+      "Appendages not body region"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-081",
+    "chapterId": "tg-zoology-07",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-07-c2"
+    ],
+    "stem": "Why is haemolymph not the principal oxygen transport medium in cockroach?",
+    "choices": [
+      "Tracheal tubes deliver air directly near tissues",
+      "Cockroach has no circulating fluid",
+      "Haemolymph contains haemoglobin as in humans",
+      "Lungs supply haemolymph directly"
+    ],
+    "correctIndex": 0,
+    "solution": "Tracheal network bypasses circulatory oxygen delivery for most tissues.",
+    "optionRationales": [
+      "Tracheal network bypasses circulatory oxygen delivery for most tissues.",
+      "Has haemolymph",
+      "Not typical respiratory mechanism",
+      "No lungs"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-082",
+    "chapterId": "tg-zoology-07",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-07-c3"
+    ],
+    "stem": "What advantage does compound-eye organisation provide to many insects?",
+    "choices": [
+      "Perfect human-like high acuity at all distances",
+      "Ability to photosynthesise",
+      "No need for light",
+      "Wide visual field and sensitivity to motion"
+    ],
+    "correctIndex": 3,
+    "solution": "Many ommatidia sample different directions; motion often detected effectively.",
+    "optionRationales": [
+      "Acuity varies",
+      "Vision not photosynthesis",
+      "Requires light",
+      "Many ommatidia sample different directions; motion often detected effectively."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-083",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-08-c1"
+    ],
+    "stem": "Population 200 increases to 250 in one year with no migration. Percentage net growth relative to initial population?",
+    "choices": [
+      "20%",
+      "50%",
+      "25%",
+      "125%"
+    ],
+    "correctIndex": 2,
+    "solution": "Net gain=50, divide by initial 200 ×100.",
+    "optionRationales": [
+      "Divides by final population",
+      "Absolute gain",
+      "Net gain=50, divide by initial 200 ×100.",
+      "Final as percent of initial"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-084",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-08-c1"
+    ],
+    "stem": "In simple logistic growth model, net population growth approaches zero as N approaches K. K represents?",
+    "choices": [
+      "Initial mutation rate",
+      "Carrying capacity",
+      "Number of predators always",
+      "Per-capita birth rate"
+    ],
+    "correctIndex": 1,
+    "solution": "K is environment's modelled sustainable population level.",
+    "optionRationales": [
+      "Different parameter",
+      "K is environment's modelled sustainable population level.",
+      "Not definition",
+      "Growth parameter differs"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-085",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-08-c2"
+    ],
+    "stem": "Excess nutrient input causes dense algal bloom followed by decomposition. Why may lake oxygen decline?",
+    "choices": [
+      "Nitrogen atoms turn into oxygen",
+      "All algae stop metabolism instantly",
+      "Decomposition releases unlimited oxygen",
+      "Microbial respiration consumes dissolved oxygen"
+    ],
+    "correctIndex": 3,
+    "solution": "Decomposition raises oxygen demand, potentially causing hypoxia.",
+    "optionRationales": [
+      "No elemental transmutation",
+      "Not necessary",
+      "Respiration consumes oxygen",
+      "Decomposition raises oxygen demand, potentially causing hypoxia."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-086",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-08-c3"
+    ],
+    "stem": "Producer trophic level stores 20000 kJ; assume exactly 10% transfer efficiency each step. Energy available at secondary consumer level?",
+    "choices": [
+      "2000 kJ",
+      "20 kJ",
+      "200 kJ",
+      "18000 kJ"
+    ],
+    "correctIndex": 2,
+    "solution": "Primary consumers 2000, secondary consumers 200 kJ.",
+    "optionRationales": [
+      "One transfer only",
+      "Three transfers",
+      "Primary consumers 2000, secondary consumers 200 kJ.",
+      "Energy lost after first step"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026,
+    "stimulusId": "tg-zoo-086"
+  },
+  {
+    "id": "tg-zoo-087",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-08-c4"
+    ],
+    "stem": "Which microbial process converts nitrate into gaseous nitrogen under suitable low-oxygen conditions?",
+    "choices": [
+      "Nitrification",
+      "Denitrification",
+      "Nitrogen fixation",
+      "Ammonification"
+    ],
+    "correctIndex": 1,
+    "solution": "Denitrifiers reduce nitrate toward N₂ and other gaseous products.",
+    "optionRationales": [
+      "Oxidises ammonium",
+      "Denitrifiers reduce nitrate toward N₂ and other gaseous products.",
+      "Converts N₂ to reduced nitrogen",
+      "Organic nitrogen to ammonium"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-088",
+    "chapterId": "tg-zoology-09",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-09-c1"
+    ],
+    "stem": "Why do intestinal villi and microvilli improve absorption?",
+    "choices": [
+      "Increase surface area facing intestinal contents",
+      "Reduce all epithelial permeability to zero",
+      "Replace blood supply with air sacs",
+      "Digest food solely by muscle contraction"
+    ],
+    "correctIndex": 0,
+    "solution": "Increased surface area supports nutrient uptake.",
+    "optionRationales": [
+      "Increased surface area supports nutrient uptake.",
+      "Prevents absorption",
+      "Wrong anatomy",
+      "Not digestion mechanism"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-089",
+    "chapterId": "tg-zoology-09",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-09-c1"
+    ],
+    "stem": "Which gastric enzyme begins major protein digestion in acidic stomach?",
+    "choices": [
+      "Salivary amylase",
+      "Pancreatic lipase",
+      "Pepsin",
+      "Lactase"
+    ],
+    "correctIndex": 2,
+    "solution": "Pepsin hydrolyses proteins at acidic pH.",
+    "optionRationales": [
+      "Starch enzyme",
+      "Lipid enzyme",
+      "Pepsin hydrolyses proteins at acidic pH.",
+      "Disaccharide enzyme"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-090",
+    "chapterId": "tg-zoology-09",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-09-c2"
+    ],
+    "stem": "During quiet inhalation, thoracic volume increases. How does alveolar pressure change relative to atmospheric pressure while air enters?",
+    "choices": [
+      "Rises above atmospheric pressure",
+      "Falls below atmospheric pressure",
+      "Remains equal throughout airflow",
+      "Becomes absolute zero"
+    ],
+    "correctIndex": 1,
+    "solution": "Expansion transiently lowers pressure, driving inward airflow.",
+    "optionRationales": [
+      "Would drive expiration",
+      "Expansion transiently lowers pressure, driving inward airflow.",
+      "No pressure gradient for flow",
+      "Not vacuum"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-091",
+    "chapterId": "tg-zoology-09",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-09-c3"
+    ],
+    "stem": "Most carbon dioxide transported in human blood is carried in which form?",
+    "choices": [
+      "Bicarbonate ions",
+      "Oxygen bound to haemoglobin",
+      "Dissolved nitrogen gas",
+      "Glucose molecules"
+    ],
+    "correctIndex": 0,
+    "solution": "Carbonic anhydrase facilitates conversion of CO₂ to bicarbonate.",
+    "optionRationales": [
+      "Carbonic anhydrase facilitates conversion of CO₂ to bicarbonate.",
+      "Wrong gas",
+      "Wrong substance",
+      "Not CO₂ transport"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-092",
+    "chapterId": "tg-circulation",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-circulation-c1"
+    ],
+    "stem": "Which heart chamber pumps oxygenated blood into systemic circulation?",
+    "choices": [
+      "Right ventricle",
+      "Right atrium",
+      "Left atrium directly into aorta",
+      "Left ventricle"
+    ],
+    "correctIndex": 3,
+    "solution": "Left ventricle ejects through aortic valve.",
+    "optionRationales": [
+      "Pulmonary circulation",
+      "Receives systemic venous blood",
+      "Feeds left ventricle",
+      "Left ventricle ejects through aortic valve."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-093",
+    "chapterId": "tg-circulation",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-circulation-c2"
+    ],
+    "stem": "Cardiac output 5.4 L/min, heart rate 90/min. Stroke volume?",
+    "choices": [
+      "48.6 mL",
+      "60 mL",
+      "600 mL",
+      "90 mL"
+    ],
+    "correctIndex": 1,
+    "solution": "5400 mL/min divided by 90 beats/min=60 mL.",
+    "optionRationales": [
+      "Wrong multiplication",
+      "5400 mL/min divided by 90 beats/min=60 mL.",
+      "Factor ten",
+      "Heart rate not volume"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-094",
+    "chapterId": "tg-circulation",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-circulation-c3"
+    ],
+    "stem": "Which nephron process returns useful glucose from tubular fluid to blood under normal conditions?",
+    "choices": [
+      "Tubular reabsorption",
+      "Glomerular filtration only",
+      "Urine storage",
+      "Tubular secretion of glucose normally"
+    ],
+    "correctIndex": 0,
+    "solution": "Transport in proximal tubule recovers filtered glucose.",
+    "optionRationales": [
+      "Transport in proximal tubule recovers filtered glucose.",
+      "Filtration moves into tubule",
+      "Bladder function",
+      "Opposite direction"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-095",
+    "chapterId": "tg-circulation",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-circulation-c4"
+    ],
+    "stem": "When plasma osmolarity rises during dehydration, normal ADH response tends to cause what?",
+    "choices": [
+      "Decreased water reabsorption",
+      "Loss of all glucose in urine",
+      "No change in urine concentration",
+      "Increased renal water reabsorption"
+    ],
+    "correctIndex": 3,
+    "solution": "ADH increases collecting duct water permeability.",
+    "optionRationales": [
+      "Opposite response",
+      "Glucose unrelated",
+      "Urine can concentrate",
+      "ADH increases collecting duct water permeability."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-096",
+    "chapterId": "tg-zoology-11",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-11-c1"
+    ],
+    "stem": "During skeletal muscle contraction, actin and myosin filaments primarily do what?",
+    "choices": [
+      "Both become shorter molecules",
+      "Convert entirely to glycogen",
+      "Slide past each other",
+      "Leave sarcomere permanently"
+    ],
+    "correctIndex": 2,
+    "solution": "Sliding increases overlap while filament lengths stay essentially constant.",
+    "optionRationales": [
+      "Filaments do not shorten",
+      "Not converted",
+      "Sliding increases overlap while filament lengths stay essentially constant.",
+      "Remain in sarcomere"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-097",
+    "chapterId": "tg-zoology-11",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-11-c1"
+    ],
+    "stem": "Which joint type permits movement in multiple planes including rotation at human shoulder?",
+    "choices": [
+      "Ball-and-socket",
+      "Hinge",
+      "Fibrous suture",
+      "Fixed syndesmosis only"
+    ],
+    "correctIndex": 0,
+    "solution": "Spherical head articulates in socket permitting multiaxial movement.",
+    "optionRationales": [
+      "Spherical head articulates in socket permitting multiaxial movement.",
+      "Mainly one plane",
+      "Immobile skull joints",
+      "Not shoulder"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-098",
+    "chapterId": "tg-zoology-11",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-11-c2"
+    ],
+    "stem": "Why does myelination increase conduction speed along many axons?",
+    "choices": [
+      "Myelin removes every ion channel",
+      "Axon becomes solid bone",
+      "Neurotransmitter crosses whole axon exterior",
+      "Action potentials regenerate mainly at nodes of Ranvier"
+    ],
+    "correctIndex": 3,
+    "solution": "Saltatory conduction between nodes speeds signal propagation.",
+    "optionRationales": [
+      "Nodes have channels",
+      "Axon remains neuronal",
+      "Not synaptic transmission along entire axon",
+      "Saltatory conduction between nodes speeds signal propagation."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-099",
+    "chapterId": "tg-zoology-11",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-11-c3"
+    ],
+    "stem": "Which part of human eye adjusts pupil diameter and controls entering light?",
+    "choices": [
+      "Retina",
+      "Optic nerve",
+      "Iris",
+      "Cornea only"
+    ],
+    "correctIndex": 2,
+    "solution": "Iris muscles change pupil aperture.",
+    "optionRationales": [
+      "Detects light",
+      "Transmits signals",
+      "Iris muscles change pupil aperture.",
+      "Refracts light"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-100",
+    "chapterId": "tg-zoology-11",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-11-c3"
+    ],
+    "stem": "Which inner-ear structures mainly detect rotational head acceleration?",
+    "choices": [
+      "Cochlea only",
+      "Semicircular canals",
+      "Tympanic membrane",
+      "External auditory canal"
+    ],
+    "correctIndex": 1,
+    "solution": "Fluid movement in semicircular canals stimulates vestibular receptors.",
+    "optionRationales": [
+      "Hearing",
+      "Fluid movement in semicircular canals stimulates vestibular receptors.",
+      "Vibration transmission",
+      "Conducts sound"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-101",
+    "chapterId": "tg-zoology-12",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-12-c1"
+    ],
+    "stem": "Which hormone commonly raises blood glucose during fasting by stimulating hepatic glycogen breakdown and gluconeogenesis?",
+    "choices": [
+      "Insulin",
+      "Melatonin",
+      "Oxytocin",
+      "Glucagon"
+    ],
+    "correctIndex": 3,
+    "solution": "Glucagon promotes hepatic glucose production.",
+    "optionRationales": [
+      "Usually lowers glucose",
+      "Circadian regulation",
+      "Uterine and milk-ejection roles",
+      "Glucagon promotes hepatic glucose production."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-102",
+    "chapterId": "tg-zoology-12",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-12-c2"
+    ],
+    "stem": "Insufficient insulin action can cause which physiological change?",
+    "choices": [
+      "Blood glucose always zero",
+      "Complete cessation of breathing",
+      "Elevated blood glucose",
+      "Excessive calcium in every case"
+    ],
+    "correctIndex": 2,
+    "solution": "Impaired glucose uptake/regulation may lead to hyperglycaemia.",
+    "optionRationales": [
+      "Opposite",
+      "Not direct defining change",
+      "Impaired glucose uptake/regulation may lead to hyperglycaemia.",
+      "Not necessary"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-103",
+    "chapterId": "tg-zoology-12",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-12-c3"
+    ],
+    "stem": "Why can booster vaccination produce a faster and stronger antibody response?",
+    "choices": [
+      "All antibodies are inherited unchanged",
+      "Memory lymphocytes respond to previously encountered antigen",
+      "No immune cells involved",
+      "Pathogen must cause severe disease first"
+    ],
+    "correctIndex": 1,
+    "solution": "Immune memory accelerates secondary response.",
+    "optionRationales": [
+      "Antibodies not inherited that way",
+      "Immune memory accelerates secondary response.",
+      "Immune cells essential",
+      "Vaccination need not cause disease"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-104",
+    "chapterId": "tg-zoology-12",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-12-c3"
+    ],
+    "stem": "Which cells typically recognise and kill infected host cells through antigen-specific adaptive response?",
+    "choices": [
+      "Cytotoxic T cells",
+      "Erythrocytes",
+      "Platelets",
+      "Osteocytes"
+    ],
+    "correctIndex": 0,
+    "solution": "CD8 cytotoxic T cells target infected cells presenting appropriate antigen.",
+    "optionRationales": [
+      "CD8 cytotoxic T cells target infected cells presenting appropriate antigen.",
+      "Oxygen transport",
+      "Clotting",
+      "Bone maintenance"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-105",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-13-c1"
+    ],
+    "stem": "What is the direct product of first meiotic division of primary spermatocyte?",
+    "choices": [
+      "Four mature sperm instantly",
+      "Two diploid primary spermatocytes",
+      "Two haploid secondary spermatocytes with replicated chromosomes",
+      "One diploid zygote"
+    ],
+    "correctIndex": 2,
+    "solution": "Homologous chromosomes separate in meiosis I.",
+    "optionRationales": [
+      "Requires meiosis II and maturation",
+      "Products haploid",
+      "Homologous chromosomes separate in meiosis I.",
+      "Zygote from fertilisation"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-106",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-13-c2"
+    ],
+    "stem": "What helps prevent polyspermy after sperm fusion with mammalian oocyte?",
+    "choices": [
+      "Immediate replication of all sperm in oocyte",
+      "Cortical granule-mediated changes to zona pellucida",
+      "Loss of all cell membranes",
+      "Ovulation of additional identical oocytes"
+    ],
+    "correctIndex": 1,
+    "solution": "Cortical reaction modifies zona and reduces further sperm entry.",
+    "optionRationales": [
+      "Not sperm replication",
+      "Cortical reaction modifies zona and reduces further sperm entry.",
+      "Membranes remain",
+      "Unrelated"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-107",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-13-c3"
+    ],
+    "stem": "Which hormone produced by early trophoblast helps maintain corpus luteum in early human pregnancy?",
+    "choices": [
+      "hCG",
+      "FSH alone",
+      "ADH",
+      "Calcitonin"
+    ],
+    "correctIndex": 0,
+    "solution": "hCG supports progesterone production by corpus luteum initially.",
+    "optionRationales": [
+      "hCG supports progesterone production by corpus luteum initially.",
+      "Follicular regulation",
+      "Water balance",
+      "Calcium regulation"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-108",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-13-c4"
+    ],
+    "stem": "Which action best supports early detection and management of sexually transmitted infections?",
+    "choices": [
+      "Assume symptoms are always present",
+      "Share prescribed antibiotics with everyone",
+      "Avoid testing if no symptoms",
+      "Appropriate testing and professional care"
+    ],
+    "correctIndex": 3,
+    "solution": "Some infections are asymptomatic; testing enables diagnosis and treatment.",
+    "optionRationales": [
+      "Symptoms may be absent",
+      "Inappropriate medicine sharing",
+      "Asymptomatic infection possible",
+      "Some infections are asymptomatic; testing enables diagnosis and treatment."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-109",
+    "chapterId": "tg-zoology-14",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-14-c1"
+    ],
+    "stem": "X-linked recessive allele: carrier female XᴬXᵃ and unaffected male XᴬY. Assuming equal sex probability, fraction of all children affected?",
+    "choices": [
+      "1/2",
+      "1/4",
+      "3/4",
+      "0"
+    ],
+    "correctIndex": 1,
+    "solution": "Half of sons affected, sons half of all offspring; 1/4.",
+    "optionRationales": [
+      "Among sons only",
+      "Half of sons affected, sons half of all offspring; 1/4.",
+      "Wrong fraction",
+      "Affected sons possible"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-110",
+    "chapterId": "tg-zoology-14",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-14-c2"
+    ],
+    "stem": "Which genotype produces AB blood group under standard ABO model?",
+    "choices": [
+      "IᴬIᴮ",
+      "Iᴬi",
+      "Iᴮi",
+      "ii"
+    ],
+    "correctIndex": 0,
+    "solution": "Iᴬ and Iᴮ are codominant.",
+    "optionRationales": [
+      "Iᴬ and Iᴮ are codominant.",
+      "Group A",
+      "Group B",
+      "Group O"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-111",
+    "chapterId": "tg-zoology-14",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-14-c3"
+    ],
+    "stem": "Typical bird sex chromosome pattern differs from mammals how?",
+    "choices": [
+      "Females XX, males XY in all birds",
+      "Both sexes always ZW",
+      "No sex chromosomes in birds",
+      "Females ZW, males ZZ"
+    ],
+    "correctIndex": 3,
+    "solution": "In birds females are heterogametic ZW.",
+    "optionRationales": [
+      "Mammalian pattern",
+      "Males ZZ",
+      "Sex chromosomes exist",
+      "In birds females are heterogametic ZW."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-112",
+    "chapterId": "tg-zoology-14",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-14-c4"
+    ],
+    "stem": "A common chromosomal basis of Down syndrome is what?",
+    "choices": [
+      "Monosomy X only",
+      "Extra chromosome 18 always",
+      "Trisomy 21",
+      "Single base change in haemoglobin alone"
+    ],
+    "correctIndex": 2,
+    "solution": "Most cases arise from extra chromosome 21 material.",
+    "optionRationales": [
+      "Turner syndrome",
+      "Trisomy 18 distinct",
+      "Most cases arise from extra chromosome 21 material.",
+      "Sickle variant distinct"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-113",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-15-c1"
+    ],
+    "stem": "Wings of insects and birds serve flight but originate from very different structures. As flight organs they illustrate?",
+    "choices": [
+      "Analogy",
+      "Homology of wing structure as a whole",
+      "Identical ancestry of wings",
+      "No evolution"
+    ],
+    "correctIndex": 0,
+    "solution": "Similar function independently evolved, an analogous adaptation.",
+    "optionRationales": [
+      "Similar function independently evolved, an analogous adaptation.",
+      "Not shared wing structural origin",
+      "Independent evolution",
+      "Evolution involved"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-114",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-15-c2"
+    ],
+    "stem": "Why can antibiotic resistance increase in a bacterial population during antibiotic exposure?",
+    "choices": [
+      "All bacteria intentionally acquire required mutation",
+      "Antibiotic creates beneficial genes in every cell",
+      "Natural selection stops",
+      "Resistant variants survive and reproduce disproportionately"
+    ],
+    "correctIndex": 3,
+    "solution": "Selection changes relative success of heritable variants.",
+    "optionRationales": [
+      "Mutations not goal-directed",
+      "Not universal induction",
+      "Selection operates",
+      "Selection changes relative success of heritable variants."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-115",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-15-c3"
+    ],
+    "stem": "In Hardy-Weinberg population, p=0.8 and q=0.2. Frequency of homozygous dominant genotype?",
+    "choices": [
+      "0.32",
+      "0.16",
+      "0.64",
+      "0.8"
+    ],
+    "correctIndex": 2,
+    "solution": "p²=0.64.",
+    "optionRationales": [
+      "Heterozygotes",
+      "Wrong square",
+      "p²=0.64.",
+      "Allele frequency"
+    ],
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-116",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-15-c4"
+    ],
+    "stem": "After separated populations evolve, which observation directly supports reproductive isolation?",
+    "choices": [
+      "They live in separate cages temporarily",
+      "They cannot produce fertile offspring under normal mating conditions",
+      "Their body sizes differ slightly",
+      "Their food intake differs on one day"
+    ],
+    "correctIndex": 1,
+    "solution": "Reproductive barriers impede gene exchange.",
+    "optionRationales": [
+      "Temporary separation not sufficient",
+      "Reproductive barriers impede gene exchange.",
+      "Morphology alone not sufficient",
+      "Behaviour alone not sufficient"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-117",
+    "chapterId": "tg-zoology-16",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-16-c1"
+    ],
+    "stem": "Why is selective breeding used in livestock improvement?",
+    "choices": [
+      "Guarantee every offspring has identical performance",
+      "Eliminate environmental influence completely",
+      "Change traits without inheritance",
+      "Increase frequency of desirable heritable traits over generations"
+    ],
+    "correctIndex": 3,
+    "solution": "Selected parents transmit genetic variants affecting traits.",
+    "optionRationales": [
+      "Variation persists",
+      "Environment matters",
+      "Inheritance central",
+      "Selected parents transmit genetic variants affecting traits."
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-118",
+    "chapterId": "tg-zoology-16",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-16-c2"
+    ],
+    "stem": "Which diagnostic imaging modality does not use ionising X-rays and uses strong magnetic fields with radiofrequency signals?",
+    "choices": [
+      "CT",
+      "Plain radiograph",
+      "MRI",
+      "Fluoroscopy"
+    ],
+    "correctIndex": 2,
+    "solution": "MRI uses magnetic resonance and radiofrequency.",
+    "optionRationales": [
+      "Uses X-rays",
+      "Uses X-rays",
+      "MRI uses magnetic resonance and radiofrequency.",
+      "Uses X-rays"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-119",
+    "chapterId": "tg-zoology-16",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-16-c3"
+    ],
+    "stem": "Why must recombinant insulin production include purification and quality checks?",
+    "choices": [
+      "Make every contaminant medically useful",
+      "Ensure correct product identity, purity and activity",
+      "Avoid verifying dosage or quality",
+      "Replace all manufacturing standards"
+    ],
+    "correctIndex": 1,
+    "solution": "Biopharmaceutical production requires controlled product quality.",
+    "optionRationales": [
+      "Contamination can be harmful",
+      "Biopharmaceutical production requires controlled product quality.",
+      "Verification essential",
+      "Standards required"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-120",
+    "chapterId": "tg-zoology-16",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-16-c4"
+    ],
+    "stem": "Adult tissue-specific stem cells are often multipotent. What does this mean?",
+    "choices": [
+      "Can generate several related cell types within a lineage",
+      "Can generate every embryonic and extraembryonic tissue",
+      "Cannot self-renew",
+      "Can only produce one identical cell forever"
+    ],
+    "correctIndex": 0,
+    "solution": "Multipotency permits limited lineage differentiation and self-renewal.",
+    "optionRationales": [
+      "Multipotency permits limited lineage differentiation and self-renewal.",
+      "Totipotency broader",
+      "Stem cells self-renew",
+      "Differentiation possible"
+    ],
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  }
+]

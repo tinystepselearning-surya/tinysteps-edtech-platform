@@ -1,0 +1,2964 @@
+{
+  "schemaVersion": 1,
+  "scope": "100 original candidate questions, no answer material",
+  "items": [
+    {
+      "id": "ja-depth-p-measurement-01-01",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A pendulum model proposes T=C L^a g^b, with C dimensionless. Its length is reported as 1.20 m. Which statements are valid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a=−1/2 and b=1/2"
+        },
+        {
+          "id": "b",
+          "text": "a=1/2 and b=−1/2"
+        },
+        {
+          "id": "c",
+          "text": "1.20 m has two significant digits"
+        },
+        {
+          "id": "d",
+          "text": "Dimensional analysis alone cannot determine C"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-measurement-03-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A sensor gives output V=0.2+2x when x is in cm. A second calibration at the same temperature reads 0.2 V at x=0. In an experiment V rises from 1.2 to 3.2 V. Find the displacement in cm.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-kinematics-03-03",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A particle moves counterclockwise on a radius 2 m circle at angular speed 3 rad/s. At the rightmost point a nonrotating frame has upward velocity 4 m/s and acceleration 18 m/s² leftward. Which statements about the relative motion at this instant are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Relative acceleration is 36 m/s² leftward"
+        },
+        {
+          "id": "b",
+          "text": "Relative velocity is zero"
+        },
+        {
+          "id": "c",
+          "text": "Relative acceleration is zero"
+        },
+        {
+          "id": "d",
+          "text": "Relative velocity is 2 m/s upward"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-collisions-01-04",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "Two particles of masses 2 kg and 3 kg are initially at rest on a smooth horizontal surface. An internal spring releases, then an external impulse of 10 N s acts on the 2 kg particle to the right. Find the final centre-of-mass speed in m/s.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-rotation-01-05",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A rigid disk of inertia 0.5 kg m² initially rotates at 4 rad/s. A tangential impulse of 3 N s at radius 0.5 m acts opposite its rotation. Find the rotational kinetic energy immediately afterward in J.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-oscillations-02-06",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "For a driven oscillator with mass m, spring constant k and viscous drag b>0, consider steady-state displacement amplitude. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At ω=√(k/m), increasing b lowers displacement amplitude"
+        },
+        {
+          "id": "b",
+          "text": "The mean dissipated power is zero in steady state"
+        },
+        {
+          "id": "c",
+          "text": "At ω=√(k/m), the displacement lags force by π/2"
+        },
+        {
+          "id": "d",
+          "text": "Maximum displacement amplitude always occurs at √(k/m)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-elasticity-02-07",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "An isotropic linear elastic solid is subjected separately to hydrostatic pressure p and simple shear stress τ, both within the linear regime. Which expressions describe the respective magnitude of volumetric strain and engineering shear strain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "K/p and G/τ"
+        },
+        {
+          "id": "b",
+          "text": "p/G and τ/Y"
+        },
+        {
+          "id": "c",
+          "text": "p/Y and τ/K"
+        },
+        {
+          "id": "d",
+          "text": "p/K and τ/G"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-gravitation-02-08",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "Two satellites orbit Earth in the same equatorial plane in the prograde direction. Satellite A is geostationary at radius r; satellite B follows a circular orbit at r/4. Find the number of complete revolutions B makes in one rotation of Earth.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-fluids-01-09",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A cube of side 0.2 m and density 750 kg/m³ floats in water of density 1000 kg/m³. A downward force is applied until the top face just reaches the undisturbed water surface. Neglect surface tension; g=10 m/s². Find the force in N.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-fluids-02-10",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A spherical soap bubble has radius R and surface tension γ for each of its two interfaces. Four identical bubbles merge into a single bubble with total enclosed gas volume conserved. Ignore changes in γ. Which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Final excess pressure is 4^(−1/3) times the original"
+        },
+        {
+          "id": "b",
+          "text": "Final total surface energy is unchanged"
+        },
+        {
+          "id": "c",
+          "text": "Final radius is 4^(1/3)R"
+        },
+        {
+          "id": "d",
+          "text": "Final excess pressure is four times the original"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-fluids-02-11",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "Water rises in a vertical capillary of radius 0.5 mm, with surface tension 0.075 N/m and contact angle 0°. Density is 1000 kg/m³ and g=10 m/s². A second capillary has twice the radius and contact angle 60°. Find the ratio of the first rise to the second.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-waves-01-12",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "Two equal waves y₁=A sin(kx−ωt) and y₂=A sin(kx+ωt) superpose. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At x=π/(2k), displacement amplitude is 2A"
+        },
+        {
+          "id": "b",
+          "text": "Every point oscillates with amplitude 2A"
+        },
+        {
+          "id": "c",
+          "text": "Adjacent nodes are separated by π/k"
+        },
+        {
+          "id": "d",
+          "text": "There is a net time-averaged energy flux in the +x direction for ideal equal counterpropagating waves"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-thermal-01-13",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "An insulated vessel contains 200 g water at 30°C. A 50 g ice cube at −10°C is added. Use c_water=4.2 J/(g K), c_ice=2.1 J/(g K), L=336 J/g. Neglect vessel heat capacity. Find the equilibrium temperature in °C, rounded to two decimals.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-thermal-02-14",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A wall consists of two equal-area layers with thermal resistances 1 and 3 K/W, placed between 80°C and 20°C. Layer with resistance 1 is next to the hot side. Another identical resistance 3 layer is added in parallel to the entire original wall. Which statements hold for the steady ideal network?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The heat current through the original wall remains 15 W"
+        },
+        {
+          "id": "b",
+          "text": "The total heat current remains 15 W"
+        },
+        {
+          "id": "c",
+          "text": "Original interface temperature is 65°C"
+        },
+        {
+          "id": "d",
+          "text": "The added branch reduces original heat current to zero"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-thermal-05-15",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "Two black spheres have radii R and 2R, absolute temperatures 600 K and 300 K, respectively. Their surroundings are at 300 K. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hot sphere's peak wavelength is twice the cooler sphere's"
+        },
+        {
+          "id": "b",
+          "text": "Their emitted powers have ratio 16:1"
+        },
+        {
+          "id": "c",
+          "text": "Net radiative loss of the cooler sphere is zero"
+        },
+        {
+          "id": "d",
+          "text": "Their emitted powers have ratio 4:1 (hot:cool)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-electrostatic-02-16",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A uniformly charged insulating sphere of radius R has total charge Q. A concentric conducting shell with inner radius 2R and outer radius 3R has net charge −Q. In electrostatic equilibrium which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Electric field at r=R/2 is half that at r=R"
+        },
+        {
+          "id": "b",
+          "text": "Electric field in the metal is nonzero"
+        },
+        {
+          "id": "c",
+          "text": "The shell's outer surface carries zero net charge"
+        },
+        {
+          "id": "d",
+          "text": "Electric field at r=4R has magnitude kQ/(16R²)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-magnetism-01-17",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "Two infinitely long parallel wires carry equal currents I in the same direction, with axes separated by 2a. A third wire halfway between them carries current I opposite to both. Which statements are true about the magnetic field from the first two wires and force on the third?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The two repulsive forces on the third wire point in the same direction"
+        },
+        {
+          "id": "b",
+          "text": "The field from the first two wires is zero at the midpoint"
+        },
+        {
+          "id": "c",
+          "text": "The individual forces on the third wire are zero"
+        },
+        {
+          "id": "d",
+          "text": "The net magnetic force per unit length on the third wire is zero"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-magnetism-03-18",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A rectangular current loop has N turns, area A and current I. Its normal initially makes 60° with a uniform field B. It is rotated quasistatically to align the normal with the field. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Magnetic potential energy decreases by NIAB/2"
+        },
+        {
+          "id": "b",
+          "text": "Potential energy increases by NIAB/2"
+        },
+        {
+          "id": "c",
+          "text": "Initial torque magnitude is √3 NIAB/2"
+        },
+        {
+          "id": "d",
+          "text": "Initial torque magnitude is NIAB/2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-induction-01-19",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A single rigid conducting loop of resistance 2 Ω has area 0.1 m². A spatially uniform perpendicular magnetic field rises linearly from 0 to 4 T in 0.2 s, then falls linearly to 0 in 0.4 s. Neglect self-inductance. Find total Joule energy dissipated in J.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-induction-04-20",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A series RL circuit has resistance 6 Ω and inductive reactance 8 Ω at an AC source's frequency. The source rms voltage is 20 V. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rms current is 2 A"
+        },
+        {
+          "id": "b",
+          "text": "Power factor is 0.8"
+        },
+        {
+          "id": "c",
+          "text": "Average power dissipated is 24 W"
+        },
+        {
+          "id": "d",
+          "text": "Average power dissipated is 40 W"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-em-waves-02-21",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "Three vacuum electromagnetic waves have wavelengths 10⁻² m, 5×10⁻⁷ m and 10⁻¹⁰ m. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The visible-wavelength wave travels faster than the microwave in vacuum"
+        },
+        {
+          "id": "b",
+          "text": "The longest wavelength is in the microwave region"
+        },
+        {
+          "id": "c",
+          "text": "Photon energy is proportional to wavelength"
+        },
+        {
+          "id": "d",
+          "text": "The shortest wavelength has the greatest photon energy"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-ray-optics-03-22",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A prism of apex angle 60° has minimum deviation 30° for one wavelength. For a second wavelength its refractive index is √3. Which statements hold for a prism in air?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Minimum deviation for the second wavelength is 60°"
+        },
+        {
+          "id": "b",
+          "text": "The larger refractive index has smaller minimum deviation"
+        },
+        {
+          "id": "c",
+          "text": "Index for the first wavelength is √2"
+        },
+        {
+          "id": "d",
+          "text": "Both wavelengths have equal minimum deviation"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-ray-optics-04-23",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A ray travels inside glass of index 1.5 toward a planar interface with water of index 1.2. It has incidence angle θ measured from the normal, with sinθ=0.85. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Total internal reflection would occur for any incidence from water into glass"
+        },
+        {
+          "id": "b",
+          "text": "A real refracted ray in water has sin of its angle equal to 0.68"
+        },
+        {
+          "id": "c",
+          "text": "The critical angle has sine 0.8"
+        },
+        {
+          "id": "d",
+          "text": "Total internal reflection occurs"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-wave-optics-03-24",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "Unpolarised light of intensity I₀ passes an ideal polariser, then an analyser at 60° to the first. The transmitted beam strikes glass at Brewster incidence, with polarisation perpendicular to the plane of incidence. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Intensity after the analyser is I₀/8"
+        },
+        {
+          "id": "b",
+          "text": "All reflected light must vanish for the specified s-polarised beam"
+        },
+        {
+          "id": "c",
+          "text": "The incident p-polarised component would have zero reflectance at Brewster incidence"
+        },
+        {
+          "id": "d",
+          "text": "The analyser transmits I₀/4"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-nuclear-02-25",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A balanced nuclear reaction has initial total rest mass greater than final total rest mass by 0.004 u. Initial kinetic energy is 1 MeV and final products have no excitation. Use 1 u c²=931 MeV. Find total final kinetic energy in MeV.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-nuclear-03-26",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A hypothetical balanced rearrangement combines 4 nucleons with mean binding energy 2 MeV each into one nucleus with binding energy 7 MeV per nucleon. Another rearrangement splits 200 nucleons from 7.6 to 8.5 MeV mean binding per nucleon. Find the ratio of energy released by the second to the first.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-p-quantum-03-27",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "For the same Kα series, assume Moseley's relation √ν=C(Z−1). Element X has Z=21 and element Y Z=41. An X-ray tube is also operated at twice its initial accelerating voltage. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The characteristic line frequency for fixed target must double with accelerating voltage"
+        },
+        {
+          "id": "b",
+          "text": "Characteristic frequency ratio is 2"
+        },
+        {
+          "id": "c",
+          "text": "Continuous-spectrum minimum wavelength halves when accelerating voltage doubles"
+        },
+        {
+          "id": "d",
+          "text": "Characteristic frequency ν_Y/ν_X=4"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-gas-liquid-01-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For one mole of a gas obeying (P+a/V²)(V−b)=RT, suppose at a particular T,V the correction a/V² exceeds RTb/[V(V−b)]. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its pressure must exceed RT/V"
+        },
+        {
+          "id": "b",
+          "text": "Its pressure is below RT/V"
+        },
+        {
+          "id": "c",
+          "text": "The excluded volume correction alone lowers pressure"
+        },
+        {
+          "id": "d",
+          "text": "The attraction correction reduces pressure"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-gas-liquid-03-02",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Liquids X and Y are nonreacting pure molecular liquids of comparable molecular mass. At the same temperature X has lower equilibrium vapour pressure. Assume the difference arises primarily from stronger cohesive attractions in X. Which statements are consistent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If their vapour-pressure curves do not cross, X has the higher normal boiling temperature"
+        },
+        {
+          "id": "b",
+          "text": "Normal boiling occurs when vapour pressure is zero"
+        },
+        {
+          "id": "c",
+          "text": "X has a greater tendency to remain liquid at this temperature"
+        },
+        {
+          "id": "d",
+          "text": "X necessarily has greater equilibrium vapour pressure at this temperature"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-atomic-02-03",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "A hydrogenic electron is described by quantum numbers n=4, l=2, m_l=−1. Which statements are correct in the usual orbital model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The orbital has four angular nodes"
+        },
+        {
+          "id": "b",
+          "text": "The magnetic quantum number is forbidden"
+        },
+        {
+          "id": "c",
+          "text": "The orbital has one radial node"
+        },
+        {
+          "id": "d",
+          "text": "It occupies a 4d orbital"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-atomic-03-04",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Consider neutral Cr and Cu in their conventional ground-state configurations, and their singly charged cations. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cr is [Ar]3d⁵4s¹"
+        },
+        {
+          "id": "b",
+          "text": "Cr⁺ retains a 4s electron and has 3d⁴"
+        },
+        {
+          "id": "c",
+          "text": "Cu⁺ is [Ar]3d¹⁰"
+        },
+        {
+          "id": "d",
+          "text": "Neutral Cu is [Ar]3d⁹4s²"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-bonding-02-05",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For isolated BF₃ and NF₃ molecules in the elementary electron-domain model, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NF₃ is trigonal pyramidal and has a nonzero molecular dipole"
+        },
+        {
+          "id": "b",
+          "text": "BF₃ is trigonal planar and its bond dipoles cancel"
+        },
+        {
+          "id": "c",
+          "text": "BF₃ has a central lone pair"
+        },
+        {
+          "id": "d",
+          "text": "NF₃ is planar because it has three bonds"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-bonding-03-06",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare ethanol, dimethyl ether and ethane as pure liquids, considering molecular interactions. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pure dimethyl ether has ordinary O–H donor groups"
+        },
+        {
+          "id": "b",
+          "text": "Ethane has no London dispersion forces"
+        },
+        {
+          "id": "c",
+          "text": "Ethanol molecules can hydrogen-bond to one another"
+        },
+        {
+          "id": "d",
+          "text": "Dimethyl ether can accept a hydrogen bond from water"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-thermo-02-07",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "One mole of ideal monatomic gas expands reversibly isothermally from V to 2V at T in path A; in path B it expands freely into vacuum in an insulated container between the same initial and final equilibrium states. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Path B does work RT ln 2 on surroundings"
+        },
+        {
+          "id": "b",
+          "text": "ΔU is zero on both paths"
+        },
+        {
+          "id": "c",
+          "text": "Heat is a state function"
+        },
+        {
+          "id": "d",
+          "text": "Path A requires heat input RT ln 2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-equilibrium-03-08",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "A gaseous ideal equilibrium A(g) ⇌ 2B(g) is endothermic in the forward direction. Which independent disturbances initially favour forward progress?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase volume at fixed temperature"
+        },
+        {
+          "id": "b",
+          "text": "Add a catalyst at unchanged equilibrium composition"
+        },
+        {
+          "id": "c",
+          "text": "Increase temperature at constant volume, assuming standard reaction enthalpy exceeds RT over this change"
+        },
+        {
+          "id": "d",
+          "text": "Increase pressure by decreasing volume at fixed temperature"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-electrochem-03-09",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "At fixed temperature an electrolyte has conductivity κ=0.012 S/cm at concentration 0.10 mol/L. After dilution to 0.025 mol/L its conductivity is 0.004 S/cm. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Conductivity and molar conductivity are numerically identical in these units"
+        },
+        {
+          "id": "b",
+          "text": "Molar conductivity decreased on dilution"
+        },
+        {
+          "id": "c",
+          "text": "Final molar conductivity is 160 S cm²/mol"
+        },
+        {
+          "id": "d",
+          "text": "Initial molar conductivity is 120 S cm²/mol"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-kinetics-03-10",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In an idealized enzyme model v=Vmax[S]/(Km+[S]), compare rates at [S]=Km and [S]=3Km. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The rate ratio v(3Km)/v(Km) is 1.5"
+        },
+        {
+          "id": "b",
+          "text": "The rate triples when substrate triples in this comparison"
+        },
+        {
+          "id": "c",
+          "text": "As substrate concentration becomes very large, rate approaches Vmax"
+        },
+        {
+          "id": "d",
+          "text": "The model predicts unlimited rate at high substrate concentration"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-solids-02-11",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In an ideal rock-salt structure, the chloride ions form an fcc sublattice with sodium occupying all octahedral holes. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The conventional cubic cell contains four NaCl formula units"
+        },
+        {
+          "id": "b",
+          "text": "Each Na⁺ has six nearest Cl⁻ neighbours"
+        },
+        {
+          "id": "c",
+          "text": "All tetrahedral holes are occupied by Na⁺"
+        },
+        {
+          "id": "d",
+          "text": "Each Na⁺ has eight nearest Cl⁻ neighbours"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-solutions-03-12",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "A dilute dissolved gas obeys Henry's law p=K_H x at fixed T. Its mole fraction is x at partial pressure p. A second gas has twice K_H under the same conditions. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Larger K_H implies larger mole fraction at the same pressure"
+        },
+        {
+          "id": "b",
+          "text": "Henry's law here relates gas pressure to solvent vapour pressure instead of gas mole fraction"
+        },
+        {
+          "id": "c",
+          "text": "At the same partial pressure the second gas has half the dissolved mole fraction"
+        },
+        {
+          "id": "d",
+          "text": "Doubling partial pressure doubles dissolved mole fraction within the dilute model"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-surfaces-02-13",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare idealized physical adsorption and chemical adsorption on a solid. Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Physical adsorption always creates covalent bonds"
+        },
+        {
+          "id": "b",
+          "text": "Physical adsorption can form multilayers through weak intermolecular forces"
+        },
+        {
+          "id": "c",
+          "text": "Chemical adsorption is necessarily non-specific"
+        },
+        {
+          "id": "d",
+          "text": "Chemical adsorption may involve activation energy"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-surfaces-03-14",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Classify three dispersed systems: fog, ordinary aqueous foam, and smoke. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Foam is gas dispersed in liquid"
+        },
+        {
+          "id": "b",
+          "text": "All three are necessarily molecular solutions"
+        },
+        {
+          "id": "c",
+          "text": "Fog is liquid droplets dispersed in gas"
+        },
+        {
+          "id": "d",
+          "text": "Smoke is gas dispersed in a solid"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-periodicity-02-15",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare common stable ions Mg²⁺, Al³⁺, O²⁻ and F⁻. Which statements hold in the isoelectronic model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "F⁻ is smaller than Al³⁺"
+        },
+        {
+          "id": "b",
+          "text": "O²⁻ has the greatest nuclear charge among them"
+        },
+        {
+          "id": "c",
+          "text": "Al³⁺ has the smallest radius among them"
+        },
+        {
+          "id": "d",
+          "text": "All four have ten electrons"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-hydrogen-02-16",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare ordinary water and heavy water (D₂O) at the molecular level. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "D₂O contains two deuterium nuclei per molecule"
+        },
+        {
+          "id": "b",
+          "text": "Deuterium has two protons"
+        },
+        {
+          "id": "c",
+          "text": "An O–D vibration has a lower characteristic frequency than an analogous O–H vibration if bond force constants are treated as equal"
+        },
+        {
+          "id": "d",
+          "text": "D₂O contains an oxygen isotope by definition"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-s-block-03-17",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In a conceptual comparison of alkali metal behaviour, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sodium carbonate is a common water-softening agent through precipitation of hardness ions"
+        },
+        {
+          "id": "b",
+          "text": "Lithium's strong aqueous hydration contributes to its very negative standard reduction potential"
+        },
+        {
+          "id": "c",
+          "text": "Alkali metal carbonates all decompose at the same temperature"
+        },
+        {
+          "id": "d",
+          "text": "Aqueous reduction potentials depend only on first ionisation energy"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-p-block-01-18",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare BCl₃ and CO₂ in the elementary Lewis acid and molecular structure models. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "BCl₃ has a filled octet around boron in its simple three-bond Lewis structure"
+        },
+        {
+          "id": "b",
+          "text": "CO₂ has a central lone pair giving a bent geometry"
+        },
+        {
+          "id": "c",
+          "text": "BCl₃ can accept a lone pair from a donor"
+        },
+        {
+          "id": "d",
+          "text": "Linear CO₂ has zero permanent dipole in its symmetric ground-state geometry"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-p-block-05-19",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare NH₃ and PH₃ in a simple molecular model. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PH₃ has a bond angle larger than NH₃"
+        },
+        {
+          "id": "b",
+          "text": "Both have a trigonal pyramidal molecular geometry"
+        },
+        {
+          "id": "c",
+          "text": "Both have identical hydrogen-bonding behaviour"
+        },
+        {
+          "id": "d",
+          "text": "NH₃ is generally the stronger base in aqueous solution"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-d-block-02-20",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Consider transition-metal catalysts and substitutional alloys. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Similar metallic atomic sizes can favour substitutional alloy formation"
+        },
+        {
+          "id": "b",
+          "text": "All transition metals necessarily form alloys of every composition"
+        },
+        {
+          "id": "c",
+          "text": "A catalyst can alter reaction rate without changing equilibrium constant"
+        },
+        {
+          "id": "d",
+          "text": "Catalytic action changes the thermodynamic equilibrium constant at fixed temperature"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-f-block-01-21",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Across the trivalent lanthanoid series, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All later trivalent lanthanoid ions are necessarily larger than earlier ions"
+        },
+        {
+          "id": "b",
+          "text": "Added 4f electrons perfectly screen each additional proton"
+        },
+        {
+          "id": "c",
+          "text": "The ionic radii generally decrease from La³⁺ toward Lu³⁺"
+        },
+        {
+          "id": "d",
+          "text": "The increasing nuclear charge is incompletely shielded by added 4f electrons"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-coordination-04-22",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In the elementary metal carbonyl bonding model, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CO donates electron density from a carbon-based lone pair to a metal orbital"
+        },
+        {
+          "id": "b",
+          "text": "Back-donation fills the CO bonding π orbital only"
+        },
+        {
+          "id": "c",
+          "text": "Metal d-electron back-donation into CO π* can weaken the C–O bond"
+        },
+        {
+          "id": "d",
+          "text": "Greater π* occupation must increase the C–O stretching frequency"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-metallurgy-01-23",
+      "subject": "chemistry",
+      "format": "single-choice",
+      "stem": "An ore sample consists of a ferromagnetic mineral mixed with a nonmagnetic mineral; a second ore contains particles of similar density but different wettability. Which separations best match these stated physical differences?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Froth flotation for the first; magnetic separation for the second"
+        },
+        {
+          "id": "b",
+          "text": "Magnetic separation for the first; froth flotation for the second"
+        },
+        {
+          "id": "c",
+          "text": "Electrolytic refining is the only suitable physical concentration step"
+        },
+        {
+          "id": "d",
+          "text": "Gravity separation necessarily resolves both mixtures"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-metallurgy-03-24",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In an ideal copper electrorefining model, the impure copper anode loses 0.20 mol Cu and the pure cathode gains 0.18 mol Cu. Assume Cu²⁺ transfer and no copper-containing precipitate. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cathode copper reduction formally consumes 0.40 mol electrons"
+        },
+        {
+          "id": "b",
+          "text": "Impure copper is the intended cathode in conventional electrorefining"
+        },
+        {
+          "id": "c",
+          "text": "Solution Cu²⁺ inventory increases by 0.02 mol"
+        },
+        {
+          "id": "d",
+          "text": "Anode copper oxidation formally releases 0.40 mol electrons"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-qualitative-02-25",
+      "subject": "chemistry",
+      "format": "single-choice",
+      "stem": "An unknown solution contains one of Ag⁺, Ba²⁺ or Na⁺. Idealized observations: chloride addition yields a white precipitate which dissolves in aqueous ammonia. Which identity is most consistent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na⁺"
+        },
+        {
+          "id": "b",
+          "text": "Ag⁺"
+        },
+        {
+          "id": "c",
+          "text": "Both Ba²⁺ and Na⁺ are equally consistent"
+        },
+        {
+          "id": "d",
+          "text": "Ba²⁺"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-qualitative-03-26",
+      "subject": "chemistry",
+      "format": "single-choice",
+      "stem": "A hypothetical unknown contains one of carbonate, sulfate or chloride. A first observation is a white precipitate with Ba²⁺; the precipitate then dissolves with gas evolution in an idealized acid test. Which interpretation is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sulfate is uniquely identified by the first observation alone"
+        },
+        {
+          "id": "b",
+          "text": "Both observations are unable to distinguish carbonate from sulfate"
+        },
+        {
+          "id": "c",
+          "text": "Carbonate is consistent with both observations"
+        },
+        {
+          "id": "d",
+          "text": "Chloride produces the stated insoluble barium salt"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-organic-basics-01-27",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For elementary resonance reasoning, compare the benzyl cation, the ethyl cation and the tert-butyl cation. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inductive and resonance effects are necessarily identical mechanisms"
+        },
+        {
+          "id": "b",
+          "text": "The ethyl cation has aromatic resonance contributors identical to benzyl"
+        },
+        {
+          "id": "c",
+          "text": "The tert-butyl cation can receive stabilizing hyperconjugation from adjacent C–H bonds"
+        },
+        {
+          "id": "d",
+          "text": "The benzyl cation has resonance contributors distributing positive charge into the ring"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-organic-basics-03-28",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For cleavage of a C–Br bond in elementary organic mechanisms, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Heterolytic cleavage with both electrons going to Br can give a carbocation and Br⁻"
+        },
+        {
+          "id": "b",
+          "text": "Homolytic cleavage necessarily gives a carbocation and Br⁻"
+        },
+        {
+          "id": "c",
+          "text": "Homolytic cleavage gives two radical fragments"
+        },
+        {
+          "id": "d",
+          "text": "Heterolysis always yields two neutral radicals"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-organic-basics-04-29",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "A neutral hydrocarbon has empirical formula CH and molar mass 78 g/mol. Using C=12 and H=1, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its index of hydrogen deficiency is 4"
+        },
+        {
+          "id": "b",
+          "text": "Its molecular formula is C₆H₆"
+        },
+        {
+          "id": "c",
+          "text": "Its molecular formula is C₅H₅"
+        },
+        {
+          "id": "d",
+          "text": "Its empirical formula uniquely establishes benzene as the structure"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-organic-basics-05-30",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In water compare acetic acid, chloroacetic acid and ethanol under ordinary acid–base reasoning. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ethanol is more acidic than acetic acid because ethoxide has equivalent oxygen resonance contributors"
+        },
+        {
+          "id": "b",
+          "text": "Chloro substitution destabilizes the carboxylate relative to acetate through electron donation"
+        },
+        {
+          "id": "c",
+          "text": "Chloroacetic acid is more acidic than acetic acid due to electron withdrawal"
+        },
+        {
+          "id": "d",
+          "text": "Acetic acid is more acidic than ethanol due to conjugate-base resonance stabilization"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-alkanes-01-31",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For staggered and eclipsed conformers of n-butane viewed along the central C–C bond, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All staggered conformers have identical energy"
+        },
+        {
+          "id": "b",
+          "text": "Anti-staggered generally has lower energy than gauche-staggered"
+        },
+        {
+          "id": "c",
+          "text": "Rotation about the central bond necessarily changes molecular connectivity"
+        },
+        {
+          "id": "d",
+          "text": "Fully eclipsed methyl–methyl arrangement generally has greater energy than anti"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-alkanes-02-32",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Under idealized monochlorination of propane, neglect differences in relative reactivity and assume each hydrogen is equally likely to be replaced. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two distinct constitutional monochloro products are possible"
+        },
+        {
+          "id": "b",
+          "text": "Propane contains three distinct constitutional hydrogen environments"
+        },
+        {
+          "id": "c",
+          "text": "The statistical 1-chloropropane:2-chloropropane ratio is 3:1"
+        },
+        {
+          "id": "d",
+          "text": "The statistical ratio is necessarily 1:1"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-unsaturated-01-33",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "An idealized reaction adds HBr to propene by the ordinary ionic mechanism in the absence of radical initiators. A separate reaction hydrogenates propene completely. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hydrogenation retains the carbon–carbon double bond"
+        },
+        {
+          "id": "b",
+          "text": "Ionic addition necessarily gives exclusively 1-bromopropane"
+        },
+        {
+          "id": "c",
+          "text": "Complete hydrogenation gives propane"
+        },
+        {
+          "id": "d",
+          "text": "The ionic addition predominantly gives 2-bromopropane"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-unsaturated-03-34",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare ethyne and ethene under textbook structural and reaction reasoning. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Complete hydrogenation of one mole ethyne requires two moles H₂"
+        },
+        {
+          "id": "b",
+          "text": "One mole H₂ necessarily converts ethyne completely to ethane"
+        },
+        {
+          "id": "c",
+          "text": "Terminal ethyne has acidic C–H bonds relative to ethene"
+        },
+        {
+          "id": "d",
+          "text": "Ethene forms acetylide ions by the same terminal alkyne acidity"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-phenols-02-35",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In conceptual transformations starting with phenol, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Acylation at oxygen can give phenyl ethanoate from an appropriate acetyl donor"
+        },
+        {
+          "id": "b",
+          "text": "Deprotonation forms phenoxide"
+        },
+        {
+          "id": "c",
+          "text": "Acylation of the oxygen necessarily replaces the aromatic ring with an alkane"
+        },
+        {
+          "id": "d",
+          "text": "Phenoxide is a neutral molecule"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-alkyl-halides-02-36",
+      "subject": "chemistry",
+      "format": "single-choice",
+      "stem": "An idealized ethylmagnesium halide addition to formaldehyde is followed by protonation of the alkoxide. Which carbon skeleton and alcohol class result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Three-carbon tertiary alcohol"
+        },
+        {
+          "id": "b",
+          "text": "Four-carbon primary alcohol"
+        },
+        {
+          "id": "c",
+          "text": "Three-carbon primary alcohol"
+        },
+        {
+          "id": "d",
+          "text": "Two-carbon secondary alcohol"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-alcohols-02-37",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In elementary dehydration reasoning, compare propan-1-ol and propan-2-ol, considering only simple elimination products without skeletal rearrangement. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Propan-2-ol necessarily gives butene"
+        },
+        {
+          "id": "b",
+          "text": "Both can give propene by loss of water"
+        },
+        {
+          "id": "c",
+          "text": "A simple dehydration adds an oxygen atom to the alkene product"
+        },
+        {
+          "id": "d",
+          "text": "Propene is the only constitutional alkene obtainable from each three-carbon skeleton by that elimination"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-ethers-02-38",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In a conceptual cleavage of anisole (C₆H₅OCH₃) by iodide under acidic conditions, consider ordinary cleavage at the methyl carbon. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An alkyl C–O bond can be cleaved by nucleophilic attack at the methyl carbon"
+        },
+        {
+          "id": "b",
+          "text": "The benzene ring must be hydrogenated during cleavage"
+        },
+        {
+          "id": "c",
+          "text": "Phenol and methyl iodide are consistent cleavage products"
+        },
+        {
+          "id": "d",
+          "text": "Ordinary SN2 at the aryl sp² carbon is the favoured alternative"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-carboxylic-03-39",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For conceptual transformations of propanoic acid, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Alpha halogenation occurs exclusively on the terminal methyl carbon of propanoic acid"
+        },
+        {
+          "id": "b",
+          "text": "Reducing the carboxyl group necessarily removes the carbonyl carbon"
+        },
+        {
+          "id": "c",
+          "text": "Alpha halogenation under the appropriate textbook reaction replaces a hydrogen on carbon adjacent to the carboxyl group"
+        },
+        {
+          "id": "d",
+          "text": "Complete reduction of the carboxyl group can give propan-1-ol"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-haloarenes-02-40",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Consider idealized coupling of two phenyl fragments compared with two methyl fragments. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phenyl–phenyl coupling gives biphenyl"
+        },
+        {
+          "id": "b",
+          "text": "Phenyl–phenyl coupling necessarily gives cyclohexane"
+        },
+        {
+          "id": "c",
+          "text": "Methyl–methyl coupling gives ethane"
+        },
+        {
+          "id": "d",
+          "text": "Phenyl–methyl coupling cannot yield any seven-carbon aromatic skeleton"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-polymers-03-41",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare idealized polyethylene and nylon-6,6 repeat structures. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nylon-6,6 contains amide groups capable of intermolecular hydrogen bonding"
+        },
+        {
+          "id": "b",
+          "text": "Polyethylene has a largely nonpolar hydrocarbon backbone"
+        },
+        {
+          "id": "c",
+          "text": "Nylon-6,6 cannot exhibit intermolecular hydrogen bonding"
+        },
+        {
+          "id": "d",
+          "text": "Polyethylene necessarily contains an amide in each repeat unit"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-everyday-01-42",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In textbook drug classification, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Antibiotics are necessarily effective against all viruses"
+        },
+        {
+          "id": "b",
+          "text": "An antacid is defined by its ability to induce anaesthesia"
+        },
+        {
+          "id": "c",
+          "text": "Analgesics are classified by their pain-relieving action"
+        },
+        {
+          "id": "d",
+          "text": "Antacids neutralize excess gastric acid"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-everyday-03-43",
+      "subject": "chemistry",
+      "format": "single-choice",
+      "stem": "Which pair consists of substances commonly discussed as artificial sweeteners in textbook chemistry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ethanol and acetone"
+        },
+        {
+          "id": "b",
+          "text": "Saccharin and aspartame"
+        },
+        {
+          "id": "c",
+          "text": "Calcium oxide and silica"
+        },
+        {
+          "id": "d",
+          "text": "Sodium chloride and sodium carbonate"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-c-practical-organic-02-44",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "An idealized elemental analysis of an organic compound shows carbon, hydrogen and nitrogen, but no sulfur or halogen. Which statements follow from this observation alone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The result alone does not identify the nitrogen functional group"
+        },
+        {
+          "id": "b",
+          "text": "The absence of sulfur proves that it has no oxygen"
+        },
+        {
+          "id": "c",
+          "text": "The compound may contain an amine or another nitrogen-containing group"
+        },
+        {
+          "id": "d",
+          "text": "The compound is uniquely proven to be an amine"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-progressions-03-01",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Let S=Σ(k=1 to 8) k·2^(k−1). Find S.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2048"
+        },
+        {
+          "id": "b",
+          "text": "1793"
+        },
+        {
+          "id": "c",
+          "text": "1792"
+        },
+        {
+          "id": "d",
+          "text": "1024"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-probability-03-02",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A fair coin is tossed three times. Let X be the number of heads and Y=X(3−X). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Var(Y)=3/4"
+        },
+        {
+          "id": "b",
+          "text": "E[Y²]=9/4"
+        },
+        {
+          "id": "c",
+          "text": "E[Y]=3/2"
+        },
+        {
+          "id": "d",
+          "text": "Y has four distinct possible values"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-statistics-02-03",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "A grouped frequency table has intervals [0,2), [2,4), [4,6) with frequencies 1,2,1. Using class midpoints, find the population variance.",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-lines-02-04",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "The lines 2x+y=6 and x−y=0 intersect at P. Which line passes through P and bisects the angle between these lines whose direction vectors make an acute angle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(2x+y−6)/√5 = −(x−y)/√2"
+        },
+        {
+          "id": "b",
+          "text": "(2x+y−6)/√5 = (x−y)/√2"
+        },
+        {
+          "id": "c",
+          "text": "2x+y−6=x−y"
+        },
+        {
+          "id": "d",
+          "text": "x+y=2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-circles-03-05",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A point P=(x,y) moves so that its distance from (3,0) is twice its distance from (0,0). Which statements about its locus hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its maximum distance from the origin is 3"
+        },
+        {
+          "id": "b",
+          "text": "Its equation is (x+1)²+y²=4"
+        },
+        {
+          "id": "c",
+          "text": "The origin belongs to the locus"
+        },
+        {
+          "id": "d",
+          "text": "Its centre is (1,0)"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-conics-03-06",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "The parabola y²=4x and circle x²+y²=5 meet at points with y≠0. Find the number of their real intersection points.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-limits-02-07",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Evaluate lim(x→0) (sin x−x)/x³. Angles are in radians.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/6"
+        },
+        {
+          "id": "b",
+          "text": "−1/6"
+        },
+        {
+          "id": "c",
+          "text": "−1/2"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-limits-03-08",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Let f(x)=x³+x−1. Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The real zero is unique because f′(x)>0 everywhere"
+        },
+        {
+          "id": "b",
+          "text": "There is a real zero in (−1,0)"
+        },
+        {
+          "id": "c",
+          "text": "There is a real zero in (0,1) by continuity and sign change"
+        },
+        {
+          "id": "d",
+          "text": "The intermediate value theorem alone establishes uniqueness"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-integral-01-09",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Evaluate lim(n→∞) (1/n) Σ(k=1 to n) (k/n)²(1+k/n).",
+      "options": [
+        {
+          "id": "a",
+          "text": "5/12"
+        },
+        {
+          "id": "b",
+          "text": "3/4"
+        },
+        {
+          "id": "c",
+          "text": "1/3"
+        },
+        {
+          "id": "d",
+          "text": "7/12"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-ode-01-10",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Eliminate constants A,B from y=Ae^x+Be^(−x). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "y″−y=0"
+        },
+        {
+          "id": "b",
+          "text": "Every member satisfies y′=y"
+        },
+        {
+          "id": "c",
+          "text": "At x=0, y(0)=A+B and y′(0)=A−B"
+        },
+        {
+          "id": "d",
+          "text": "The family contains only one free constant"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-sets-functions-03-11",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Let f(x)=√(x−1) and g(x)=1/(x−2) on their natural real domains. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The domain of g∘f is [1,∞) excluding 5"
+        },
+        {
+          "id": "b",
+          "text": "The domain of f∘g is (2,3]"
+        },
+        {
+          "id": "c",
+          "text": "The domain of g∘f excludes x=3 rather than x=5"
+        },
+        {
+          "id": "d",
+          "text": "The domain of f∘g includes all x<2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-complex-03-12",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Let z be complex with |z−1|=2. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The minimum value is 0"
+        },
+        {
+          "id": "b",
+          "text": "The maximum value is 3"
+        },
+        {
+          "id": "c",
+          "text": "The maximum value of |z+2| is 5"
+        },
+        {
+          "id": "d",
+          "text": "The minimum value of |z+2| is 1"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-quadratics-01-13",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "The two roots of x²−2tx+t+2=0 are distinct and both lie in (0,2). Which range of real t works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2<t<3"
+        },
+        {
+          "id": "b",
+          "text": "No such t"
+        },
+        {
+          "id": "c",
+          "text": "All t>1"
+        },
+        {
+          "id": "d",
+          "text": "1<t<2"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-counting-02-14",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Among permutations of 1,2,3,4,5,6, how many have neither 1 nor 2 in their original positions, and have 3 in its original position?",
+      "options": [
+        {
+          "id": "a",
+          "text": "96"
+        },
+        {
+          "id": "b",
+          "text": "60"
+        },
+        {
+          "id": "c",
+          "text": "78"
+        },
+        {
+          "id": "d",
+          "text": "72"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-binomial-01-15",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Write (1+x)⁵(1−x)⁴=Σ a_k x^k. What is the sum a₁+a₃+a₅ of its first three odd-degree coefficients?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−6"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "−4"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-matrices-02-16",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A(t) has rows (1,t,0),(t,1,0),(0,0,1). For the system A(t)x=(1,1,2)ᵀ, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At t=1 there are infinitely many solutions"
+        },
+        {
+          "id": "b",
+          "text": "At every singular value there are infinitely many solutions"
+        },
+        {
+          "id": "c",
+          "text": "At t=−1 there is no solution"
+        },
+        {
+          "id": "d",
+          "text": "At t=0 there is no solution"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-probability-02-17",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Events A and B satisfy P(A)=1/2, P(B)=2/3 and P(A∪B)=5/6. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P(A|B)=1/2"
+        },
+        {
+          "id": "b",
+          "text": "A and B are independent"
+        },
+        {
+          "id": "c",
+          "text": "P(B|A)=1/3"
+        },
+        {
+          "id": "d",
+          "text": "A and B are mutually exclusive"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-trigonometry-03-18",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Let α=arcsin(3/5) and β=arccos(−3/5), with principal values. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "β=π/2−α"
+        },
+        {
+          "id": "b",
+          "text": "cos(α+β)>0"
+        },
+        {
+          "id": "c",
+          "text": "α+β=π/2+2α"
+        },
+        {
+          "id": "d",
+          "text": "sin(α+β)=7/25"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-spatial-01-19",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "Lines L₁: r=(0,0,0)+s(1,0,0) and L₂: r=(0,1,2)+t(0,1,0) are given. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They intersect at (0,1,0)"
+        },
+        {
+          "id": "b",
+          "text": "Their shortest distance is 2"
+        },
+        {
+          "id": "c",
+          "text": "They are parallel"
+        },
+        {
+          "id": "d",
+          "text": "They are skew lines"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-m-differential-01-20",
+      "subject": "mathematics",
+      "format": "multiple-correct",
+      "stem": "A point moves along x²+y²=25, with y>0. At (3,4), which statements about y as a function of x hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "y″=−25/64"
+        },
+        {
+          "id": "b",
+          "text": "y″=0"
+        },
+        {
+          "id": "c",
+          "text": "y′=−3/4"
+        },
+        {
+          "id": "d",
+          "text": "y′=4/3"
+        }
+      ],
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-challenge-p-dynamics-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A 2 kg block rests on a 4 kg plank on a smooth horizontal floor. The static and kinetic friction coefficients between them are 0.3 and 0.2. Initially at rest, a constant horizontal force of 24 N pulls the plank. Take g=10 m/s². Find the relative displacement of the plank with respect to the block after 2 s, in metres. Assume the block remains on the plank.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-challenge-p-current-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A 12 V ideal source is connected to a 3 Ω resistor in series with a parallel combination of an unknown resistor R and a 6 Ω resistor. The power in the 6 Ω resistor is 6 W. Find R in ohms.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-challenge-p-electrostatic-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "An ideal fixed electric dipole of moment p is in a uniform external electric field of magnitude E, with pE=12 J. It is initially at 120° to the field and released from rest to rotate frictionlessly about its fixed centre. Its moment of inertia is 2 kg m². Find angular speed in rad/s when it first reaches 60°. Round to six decimals.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-challenge-c-equilibrium-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "In an ideal dilute aqueous solution at 25°C, a weak monoprotic acid HA has Ka=10⁻⁵. Analytical acid concentration is 0.10 M. Strong base is added until the pH is 6.00, with total analytical concentration of acid species still 0.10 M. Ignore water autoionization and activity corrections for this accounting. Find 110 times the molar concentration of A⁻.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-challenge-c-coordination-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "For octahedral complex MA₂B₂C₂ with three distinct monodentate ligand types A,B,C, count distinct geometrical isomers, treating mirror-image configurations as one geometrical isomer.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-challenge-c-stoichiometry-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A hypothetical sequential yield problem starts with 0.30 mol of a compound A. A→2B occurs at 80% yield based on A, then 2B→C at 75% yield based on the isolated B, and finally C→D at 90% yield based on isolated C. Find mmol of D isolated.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-challenge-m-complex-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A complex number z satisfies both |z−1|≤2 and |z+1|≤2. Find the maximum possible value of |z|².",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-challenge-m-counting-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Five distinct men and five distinct women sit in a row, alternating genders, with a specified man and specified woman forbidden to sit adjacent. Find the number of arrangements.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    },
+    {
+      "id": "ja-depth-challenge-m-integral-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "For a>0, the region bounded by y=ax and y=x² in the first quadrant has area 36. Find a.",
+      "review": {
+        "reviewer": null,
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null
+      }
+    }
+  ]
+}

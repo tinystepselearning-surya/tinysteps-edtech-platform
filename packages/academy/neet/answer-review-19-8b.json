@@ -1,0 +1,4298 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "reviewMethod": "AI-assisted reasoning from question/choice projections; stored keys omitted in initial retrieval, but predictable key sequence and prior context prevent a claim of true blindness; no faculty validation",
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "neet19-7-physics-c013",
+      "snapshot": {
+        "stem": "A liquid rises 4 cm in a narrow capillary. Under identical wetting and liquid conditions, what rise occurs if the tube radius triples?",
+        "choices": [
+          {
+            "text": "4/3 cm",
+            "rationale": "Capillary rise varies inversely with radius."
+          },
+          {
+            "text": "12 cm",
+            "rationale": "This incorrectly assumes direct proportionality."
+          },
+          {
+            "text": "4 cm",
+            "rationale": "Radius affects curvature and capillary pressure."
+          },
+          {
+            "text": "4/9 cm",
+            "rationale": "The dependence is inverse radius, not inverse squared radius."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-surface-tension"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Capillary rise h=2γcosθ/(ρgr), so tripling radius divides the height by three.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c014",
+      "snapshot": {
+        "stem": "Water flows horizontally in an ideal steady pipe. Where speed is higher, how does static pressure compare at the same height along a streamline?",
+        "choices": [
+          {
+            "text": "Higher",
+            "rationale": "An increase in kinetic term reduces static pressure under these assumptions."
+          },
+          {
+            "text": "Lower",
+            "rationale": "Bernoulli relation conserves p+½ρv² at fixed height."
+          },
+          {
+            "text": "Always zero",
+            "rationale": "Pressure need not vanish."
+          },
+          {
+            "text": "Unchanged regardless of speed",
+            "rationale": "Bernoulli's relation links pressure and speed."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-fluid-flow"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Bernoulli's relation p+ρv²/2 is constant along the horizontal ideal streamline.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c015",
+      "snapshot": {
+        "stem": "An ideal gas expands reversibly at constant pressure 2×10⁵ Pa from 1 L to 3 L. What work does the gas do?",
+        "choices": [
+          {
+            "text": "600 J",
+            "rationale": "This uses final volume rather than volume change."
+          },
+          {
+            "text": "0 J",
+            "rationale": "Expansion at finite pressure does work."
+          },
+          {
+            "text": "400 J",
+            "rationale": "W=PΔV=2×10⁵×2×10⁻³."
+          },
+          {
+            "text": "400000 J",
+            "rationale": "Litres must be converted to cubic metres."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-thermo-processes"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "W=PΔV=2×10⁵×(3−1)×10⁻³=400 J.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c016",
+      "snapshot": {
+        "stem": "A gas loses 80 J heat while 120 J work is done on it. What is ΔU?",
+        "choices": [
+          {
+            "text": "−200 J",
+            "rationale": "This assigns the wrong sign to compression work."
+          },
+          {
+            "text": "+200 J",
+            "rationale": "This treats heat loss as heat gain."
+          },
+          {
+            "text": "−40 J",
+            "rationale": "Work input exceeds heat loss."
+          },
+          {
+            "text": "+40 J",
+            "rationale": "Using work on gas positive, ΔU=−80+120."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-first-law"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Using work on the gas as positive, ΔU=−80+120=40 J.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c017",
+      "snapshot": {
+        "stem": "At fixed temperature and volume, half the molecules in an ideal gas container are removed. What happens to pressure?",
+        "choices": [
+          {
+            "text": "It halves",
+            "rationale": "PV=NkT; P is proportional to N at fixed T,V."
+          },
+          {
+            "text": "It doubles",
+            "rationale": "Removing molecules reduces collision flux."
+          },
+          {
+            "text": "It remains fixed",
+            "rationale": "Pressure depends on number density."
+          },
+          {
+            "text": "It becomes zero",
+            "rationale": "Half the original molecules remain."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-ideal-gas"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Ideal gas pressure NkT/V is proportional to molecule count at fixed T and V.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c018",
+      "snapshot": {
+        "stem": "A rigid ideal diatomic gas has five active quadratic degrees of freedom. What is its molar Cp/Cv in this model?",
+        "choices": [
+          {
+            "text": "5/3",
+            "rationale": "This is the monatomic ideal-gas value."
+          },
+          {
+            "text": "7/5",
+            "rationale": "Cv=5R/2 and Cp=7R/2."
+          },
+          {
+            "text": "5/7",
+            "rationale": "This inverts Cp/Cv."
+          },
+          {
+            "text": "1",
+            "rationale": "Cp exceeds Cv by R for an ideal gas."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-equipartition"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "For f=5, Cv=5R/2 and Cp=7R/2, giving γ=7/5.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c019",
+      "snapshot": {
+        "stem": "A particle in SHM has x=A cos(ωt). At t=0, which description is correct?",
+        "choices": [
+          {
+            "text": "Zero displacement and maximum speed",
+            "rationale": "This occurs at equilibrium crossing."
+          },
+          {
+            "text": "Maximum positive velocity and zero acceleration",
+            "rationale": "At x=A, acceleration is −ω²A."
+          },
+          {
+            "text": "Maximum positive displacement and zero velocity",
+            "rationale": "cos0=1, and v=−Aω sin0=0."
+          },
+          {
+            "text": "Maximum negative displacement",
+            "rationale": "The initial cosine is positive."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-shm"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "At zero time cos0=1 and sin0=0; x=A and v=0.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c020",
+      "snapshot": {
+        "stem": "Two points on a sinusoidal travelling wave are separated by λ/3 along propagation at the same instant. What is their phase difference magnitude modulo 2π?",
+        "choices": [
+          {
+            "text": "π/3 rad",
+            "rationale": "This omits a factor of two."
+          },
+          {
+            "text": "3π rad",
+            "rationale": "This inverts the wavelength ratio."
+          },
+          {
+            "text": "0 rad",
+            "rationale": "Only integer-wavelength separation gives zero modulo 2π."
+          },
+          {
+            "text": "2π/3 rad",
+            "rationale": "Phase difference is 2πΔx/λ."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-traveling-waves"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Phase separation is 2πΔx/λ=2π/3.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c021",
+      "snapshot": {
+        "stem": "A point charge +Q sits at the centre of a spherical Gaussian surface. If radius doubles, what happens to net electric flux?",
+        "choices": [
+          {
+            "text": "It remains Q/ε₀",
+            "rationale": "Gauss law depends on enclosed charge, not surface radius."
+          },
+          {
+            "text": "It halves",
+            "rationale": "Field changes with radius, but surface area compensates."
+          },
+          {
+            "text": "It quarters",
+            "rationale": "This describes field magnitude, not total flux."
+          },
+          {
+            "text": "It doubles",
+            "rationale": "Enclosed charge remains fixed."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-electric-field"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Gauss's law gives total enclosed charge divided by ε₀ independently of radius.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c022",
+      "snapshot": {
+        "stem": "Two equal charges +Q are at equal distances r from point P. What is potential at P, taking infinity as zero?",
+        "choices": [
+          {
+            "text": "Zero",
+            "rationale": "Electric fields may cancel, but scalar positive potentials add."
+          },
+          {
+            "text": "2kQ/r",
+            "rationale": "Potential is scalar and the two equal contributions add."
+          },
+          {
+            "text": "kQ/r",
+            "rationale": "This counts only one charge."
+          },
+          {
+            "text": "2kQ/r²",
+            "rationale": "This has electric-field dimensions."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-electric-potential"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Electric potential is scalar and adds as kQ/r+kQ/r.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c023",
+      "snapshot": {
+        "stem": "A circuit has a 4 Ω resistor in series with a parallel pair of 6 Ω and 3 Ω resistors. What total resistance is seen by the source?",
+        "choices": [
+          {
+            "text": "13 Ω",
+            "rationale": "This treats all three as series."
+          },
+          {
+            "text": "2 Ω",
+            "rationale": "This omits the series resistor."
+          },
+          {
+            "text": "6 Ω",
+            "rationale": "The parallel pair is 2 Ω; adding series 4 Ω gives 6 Ω."
+          },
+          {
+            "text": "4/3 Ω",
+            "rationale": "This does not apply the specified series-parallel topology."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dc-networks"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Parallel combination is 1/(1/6+1/3)=2 Ω; adding 4 Ω gives 6 Ω.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c024",
+      "snapshot": {
+        "stem": "A conductor carries 2 A for 3 minutes. What total charge passes through a cross-section?",
+        "choices": [
+          {
+            "text": "6 C",
+            "rationale": "Minutes must be converted to seconds."
+          },
+          {
+            "text": "90 C",
+            "rationale": "This divides time by current."
+          },
+          {
+            "text": "120 C",
+            "rationale": "This is charge passing in one minute."
+          },
+          {
+            "text": "360 C",
+            "rationale": "Q=It=2×180."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-current-resistance"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Q=It=2×180=360 C.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c025",
+      "snapshot": {
+        "stem": "At the centre of a single circular current loop, how does magnetic field change if both current and radius double?",
+        "choices": [
+          {
+            "text": "It stays unchanged",
+            "rationale": "B=μ₀I/(2R), so the two factors cancel."
+          },
+          {
+            "text": "It doubles",
+            "rationale": "This ignores doubled radius."
+          },
+          {
+            "text": "It halves",
+            "rationale": "This ignores doubled current."
+          },
+          {
+            "text": "It quadruples",
+            "rationale": "Current and radius enter as a ratio."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-magnetic-fields"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "B=μ₀I/(2R) at the loop centre, so doubling both leaves the ratio unchanged.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c026",
+      "snapshot": {
+        "stem": "A galvanometer of resistance 100 Ω has full-scale current 1 mA. What series resistance converts it into a 10 V voltmeter?",
+        "choices": [
+          {
+            "text": "10000 Ω",
+            "rationale": "This is total resistance including galvanometer."
+          },
+          {
+            "text": "9900 Ω",
+            "rationale": "Total required resistance 10/0.001=10000 Ω, minus 100 Ω."
+          },
+          {
+            "text": "100 Ω",
+            "rationale": "This would give full-scale voltage 0.2 V."
+          },
+          {
+            "text": "10 Ω",
+            "rationale": "This ignores the required small current."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-meter-conversion"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Total resistance V/I=10/0.001=10000 Ω; subtract coil resistance 100 Ω.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c027",
+      "snapshot": {
+        "stem": "An ideal step-down transformer supplies 4 A at 24 V from a 240 V primary. What primary current is required?",
+        "choices": [
+          {
+            "text": "40 A",
+            "rationale": "This uses the inverse current relationship incorrectly."
+          },
+          {
+            "text": "4 A",
+            "rationale": "Currents are not equal when voltage changes."
+          },
+          {
+            "text": "0.4 A",
+            "rationale": "Power conservation gives 240Ip=24×4."
+          },
+          {
+            "text": "96 A",
+            "rationale": "96 is output power in watts."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-transformer"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Ideal power conservation gives Iprimary=24×4/240=0.4 A.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c028",
+      "snapshot": {
+        "stem": "A pure inductor carries sinusoidal steady-state current. What is its average power over a complete cycle?",
+        "choices": [
+          {
+            "text": "VI using rms values",
+            "rationale": "This ignores the phase factor."
+          },
+          {
+            "text": "Maximum instantaneous power",
+            "rationale": "Instantaneous power alternates sign."
+          },
+          {
+            "text": "Always negative",
+            "rationale": "Energy is alternately stored and returned."
+          },
+          {
+            "text": "Zero",
+            "rationale": "Current lags voltage by π/2 and average VI cosφ vanishes."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-ac-circuit"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Current and voltage differ in phase by 90°, so average power VIcosφ=0.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c029",
+      "snapshot": {
+        "stem": "Which type of radiation is conventionally used in thermal imaging of near-room-temperature objects?",
+        "choices": [
+          {
+            "text": "Infrared",
+            "rationale": "Such objects emit substantial thermal radiation in infrared bands."
+          },
+          {
+            "text": "Gamma rays",
+            "rationale": "These have much higher photon energies and are not the usual thermal-imaging band."
+          },
+          {
+            "text": "Ultraviolet exclusively",
+            "rationale": "Near-room-temperature emission peaks far below UV frequencies."
+          },
+          {
+            "text": "Visible light exclusively",
+            "rationale": "Thermal cameras detect infrared rather than relying on visible illumination."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-em-spectrum"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Room-temperature thermal emission peaks near 10 μm, in the infrared.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c030",
+      "snapshot": {
+        "stem": "If a vacuum electromagnetic wave has frequency 100 MHz, what is its wavelength using c=3×10⁸ m/s?",
+        "choices": [
+          {
+            "text": "0.3 m",
+            "rationale": "100 MHz is 10⁸ Hz, not 10⁹ Hz."
+          },
+          {
+            "text": "3 m",
+            "rationale": "λ=c/f=3×10⁸/10⁸."
+          },
+          {
+            "text": "30 m",
+            "rationale": "This uses 10 MHz."
+          },
+          {
+            "text": "300 m",
+            "rationale": "This uses 1 MHz."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-em-propagation"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "λ=c/f=3×10⁸/10⁸=3 m.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c031",
+      "snapshot": {
+        "stem": "In Young's experiment the path difference at a point is 3λ/2. For coherent in-phase slits of equal intensity, what is observed?",
+        "choices": [
+          {
+            "text": "A bright fringe",
+            "rationale": "Constructive interference requires an integer wavelength."
+          },
+          {
+            "text": "Half the central intensity",
+            "rationale": "The ideal equal-intensity waves cancel."
+          },
+          {
+            "text": "A dark fringe",
+            "rationale": "Odd half-wavelength path differences produce destructive interference."
+          },
+          {
+            "text": "No interference because paths differ",
+            "rationale": "Interference depends on phase difference."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-wave-optics"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Path difference 3λ/2 gives phase 3π and destructive interference for equal amplitudes.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c032",
+      "snapshot": {
+        "stem": "An object is placed 10 cm from a converging thin lens of focal length 15 cm. What type of image is produced in the paraxial approximation?",
+        "choices": [
+          {
+            "text": "Real and inverted",
+            "rationale": "This requires object beyond the focal point."
+          },
+          {
+            "text": "Real and upright",
+            "rationale": "A single converging lens does not give this for the stated real object."
+          },
+          {
+            "text": "Virtual and diminished",
+            "rationale": "Inside focus a converging lens gives magnification greater than one."
+          },
+          {
+            "text": "Virtual, upright and enlarged",
+            "rationale": "Object inside focal length gives diverging emerging rays and a magnified virtual image."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-ray-optics"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Object lies within the positive focal length; the diverging emergent rays extrapolate to a virtual magnified upright image.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c033",
+      "snapshot": {
+        "stem": "Two metals have work functions 2 eV and 4 eV. Which emits photoelectrons under 3 eV photons in the ordinary single-photon regime?",
+        "choices": [
+          {
+            "text": "Only the 2 eV metal",
+            "rationale": "Photon energy exceeds 2 eV but is below 4 eV."
+          },
+          {
+            "text": "Both metals",
+            "rationale": "The second metal is below threshold."
+          },
+          {
+            "text": "Neither metal",
+            "rationale": "The first metal is above threshold."
+          },
+          {
+            "text": "Only the 4 eV metal",
+            "rationale": "Larger work function raises threshold."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-photoelectric"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Photon energy exceeds 2 eV but is less than 4 eV; only the lower-work-function surface can emit.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c034",
+      "snapshot": {
+        "stem": "A nonrelativistic electron accelerated from rest through potential difference V acquires momentum proportional to what?",
+        "choices": [
+          {
+            "text": "V",
+            "rationale": "Kinetic energy, not momentum, is proportional to V."
+          },
+          {
+            "text": "√V",
+            "rationale": "eV=p²/(2m), so p∝√V."
+          },
+          {
+            "text": "1/V",
+            "rationale": "Increasing accelerating voltage increases momentum."
+          },
+          {
+            "text": "V²",
+            "rationale": "There is a square-root dependence."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-matter-waves"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "eV=p²/(2m) implies p=√(2meV).",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c035",
+      "snapshot": {
+        "stem": "In the Bohr model of hydrogen, how does orbital radius at n=3 compare with n=1?",
+        "choices": [
+          {
+            "text": "Three times larger",
+            "rationale": "Radius depends on n², not n."
+          },
+          {
+            "text": "One-third as large",
+            "rationale": "Radius increases with n."
+          },
+          {
+            "text": "Nine times larger",
+            "rationale": "rₙ=n²a₀."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Different Bohr levels have different radii."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-atomic-model"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Bohr hydrogen radius scales as n², so r₃/r₁=9. Wording 'times larger' should be replaced by 'times as large'.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c036",
+      "snapshot": {
+        "stem": "Why can fusion of light nuclei release energy?",
+        "choices": [
+          {
+            "text": "The products can have greater binding energy per nucleon",
+            "rationale": "A higher binding energy per nucleon can correspond to a lower total rest mass."
+          },
+          {
+            "text": "Nucleon number necessarily increases",
+            "rationale": "Nucleon number is conserved in the usual nuclear reaction accounting."
+          },
+          {
+            "text": "Rest mass must increase in an energy-releasing reaction",
+            "rationale": "Energy release corresponds to a decrease in total rest mass."
+          },
+          {
+            "text": "Every fusion reaction releases the same energy",
+            "rationale": "Energy changes depend on the particular reactants and products."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-nuclear-binding"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Light nuclei can fuse into more tightly bound nuclei, with the mass difference released as energy.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c037",
+      "snapshot": {
+        "stem": "In an intrinsic semiconductor at thermal equilibrium, how do electron and hole concentrations compare?",
+        "choices": [
+          {
+            "text": "They are equal",
+            "rationale": "Thermal generation creates electron-hole pairs."
+          },
+          {
+            "text": "Electron concentration is always zero",
+            "rationale": "Thermal excitation can create conduction electrons."
+          },
+          {
+            "text": "Hole concentration is always zero",
+            "rationale": "Electron excitation leaves holes."
+          },
+          {
+            "text": "Electron concentration is necessarily twice hole concentration",
+            "rationale": "Intrinsic charge balance gives equal carrier concentrations."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-semiconductor-devices"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Thermal generation creates equal numbers of electrons and holes in an intrinsic semiconductor.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c038",
+      "snapshot": {
+        "stem": "For an OR gate followed by an inverter, which input pair produces output 1?",
+        "choices": [
+          {
+            "text": "0,1",
+            "rationale": "OR is 1 and inversion gives 0."
+          },
+          {
+            "text": "0,0",
+            "rationale": "OR output is 0 only for both low, then NOT makes it 1."
+          },
+          {
+            "text": "1,0",
+            "rationale": "OR is 1 and inversion gives 0."
+          },
+          {
+            "text": "1,1",
+            "rationale": "OR is 1 and inversion gives 0."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-logic-gates"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "NOR outputs 1 only if neither input is 1.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c039",
+      "snapshot": {
+        "stem": "A spring experiment plots applied force F versus extension x within the elastic range. Which feature gives spring constant?",
+        "choices": [
+          {
+            "text": "Intercept on the extension axis regardless of calibration",
+            "rationale": "Offset may reflect zero error, not stiffness."
+          },
+          {
+            "text": "Area under the graph divided by force",
+            "rationale": "This does not directly give k."
+          },
+          {
+            "text": "Slope ΔF/Δx",
+            "rationale": "Hooke law F=kx for force magnitude."
+          },
+          {
+            "text": "Reciprocal of slope",
+            "rationale": "That would describe compliance."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-mechanics"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Hooke's law F=kx gives k as the force-extension slope.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c040",
+      "snapshot": {
+        "stem": "A graph of voltage across an ohmic resistor against current is linear with slope 5 V/A. What resistance does it indicate?",
+        "choices": [
+          {
+            "text": "0.2 Ω",
+            "rationale": "This is conductance numerically."
+          },
+          {
+            "text": "25 Ω",
+            "rationale": "Squaring slope is unnecessary."
+          },
+          {
+            "text": "5 A",
+            "rationale": "Slope is voltage per current, not current."
+          },
+          {
+            "text": "5 Ω",
+            "rationale": "V=IR, and V/I has unit ohm."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-electric"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Ohm's law V=IR gives slope 5 V/A = 5 Ω.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c041",
+      "snapshot": {
+        "stem": "A converging lens forms a sharp real image of a distant object on a screen 18 cm from its optical centre. What is the approximate focal length?",
+        "choices": [
+          {
+            "text": "18 cm",
+            "rationale": "Parallel incident rays converge near the focal plane."
+          },
+          {
+            "text": "36 cm",
+            "rationale": "This doubles the measured distance without justification."
+          },
+          {
+            "text": "9 cm",
+            "rationale": "This halves the image distance incorrectly."
+          },
+          {
+            "text": "0 cm",
+            "rationale": "The focal length is finite."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-experiment-optics"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "For a distant object, incoming rays are approximately parallel and the image is at the focal plane.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c042",
+      "snapshot": {
+        "stem": "A 0.20 kg metal sample of specific heat 500 J kg⁻¹ K⁻¹ cools by 30 K with no phase change. How much heat does it release?",
+        "choices": [
+          {
+            "text": "15000 J",
+            "rationale": "This omits the mass factor."
+          },
+          {
+            "text": "3000 J",
+            "rationale": "Magnitude mcΔT=0.20×500×30."
+          },
+          {
+            "text": "100 J",
+            "rationale": "This is heat capacity, not heat released."
+          },
+          {
+            "text": "300 J",
+            "rationale": "A factor of ten is missing."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-thermal-transfer"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Heat released in magnitude is mcΔT=0.20×500×30=3000 J.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c013",
+      "snapshot": {
+        "stem": "For a metal ion M²⁺ reduced to M, how many moles of electrons are required to deposit 0.5 mol metal?",
+        "choices": [
+          {
+            "text": "1 mol",
+            "rationale": "Each ion consumes two electrons; 0.5×2=1."
+          },
+          {
+            "text": "0.25 mol",
+            "rationale": "This divides by ionic charge."
+          },
+          {
+            "text": "0.5 mol",
+            "rationale": "This assumes monovalent ions."
+          },
+          {
+            "text": "2 mol",
+            "rationale": "This corresponds to depositing one mole."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-electrochemical-cell"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "M²⁺+2e⁻→M; 0.5 mol metal consumes 1 mol electrons.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c014",
+      "snapshot": {
+        "stem": "What is the primary charge carrier in an aqueous sodium chloride solution?",
+        "choices": [
+          {
+            "text": "Free conduction electrons as in a metal",
+            "rationale": "Electrolytic conduction is principally ionic."
+          },
+          {
+            "text": "Mobile ions",
+            "rationale": "Na⁺ and Cl⁻ move under an electric field."
+          },
+          {
+            "text": "Only neutral water molecules",
+            "rationale": "Neutral molecules are not the primary charge carriers."
+          },
+          {
+            "text": "Immobile sodium nuclei in a lattice",
+            "rationale": "The solution contains solvated mobile ions."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-electrolyte-conduction"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Aqueous Na⁺ and Cl⁻ transport charge through the electrolyte.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c015",
+      "snapshot": {
+        "stem": "A first-order reaction has k=0.0693 min⁻¹. Estimate its half-life using ln2=0.693.",
+        "choices": [
+          {
+            "text": "0.048 min",
+            "rationale": "This multiplies instead of dividing."
+          },
+          {
+            "text": "14.43 min",
+            "rationale": "This is approximately 1/k, not half-life."
+          },
+          {
+            "text": "10 min",
+            "rationale": "t½=ln2/k=0.693/0.0693."
+          },
+          {
+            "text": "100 min",
+            "rationale": "A factor of ten is misplaced."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-integrated-rate"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "First-order half-life ln2/k=0.693/0.0693=10 min.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c016",
+      "snapshot": {
+        "stem": "For two positive activation energies at the same temperature and identical Arrhenius pre-exponential factors, which rate constant is larger?",
+        "choices": [
+          {
+            "text": "The one with higher activation energy",
+            "rationale": "A higher barrier decreases the exponential factor."
+          },
+          {
+            "text": "They are necessarily equal",
+            "rationale": "Activation energy affects rate constant."
+          },
+          {
+            "text": "The one with higher equilibrium constant regardless of barrier",
+            "rationale": "Equilibrium and kinetic constants are distinct."
+          },
+          {
+            "text": "The one with lower activation energy",
+            "rationale": "k=A exp(−Ea/RT)."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-activation-energy"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "At fixed A and T, k=Ae^(−Ea/RT) decreases as Ea increases.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c017",
+      "snapshot": {
+        "stem": "Which is generally larger in an isoelectronic comparison: O²⁻ or Mg²⁺?",
+        "choices": [
+          {
+            "text": "O²⁻",
+            "rationale": "Both have ten electrons; lower nuclear charge gives weaker attraction and larger radius."
+          },
+          {
+            "text": "Mg²⁺",
+            "rationale": "Its greater nuclear charge contracts the same electron count."
+          },
+          {
+            "text": "Both must have equal radius",
+            "rationale": "Isoelectronic species differ in nuclear charge."
+          },
+          {
+            "text": "Neither contains electrons",
+            "rationale": "Both possess ten electrons."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-periodic-trends"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Both have ten electrons, but the larger nuclear charge of Mg²⁺ contracts its electron cloud.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c018",
+      "snapshot": {
+        "stem": "An element has ground-state configuration [Ne]3s²3p¹. Which group and period does it occupy?",
+        "choices": [
+          {
+            "text": "Group 3, period 13",
+            "rationale": "Periods do not extend to 13."
+          },
+          {
+            "text": "Group 13, period 3",
+            "rationale": "Three valence electrons in the main-group pattern and highest n=3 identify aluminium."
+          },
+          {
+            "text": "Group 1, period 3",
+            "rationale": "Group 1 has ns¹."
+          },
+          {
+            "text": "Group 13, period 2",
+            "rationale": "The valence shell is n=3."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-periodic-table"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Valence configuration 3s²3p¹ identifies aluminium, group 13, period 3.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c019",
+      "snapshot": {
+        "stem": "Which valence-shell configuration characterises Group 14 main-group elements?",
+        "choices": [
+          {
+            "text": "ns²np⁴",
+            "rationale": "This belongs to Group 16."
+          },
+          {
+            "text": "ns¹",
+            "rationale": "This belongs to Group 1."
+          },
+          {
+            "text": "ns²np²",
+            "rationale": "They have four valence electrons."
+          },
+          {
+            "text": "ns²np⁶",
+            "rationale": "This is the filled valence shell of most noble gases."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-p-block"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Group 14 main-group atoms have four valence electrons in s and p subshells.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c020",
+      "snapshot": {
+        "stem": "Why does boron differ markedly from the more metallic heavier Group 13 elements?",
+        "choices": [
+          {
+            "text": "It has a complete noble-gas valence shell",
+            "rationale": "Boron has three valence electrons."
+          },
+          {
+            "text": "It contains no p electrons",
+            "rationale": "Its configuration includes 2p¹."
+          },
+          {
+            "text": "It is in Group 18",
+            "rationale": "Boron belongs to Group 13."
+          },
+          {
+            "text": "Its small size and relatively high ionisation enthalpy favour covalent bonding",
+            "rationale": "Removing its valence electrons is energetically costly."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-p-block-anomalies"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Boron resists formation of simple B³⁺ ions and commonly forms covalent compounds.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c021",
+      "snapshot": {
+        "stem": "In acidic solution Cr2O7²⁻ is reduced to two Cr³⁺ ions. How many electrons are accepted per dichromate ion?",
+        "choices": [
+          {
+            "text": "6",
+            "rationale": "Each chromium changes from +6 to +3 and gains three electrons."
+          },
+          {
+            "text": "3",
+            "rationale": "This is for one chromium atom only."
+          },
+          {
+            "text": "2",
+            "rationale": "This is the number of chromium atoms."
+          },
+          {
+            "text": "12",
+            "rationale": "This would count six electrons per chromium."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-transition-oxidants"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Two chromium atoms change oxidation state +6→+3, accepting 3 electrons each.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c022",
+      "snapshot": {
+        "stem": "Why do zirconium and hafnium have unusually similar atomic radii despite belonging to different periods?",
+        "choices": [
+          {
+            "text": "They have the same atomic number",
+            "rationale": "They are distinct elements."
+          },
+          {
+            "text": "Lanthanoid contraction reduces hafnium's expected radius",
+            "rationale": "Poor shielding by intervening 4f electrons increases effective nuclear attraction."
+          },
+          {
+            "text": "Hafnium has fewer occupied shells",
+            "rationale": "Hafnium is in a later period."
+          },
+          {
+            "text": "Both are noble gases",
+            "rationale": "Both are transition metals."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-inner-transition"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Poor shielding by 4f electrons raises effective nuclear charge and reduces Hf radius.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c023",
+      "snapshot": {
+        "stem": "Which complex can show optical isomerism through a pair of enantiomers in the usual octahedral chelate model?",
+        "choices": [
+          {
+            "text": "[Co(NH3)6]³⁺",
+            "rationale": "Six identical monodentate ligands give no such chirality."
+          },
+          {
+            "text": "[NiCl4]²⁻ with four identical ligands",
+            "rationale": "Identical ligands in tetrahedral arrangement do not make it chiral."
+          },
+          {
+            "text": "[Co(en)3]³⁺",
+            "rationale": "Three bidentate ethylenediamine ligands can form Δ and Λ configurations."
+          },
+          {
+            "text": "[Ag(NH3)2]⁺ with linear geometry",
+            "rationale": "A symmetric linear complex is achiral."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-coordination-isomers"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Three bidentate ethylenediamine ligands permit Δ and Λ octahedral configurations.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c024",
+      "snapshot": {
+        "stem": "For a high-spin octahedral d⁵ ion, how many unpaired d electrons occur?",
+        "choices": [
+          {
+            "text": "1",
+            "rationale": "This is the low-spin octahedral d⁵ result."
+          },
+          {
+            "text": "0",
+            "rationale": "A d⁵ ion has an odd electron count."
+          },
+          {
+            "text": "3",
+            "rationale": "This is not the high-spin d⁵ configuration."
+          },
+          {
+            "text": "5",
+            "rationale": "Weak-field filling places one electron in each of the five d orbitals."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-crystal-field"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "High-spin d⁵ occupies all five d orbitals singly.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c025",
+      "snapshot": {
+        "stem": "In paper chromatography, a solute travels 3 cm while the solvent front travels 6 cm from the origin. What is Rf?",
+        "choices": [
+          {
+            "text": "0.5",
+            "rationale": "Rf is solute distance divided by solvent-front distance."
+          },
+          {
+            "text": "2",
+            "rationale": "This reverses the ratio."
+          },
+          {
+            "text": "3 cm",
+            "rationale": "Rf is dimensionless."
+          },
+          {
+            "text": "9 cm",
+            "rationale": "The distances are not added."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-organic-purification"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Rf is the ratio of distances travelled, 3/6=0.5, dimensionless.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c026",
+      "snapshot": {
+        "stem": "A 0.10 mol organic compound yields 0.20 mol CO2 on complete combustion. How many carbon atoms are present per molecule?",
+        "choices": [
+          {
+            "text": "1",
+            "rationale": "This would yield 0.10 mol CO2."
+          },
+          {
+            "text": "2",
+            "rationale": "Moles of carbon atoms are twice the compound amount."
+          },
+          {
+            "text": "0.5",
+            "rationale": "This inverts the ratio."
+          },
+          {
+            "text": "20",
+            "rationale": "The ratio is 2, not 20."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-organic-analysis"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Each mole of carbon atoms gives one mole CO₂; 0.20/0.10=2 carbons per molecule.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c027",
+      "snapshot": {
+        "stem": "Which molecule can exhibit E/Z isomerism about its carbon-carbon double bond?",
+        "choices": [
+          {
+            "text": "Ethene",
+            "rationale": "Both substituents on each carbon are H."
+          },
+          {
+            "text": "Propene",
+            "rationale": "One alkene carbon bears two H atoms."
+          },
+          {
+            "text": "But-2-ene",
+            "rationale": "Each double-bond carbon carries two different substituents."
+          },
+          {
+            "text": "2-methylpropene",
+            "rationale": "One double-bond carbon bears two identical methyl groups and the other two H atoms."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-organic-isomerism"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Each alkene carbon carries H and CH₃, two distinct substituents required for E/Z.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c028",
+      "snapshot": {
+        "stem": "A haloalkane loses H and halogen from adjacent carbons to form an alkene. What type of net reaction is this?",
+        "choices": [
+          {
+            "text": "Addition",
+            "rationale": "Addition consumes unsaturation."
+          },
+          {
+            "text": "Substitution",
+            "rationale": "The net process removes two groups rather than replacing one."
+          },
+          {
+            "text": "Polymerisation",
+            "rationale": "No repeating chain formation is described."
+          },
+          {
+            "text": "Elimination",
+            "rationale": "Removal of atoms from adjacent carbons generates a double bond."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-organic-reaction-types"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Loss of HX from adjacent carbons generates a C=C bond.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c029",
+      "snapshot": {
+        "stem": "In a Newman projection of butane about its central bond, which staggered arrangement has methyl groups farthest apart?",
+        "choices": [
+          {
+            "text": "Anti",
+            "rationale": "The methyl groups are separated by a 180° dihedral angle."
+          },
+          {
+            "text": "Gauche",
+            "rationale": "The methyl groups are 60° apart."
+          },
+          {
+            "text": "Fully eclipsed",
+            "rationale": "The methyl groups overlap in projection."
+          },
+          {
+            "text": "A cis alkene arrangement",
+            "rationale": "Butane has a freely rotating single bond, not an alkene."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-alkane-conformations"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Anti staggered butane has a 180° methyl–methyl dihedral angle.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c030",
+      "snapshot": {
+        "stem": "Which reaction type is characteristic of benzene under ordinary aromatic substitution conditions?",
+        "choices": [
+          {
+            "text": "Addition as the obligatory route for every electrophile",
+            "rationale": "Addition would sacrifice aromaticity and is not the usual pathway."
+          },
+          {
+            "text": "Electrophilic substitution",
+            "rationale": "Replacement of a ring hydrogen preserves aromaticity after reaction."
+          },
+          {
+            "text": "SN2 at a ring carbon",
+            "rationale": "Ordinary backside SN2 is not typical at sp² aryl carbon."
+          },
+          {
+            "text": "Hydrolysis as an ionic salt",
+            "rationale": "Benzene is a neutral hydrocarbon."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-aromaticity"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Substitution restores benzene aromaticity after electrophilic attack.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c031",
+      "snapshot": {
+        "stem": "Which substrate generally favours SN1 over SN2 in a suitable polar ionising solvent, comparing simple alkyl bromides?",
+        "choices": [
+          {
+            "text": "Methyl bromide",
+            "rationale": "A methyl carbocation is highly unstable and SN2 is favoured."
+          },
+          {
+            "text": "Bromoethane",
+            "rationale": "A primary ethyl carbocation is comparatively unstable; SN2 is generally favoured."
+          },
+          {
+            "text": "tert-Butyl bromide",
+            "rationale": "A tertiary carbocation is stabilised and backside attack is sterically hindered."
+          },
+          {
+            "text": "Bromobenzene",
+            "rationale": "Ordinary SN1 would require an unstable phenyl cation."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-substitution-mechanisms"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "A tertiary carbocation is comparatively stabilized and steric crowding disfavors SN2.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c032",
+      "snapshot": {
+        "stem": "Which statement explains the difference between aryl and alkyl halides?",
+        "choices": [
+          {
+            "text": "Every aromatic molecule containing chlorine is an aryl chloride",
+            "rationale": "A side-chain chlorine may be bonded to an sp³ carbon."
+          },
+          {
+            "text": "Every alkyl halide has an aromatic ring",
+            "rationale": "Alkyl halides need not contain rings."
+          },
+          {
+            "text": "The halogen is never covalently bonded",
+            "rationale": "Both classes have carbon–halogen covalent bonds."
+          },
+          {
+            "text": "An aryl halide has halogen directly bonded to an aromatic sp² carbon",
+            "rationale": "This connectivity distinguishes it from halogen bonded to saturated alkyl carbon."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-halogen-bond"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Aryl classification depends on the atom directly bearing the halogen.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c033",
+      "snapshot": {
+        "stem": "Which compound is a tertiary alcohol?",
+        "choices": [
+          {
+            "text": "2-methylpropan-2-ol",
+            "rationale": "The OH-bearing carbon is bonded to three carbon groups."
+          },
+          {
+            "text": "Propan-1-ol",
+            "rationale": "The OH-bearing carbon is primary."
+          },
+          {
+            "text": "Propan-2-ol",
+            "rationale": "The OH-bearing carbon is secondary."
+          },
+          {
+            "text": "Methanol",
+            "rationale": "The OH-bearing carbon is bonded to no other carbon."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-alcohol-phenol"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Its OH-bearing carbon is attached to three methyl groups.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c034",
+      "snapshot": {
+        "stem": "Which carbonyl compound has no alpha carbon and therefore cannot possess alpha hydrogen?",
+        "choices": [
+          {
+            "text": "Ethanal",
+            "rationale": "Its methyl group supplies alpha hydrogens."
+          },
+          {
+            "text": "Methanal",
+            "rationale": "The carbonyl carbon has only hydrogen substituents."
+          },
+          {
+            "text": "Propanone",
+            "rationale": "Both methyl groups supply alpha hydrogens."
+          },
+          {
+            "text": "Butan-2-one",
+            "rationale": "Its adjacent carbons can bear alpha hydrogens."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-carbonyl-reactivity"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "H₂C=O has no adjacent carbon, hence no alpha hydrogen.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c035",
+      "snapshot": {
+        "stem": "Which species is formed when a neutral amine RNH2 accepts a proton?",
+        "choices": [
+          {
+            "text": "RNH⁻",
+            "rationale": "This would be deprotonation."
+          },
+          {
+            "text": "RNO2",
+            "rationale": "This changes the functional group to nitro."
+          },
+          {
+            "text": "RNH3⁺",
+            "rationale": "Protonation of the nitrogen lone pair yields an alkylammonium ion."
+          },
+          {
+            "text": "RNH2⁻",
+            "rationale": "Adding a proton increases, not decreases, charge."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-amine-basicity"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "The amine nitrogen lone pair accepts H⁺, giving an alkylammonium ion.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c036",
+      "snapshot": {
+        "stem": "Which bond defines an azo compound formed by aromatic azo coupling?",
+        "choices": [
+          {
+            "text": "–N–O–",
+            "rationale": "This is not the azo linkage."
+          },
+          {
+            "text": "–C≡N",
+            "rationale": "This is a nitrile group."
+          },
+          {
+            "text": "–CO–NH–",
+            "rationale": "This is an amide linkage."
+          },
+          {
+            "text": "–N=N–",
+            "rationale": "An azo linkage is a nitrogen-nitrogen double bond."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-diazonium"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "An azo linkage is a nitrogen–nitrogen double bond.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c037",
+      "snapshot": {
+        "stem": "Which pair gives two monosaccharide units on hydrolysis of lactose?",
+        "choices": [
+          {
+            "text": "Glucose and galactose",
+            "rationale": "Lactose consists of these two hexoses."
+          },
+          {
+            "text": "Glucose and fructose",
+            "rationale": "This is sucrose composition."
+          },
+          {
+            "text": "Two fructose units",
+            "rationale": "Lactose does not contain fructose."
+          },
+          {
+            "text": "Two galactose units",
+            "rationale": "Only one galactose residue occurs."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-carbohydrates"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Lactose contains galactose and glucose linked by a β(1→4) glycosidic bond.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c038",
+      "snapshot": {
+        "stem": "Which structural feature stabilises an alpha helix in a protein?",
+        "choices": [
+          {
+            "text": "Covalent bonds between every side chain",
+            "rationale": "This is not the defining alpha-helix stabilisation."
+          },
+          {
+            "text": "Hydrogen bonds between backbone carbonyl and amide groups",
+            "rationale": "Regular intrachain hydrogen bonding stabilises the helical secondary structure."
+          },
+          {
+            "text": "Phosphodiester bonds between amino acids",
+            "rationale": "Peptide bonds, not phosphodiester bonds, join amino acids."
+          },
+          {
+            "text": "Only ionic bonds between DNA bases",
+            "rationale": "DNA is a different polymer."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-proteins"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "The alpha helix is stabilized by C=O···H–N bonds typically between residues i and i+4.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c039",
+      "snapshot": {
+        "stem": "Why should a burette be rinsed with the titrant before filling in a quantitative titration?",
+        "choices": [
+          {
+            "text": "It makes every indicator change colour",
+            "rationale": "The rinse does not control the indicator endpoint."
+          },
+          {
+            "text": "It ensures the analyte is always neutral",
+            "rationale": "The analyte may be acidic or basic."
+          },
+          {
+            "text": "Residual water could dilute the titrant",
+            "rationale": "Conditioning with titrant helps preserve its intended concentration."
+          },
+          {
+            "text": "It changes the balanced reaction coefficients",
+            "rationale": "Stoichiometry is not changed by rinsing."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-practical-titration"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Rinsing with titrant displaces water, preserving its intended concentration.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c040",
+      "snapshot": {
+        "stem": "In qualitative analysis, what is the characteristic colour of the precipitate AgCl?",
+        "choices": [
+          {
+            "text": "Bright blue",
+            "rationale": "This is not characteristic AgCl colour."
+          },
+          {
+            "text": "Black in freshly formed ordinary test conditions",
+            "rationale": "Fresh AgCl is white, although light can darken it."
+          },
+          {
+            "text": "Deep red",
+            "rationale": "This is not the ordinary observation."
+          },
+          {
+            "text": "White",
+            "rationale": "Silver chloride is typically a white precipitate."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-practical-salts"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Fresh silver chloride precipitate is white; it may darken on exposure to light.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c041",
+      "snapshot": {
+        "stem": "Why does water have a comparatively high boiling point for its small molecular mass?",
+        "choices": [
+          {
+            "text": "Extensive intermolecular hydrogen bonding",
+            "rationale": "Extra energy is needed to separate strongly interacting molecules."
+          },
+          {
+            "text": "O–H covalent bonds must all break during boiling",
+            "rationale": "Boiling separates molecules without normally breaking their covalent bonds."
+          },
+          {
+            "text": "Water molecules become noble-gas atoms on heating",
+            "rationale": "Molecular identity is retained."
+          },
+          {
+            "text": "Water has no intermolecular attractions",
+            "rationale": "Its intermolecular attractions are substantial."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-intermolecular-bonding"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Hydrogen bonds increase energy required to separate water molecules into the vapour phase.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c042",
+      "snapshot": {
+        "stem": "A nonvolatile solute is dissolved in an ideal volatile solvent. If solvent mole fraction is 0.90, what is solution vapour pressure relative to pure solvent pressure p°?",
+        "choices": [
+          {
+            "text": "0.10p°",
+            "rationale": "This uses solute mole fraction."
+          },
+          {
+            "text": "0.90p°",
+            "rationale": "Raoult law gives solvent partial pressure x_solvent p° and solute contributes no vapour."
+          },
+          {
+            "text": "p°",
+            "rationale": "Dissolution lowers solvent vapour pressure under the assumptions."
+          },
+          {
+            "text": "1.10p°",
+            "rationale": "This incorrectly adds the solute fraction."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-vapour-pressure"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Raoult's law gives solvent vapour pressure xsolvent p°=0.90p°.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c013",
+      "snapshot": {
+        "stem": "A typical enzyme-catalysed reaction reaches a rate plateau when substrate concentration is increased at fixed enzyme concentration. What is the simplest explanation?",
+        "choices": [
+          {
+            "text": "Most active sites are occupied for much of the time",
+            "rationale": "At high substrate concentration the rate approaches enzyme-limited Vmax."
+          },
+          {
+            "text": "Substrate has necessarily destroyed all enzymes",
+            "rationale": "A saturation plateau does not establish denaturation."
+          },
+          {
+            "text": "The reaction equilibrium constant becomes infinite",
+            "rationale": "Enzymes change kinetics, not equilibrium constants."
+          },
+          {
+            "text": "Every substrate molecule becomes an enzyme",
+            "rationale": "Substrates and catalysts have distinct roles."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biomolecules-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "At high substrate concentration enzyme saturation makes reaction rate approach Vmax.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c014",
+      "snapshot": {
+        "stem": "Why is mitosis essential for wound repair in many tissues?",
+        "choices": [
+          {
+            "text": "It halves chromosome number in every tissue cell",
+            "rationale": "This is associated with meiosis, not ordinary mitosis."
+          },
+          {
+            "text": "It increases cell number while usually preserving chromosome complement",
+            "rationale": "Daughter cells replace lost or damaged cells by division."
+          },
+          {
+            "text": "It guarantees every repaired cell has a new species identity",
+            "rationale": "Mitosis generally maintains cellular genetic continuity."
+          },
+          {
+            "text": "It prevents all mutations from occurring",
+            "rationale": "DNA replication and repair are not infallible."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-division-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Mitosis produces daughter cells with the parental chromosome complement to replace damaged cells.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c015",
+      "snapshot": {
+        "stem": "In oxygenic photosynthesis, which reaction provides the oxygen released into the atmosphere?",
+        "choices": [
+          {
+            "text": "Direct cleavage of carbon dioxide by Rubisco",
+            "rationale": "Rubisco fixes CO2 rather than liberating molecular oxygen from it."
+          },
+          {
+            "text": "Hydrolysis of ATP in stroma",
+            "rationale": "ATP hydrolysis does not release photosynthetic oxygen."
+          },
+          {
+            "text": "Oxidation of water at photosystem II",
+            "rationale": "The oxygen-evolving complex splits water, releasing O2, protons and electrons."
+          },
+          {
+            "text": "Reduction of NADP⁺",
+            "rationale": "This forms NADPH rather than O2."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-photosynthesis-02"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "The oxygen-evolving complex oxidises water, releasing O₂.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c016",
+      "snapshot": {
+        "stem": "Which combination distinguishes ordinary linear electron flow from cyclic flow around photosystem I?",
+        "choices": [
+          {
+            "text": "Both always release identical quantities of O2",
+            "rationale": "Cyclic PSI flow does not directly oxidise water."
+          },
+          {
+            "text": "Cyclic flow fixes CO2 directly as its main product",
+            "rationale": "Carbon fixation occurs through downstream metabolic pathways."
+          },
+          {
+            "text": "Linear flow uses no electron carriers",
+            "rationale": "Electron transfer requires multiple carriers."
+          },
+          {
+            "text": "Linear flow produces NADPH and O2 in addition to ATP; cyclic flow can generate ATP without net NADPH or O2",
+            "rationale": "Linear flow involves both photosystems and water oxidation."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-photosynthesis-03"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Linear flow transfers electrons from water to NADP⁺; cyclic PSI flow builds proton gradient without net water oxidation or NADPH.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c017",
+      "snapshot": {
+        "stem": "Which property of Rubisco initiates photorespiration under conditions favouring oxygenation?",
+        "choices": [
+          {
+            "text": "Its ability to react RuBP with oxygen instead of carbon dioxide",
+            "rationale": "Oxygenase activity produces phosphoglycolate that enters photorespiratory metabolism."
+          },
+          {
+            "text": "Its ability to act as ATP synthase",
+            "rationale": "Rubisco is not ATP synthase."
+          },
+          {
+            "text": "Its ability to split water at photosystem II",
+            "rationale": "Water oxidation is performed by a separate complex."
+          },
+          {
+            "text": "Its exclusive location in mitochondria",
+            "rationale": "Rubisco is typically chloroplastic in plants."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-photosynthesis-07"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Rubisco oxygenase activity produces phosphoglycolate and initiates photorespiration.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c018",
+      "snapshot": {
+        "stem": "Why do living roots in waterlogged soil often experience limited aerobic respiration?",
+        "choices": [
+          {
+            "text": "Root cells stop requiring ATP in waterlogged soil",
+            "rationale": "Energy demand persists."
+          },
+          {
+            "text": "Oxygen diffuses much more slowly through water-filled soil pores than air-filled pores",
+            "rationale": "Poor aeration restricts oxygen delivery to respiring root cells."
+          },
+          {
+            "text": "Water chemically replaces oxygen as final electron acceptor",
+            "rationale": "Ordinary aerobic respiration requires molecular oxygen."
+          },
+          {
+            "text": "Every root becomes photosynthetic immediately",
+            "rationale": "Waterlogging does not automatically induce photosynthesis."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-respiration-01"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Waterlogging restricts oxygen diffusion to roots, limiting mitochondrial aerobic respiration.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c019",
+      "snapshot": {
+        "stem": "Why is a fixed theoretical ATP yield per glucose not guaranteed in a living eukaryotic cell?",
+        "choices": [
+          {
+            "text": "Glucose never contains chemical energy",
+            "rationale": "Glucose oxidation releases free energy."
+          },
+          {
+            "text": "Glycolysis produces no intermediates",
+            "rationale": "It involves multiple intermediates."
+          },
+          {
+            "text": "Shuttle costs, proton leak and coupling efficiencies vary",
+            "rationale": "ATP yield depends on how reducing equivalents and proton gradients are used."
+          },
+          {
+            "text": "All mitochondria have permanently identical efficiency",
+            "rationale": "Coupling efficiency varies with cellular conditions."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-respiration-06"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Actual ATP yield varies with cytosolic NADH shuttles and mitochondrial coupling.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c020",
+      "snapshot": {
+        "stem": "Complete oxidation of glucose follows C6H12O6+6O2→6CO2+6H2O. What is the respiratory quotient?",
+        "choices": [
+          {
+            "text": "6",
+            "rationale": "This is the amount of either gas per mole of glucose."
+          },
+          {
+            "text": "0",
+            "rationale": "CO2 is produced during complete oxidation."
+          },
+          {
+            "text": "12",
+            "rationale": "The two gas quantities are not added."
+          },
+          {
+            "text": "1",
+            "rationale": "RQ=CO2 evolved/O2 consumed=6/6."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-respiration-07"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Respiratory quotient CO₂ evolved/O₂ consumed=6/6=1.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c021",
+      "snapshot": {
+        "stem": "Which process is called imbibition during the early stages of seed germination?",
+        "choices": [
+          {
+            "text": "Uptake of water by dry hydrophilic seed materials",
+            "rationale": "Hydration causes swelling and supports metabolic reactivation."
+          },
+          {
+            "text": "Loss of all seed water through transpiration",
+            "rationale": "Initial hydration increases water content."
+          },
+          {
+            "text": "Fusion of pollen and egg",
+            "rationale": "Fertilisation precedes seed formation."
+          },
+          {
+            "text": "Conversion of every seed cell into pollen",
+            "rationale": "Germination initiates seedling development."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-development-01"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Imbibition is adsorption of water by hydrophilic colloids in dry seeds.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c022",
+      "snapshot": {
+        "stem": "Which sequence best represents early seedling establishment in a typical germinating seed?",
+        "choices": [
+          {
+            "text": "Shoot flowering, fertilisation, then imbibition",
+            "rationale": "Flowering occurs much later than seed germination."
+          },
+          {
+            "text": "Imbibition, metabolic reactivation, radicle emergence, subsequent shoot development",
+            "rationale": "Water uptake precedes resumed metabolism and emergence."
+          },
+          {
+            "text": "Radicle emergence before any hydration in a dry dormant seed",
+            "rationale": "Hydration is ordinarily necessary for germination."
+          },
+          {
+            "text": "Immediate fruit formation without vegetative growth",
+            "rationale": "Seedling establishment precedes mature reproduction."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-development-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Hydration enables metabolic reactivation and radicle emergence generally precedes shoot development.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c023",
+      "snapshot": {
+        "stem": "In a typical terrestrial insect, how does oxygen reach many tissues?",
+        "choices": [
+          {
+            "text": "Through pulmonary alveoli",
+            "rationale": "Insects lack vertebrate lungs."
+          },
+          {
+            "text": "Only dissolved in haemoglobin in a closed arterial circuit",
+            "rationale": "Tracheal gas transport is the main route in typical insects."
+          },
+          {
+            "text": "Through a branching tracheal system connected to spiracles",
+            "rationale": "Air enters tracheae and tracheoles, delivering gas near cells."
+          },
+          {
+            "text": "Through gill filaments permanently immersed in water",
+            "rationale": "This is not typical terrestrial insect respiration."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-breathing-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Insects distribute oxygen through spiracles, tracheae and tracheoles.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c024",
+      "snapshot": {
+        "stem": "Why can ordinary simple spirometry not directly measure residual lung volume?",
+        "choices": [
+          {
+            "text": "Residual volume is always zero",
+            "rationale": "Healthy lungs retain gas after maximal expiration."
+          },
+          {
+            "text": "Spirometry measures only blood pressure",
+            "rationale": "It measures respiratory airflow and volumes."
+          },
+          {
+            "text": "Residual volume equals tidal volume by definition",
+            "rationale": "They are distinct physiological quantities."
+          },
+          {
+            "text": "Residual air remains after maximal expiration and cannot be expelled into the spirometer",
+            "rationale": "A simple spirometer measures moved gas volumes, not trapped residual gas."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-breathing-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Simple spirometry records exchanged volume, not air retained after maximal exhalation.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c025",
+      "snapshot": {
+        "stem": "Which valve separates the left atrium from the left ventricle?",
+        "choices": [
+          {
+            "text": "Mitral valve",
+            "rationale": "The bicuspid or mitral valve prevents backflow into the left atrium during ventricular contraction."
+          },
+          {
+            "text": "Tricuspid valve",
+            "rationale": "This is between right atrium and right ventricle."
+          },
+          {
+            "text": "Pulmonary semilunar valve",
+            "rationale": "This is at the right ventricular outflow."
+          },
+          {
+            "text": "Aortic semilunar valve",
+            "rationale": "This is at the left ventricular outflow."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "The left atrioventricular valve is the bicuspid or mitral valve.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c026",
+      "snapshot": {
+        "stem": "If cardiac output is 6 L/min and heart rate is 75 beats/min, what is mean stroke volume?",
+        "choices": [
+          {
+            "text": "450 mL/beat",
+            "rationale": "This multiplies or mis-scales the given quantities."
+          },
+          {
+            "text": "80 mL/beat",
+            "rationale": "6000 mL/min divided by 75 beats/min gives 80."
+          },
+          {
+            "text": "8 mL/beat",
+            "rationale": "A litre-to-millilitre factor of ten is missing."
+          },
+          {
+            "text": "0.08 mL/beat",
+            "rationale": "0.08 is the value in litres per beat."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Stroke volume=6000 mL/min÷75 beats/min=80 mL/beat.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c027",
+      "snapshot": {
+        "stem": "Which statement best describes atherosclerosis?",
+        "choices": [
+          {
+            "text": "Every vein becomes a lymphatic vessel",
+            "rationale": "Venous identity does not change in this way."
+          },
+          {
+            "text": "All circulating haemoglobin disappears immediately",
+            "rationale": "The primary process concerns arterial walls."
+          },
+          {
+            "text": "Lipid-rich plaques and associated changes develop in arterial walls",
+            "rationale": "Plaque formation can narrow arteries and contribute to vascular events."
+          },
+          {
+            "text": "Heart valves are always absent from birth",
+            "rationale": "This is not the defining pathology."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-07"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Atherosclerosis involves arterial intimal plaques containing lipid and inflammatory/fibrous components.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c028",
+      "snapshot": {
+        "stem": "Which structure receives filtrate immediately after it crosses the glomerular filtration barrier?",
+        "choices": [
+          {
+            "text": "Collecting duct",
+            "rationale": "This receives tubular fluid much later."
+          },
+          {
+            "text": "Renal vein",
+            "rationale": "Blood leaves through the venous circulation, not filtrate."
+          },
+          {
+            "text": "Ureter",
+            "rationale": "This carries final urine toward the bladder."
+          },
+          {
+            "text": "Bowman's space",
+            "rationale": "The filtrate collects in the capsular space before entering proximal tubule."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Glomerular filtrate enters the capsular space before proximal tubule flow.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c029",
+      "snapshot": {
+        "stem": "Which organ is particularly important in eliminating carbon dioxide as a metabolic waste?",
+        "choices": [
+          {
+            "text": "Lungs",
+            "rationale": "Pulmonary gas exchange removes CO2 from blood."
+          },
+          {
+            "text": "Spleen alone",
+            "rationale": "The spleen does not perform the main gas excretion function."
+          },
+          {
+            "text": "Pancreas alone",
+            "rationale": "Pancreatic secretions are digestive and endocrine."
+          },
+          {
+            "text": "Bone marrow alone",
+            "rationale": "Bone marrow forms blood cells."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-06"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Carbon dioxide diffuses from blood into alveoli and is exhaled.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c030",
+      "snapshot": {
+        "stem": "What is the basic principle of haemodialysis in renal failure?",
+        "choices": [
+          {
+            "text": "All kidney cells are instantly regenerated",
+            "rationale": "Dialysis supports clearance but does not regenerate the organ."
+          },
+          {
+            "text": "Solutes and water are exchanged across a semipermeable membrane under controlled gradients",
+            "rationale": "Dialysis removes selected wastes and excess fluid from blood."
+          },
+          {
+            "text": "Red cells are intentionally converted into filtrate",
+            "rationale": "Blood cells are retained on the blood side."
+          },
+          {
+            "text": "Blood is replaced by distilled water",
+            "rationale": "Dialysate composition is controlled to avoid dangerous osmotic changes."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-07"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Dialysis uses diffusion of solutes and controlled ultrafiltration across a membrane.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c031",
+      "snapshot": {
+        "stem": "Which movement is driven by coordinated ciliary beating in the human respiratory tract?",
+        "choices": [
+          {
+            "text": "Contraction of the heart ventricles",
+            "rationale": "Cardiac muscle generates this movement."
+          },
+          {
+            "text": "Bending of long bones",
+            "rationale": "Bones move through muscular action at joints."
+          },
+          {
+            "text": "Transport of mucus toward the pharynx",
+            "rationale": "Motile cilia help clear trapped particles from conducting airways."
+          },
+          {
+            "text": "Diffusion of oxygen through alveolar membranes",
+            "rationale": "Gas exchange occurs by diffusion."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-movement-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Coordinated airway cilia move mucus toward the pharynx for removal.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c032",
+      "snapshot": {
+        "stem": "Which condition involves reduced bone strength and increased susceptibility to fragility fractures?",
+        "choices": [
+          {
+            "text": "Myasthenia gravis",
+            "rationale": "This primarily affects neuromuscular transmission."
+          },
+          {
+            "text": "Gout",
+            "rationale": "This involves urate crystal deposition in joints."
+          },
+          {
+            "text": "Asthma",
+            "rationale": "This involves airways."
+          },
+          {
+            "text": "Osteoporosis",
+            "rationale": "Reduced bone mass and deterioration of microarchitecture impair strength."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-movement-05"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Loss of bone mass and microarchitectural deterioration increase fracture susceptibility.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c033",
+      "snapshot": {
+        "stem": "Which gland produces melatonin in response to circadian regulation?",
+        "choices": [
+          {
+            "text": "Pineal gland",
+            "rationale": "Pineal melatonin secretion is linked to the light-dark cycle."
+          },
+          {
+            "text": "Parathyroid gland",
+            "rationale": "This regulates calcium homeostasis via PTH."
+          },
+          {
+            "text": "Thyroid follicular cells",
+            "rationale": "These produce thyroid hormones."
+          },
+          {
+            "text": "Adrenal cortex",
+            "rationale": "This produces steroid hormones."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-endocrine-control-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Pineal melatonin secretion is regulated by the light–dark circadian system.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c034",
+      "snapshot": {
+        "stem": "Pollen from an incompatible plant lands on a receptive stigma but its tube fails to grow normally. Which mechanism can explain this?",
+        "choices": [
+          {
+            "text": "Immediate meiosis of the ovary wall",
+            "rationale": "The recognition mechanism operates on pollen or pollen tube interaction."
+          },
+          {
+            "text": "Pollen–pistil recognition and self-incompatibility",
+            "rationale": "Biochemical recognition can prevent incompatible fertilisation."
+          },
+          {
+            "text": "Conversion of pollen into a fruit",
+            "rationale": "Pollen normally delivers male gametes."
+          },
+          {
+            "text": "Absence of all living cells in stigma",
+            "rationale": "A receptive stigma is living tissue."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-reproduction-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Pistil recognition can inhibit incompatible pollen germination or tube growth; stem should specify an intraspecific incompatible cross if testing self-incompatibility.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c035",
+      "snapshot": {
+        "stem": "What is the principal nutritional role of endosperm in many developing angiosperm seeds?",
+        "choices": [
+          {
+            "text": "Producing pollen grains in the mature anther",
+            "rationale": "Pollen is produced by the male reproductive structure."
+          },
+          {
+            "text": "Forming the entire maternal fruit wall",
+            "rationale": "The ovary wall forms pericarp."
+          },
+          {
+            "text": "Supplying nutrients to the developing embryo",
+            "rationale": "Endosperm commonly accumulates or transfers reserves to the embryo."
+          },
+          {
+            "text": "Replacing the seed coat in all angiosperms",
+            "rationale": "Seed coats derive from integuments."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-reproduction-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Endosperm stores or transfers nutrients during embryogenesis.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c036",
+      "snapshot": {
+        "stem": "After fertilisation, which structures typically become the seed and fruit respectively?",
+        "choices": [
+          {
+            "text": "Anther and stigma",
+            "rationale": "These are floral structures involved in pollen production and reception."
+          },
+          {
+            "text": "Ovary and ovule",
+            "rationale": "This reverses the usual developmental relationship."
+          },
+          {
+            "text": "Sepal and petal",
+            "rationale": "These generally do not become the seed and fruit respectively."
+          },
+          {
+            "text": "Ovule and ovary",
+            "rationale": "The ovule matures into a seed and the ovary commonly becomes the fruit."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-reproduction-06"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Following fertilisation the ovule typically develops into a seed and the ovary into a fruit.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c037",
+      "snapshot": {
+        "stem": "Which ovarian structure typically secretes substantial progesterone during the luteal phase?",
+        "choices": [
+          {
+            "text": "Corpus luteum",
+            "rationale": "It forms from the post-ovulatory follicle and produces progesterone."
+          },
+          {
+            "text": "Primary oocyte alone",
+            "rationale": "The corpus luteum is the major luteal endocrine structure."
+          },
+          {
+            "text": "Cervical canal",
+            "rationale": "The cervix is not the principal source of luteal progesterone."
+          },
+          {
+            "text": "Endometrial epithelium alone",
+            "rationale": "The endometrium responds to ovarian hormones."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-human-reproduction-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Luteinized follicular cells form the corpus luteum, a major luteal progesterone source.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c038",
+      "snapshot": {
+        "stem": "In a human blastocyst, which structure primarily gives rise to the embryo proper?",
+        "choices": [
+          {
+            "text": "Zona pellucida",
+            "rationale": "This extracellular coat surrounds earlier stages and is shed before implantation."
+          },
+          {
+            "text": "Inner cell mass",
+            "rationale": "The inner cell mass contributes to embryonic tissues."
+          },
+          {
+            "text": "Blastocoel fluid",
+            "rationale": "The cavity itself is not the embryonic cell lineage."
+          },
+          {
+            "text": "Entire trophoblast exclusively",
+            "rationale": "Trophoblast contributes importantly to extraembryonic and placental tissues."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-human-reproduction-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "The inner cell mass includes cells that form the epiblast and embryo proper.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c039",
+      "snapshot": {
+        "stem": "What is an appropriate medical purpose of amniocentesis when clinically indicated and lawfully performed?",
+        "choices": [
+          {
+            "text": "Routine treatment of every maternal infection",
+            "rationale": "It is a diagnostic sampling procedure, not a universal treatment."
+          },
+          {
+            "text": "Guaranteeing an infant has no health condition",
+            "rationale": "No single prenatal test guarantees all health outcomes."
+          },
+          {
+            "text": "Assessment of selected fetal genetic or chromosomal conditions",
+            "rationale": "Amniotic fluid contains fetal cells and other material useful in diagnostic testing."
+          },
+          {
+            "text": "Determining fetal sex for nonmedical selection",
+            "rationale": "Sex selection is unethical and unlawful in India."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-reproductive-health-03"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Amniotic fluid sampling permits indicated prenatal diagnostic testing; nonmedical sex selection is not a legitimate purpose.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c040",
+      "snapshot": {
+        "stem": "A tall pea plant with unknown genotype is crossed to a homozygous recessive dwarf. Half the offspring are dwarf under complete dominance. What is the tall parent's genotype?",
+        "choices": [
+          {
+            "text": "Homozygous dominant (TT)",
+            "rationale": "All offspring would be tall in this cross."
+          },
+          {
+            "text": "Homozygous recessive (tt)",
+            "rationale": "The parent is described as tall."
+          },
+          {
+            "text": "Tt or TT equally consistent with the expected ratio",
+            "rationale": "TT would not produce dwarf offspring under the assumptions."
+          },
+          {
+            "text": "Heterozygous (Tt)",
+            "rationale": "A 1:1 tall-to-dwarf testcross ratio follows Tt × tt."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-inheritance-01"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "A Tt×tt testcross has expected 1:1 tall:dwarf offspring; TT×tt yields all tall. Specify expected proportions rather than a finite observed sample.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c041",
+      "snapshot": {
+        "stem": "Which chromosome behaviour provides a physical basis for Mendel's law of segregation?",
+        "choices": [
+          {
+            "text": "Separation of homologous chromosomes during meiosis I",
+            "rationale": "The alleles on homologues are partitioned into different meiotic products."
+          },
+          {
+            "text": "Replication of the genome before every mitotic division alone",
+            "rationale": "Replication copies alleles rather than separating homologues."
+          },
+          {
+            "text": "Fusion of all gametes into one nucleus",
+            "rationale": "Ordinary fertilisation involves two gametes."
+          },
+          {
+            "text": "Translation of mRNA on ribosomes",
+            "rationale": "Translation does not distribute chromosomal alleles."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-inheritance-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Homologous separation segregates parental alleles into different meiotic cells for a typical locus.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c042",
+      "snapshot": {
+        "stem": "Two genes are very close together on the same chromosome. What is generally expected in a large informative testcross?",
+        "choices": [
+          {
+            "text": "Exactly half the progeny must always be recombinant",
+            "rationale": "This approximates independent assortment or unlinked loci."
+          },
+          {
+            "text": "Parental allele combinations exceed recombinant combinations",
+            "rationale": "Crossing over between closely linked loci is relatively infrequent."
+          },
+          {
+            "text": "Recombinants must always exceed parental types",
+            "rationale": "Close linkage generally gives the opposite."
+          },
+          {
+            "text": "No alleles are inherited from either parent",
+            "rationale": "Chromosomal alleles are transmitted."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-inheritance-07"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Close linkage reduces recombination frequency below 50%, yielding more parental than recombinant combinations.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c043",
+      "snapshot": {
+        "stem": "If a DNA coding strand segment is 5′-ATG CCT TAA-3′, which mRNA sequence corresponds to it before processing?",
+        "choices": [
+          {
+            "text": "5′-UAC GGA AUU-3′",
+            "rationale": "This complements the coding strand rather than matching it."
+          },
+          {
+            "text": "3′-AUG CCU UAA-5′",
+            "rationale": "The coding and corresponding RNA sequences run in the same direction."
+          },
+          {
+            "text": "5′-AUG CCU UAA-3′",
+            "rationale": "The transcript matches coding strand sequence except U replaces T."
+          },
+          {
+            "text": "5′-ATG CCT TAA-3′",
+            "rationale": "RNA normally uses uracil rather than thymine."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-molecular-inheritance-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "mRNA corresponds to the coding strand in the same 5′→3′ direction with U replacing T.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c044",
+      "snapshot": {
+        "stem": "Why can highly variable inherited DNA markers help distinguish individuals in DNA profiling?",
+        "choices": [
+          {
+            "text": "Every person has identical alleles at all loci",
+            "rationale": "Genetic variation is the basis of profiling."
+          },
+          {
+            "text": "DNA profiling reads only blood pressure",
+            "rationale": "It examines DNA variation, not physiological pressure."
+          },
+          {
+            "text": "One marker always proves identity with absolute certainty",
+            "rationale": "Interpretation depends on marker information, sample quality and statistics."
+          },
+          {
+            "text": "Marker patterns can differ among individuals and be compared statistically",
+            "rationale": "Polymorphic loci provide discriminatory information when analysed together."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-molecular-inheritance-08"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Polymorphic loci produce varying allele patterns, whose evidential strength is assessed statistically.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c045",
+      "snapshot": {
+        "stem": "What did classic laboratory simulations of prebiotic chemistry demonstrate at a conceptual level?",
+        "choices": [
+          {
+            "text": "Organic molecules can form from simpler starting materials under selected conditions",
+            "rationale": "Such experiments support chemical plausibility, not a complete origin-of-life reconstruction."
+          },
+          {
+            "text": "Living multicellular animals were directly produced in every experiment",
+            "rationale": "The experiments produced organic molecules, not complex organisms."
+          },
+          {
+            "text": "Evolution began only after modern humans appeared",
+            "rationale": "Life and evolutionary processes predate humans."
+          },
+          {
+            "text": "Organic molecules cannot arise without living cells",
+            "rationale": "Abiotic synthesis is possible under suitable conditions."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-evolution-01"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Prebiotic chemistry experiments produced organic molecules from simpler reactants under simulated conditions.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c046",
+      "snapshot": {
+        "stem": "Why does natural selection act directly on phenotypic differences while evolution is often measured by allele-frequency change?",
+        "choices": [
+          {
+            "text": "All acquired traits are always inherited unchanged",
+            "rationale": "Acquired modifications need not be inherited."
+          },
+          {
+            "text": "Differential survival or reproduction of heritable phenotypes can alter allele frequencies",
+            "rationale": "Selection changes genetic composition when phenotype differences have heritable components."
+          },
+          {
+            "text": "Selection creates needed mutations deliberately",
+            "rationale": "Mutation does not arise with predetermined adaptive purpose."
+          },
+          {
+            "text": "Every phenotype is determined by one allele only",
+            "rationale": "Many traits involve multiple genes and environmental effects."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-evolution-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Fitness differences associated with heritable phenotype can change allele frequencies over generations.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c047",
+      "snapshot": {
+        "stem": "In an ideal Hardy–Weinberg population, p=0.8 and q=0.2. What fraction is expected to be homozygous for the less frequent allele?",
+        "choices": [
+          {
+            "text": "0.16",
+            "rationale": "This is pq without the factor of two."
+          },
+          {
+            "text": "0.32",
+            "rationale": "This is heterozygote frequency 2pq."
+          },
+          {
+            "text": "0.04",
+            "rationale": "The relevant genotype frequency is q²=0.2²."
+          },
+          {
+            "text": "0.64",
+            "rationale": "This is p² for the more frequent allele."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-evolution-06"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Hardy–Weinberg recessive homozygote frequency q²=0.2²=0.04.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c048",
+      "snapshot": {
+        "stem": "Which statement best reflects current scientific understanding of human evolution?",
+        "choices": [
+          {
+            "text": "Modern humans descended directly from living chimpanzees",
+            "rationale": "Both lineages share ancestors and have evolved independently."
+          },
+          {
+            "text": "All extinct hominins belonged to modern Homo sapiens",
+            "rationale": "Multiple extinct hominin taxa are recognised."
+          },
+          {
+            "text": "Human evolution ended before any variation appeared",
+            "rationale": "Evolutionary history involves variation and branching."
+          },
+          {
+            "text": "Humans and other living apes share common ancestors",
+            "rationale": "Modern species are branching descendants rather than a simple linear ladder."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-evolution-08"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Phylogeny supports shared extinct ancestors rather than descent from extant chimpanzees.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c049",
+      "snapshot": {
+        "stem": "Which feature of innate immune defences distinguishes them from the classic antigen-specific adaptive response?",
+        "choices": [
+          {
+            "text": "Rapid recognition of broad pathogen-associated patterns",
+            "rationale": "Innate recognition uses receptors for common molecular patterns."
+          },
+          {
+            "text": "Production of a unique antibody for every initial barrier response",
+            "rationale": "Specific antibody generation is an adaptive function."
+          },
+          {
+            "text": "Requirement for previous exposure in every innate response",
+            "rationale": "Innate defences can act without prior exposure to the particular pathogen."
+          },
+          {
+            "text": "Absence of cellular components",
+            "rationale": "Innate immunity includes cells such as phagocytes."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-health-disease-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Innate receptors recognize conserved molecular patterns without requiring prior antigen-specific priming.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c050",
+      "snapshot": {
+        "stem": "What is the main immunological purpose of a booster dose for an appropriate vaccine?",
+        "choices": [
+          {
+            "text": "Replace every red blood cell with a lymphocyte",
+            "rationale": "Vaccination does not transform blood cell lineages."
+          },
+          {
+            "text": "Reinforce or recall protective adaptive immune responses",
+            "rationale": "A booster can increase or prolong antigen-specific immunity."
+          },
+          {
+            "text": "Cause permanent protection against unrelated pathogens",
+            "rationale": "Protection is antigen- and vaccine-dependent."
+          },
+          {
+            "text": "Guarantee no recipient can ever become infected",
+            "rationale": "Vaccine effects vary and are not universally sterilising."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-health-disease-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Boosters re-stimulate adaptive memory cells and may increase protective immune responses.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c051",
+      "snapshot": {
+        "stem": "Which statement correctly describes tobacco-related health risk?",
+        "choices": [
+          {
+            "text": "Nicotine prevents addiction",
+            "rationale": "Nicotine is a major addictive constituent."
+          },
+          {
+            "text": "Every tobacco exposure improves respiratory function",
+            "rationale": "Smoke exposure can impair respiratory health."
+          },
+          {
+            "text": "Nicotine can promote dependence, and tobacco smoke contains substances that damage tissues",
+            "rationale": "Tobacco exposure carries multiple health hazards."
+          },
+          {
+            "text": "Tobacco smoke contains only oxygen and water",
+            "rationale": "Smoke contains many harmful chemicals."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-health-disease-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Nicotine is dependence-producing; combustion smoke contains toxic and carcinogenic compounds.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c052",
+      "snapshot": {
+        "stem": "During secondary sewage treatment, microbial flocs consume biodegradable material. What typically happens to biochemical oxygen demand if treatment is effective?",
+        "choices": [
+          {
+            "text": "It must increase indefinitely",
+            "rationale": "Effective treatment reduces much of the organic load."
+          },
+          {
+            "text": "It becomes a measure of sodium concentration",
+            "rationale": "BOD measures biologically associated oxygen consumption."
+          },
+          {
+            "text": "It proves every chemical pollutant is absent",
+            "rationale": "BOD alone does not establish complete contaminant removal."
+          },
+          {
+            "text": "It decreases relative to the untreated wastewater",
+            "rationale": "Removal of biodegradable load lowers measured oxygen demand."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-microbes-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Microbial breakdown removes biodegradable organic material and reduces oxygen demand.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c053",
+      "snapshot": {
+        "stem": "At a conceptual level, why is a vector useful when cloning a DNA sequence?",
+        "choices": [
+          {
+            "text": "It provides a carrier with features allowing maintenance or replication in a suitable host",
+            "rationale": "Vectors support propagation of introduced DNA."
+          },
+          {
+            "text": "It converts every protein into DNA",
+            "rationale": "Vectors are nucleic-acid carriers, not universal reverse translators."
+          },
+          {
+            "text": "It removes the need to verify insert identity",
+            "rationale": "Verification is still necessary."
+          },
+          {
+            "text": "It guarantees identical gene expression in every host",
+            "rationale": "Expression depends on host and regulatory context."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-principles-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Cloning vectors carry inserts and suitable replication/maintenance features in a host.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c054",
+      "snapshot": {
+        "stem": "Which description best distinguishes gene therapy from administration of a conventional protein drug?",
+        "choices": [
+          {
+            "text": "Every protein drug permanently changes the genome",
+            "rationale": "Ordinary protein therapies need not modify DNA."
+          },
+          {
+            "text": "Gene therapy aims to alter genetic material or its expression to address disease",
+            "rationale": "Its intervention targets genetic function rather than only supplying a drug molecule."
+          },
+          {
+            "text": "Gene therapy always modifies all germ cells",
+            "rationale": "Many approaches target somatic cells."
+          },
+          {
+            "text": "Gene therapy has no biological risks",
+            "rationale": "Risks vary by delivery and target."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-applications-02"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Gene therapy introduces, modifies or regulates genetic material rather than simply delivering a protein.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c055",
+      "snapshot": {
+        "stem": "Why is management of resistance important when using crops expressing insecticidal Bt proteins?",
+        "choices": [
+          {
+            "text": "Resistance cannot evolve in insects",
+            "rationale": "Insect populations can evolve."
+          },
+          {
+            "text": "All insects are identically susceptible to every Bt protein",
+            "rationale": "Susceptibility depends on toxin and species."
+          },
+          {
+            "text": "Selection can favour heritable resistance in exposed susceptible-pest populations",
+            "rationale": "Repeated differential survival can change resistance allele frequencies."
+          },
+          {
+            "text": "Bt crops eliminate every ecological interaction",
+            "rationale": "Crop ecosystems retain many interactions."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-applications-03"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Bt exposure selects for heritable resistance variants in pest populations; wording 'susceptible-pest populations' is awkward.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c056",
+      "snapshot": {
+        "stem": "What is a legitimate research use of a transgenic animal model?",
+        "choices": [
+          {
+            "text": "Establish that every human disease is identical in all species",
+            "rationale": "Animal models have biological limitations."
+          },
+          {
+            "text": "Eliminate the need for ethical oversight",
+            "rationale": "Animal research requires appropriate oversight."
+          },
+          {
+            "text": "Guarantee a drug is safe in humans without further evidence",
+            "rationale": "Model results do not replace human safety evaluation."
+          },
+          {
+            "text": "Investigate how a specified introduced or modified gene affects a phenotype",
+            "rationale": "Such models can help study gene function, subject to controls and ethics."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-applications-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Transgenic models permit analysis of gene effects under controlled experimental conditions.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c057",
+      "snapshot": {
+        "stem": "A closed population of 240 individuals has 18 births and 6 deaths over an interval. What is its net per-capita numerical change relative to starting size?",
+        "choices": [
+          {
+            "text": "0.05",
+            "rationale": "Net change is 12; 12/240=0.05."
+          },
+          {
+            "text": "0.075",
+            "rationale": "This counts births without deaths."
+          },
+          {
+            "text": "0.025",
+            "rationale": "This counts deaths only."
+          },
+          {
+            "text": "0.10",
+            "rationale": "This adds births and deaths instead of subtracting."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-populations-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Net increase is 18−6=12; dividing by initial population 240 gives 0.05.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c058",
+      "snapshot": {
+        "stem": "Which age-structure pattern often suggests a declining population if current age-specific rates persist?",
+        "choices": [
+          {
+            "text": "A very broad pre-reproductive base always indicates immediate decline",
+            "rationale": "A broad base often suggests growth potential, not automatic decline."
+          },
+          {
+            "text": "A narrow pre-reproductive base relative to reproductive and older groups",
+            "rationale": "Relatively few young individuals can indicate lower replacement potential."
+          },
+          {
+            "text": "All age classes always imply zero growth",
+            "rationale": "Growth depends on age-specific rates and structure."
+          },
+          {
+            "text": "The age distribution has no connection with reproduction",
+            "rationale": "Age structure affects reproductive potential."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-populations-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "A small incoming reproductive cohort can imply future population decline if rates persist.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c059",
+      "snapshot": {
+        "stem": "Which component transfers energy from dead organic matter into a detrital food web?",
+        "choices": [
+          {
+            "text": "Only sunlight directly",
+            "rationale": "Sunlight drives primary production but not direct detrital feeding."
+          },
+          {
+            "text": "Only inorganic bedrock",
+            "rationale": "Bedrock does not consume organic matter."
+          },
+          {
+            "text": "Detritivores and decomposers",
+            "rationale": "They consume or break down dead material, transferring and recycling resources."
+          },
+          {
+            "text": "All energy is recycled without loss",
+            "rationale": "Energy is dissipated as heat."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-ecosystems-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Detritivores ingest detritus and decomposers break down dead material, entering detrital energy pathways.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c060",
+      "snapshot": {
+        "stem": "Why does net primary productivity differ from gross primary productivity?",
+        "choices": [
+          {
+            "text": "Herbivore respiration must be subtracted first in the definition of NPP",
+            "rationale": "NPP concerns producer respiration, not consumer respiration."
+          },
+          {
+            "text": "GPP is always numerically zero",
+            "rationale": "Gross productivity measures total producer fixation."
+          },
+          {
+            "text": "Net productivity includes every consumer's entire biomass",
+            "rationale": "NPP is the producer net production rate."
+          },
+          {
+            "text": "Autotrophic respiration consumes part of the fixed energy or organic matter",
+            "rationale": "NPP=GPP−autotrophic respiration."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-ecosystems-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Net primary productivity equals gross primary productivity minus autotrophic respiration.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c061",
+      "snapshot": {
+        "stem": "Why can a standing-biomass pyramid be inverted in an aquatic ecosystem despite an upright energy pyramid?",
+        "choices": [
+          {
+            "text": "Phytoplankton can have low standing biomass but rapid turnover supporting consumers",
+            "rationale": "Standing stock and production rate are different measurements."
+          },
+          {
+            "text": "Energy is created by consumers",
+            "rationale": "Energy is transferred and dissipated, not created."
+          },
+          {
+            "text": "Aquatic ecosystems have no producers",
+            "rationale": "Phytoplankton and other producers occur in aquatic systems."
+          },
+          {
+            "text": "Biomass and energy flow have identical units",
+            "rationale": "Standing biomass is a stock; energy flow is a rate."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-ecosystems-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Rapid producer turnover can support larger consumer standing biomass without reversing energy flow.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c062",
+      "snapshot": {
+        "stem": "What is the conservation significance of a sacred grove containing native plant communities?",
+        "choices": [
+          {
+            "text": "It is always an ex situ seed-storage facility",
+            "rationale": "A grove is an existing habitat rather than off-site storage."
+          },
+          {
+            "text": "It can conserve habitat and species in situ through community protection",
+            "rationale": "Locally protected habitats can preserve biodiversity in its natural setting."
+          },
+          {
+            "text": "It necessarily contains no living plants",
+            "rationale": "Groves contain living communities."
+          },
+          {
+            "text": "It guarantees every threatened species in the country is protected",
+            "rationale": "Protection is local and varies in effectiveness."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biodiversity-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Sacred groves preserve native organisms in their natural habitat through community practices.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c063",
+      "snapshot": {
+        "stem": "A field specimen has vascular tissues, true roots and sporangia on leaves but no flowers or seeds. Which group is best supported?",
+        "choices": [
+          {
+            "text": "Bryophytes",
+            "rationale": "They lack true vascular tissues."
+          },
+          {
+            "text": "Angiosperms",
+            "rationale": "These produce flowers and seeds."
+          },
+          {
+            "text": "Pteridophytes",
+            "rationale": "Vascular spore-bearing plants include ferns and their allies."
+          },
+          {
+            "text": "Gymnosperms",
+            "rationale": "These produce seeds without flowers in the angiosperm sense."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-kingdom-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Vascular tissue, true roots, and spore-bearing leaves without seeds support a fern-like seedless vascular plant.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c064",
+      "snapshot": {
+        "stem": "A composite flower head contains numerous small florets on a shared receptacle. Which prescribed family is most consistent?",
+        "choices": [
+          {
+            "text": "Poaceae",
+            "rationale": "Grasses characteristically have spikelets."
+          },
+          {
+            "text": "Malvaceae",
+            "rationale": "Hibiscus-like flowers typically have a staminal column."
+          },
+          {
+            "text": "Brassicaceae",
+            "rationale": "The characteristic flower is often cruciform with tetradynamous stamens."
+          },
+          {
+            "text": "Asteraceae",
+            "rationale": "The capitulum is a diagnostic inflorescence in this family."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-flowering-plant-morphology-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "A capitulum with numerous florets on a shared receptacle is characteristic of Asteraceae. Replace 'prescribed family' with 'plant family' until syllabus mapping is verified.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c065",
+      "snapshot": {
+        "stem": "What will happen to a typical animal cell placed in a sufficiently hypotonic solution lacking membrane-permeant osmolytes?",
+        "choices": [
+          {
+            "text": "It takes up water and may lyse",
+            "rationale": "Osmotic water entry increases cell volume; animal cells lack a rigid wall."
+          },
+          {
+            "text": "It necessarily loses water and shrinks",
+            "rationale": "The water-potential gradient favours entry."
+          },
+          {
+            "text": "It becomes a plant cell",
+            "rationale": "Osmotic conditions do not change cell identity."
+          },
+          {
+            "text": "Its membrane instantly becomes completely impermeable",
+            "rationale": "Water can cross the plasma membrane."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-04"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "A hypotonic extracellular medium drives osmotic water entry; an animal cell lacks a rigid wall.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c066",
+      "snapshot": {
+        "stem": "A diploid organism has 2n=8. At metaphase I before separation, how many bivalents are expected in one meiocyte if pairing is complete?",
+        "choices": [
+          {
+            "text": "8",
+            "rationale": "This counts individual chromosomes, not pairs."
+          },
+          {
+            "text": "4",
+            "rationale": "Each bivalent comprises two homologous chromosomes; there are four pairs."
+          },
+          {
+            "text": "16",
+            "rationale": "This counts chromatids rather than bivalents."
+          },
+          {
+            "text": "2",
+            "rationale": "There are four homologous pairs, not two."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-division-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "A diploid cell with 8 chromosomes has 4 homologous pairs, hence 4 bivalents.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c067",
+      "snapshot": {
+        "stem": "Which enzyme catalyses initial bicarbonate fixation into a four-carbon compound in typical C4 mesophyll cells?",
+        "choices": [
+          {
+            "text": "Rubisco exclusively",
+            "rationale": "Rubisco carries out the Calvin-cycle carboxylation step, mainly in bundle sheath in typical C4 leaves."
+          },
+          {
+            "text": "ATP synthase",
+            "rationale": "It generates ATP using a proton gradient."
+          },
+          {
+            "text": "PEP carboxylase",
+            "rationale": "It carboxylates phosphoenolpyruvate to form oxaloacetate."
+          },
+          {
+            "text": "Nitrogenase",
+            "rationale": "Nitrogenase fixes nitrogen, not this carbon substrate."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-photosynthesis-06"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "PEP carboxylase fixes bicarbonate into oxaloacetate in C4 mesophyll cells.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c068",
+      "snapshot": {
+        "stem": "Which reduced coenzyme is produced when succinate is oxidised to fumarate in the standard citric acid cycle accounting?",
+        "choices": [
+          {
+            "text": "NADPH exclusively",
+            "rationale": "This is not the characteristic cofactor for succinate dehydrogenase."
+          },
+          {
+            "text": "ATP directly by substrate-level phosphorylation",
+            "rationale": "This oxidation does not directly generate ATP."
+          },
+          {
+            "text": "Oxygen gas",
+            "rationale": "The reaction is an oxidation of succinate, not oxygen evolution."
+          },
+          {
+            "text": "FADH2",
+            "rationale": "Succinate dehydrogenase transfers reducing equivalents to its FAD cofactor."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-respiration-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Succinate dehydrogenase oxidises succinate to fumarate and reduces enzyme-bound FAD in standard accounting.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c069",
+      "snapshot": {
+        "stem": "Which chemical form carries most carbon dioxide in human blood under ordinary physiological conditions?",
+        "choices": [
+          {
+            "text": "Bicarbonate",
+            "rationale": "Most transported CO2 is converted to bicarbonate through carbonic-anhydrase-associated equilibria."
+          },
+          {
+            "text": "Oxygen bound to haemoglobin",
+            "rationale": "Oxygen transport is distinct from carbon dioxide transport."
+          },
+          {
+            "text": "Pure gaseous bubbles in healthy blood",
+            "rationale": "Normal blood carries dissolved and chemically bound CO2, not gas bubbles."
+          },
+          {
+            "text": "Glucose molecules",
+            "rationale": "Glucose is not the main carbon dioxide transport form."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-breathing-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Carbonic anhydrase facilitates conversion of most transported CO₂ into bicarbonate.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c070",
+      "snapshot": {
+        "stem": "What is the role of fibrin during blood clotting?",
+        "choices": [
+          {
+            "text": "It carries most oxygen in red cells",
+            "rationale": "Haemoglobin performs that role."
+          },
+          {
+            "text": "It forms a fibrous network that stabilises a clot",
+            "rationale": "Thrombin converts fibrinogen into fibrin which supports clot formation."
+          },
+          {
+            "text": "It digests all red blood cells in circulation",
+            "rationale": "Fibrin is a structural component of clots."
+          },
+          {
+            "text": "It inhibits every platelet action",
+            "rationale": "Fibrin contributes to clot stabilisation."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-02"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Thrombin converts fibrinogen to fibrin strands that form the clot mesh.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c071",
+      "snapshot": {
+        "stem": "What distinguishes tubular secretion from glomerular filtration in the kidney?",
+        "choices": [
+          {
+            "text": "Secretion is the movement of all filtrate into blood",
+            "rationale": "That would resemble reabsorption."
+          },
+          {
+            "text": "Both occur exclusively in the ureter",
+            "rationale": "Nephron structures mediate these processes."
+          },
+          {
+            "text": "Secretion transfers selected substances from blood or interstitial fluid into the tubule downstream of filtration",
+            "rationale": "Transport processes add selected solutes to tubular fluid."
+          },
+          {
+            "text": "Filtration requires active pumping of every individual water molecule",
+            "rationale": "Glomerular filtration is largely driven by pressure differences."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-03"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Tubular secretion moves substances into tubular fluid from peritubular/interstitial compartments.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c072",
+      "snapshot": {
+        "stem": "Why does a peptide hormone such as glucagon commonly bind a receptor at the cell surface?",
+        "choices": [
+          {
+            "text": "It has no molecular structure",
+            "rationale": "It is a peptide molecule."
+          },
+          {
+            "text": "It must become a chromosome before signalling",
+            "rationale": "Hormones do not need to become DNA."
+          },
+          {
+            "text": "All peptide hormones are freely lipid soluble",
+            "rationale": "Most peptide hormones signal via membrane receptors."
+          },
+          {
+            "text": "Its hydrophilic structure limits direct passage through the lipid bilayer",
+            "rationale": "Membrane receptors transduce the extracellular signal."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-endocrine-control-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Peptide hormones generally cannot freely diffuse across the hydrophobic membrane core.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c073",
+      "snapshot": {
+        "stem": "Which observation demonstrates geitonogamy rather than autogamy?",
+        "choices": [
+          {
+            "text": "Pollen moves between two flowers of the same plant",
+            "rationale": "Geitonogamy involves different flowers on one individual and is genetically self-pollination."
+          },
+          {
+            "text": "Pollen transfers within the same flower",
+            "rationale": "That is autogamy."
+          },
+          {
+            "text": "Pollen moves between flowers of different plants of the species",
+            "rationale": "That is xenogamy."
+          },
+          {
+            "text": "A seed forms without fertilisation",
+            "rationale": "That is apomixis in the relevant context."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-reproduction-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Geitonogamy is transfer between different flowers on the same individual.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c074",
+      "snapshot": {
+        "stem": "How many sperm cells can normally result from one primary spermatocyte after both meiotic divisions and differentiation?",
+        "choices": [
+          {
+            "text": "One",
+            "rationale": "This is not the usual male meiotic output."
+          },
+          {
+            "text": "Four",
+            "rationale": "Meiosis produces four haploid spermatids that can differentiate into sperm."
+          },
+          {
+            "text": "Two",
+            "rationale": "Two secondary spermatocytes are formed after meiosis I."
+          },
+          {
+            "text": "Eight",
+            "rationale": "Only two meiotic divisions occur."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-human-reproduction-02"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "One primary spermatocyte produces two secondary spermatocytes and four spermatids through meiosis.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c075",
+      "snapshot": {
+        "stem": "In a cross of IAIB and ii parents, which offspring ABO phenotypes are expected under ordinary inheritance?",
+        "choices": [
+          {
+            "text": "AB and O in equal proportions",
+            "rationale": "Neither child can receive two i alleles or both IA and IB from these parents."
+          },
+          {
+            "text": "O only",
+            "rationale": "Each child inherits IA or IB."
+          },
+          {
+            "text": "A and B in equal expected proportions",
+            "rationale": "The AB parent contributes IA or IB; the O parent contributes i."
+          },
+          {
+            "text": "A, B, AB and O in equal proportions",
+            "rationale": "These parental genotypes restrict offspring to A and B."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-inheritance-03"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "IAIB produces IA or IB gametes and ii produces i; IAi and IBi have A and B phenotypes.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c076",
+      "snapshot": {
+        "stem": "Why does semiconservative replication require each parental DNA strand to act as a template?",
+        "choices": [
+          {
+            "text": "The two parental strands are always discarded",
+            "rationale": "They are retained in the daughter duplexes."
+          },
+          {
+            "text": "The new DNA strands are all RNA permanently",
+            "rationale": "DNA polymerase produces DNA."
+          },
+          {
+            "text": "Both daughter duplexes contain the same two physical parental strands",
+            "rationale": "The parental strands segregate into separate duplexes."
+          },
+          {
+            "text": "Complementary base pairing directs synthesis of a new partner strand",
+            "rationale": "Each daughter duplex contains one parental and one newly synthesised strand."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-molecular-inheritance-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Each parental strand templates a complementary daughter strand in semiconservative replication.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c077",
+      "snapshot": {
+        "stem": "After random loss of many individuals in a small population, allele frequencies differ from their pre-event values without evidence of differential fitness. What mechanism is most consistent?",
+        "choices": [
+          {
+            "text": "Genetic drift through a bottleneck",
+            "rationale": "A drastic reduction can change allele frequencies by chance."
+          },
+          {
+            "text": "Convergent evolution",
+            "rationale": "Convergence is independently evolved similarity."
+          },
+          {
+            "text": "Directed mutation for adaptation",
+            "rationale": "No directed mutation is implied."
+          },
+          {
+            "text": "Complete absence of evolution",
+            "rationale": "Changes in allele frequencies are evolutionary change."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-evolution-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Random population reduction changes allele frequencies by sampling rather than selection.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c078",
+      "snapshot": {
+        "stem": "Which cell type is principally responsible for directly killing infected host cells through antigen-specific recognition in a conventional adaptive response?",
+        "choices": [
+          {
+            "text": "Mature erythrocyte",
+            "rationale": "Red cells primarily transport respiratory gases."
+          },
+          {
+            "text": "Cytotoxic T lymphocyte",
+            "rationale": "These recognise presented antigens and can induce death of infected cells."
+          },
+          {
+            "text": "Platelet",
+            "rationale": "Platelets contribute to haemostasis."
+          },
+          {
+            "text": "Plasma cell",
+            "rationale": "Plasma cells secrete antibodies rather than being the principal cytotoxic effector."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-health-disease-02"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Antigen-specific cytotoxic T cells recognize infected host cells and induce their death.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c079",
+      "snapshot": {
+        "stem": "How can mycorrhizal associations benefit many plants?",
+        "choices": [
+          {
+            "text": "They prevent all nutrient absorption",
+            "rationale": "They can enhance nutrient acquisition."
+          },
+          {
+            "text": "They replace photosynthesis in every plant",
+            "rationale": "Most mycorrhizal plants continue photosynthesis."
+          },
+          {
+            "text": "Fungal hyphae can improve access to mineral nutrients such as phosphorus",
+            "rationale": "The fungal partner explores soil beyond the root surface and receives plant carbon."
+          },
+          {
+            "text": "They consist exclusively of viruses",
+            "rationale": "Mycorrhizae involve fungi and plant roots."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-microbes-04"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Mycorrhizal hyphae extend soil exploration and can enhance nutrient uptake.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c080",
+      "snapshot": {
+        "stem": "Why is a DNA size marker included beside sample lanes in gel electrophoresis?",
+        "choices": [
+          {
+            "text": "It guarantees that all unknown fragments have identical sequences",
+            "rationale": "Length comparisons do not establish sequence identity."
+          },
+          {
+            "text": "It converts DNA into protein",
+            "rationale": "A marker contains reference DNA fragments."
+          },
+          {
+            "text": "It makes every sample migrate at the same speed",
+            "rationale": "Fragments of different lengths can migrate differently."
+          },
+          {
+            "text": "Known fragment lengths provide a reference for estimating sample fragment sizes",
+            "rationale": "Migration can be compared with calibrated marker bands."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-principles-03"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Migration distances of known DNA marker fragments calibrate unknown sample sizes.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c081",
+      "snapshot": {
+        "stem": "A predator consumes a herbivore, which in turn feeds on a plant. Which interaction occurs directly between the predator and herbivore?",
+        "choices": [
+          {
+            "text": "Predation",
+            "rationale": "The predator obtains food by consuming its prey."
+          },
+          {
+            "text": "Commensalism",
+            "rationale": "The prey is harmed by consumption."
+          },
+          {
+            "text": "Mutualism",
+            "rationale": "The prey does not benefit from being consumed."
+          },
+          {
+            "text": "Competition only",
+            "rationale": "The described direct interaction is consumption, not shared resource competition."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-populations-01"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "The predator obtains energy by consuming the herbivore, a predator–prey interaction.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c082",
+      "snapshot": {
+        "stem": "What is humification in the decomposition of organic litter?",
+        "choices": [
+          {
+            "text": "Complete conversion of all litter directly into oxygen gas",
+            "rationale": "Decomposition has multiple products and stages."
+          },
+          {
+            "text": "Formation of relatively resistant humus from decomposing organic matter",
+            "rationale": "Humus accumulates through transformation of organic residues."
+          },
+          {
+            "text": "Formation of pollen grains in anthers",
+            "rationale": "This is plant reproduction."
+          },
+          {
+            "text": "Immediate removal of all mineral nutrients from soil",
+            "rationale": "Humification concerns organic matter transformation."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-ecosystems-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Humification converts decomposing organic matter into relatively stable humus.",
+      "reviewer": "AI-assisted reasoned answer check; not independent faculty validation"
+    }
+  ]
+}

@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet-depth-001",
+      "chapterId": "neet-bio-living-world",
+      "conceptId": "neet-bio-living-world-03",
+      "stem": "Which taxonomic category contains organisms with the greatest expected similarity in the standard hierarchy?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Species",
+          "rationale": "Members of a species generally share more characteristics than members of broader ranks.",
+          "correct": true
+        },
+        {
+          "text": "Genus",
+          "rationale": "A genus may contain several distinct species.",
+          "correct": false
+        },
+        {
+          "text": "Family",
+          "rationale": "A family can contain multiple genera.",
+          "correct": false
+        },
+        {
+          "text": "Order",
+          "rationale": "An order includes multiple related families.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-002",
+      "chapterId": "neet-bio-biological-classification",
+      "conceptId": "neet-bio-biological-classification-04",
+      "stem": "A plant pathogen consists solely of a small infectious RNA molecule without a protein coat. What is it?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Cyanobacterium",
+          "rationale": "Cyanobacteria are cellular prokaryotes.",
+          "correct": false
+        },
+        {
+          "text": "Viroid",
+          "rationale": "Viroids are infectious RNA molecules without capsids.",
+          "correct": true
+        },
+        {
+          "text": "Bacteriophage",
+          "rationale": "A phage has a protein capsid and infects bacteria.",
+          "correct": false
+        },
+        {
+          "text": "Prion",
+          "rationale": "Prions are infectious misfolded proteins, not RNA.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-003",
+      "chapterId": "neet-bio-plant-kingdom",
+      "conceptId": "neet-bio-plant-kingdom-02",
+      "stem": "A green gametophyte bears an attached sporophyte that depends on it for nutrition. Which group best fits?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Angiosperms",
+          "rationale": "Flowering plant gametophytes are highly reduced.",
+          "correct": false
+        },
+        {
+          "text": "Pteridophytes",
+          "rationale": "Mature pteridophyte sporophytes are usually independent.",
+          "correct": false
+        },
+        {
+          "text": "Bryophytes",
+          "rationale": "Bryophyte sporophytes remain attached to and depend on gametophytes.",
+          "correct": true
+        },
+        {
+          "text": "Gymnosperms",
+          "rationale": "The dominant gymnosperm plant is a sporophyte.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-004",
+      "chapterId": "neet-bio-animal-kingdom",
+      "conceptId": "neet-bio-animal-kingdom-02",
+      "stem": "An adult animal has radial symmetry, a water vascular system and bilateral larvae. Which phylum does it belong to?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Cnidaria",
+          "rationale": "Cnidarians lack a water vascular system.",
+          "correct": false
+        },
+        {
+          "text": "Annelida",
+          "rationale": "Annelids are bilaterally symmetrical segmented worms.",
+          "correct": false
+        },
+        {
+          "text": "Mollusca",
+          "rationale": "Molluscs lack the echinoderm water vascular system.",
+          "correct": false
+        },
+        {
+          "text": "Echinodermata",
+          "rationale": "The combination characterises echinoderms.",
+          "correct": true
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-005",
+      "chapterId": "neet-bio-flowering-plant-morphology",
+      "conceptId": "neet-bio-flowering-plant-morphology-01",
+      "stem": "Which pair consists of modified stems rather than modified roots?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Potato tuber and ginger rhizome",
+          "rationale": "Both possess stem features such as nodes and buds.",
+          "correct": true
+        },
+        {
+          "text": "Carrot and sweet potato",
+          "rationale": "These are storage roots.",
+          "correct": false
+        },
+        {
+          "text": "Carrot and ginger rhizome",
+          "rationale": "Carrot is a modified root.",
+          "correct": false
+        },
+        {
+          "text": "Sweet potato and potato tuber",
+          "rationale": "Sweet potato is a storage root, unlike potato.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-006",
+      "chapterId": "neet-bio-flowering-plant-anatomy",
+      "conceptId": "neet-bio-flowering-plant-anatomy-03",
+      "stem": "A stem cross-section shows vascular bundles scattered through ground tissue, with no cambium inside the bundles. Which interpretation is most consistent?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Dorsiventral leaf",
+          "rationale": "A leaf has mesophyll and vascular veins, not scattered stem bundles.",
+          "correct": false
+        },
+        {
+          "text": "Typical monocot stem",
+          "rationale": "Scattered closed bundles are characteristic of typical monocot stems.",
+          "correct": true
+        },
+        {
+          "text": "Typical young dicot stem",
+          "rationale": "Dicot stems generally have vascular bundles in a ring and open bundles.",
+          "correct": false
+        },
+        {
+          "text": "Dicot root",
+          "rationale": "Root xylem and phloem usually have a radial arrangement.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-007",
+      "chapterId": "neet-bio-animal-structure",
+      "conceptId": "neet-bio-animal-structure-01",
+      "stem": "Which epithelial tissue is especially suited for rapid diffusion across alveolar walls?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Ciliated columnar epithelium",
+          "rationale": "Cilia move mucus in conducting airways.",
+          "correct": false
+        },
+        {
+          "text": "Glandular epithelium",
+          "rationale": "Glandular cells are specialised for secretion.",
+          "correct": false
+        },
+        {
+          "text": "Simple squamous epithelium",
+          "rationale": "Thin flattened cells reduce diffusion distance.",
+          "correct": true
+        },
+        {
+          "text": "Stratified squamous epithelium",
+          "rationale": "Multiple layers primarily provide protection.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-008",
+      "chapterId": "neet-bio-cell",
+      "conceptId": "neet-bio-cell-05",
+      "stem": "A secreted protein has entered rough endoplasmic reticulum. Which sequence best describes its subsequent conventional export pathway?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Nucleus → mitochondrion → plasma membrane",
+          "rationale": "Neither nucleus nor mitochondria is part of this export route.",
+          "correct": false
+        },
+        {
+          "text": "Lysosome → nucleolus → extracellular space",
+          "rationale": "Lysosomes primarily degrade material; nucleoli assemble ribosomal components.",
+          "correct": false
+        },
+        {
+          "text": "Peroxisome → chloroplast → plasma membrane",
+          "rationale": "These organelles are not the conventional secretory pathway.",
+          "correct": false
+        },
+        {
+          "text": "Golgi → secretory vesicle → plasma membrane",
+          "rationale": "Golgi processing and vesicular fusion enable secretion.",
+          "correct": true
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-009",
+      "chapterId": "neet-bio-biomolecules",
+      "conceptId": "neet-bio-biomolecules-05",
+      "stem": "In a simple reversible competitive inhibition model, what changes when inhibitor is added?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Apparent Km rises; Vmax is unchanged",
+          "rationale": "Increasing substrate can outcompete inhibitor at the active site.",
+          "correct": true
+        },
+        {
+          "text": "Vmax falls; Km is unchanged",
+          "rationale": "This is the ideal pure noncompetitive pattern.",
+          "correct": false
+        },
+        {
+          "text": "Both Km and Vmax fall",
+          "rationale": "This fits an ideal uncompetitive pattern.",
+          "correct": false
+        },
+        {
+          "text": "Both remain unchanged",
+          "rationale": "Competitive inhibition changes the substrate concentration needed to reach a given rate.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-010",
+      "chapterId": "neet-bio-cell-division",
+      "conceptId": "neet-bio-cell-division-03",
+      "stem": "A diploid cell with 2n = 12 has just completed meiosis I. What is the chromosome and nuclear DNA molecule count per daughter cell?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "12 chromosomes, 24 DNA molecules",
+          "rationale": "This describes the replicated diploid cell before division.",
+          "correct": false
+        },
+        {
+          "text": "6 chromosomes, 12 DNA molecules",
+          "rationale": "Homologues have separated but sister chromatids remain paired.",
+          "correct": true
+        },
+        {
+          "text": "12 chromosomes, 12 DNA molecules",
+          "rationale": "Meiosis I halves the chromosome number.",
+          "correct": false
+        },
+        {
+          "text": "6 chromosomes, 6 DNA molecules",
+          "rationale": "Sisters have not yet separated.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-011",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptId": "neet-bio-photosynthesis-03",
+      "stem": "When NADP+ availability limits linear electron flow, which pathway can still contribute ATP without net NADPH production?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Calvin cycle",
+          "rationale": "Carbon fixation consumes ATP and NADPH.",
+          "correct": false
+        },
+        {
+          "text": "Photorespiration",
+          "rationale": "Photorespiration consumes energy rather than producing this ATP.",
+          "correct": false
+        },
+        {
+          "text": "Cyclic electron flow around photosystem I",
+          "rationale": "Electrons cycle back to the transport chain, supporting proton-gradient formation.",
+          "correct": true
+        },
+        {
+          "text": "Water oxidation alone",
+          "rationale": "Water oxidation alone does not establish a complete productive electron pathway.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-012",
+      "chapterId": "neet-bio-plant-respiration",
+      "conceptId": "neet-bio-plant-respiration-07",
+      "stem": "Complete oxidation of a substrate consumes 10 mol O2 and produces 7 mol CO2. What is its respiratory quotient?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "1.43",
+          "rationale": "This reverses the numerator and denominator.",
+          "correct": false
+        },
+        {
+          "text": "3",
+          "rationale": "This is the difference in molar amounts, not their ratio.",
+          "correct": false
+        },
+        {
+          "text": "17",
+          "rationale": "This is their sum, not RQ.",
+          "correct": false
+        },
+        {
+          "text": "0.7",
+          "rationale": "RQ = CO2 evolved / O2 consumed = 7/10.",
+          "correct": true
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-013",
+      "chapterId": "neet-bio-plant-development",
+      "conceptId": "neet-bio-plant-development-05",
+      "stem": "Which hormone is most directly associated with stomatal closure during water stress?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Abscisic acid",
+          "rationale": "ABA promotes guard-cell responses that reduce water loss.",
+          "correct": true
+        },
+        {
+          "text": "Gibberellin",
+          "rationale": "Gibberellins commonly promote stem growth and germination.",
+          "correct": false
+        },
+        {
+          "text": "Cytokinin",
+          "rationale": "Cytokinins promote cell division and influence senescence.",
+          "correct": false
+        },
+        {
+          "text": "Auxin",
+          "rationale": "Auxin is associated with growth responses, not the principal drought-closure signal.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-014",
+      "chapterId": "neet-bio-breathing",
+      "conceptId": "neet-bio-breathing-04",
+      "stem": "Tidal volume is 500 mL, inspiratory reserve 2800 mL and expiratory reserve 1000 mL. What is vital capacity?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "4800 mL",
+          "rationale": "This counts tidal volume twice.",
+          "correct": false
+        },
+        {
+          "text": "4300 mL",
+          "rationale": "VC = TV + IRV + ERV.",
+          "correct": true
+        },
+        {
+          "text": "3300 mL",
+          "rationale": "This is inspiratory capacity, omitting ERV.",
+          "correct": false
+        },
+        {
+          "text": "3800 mL",
+          "rationale": "This omits tidal volume.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-015",
+      "chapterId": "neet-bio-circulation",
+      "conceptId": "neet-bio-circulation-04",
+      "stem": "A heart rate of 80 beats/min and stroke volume of 70 mL give what cardiac output?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "56 L/min",
+          "rationale": "The result is ten times too large.",
+          "correct": false
+        },
+        {
+          "text": "150 mL/min",
+          "rationale": "Adding rate and volume is dimensionally invalid.",
+          "correct": false
+        },
+        {
+          "text": "5.6 L/min",
+          "rationale": "80 × 70 = 5600 mL/min.",
+          "correct": true
+        },
+        {
+          "text": "0.56 L/min",
+          "rationale": "The litre conversion is off by a factor of ten.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-016",
+      "chapterId": "neet-bio-excretion",
+      "conceptId": "neet-bio-excretion-05",
+      "stem": "What is the direct expected renal effect of increased ADH, all else equal?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Decreased collecting-duct water permeability",
+          "rationale": "This is the opposite effect.",
+          "correct": false
+        },
+        {
+          "text": "Complete cessation of filtration",
+          "rationale": "ADH does not normally stop glomerular filtration.",
+          "correct": false
+        },
+        {
+          "text": "Increased urinary water loss in all cases",
+          "rationale": "Increased water reabsorption tends to reduce water loss.",
+          "correct": false
+        },
+        {
+          "text": "Increased collecting-duct water permeability",
+          "rationale": "ADH increases aquaporin-mediated water reabsorption.",
+          "correct": true
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-017",
+      "chapterId": "neet-bio-movement",
+      "conceptId": "neet-bio-movement-02",
+      "stem": "During shortening of a skeletal muscle sarcomere, which band remains essentially constant in length?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "A band",
+          "rationale": "It corresponds to the length of thick filaments.",
+          "correct": true
+        },
+        {
+          "text": "I band",
+          "rationale": "The region containing only thin filaments becomes narrower.",
+          "correct": false
+        },
+        {
+          "text": "H zone",
+          "rationale": "The thick-filament-only region decreases.",
+          "correct": false
+        },
+        {
+          "text": "Distance between Z discs",
+          "rationale": "Sarcomere shortening reduces this distance.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-018",
+      "chapterId": "neet-bio-neural-control",
+      "conceptId": "neet-bio-neural-control-03",
+      "stem": "Which event is primarily responsible for the rising phase of a typical neuronal action potential?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Increased sodium-potassium pump speed alone",
+          "rationale": "The pump maintains gradients but does not drive rapid depolarisation.",
+          "correct": false
+        },
+        {
+          "text": "Opening of voltage-gated sodium channels",
+          "rationale": "Sodium influx depolarises the membrane.",
+          "correct": true
+        },
+        {
+          "text": "Opening of voltage-gated potassium channels alone",
+          "rationale": "Potassium efflux primarily contributes to repolarisation.",
+          "correct": false
+        },
+        {
+          "text": "Closure of all ion channels",
+          "rationale": "This would not produce the rapid inward current.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet-depth-019",
+      "chapterId": "neet-bio-endocrine-control",
+      "conceptId": "neet-bio-endocrine-control-02",
+      "stem": "A decrease in circulating calcium stimulates which endocrine response most directly?",
+      "difficulty": "application",
+      "choices": [
+        {
+          "text": "Reduced parathyroid hormone secretion",
+          "rationale": "This would oppose the compensatory response.",
+          "correct": false
+        },
+        {
+          "text": "Increased insulin as the principal response",
+          "rationale": "Insulin primarily regulates glucose metabolism.",
+          "correct": false
+        },
+        {
+          "text": "Increased parathyroid hormone secretion",
+          "rationale": "PTH acts to restore extracellular calcium.",
+          "correct": true
+        },
+        {
+          "text": "Increased calcitonin as the principal response",
+          "rationale": "Calcitonin generally opposes elevated calcium.",
+          "correct": false
+        }
+      ],
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}

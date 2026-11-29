@@ -1,0 +1,12 @@
+import {readFileSync} from 'node:fs';
+import {clauseCatalogue,clauseEvidenceReport} from '../packages/academy/neet/clause-evidence-19-9a2.mjs';
+const source=readFileSync(new URL('../packages/academy/content/draft-inventory.ts',import.meta.url),'utf8');
+const files=[...source.matchAll(/import\s+\w+\s+from\s+'\.\/(.+?\.json)'/g)].map(m=>m[1]);
+if(!files.length||new Set(files).size!==files.length)throw Error('Cannot resolve shared inventory');
+const shared=files.flatMap(f=>JSON.parse(readFileSync(new URL('../packages/academy/content/'+f,import.meta.url),'utf8')));
+const report=process.argv.includes('--catalogue-only')?clauseCatalogue():clauseEvidenceReport(shared);
+const {clauses,...summary}=report;
+const unitArg=process.argv.find(x=>x.startsWith('--unit='));
+const selected=unitArg?clauses.filter(c=>c.unitId===unitArg.slice(7)):clauses;
+if(unitArg&&!selected.length)throw Error('Unknown syllabus unit');
+console.log(JSON.stringify({...summary,...(process.argv.includes('--full')||unitArg?{clauses:selected}:{targets:selected.map(({id,topic,unitId,counts,reviewStatus})=>({id,topic,unitId,counts,reviewStatus}))})},null,2));

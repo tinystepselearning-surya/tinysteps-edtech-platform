@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "remediations": [
+    {
+      "id": "neet19-7-physics-c035",
+      "reason": "Remove ambiguous times-larger wording.",
+      "before": {
+        "stem": "In the Bohr model of hydrogen, how does orbital radius at n=3 compare with n=1?",
+        "choices": [
+          {
+            "text": "Three times larger",
+            "rationale": "Radius depends on n², not n."
+          },
+          {
+            "text": "One-third as large",
+            "rationale": "Radius increases with n."
+          },
+          {
+            "text": "Nine times larger",
+            "rationale": "rₙ=n²a₀."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Different Bohr levels have different radii."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-atomic-model"
+        ]
+      },
+      "after": {
+        "stem": "In the Bohr model of hydrogen, how does orbital radius at n=3 compare with n=1?",
+        "choices": [
+          {
+            "text": "Three times as large",
+            "rationale": "Radius depends on n², not n."
+          },
+          {
+            "text": "One-third as large",
+            "rationale": "Radius increases with n."
+          },
+          {
+            "text": "Nine times as large",
+            "rationale": "rₙ=n²a₀."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Different Bohr levels have different radii."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-atomic-model"
+        ]
+      },
+      "independentAnswer": 2,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-c018",
+      "reason": "Replace impossible period 13 with a plausible group-number misconception.",
+      "before": {
+        "stem": "An element has ground-state configuration [Ne]3s²3p¹. Which group and period does it occupy?",
+        "choices": [
+          {
+            "text": "Group 3, period 13",
+            "rationale": "Periods do not extend to 13."
+          },
+          {
+            "text": "Group 13, period 3",
+            "rationale": "Three valence electrons in the main-group pattern and highest n=3 identify aluminium."
+          },
+          {
+            "text": "Group 1, period 3",
+            "rationale": "Group 1 has ns¹."
+          },
+          {
+            "text": "Group 13, period 2",
+            "rationale": "The valence shell is n=3."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-periodic-table"
+        ]
+      },
+      "after": {
+        "stem": "An element has ground-state configuration [Ne]3s²3p¹. Which group and period does it occupy?",
+        "choices": [
+          {
+            "text": "Group 3, period 3",
+            "rationale": "The three valence electrons are in a main-group ns²np¹ configuration, which belongs to group 13 rather than group 3."
+          },
+          {
+            "text": "Group 13, period 3",
+            "rationale": "Three valence electrons in the main-group pattern and highest n=3 identify aluminium."
+          },
+          {
+            "text": "Group 1, period 3",
+            "rationale": "Group 1 has ns¹."
+          },
+          {
+            "text": "Group 13, period 2",
+            "rationale": "The valence shell is n=3."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-periodic-table"
+        ]
+      },
+      "independentAnswer": 1,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-c040",
+      "reason": "Use realistic precipitate-colour distractors from other silver halides and narrow to fresh precipitate.",
+      "before": {
+        "stem": "In qualitative analysis, what is the characteristic colour of the precipitate AgCl?",
+        "choices": [
+          {
+            "text": "Bright blue",
+            "rationale": "This is not characteristic AgCl colour."
+          },
+          {
+            "text": "Black in freshly formed ordinary test conditions",
+            "rationale": "Fresh AgCl is white, although light can darken it."
+          },
+          {
+            "text": "Deep red",
+            "rationale": "This is not the ordinary observation."
+          },
+          {
+            "text": "White",
+            "rationale": "Silver chloride is typically a white precipitate."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-practical-salts"
+        ]
+      },
+      "after": {
+        "stem": "In qualitative analysis, what is the characteristic colour of freshly precipitated AgCl before significant light exposure?",
+        "choices": [
+          {
+            "text": "Pale yellow",
+            "rationale": "Silver bromide is typically cream to pale yellow, unlike freshly precipitated AgCl."
+          },
+          {
+            "text": "Yellow",
+            "rationale": "Silver iodide is characteristically yellow; fresh silver chloride is white."
+          },
+          {
+            "text": "Black",
+            "rationale": "Fresh AgCl is white; prolonged light exposure can darken it."
+          },
+          {
+            "text": "White",
+            "rationale": "Silver chloride is typically a white precipitate."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-practical-salts"
+        ]
+      },
+      "independentAnswer": 3,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c034",
+      "reason": "Specify same-species incompatible pollen and distinguish biologically plausible reproductive mechanisms.",
+      "before": {
+        "stem": "Pollen from an incompatible plant lands on a receptive stigma but its tube fails to grow normally. Which mechanism can explain this?",
+        "choices": [
+          {
+            "text": "Immediate meiosis of the ovary wall",
+            "rationale": "The recognition mechanism operates on pollen or pollen tube interaction."
+          },
+          {
+            "text": "Pollen–pistil recognition and self-incompatibility",
+            "rationale": "Biochemical recognition can prevent incompatible fertilisation."
+          },
+          {
+            "text": "Conversion of pollen into a fruit",
+            "rationale": "Pollen normally delivers male gametes."
+          },
+          {
+            "text": "Absence of all living cells in stigma",
+            "rationale": "A receptive stigma is living tissue."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-reproduction-03"
+        ]
+      },
+      "after": {
+        "stem": "Pollen from a genetically incompatible individual of the same flowering plant species lands on a receptive stigma, but pollen-tube growth is inhibited by the pistil. Which mechanism best explains this?",
+        "choices": [
+          {
+            "text": "Double fertilisation",
+            "rationale": "Double fertilisation occurs after successful pollen-tube delivery of male gametes, not during rejection on the stigma or style."
+          },
+          {
+            "text": "Pollen–pistil recognition and self-incompatibility",
+            "rationale": "Biochemical recognition can prevent incompatible fertilisation."
+          },
+          {
+            "text": "Apomixis",
+            "rationale": "Apomixis forms seeds without fertilisation and does not explain selective rejection of pollen."
+          },
+          {
+            "text": "Geitonogamy",
+            "rationale": "Geitonogamy describes pollen transfer between flowers of the same plant, not the biochemical recognition mechanism."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-reproduction-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c040",
+      "reason": "State expected testcross ratio and explicitly distinguish genotype from phenotype.",
+      "before": {
+        "stem": "A tall pea plant with unknown genotype is crossed to a homozygous recessive dwarf. Half the offspring are dwarf under complete dominance. What is the tall parent's genotype?",
+        "choices": [
+          {
+            "text": "Homozygous dominant (TT)",
+            "rationale": "All offspring would be tall in this cross."
+          },
+          {
+            "text": "Homozygous recessive (tt)",
+            "rationale": "The parent is described as tall."
+          },
+          {
+            "text": "Tt or TT equally consistent with the expected ratio",
+            "rationale": "TT would not produce dwarf offspring under the assumptions."
+          },
+          {
+            "text": "Heterozygous (Tt)",
+            "rationale": "A 1:1 tall-to-dwarf testcross ratio follows Tt × tt."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-inheritance-01"
+        ]
+      },
+      "after": {
+        "stem": "Under a single-gene complete-dominance model (T = tall, t = dwarf), a tall pea plant is crossed with a dwarf (tt). The expected offspring ratio is 1 tall : 1 dwarf. What is the tall parent's genotype?",
+        "choices": [
+          {
+            "text": "Homozygous dominant (TT)",
+            "rationale": "All offspring would be tall in this cross."
+          },
+          {
+            "text": "Homozygous recessive (tt)",
+            "rationale": "The parent is described as tall."
+          },
+          {
+            "text": "Either TT or Tt",
+            "rationale": "TT × tt produces only tall Tt offspring; it cannot give the expected 1:1 ratio."
+          },
+          {
+            "text": "Heterozygous (Tt)",
+            "rationale": "A 1:1 tall-to-dwarf testcross ratio follows Tt × tt."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-inheritance-01"
+        ]
+      },
+      "independentAnswer": 3,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c055",
+      "reason": "Replace awkward terminology and absolutist distractors with alternative plausible mechanisms.",
+      "before": {
+        "stem": "Why is management of resistance important when using crops expressing insecticidal Bt proteins?",
+        "choices": [
+          {
+            "text": "Resistance cannot evolve in insects",
+            "rationale": "Insect populations can evolve."
+          },
+          {
+            "text": "All insects are identically susceptible to every Bt protein",
+            "rationale": "Susceptibility depends on toxin and species."
+          },
+          {
+            "text": "Selection can favour heritable resistance in exposed susceptible-pest populations",
+            "rationale": "Repeated differential survival can change resistance allele frequencies."
+          },
+          {
+            "text": "Bt crops eliminate every ecological interaction",
+            "rationale": "Crop ecosystems retain many interactions."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-applications-03"
+        ]
+      },
+      "after": {
+        "stem": "Why is management of resistance important when using crops expressing insecticidal Bt proteins?",
+        "choices": [
+          {
+            "text": "Bt exposure causes every exposed insect to acquire resistance during its lifetime",
+            "rationale": "Population-level evolution depends on heritable differences in survival and reproduction, not universal individual acquisition."
+          },
+          {
+            "text": "Bt exposure changes resistance allele frequencies only through random genetic drift",
+            "rationale": "Differential survival of susceptible and resistant insects can drive natural selection, not just random drift."
+          },
+          {
+            "text": "Selection can increase the frequency of heritable resistance in exposed pest populations",
+            "rationale": "Repeated differential survival can change resistance allele frequencies."
+          },
+          {
+            "text": "Bt exposure preferentially increases reproduction of susceptible insects",
+            "rationale": "When the toxin is effective, susceptible insects generally have lower survival than resistant insects under exposure."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biotech-applications-03"
+        ]
+      },
+      "independentAnswer": 2,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c064",
+      "reason": "Avoid implying verified current-cycle family prescription.",
+      "before": {
+        "stem": "A composite flower head contains numerous small florets on a shared receptacle. Which prescribed family is most consistent?",
+        "choices": [
+          {
+            "text": "Poaceae",
+            "rationale": "Grasses characteristically have spikelets."
+          },
+          {
+            "text": "Malvaceae",
+            "rationale": "Hibiscus-like flowers typically have a staminal column."
+          },
+          {
+            "text": "Brassicaceae",
+            "rationale": "The characteristic flower is often cruciform with tetradynamous stamens."
+          },
+          {
+            "text": "Asteraceae",
+            "rationale": "The capitulum is a diagnostic inflorescence in this family."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-flowering-plant-morphology-04"
+        ]
+      },
+      "after": {
+        "stem": "A composite flower head contains numerous small florets on a shared receptacle. Which plant family is most consistent with this feature?",
+        "choices": [
+          {
+            "text": "Poaceae",
+            "rationale": "Grasses characteristically have spikelets."
+          },
+          {
+            "text": "Malvaceae",
+            "rationale": "Hibiscus-like flowers typically have a staminal column."
+          },
+          {
+            "text": "Brassicaceae",
+            "rationale": "The characteristic flower is often cruciform with tetradynamous stamens."
+          },
+          {
+            "text": "Asteraceae",
+            "rationale": "The capitulum is a diagnostic inflorescence in this family."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-flowering-plant-morphology-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "facultyApproved": false,
+      "publicationReady": false
+    }
+  ]
+}

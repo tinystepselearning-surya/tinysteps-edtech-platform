@@ -1,0 +1,818 @@
+[
+  {
+    "id": "ap26-mock-zoo-001",
+    "expectedStem": "Which approach is an example of in situ animal conservation?",
+    "expectedOptions": [
+      "Protecting a wild population in a national park",
+      "Maintaining a captive population in a zoo",
+      "Cryopreserving gametes outside the habitat",
+      "Keeping a museum specimen"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "In situ conservation protects organisms in their natural habitats; captive breeding is ex situ.",
+    "expectedChapterId": "ap26-zoology-diversity",
+    "expectedConceptId": "ap26-zoology-diversity-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "In situ conservation retains wildlife in its original ecosystem.",
+    "optionRationales": [
+      "Correct",
+      "Zoo is ex situ",
+      "Cryopreservation is ex situ",
+      "Museum preserves specimens not wild populations"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Conservation in natural habitat",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-002",
+    "expectedStem": "Which germ layer forms the lining of much of the digestive tract in a typical triploblastic animal?",
+    "expectedOptions": [
+      "No germ layer",
+      "Endoderm",
+      "Ectoderm",
+      "Mesoderm only"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Endoderm gives rise to the epithelial lining of much of the gut and associated organs.",
+    "expectedChapterId": "ap26-zoology-structure",
+    "expectedConceptId": "ap26-zoology-structure-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Endoderm gives rise to much of the gut epithelium.",
+    "optionRationales": [
+      "Triploblasts possess germ layers",
+      "Correct",
+      "Ectoderm forms epidermis and neural tissues",
+      "Mesoderm contributes muscle and connective tissue"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Triploblastic germ layers",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-003",
+    "expectedStem": "Which animal tissue specializes in conducting electrical signals rapidly?",
+    "expectedOptions": [
+      "Cartilage",
+      "Dense fibrous connective tissue",
+      "Nervous tissue",
+      "Adipose tissue"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Neurons are specialized for transmitting electrical and chemical signals.",
+    "expectedChapterId": "ap26-zoology-structure",
+    "expectedConceptId": "ap26-zoology-structure-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Neurons conduct action potentials and transmit signals at synapses.",
+    "optionRationales": [
+      "Supports skeletal structures",
+      "Provides tensile strength",
+      "Correct",
+      "Stores energy"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Nervous tissue function",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-004",
+    "expectedStem": "Which phylum contains animals with stinging cells called cnidocytes?",
+    "expectedOptions": [
+      "Annelida",
+      "Mollusca",
+      "Arthropoda",
+      "Cnidaria"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Cnidocytes contain specialized organelles used in prey capture and defense.",
+    "expectedChapterId": "ap26-zoology-invertebrates",
+    "expectedConceptId": "ap26-zoology-invertebrates-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Cnidocytes are characteristic of cnidarians.",
+    "optionRationales": [
+      "Annelids lack cnidocytes",
+      "Molluscs lack cnidocytes",
+      "Arthropods lack cnidocytes",
+      "Correct"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cnidarian characters",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-005",
+    "expectedStem": "In earthworms, how is blood normally distributed through the body?",
+    "expectedOptions": [
+      "Through a closed system of vessels",
+      "Through an open haemocoel only",
+      "Through a water vascular system",
+      "By tracheae alone"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Earthworms possess a closed circulatory system in which blood is contained in vessels.",
+    "expectedChapterId": "ap26-zoology-invertebrates",
+    "expectedConceptId": "ap26-zoology-invertebrates-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Blood remains in vessels in the earthworm closed circulation.",
+    "optionRationales": [
+      "Correct",
+      "Typical of many arthropods",
+      "Echinoderm water vascular system",
+      "Tracheae are respiratory tubes"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Earthworm circulation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-006",
+    "expectedStem": "Which vertebrate group is characterized by a cartilaginous endoskeleton, as in sharks?",
+    "expectedOptions": [
+      "Aves",
+      "Chondrichthyes",
+      "Osteichthyes",
+      "Amphibia"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Sharks belong to Chondrichthyes, whose skeleton is primarily cartilage.",
+    "expectedChapterId": "ap26-zoology-chordates",
+    "expectedConceptId": "ap26-zoology-chordates-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Sharks have cartilaginous skeletons and belong to Chondrichthyes.",
+    "optionRationales": [
+      "Birds",
+      "Correct",
+      "Bony fishes",
+      "Amphibians"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cartilaginous fishes",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-007",
+    "expectedStem": "During the effective stroke of a cilium, what movement contributes most directly to propulsion?",
+    "expectedOptions": [
+      "The nucleus divides",
+      "The cilium bends close to the cell during recovery",
+      "The extended cilium sweeps against the surrounding fluid",
+      "The cell produces a new contractile vacuole"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "During the effective stroke, the relatively extended cilium pushes fluid; the bent recovery stroke reduces opposing drag.",
+    "expectedChapterId": "ap26-zoology-protozoa",
+    "expectedConceptId": "ap26-zoology-protozoa-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Extended cilium pushes fluid during the effective stroke, generating thrust.",
+    "optionRationales": [
+      "Nuclear division is unrelated",
+      "Bent recovery stroke limits opposing drag",
+      "Correct propulsion stroke",
+      "Vacuole formation not a stroke"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ciliary locomotor stroke",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-008",
+    "expectedStem": "Which parasite is responsible for amoebiasis in humans?",
+    "expectedOptions": [
+      "Plasmodium vivax",
+      "Ascaris lumbricoides",
+      "Wuchereria bancrofti",
+      "Entamoeba histolytica"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Entamoeba histolytica can infect the large intestine and cause amoebiasis.",
+    "expectedChapterId": "ap26-zoology-health",
+    "expectedConceptId": "ap26-zoology-health-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Entamoeba histolytica causes intestinal amoebiasis.",
+    "optionRationales": [
+      "Malaria parasite",
+      "Roundworm causing ascariasis",
+      "Filarial parasite",
+      "Correct"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Amoebiasis causative organism",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-009",
+    "expectedStem": "Why do insecticide-treated bed nets help prevent malaria?",
+    "expectedOptions": [
+      "They reduce contact with biting mosquito vectors",
+      "They kill all parasites already in human blood",
+      "They replace every vaccine",
+      "They remove all freshwater habitats"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Bed nets reduce exposure to mosquito bites and therefore transmission opportunities.",
+    "expectedChapterId": "ap26-zoology-health",
+    "expectedConceptId": "ap26-zoology-health-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Bed nets reduce exposure to infected Anopheles bites.",
+    "optionRationales": [
+      "Correct",
+      "Do not treat existing blood infection",
+      "Do not replace vaccination",
+      "Do not eliminate breeding habitats"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Malaria vector prevention",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-010",
+    "expectedStem": "In female cockroach, the egg-containing protective capsule is called what?",
+    "expectedOptions": [
+      "Chorion of a single egg only",
+      "Ootheca",
+      "Cocoon of silk",
+      "Spermatophore"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "An ootheca encloses a group of eggs and provides protection during development.",
+    "expectedChapterId": "ap26-zoology-cockroach",
+    "expectedConceptId": "ap26-zoology-cockroach-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Ootheca is a capsule containing multiple eggs.",
+    "optionRationales": [
+      "Chorion surrounds individual egg",
+      "Correct",
+      "Silk cocoon is different",
+      "Spermatophore contains sperm"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cockroach reproduction",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-011",
+    "expectedStem": "A population grows according to a logistic model. At what population size is absolute growth rate maximal?",
+    "expectedOptions": [
+      "At zero population",
+      "Twice the carrying capacity",
+      "Half the carrying capacity",
+      "At carrying capacity"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "For dN/dt=rN(1−N/K), the quadratic reaches its maximum at N=K/2.",
+    "expectedChapterId": "ap26-zoology-ecology",
+    "expectedConceptId": "ap26-zoology-ecology-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "rN(1−N/K) is maximized at N=K/2 by differentiation.",
+    "optionRationales": [
+      "Growth zero",
+      "Above K growth is negative",
+      "Correct",
+      "Growth zero"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Logistic population growth",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-012",
+    "expectedStem": "If primary consumers store 200 kJ and secondary consumers retain 15%, how much energy is retained by secondary consumers?",
+    "expectedOptions": [
+      "15 kJ",
+      "170 kJ",
+      "3000 kJ",
+      "30 kJ"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Multiply 200 kJ by the stated efficiency .15, giving 30 kJ.",
+    "expectedChapterId": "ap26-zoology-ecology",
+    "expectedConceptId": "ap26-zoology-ecology-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "200×0.15=30 kJ.",
+    "optionRationales": [
+      "Treats percentage as energy",
+      "Energy not retained",
+      "Uses 15 rather than 0.15",
+      "Correct"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Trophic energy transfer",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-013",
+    "expectedStem": "Which enzyme initiates substantial protein digestion in the acidic stomach?",
+    "expectedOptions": [
+      "Pepsin",
+      "Salivary amylase",
+      "Maltase",
+      "Pancreatic lipase"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Pepsin hydrolyses proteins in the acidic gastric environment after activation from pepsinogen.",
+    "expectedChapterId": "ap26-zoology-physiology-1",
+    "expectedConceptId": "ap26-zoology-physiology-1-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Acid activates pepsinogen to pepsin, which digests proteins.",
+    "optionRationales": [
+      "Correct",
+      "Digests starch",
+      "Digests maltose",
+      "Digests lipid mainly in intestine"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Gastric protein digestion",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-014",
+    "expectedStem": "Why does oxygen normally diffuse from alveolar air into pulmonary capillary blood?",
+    "expectedOptions": [
+      "Carbon dioxide pulls oxygen by gravity",
+      "Alveolar oxygen partial pressure is higher than that in incoming blood",
+      "Blood oxygen partial pressure is always higher",
+      "Oxygen requires active pumping by the alveoli"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Gases diffuse down partial-pressure gradients across the alveolar-capillary barrier.",
+    "expectedChapterId": "ap26-zoology-physiology-1",
+    "expectedConceptId": "ap26-zoology-physiology-1-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Oxygen moves down partial-pressure gradient into incoming blood.",
+    "optionRationales": [
+      "Gravity does not drive diffusion",
+      "Correct",
+      "Gradient reversed",
+      "Passive diffusion rather than pumping"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Pulmonary gas exchange",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-015",
+    "expectedStem": "Which structure normally initiates the human heartbeat?",
+    "expectedOptions": [
+      "Aorta",
+      "Purkinje fibers only",
+      "Sinoatrial node",
+      "Atrioventricular valve"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "The sinoatrial node spontaneously generates impulses and serves as the normal pacemaker.",
+    "expectedChapterId": "ap26-zoology-physiology-2",
+    "expectedConceptId": "ap26-zoology-physiology-2-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "SA node normally initiates impulses through spontaneous depolarization.",
+    "optionRationales": [
+      "Artery conveys blood",
+      "Purkinje fibers conduct ventricular impulses",
+      "Correct",
+      "Valve regulates flow"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cardiac pacemaker",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-016",
+    "expectedStem": "Heart rate rises from 60 to 90 beats/min while stroke volume falls from 80 to 60 mL. What is the change in cardiac output?",
+    "expectedOptions": [
+      "Decrease of 0.6 L/min",
+      "Increase of 1.8 L/min",
+      "No change",
+      "Increase of 0.6 L/min"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Initial output=4.8 L/min; final output=5.4 L/min. The difference is +0.6 L/min.",
+    "expectedChapterId": "ap26-zoology-physiology-2",
+    "expectedConceptId": "ap26-zoology-physiology-2-topic-2",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "zoology",
+    "reason": "60×80=4800 mL/min, 90×60=5400, difference +600.",
+    "optionRationales": [
+      "Wrong direction",
+      "Incorrect difference",
+      "Outputs differ",
+      "Correct increase"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cardiac output change",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-017",
+    "expectedStem": "During skeletal muscle contraction, what happens to the A band in the ideal sliding-filament model?",
+    "expectedOptions": [
+      "Its length remains approximately constant",
+      "It disappears",
+      "It doubles in length",
+      "It becomes shorter than every thin filament"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The A band corresponds to thick filament length, which remains approximately constant while overlap changes.",
+    "expectedChapterId": "ap26-zoology-physiology-3",
+    "expectedConceptId": "ap26-zoology-physiology-3-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "A band spans thick filament length, which does not shorten during sliding.",
+    "optionRationales": [
+      "Correct",
+      "A band remains",
+      "Thick filament does not double",
+      "Thick filament length maintained"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Sliding-filament mechanism",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-018",
+    "expectedStem": "Which brain region is especially important for coordinating voluntary movements and balance?",
+    "expectedOptions": [
+      "Pituitary gland",
+      "Cerebellum",
+      "Hypothalamus only",
+      "Medulla only"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The cerebellum integrates sensory and motor information to refine movement and posture.",
+    "expectedChapterId": "ap26-zoology-physiology-3",
+    "expectedConceptId": "ap26-zoology-physiology-3-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Cerebellum refines motor coordination, posture and equilibrium.",
+    "optionRationales": [
+      "Endocrine gland",
+      "Correct",
+      "Mainly homeostatic regulation",
+      "Vital autonomic regulation"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cerebellar coordination",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-019",
+    "expectedStem": "Which immune cells can directly kill infected host cells through antigen-specific recognition?",
+    "expectedOptions": [
+      "Platelets",
+      "Antibody molecules alone",
+      "Cytotoxic T lymphocytes",
+      "Erythrocytes"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Cytotoxic T cells recognize appropriate antigen presented on MHC I and kill target cells.",
+    "expectedChapterId": "ap26-zoology-physiology-4",
+    "expectedConceptId": "ap26-zoology-physiology-4-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Cytotoxic T lymphocytes recognize antigen on MHC I and kill infected cells.",
+    "optionRationales": [
+      "Clotting fragments",
+      "Antibodies bind rather than directly kill via T-cell mechanism",
+      "Correct",
+      "Transport respiratory gases"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cell-mediated immunity",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-020",
+    "expectedStem": "Which hormone surge normally triggers ovulation in the menstrual cycle?",
+    "expectedOptions": [
+      "Prolactin",
+      "Insulin",
+      "Melatonin",
+      "Luteinizing hormone"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The midcycle LH surge triggers rupture of the mature follicle and oocyte release.",
+    "expectedChapterId": "ap26-zoology-reproduction",
+    "expectedConceptId": "ap26-zoology-reproduction-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "LH surge triggers follicular rupture and oocyte release.",
+    "optionRationales": [
+      "Supports lactation",
+      "Regulates glucose",
+      "Regulates circadian rhythm",
+      "Correct"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ovulatory hormone surge",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-021",
+    "expectedStem": "A heterozygote for an autosomal recessive trait mates with an affected homozygote. What proportion of offspring are expected to be affected?",
+    "expectedOptions": [
+      "1/2",
+      "1/4",
+      "3/4",
+      "0"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The cross Aa×aa produces Aa and aa in equal proportions; aa is affected.",
+    "expectedChapterId": "ap26-zoology-genetics",
+    "expectedConceptId": "ap26-zoology-genetics-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Aa×aa gives half Aa and half aa, with aa affected.",
+    "optionRationales": [
+      "Correct",
+      "Expected for Aa×Aa",
+      "Not this genotype ratio",
+      "Half receive two recessive alleles"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Autosomal recessive inheritance",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-022",
+    "expectedStem": "Which karyotype is classically associated with Turner syndrome?",
+    "expectedOptions": [
+      "47,+21",
+      "45,X",
+      "47,XXY",
+      "47,XXX"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Turner syndrome commonly involves monosomy of the X chromosome, represented as 45,X.",
+    "expectedChapterId": "ap26-zoology-genetics",
+    "expectedConceptId": "ap26-zoology-genetics-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Classic Turner monosomy X has 45 chromosomes, one X.",
+    "optionRationales": [
+      "Trisomy 21",
+      "Correct",
+      "Klinefelter syndrome",
+      "Triple X syndrome"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Turner syndrome karyotype",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-023",
+    "expectedStem": "What is genetic drift?",
+    "expectedOptions": [
+      "Inheritance of every acquired trait",
+      "Mutation that always benefits its carrier",
+      "Random change in allele frequencies due to sampling",
+      "Directed change in all organisms toward perfection"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Finite populations exhibit stochastic allele-frequency changes, especially when population size is small.",
+    "expectedChapterId": "ap26-zoology-evolution",
+    "expectedConceptId": "ap26-zoology-evolution-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Random sampling produces allele frequency fluctuations, particularly in small populations.",
+    "optionRationales": [
+      "Lamarckian idea",
+      "Mutation need not be beneficial",
+      "Correct",
+      "Not goal-directed"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Genetic drift",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-mock-zoo-024",
+    "expectedStem": "What is ELISA commonly used to detect through specific binding reactions?",
+    "expectedOptions": [
+      "Chromosome number directly",
+      "All DNA mutations simultaneously",
+      "Blood pressure",
+      "Antigens or antibodies"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "ELISA uses enzyme-linked detection of specific antigen-antibody interactions.",
+    "expectedChapterId": "ap26-zoology-applied",
+    "expectedConceptId": "ap26-zoology-applied-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Enzyme-linked immunosorbent assay detects target antigens or antibodies by specific binding.",
+    "optionRationales": [
+      "Karyotyping counts chromosomes",
+      "Sequencing detects DNA variants",
+      "Sphygmomanometer measures blood pressure",
+      "Correct"
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "ELISA detection",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  }
+]

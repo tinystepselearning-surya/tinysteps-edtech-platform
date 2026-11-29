@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "auditedBase": "23f479e5c2c48a3681511c1909afc337d73dbb1f",
+  "remediationCommit": "9a7c9d6bdb1a04a62f2b7ab0fb0e52095702c499",
+  "referenceCycle": 2026,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questionCount": 696,
+  "added": 76,
+  "authorBands": {
+    "advanced-candidate": 44,
+    "bridge-or-advanced-candidate": 32
+  },
+  "numericChecks": [
+    {
+      "id": "ja-five-p-measurement-17",
+      "expected": 1.9999999999999996,
+      "authored": "2",
+      "match": true
+    },
+    {
+      "id": "ja-five-p-fluids-18",
+      "expected": 2,
+      "authored": "2",
+      "match": true
+    },
+    {
+      "id": "ja-five-p-collisions-19",
+      "expected": 16,
+      "authored": "16",
+      "match": true
+    },
+    {
+      "id": "ja-five-p-waves-20",
+      "expected": 20.000000000000018,
+      "authored": "20",
+      "match": true
+    },
+    {
+      "id": "ja-five-p-capacitors-21",
+      "expected": 1728,
+      "authored": "1728",
+      "match": true
+    },
+    {
+      "id": "ja-five-p-thermal-22",
+      "expected": 19,
+      "authored": "19",
+      "match": true
+    },
+    {
+      "id": "ja-five-p-magnetism-23",
+      "expected": 16,
+      "authored": "16",
+      "match": true
+    },
+    {
+      "id": "ja-five-p-quantum-24",
+      "expected": 0.388889,
+      "authored": "0.388889",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-stoichiometry-01",
+      "expected": 380,
+      "authored": "380",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-equilibrium-02",
+      "expected": 10,
+      "authored": "10",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-electrochem-03",
+      "expected": 59,
+      "authored": "59",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-kinetics-04",
+      "expected": 60,
+      "authored": "60",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-thermo-05",
+      "expected": -1.5,
+      "authored": "-1.5",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-solutions-06",
+      "expected": 59.99999999999998,
+      "authored": "60",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-solids-07",
+      "expected": 35,
+      "authored": "35",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-coordination-08",
+      "expected": 14,
+      "authored": "14",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-unsaturated-09",
+      "expected": 4,
+      "authored": "4",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-carbonyls-10",
+      "expected": 19.64,
+      "authored": "19.64",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-organic-basics-11",
+      "expected": 6,
+      "authored": "6",
+      "match": true
+    },
+    {
+      "id": "ja-five-c-electrochem-12",
+      "expected": 10.200000000000001,
+      "authored": "10.2",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-counting-15",
+      "expected": 960,
+      "authored": "960",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-ode-19",
+      "expected": 0.9999999999999999,
+      "authored": "1",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-integral-20",
+      "expected": 5,
+      "authored": "5",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-matrices-21",
+      "expected": 0,
+      "authored": "0",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-complex-22",
+      "expected": 63.99999999999998,
+      "authored": "64",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-lines-24",
+      "expected": 29.000000000000007,
+      "authored": "29",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-extra-counting-13",
+      "expected": 42,
+      "authored": "42",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-extra-probability-14",
+      "expected": 17,
+      "authored": "17",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-extra-ode-15",
+      "expected": 4,
+      "authored": "4",
+      "match": true
+    },
+    {
+      "id": "ja-five-m-extra-integral-16",
+      "expected": 252,
+      "authored": "252",
+      "match": true
+    }
+  ],
+  "similarityScreen": {
+    "method": "Exact normalized stems and number-masked token-set Jaccard >=0.65; historical bank split into 409 and 211 items; new items checked against both partitions and each other",
+    "contentCheckpoint": "65f95b31f74bc4ed6615aa82a1f8b49e134d31f3",
+    "exactDuplicates": 0,
+    "remainingPairs": [],
+    "semanticReview": "pending"
+  },
+  "mockCapacity": {
+    "before": {
+      "physics": {
+        "single-choice": 26,
+        "multiple-correct": 56,
+        "numeric": 114
+      },
+      "chemistry": {
+        "single-choice": 39,
+        "multiple-correct": 134,
+        "numeric": 81
+      },
+      "mathematics": {
+        "single-choice": 32,
+        "multiple-correct": 49,
+        "numeric": 89
+      }
+    },
+    "after": {
+      "physics": {
+        "single-choice": 34,
+        "multiple-correct": 64,
+        "numeric": 122
+      },
+      "chemistry": {
+        "single-choice": 39,
+        "multiple-correct": 134,
+        "numeric": 93
+      },
+      "mathematics": {
+        "single-choice": 44,
+        "multiple-correct": 67,
+        "numeric": 99
+      }
+    },
+    "quota": {
+      "single-choice": 3,
+      "multiple-correct": 6,
+      "numeric": 9
+    },
+    "disjointPairsBefore": 4,
+    "disjointPairsAfter": 5,
+    "officialPattern": false
+  },
+  "records": [
+    {
+      "id": "ja-five-p-dynamics-01",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-rotation-02",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-gravitation-03",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-oscillations-04",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-capacitors-05",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-current-06",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-induction-07",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-ray-optics-08",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-energy-09",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-dynamics-10",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-rotation-11",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-thermal-12",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-electrostatic-13",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-magnetism-14",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-induction-15",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-wave-optics-16",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-measurement-17",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-fluids-18",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-collisions-19",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-waves-20",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-capacitors-21",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-thermal-22",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-magnetism-23",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-p-quantum-24",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-stoichiometry-01",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-equilibrium-02",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-electrochem-03",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-kinetics-04",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-thermo-05",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-solutions-06",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-solids-07",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-coordination-08",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-unsaturated-09",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-carbonyls-10",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-organic-basics-11",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-c-electrochem-12",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-sets-functions-01",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-complex-02",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-quadratics-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-progressions-04",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-counting-05",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-binomial-06",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-matrices-07",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-probability-08",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-statistics-09",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-trigonometry-10",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-circles-11",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-conics-12",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-differential-13",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-integral-14",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-counting-15",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-probability-16",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-spatial-17",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-differential-18",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-ode-19",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-integral-20",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-matrices-21",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-complex-22",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-quadratics-23",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-lines-24",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-sets-functions-01",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-complex-02",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-quadratics-03",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-counting-04",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-binomial-05",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-matrices-06",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-probability-07",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-conics-08",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-differential-09",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-integral-10",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-spatial-11",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-vectors-12",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-counting-13",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-probability-14",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-ode-15",
+      "authorBand": "bridge-or-advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    },
+    {
+      "id": "ja-five-m-extra-integral-16",
+      "authorBand": "advanced-candidate",
+      "reviewStatus": "pending",
+      "independentRating": null,
+      "reviewer": null,
+      "independentSolution": null,
+      "keyAssessment": null
+    }
+  ]
+}

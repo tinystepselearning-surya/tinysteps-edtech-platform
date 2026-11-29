@@ -1,0 +1,802 @@
+[
+  {
+    "id": "ap26-bank-phys-001",
+    "chapterId": "ap26-physics-physical-world",
+    "conceptId": "ap26-physics-physical-world-topic-1",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "Which fundamental interaction binds protons and neutrons inside nuclei?",
+    "options": [
+      "Strong nuclear",
+      "Gravitational",
+      "Electromagnetic",
+      "Weak nuclear"
+    ],
+    "answer": 0,
+    "solution": "The residual strong interaction binds nucleons at nuclear distances.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-002",
+    "chapterId": "ap26-physics-measurements",
+    "conceptId": "ap26-physics-measurements-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "What is the dimensional formula of pressure?",
+    "options": [
+      "M⁻¹LT⁻²",
+      "ML⁻¹T⁻²",
+      "MLT⁻²",
+      "ML²T⁻²"
+    ],
+    "answer": 1,
+    "solution": "Pressure is force divided by area, giving MLT⁻²/L².",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-003",
+    "chapterId": "ap26-physics-kinematics",
+    "conceptId": "ap26-physics-kinematics-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A particle moves along a straight track from x=2 m to x=18 m, then returns to x=6 m. The total time is 7 s. Find its average velocity.",
+    "options": [
+      "4 m/s",
+      "−4/7 m/s",
+      "4/7 m/s",
+      "2 m/s"
+    ],
+    "answer": 2,
+    "solution": "Net displacement is 6−2=4 m. Average velocity is displacement divided by elapsed time, 4/7 m/s in the positive x-direction.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-004",
+    "chapterId": "ap26-physics-plane-motion",
+    "conceptId": "ap26-physics-plane-motion-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A projectile is launched at 20 m/s at 30° to horizontal. With g=10 m/s², find time of flight back to launch height.",
+    "options": [
+      "1 s",
+      "4 s",
+      "√3 s",
+      "2 s"
+    ],
+    "answer": 3,
+    "solution": "Vertical component is 10 m/s. Time of flight is 2uy/g=2 s.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-005",
+    "chapterId": "ap26-physics-laws-motion",
+    "conceptId": "ap26-physics-laws-motion-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A 5 kg block slides on a horizontal surface with kinetic friction coefficient 0.2. Take g=10 m/s². Find friction magnitude.",
+    "options": [
+      "10 N",
+      "5 N",
+      "25 N",
+      "50 N"
+    ],
+    "answer": 0,
+    "solution": "Normal force is 50 N; kinetic friction is .2×50=10 N.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-006",
+    "chapterId": "ap26-physics-work-energy",
+    "conceptId": "ap26-physics-work-energy-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A 2 kg body moving at 3 m/s stops after compressing an ideal spring of stiffness 200 N/m on a frictionless surface. Find compression.",
+    "options": [
+      "0.15 m",
+      "0.3 m",
+      "0.03 m",
+      "0.9 m"
+    ],
+    "answer": 1,
+    "solution": "Equate initial kinetic energy 9 J to spring energy 100x²; x=.3 m.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-007",
+    "chapterId": "ap26-physics-rotation",
+    "conceptId": "ap26-physics-rotation-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A net torque of 6 N m acts on a body of moment of inertia 2 kg m². Find angular acceleration.",
+    "options": [
+      "4 rad/s²",
+      "8 rad/s²",
+      "3 rad/s²",
+      "12 rad/s²"
+    ],
+    "answer": 2,
+    "solution": "Use τ=Iα; α=6/2=3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-008",
+    "chapterId": "ap26-physics-oscillations",
+    "conceptId": "ap26-physics-oscillations-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "An ideal mass-spring oscillator has mass 1 kg and spring constant 100 N/m. Find its period.",
+    "options": [
+      "π/10 s",
+      "10π s",
+      "2π s",
+      "π/5 s"
+    ],
+    "answer": 3,
+    "solution": "T=2π√(m/k)=2π/10=π/5 s.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-009",
+    "chapterId": "ap26-physics-gravitation",
+    "conceptId": "ap26-physics-gravitation-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "At a planet's surface, circular orbital speed is v. Ignoring atmosphere, what is escape speed there?",
+    "options": [
+      "√2 v",
+      "2v",
+      "v/√2",
+      "v"
+    ],
+    "answer": 0,
+    "solution": "Equate kinetic energy with GMm/R; escape speed is √(2GM/R) versus orbital √(GM/R).",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-010",
+    "chapterId": "ap26-physics-solids",
+    "conceptId": "ap26-physics-solids-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A wire experiences tensile stress 2×10⁸ Pa and strain .001. Find Young's modulus.",
+    "options": [
+      "5×10⁻¹² Pa",
+      "2×10¹¹ Pa",
+      "2×10⁵ Pa",
+      "2×10⁸ Pa"
+    ],
+    "answer": 1,
+    "solution": "Y=stress/strain=2×10⁸/10⁻³.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-011",
+    "chapterId": "ap26-physics-fluids",
+    "conceptId": "ap26-physics-fluids-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Find gauge pressure 3 m below water surface with density 1000 kg/m³ and g=10 m/s².",
+    "options": [
+      "300 Pa",
+      "10000 Pa",
+      "30000 Pa",
+      "3000 Pa"
+    ],
+    "answer": 2,
+    "solution": "Hydrostatic gauge pressure equals ρgh=1000×10×3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-012",
+    "chapterId": "ap26-physics-thermal",
+    "conceptId": "ap26-physics-thermal-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A 0.5 kg object of specific heat 400 J/(kg K) warms by 20 K. Find absorbed heat.",
+    "options": [
+      "400 J",
+      "10000 J",
+      "8000 J",
+      "4000 J"
+    ],
+    "answer": 3,
+    "solution": "Q=mcΔT=.5×400×20=4000 J.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-013",
+    "chapterId": "ap26-physics-thermodynamics",
+    "conceptId": "ap26-physics-thermodynamics-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A gas absorbs 500 J of heat and does 200 J of work. Find its internal energy change.",
+    "options": [
+      "+300 J",
+      "+700 J",
+      "−300 J",
+      "−700 J"
+    ],
+    "answer": 0,
+    "solution": "Using ΔU=Q−W, with work done by gas positive, ΔU=300 J.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-014",
+    "chapterId": "ap26-physics-kinetic-theory",
+    "conceptId": "ap26-physics-kinetic-theory-topic-2",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "How many translational degrees of freedom does a monatomic ideal gas molecule have?",
+    "options": [
+      "5",
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "solution": "Motion along three spatial axes contributes three translational degrees.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-015",
+    "chapterId": "ap26-physics-waves",
+    "conceptId": "ap26-physics-waves-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Two tuning forks vibrate at 256 Hz and 260 Hz. Find beat frequency.",
+    "options": [
+      "516 Hz",
+      "2 Hz",
+      "4 Hz",
+      "258 Hz"
+    ],
+    "answer": 2,
+    "solution": "Beat frequency is the absolute difference, 260−256.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-016",
+    "chapterId": "ap26-physics-ray-optics",
+    "conceptId": "ap26-physics-ray-optics-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "An object is placed 30 cm in front of a converging lens of focal length 10 cm. Find real image distance.",
+    "options": [
+      "20 cm",
+      "30 cm",
+      "5 cm",
+      "15 cm"
+    ],
+    "answer": 3,
+    "solution": "1/v−1/u=1/f with u=−30 gives 1/v=1/10−1/30=1/15.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-017",
+    "chapterId": "ap26-physics-wave-optics",
+    "conceptId": "ap26-physics-wave-optics-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "In Young's experiment, λ=600 nm, screen distance 1 m and slit separation 0.5 mm. Find fringe width.",
+    "options": [
+      "1.2 mm",
+      "0.12 mm",
+      "12 mm",
+      "0.3 mm"
+    ],
+    "answer": 0,
+    "solution": "β=λD/d=6×10⁻⁷/(5×10⁻⁴)=1.2×10⁻³ m.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-018",
+    "chapterId": "ap26-physics-charges",
+    "conceptId": "ap26-physics-charges-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Two charges repel with force F at separation r. What is force at 3r in same medium?",
+    "options": [
+      "9F",
+      "F/9",
+      "F/3",
+      "3F"
+    ],
+    "answer": 1,
+    "solution": "Coulomb force scales inversely with squared separation.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-019",
+    "chapterId": "ap26-physics-capacitors",
+    "conceptId": "ap26-physics-capacitors-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A 10 μF capacitor is charged to 20 V. Find stored energy.",
+    "options": [
+      "0.2 mJ",
+      "20 mJ",
+      "2 mJ",
+      "4 mJ"
+    ],
+    "answer": 2,
+    "solution": "U=CV²/2=10×10⁻⁶×400/2=.002 J.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-020",
+    "chapterId": "ap26-physics-current",
+    "conceptId": "ap26-physics-current-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A 12 V ideal battery drives 3 Ω and 9 Ω resistors connected in series. Find circuit current.",
+    "options": [
+      "4 A",
+      "3 A",
+      "12 A",
+      "1 A"
+    ],
+    "answer": 3,
+    "solution": "Total resistance is 12 Ω, so I=12/12=1 A.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-021",
+    "chapterId": "ap26-physics-moving-charges",
+    "conceptId": "ap26-physics-moving-charges-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A charge of magnitude 2 μC moves at 3×10⁴ m/s perpendicular to a 0.5 T field. Find magnetic force magnitude.",
+    "options": [
+      "0.03 N",
+      "0.3 N",
+      "3 N",
+      "0.003 N"
+    ],
+    "answer": 0,
+    "solution": "F=qvB=2×10⁻⁶×3×10⁴×.5=.03 N.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-022",
+    "chapterId": "ap26-physics-magnetism",
+    "conceptId": "ap26-physics-magnetism-topic-2",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "Which material class is weakly repelled by a nonuniform magnetic field?",
+    "options": [
+      "All magnetic materials",
+      "Diamagnetic",
+      "Paramagnetic",
+      "Ferromagnetic"
+    ],
+    "answer": 1,
+    "solution": "Diamagnetism produces an induced response opposing applied field.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-023",
+    "chapterId": "ap26-physics-induction",
+    "conceptId": "ap26-physics-induction-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Flux per turn through a 50-turn coil decreases uniformly from .04 Wb to .01 Wb in .1 s. Find induced emf magnitude.",
+    "options": [
+      "150 V",
+      "0.15 V",
+      "15 V",
+      "1.5 V"
+    ],
+    "answer": 2,
+    "solution": "Faraday magnitude NΔΦ/Δt=50×.03/.1=15 V.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-024",
+    "chapterId": "ap26-physics-ac",
+    "conceptId": "ap26-physics-ac-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "An ideal 100 Ω resistor is connected to a 200 V RMS AC supply. Find average power.",
+    "options": [
+      "200 W",
+      "800 W",
+      "2 W",
+      "400 W"
+    ],
+    "answer": 3,
+    "solution": "For pure resistance P=Vrms²/R=40000/100=400 W.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-025",
+    "chapterId": "ap26-physics-em-waves",
+    "conceptId": "ap26-physics-em-waves-topic-3",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "Which has higher frequency than ultraviolet radiation?",
+    "options": [
+      "X-rays",
+      "Visible red",
+      "Microwaves",
+      "Infrared"
+    ],
+    "answer": 0,
+    "solution": "X-rays lie above ultraviolet in the electromagnetic frequency spectrum.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-026",
+    "chapterId": "ap26-physics-dual-nature",
+    "conceptId": "ap26-physics-dual-nature-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Photon energy is 5 eV and metal work function is 2 eV. Find maximum photoelectron kinetic energy.",
+    "options": [
+      "10 eV",
+      "3 eV",
+      "7 eV",
+      "2.5 eV"
+    ],
+    "answer": 1,
+    "solution": "Einstein equation Kmax=hf−φ=5−2=3 eV.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-027",
+    "chapterId": "ap26-physics-atoms",
+    "conceptId": "ap26-physics-atoms-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "For hydrogen, Eₙ=−13.6/n² eV. Find energy required to ionize an atom from n=2.",
+    "options": [
+      "6.8 eV",
+      "10.2 eV",
+      "3.4 eV",
+      "13.6 eV"
+    ],
+    "answer": 2,
+    "solution": "E₂=−3.4 eV; reaching the continuum at zero requires 3.4 eV.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-028",
+    "chapterId": "ap26-physics-nuclei",
+    "conceptId": "ap26-physics-nuclei-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A radioactive sample initially contains 800 undecayed nuclei. What is the expected remaining number after three half-lives?",
+    "options": [
+      "200",
+      "400",
+      "50",
+      "100"
+    ],
+    "answer": 3,
+    "solution": "Each half-life halves expected number: 800/2³=100.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-029",
+    "chapterId": "ap26-physics-semiconductors",
+    "conceptId": "ap26-physics-semiconductors-topic-1",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "What are majority charge carriers in an n-type semiconductor?",
+    "options": [
+      "Electrons",
+      "Holes",
+      "Protons",
+      "Neutrons"
+    ],
+    "answer": 0,
+    "solution": "Donor impurities increase free electron concentration relative to holes.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-030",
+    "chapterId": "ap26-physics-communications",
+    "conceptId": "ap26-physics-communications-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A baseband signal occupies frequencies from 0 to 6 kHz. What is its bandwidth?",
+    "options": [
+      "0 kHz",
+      "6 kHz",
+      "12 kHz",
+      "3 kHz"
+    ],
+    "answer": 1,
+    "solution": "Bandwidth is the difference between upper and lower frequency limits, 6 kHz.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-031",
+    "chapterId": "ap26-physics-measurements",
+    "conceptId": "ap26-physics-measurements-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Measured length is 20.0 cm with absolute uncertainty .2 cm. Find percentage uncertainty.",
+    "options": [
+      "0.1%",
+      "4%",
+      "1%",
+      "10%"
+    ],
+    "answer": 2,
+    "solution": "Relative uncertainty .2/20=.01, multiplied by 100 gives 1%.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-032",
+    "chapterId": "ap26-physics-plane-motion",
+    "conceptId": "ap26-physics-plane-motion-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A force of 10 N makes 60° with the positive x-axis. Find its x-component.",
+    "options": [
+      "5√3 N",
+      "10 N",
+      "0 N",
+      "5 N"
+    ],
+    "answer": 3,
+    "solution": "Fx=F cos60°=10/2=5 N.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-033",
+    "chapterId": "ap26-physics-laws-motion",
+    "conceptId": "ap26-physics-laws-motion-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A constant force of 8 N acts for 3 s on a body. Find impulse.",
+    "options": [
+      "24 N s",
+      "8/3 N s",
+      "11 N s",
+      "5 N s"
+    ],
+    "answer": 0,
+    "solution": "Impulse is force multiplied by duration, 8×3.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-034",
+    "chapterId": "ap26-physics-work-energy",
+    "conceptId": "ap26-physics-work-energy-topic-3",
+    "subject": "physics",
+    "difficulty": "challenge",
+    "stem": "A 1 kg cart at 6 m/s sticks to a stationary 2 kg cart. Find kinetic energy lost.",
+    "options": [
+      "4 J",
+      "12 J",
+      "6 J",
+      "18 J"
+    ],
+    "answer": 1,
+    "solution": "Momentum gives common speed 2 m/s. Initial KE=18 J, final KE=6 J, loss=12 J.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-035",
+    "chapterId": "ap26-physics-fluids",
+    "conceptId": "ap26-physics-fluids-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "An incompressible fluid flows steadily through a pipe whose cross-sectional area halves. How does speed change?",
+    "options": [
+      "Quadruples",
+      "Remains unchanged",
+      "Doubles",
+      "Halves"
+    ],
+    "answer": 2,
+    "solution": "Continuity Av=constant implies speed doubles when area halves.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-036",
+    "chapterId": "ap26-physics-thermal",
+    "conceptId": "ap26-physics-thermal-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "How much heat melts 0.2 kg of ice at 0°C if latent heat is 3.34×10⁵ J/kg?",
+    "options": [
+      "1670000 J",
+      "33400 J",
+      "6680 J",
+      "66800 J"
+    ],
+    "answer": 3,
+    "solution": "Q=mL=.2×3.34×10⁵=66800 J.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-037",
+    "chapterId": "ap26-physics-capacitors",
+    "conceptId": "ap26-physics-capacitors-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "Find equivalent capacitance of 6 μF and 3 μF connected in series.",
+    "options": [
+      "2 μF",
+      "9 μF",
+      "3 μF",
+      "18 μF"
+    ],
+    "answer": 0,
+    "solution": "1/Ceq=1/6+1/3=1/2 in inverse μF.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-038",
+    "chapterId": "ap26-physics-current",
+    "conceptId": "ap26-physics-current-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "A wire's length doubles while its area and resistivity stay fixed. How does resistance change?",
+    "options": [
+      "Unchanged",
+      "Doubles",
+      "Halves",
+      "Quadruples"
+    ],
+    "answer": 1,
+    "solution": "R=ρL/A, directly proportional to length for fixed area and resistivity.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-039",
+    "chapterId": "ap26-physics-ac",
+    "conceptId": "ap26-physics-ac-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "stem": "An ideal transformer steps 240 V down to 12 V. Find primary-to-secondary turns ratio.",
+    "options": [
+      "10:1",
+      "2:1",
+      "20:1",
+      "1:20"
+    ],
+    "answer": 2,
+    "solution": "Vp/Vs=Np/Ns=240/12=20.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-bank-phys-040",
+    "chapterId": "ap26-physics-semiconductors",
+    "conceptId": "ap26-physics-semiconductors-topic-3",
+    "subject": "physics",
+    "difficulty": "foundation",
+    "stem": "For a two-input NAND gate, which input combination gives output zero?",
+    "options": [
+      "Both inputs 0",
+      "Only first input 1",
+      "Only second input 1",
+      "Both inputs 1"
+    ],
+    "answer": 3,
+    "solution": "NAND negates AND; only 1 AND 1 is 1 before negation.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]

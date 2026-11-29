@@ -1,0 +1,1196 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "reviewMethod": "AI-assisted reasoned answer check; source keys were visible during inspection; not blind, not independent faculty verification",
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "neet19-7-physics-c001",
+      "snapshot": {
+        "stem": "A proposed equation for power is P=mv²/t. Which dimensional conclusion follows?",
+        "choices": [
+          {
+            "text": "It is dimensionally consistent",
+            "rationale": "Energy divided by time has dimensions ML²T⁻³."
+          },
+          {
+            "text": "It has dimensions of momentum",
+            "rationale": "Momentum is MLT⁻¹."
+          },
+          {
+            "text": "It has dimensions of force",
+            "rationale": "Force is MLT⁻²."
+          },
+          {
+            "text": "It proves the numerical coefficient must be one",
+            "rationale": "Dimensional checks cannot determine dimensionless constants."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dimensional-check"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Power is energy per time: mv²/t has ML²T⁻³, matching power; dimensional consistency cannot fix constants.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c002",
+      "snapshot": {
+        "stem": "Two independently measured lengths are (8.0±0.1) cm and (3.0±0.2) cm. What maximum absolute uncertainty accompanies their difference?",
+        "choices": [
+          {
+            "text": "0.1 cm",
+            "rationale": "Subtracting uncertainties understates the possible error."
+          },
+          {
+            "text": "0.3 cm",
+            "rationale": "Worst-case absolute uncertainties add for subtraction."
+          },
+          {
+            "text": "0.02 cm",
+            "rationale": "Multiplying errors is not the subtraction rule."
+          },
+          {
+            "text": "0.5 cm",
+            "rationale": "The stated maximum errors sum to 0.3 cm."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-measurement-error"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Worst-case absolute uncertainties add for subtraction: 0.1+0.2=0.3 cm.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c003",
+      "snapshot": {
+        "stem": "An object travels along a straight line with position x=2t²−6t in SI units. At what time does its velocity first vanish for t≥0?",
+        "choices": [
+          {
+            "text": "3 s",
+            "rationale": "This is the nonzero time at which x=0."
+          },
+          {
+            "text": "6 s",
+            "rationale": "This ignores the coefficient of t in velocity."
+          },
+          {
+            "text": "1.5 s",
+            "rationale": "Differentiate: v=4t−6; set v=0."
+          },
+          {
+            "text": "0 s",
+            "rationale": "Initial velocity is −6 m/s."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-motion-graphs"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Differentiate x(t): v=4t−6; v=0 at t=1.5 s.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c004",
+      "snapshot": {
+        "stem": "Rain falls vertically at 12 m/s. A cyclist moves horizontally at 5 m/s. What is the magnitude of rain velocity relative to the cyclist?",
+        "choices": [
+          {
+            "text": "7 m/s",
+            "rationale": "Scalar subtraction is not valid for perpendicular velocities."
+          },
+          {
+            "text": "17 m/s",
+            "rationale": "Scalar addition overestimates the resultant."
+          },
+          {
+            "text": "12 m/s",
+            "rationale": "This ignores relative horizontal motion."
+          },
+          {
+            "text": "13 m/s",
+            "rationale": "The perpendicular components combine as √(12²+5²)."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-relative-circular-motion"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Relative velocity components are perpendicular, so √(12²+5²)=13 m/s.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c005",
+      "snapshot": {
+        "stem": "A 2 kg and a 3 kg block touch on a frictionless horizontal surface. A 10 N horizontal force is applied to the 2 kg block toward the 3 kg block. What is their contact force?",
+        "choices": [
+          {
+            "text": "6 N",
+            "rationale": "Common acceleration is 10/5=2 m/s²; the 3 kg block needs 6 N."
+          },
+          {
+            "text": "4 N",
+            "rationale": "This is net force on the 2 kg block."
+          },
+          {
+            "text": "10 N",
+            "rationale": "This is external force on both blocks combined."
+          },
+          {
+            "text": "5 N",
+            "rationale": "Contact force is not simply total force divided by two."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-force-diagrams"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "The two blocks accelerate at 10/(2+3)=2 m/s²; contact force on the 3 kg block is 6 N.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c006",
+      "snapshot": {
+        "stem": "A frictionless banked road has angle θ and radius R. At what speed does a car require no sideways friction?",
+        "choices": [
+          {
+            "text": "√(Rg/tanθ)",
+            "rationale": "This reverses the force-component ratio."
+          },
+          {
+            "text": "√(Rg tanθ)",
+            "rationale": "Vertical balance Ncosθ=mg and horizontal Nsinθ=mv²/R give the result."
+          },
+          {
+            "text": "Rg tanθ",
+            "rationale": "This has dimensions of squared speed."
+          },
+          {
+            "text": "√(Rg sinθ)",
+            "rationale": "This neglects vertical force balance."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-centripetal-dynamics"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Resolve the normal force: N cosθ=mg and N sinθ=mv²/R, hence v=√(Rg tanθ).",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c007",
+      "snapshot": {
+        "stem": "A 1 kg ball moving at 4 m/s undergoes a head-on elastic collision with a stationary identical ball. What is the first ball's final velocity?",
+        "choices": [
+          {
+            "text": "4 m/s",
+            "rationale": "This would leave the second ball stationary, not the nontrivial collision outcome."
+          },
+          {
+            "text": "2 m/s",
+            "rationale": "A common 2 m/s final velocity would be perfectly inelastic."
+          },
+          {
+            "text": "0 m/s",
+            "rationale": "Equal masses exchange velocities in a one-dimensional elastic collision."
+          },
+          {
+            "text": "−4 m/s",
+            "rationale": "Reversal occurs for an ideal fixed wall, not this equal-mass collision."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-collisions"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "In a one-dimensional elastic collision of equal masses, velocities exchange; the first ball stops.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c008",
+      "snapshot": {
+        "stem": "A block slides down a frictionless track from rest through a vertical drop of 1.8 m. With g=10 m/s², what speed does it reach?",
+        "choices": [
+          {
+            "text": "18 m/s",
+            "rationale": "This is gh numerically, not speed."
+          },
+          {
+            "text": "3 m/s",
+            "rationale": "This underestimates the energy conversion."
+          },
+          {
+            "text": "36 m/s",
+            "rationale": "This is v², not v."
+          },
+          {
+            "text": "6 m/s",
+            "rationale": "Conservation gives v=√(2gh)=√36."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-energy-balance"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Conservation of mechanical energy gives v=√(2gh)=√36=6 m/s.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c009",
+      "snapshot": {
+        "stem": "A uniform metre rule of mass 0.2 kg is pivoted at its 20 cm mark. With g=10 m/s², what magnitude of gravitational torque acts when the rule is horizontal?",
+        "choices": [
+          {
+            "text": "0.6 N m",
+            "rationale": "Weight 2 N acts at 50 cm, lever arm 0.30 m."
+          },
+          {
+            "text": "1 N m",
+            "rationale": "This uses half the whole rule length rather than pivot distance."
+          },
+          {
+            "text": "0.4 N m",
+            "rationale": "This uses the pivot position as lever arm."
+          },
+          {
+            "text": "6 N m",
+            "rationale": "Centimetres must be converted to metres."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-torque"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "The centre of mass is at 50 cm, 0.30 m from the pivot; torque=0.2×10×0.30=0.6 N m.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c010",
+      "snapshot": {
+        "stem": "A thin ring of mass M and radius R has moment MR² about its central perpendicular axis. What is its moment about a parallel axis tangent to the ring?",
+        "choices": [
+          {
+            "text": "MR²/2",
+            "rationale": "This is not the tangent-axis result."
+          },
+          {
+            "text": "2MR²",
+            "rationale": "Parallel-axis theorem adds MR² to the central value."
+          },
+          {
+            "text": "MR²",
+            "rationale": "The displaced axis changes moment of inertia."
+          },
+          {
+            "text": "3MR²",
+            "rationale": "The added term is only MR²."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-rotational-inertia"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Parallel-axis theorem gives I=MR²+MR²=2MR².",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c011",
+      "snapshot": {
+        "stem": "At the midpoint between two identical isolated masses, what is the net gravitational field?",
+        "choices": [
+          {
+            "text": "Twice either individual field",
+            "rationale": "This adds magnitudes rather than vectors."
+          },
+          {
+            "text": "Directed toward the heavier mass",
+            "rationale": "The masses are equal."
+          },
+          {
+            "text": "Zero",
+            "rationale": "Equal attractive field vectors point in opposite directions."
+          },
+          {
+            "text": "Infinite",
+            "rationale": "The midpoint is at finite distance from both masses."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-gravity-field"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Equal masses generate equal and opposite fields at the midpoint.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-physics-c012",
+      "snapshot": {
+        "stem": "Two masses m and 3m are separated by distance r. What is their mutual gravitational potential energy with zero at infinity?",
+        "choices": [
+          {
+            "text": "+3Gm²/r",
+            "rationale": "Gravity is attractive, giving negative pair energy."
+          },
+          {
+            "text": "−4Gm²/r",
+            "rationale": "The mass product, not sum, enters."
+          },
+          {
+            "text": "−3Gm²/r²",
+            "rationale": "That radial dependence is associated with force."
+          },
+          {
+            "text": "−3Gm²/r",
+            "rationale": "Potential energy of a pair is −Gm₁m₂/r."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-gravity-potential"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Mutual gravitational energy is −Gm(3m)/r=−3Gm²/r.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c001",
+      "snapshot": {
+        "stem": "A 10 g sample of pure CaCO3 decomposes completely to CaO and CO2. Using molar mass CaCO3=100 g/mol, how many moles of CO2 form?",
+        "choices": [
+          {
+            "text": "0.10 mol",
+            "rationale": "CaCO3→CaO+CO2 has a 1:1 ratio; 10/100=0.10."
+          },
+          {
+            "text": "0.20 mol",
+            "rationale": "The two oxygen-containing products do not double CO2 moles."
+          },
+          {
+            "text": "1 mol",
+            "rationale": "That would require 100 g."
+          },
+          {
+            "text": "10 mol",
+            "rationale": "Mass in grams is not amount in moles."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-stoichiometry"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "The balanced decomposition has a 1:1 molar ratio of CaCO3 to CO2; 10/100=0.10 mol.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c002",
+      "snapshot": {
+        "stem": "Carbon forms two oxides containing 16 g and 32 g oxygen per 12 g carbon. Which law is illustrated?",
+        "choices": [
+          {
+            "text": "Law of conservation of volume",
+            "rationale": "No gas volumes are specified."
+          },
+          {
+            "text": "Law of multiple proportions",
+            "rationale": "The oxygen masses for fixed carbon mass are in the simple ratio 1:2."
+          },
+          {
+            "text": "Law of definite proportions alone",
+            "rationale": "That concerns a single compound, rather than comparison of different compounds."
+          },
+          {
+            "text": "Charles law",
+            "rationale": "That relates gas volume and temperature."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-combination-laws"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "For fixed carbon mass, oxygen masses are in the small integer ratio 1:2, illustrating multiple proportions.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c003",
+      "snapshot": {
+        "stem": "What is the maximum number of electrons with n=3 in an atom?",
+        "choices": [
+          {
+            "text": "9",
+            "rationale": "This is the total orbital count, not electron count."
+          },
+          {
+            "text": "8",
+            "rationale": "This omits 3d orbitals."
+          },
+          {
+            "text": "18",
+            "rationale": "The shell capacity is 2n²=18."
+          },
+          {
+            "text": "32",
+            "rationale": "This is the n=4 shell capacity."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-quantum-orbitals"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "A shell of principal quantum number n accommodates 2n² electrons; n=3 gives 18.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c004",
+      "snapshot": {
+        "stem": "Which species is isoelectronic with Ne?",
+        "choices": [
+          {
+            "text": "Na",
+            "rationale": "Neutral sodium has eleven electrons."
+          },
+          {
+            "text": "F",
+            "rationale": "Neutral fluorine has nine electrons."
+          },
+          {
+            "text": "Mg⁺",
+            "rationale": "Magnesium with one electron removed has eleven electrons."
+          },
+          {
+            "text": "O²⁻",
+            "rationale": "Oxygen has eight electrons and gains two."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-electron-configuration"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Ne has ten electrons; O²⁻ has 8+2=10; Na, F and Mg⁺ have 11, 9 and 11 respectively.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c005",
+      "snapshot": {
+        "stem": "In simple molecular orbital theory, why is O2 paramagnetic?",
+        "choices": [
+          {
+            "text": "Two unpaired electrons occupy degenerate π* orbitals",
+            "rationale": "The ground-state MO filling leaves two unpaired electrons."
+          },
+          {
+            "text": "All its electrons are paired",
+            "rationale": "That would make it diamagnetic."
+          },
+          {
+            "text": "It contains an unpaired proton in each nucleus",
+            "rationale": "Nuclear properties are not the conventional explanation."
+          },
+          {
+            "text": "Its sigma bonds contain no electrons",
+            "rationale": "Bonding sigma orbitals are occupied."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-bond-orbitals"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "O2 has two unpaired electrons in degenerate antibonding π* orbitals, giving paramagnetism.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c006",
+      "snapshot": {
+        "stem": "What is the molecular shape of SF6 in the usual VSEPR description?",
+        "choices": [
+          {
+            "text": "Tetrahedral",
+            "rationale": "This corresponds to four domains."
+          },
+          {
+            "text": "Octahedral",
+            "rationale": "Six bonding domains around sulfur give octahedral geometry."
+          },
+          {
+            "text": "Square planar",
+            "rationale": "This is a four-coordinate shape, not six-coordinate SF6."
+          },
+          {
+            "text": "Trigonal bipyramidal",
+            "rationale": "This corresponds to five domains."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-molecular-shape"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Six bonding domains and no lone pairs on sulfur in the usual VSEPR model give octahedral geometry.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c007",
+      "snapshot": {
+        "stem": "Using average bond enthalpies H–H=436, Cl–Cl=243 and H–Cl=431 kJ/mol, estimate ΔH for H2+Cl2→2HCl.",
+        "choices": [
+          {
+            "text": "+183 kJ/mol",
+            "rationale": "This reverses broken minus formed."
+          },
+          {
+            "text": "+679 kJ/mol",
+            "rationale": "This counts bond breaking only."
+          },
+          {
+            "text": "−183 kJ/mol",
+            "rationale": "Break 436+243 and form 2×431: 679−862=−183."
+          },
+          {
+            "text": "−431 kJ/mol",
+            "rationale": "This counts formation of only one bond and ignores breaking."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-enthalpy"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Bonds broken minus formed: 436+243−2×431=−183 kJ/mol.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c008",
+      "snapshot": {
+        "stem": "For a reaction with ΔH<0 and ΔS>0, what is the sign of ΔG at positive absolute temperature, assuming these signs remain fixed?",
+        "choices": [
+          {
+            "text": "Always positive",
+            "rationale": "Both terms favour negative ΔG."
+          },
+          {
+            "text": "Zero at every temperature",
+            "rationale": "Neither term cancels the other."
+          },
+          {
+            "text": "Positive only at high temperature",
+            "rationale": "Higher T makes −TΔS more negative."
+          },
+          {
+            "text": "Negative",
+            "rationale": "Both ΔH and −TΔS are negative."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-gibbs-energy"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "ΔG=ΔH−TΔS; negative enthalpy and positive entropy make both terms negative for T>0.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c009",
+      "snapshot": {
+        "stem": "A dilute ideal solution has osmotic pressure π. At constant temperature its solute molar concentration is doubled without changing dissociation. What is the new pressure?",
+        "choices": [
+          {
+            "text": "2π",
+            "rationale": "Van't Hoff relation is π=iCRT."
+          },
+          {
+            "text": "π/2",
+            "rationale": "Pressure grows with concentration."
+          },
+          {
+            "text": "4π",
+            "rationale": "No squared concentration dependence is assumed."
+          },
+          {
+            "text": "π",
+            "rationale": "Concentration affects osmotic pressure."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-colligative-properties"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "For ideal dilute conditions π=iCRT; doubling C at fixed i,T doubles π.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c010",
+      "snapshot": {
+        "stem": "Which concentration measure is independent of temperature-related volume changes for a closed solution of fixed composition?",
+        "choices": [
+          {
+            "text": "Molarity",
+            "rationale": "Solution volume may change with temperature."
+          },
+          {
+            "text": "Molality",
+            "rationale": "It is moles per mass of solvent."
+          },
+          {
+            "text": "Mass per litre",
+            "rationale": "Volume enters this concentration."
+          },
+          {
+            "text": "Molecules per cubic metre",
+            "rationale": "Number density depends on volume."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-concentration"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Molality uses solute moles per kilogram of solvent and is independent of thermal expansion.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c011",
+      "snapshot": {
+        "stem": "For a reaction with equilibrium constant K=100, what is the equilibrium constant of its reverse at the same temperature?",
+        "choices": [
+          {
+            "text": "100",
+            "rationale": "This is the forward constant."
+          },
+          {
+            "text": "−100",
+            "rationale": "Equilibrium constants are positive."
+          },
+          {
+            "text": "0.01",
+            "rationale": "Reversing the reaction inverts its equilibrium constant."
+          },
+          {
+            "text": "10",
+            "rationale": "Taking a square root corresponds to halving coefficients."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-equilibrium-constant"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Reversing the equation inverts K: 1/100=0.01.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-chemistry-c012",
+      "snapshot": {
+        "stem": "At 25°C, what is the approximate pH of ideal 0.001 M HCl assuming complete dissociation?",
+        "choices": [
+          {
+            "text": "11",
+            "rationale": "This is the corresponding pOH."
+          },
+          {
+            "text": "7",
+            "rationale": "The solution is acidic."
+          },
+          {
+            "text": "0.001",
+            "rationale": "This is concentration, not pH."
+          },
+          {
+            "text": "3",
+            "rationale": "[H⁺]≈10⁻³ M and pH=−log[H⁺]."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-acid-base"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Complete dissociation gives [H+]=10⁻³ M; pH≈3.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c001",
+      "snapshot": {
+        "stem": "Why do taxonomists use multiple characters and molecular evidence when resolving relationships among organisms?",
+        "choices": [
+          {
+            "text": "Superficial resemblance can arise independently in unrelated lineages",
+            "rationale": "Multiple independent lines of evidence help distinguish homology from convergence."
+          },
+          {
+            "text": "All organisms sharing a habitat must belong to one genus",
+            "rationale": "Ecological similarity alone does not establish close ancestry."
+          },
+          {
+            "text": "Scientific names specify complete DNA sequences",
+            "rationale": "Names identify taxa but do not encode genomic information."
+          },
+          {
+            "text": "Classification never changes when new evidence appears",
+            "rationale": "Taxonomic hypotheses can be revised."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-living-world-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Convergent evolution can cause unrelated organisms to share superficial features; multiple characters help infer relationships.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c002",
+      "snapshot": {
+        "stem": "In Whittaker's five-kingdom framework, why are fungi separated from plants?",
+        "choices": [
+          {
+            "text": "Fungi are all prokaryotic",
+            "rationale": "Fungi are eukaryotic."
+          },
+          {
+            "text": "Fungi are absorptive heterotrophs with distinct cell-wall composition",
+            "rationale": "Their nutrition and cell organisation distinguish them from photosynthetic plants."
+          },
+          {
+            "text": "Fungi possess chlorophyll in every cell",
+            "rationale": "Fungi do not ordinarily perform photosynthesis."
+          },
+          {
+            "text": "Fungi never have cell walls",
+            "rationale": "Most fungi possess chitin-containing walls."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-biological-classification-01"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Fungi absorb organic nutrients and usually have chitin-rich walls, unlike photosynthetic plants with cellulose-rich walls.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c003",
+      "snapshot": {
+        "stem": "Which association of a plant and its reproductive feature is correct?",
+        "choices": [
+          {
+            "text": "Funaria — enclosed ovules and fruits",
+            "rationale": "Funaria is a moss reproducing by spores."
+          },
+          {
+            "text": "Spirogyra — flowers and seeds",
+            "rationale": "Spirogyra is a filamentous alga."
+          },
+          {
+            "text": "Pinus — pollen grains and exposed ovules",
+            "rationale": "Pine is a seed-bearing gymnosperm."
+          },
+          {
+            "text": "Pteris — true flowers",
+            "rationale": "Pteris is a fern without flowers."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-kingdom-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Pinus is a gymnosperm with pollen and exposed ovules; the other named plants do not bear flowers.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c004",
+      "snapshot": {
+        "stem": "Which pairing of animal and characteristic structure is correct?",
+        "choices": [
+          {
+            "text": "Pila — cnidocytes",
+            "rationale": "Pila is a mollusc, not a cnidarian."
+          },
+          {
+            "text": "Asterias — flame cells",
+            "rationale": "Starfish possess a water vascular system, not the flatworm excretory arrangement."
+          },
+          {
+            "text": "Nereis — jointed chitinous appendages",
+            "rationale": "Nereis is an annelid, not an arthropod."
+          },
+          {
+            "text": "Sycon — choanocytes",
+            "rationale": "Sponges have flagellated collar cells involved in water currents and feeding."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-animal-kingdom-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Sycon is a sponge with choanocytes; the other proposed structures belong to different animal groups.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c005",
+      "snapshot": {
+        "stem": "Which feature most clearly identifies the tendril of a pea plant as a leaf modification?",
+        "choices": [
+          {
+            "text": "Its continuity with the compound leaf and replacement of terminal leaflets",
+            "rationale": "Pea tendrils develop as modified leaflets."
+          },
+          {
+            "text": "Its ability to absorb water from soil",
+            "rationale": "Pea tendrils are climbing structures."
+          },
+          {
+            "text": "Its production of a root cap",
+            "rationale": "Root caps characterise root tips."
+          },
+          {
+            "text": "Its origin exclusively from underground stem nodes",
+            "rationale": "Pea leaf tendrils arise from leaves."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-flowering-plant-morphology-01"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Pea tendrils derive from modified leaflets, demonstrated by their position on the compound leaf.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c006",
+      "snapshot": {
+        "stem": "Which tissue between primary xylem and primary phloem enables typical dicot stems to increase vascular thickness?",
+        "choices": [
+          {
+            "text": "Palisade mesophyll",
+            "rationale": "This is photosynthetic leaf tissue."
+          },
+          {
+            "text": "Vascular cambium",
+            "rationale": "Cambial divisions produce secondary xylem inward and secondary phloem outward."
+          },
+          {
+            "text": "Root cap",
+            "rationale": "This protects a root apical meristem."
+          },
+          {
+            "text": "Stomatal guard cells",
+            "rationale": "These regulate stomatal pores."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-flowering-plant-anatomy-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Vascular cambium generates secondary xylem and phloem, contributing to radial growth.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c007",
+      "snapshot": {
+        "stem": "Which structure carries ova from the ovary region toward the cloaca in a typical female frog?",
+        "choices": [
+          {
+            "text": "Ureter exclusively",
+            "rationale": "The ureter principally conveys urinary products in females."
+          },
+          {
+            "text": "Hepatic portal vein",
+            "rationale": "This carries blood, not ova."
+          },
+          {
+            "text": "Oviduct",
+            "rationale": "Ova enter the oviducts and pass toward the cloaca."
+          },
+          {
+            "text": "Spinal cord",
+            "rationale": "This conveys neural signals."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-animal-structure-04"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Ova enter the oviduct, which opens towards the cloaca; the ureter serves the urinary system.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c008",
+      "snapshot": {
+        "stem": "Which observation most directly supports the modern cell-theory principle that cells arise from pre-existing cells?",
+        "choices": [
+          {
+            "text": "Crystals growing larger in a saturated solution",
+            "rationale": "Crystal growth is not cell reproduction."
+          },
+          {
+            "text": "Water evaporating from a leaf",
+            "rationale": "Evaporation alone does not demonstrate cellular origin."
+          },
+          {
+            "text": "A rock fragment breaking in two",
+            "rationale": "Fragmentation of nonliving matter is not cell division."
+          },
+          {
+            "text": "Microscopic observation of a cell dividing into daughter cells",
+            "rationale": "Division supplies direct evidence of continuity of cellular life."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-01"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Direct observation of division demonstrates daughter cells arising from an existing cell.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c009",
+      "snapshot": {
+        "stem": "Which structure is present in a typical bacterium and a typical animal cell?",
+        "choices": [
+          {
+            "text": "Ribosomes",
+            "rationale": "Both use ribosomes for protein synthesis, though ribosome types differ."
+          },
+          {
+            "text": "Membrane-bound nucleus",
+            "rationale": "Bacteria lack a membrane-bound nucleus."
+          },
+          {
+            "text": "Golgi apparatus",
+            "rationale": "This is a eukaryotic organelle."
+          },
+          {
+            "text": "Mitochondria",
+            "rationale": "Bacteria lack mitochondria."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Both typical bacterial and animal cells contain ribosomes for translation; bacteria lack the listed membrane-bound organelles.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c010",
+      "snapshot": {
+        "stem": "Which organelle is present in most mature green leaf mesophyll cells but absent from typical human epithelial cells?",
+        "choices": [
+          {
+            "text": "Mitochondrion",
+            "rationale": "Both cell types generally possess mitochondria."
+          },
+          {
+            "text": "Chloroplast",
+            "rationale": "Chloroplasts conduct photosynthesis in green plant cells."
+          },
+          {
+            "text": "Ribosome",
+            "rationale": "Both synthesise proteins on ribosomes."
+          },
+          {
+            "text": "Plasma membrane",
+            "rationale": "Both have a plasma membrane."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Chloroplasts support photosynthesis in green mesophyll; typical human epithelial cells lack them.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c011",
+      "snapshot": {
+        "stem": "A cell synthesises a protein destined for secretion. Which organelle commonly receives the protein from the rough ER for further modification and sorting?",
+        "choices": [
+          {
+            "text": "Nucleolus",
+            "rationale": "The nucleolus participates in ribosomal subunit assembly."
+          },
+          {
+            "text": "Centrosome",
+            "rationale": "This organises microtubules."
+          },
+          {
+            "text": "Golgi apparatus",
+            "rationale": "Transport vesicles convey cargo from ER to Golgi for processing and sorting."
+          },
+          {
+            "text": "Peroxisome",
+            "rationale": "Peroxisomes carry out selected oxidative processes."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Secretory proteins pass from rough ER to Golgi for processing and sorting.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    },
+    {
+      "id": "neet19-7-biology-c012",
+      "snapshot": {
+        "stem": "What is the role of nuclear pore complexes in a eukaryotic cell?",
+        "choices": [
+          {
+            "text": "Perform all nuclear DNA replication directly",
+            "rationale": "Replication uses nuclear DNA polymerases and associated machinery."
+          },
+          {
+            "text": "Produce the cell wall",
+            "rationale": "Nuclear pores do not synthesise extracellular wall polymers."
+          },
+          {
+            "text": "Separate homologues during meiosis",
+            "rationale": "Spindle machinery mediates chromosome segregation."
+          },
+          {
+            "text": "Regulate transport between nucleus and cytoplasm",
+            "rationale": "They mediate selective exchange of RNAs, proteins and other molecules."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-09"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Nuclear pore complexes regulate nucleocytoplasmic transport.",
+      "reviewer": "AI-assisted subject answer check; not faculty validation"
+    }
+  ]
+}

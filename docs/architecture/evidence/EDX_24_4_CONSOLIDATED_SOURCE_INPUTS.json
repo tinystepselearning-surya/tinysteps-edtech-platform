@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "scope": "ACADEMY_CONSOLIDATED_SOURCE_CANDIDATE_NO_DEPLOYMENT",
+  "asOf": "2026-11-29",
+  "commonAncestor": "34eecaabff5d43dcf1118a879376aef837c1883d",
+  "main": "75a4225458c84b65de2a5dbdd0b8754d0efb0940",
+  "phase24": "6f1d1beb09da5e9e0b9544f0032cef572b3ac0a0",
+  "governance": "826a8c7ec64206fe91c8fbab3a948df3095393dc",
+  "programmes": [
+    {
+      "id": "jee-main",
+      "sha": "3a553b77aa4f3ea863baf216defaf24527be4a39",
+      "includedVia": "6f1d1beb09da5e9e0b9544f0032cef572b3ac0a0",
+      "ci": [
+        46252980648
+      ]
+    },
+    {
+      "id": "jee-advanced",
+      "sha": "75a4225458c84b65de2a5dbdd0b8754d0efb0940",
+      "ci": [
+        46257730881
+      ]
+    },
+    {
+      "id": "neet",
+      "sha": "96de94513aefe151a35aa505adc8d29078467857",
+      "ci": [
+        46258192421
+      ]
+    },
+    {
+      "id": "tg-eapcet",
+      "sha": "3010f90ae97eea816034082d1bb226724621699e",
+      "ci": [
+        46258761832,
+        46258761846,
+        46258761862,
+        46258761872,
+        46258761913
+      ]
+    },
+    {
+      "id": "ap-eapcet",
+      "sha": "7fd0a212831b34b7ae9ba8420c37a157e007b14b",
+      "ciFailed": [
+        46255009718,
+        46255009970
+      ],
+      "acceptedPredecessor": "ee2e3172e75b76cc20c20d5edbbad04bf0a23a5a"
+    },
+    {
+      "id": "school-stem",
+      "sha": "ed709004fed2ef2c83603c240ee0cc3e8bcc00e4",
+      "ci": [
+        46258352546
+      ]
+    }
+  ],
+  "explicitReconciliations": [
+    {
+      "path": "apps/academy-public/src/AcademyHome.tsx",
+      "method": "JEE hydration + Advanced DEV-only previews"
+    },
+    {
+      "path": "scripts/build-academy-public-routes.mjs",
+      "method": "retain stricter Phase24 route and hashed-asset guards including all Advanced exclusions"
+    },
+    {
+      "path": "scripts/academy-lab-smoke.mjs",
+      "method": "complete latest STEM pure insertion at verified common-ancestor anchor"
+    }
+  ],
+  "publicationAuthorized": false,
+  "deployAuthorized": false,
+  "acceptance": "pending-exact-combined-verification",
+  "neetHistoricalCohortReconciliation": "pending-materialized-patch",
+  "admissionsIndependentIntegration": "92f7bf62fd2e25d94e6f7573fe35385899b9660d"
+}

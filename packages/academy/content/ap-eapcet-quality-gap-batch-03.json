@@ -1,0 +1,686 @@
+[
+  {
+    "id": "ap26-quality-q-021",
+    "chapterId": "ap26-mathematics-matrices",
+    "conceptId": "ap26-mathematics-matrices-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "For A=[[2,−1],[3,0]], find the (2,1) entry of −2A.",
+    "options": [
+      "−6",
+      "6",
+      "−2",
+      "3"
+    ],
+    "answer": 0,
+    "solution": "Scalar multiplication multiplies every entry; −2×3=−6.",
+    "distractorRationales": [
+      "Scalar multiplication multiplies every entry; −2×3=−6.",
+      "This misses the negative sign.",
+      "This is the scalar, not the resulting entry.",
+      "This leaves the entry unchanged."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Scalar multiplication of a matrix",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-002"
+  },
+  {
+    "id": "ap26-quality-q-022",
+    "chapterId": "ap26-mathematics-matrices",
+    "conceptId": "ap26-mathematics-matrices-topic-3",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "For A=[[3,2],[1,4]], which is adj(A)?",
+    "options": [
+      "[[4,2],[1,3]]",
+      "[[4,−2],[−1,3]]",
+      "[[3,−1],[−2,4]]",
+      "[[4,−1],[−2,3]]"
+    ],
+    "answer": 1,
+    "solution": "For a 2×2 matrix, swap diagonal entries and negate off-diagonal entries.",
+    "distractorRationales": [
+      "The off-diagonal signs must change.",
+      "For a 2×2 matrix, swap diagonal entries and negate off-diagonal entries.",
+      "This is not the transposed cofactor matrix.",
+      "This transposes the correct adjugate."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Constructing an adjugate using cofactors",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-003"
+  },
+  {
+    "id": "ap26-quality-q-023",
+    "chapterId": "ap26-mathematics-equations",
+    "conceptId": "ap26-mathematics-equations-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Solve the reciprocal equation 4x⁴−17x²+4=0. Which set contains all real roots?",
+    "options": [
+      "{1/2,2}",
+      "{−1,1}",
+      "{−2,−1/2,1/2,2}",
+      "{−4,−1,1,4}"
+    ],
+    "answer": 2,
+    "solution": "Factor as (x²−4)(4x²−1); roots are ±2 and ±1/2, occurring in reciprocal pairs.",
+    "distractorRationales": [
+      "Omits the negative roots.",
+      "Substituting x=±1 gives −9, not zero.",
+      "Factor as (x²−4)(4x²−1); roots are ±2 and ±1/2, occurring in reciprocal pairs.",
+      "±4 and ±1 do not satisfy the equation."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Solving reciprocal polynomial equations",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-005"
+  },
+  {
+    "id": "ap26-quality-q-024",
+    "chapterId": "ap26-mathematics-equations",
+    "conceptId": "ap26-mathematics-equations-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "A monic cubic has roots a, 2a and 3a, and its x² coefficient is −12. Find its constant term.",
+    "options": [
+      "48",
+      "−12",
+      "−24",
+      "−48"
+    ],
+    "answer": 3,
+    "solution": "Sum=6a=12, so a=2; constant=−2×4×6=−48.",
+    "distractorRationales": [
+      "Wrong sign of the product.",
+      "This is the x² coefficient.",
+      "The product is 6a³, not 3a³.",
+      "Sum=6a=12, so a=2; constant=−2×4×6=−48."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Using a specified relation between roots to solve a polynomial",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-006"
+  },
+  {
+    "id": "ap26-quality-q-025",
+    "chapterId": "ap26-physics-measurements",
+    "conceptId": "ap26-physics-measurements-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "A rectangle has length (10.0±0.2) cm and width (5.0±0.1) cm. Estimate the maximum absolute uncertainty in area using first-order propagation.",
+    "options": [
+      "2.0 cm²",
+      "0.3 cm²",
+      "0.02 cm²",
+      "4.0 cm²"
+    ],
+    "answer": 0,
+    "solution": "Maximum fractional uncertainty≈0.2/10+0.1/5=0.04; multiply by 50 cm² to obtain 2 cm².",
+    "distractorRationales": [
+      "Maximum fractional uncertainty≈0.2/10+0.1/5=0.04; multiply by 50 cm² to obtain 2 cm².",
+      "Adds length uncertainties rather than propagating area.",
+      "This is one fractional uncertainty, not an area.",
+      "This doubles the first-order estimate."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Combining uncertainties in measured quantities",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-008"
+  },
+  {
+    "id": "ap26-quality-q-026",
+    "chapterId": "ap26-physics-measurements",
+    "conceptId": "ap26-physics-measurements-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Add the measured lengths 12.34 cm and 0.6 cm using the decimal-place rule for addition.",
+    "options": [
+      "12.94 cm",
+      "12.9 cm",
+      "13 cm",
+      "12.940 cm"
+    ],
+    "answer": 1,
+    "solution": "Exact sum 12.94 rounds to one decimal place: 12.9 cm.",
+    "distractorRationales": [
+      "Retains hundredths when one measurement has only tenths.",
+      "Exact sum 12.94 rounds to one decimal place: 12.9 cm.",
+      "Rounds to whole units unnecessarily.",
+      "Adds unjustified precision."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Significant-digit rules for arithmetic",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-009"
+  },
+  {
+    "id": "ap26-quality-q-027",
+    "chapterId": "ap26-physics-work-energy",
+    "conceptId": "ap26-physics-work-energy-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "An isolated elastic collision between equal masses has one body initially moving and the other at rest. Both move with nonzero velocities afterwards. What is the angle between the final velocities?",
+    "options": [
+      "0°",
+      "45°",
+      "90°",
+      "180°"
+    ],
+    "answer": 2,
+    "solution": "Momentum gives v₀=v₁+v₂; energy gives v₀²=v₁²+v₂². Squaring the momentum relation yields v₁·v₂=0.",
+    "distractorRationales": [
+      "Parallel same-direction velocities would violate the combined conservation equations for nonzero final speeds.",
+      "Not fixed by a 45° relation.",
+      "Momentum gives v₀=v₁+v₂; energy gives v₀²=v₁²+v₂². Squaring the momentum relation yields v₁·v₂=0.",
+      "Opposite collinear velocities cannot satisfy both equations with nonzero speeds."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Elastic two-dimensional scattering",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-011"
+  },
+  {
+    "id": "ap26-quality-q-028",
+    "chapterId": "ap26-physics-work-energy",
+    "conceptId": "ap26-physics-work-energy-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "A force F=6t N acts parallel to a constant velocity of 2 m/s for 0≤t≤3 s. What are instantaneous power at t=3 s and average power over the interval?",
+    "options": [
+      "18 W and 9 W",
+      "36 W and 36 W",
+      "12 W and 6 W",
+      "36 W and 18 W"
+    ],
+    "answer": 3,
+    "solution": "P=Fv=12t W; P(3)=36 W; the linear time average is 18 W.",
+    "distractorRationales": [
+      "These are force values, not power.",
+      "The instantaneous power is not constant.",
+      "Uses the power at t=1 s rather than at 3 s.",
+      "P=Fv=12t W; P(3)=36 W; the linear time average is 18 W."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Instantaneous and average mechanical power",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-012"
+  },
+  {
+    "id": "ap26-quality-q-029",
+    "chapterId": "ap26-chemistry-bonding",
+    "conceptId": "ap26-chemistry-bonding-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "For the nitrate ion, NO₃⁻, how many equivalent major Lewis resonance contributors place the N=O double bond on a different oxygen?",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "solution": "Each of the three oxygens can be double-bonded in one equivalent major contributor.",
+    "distractorRationales": [
+      "Each of the three oxygens can be double-bonded in one equivalent major contributor.",
+      "One contributor cannot express the equivalent choices.",
+      "There are three oxygen positions, not two.",
+      "There are only three distinct oxygen positions."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Comparing resonance contributors",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-014"
+  },
+  {
+    "id": "ap26-quality-q-030",
+    "chapterId": "ap26-chemistry-bonding",
+    "conceptId": "ap26-chemistry-bonding-topic-2",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "Which molecule contains polar bonds but has zero permanent molecular dipole because of its ideal geometry?",
+    "options": [
+      "H₂O",
+      "CCl₄",
+      "NH₃",
+      "SO₂"
+    ],
+    "answer": 1,
+    "solution": "Four equivalent C−Cl bond dipoles cancel by tetrahedral symmetry.",
+    "distractorRationales": [
+      "Bent geometry prevents complete cancellation.",
+      "Four equivalent C−Cl bond dipoles cancel by tetrahedral symmetry.",
+      "Trigonal pyramidal geometry has a nonzero dipole.",
+      "Bent geometry has a nonzero dipole."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Predicting bond polarity and molecular dipole cancellation",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-015"
+  },
+  {
+    "id": "ap26-quality-q-031",
+    "chapterId": "ap26-chemistry-gases-liquids",
+    "conceptId": "ap26-chemistry-gases-liquids-topic-1",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "For the same ideal gas at a higher absolute temperature, how does its Maxwell speed distribution change?",
+    "options": [
+      "Peak shifts to lower speed and becomes narrower",
+      "All molecules acquire exactly the same speed",
+      "Peak shifts to higher speed and broadens",
+      "The speed distribution is unchanged"
+    ],
+    "answer": 2,
+    "solution": "Higher temperature increases characteristic speeds and broadens the normalized distribution.",
+    "distractorRationales": [
+      "Heating raises characteristic speeds rather than lowering them.",
+      "Molecules retain a distribution of speeds.",
+      "Higher temperature increases characteristic speeds and broadens the normalized distribution.",
+      "The distribution depends on temperature."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Comparing molecular speed distributions at different temperatures",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-017"
+  },
+  {
+    "id": "ap26-quality-q-032",
+    "chapterId": "ap26-chemistry-gases-liquids",
+    "conceptId": "ap26-chemistry-gases-liquids-topic-3",
+    "subject": "chemistry",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "For an ordinary liquid such as water, what generally happens to dynamic viscosity as temperature increases over a modest range?",
+    "options": [
+      "It always doubles",
+      "It remains constant",
+      "It increases like that of a dilute gas",
+      "It decreases"
+    ],
+    "answer": 3,
+    "solution": "Thermal motion makes it easier for molecules to rearrange and flow.",
+    "distractorRationales": [
+      "No universal doubling rule applies.",
+      "Liquid viscosity depends on temperature.",
+      "Ordinary liquid viscosity usually decreases, unlike the typical dilute-gas trend.",
+      "Thermal motion makes it easier for molecules to rearrange and flow."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Qualitative temperature dependence of liquid viscosity",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-018"
+  },
+  {
+    "id": "ap26-quality-q-033",
+    "chapterId": "ap26-botany-morphology",
+    "conceptId": "ap26-botany-morphology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "A plant has two leaves attached at each node, directly across from each other. What is this phyllotaxy?",
+    "options": [
+      "Opposite",
+      "Alternate",
+      "Whorled with three or more leaves",
+      "Parallel venation"
+    ],
+    "answer": 0,
+    "solution": "Two leaves at a node opposite each other define this arrangement.",
+    "distractorRationales": [
+      "Two leaves at a node opposite each other define this arrangement.",
+      "Alternate phyllotaxy has one leaf per node.",
+      "Whorled phyllotaxy has at least three leaves at a node.",
+      "Venation describes veins, not leaf arrangement."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Leaf arrangement on a stem",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-020"
+  },
+  {
+    "id": "ap26-quality-q-034",
+    "chapterId": "ap26-botany-morphology",
+    "conceptId": "ap26-botany-morphology-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "In a floral bud, each petal overlaps the next petal on one margin and is overlapped on the other. Which aestivation is described?",
+    "options": [
+      "Valvate",
+      "Twisted",
+      "Vexillary",
+      "Open without contact"
+    ],
+    "answer": 1,
+    "solution": "One margin overlaps while the other is overlapped, characteristic of twisted aestivation.",
+    "distractorRationales": [
+      "Valvate margins touch without overlapping.",
+      "One margin overlaps while the other is overlapped, characteristic of twisted aestivation.",
+      "Vexillary is a specific unequal overlapping pattern, as in pea.",
+      "The petals overlap, so they are not open without contact."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Arrangement of floral parts in a bud",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-021"
+  },
+  {
+    "id": "ap26-quality-q-035",
+    "chapterId": "ap26-botany-plant-reproduction",
+    "conceptId": "ap26-botany-plant-reproduction-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "Pollen of a flower lands on its own stigma but genetically controlled recognition prevents pollen tube growth. Which outbreeding device is operating?",
+    "options": [
+      "Dichogamy",
+      "Herkogamy",
+      "Self-incompatibility",
+      "Polyembryony"
+    ],
+    "answer": 2,
+    "solution": "Self-incompatibility rejects self pollen through genetic recognition.",
+    "distractorRationales": [
+      "Dichogamy separates maturation in time.",
+      "Herkogamy spatially separates anthers and stigma.",
+      "Self-incompatibility rejects self pollen through genetic recognition.",
+      "Polyembryony concerns multiple embryos."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Mechanisms preventing self-fertilisation",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-023"
+  },
+  {
+    "id": "ap26-quality-q-036",
+    "chapterId": "ap26-botany-plant-reproduction",
+    "conceptId": "ap26-botany-plant-reproduction-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "In some Citrus seeds, more than one embryo develops, including embryos derived from nucellar tissue. What is the name of this condition?",
+    "options": [
+      "Parthenocarpy",
+      "Geitonogamy",
+      "Double fertilisation",
+      "Polyembryony"
+    ],
+    "answer": 3,
+    "solution": "Multiple embryos within a single seed constitute polyembryony.",
+    "distractorRationales": [
+      "Parthenocarpy refers to fruit formation without fertilisation.",
+      "Geitonogamy is pollination between flowers of one plant.",
+      "Double fertilisation describes two fusion events, not the presence of multiple embryos.",
+      "Multiple embryos within a single seed constitute polyembryony."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Multiple embryos within one seed",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-024"
+  },
+  {
+    "id": "ap26-quality-q-037",
+    "chapterId": "ap26-zoology-protozoa",
+    "conceptId": "ap26-zoology-protozoa-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "In a simplified description of Euglena flagellar beating, which stroke generates the main forward thrust?",
+    "options": [
+      "Effective stroke",
+      "Recovery stroke",
+      "Cytokinesis",
+      "Nuclear division"
+    ],
+    "answer": 0,
+    "solution": "The effective stroke produces the main propulsive action against water.",
+    "distractorRationales": [
+      "The effective stroke produces the main propulsive action against water.",
+      "The recovery stroke restores the flagellum for another beat.",
+      "Cytokinesis divides the cytoplasm.",
+      "Nuclear division is not a locomotor stroke."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Effective and recovery strokes in flagellar movement",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-026"
+  },
+  {
+    "id": "ap26-quality-q-038",
+    "chapterId": "ap26-zoology-protozoa",
+    "conceptId": "ap26-zoology-protozoa-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "During ordinary asexual division of Paramecium, how is the division plane oriented relative to the long axis?",
+    "options": [
+      "Longitudinal",
+      "Transverse",
+      "Spiral",
+      "No division plane"
+    ],
+    "answer": 1,
+    "solution": "Paramecium divides across its long axis by transverse binary fission.",
+    "distractorRationales": [
+      "Longitudinal fission is characteristic of Euglena.",
+      "Paramecium divides across its long axis by transverse binary fission.",
+      "A spiral plane is not the normal division pattern.",
+      "Binary fission entails cytoplasmic division."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Orientation of binary fission in Paramecium",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-027"
+  },
+  {
+    "id": "ap26-quality-q-039",
+    "chapterId": "ap26-zoology-structure",
+    "conceptId": "ap26-zoology-structure-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "In the classical enterocoelous mode of coelom formation, where does the coelomic cavity originate?",
+    "options": [
+      "A split within a solid mesodermal mass",
+      "A persistent blastocoel without full mesodermal lining",
+      "Outpocketings of the embryonic gut",
+      "The lumen of the mature gut without separation"
+    ],
+    "answer": 2,
+    "solution": "Mesodermal pouches bud from the archenteron and develop coelomic cavities.",
+    "distractorRationales": [
+      "Splitting mesoderm is schizocoely.",
+      "This describes a pseudocoelom, not enterocoely.",
+      "Mesodermal pouches bud from the archenteron and develop coelomic cavities.",
+      "The coelom is distinct from the gut lumen."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Schizocoelous versus enterocoelous formation",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-029"
+  },
+  {
+    "id": "ap26-quality-q-040",
+    "chapterId": "ap26-zoology-structure",
+    "conceptId": "ap26-zoology-structure-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "Which feature most directly distinguishes typical connective tissue from a simple epithelial sheet?",
+    "options": [
+      "All connective tissue is electrically excitable",
+      "Connective tissue never contains cells",
+      "Connective tissue always lines free surfaces",
+      "Connective tissue commonly has cells dispersed in extracellular matrix"
+    ],
+    "answer": 3,
+    "solution": "Abundant extracellular matrix separates and supports cells in many connective tissues.",
+    "distractorRationales": [
+      "Electrical excitability is characteristic of nervous and muscle tissue.",
+      "Connective tissue contains cells.",
+      "Lining surfaces is a typical epithelial function.",
+      "Abundant extracellular matrix separates and supports cells in many connective tissues."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Comparing epithelial and connective tissue functions",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa02-030"
+  }
+]

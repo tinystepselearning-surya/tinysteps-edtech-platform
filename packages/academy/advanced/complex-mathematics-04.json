@@ -1,0 +1,757 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-complex-m-sets-functions-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-01",
+        "ja26-mathematics-sets-functions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "On S={1,2,3,4,5,6}, let f(x)=7−x and g(x)=x if x is odd, 7−x if x is even. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The range of g has three elements"
+        },
+        {
+          "id": "b",
+          "text": "f∘f is the identity"
+        },
+        {
+          "id": "c",
+          "text": "g is injective"
+        },
+        {
+          "id": "d",
+          "text": "g∘g=g"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "f exchanges 1↔6,2↔5,3↔4, so f²=id. g maps each pair to its odd member; its range is {1,3,5}, all fixed under g, so g²=g. Each odd output has two preimages.",
+      "alternativeSolution": "List the disjoint complementary pairs; this simultaneously explains idempotence and lack of injectivity.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-complex-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For complex z satisfying |z−2|≤2 and |z+2|≤4, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The point z=2 is feasible"
+        },
+        {
+          "id": "b",
+          "text": "The maximum of |Im z| is 4"
+        },
+        {
+          "id": "c",
+          "text": "The maximum of Re z is 2"
+        },
+        {
+          "id": "d",
+          "text": "The minimum of Re z is 0"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "First disk gives 0≤x≤4, second gives −6≤x≤2. Thus 0≤x≤2 with both endpoints feasible on real axis. First disk bounds |y|≤2; y=2 at x=2 violates second disk, so maximum cannot be 4.",
+      "alternativeSolution": "Project each disk onto the real axis and verify endpoint feasibility rather than assuming intersection of projections suffices.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-quadratics-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02",
+        "ja26-mathematics-quadratics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For real t, both distinct roots of x²−tx+2=0 lie in (1,3). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "t=3 is admissible"
+        },
+        {
+          "id": "b",
+          "text": "The product of the roots is independent of t"
+        },
+        {
+          "id": "c",
+          "text": "t must be less than 3"
+        },
+        {
+          "id": "d",
+          "text": "t must exceed 2√2"
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Distinct positive roots require t>2√2. The smaller root exceeds 1 only if f(1)>0 with vertex beyond 1, giving 3−t>0. Under 2√2<t<3, larger root <2, since product 2 and smaller >1. Product fixed at 2. At t=3 roots 1 and 2 violate strict bound.",
+      "alternativeSolution": "Write smaller root u∈(1,√2), larger 2/u∈(√2,2). Sum u+2/u decreases from 3 to 2√2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-progressions-04",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-progressions",
+      "conceptIds": [
+        "ja26-mathematics-progressions-01",
+        "ja26-mathematics-progressions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A positive geometric sequence has first term a, ratio 0<r<1, sum S and sum of squares Q. Suppose Q/S²=1/5. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "r=2/3"
+        },
+        {
+          "id": "b",
+          "text": "Q=S²/3"
+        },
+        {
+          "id": "c",
+          "text": "a=S/3"
+        },
+        {
+          "id": "d",
+          "text": "The sum of cubes is S³/9"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Q/S²=(1−r)/(1+r)=1/5 yields r=2/3 and a=S(1−r)=S/3. Sum of cubes=a³/(1−r³)=S³/19, not S³/9.",
+      "alternativeSolution": "Normalize all terms by S; the geometric distribution weights are (1−r)r^n.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-counting-05",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Six distinct letters A,B,C,D,E,F are arranged in a row. A precedes B; C and D must be adjacent. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly 12 valid arrangements have C first"
+        },
+        {
+          "id": "b",
+          "text": "There are 120 valid arrangements"
+        },
+        {
+          "id": "c",
+          "text": "Exactly 120 valid arrangements have C preceding D"
+        },
+        {
+          "id": "d",
+          "text": "Exactly 60 valid arrangements have C preceding D"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Treat CD as a block with two orientations; total 2·5!/2=120. C first forces D second, leaving four letters in 4!/2=12 arrangements. Exactly half have C before D, 60.",
+      "alternativeSolution": "Pair arrangements by swapping A and B or by swapping C and D, noting no fixed points.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-binomial-06",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-01",
+        "ja26-mathematics-binomial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let P(x)=(1+x)^6(1−x)^4. Which statements about coefficients c_k of x^k hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "c₁₀=1"
+        },
+        {
+          "id": "b",
+          "text": "c₃=+8"
+        },
+        {
+          "id": "c",
+          "text": "c₁=2"
+        },
+        {
+          "id": "d",
+          "text": "c₂=−3"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Factor P=(1+x)^2(1−x²)^4. c₁=2, c₂=1−4=−3, c₃=2(−4)=−8, leading term x²·x⁸ has coefficient 1.",
+      "alternativeSolution": "Convolution of the degree-two factor with an even polynomial isolates odd coefficients.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-matrices-07",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02",
+        "ja26-mathematics-matrices-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let A be a real 2×2 skew-symmetric matrix with A₁₂=3 and let B=I+A. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For every real vector v, |Bv|=√10|v|"
+        },
+        {
+          "id": "b",
+          "text": "BᵀB=10I"
+        },
+        {
+          "id": "c",
+          "text": "B⁻¹=Bᵀ"
+        },
+        {
+          "id": "d",
+          "text": "det B=10"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "A=[[0,3],[−3,0]] has A²=−9I. BᵀB=(I−A)(I+A)=I−A²=10I. det B=1+9=10; norm relation follows from vᵀBᵀBv. B⁻¹=Bᵀ/10, not Bᵀ.",
+      "alternativeSolution": "Directly compute B=[[1,3],[−3,1]], whose columns are orthogonal and each has squared length 10.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-probability-08",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A box is selected uniformly from A (3 red,1 blue) and B (1 red,3 blue). Two balls are drawn without replacement. Given exactly one red, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The chance that the next draw is red is 1/2"
+        },
+        {
+          "id": "b",
+          "text": "The first two colours are independent conditional on a fixed box"
+        },
+        {
+          "id": "c",
+          "text": "Posterior probabilities of A and B remain equal"
+        },
+        {
+          "id": "d",
+          "text": "The chance the next draw is red is 3/4"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Both boxes give exactly one red with probability 3/6=1/2, so posterior unchanged. Remaining A has 2 red, B has 0 red; predictive probability .5. Without replacement, successive colours are not independent in either fixed box.",
+      "alternativeSolution": "Use symmetry under swapping colour labels and boxes; the evidence is invariant.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-trigonometry-09",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "conceptIds": [
+        "ja26-mathematics-trigonometry-01",
+        "ja26-mathematics-trigonometry-02",
+        "ja26-mathematics-trigonometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For x∈[0,2π), consider sin 2x=cos x. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All solutions have sin x=1/2"
+        },
+        {
+          "id": "b",
+          "text": "There are exactly four solutions"
+        },
+        {
+          "id": "c",
+          "text": "x=π/6 and 5π/6 are solutions"
+        },
+        {
+          "id": "d",
+          "text": "x=π/2 and 3π/2 are solutions"
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Equation cos x(2sin x−1)=0; cos x=0 gives two solutions, sin x=1/2 gives two distinct others. Dividing by cos x would lose roots.",
+      "alternativeSolution": "Check the two factor-zero cases separately and their disjointness.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-conics-10",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01",
+        "ja26-mathematics-conics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For ellipse x²/16+y²/7=1, let P be a first-quadrant point with distance 5/2 from the right focus. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P has x-coordinate 2"
+        },
+        {
+          "id": "b",
+          "text": "The slope of its tangent is −7x/(16y)"
+        },
+        {
+          "id": "c",
+          "text": "P has y-coordinate √21/2"
+        },
+        {
+          "id": "d",
+          "text": "Its distance from the left focus is 5/2"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "a=4,c=3,e=3/4. Right focal distance 4−(3/4)x=2.5 gives x=2. Then y²=7(1−1/4)=21/4. Implicit derivative is −7x/(16y). Left focal distance is 8−2.5=5.5.",
+      "alternativeSolution": "Parametrize x=4cosθ, y=√7sinθ; cosθ=1/2 follows from focal distance.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-differential-11",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-01",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A continuous quartic y=x⁴−4x² is restricted to the closed interval from −3 to 3. Evaluate its absolute extrema and stationary-point classification. Which assertions are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The global maximum is 45"
+        },
+        {
+          "id": "b",
+          "text": "The global minimum is −4"
+        },
+        {
+          "id": "c",
+          "text": "The origin is a local minimum"
+        },
+        {
+          "id": "d",
+          "text": "There are three interior stationary points"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "f′=4x(x²−2); stationary at 0,±√2, values 0,−4. Endpoints give 81−36=45. f″(0)=−8, hence local maximum.",
+      "alternativeSolution": "Write f=(x²−2)²−4; over x²∈[0,9] the minimum and maximum follow directly.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-integral-12",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "The curve y=x²−x crosses the horizontal axis twice within the interval from −1 to 2. Compare its signed accumulation with the total unsigned area on that interval. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The portion below the axis has area 1/6"
+        },
+        {
+          "id": "b",
+          "text": "The geometric area equals the signed integral"
+        },
+        {
+          "id": "c",
+          "text": "The signed integral is 3/2"
+        },
+        {
+          "id": "d",
+          "text": "The geometric area between the graph and axis is 11/6"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Antiderivative x³/3−x²/2; integral F(2)−F(−1)=2/3+5/6=3/2. On (0,1), integral −1/6, so absolute area=3/2+2/6=11/6.",
+      "alternativeSolution": "Partition at 0 and 1; sum absolute values of the three signed integrals.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-sets-functions-13",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-02",
+        "ja26-mathematics-sets-functions-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "On the integers 1 through 12, define x~y iff x−y is divisible by 4. How many ordered pairs (x,y) satisfy x~y and x≠y?",
+      "correct": "24",
+      "solution": "Four residue classes each contain three integers. Each class supplies 3×2 ordered distinct pairs; total 24.",
+      "alternativeSolution": "Count two possible partners for each of 12 starting elements.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-complex-14",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "The complex roots of z³=8 form an equilateral triangle. Find the squared distance between its circumcentre and the midpoint of any side.",
+      "correct": "1",
+      "solution": "Vertices lie on radius 2 circle, subtending 120°. The midpoint has modulus 2 cos60°=1; square 1.",
+      "alternativeSolution": "For two vertices, midpoint=(z₁+z₂)/2=−z₃/2 since sum of roots is zero; modulus 1.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-quadratics-15",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Let positive roots α,β of x²−sx+1=0 satisfy α²+β²=7. Find (α−β)^4.",
+      "correct": "25",
+      "solution": "αβ=1 and α²+β²=7, so (α−β)²=7−2=5, fourth power 25. Positivity is consistent with s=3.",
+      "alternativeSolution": "Sum squared s²=9, discriminant s²−4=5.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-logarithms-16",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-logarithms",
+      "conceptIds": [
+        "ja26-mathematics-logarithms-01",
+        "ja26-mathematics-logarithms-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Find the sum of all real x>1 satisfying log₂(x−1)+log₂(x+2)=log₂(2x+4).",
+      "correct": "3",
+      "solution": "Domain x>1 ensures x+2 positive. Equality gives (x−1)(x+2)=2(x+2), hence x=3 only.",
+      "alternativeSolution": "Right side log₂2+log₂(x+2); cancel common logarithm, giving log₂(x−1)=1.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-counting-17",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Five distinct people sit in a row. A and B must not be adjacent, while C must sit to the left of D. How many arrangements satisfy both?",
+      "correct": "36",
+      "solution": "Avoiding AB adjacency gives 5!−2·4!=72. Swapping C,D preserves AB condition and pairs each order, so half=36.",
+      "alternativeSolution": "Of 60 arrangements with C before D, 24 have AB adjacent (ordered block two orientations and C/D order half).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-matrices-18",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A symmetric 3×3 matrix has diagonal entries 4 and off-diagonal entries −1. Find the determinant of its inverse multiplied by 100.",
+      "correct": "2",
+      "solution": "A=5I−J; eigenvalues 2 on all-ones direction and 5 twice on sum-zero plane. det=2·25=50. Inverse determinant=1/50, scaled 2.",
+      "alternativeSolution": "Row operation or cofactor expansion gives determinant 64−12−2=50.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-probability-19",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A fair coin is tossed four times. Given the number of heads is even, find twice the conditional expectation of the number of heads.",
+      "correct": "4",
+      "solution": "Even-head outcomes 0,2,4 with counts 1,6,1. Expected value=(0+12+4)/8=2. Twice=4.",
+      "alternativeSolution": "Complement every toss; parity remains even and head count maps k to 4−k, forcing mean 2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-lines-20",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-lines",
+      "conceptIds": [
+        "ja26-mathematics-lines-01",
+        "ja26-mathematics-lines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Triangle vertices are A=(0,0), B=(8,0), C=(3,6). Let H be its orthocentre and G its centroid. Find 36 times |HG|².",
+      "correct": "25",
+      "solution": "Altitude from C has equation x=3. AC has slope 2, so the altitude from B is y=−(x−8)/2. Thus H=(3,5/2). G=(11/3,2). Squared separation is (−2/3)²+(1/2)²=25/36; scaled result 25.",
+      "calibrationStatus": "pending-independent-review",
+      "alternativeSolution": "The circumcentre O=(4,7/4) follows from equal squared distances to A,B,C. Euler's vector relation H=A+B+C−2O gives H=(3,5/2). Subtract G=(11/3,2) and square to obtain 25/36."
+    },
+    {
+      "id": "ja-complex-m-circles-21",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-circles",
+      "conceptIds": [
+        "ja26-mathematics-circles-01",
+        "ja26-mathematics-circles-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two circles x²+y²=25 and (x−6)²+y²=25 intersect at P,Q. Find the area of triangle formed by their common chord and the origin.",
+      "correct": "12",
+      "solution": "Radical axis x=3; y=±4, chord length 8. Distance from origin to chord=3; area=½×8×3=12.",
+      "alternativeSolution": "Equal radii put chord at perpendicular bisector of centres; use right triangle 3-4-5.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-spatial-22",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-01",
+        "ja26-mathematics-spatial-02",
+        "ja26-mathematics-spatial-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Lines L₁=(1,0,0)+s(1,1,0) and L₂=(0,0,2)+t(1,−1,0) are given. Find squared shortest distance.",
+      "correct": "4",
+      "solution": "Directions cross to (0,0,−2); scalar triple formula distance=|(-1,0,2)·(0,0,−2)|/2=2, squared 4.",
+      "alternativeSolution": "Their xy projections intersect and z separation is constantly 2, attained at the projected intersection.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-integral-23",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "The line y=x+2 intersects the parabola y=x² at two points. A vertical line x=0 splits their bounded region into two parts. Find six times the area of the smaller part.",
+      "correct": "7",
+      "solution": "Intersections satisfy x²−x−2=0, giving −1,2. Line lies above parabola between intersections. Left area=∫₋₁⁰(x+2−x²)dx=7/6; right area=∫₀²(x+2−x²)dx=10/3. Smaller left part scaled by 6 gives 7.",
+      "alternativeSolution": "Evaluate antiderivative x²/2+2x−x³/3 at −1,0,2 and compare the two positive differences.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-complex-m-ode-24",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-02",
+        "ja26-mathematics-ode-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A differentiable positive function y obeys dy/dx=−2xy for real x, with y(0)=8. Find the ratio y(1)²/y(√2).",
+      "correct": "8",
+      "solution": "Separate variables: ln y=−x²+C. Initial value gives y=8e^(−x²). Then y(1)²/y(√2)=64e⁻²/(8e⁻²)=8.",
+      "alternativeSolution": "Because (ln y)′=−2x, the logarithm of the requested ratio is 2(ln8−1)−(ln8−2)=ln8.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}

@@ -1,0 +1,1396 @@
+[
+  {
+    "id": "ap26-bank-math-020",
+    "expectedStem": "Find the polynomial part when (x²+3x+4)/(x+1) is divided.",
+    "expectedOptions": [
+      "x+3",
+      "x−2",
+      "x²+2",
+      "x+2"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Multiplying (x+1)(x+2)=x²+3x+2 leaves remainder 2.",
+    "expectedChapterId": "ap26-mathematics-partial-fractions",
+    "expectedConceptId": "ap26-mathematics-partial-fractions-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Divide x²+3x+4 by x+1: quotient x+2, remainder 2.",
+    "optionRationales": [
+      "Gives x²+4x+3.",
+      "Gives x²−x−2.",
+      "Quotient degree must be one.",
+      "Multiplying by divisor leaves constant remainder 2."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Improper rational expression division",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-041",
+    "expectedStem": "Which locus is equidistant from (2,0) and (−2,0)?",
+    "expectedOptions": [
+      "x=0",
+      "y=0",
+      "x=2",
+      "y=x"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Equate squared distances: (x−2)²+y²=(x+2)²+y², yielding x=0.",
+    "expectedChapterId": "ap26-mathematics-locus",
+    "expectedConceptId": "ap26-mathematics-locus-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Equate squared distances: (x−2)²+y²=(x+2)²+y² gives x=0.",
+    "optionRationales": [
+      "All points on y-axis equidistant.",
+      "Only origin on this line satisfies.",
+      "Closer to (2,0).",
+      "Only its intersection with x=0 qualifies."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Perpendicular bisector locus",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-042",
+    "expectedStem": "A point is at distance 3 from the origin. Which equation describes its locus?",
+    "expectedOptions": [
+      "x²−y²=9",
+      "x²+y²=9",
+      "x²+y²=3",
+      "x+y=3"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The distance formula gives √(x²+y²)=3, hence squared distance 9.",
+    "expectedChapterId": "ap26-mathematics-locus",
+    "expectedConceptId": "ap26-mathematics-locus-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Distance √(x²+y²)=3 implies x²+y²=9.",
+    "optionRationales": [
+      "Hyperbola, not fixed radius.",
+      "Correct radius-three circle.",
+      "Radius √3.",
+      "Straight line, not circle."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Fixed-distance locus",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-043",
+    "expectedStem": "The origin is shifted to (2,3) without rotation. Find the new coordinates of (5,7).",
+    "expectedOptions": [
+      "(−3,−4)",
+      "(5,7)",
+      "(3,4)",
+      "(7,10)"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Subtract the new origin from the old coordinates.",
+    "expectedChapterId": "ap26-mathematics-axes",
+    "expectedConceptId": "ap26-mathematics-axes-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "New coordinates equal old minus new origin: (5−2,7−3)=(3,4).",
+    "optionRationales": [
+      "Reverses displacement.",
+      "Does not shift origin.",
+      "Correct translation.",
+      "Adds shift instead of subtracting."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Translation of coordinate axes",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-044",
+    "expectedStem": "Axes rotate anticlockwise by 90°. Find the new coordinates of old point (2,5).",
+    "expectedOptions": [
+      "(−5,2)",
+      "(2,5)",
+      "(−2,−5)",
+      "(5,−2)"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "For axes rotation, X=x cosθ+y sinθ=y and Y=−x sinθ+y cosθ=−x.",
+    "expectedChapterId": "ap26-mathematics-axes",
+    "expectedConceptId": "ap26-mathematics-axes-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "New basis vectors are (0,1) and (−1,0), so dot products with (2,5) give (5,−2).",
+    "optionRationales": [
+      "Corresponds to rotating point anticlockwise.",
+      "No change of basis.",
+      "Half-turn, not quarter-turn.",
+      "Correct passive coordinate rotation."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Rotation of coordinate axes",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-045",
+    "expectedStem": "Find the slope of the line 3x−2y+8=0.",
+    "expectedOptions": [
+      "3/2",
+      "−3/2",
+      "2/3",
+      "−2/3"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Rearrange to y=(3/2)x+4.",
+    "expectedChapterId": "ap26-mathematics-straight-lines",
+    "expectedConceptId": "ap26-mathematics-straight-lines-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Rearrange y=(3/2)x+4.",
+    "optionRationales": [
+      "Correct coefficient of x.",
+      "Wrong sign.",
+      "Reciprocal of slope.",
+      "Negative reciprocal."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Slope of a straight line",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-046",
+    "expectedStem": "Find the perpendicular distance of (1,2) from 3x+4y−1=0.",
+    "expectedOptions": [
+      "5",
+      "2",
+      "1",
+      "10"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Distance = absolute value of (3+8−1) divided by √(9+16) = 10/5 = 2.",
+    "expectedChapterId": "ap26-mathematics-straight-lines",
+    "expectedConceptId": "ap26-mathematics-straight-lines-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Distance=abs(3×1+4×2−1)/√(9+16)=10/5=2.",
+    "optionRationales": [
+      "Normal magnitude only.",
+      "Correct distance.",
+      "Not numerator divided by norm.",
+      "Numerator without normalizing."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Point-to-line distance",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-047",
+    "expectedStem": "Which pair of lines is represented by x²−y²=0?",
+    "expectedOptions": [
+      "y=x and y=2x",
+      "x=1 and y=1",
+      "y=x and y=−x",
+      "x=0 and y=0"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Factor as (x−y)(x+y)=0.",
+    "expectedChapterId": "ap26-mathematics-line-pairs",
+    "expectedConceptId": "ap26-mathematics-line-pairs-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "x²−y²=(x−y)(x+y)=0 gives y=±x.",
+    "optionRationales": [
+      "Second line wrong.",
+      "Neither is a factor line.",
+      "Correct two factors.",
+      "Coordinate axes correspond to xy=0."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Factorization of homogeneous line pair",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-048",
+    "expectedStem": "What is the distance between parallel lines y=2 and y=7?",
+    "expectedOptions": [
+      "9",
+      "2",
+      "7",
+      "5"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Both lines are horizontal, so perpendicular separation equals the absolute difference 7−2=5.",
+    "expectedChapterId": "ap26-mathematics-line-pairs",
+    "expectedConceptId": "ap26-mathematics-line-pairs-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Perpendicular displacement is abs(7−2)=5.",
+    "optionRationales": [
+      "Sum of intercepts.",
+      "First intercept.",
+      "Second intercept.",
+      "Correct separation."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Separation of horizontal parallel lines",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-049",
+    "expectedStem": "Find the radius of x²+y²−6x+4y−12=0.",
+    "expectedOptions": [
+      "5",
+      "3",
+      "√12",
+      "√13"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Complete squares: (x−3)²+(y+2)²=25.",
+    "expectedChapterId": "ap26-mathematics-circles",
+    "expectedConceptId": "ap26-mathematics-circles-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Rewrite (x−3)²+(y+2)²=12+9+4=25; radius 5.",
+    "optionRationales": [
+      "Correct positive radius.",
+      "Centre coordinate, not radius.",
+      "Ignores completing-square additions.",
+      "Uses centre norm only."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Completing square for a circle",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-050",
+    "expectedStem": "A circle of radius 5 has a chord at distance 3 from its centre. Find chord length.",
+    "expectedOptions": [
+      "10",
+      "8",
+      "4",
+      "6"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Half chord=√(25−9)=4, so total length is 8.",
+    "expectedChapterId": "ap26-mathematics-circles",
+    "expectedConceptId": "ap26-mathematics-circles-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Half chord=√(25−9)=4, full chord=8.",
+    "optionRationales": [
+      "Diameter only for central chord.",
+      "Correct twice half chord.",
+      "Half chord only.",
+      "Twice centre distance."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Chord length from centre distance",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-051",
+    "expectedStem": "Find the radical axis of x²+y²=9 and (x−2)²+y²=9.",
+    "expectedOptions": [
+      "x=2",
+      "y=0",
+      "x=1",
+      "y=1"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Subtract equations to obtain 4x−4=0.",
+    "expectedChapterId": "ap26-mathematics-circle-systems",
+    "expectedConceptId": "ap26-mathematics-circle-systems-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Subtract equal circle powers: x²−(x−2)²=4x−4=0.",
+    "optionRationales": [
+      "At centre of second circle, powers unequal.",
+      "Does not ensure equal powers.",
+      "Correct vertical bisector.",
+      "Does not ensure equal powers."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Radical axis",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-052",
+    "expectedStem": "Two circles of radii 3 and 4 intersect, with centre separation √13. Find the acute angle between their tangents at an intersection.",
+    "expectedOptions": [
+      "30°",
+      "45°",
+      "90°",
+      "60°"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The angle between radii at their intersection satisfies cos θ=(9+16−13)/(2×3×4)=1/2. Thus θ=60°, also the acute angle between their perpendicular tangents.",
+    "expectedChapterId": "ap26-mathematics-circle-systems",
+    "expectedConceptId": "ap26-mathematics-circle-systems-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Cosine rule gives cos θ=(9+16−13)/24=.5; the corresponding acute tangent angle is 60°.",
+    "optionRationales": [
+      "Cos 30° is √3/2.",
+      "Cos 45° is √2/2.",
+      "Requires d²=25.",
+      "Correct cosine-rule angle."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Angle of intersecting circles",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-053",
+    "expectedStem": "Find the focus of y²=12x.",
+    "expectedOptions": [
+      "(3,0)",
+      "(0,3)",
+      "(6,0)",
+      "(−3,0)"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Compare with y²=4ax: a=3.",
+    "expectedChapterId": "ap26-mathematics-parabola",
+    "expectedConceptId": "ap26-mathematics-parabola-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "mathematics",
+    "reason": "Compare y²=4ax: a=3 and focus (3,0).",
+    "optionRationales": [
+      "Correct focus.",
+      "Swaps axes.",
+      "Uses 2a.",
+      "Focus on wrong side."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Focus of standard parabola",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-054",
+    "expectedStem": "Find the length of the latus rectum of x²=8y.",
+    "expectedOptions": [
+      "16",
+      "8",
+      "2",
+      "4"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "For x²=4ay, a=2 and latus rectum length is 4a=8.",
+    "expectedChapterId": "ap26-mathematics-parabola",
+    "expectedConceptId": "ap26-mathematics-parabola-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "For x²=4ay with a=2, the focal chord length is 4a=8.",
+    "optionRationales": [
+      "Twice full chord.",
+      "Correct length.",
+      "Focal distance.",
+      "Half chord."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Latus rectum length",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-055",
+    "expectedStem": "Find the eccentricity of x²/25+y²/9=1.",
+    "expectedOptions": [
+      "5/4",
+      "2/5",
+      "4/5",
+      "3/5"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "c²=a²−b²=16, so e=c/a=4/5.",
+    "expectedChapterId": "ap26-mathematics-ellipse",
+    "expectedConceptId": "ap26-mathematics-ellipse-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "a=5,b=3,c=√(25−9)=4; e=c/a=4/5.",
+    "optionRationales": [
+      "Inverts ratio.",
+      "Uses wrong focal distance.",
+      "Correct ratio.",
+      "Uses b/a, not c/a."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ellipse eccentricity",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-056",
+    "expectedStem": "Find the radius of the auxiliary circle of x²/16+y²/4=1.",
+    "expectedOptions": [
+      "2",
+      "√20",
+      "8",
+      "4"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The auxiliary circle of the ellipse has radius equal to its semi-major axis a=4.",
+    "expectedChapterId": "ap26-mathematics-ellipse",
+    "expectedConceptId": "ap26-mathematics-ellipse-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "mathematics",
+    "reason": "Auxiliary circle uses semimajor axis a=√16=4.",
+    "optionRationales": [
+      "Semiminor axis.",
+      "Not semimajor axis.",
+      "Major-axis length.",
+      "Correct radius."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Auxiliary circle of an ellipse",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-057",
+    "expectedStem": "Find the asymptotes of x²/9−y²/16=1.",
+    "expectedOptions": [
+      "y=±(4/3)x",
+      "y=±(3/4)x",
+      "y=±x",
+      "y=±4x"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "For standard hyperbola, slopes are ±b/a=±4/3.",
+    "expectedChapterId": "ap26-mathematics-hyperbola",
+    "expectedConceptId": "ap26-mathematics-hyperbola-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Set homogeneous quadratic part to zero: x²/9=y²/16, hence y=±4x/3.",
+    "optionRationales": [
+      "Correct ratio b/a.",
+      "Inverts ratio.",
+      "Only for equal semiaxes.",
+      "Omits denominator 3."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hyperbola asymptotes",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-058",
+    "expectedStem": "Which line is tangent at the right-hand vertex of x²/9−y²/16=1?",
+    "expectedOptions": [
+      "y=0",
+      "x=3",
+      "x=−3",
+      "y=4"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The right-hand vertex is (3,0). The tangent there is perpendicular to the horizontal transverse axis, hence x=3.",
+    "expectedChapterId": "ap26-mathematics-hyperbola",
+    "expectedConceptId": "ap26-mathematics-hyperbola-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Implicit differentiation yields a vertical tangent at (3,0), equivalently xx₀/9−yy₀/16=1 gives x=3.",
+    "optionRationales": [
+      "Horizontal transverse axis, not tangent.",
+      "Correct right vertex tangent.",
+      "Tangent at left vertex.",
+      "Horizontal line not tangent there."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Tangent at hyperbola vertex",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-059",
+    "expectedStem": "Find the centroid of points (0,0,0), (3,6,0), (6,0,9).",
+    "expectedOptions": [
+      "(3,3,3)",
+      "(2,3,3)",
+      "(3,2,3)",
+      "(9,6,9)"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Average the three coordinates separately.",
+    "expectedChapterId": "ap26-mathematics-space-coordinates",
+    "expectedConceptId": "ap26-mathematics-space-coordinates-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Average each coordinate: (9/3,6/3,9/3)=(3,2,3).",
+    "optionRationales": [
+      "Incorrect y average.",
+      "Incorrect x and y averages.",
+      "Correct componentwise mean.",
+      "Sum, not mean."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Centroid in three dimensions",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-060",
+    "expectedStem": "Find the distance between (1,2,3) and (4,6,3).",
+    "expectedOptions": [
+      "7",
+      "√7",
+      "25",
+      "5"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Difference vector (3,4,0) has magnitude √(9+16)=5.",
+    "expectedChapterId": "ap26-mathematics-space-coordinates",
+    "expectedConceptId": "ap26-mathematics-space-coordinates-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "√((4−1)²+(6−2)²+(3−3)²)=√25=5.",
+    "optionRationales": [
+      "Manhattan distance.",
+      "Not square root of squared differences.",
+      "Squared distance.",
+      "Correct Euclidean distance."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Euclidean distance in space",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-061",
+    "expectedStem": "For direction ratios 2,−3,6, find the positive-length-normalized direction cosines.",
+    "expectedOptions": [
+      "(2/7,−3/7,6/7)",
+      "(2/11,−3/11,6/11)",
+      "(2,−3,6)",
+      "(2/5,−3/5,6/5)"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Magnitude=√(4+9+36)=7; divide all ratios by 7.",
+    "expectedChapterId": "ap26-mathematics-direction-cosines",
+    "expectedConceptId": "ap26-mathematics-direction-cosines-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Norm=√(4+9+36)=7; divide each by 7.",
+    "optionRationales": [
+      "Correct unit vector.",
+      "Sum of absolute components, not norm.",
+      "Not normalized.",
+      "Norm not 5."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Normalizing direction ratios",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-062",
+    "expectedStem": "A unit direction has l=1/3, m=2/3 and positive n. Find n.",
+    "expectedOptions": [
+      "4/9",
+      "2/3",
+      "1/3",
+      "√5/3"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "l²+m²+n²=1 gives n²=1−5/9=4/9.",
+    "expectedChapterId": "ap26-mathematics-direction-cosines",
+    "expectedConceptId": "ap26-mathematics-direction-cosines-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "n²=1−1/9−4/9=4/9; positive n=2/3.",
+    "optionRationales": [
+      "Squared value.",
+      "Correct positive root.",
+      "Wrong magnitude.",
+      "Fails sum of squares identity."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Direction cosine identity",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-063",
+    "expectedStem": "Which plane passes through (1,2,3) with normal (2,0,1)?",
+    "expectedOptions": [
+      "x+2y+z−8=0",
+      "2x+y−5=0",
+      "2x+z−5=0",
+      "2x+z+5=0"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Use 2(x−1)+(z−3)=0.",
+    "expectedChapterId": "ap26-mathematics-planes",
+    "expectedConceptId": "ap26-mathematics-planes-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "2(x−1)+0(y−2)+(z−3)=0 simplifies to 2x+z−5=0.",
+    "optionRationales": [
+      "Wrong normal.",
+      "Wrong normal and point condition.",
+      "Correct normal and point.",
+      "Wrong sign of constant."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cartesian plane from a normal",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-064",
+    "expectedStem": "Find the angle between planes x+y=1 and x−y=2.",
+    "expectedOptions": [
+      "0°",
+      "45°",
+      "60°",
+      "90°"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Normal vectors (1,1,0) and (1,−1,0) have zero dot product.",
+    "expectedChapterId": "ap26-mathematics-planes",
+    "expectedConceptId": "ap26-mathematics-planes-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Normals (1,1,0) and (1,−1,0) have dot product zero.",
+    "optionRationales": [
+      "Would require parallel normals.",
+      "Dot product not cos45° times norms.",
+      "Dot product not cos60° times norms.",
+      "Correct perpendicular planes."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Angle between planes",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-065",
+    "expectedStem": "Evaluate lim x→0 sin(5x)/x.",
+    "expectedOptions": [
+      "5",
+      "1",
+      "0",
+      "1/5"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Rewrite as 5 sin(5x)/(5x); the standard limit is 1.",
+    "expectedChapterId": "ap26-mathematics-limits",
+    "expectedConceptId": "ap26-mathematics-limits-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "With u=5x, sin(5x)/x=5 sin u/u tends to 5 in radians.",
+    "optionRationales": [
+      "Correct factor.",
+      "Omits factor 5.",
+      "Substitutes numerator alone.",
+      "Inverts factor."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Standard sine limit",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-066",
+    "expectedStem": "For f(x)=x² when x≠2 and f(2)=k, find k for continuity at 2.",
+    "expectedOptions": [
+      "8",
+      "4",
+      "2",
+      "0"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Continuity requires f(2)=lim x→2 x²=4.",
+    "expectedChapterId": "ap26-mathematics-limits",
+    "expectedConceptId": "ap26-mathematics-limits-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Continuity requires k=lim x²=2²=4.",
+    "optionRationales": [
+      "Cube rather than square.",
+      "Correct limiting value.",
+      "Input rather than output.",
+      "Not limiting value."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Continuity at a point",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-067",
+    "expectedStem": "Differentiate ln(3x+1) for x>−1/3.",
+    "expectedOptions": [
+      "3 ln x",
+      "1/x",
+      "3/(3x+1)",
+      "1/(3x+1)"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Apply the chain rule: derivative of ln u is u′/u, with u′=3.",
+    "expectedChapterId": "ap26-mathematics-derivatives",
+    "expectedConceptId": "ap26-mathematics-derivatives-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "d ln(3x+1)/dx=3/(3x+1).",
+    "optionRationales": [
+      "Does not differentiate logarithm.",
+      "Ignores inner offset.",
+      "Correct chain rule.",
+      "Omits inner derivative."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Logarithmic chain rule",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-068",
+    "expectedStem": "Find the second derivative of x⁴−2x².",
+    "expectedOptions": [
+      "4x³−4x",
+      "12x−4",
+      "4x²−2",
+      "12x²−4"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "First derivative is 4x³−4x; differentiate again.",
+    "expectedChapterId": "ap26-mathematics-derivatives",
+    "expectedConceptId": "ap26-mathematics-derivatives-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "First derivative 4x³−4x; second 12x²−4.",
+    "optionRationales": [
+      "First derivative only.",
+      "Wrong power of x.",
+      "Does not apply power rule twice.",
+      "Correct second derivative."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Second derivative",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-069",
+    "expectedStem": "A circle's radius increases at 2 cm/s. At radius 3 cm find the rate of area increase.",
+    "expectedOptions": [
+      "12π cm²/s",
+      "6π cm²/s",
+      "9π cm²/s",
+      "4π cm²/s"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Differentiate A=πr²: dA/dt=2πr dr/dt=12π.",
+    "expectedChapterId": "ap26-mathematics-derivative-applications",
+    "expectedConceptId": "ap26-mathematics-derivative-applications-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "A=πr² gives dA/dt=2πr dr/dt=2π×3×2=12π.",
+    "optionRationales": [
+      "Correct rate.",
+      "Omits radial speed.",
+      "Area at r=3.",
+      "Omits radius factor."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Related rate of circle area",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-070",
+    "expectedStem": "At what x does f(x)=x³−3x have a local minimum?",
+    "expectedOptions": [
+      "3",
+      "1",
+      "−1",
+      "0"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "f′=3x²−3 vanishes at ±1. f″=6x is positive at 1.",
+    "expectedChapterId": "ap26-mathematics-derivative-applications",
+    "expectedConceptId": "ap26-mathematics-derivative-applications-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "f′=3(x²−1)=0 at ±1; f″=6x positive at 1.",
+    "optionRationales": [
+      "Not stationary.",
+      "Correct local minimum.",
+      "Local maximum.",
+      "Not stationary."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Classifying stationary points",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-071",
+    "expectedStem": "Evaluate ∫2x cos(x²) dx.",
+    "expectedOptions": [
+      "2sin x+C",
+      "−sin(x²)+C",
+      "sin(x²)+C",
+      "cos(x²)+C"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Set u=x², du=2x dx; integrate cos u to sin u.",
+    "expectedChapterId": "ap26-mathematics-integration",
+    "expectedConceptId": "ap26-mathematics-integration-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "u=x², du=2x dx; integral cos u du=sin u+C.",
+    "optionRationales": [
+      "Wrong argument and factor.",
+      "Derivative has wrong sign.",
+      "Correct antiderivative.",
+      "Derivative gives −2x sin(x²)."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Integration by substitution",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-072",
+    "expectedStem": "Evaluate ∫1/[x(x+1)] dx on x>0.",
+    "expectedOptions": [
+      "ln x+ln(x+1)+C",
+      "1/x+C",
+      "ln(x²+x)+C",
+      "ln x−ln(x+1)+C"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Decompose as 1/x−1/(x+1), then integrate both terms.",
+    "expectedChapterId": "ap26-mathematics-integration",
+    "expectedConceptId": "ap26-mathematics-integration-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "1/[x(x+1)]=1/x−1/(x+1); integrate for positive x.",
+    "optionRationales": [
+      "Sum has wrong numerator.",
+      "Derivative −1/x².",
+      "Derivative (2x+1)/[x(x+1)].",
+      "Correct difference of logarithms."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Integration by partial fractions",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-073",
+    "expectedStem": "Evaluate ∫₀² 3x² dx.",
+    "expectedOptions": [
+      "8",
+      "12",
+      "4",
+      "6"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Antiderivative x³ gives 8−0.",
+    "expectedChapterId": "ap26-mathematics-definite-integrals",
+    "expectedConceptId": "ap26-mathematics-definite-integrals-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Antiderivative is x³; evaluate 2³−0³=8.",
+    "optionRationales": [
+      "Correct definite integral.",
+      "Not x³ at upper bound.",
+      "Incorrect exponent.",
+      "Not upper minus lower primitive."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Fundamental theorem of calculus",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-074",
+    "expectedStem": "Find the area under y=2x from x=1 to x=3.",
+    "expectedOptions": [
+      "9",
+      "8",
+      "4",
+      "6"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Integrate 2x: [x²]₁³=9−1=8.",
+    "expectedChapterId": "ap26-mathematics-definite-integrals",
+    "expectedConceptId": "ap26-mathematics-definite-integrals-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Integrate 2x: [x²]₁³=9−1=8.",
+    "optionRationales": [
+      "Omits lower contribution.",
+      "Correct upper minus lower primitive.",
+      "Incorrect area.",
+      "Not the integral difference."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Area under a positive linear graph",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-075",
+    "expectedStem": "What is the order of y″+3y′+y=0?",
+    "expectedOptions": [
+      "3",
+      "0",
+      "2",
+      "1"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Order is the highest derivative present, y″.",
+    "expectedChapterId": "ap26-mathematics-differential-equations",
+    "expectedConceptId": "ap26-mathematics-differential-equations-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "mathematics",
+    "reason": "Highest derivative present is y″, order two.",
+    "optionRationales": [
+      "Confuses coefficient 3 with order.",
+      "Derivative terms are present.",
+      "Correct highest derivative.",
+      "Ignores y″."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Order of differential equation",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-076",
+    "expectedStem": "Solve dy/dx=2y with y(0)=3.",
+    "expectedOptions": [
+      "y=2e^(3x)",
+      "y=3+2x",
+      "y=e^(2x)+3",
+      "y=3e^(2x)"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Separate dy/y=2dx; y=Ce^(2x), and y(0)=3 sets C=3.",
+    "expectedChapterId": "ap26-mathematics-differential-equations",
+    "expectedConceptId": "ap26-mathematics-differential-equations-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "dy/y=2dx implies y=Ce^(2x); y(0)=3 sets C=3.",
+    "optionRationales": [
+      "Wrong initial value and exponent.",
+      "Linear function does not satisfy y′=2y.",
+      "Initial value 4, not 3.",
+      "Correct exponential solution."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Separable differential equation",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-077",
+    "expectedStem": "For which k do x+y=2 and 2x+2y=k have infinitely many solutions?",
+    "expectedOptions": [
+      "4",
+      "2",
+      "0",
+      "Any real k"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The second left side is twice the first. Its right side must also be twice 2, so k=4.",
+    "expectedChapterId": "ap26-mathematics-matrices",
+    "expectedConceptId": "ap26-mathematics-matrices-topic-2",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "mathematics",
+    "reason": "Double first equation to get 2x+2y=4, so k=4 is needed.",
+    "optionRationales": [
+      "Correct identical equation.",
+      "Parallel inconsistent lines.",
+      "Parallel inconsistent lines.",
+      "Only one k makes equations dependent."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Consistency of dependent linear equations",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-078",
+    "expectedStem": "A box is chosen equally from A and B. A has 3 red out of 4 balls; B has 1 red out of 4. Given red, find P(A).",
+    "expectedOptions": [
+      "3/8",
+      "3/4",
+      "1/2",
+      "1/4"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Bayes: P(A and red)=3/8, total red probability=3/8+1/8=1/2. Ratio=3/4.",
+    "expectedChapterId": "ap26-mathematics-probability",
+    "expectedConceptId": "ap26-mathematics-probability-topic-2",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "mathematics",
+    "reason": "P(A given red)=(.5×.75)/(.5×.75+.5×.25)=.75.",
+    "optionRationales": [
+      "Joint probability, not conditional.",
+      "Correct normalized posterior.",
+      "Prior without evidence.",
+      "Posterior for B."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Bayesian conditional probability",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-079",
+    "expectedStem": "Differentiate cosh(2x).",
+    "expectedOptions": [
+      "−2sinh(2x)",
+      "2cosh(2x)",
+      "2sinh(2x)",
+      "sinh(2x)"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Derivative of cosh u is sinh u; inner derivative is 2.",
+    "expectedChapterId": "ap26-mathematics-derivatives",
+    "expectedConceptId": "ap26-mathematics-derivatives-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "d cosh(2x)/dx=2 sinh(2x).",
+    "optionRationales": [
+      "Wrong sign.",
+      "Uses cosh instead of sinh.",
+      "Correct chain rule.",
+      "Omits factor 2."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hyperbolic chain rule",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-080",
+    "expectedStem": "Solve y′+y=1 with y(0)=0.",
+    "expectedOptions": [
+      "eˣ−1",
+      "1+e^(−x)",
+      "x",
+      "1−e^(−x)"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The integrating factor eˣ gives (eˣy)′=eˣ. Thus y=1+Ce^(−x), and C=−1.",
+    "expectedChapterId": "ap26-mathematics-differential-equations",
+    "expectedConceptId": "ap26-mathematics-differential-equations-topic-3",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "mathematics",
+    "reason": "Multiply by eˣ: (eˣy)′=eˣ, y=1+Ce^(−x); C=−1.",
+    "optionRationales": [
+      "Does not satisfy equation.",
+      "Initial value 2.",
+      "y′+y=1+x.",
+      "Correct differential equation and initial condition."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Linear first-order differential equation",
+      "sourcePages": {
+        "engineering": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  }
+]

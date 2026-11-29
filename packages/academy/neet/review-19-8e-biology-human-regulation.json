@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "neet-bio-19-3-excretion-q-01",
+      "snapshot": {
+        "stem": "Which nitrogenous waste generally needs least water for excretion?",
+        "choices": [
+          {
+            "text": "Ammonia",
+            "rationale": null
+          },
+          {
+            "text": "Urea",
+            "rationale": null
+          },
+          {
+            "text": "Ammonium chloride",
+            "rationale": null
+          },
+          {
+            "text": "Uric acid",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Uric acid. Ammonotelic animals excrete ammonia, ureotelic animals urea, and uricotelic animals uric acid; the forms differ in toxicity and water requirements.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-excretion-01"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Uric acid can be excreted as relatively water-poor paste",
+      "optionRationales": [
+        "Ammonia requires substantial water for safe elimination",
+        "Urea requires less water than ammonia but more than uric acid",
+        "Ammonium salts are soluble nitrogenous wastes",
+        "Uric acid can be excreted as relatively water-poor paste"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-excretion-q-02",
+      "snapshot": {
+        "stem": "Which structure first receives glomerular filtrate?",
+        "choices": [
+          {
+            "text": "Bowman’s capsule",
+            "rationale": null
+          },
+          {
+            "text": "Collecting duct",
+            "rationale": null
+          },
+          {
+            "text": "Ureter",
+            "rationale": null
+          },
+          {
+            "text": "Renal vein",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Bowman’s capsule. Each nephron contains a renal corpuscle and tubule. The renal corpuscle includes glomerulus and Bowman’s capsule.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Glomerular filtrate enters Bowman’s capsular space",
+      "optionRationales": [
+        "Glomerular filtrate enters Bowman’s capsular space",
+        "Collecting duct receives tubular fluid downstream",
+        "Ureter carries urine to bladder",
+        "Renal vein drains blood"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-excretion-q-03",
+      "snapshot": {
+        "stem": "What process returns filtered glucose to blood in a healthy nephron?",
+        "choices": [
+          {
+            "text": "Glomerular filtration",
+            "rationale": null
+          },
+          {
+            "text": "Tubular reabsorption",
+            "rationale": null
+          },
+          {
+            "text": "Tubular secretion",
+            "rationale": null
+          },
+          {
+            "text": "Micturition",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Tubular reabsorption. Filtration occurs across glomerular capillaries; tubular reabsorption returns substances to blood, while secretion transfers selected substances into tubular fluid.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Proximal tubular transport reabsorbs filtered glucose into blood",
+      "optionRationales": [
+        "Filtration moves plasma water and small solutes into capsule",
+        "Proximal tubular transport reabsorbs filtered glucose into blood",
+        "Secretion moves substances toward tubular fluid",
+        "Micturition empties the bladder"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-excretion-q-04",
+      "snapshot": {
+        "stem": "Which arrangement helps maintain the medullary osmotic gradient?",
+        "choices": [
+          {
+            "text": "Pulmonary circulation",
+            "rationale": null
+          },
+          {
+            "text": "Peristalsis",
+            "rationale": null
+          },
+          {
+            "text": "Countercurrent mechanism",
+            "rationale": null
+          },
+          {
+            "text": "Cardiac conduction",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Countercurrent mechanism. The loop of Henle establishes a medullary osmotic gradient, supported by countercurrent exchange in vasa recta. Collecting ducts use the gradient to concentrate urine.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-excretion-04"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Loop of Henle multiplication and vasa recta exchange help sustain medullary gradient",
+      "optionRationales": [
+        "Pulmonary circulation exchanges gases",
+        "Peristalsis moves contents through hollow organs",
+        "Loop of Henle multiplication and vasa recta exchange help sustain medullary gradient",
+        "Cardiac conduction coordinates heart excitation"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-excretion-q-05",
+      "snapshot": {
+        "stem": "Which hormone increases collecting-duct water permeability?",
+        "choices": [
+          {
+            "text": "Insulin",
+            "rationale": null
+          },
+          {
+            "text": "Calcitonin",
+            "rationale": null
+          },
+          {
+            "text": "Melatonin",
+            "rationale": null
+          },
+          {
+            "text": "ADH",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "ADH. ADH increases collecting-duct water permeability; aldosterone promotes sodium reabsorption; atrial natriuretic factor favours sodium excretion and opposes volume-raising mechanisms.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-05"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "ADH promotes aquaporin-2 insertion in collecting duct principal cells",
+      "optionRationales": [
+        "Insulin regulates glucose metabolism",
+        "Calcitonin participates in calcium regulation",
+        "Melatonin regulates circadian timing",
+        "ADH promotes aquaporin-2 insertion in collecting duct principal cells"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-excretion-q-06",
+      "snapshot": {
+        "stem": "Which organ directly removes most metabolically produced carbon dioxide?",
+        "choices": [
+          {
+            "text": "Lungs",
+            "rationale": null
+          },
+          {
+            "text": "Kidneys",
+            "rationale": null
+          },
+          {
+            "text": "Skin",
+            "rationale": null
+          },
+          {
+            "text": "Spleen",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Lungs. Lungs remove CO2 and water vapour, skin removes water and salts, and liver processes many substances for elimination in bile or urine.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-06"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Lungs remove most metabolic CO2 through exhalation",
+      "optionRationales": [
+        "Lungs remove most metabolic CO2 through exhalation",
+        "Kidneys regulate acid-base balance but are not the main CO2 exit",
+        "Skin contributes little to systemic CO2 elimination",
+        "Spleen filters blood and supports immunity"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-excretion-q-07",
+      "snapshot": {
+        "stem": "What principle permits small waste solutes to cross a dialysis membrane?",
+        "choices": [
+          {
+            "text": "Phagocytosis",
+            "rationale": null
+          },
+          {
+            "text": "Diffusion down a concentration gradient",
+            "rationale": null
+          },
+          {
+            "text": "Mitosis",
+            "rationale": null
+          },
+          {
+            "text": "Active contraction of blood cells",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Diffusion down a concentration gradient. Haemodialysis exchanges small solutes and water across a semipermeable membrane; blood cells and most plasma proteins remain on the blood side.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-excretion-07"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Dialysis solutes diffuse across a semipermeable membrane down concentration gradients",
+      "optionRationales": [
+        "Phagocytosis engulfs particles",
+        "Dialysis solutes diffuse across a semipermeable membrane down concentration gradients",
+        "Mitosis divides cells",
+        "Blood-cell contraction is not the dialysis transport principle"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-movement-q-01",
+      "snapshot": {
+        "stem": "Which structure propels a human sperm cell?",
+        "choices": [
+          {
+            "text": "Pseudopodium",
+            "rationale": null
+          },
+          {
+            "text": "Skeletal muscle fibre",
+            "rationale": null
+          },
+          {
+            "text": "Flagellum",
+            "rationale": null
+          },
+          {
+            "text": "Microvillus",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Flagellum. Ciliary movement uses microtubule-based cilia, flagellar movement propels sperm, and skeletal muscle generates force by actin-myosin interaction.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-movement-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "The sperm flagellum generates propulsive beating",
+      "optionRationales": [
+        "Pseudopodia support amoeboid movement",
+        "Skeletal fibres contract but are not the sperm propulsion structure",
+        "The sperm flagellum generates propulsive beating",
+        "Microvilli increase surface area"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-movement-q-02",
+      "snapshot": {
+        "stem": "Which band remains essentially constant during sarcomere shortening?",
+        "choices": [
+          {
+            "text": "I band",
+            "rationale": null
+          },
+          {
+            "text": "H zone",
+            "rationale": null
+          },
+          {
+            "text": "Distance between Z lines",
+            "rationale": null
+          },
+          {
+            "text": "A band",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "A band. Calcium binds troponin, exposing actin binding sites. ATP supports myosin detachment and recocking; filament sliding shortens sarcomeres.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-movement-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "A band spans thick filaments whose length is essentially constant",
+      "optionRationales": [
+        "I band shortens as thin filaments overlap further",
+        "H zone narrows during shortening",
+        "Z lines move closer",
+        "A band spans thick filaments whose length is essentially constant"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-movement-q-03",
+      "snapshot": {
+        "stem": "Which bone belongs to the axial skeleton?",
+        "choices": [
+          {
+            "text": "Sternum",
+            "rationale": null
+          },
+          {
+            "text": "Femur",
+            "rationale": null
+          },
+          {
+            "text": "Humerus",
+            "rationale": null
+          },
+          {
+            "text": "Scapula",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Sternum. The axial skeleton includes skull, vertebral column, ribs and sternum; the appendicular skeleton includes limb bones and girdles.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-movement-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Sternum belongs to thoracic axial skeleton",
+      "optionRationales": [
+        "Sternum belongs to thoracic axial skeleton",
+        "Femur belongs to lower limb",
+        "Humerus belongs to upper limb",
+        "Scapula belongs to pectoral girdle"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-movement-q-04",
+      "snapshot": {
+        "stem": "Which is a typical hinge joint?",
+        "choices": [
+          {
+            "text": "Shoulder",
+            "rationale": null
+          },
+          {
+            "text": "Elbow",
+            "rationale": null
+          },
+          {
+            "text": "Hip",
+            "rationale": null
+          },
+          {
+            "text": "Joint between skull sutures",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Elbow. Fibrous joints generally allow little motion, cartilaginous joints limited movement, and synovial joints substantial movement. A hinge joint mainly permits flexion and extension.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-movement-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "The main elbow flexion-extension articulation is a hinge joint",
+      "optionRationales": [
+        "Shoulder is ball-and-socket",
+        "The main elbow flexion-extension articulation is a hinge joint",
+        "Hip is ball-and-socket",
+        "Skull sutures are fibrous joints"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-movement-q-05",
+      "snapshot": {
+        "stem": "Which disorder involves reduced bone strength and increased fracture risk?",
+        "choices": [
+          {
+            "text": "Myasthenia gravis",
+            "rationale": null
+          },
+          {
+            "text": "Asthma",
+            "rationale": null
+          },
+          {
+            "text": "Osteoporosis",
+            "rationale": null
+          },
+          {
+            "text": "Emphysema",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Osteoporosis. Myasthenia gravis involves impaired neuromuscular transmission; osteoporosis reduces bone strength; gout involves urate crystal deposition.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-movement-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Osteoporosis reduces bone strength and raises fracture risk",
+      "optionRationales": [
+        "Myasthenia gravis affects neuromuscular transmission",
+        "Asthma affects airways",
+        "Osteoporosis reduces bone strength and raises fracture risk",
+        "Emphysema damages alveolar walls"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-neural-control-q-01",
+      "snapshot": {
+        "stem": "Which part usually carries an action potential away from the neuronal cell body?",
+        "choices": [
+          {
+            "text": "Nucleus",
+            "rationale": null
+          },
+          {
+            "text": "Dendritic spine",
+            "rationale": null
+          },
+          {
+            "text": "Synaptic cleft",
+            "rationale": null
+          },
+          {
+            "text": "Axon",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Axon. Dendrites receive signals, the cell body integrates them, and the axon carries impulses toward terminals. Chemical synapses release neurotransmitters across a cleft.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-neural-control-01"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Axon conducts impulses away from the soma",
+      "optionRationales": [
+        "Nucleus contains genetic material",
+        "Dendritic spines generally receive synaptic inputs",
+        "Synaptic cleft separates communicating cells",
+        "Axon conducts impulses away from the soma"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-neural-control-q-02",
+      "snapshot": {
+        "stem": "Which structure belongs to the central nervous system?",
+        "choices": [
+          {
+            "text": "Spinal cord",
+            "rationale": null
+          },
+          {
+            "text": "Sciatic nerve",
+            "rationale": null
+          },
+          {
+            "text": "Vagus nerve outside brainstem",
+            "rationale": null
+          },
+          {
+            "text": "Peripheral ganglion",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Spinal cord. The central nervous system includes brain and spinal cord; peripheral nerves connect it with organs. Autonomic pathways regulate many visceral functions.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-neural-control-02"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Spinal cord is part of CNS",
+      "optionRationales": [
+        "Spinal cord is part of CNS",
+        "Sciatic nerve is peripheral",
+        "Vagus nerve outside brainstem is peripheral",
+        "Peripheral ganglia lie outside CNS"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-neural-control-q-03",
+      "snapshot": {
+        "stem": "At a typical neuronal action potential upstroke, which ion moves inward through voltage-gated channels?",
+        "choices": [
+          {
+            "text": "K+",
+            "rationale": null
+          },
+          {
+            "text": "Na+",
+            "rationale": null
+          },
+          {
+            "text": "Cl−",
+            "rationale": null
+          },
+          {
+            "text": "Phosphate",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Na+. Depolarisation commonly results from sodium influx, followed by potassium efflux during repolarisation. Myelin supports saltatory conduction between nodes.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-neural-control-03"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Voltage-gated Na+ influx produces the typical rapid upstroke",
+      "optionRationales": [
+        "K+ efflux principally supports repolarisation",
+        "Voltage-gated Na+ influx produces the typical rapid upstroke",
+        "Cl− is not the usual depolarising upstroke ion",
+        "Phosphate is not the relevant voltage-gated inward carrier"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-endocrine-control-q-01",
+      "snapshot": {
+        "stem": "Where is ADH synthesised?",
+        "choices": [
+          {
+            "text": "Anterior pituitary",
+            "rationale": null
+          },
+          {
+            "text": "Thyroid",
+            "rationale": null
+          },
+          {
+            "text": "Hypothalamus",
+            "rationale": null
+          },
+          {
+            "text": "Adrenal cortex",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Hypothalamus. Hypothalamic releasing hormones regulate anterior pituitary secretion. ADH and oxytocin are made in hypothalamic neurons and released from posterior pituitary.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-endocrine-control-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Hypothalamic neurons synthesise ADH, released via posterior pituitary",
+      "optionRationales": [
+        "Anterior pituitary synthesises other hormones such as TSH",
+        "Thyroid makes thyroid hormones",
+        "Hypothalamic neurons synthesise ADH, released via posterior pituitary",
+        "Adrenal cortex makes steroid hormones"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-endocrine-control-q-02",
+      "snapshot": {
+        "stem": "Which hormone raises blood calcium when it is low?",
+        "choices": [
+          {
+            "text": "Calcitonin",
+            "rationale": null
+          },
+          {
+            "text": "Melatonin",
+            "rationale": null
+          },
+          {
+            "text": "Insulin",
+            "rationale": null
+          },
+          {
+            "text": "Parathyroid hormone",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Parathyroid hormone. Pineal melatonin helps regulate circadian rhythms; thyroid hormones regulate metabolism; parathyroid hormone raises blood calcium through coordinated actions.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-endocrine-control-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "PTH increases calcium via bone, kidney and vitamin-D-mediated intestinal effects",
+      "optionRationales": [
+        "Calcitonin generally lowers blood calcium",
+        "Melatonin regulates circadian rhythms",
+        "Insulin lowers blood glucose",
+        "PTH increases calcium via bone, kidney and vitamin-D-mediated intestinal effects"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-endocrine-control-q-03",
+      "snapshot": {
+        "stem": "Which pancreatic cells release glucagon?",
+        "choices": [
+          {
+            "text": "Alpha cells",
+            "rationale": null
+          },
+          {
+            "text": "Beta cells",
+            "rationale": null
+          },
+          {
+            "text": "Acinar cells",
+            "rationale": null
+          },
+          {
+            "text": "Thyroid follicular cells",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Alpha cells. Adrenal cortex produces steroid hormones; adrenal medulla releases catecholamines. Pancreatic beta cells release insulin and alpha cells glucagon; gonads release sex hormones.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-endocrine-control-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Alpha cells secrete glucagon",
+      "optionRationales": [
+        "Alpha cells secrete glucagon",
+        "Beta cells secrete insulin",
+        "Acinar cells secrete digestive enzymes",
+        "Thyroid follicular cells produce thyroid hormones"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-endocrine-control-q-04",
+      "snapshot": {
+        "stem": "Which hormone class typically acts via intracellular receptors?",
+        "choices": [
+          {
+            "text": "Peptide hormones generally",
+            "rationale": null
+          },
+          {
+            "text": "Steroid hormones",
+            "rationale": null
+          },
+          {
+            "text": "Catecholamines generally",
+            "rationale": null
+          },
+          {
+            "text": "Insulin",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Steroid hormones. Water-soluble hormones generally signal through surface receptors and intracellular messengers; steroid hormones typically bind intracellular receptors and affect gene expression.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-endocrine-control-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Steroid hormones often bind intracellular receptors regulating transcription",
+      "optionRationales": [
+        "Most peptide hormones act through surface receptors",
+        "Steroid hormones often bind intracellular receptors regulating transcription",
+        "Catecholamines generally use cell-surface receptors",
+        "Insulin signals via its membrane receptor"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-endocrine-control-q-05",
+      "snapshot": {
+        "stem": "Which disorder is associated with impaired ADH signalling?",
+        "choices": [
+          {
+            "text": "Diabetes mellitus exclusively",
+            "rationale": null
+          },
+          {
+            "text": "Graves disease",
+            "rationale": null
+          },
+          {
+            "text": "Diabetes insipidus",
+            "rationale": null
+          },
+          {
+            "text": "Acromegaly",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Diabetes insipidus. Hormonal imbalance can cause disorders. Diabetes mellitus involves impaired insulin action or secretion; diabetes insipidus involves impaired ADH action or availability.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-endocrine-control-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Deficient ADH secretion or renal response causes diabetes insipidus",
+      "optionRationales": [
+        "Diabetes mellitus involves glucose regulation",
+        "Graves disease causes thyroid hyperfunction",
+        "Deficient ADH secretion or renal response causes diabetes insipidus",
+        "Acromegaly involves excess growth hormone after epiphyseal closure"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    }
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-depth-m-progressions-03-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-progressions",
+      "conceptIds": [
+        "ja26-mathematics-progressions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Let S=Σ(k=1 to 8) k·2^(k−1). Find S.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2048"
+        },
+        {
+          "id": "b",
+          "text": "1793"
+        },
+        {
+          "id": "c",
+          "text": "1792"
+        },
+        {
+          "id": "d",
+          "text": "1024"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Subtract S from 2S after shifting the index: 2S−S=8·2⁸−Σ(k=0 to 7)2^k=2048−255=1793. Alternatively differentiate the finite geometric sum.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-probability-03-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A fair coin is tossed three times. Let X be the number of heads and Y=X(3−X). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Var(Y)=3/4"
+        },
+        {
+          "id": "b",
+          "text": "E[Y²]=9/4"
+        },
+        {
+          "id": "c",
+          "text": "E[Y]=3/2"
+        },
+        {
+          "id": "d",
+          "text": "Y has four distinct possible values"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "X has probabilities 1/8,3/8,3/8,1/8 at 0,1,2,3. Y=0 with probability 1/4 and 2 with probability 3/4. E[Y]=1.5, E[Y²]=3, variance=3−2.25=.75.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-statistics-02-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-statistics",
+      "conceptIds": [
+        "ja26-mathematics-statistics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A grouped frequency table has intervals [0,2), [2,4), [4,6) with frequencies 1,2,1. Using class midpoints, find the population variance.",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Midpoints 1,3,5 give mean 3; weighted sum of squared deviations=4+0+4=8, divided by total frequency 4 gives 2. This is the midpoint approximation, not necessarily raw-data variance.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-lines-02-04",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-lines",
+      "conceptIds": [
+        "ja26-mathematics-lines-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "The lines 2x+y=6 and x−y=0 intersect at P. Which line passes through P and bisects the angle between these lines whose direction vectors make an acute angle?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(2x+y−6)/√5 = −(x−y)/√2"
+        },
+        {
+          "id": "b",
+          "text": "(2x+y−6)/√5 = (x−y)/√2"
+        },
+        {
+          "id": "c",
+          "text": "2x+y−6=x−y"
+        },
+        {
+          "id": "d",
+          "text": "x+y=2"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "P=(2,2). Unit normals n₁=(2,1)/√5 and n₂=(1,−1)/√2 have positive dot product. Their sum bisects the acute angle between the normals; a line perpendicular to this sum bisects the acute angle between the original lines. Its equation is the sum of signed normalized distances equal to zero, i.e. (2x+y−6)/√5=−(x−y)/√2. The other sign gives the perpendicular bisector.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-circles-03-05",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-circles",
+      "conceptIds": [
+        "ja26-mathematics-circles-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A point P=(x,y) moves so that its distance from (3,0) is twice its distance from (0,0). Which statements about its locus hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its maximum distance from the origin is 3"
+        },
+        {
+          "id": "b",
+          "text": "Its equation is (x+1)²+y²=4"
+        },
+        {
+          "id": "c",
+          "text": "The origin belongs to the locus"
+        },
+        {
+          "id": "d",
+          "text": "Its centre is (1,0)"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Square (x−3)²+y²=4(x²+y²); simplify x²+y²+2x−3=0. Centre (−1,0), radius 2. Farthest distance=1+2=3; origin fails the equation.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-conics-03-06",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "The parabola y²=4x and circle x²+y²=5 meet at points with y≠0. Find the number of their real intersection points.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Substitute y²=4x into circle: x²+4x−5=0, giving x=1 or −5. Parabola requires x≥0, so x=1 and y=±2. Both are distinct.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-limits-02-07",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-limits",
+      "conceptIds": [
+        "ja26-mathematics-limits-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Evaluate lim(x→0) (sin x−x)/x³. Angles are in radians.",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/6"
+        },
+        {
+          "id": "b",
+          "text": "−1/6"
+        },
+        {
+          "id": "c",
+          "text": "−1/2"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Using the Taylor expansion sin x=x−x³/6+O(x⁵), division by x³ gives −1/6+O(x²). As an optional cross-check, the successive indeterminate ratios (cos x−1)/(3x²), −sin x/(6x), and −cos x/6 give the same result by L’Hôpital where applicable. This is a method check, not a claim that L’Hôpital is prescribed.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-limits-03-08",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-limits",
+      "conceptIds": [
+        "ja26-mathematics-limits-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let f(x)=x³+x−1. Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The real zero is unique because f′(x)>0 everywhere"
+        },
+        {
+          "id": "b",
+          "text": "There is a real zero in (−1,0)"
+        },
+        {
+          "id": "c",
+          "text": "There is a real zero in (0,1) by continuity and sign change"
+        },
+        {
+          "id": "d",
+          "text": "The intermediate value theorem alone establishes uniqueness"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "f(0)=−1, f(1)=1, hence IVT gives existence. f′=3x²+1>0 implies strict increase and uniqueness. On (−1,0), f(x)<f(0)<0.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-integral-01-09",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Evaluate lim(n→∞) (1/n) Σ(k=1 to n) (k/n)²(1+k/n).",
+      "options": [
+        {
+          "id": "a",
+          "text": "5/12"
+        },
+        {
+          "id": "b",
+          "text": "3/4"
+        },
+        {
+          "id": "c",
+          "text": "1/3"
+        },
+        {
+          "id": "d",
+          "text": "7/12"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "This is the right-endpoint Riemann sum for ∫₀¹(x²+x³)dx=1/3+1/4=7/12. Alternatively use finite sums of squares and cubes divided by n³ and n⁴.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-ode-01-10",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Eliminate constants A,B from y=Ae^x+Be^(−x). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "y″−y=0"
+        },
+        {
+          "id": "b",
+          "text": "Every member satisfies y′=y"
+        },
+        {
+          "id": "c",
+          "text": "At x=0, y(0)=A+B and y′(0)=A−B"
+        },
+        {
+          "id": "d",
+          "text": "The family contains only one free constant"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Differentiate twice: y′=Ae^x−Be^(−x), y″=Ae^x+Be^(−x)=y. Two independent initial values recover A,B. y′=y only when B=0.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-sets-functions-03-11",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let f(x)=√(x−1) and g(x)=1/(x−2) on their natural real domains. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The domain of g∘f is [1,∞) excluding 5"
+        },
+        {
+          "id": "b",
+          "text": "The domain of f∘g is (2,3]"
+        },
+        {
+          "id": "c",
+          "text": "The domain of g∘f excludes x=3 rather than x=5"
+        },
+        {
+          "id": "d",
+          "text": "The domain of f∘g includes all x<2"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "f(g(x)) requires 1/(x−2)≥1, giving 2<x≤3. g(f(x)) requires x≥1 and √(x−1)≠2, hence x≠5.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-complex-03-12",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let z be complex with |z−1|=2. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The minimum value is 0"
+        },
+        {
+          "id": "b",
+          "text": "The maximum value is 3"
+        },
+        {
+          "id": "c",
+          "text": "The maximum value of |z+2| is 5"
+        },
+        {
+          "id": "d",
+          "text": "The minimum value of |z+2| is 1"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Write z+2=(z−1)+3, with first term fixed modulus 2. Triangle and reverse triangle inequality bound modulus between 1 and 5; both attained with real z=−1 or 3.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-quadratics-01-13",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "The two roots of x²−2tx+t+2=0 are distinct and both lie in (0,2). Which range of real t works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2<t<3"
+        },
+        {
+          "id": "b",
+          "text": "No such t"
+        },
+        {
+          "id": "c",
+          "text": "All t>1"
+        },
+        {
+          "id": "d",
+          "text": "1<t<2"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Roots in (0,2) imply vertex t∈(0,2), f(2)=6−3t>0, f(0)=t+2>0 and discriminant t²−t−2>0, i.e. t>2 or t<−1. This contradicts vertex constraint. Thus no such t.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-counting-02-14",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Among permutations of 1,2,3,4,5,6, how many have neither 1 nor 2 in their original positions, and have 3 in its original position?",
+      "options": [
+        {
+          "id": "a",
+          "text": "96"
+        },
+        {
+          "id": "b",
+          "text": "60"
+        },
+        {
+          "id": "c",
+          "text": "78"
+        },
+        {
+          "id": "d",
+          "text": "72"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Fix 3, leaving 5! permutations. Exclude 1 fixed and 2 fixed, each 4!, add both fixed 3!: 120−48+6=78.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-binomial-01-15",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Write (1+x)⁵(1−x)⁴=Σ a_k x^k. What is the sum a₁+a₃+a₅ of its first three odd-degree coefficients?",
+      "options": [
+        {
+          "id": "a",
+          "text": "−6"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "−4"
+        },
+        {
+          "id": "d",
+          "text": "3"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Factor the polynomial as (1+x)(1−x²)⁴. The odd powers arise only from x times the even polynomial. Hence a₁=1, a₃=−4, a₅=6; their sum is 3. The value −4 is just a₃, and 6 is just a₅.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-matrices-02-16",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A(t) has rows (1,t,0),(t,1,0),(0,0,1). For the system A(t)x=(1,1,2)ᵀ, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At t=1 there are infinitely many solutions"
+        },
+        {
+          "id": "b",
+          "text": "At every singular value there are infinitely many solutions"
+        },
+        {
+          "id": "c",
+          "text": "At t=−1 there is no solution"
+        },
+        {
+          "id": "d",
+          "text": "At t=0 there is no solution"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "det=1−t². At t=1 first two equations coincide, x₁+x₂=1, x₃=2. At t=−1 adding first two yields 0=2, inconsistent. At t=0 identity gives unique solution.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-probability-02-17",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Events A and B satisfy P(A)=1/2, P(B)=2/3 and P(A∪B)=5/6. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P(A|B)=1/2"
+        },
+        {
+          "id": "b",
+          "text": "A and B are independent"
+        },
+        {
+          "id": "c",
+          "text": "P(B|A)=1/3"
+        },
+        {
+          "id": "d",
+          "text": "A and B are mutually exclusive"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "P(A∩B)=1/2+2/3−5/6=1/3, equal to product. Conditional probabilities are (1/3)/(2/3)=1/2 and (1/3)/(1/2)=2/3.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-trigonometry-03-18",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "conceptIds": [
+        "ja26-mathematics-trigonometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Let α=arcsin(3/5) and β=arccos(−3/5), with principal values. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "β=π/2−α"
+        },
+        {
+          "id": "b",
+          "text": "cos(α+β)>0"
+        },
+        {
+          "id": "c",
+          "text": "α+β=π/2+2α"
+        },
+        {
+          "id": "d",
+          "text": "sin(α+β)=7/25"
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "α lies in (0,π/2), β=π/2+α. sin(α+β)=cos2α=1−2(9/25)=7/25. Cosine=−sin2α=−24/25.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-spatial-01-19",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Lines L₁: r=(0,0,0)+s(1,0,0) and L₂: r=(0,1,2)+t(0,1,0) are given. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They intersect at (0,1,0)"
+        },
+        {
+          "id": "b",
+          "text": "Their shortest distance is 2"
+        },
+        {
+          "id": "c",
+          "text": "They are parallel"
+        },
+        {
+          "id": "d",
+          "text": "They are skew lines"
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "Directions are independent, cross product (0,0,1). Distance=|((0,1,2)−0)·(0,0,1)|=2. They cannot meet because their z coordinates differ.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-m-differential-01-20",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A point moves along x²+y²=25, with y>0. At (3,4), which statements about y as a function of x hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "y″=−25/64"
+        },
+        {
+          "id": "b",
+          "text": "y″=0"
+        },
+        {
+          "id": "c",
+          "text": "y′=−3/4"
+        },
+        {
+          "id": "d",
+          "text": "y′=4/3"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Differentiate xy constraint: 2x+2yy′=0, y′=−x/y. Differentiate again: y′²+yy″=−1, so y″=−(1+9/16)/4=−25/64. Curvature is not zero.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}

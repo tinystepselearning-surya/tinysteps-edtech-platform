@@ -1,0 +1,75 @@
+name: AP EAPCET integrated release rehearsal (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'apps/ap-eapcet-review/**'
+      - 'packages/academy/assessment/ap-eapcet-*.mjs'
+      - 'packages/academy/content/ap-eapcet-*.json'
+      - 'packages/academy/knowledge/ap-eapcet-*.json'
+      - 'packages/academy/site/ap-eapcet-search.mjs'
+      - 'scripts/*ap*provisional*.mjs'
+      - 'scripts/*ap-integrated*.mjs'
+      - '.github/workflows/ap-integrated-release-rehearsal.yml'
+      - 'docs/architecture/EDX_22B_11_AP_INTEGRATED_RELEASE.md'
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      JEE_SHA: 3a553b77aa4f3ea863baf216defaf24527be4a39
+      AP_SHA: ${{ github.event.pull_request.head.sha }}
+      CI: "true"
+      FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Check exact source revisions
+        run: |
+          test "$(git rev-parse HEAD)" = "$AP_SHA"
+          git worktree add --detach "$RUNNER_TEMP/jee-base" "$JEE_SHA"
+          test "$(git -C "$RUNNER_TEMP/jee-base" rev-parse HEAD)" = "$JEE_SHA"
+      - name: Build accepted JEE Main baseline
+        working-directory: ${{ runner.temp }}/jee-base
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm run build:academy-public
+          node scripts/academy-public-seo-audit.mjs
+      - name: Build AP EAPCET provisional student subtree
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          node scripts/build-ap-eapcet-provisional.mjs "$RUNNER_TEMP/ap-student"
+      - name: Assemble and validate complete public candidate
+        run: |
+          mkdir -p release-evidence "$RUNNER_TEMP/ap-integrated"
+          node scripts/verify-ap-integrated-release.mjs \
+            "$RUNNER_TEMP/jee-base/apps/academy-public/dist" \
+            "$RUNNER_TEMP/ap-student" "$RUNNER_TEMP/ap-integrated/combined" \
+            "$RUNNER_TEMP/jee-base/release-evidence/academy-public-build.json" \
+            "$RUNNER_TEMP/jee-base/firebase.academy-public.json" \
+            "$JEE_SHA" "$AP_SHA" release-evidence/ap-integrated-release.json
+      - name: Install isolated browser and hosting toolchain
+        run: |
+          npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
+          "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify all candidate routes and real browser journeys on demo Hosting
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-ap-integrated --config "$RUNNER_TEMP/ap-integrated/firebase.integrated-emulator.json" "node scripts/ap-integrated-hosting-smoke.mjs release-evidence/ap-integrated-release.json release-evidence/ap-integrated-hosting.json"
+      - name: Capture release rehearsal evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ap-integrated-release-evidence
+          path: |
+            release-evidence/ap-integrated-release.json
+            release-evidence/ap-integrated-hosting.json
+          if-no-files-found: ignore

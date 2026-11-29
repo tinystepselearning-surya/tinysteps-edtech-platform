@@ -1,0 +1,334 @@
+[
+  {
+    "id": "ap26-quality-q-011",
+    "chapterId": "ap26-mathematics-equations",
+    "conceptId": "ap26-mathematics-equations-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "A monic quadratic polynomial has real coefficients and one root 2+3i. What is the polynomial?",
+    "options": [
+      "x²−4x+13",
+      "x²−4x−5",
+      "x²−2x+13",
+      "x²+4x+13"
+    ],
+    "answer": 0,
+    "solution": "Its other root is 2−3i. Sum=4, product=4+9=13, giving x²−4x+13.",
+    "distractorRationales": [
+      "Its other root is 2−3i. Sum=4, product=4+9=13, giving x²−4x+13.",
+      "The product of conjugates is 13, not −5.",
+      "The sum of roots is 4, not 2.",
+      "The sum of roots is +4, not −4."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Conjugate complex roots of real polynomials",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-012",
+    "chapterId": "ap26-mathematics-matrices",
+    "conceptId": "ap26-mathematics-matrices-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Let A=[[1,2],[0,1]] and B=[[2,0],[3,1]]. What is the (1,2) entry of (AB)ᵀ?",
+    "options": [
+      "2",
+      "3",
+      "8",
+      "0"
+    ],
+    "answer": 1,
+    "solution": "AB has second row (3,1), so its (2,1) entry 3 becomes (1,2) after transpose.",
+    "distractorRationales": [
+      "This is the (1,2) entry of AB, not its transpose.",
+      "AB has second row (3,1), so its (2,1) entry 3 becomes (1,2) after transpose.",
+      "8 is the (1,1) entry of AB.",
+      "The second row of AB starts with 3, not 0."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Transpose of a product",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-013",
+    "chapterId": "ap26-physics-measurements",
+    "conceptId": "ap26-physics-measurements-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Which expression has dimensions of time if l is length and g is acceleration?",
+    "options": [
+      "l/g",
+      "g/l",
+      "√(l/g)",
+      "√(lg)"
+    ],
+    "answer": 2,
+    "solution": "l/g has dimensions T²; its square root has dimension T.",
+    "distractorRationales": [
+      "l/g has dimensions T².",
+      "g/l has dimensions T⁻².",
+      "l/g has dimensions T²; its square root has dimension T.",
+      "lg has dimensions L²T⁻²; its square root is speed."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Dimensional consistency of an equation",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-014",
+    "chapterId": "ap26-physics-work-energy",
+    "conceptId": "ap26-physics-work-energy-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Two identical 2 kg carts move on a horizontal frictionless surface, one east at 3 m/s and one north at 4 m/s. They collide and stick. Find their common speed.",
+    "options": [
+      "7 m/s",
+      "5 m/s",
+      "3.5 m/s",
+      "2.5 m/s"
+    ],
+    "answer": 3,
+    "solution": "Total momentum components are (6,8) kg m/s; magnitude=10. Divide by total mass 4 kg to get 2.5 m/s.",
+    "distractorRationales": [
+      "Adds speed magnitudes, ignoring perpendicular directions and total mass.",
+      "The magnitude √(3²+4²) must also be divided by 2 for equal masses.",
+      "Scalar averaging is invalid for perpendicular velocities.",
+      "Total momentum components are (6,8) kg m/s; magnitude=10. Divide by total mass 4 kg to get 2.5 m/s."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Two-dimensional momentum conservation in inelastic collisions",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-015",
+    "chapterId": "ap26-chemistry-bonding",
+    "conceptId": "ap26-chemistry-bonding-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "In the Lewis structure of the ammonium ion NH₄⁺, what is the formal charge on nitrogen?",
+    "options": [
+      "+1",
+      "0",
+      "−1",
+      "+2"
+    ],
+    "answer": 0,
+    "solution": "Nitrogen has five valence electrons, no lone-pair electrons and four bonds. Formal charge=5−0−4=+1.",
+    "distractorRationales": [
+      "Nitrogen has five valence electrons, no lone-pair electrons and four bonds. Formal charge=5−0−4=+1.",
+      "Neutral nitrogen with three bonds and a lone pair would have zero, unlike NH₄⁺.",
+      "The bonding and lone-pair count gives +1, not −1.",
+      "Four bonds contribute four assigned electrons, not three."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Formal charge in Lewis structures",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-016",
+    "chapterId": "ap26-chemistry-gases-liquids",
+    "conceptId": "ap26-chemistry-gases-liquids-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "A nonreacting ideal mixture contains 2 mol N₂ and 3 mol O₂. Total pressure is 150 kPa. What is the partial pressure of N₂?",
+    "options": [
+      "90 kPa",
+      "60 kPa",
+      "75 kPa",
+      "30 kPa"
+    ],
+    "answer": 1,
+    "solution": "Mole fraction of N₂=2/5. Dalton's law gives (2/5)×150=60 kPa.",
+    "distractorRationales": [
+      "90 kPa is the O₂ partial pressure.",
+      "Mole fraction of N₂=2/5. Dalton's law gives (2/5)×150=60 kPa.",
+      "This would require equal mole fractions.",
+      "30 kPa is the pressure contribution per mole for these conditions."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Dalton law for ideal-gas mixtures",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-017",
+    "chapterId": "ap26-botany-morphology",
+    "conceptId": "ap26-botany-morphology-topic-2",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "A flower has a multilocular ovary with ovules attached to a central axis where the septa meet. Which placentation is described?",
+    "options": [
+      "Marginal",
+      "Basal",
+      "Axile",
+      "Free-central"
+    ],
+    "answer": 2,
+    "solution": "Axile placentation has ovules on the central axis in a partitioned ovary.",
+    "distractorRationales": [
+      "Marginal placentation attaches ovules along the ventral suture of a carpel.",
+      "Basal placentation has attachment at the ovary base.",
+      "Axile placentation has ovules on the central axis in a partitioned ovary.",
+      "Free-central placentation has a central axis without septa."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Placentation in floral ovaries",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-018",
+    "chapterId": "ap26-botany-plant-reproduction",
+    "conceptId": "ap26-botany-plant-reproduction-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "Which term specifically describes seed formation without fertilisation?",
+    "options": [
+      "Parthenocarpy",
+      "Geitonogamy",
+      "Syngamy",
+      "Apomixis"
+    ],
+    "answer": 3,
+    "solution": "Apomixis produces seeds without fertilisation.",
+    "distractorRationales": [
+      "Parthenocarpy is fruit formation without fertilisation, often yielding seedless fruits.",
+      "Geitonogamy transfers pollen between flowers of one plant.",
+      "Syngamy is fusion of gametes.",
+      "Apomixis produces seeds without fertilisation."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Apomictic seed formation",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-019",
+    "chapterId": "ap26-zoology-protozoa",
+    "conceptId": "ap26-zoology-protozoa-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "During Paramecium locomotion, neighbouring cilia beat with a slight phase difference that creates a travelling wave. What is this coordination called?",
+    "options": [
+      "Metachronal beating",
+      "Synchronous beating",
+      "Amoeboid movement",
+      "Longitudinal binary fission"
+    ],
+    "answer": 0,
+    "solution": "A phase-shifted sequence of ciliary beats produces a metachronal wave.",
+    "distractorRationales": [
+      "A phase-shifted sequence of ciliary beats produces a metachronal wave.",
+      "Synchronous beating means simultaneous phases, not a travelling phase sequence.",
+      "Amoeboid movement uses pseudopodia.",
+      "Binary fission is a reproductive process."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Metachronal coordination of cilia",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-020",
+    "chapterId": "ap26-zoology-structure",
+    "conceptId": "ap26-zoology-structure-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "A nematode has a body cavity that is not completely lined by mesoderm. How is this cavity classified?",
+    "options": [
+      "True coelom",
+      "Pseudocoelom",
+      "Gastrovascular cavity",
+      "Haemocoel of an arthropod"
+    ],
+    "answer": 1,
+    "solution": "A pseudocoelom lacks complete mesodermal lining, as in nematodes.",
+    "distractorRationales": [
+      "A true coelom has complete mesodermal lining.",
+      "A pseudocoelom lacks complete mesodermal lining, as in nematodes.",
+      "The gastrovascular cavity is a digestive compartment.",
+      "An arthropod haemocoel is part of its open circulatory system, not the described cavity."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Pseudocoelom compared with true coelom",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        5
+      ]
+    }
+  }
+]

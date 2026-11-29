@@ -1,0 +1,530 @@
+[
+  {
+    "questionId": "tg-math-183",
+    "title": "Circle and external point",
+    "accessibleText": "Circle radius 3, centre O=(0,0), external point P=(5,0), tangent PT perpendicular to radius OT at contact T. Find length PT.",
+    "lines": [
+      [
+        95,
+        95,
+        220,
+        95
+      ],
+      [
+        95,
+        95,
+        140,
+        35
+      ],
+      [
+        220,
+        95,
+        140,
+        35
+      ]
+    ],
+    "circles": [
+      {
+        "x": 95,
+        "y": 95,
+        "r": 75
+      }
+    ],
+    "labels": [
+      {
+        "x": 95,
+        "y": 112,
+        "text": "O"
+      },
+      {
+        "x": 223,
+        "y": 95,
+        "text": "P"
+      },
+      {
+        "x": 141,
+        "y": 29,
+        "text": "T"
+      },
+      {
+        "x": 108,
+        "y": 65,
+        "text": "3"
+      },
+      {
+        "x": 162,
+        "y": 112,
+        "text": "OP = 5"
+      }
+    ]
+  },
+  {
+    "questionId": "tg-phys-118",
+    "title": "Series-parallel resistor network",
+    "accessibleText": "A 12 V ideal supply feeds a 2 Ω resistor in series with a parallel branch containing 6 Ω and 3 Ω resistors. Find total supply current.",
+    "lines": [
+      [
+        26,
+        100,
+        26,
+        68
+      ],
+      [
+        26,
+        40,
+        26,
+        22
+      ],
+      [
+        26,
+        22,
+        65,
+        22
+      ],
+      [
+        105,
+        22,
+        140,
+        22
+      ],
+      [
+        140,
+        22,
+        140,
+        12
+      ],
+      [
+        140,
+        12,
+        170,
+        12
+      ],
+      [
+        210,
+        12,
+        250,
+        12
+      ],
+      [
+        250,
+        12,
+        250,
+        82
+      ],
+      [
+        140,
+        22,
+        140,
+        82
+      ],
+      [
+        140,
+        82,
+        170,
+        82
+      ],
+      [
+        210,
+        82,
+        250,
+        82
+      ],
+      [
+        250,
+        82,
+        250,
+        100
+      ],
+      [
+        250,
+        100,
+        26,
+        100
+      ],
+      [
+        65,
+        17,
+        105,
+        17
+      ],
+      [
+        65,
+        27,
+        105,
+        27
+      ],
+      [
+        65,
+        17,
+        65,
+        27
+      ],
+      [
+        105,
+        17,
+        105,
+        27
+      ],
+      [
+        170,
+        7,
+        210,
+        7
+      ],
+      [
+        170,
+        17,
+        210,
+        17
+      ],
+      [
+        170,
+        7,
+        170,
+        17
+      ],
+      [
+        210,
+        7,
+        210,
+        17
+      ],
+      [
+        170,
+        77,
+        210,
+        77
+      ],
+      [
+        170,
+        87,
+        210,
+        87
+      ],
+      [
+        170,
+        77,
+        170,
+        87
+      ],
+      [
+        210,
+        77,
+        210,
+        87
+      ],
+      [
+        16,
+        40,
+        36,
+        40
+      ],
+      [
+        20,
+        68,
+        32,
+        68
+      ]
+    ],
+    "circles": [],
+    "labels": [
+      {
+        "x": 77,
+        "y": 40,
+        "text": "2 Ω"
+      },
+      {
+        "x": 180,
+        "y": 35,
+        "text": "6 Ω"
+      },
+      {
+        "x": 180,
+        "y": 72,
+        "text": "3 Ω"
+      },
+      {
+        "x": 5,
+        "y": 58,
+        "text": "12 V"
+      }
+    ]
+  },
+  {
+    "questionId": "tg-chem-112",
+    "title": "Body-centred cubic unit cell",
+    "accessibleText": "A cubic cell with eight corner sites and one central atom is shown. Which line contains touching atoms in an ideal BCC hard-sphere model?",
+    "lines": [
+      [
+        45,
+        48,
+        145,
+        48
+      ],
+      [
+        145,
+        48,
+        145,
+        145
+      ],
+      [
+        145,
+        145,
+        45,
+        145
+      ],
+      [
+        45,
+        145,
+        45,
+        48
+      ],
+      [
+        95,
+        18,
+        195,
+        18
+      ],
+      [
+        195,
+        18,
+        195,
+        115
+      ],
+      [
+        195,
+        115,
+        95,
+        115
+      ],
+      [
+        95,
+        115,
+        95,
+        18
+      ],
+      [
+        45,
+        48,
+        95,
+        18
+      ],
+      [
+        145,
+        48,
+        195,
+        18
+      ],
+      [
+        145,
+        145,
+        195,
+        115
+      ],
+      [
+        45,
+        145,
+        95,
+        115
+      ],
+      [
+        45,
+        145,
+        195,
+        18
+      ]
+    ],
+    "circles": [
+      {
+        "x": 45,
+        "y": 48,
+        "r": 5
+      },
+      {
+        "x": 145,
+        "y": 48,
+        "r": 5
+      },
+      {
+        "x": 145,
+        "y": 145,
+        "r": 5
+      },
+      {
+        "x": 45,
+        "y": 145,
+        "r": 5
+      },
+      {
+        "x": 95,
+        "y": 18,
+        "r": 5
+      },
+      {
+        "x": 195,
+        "y": 18,
+        "r": 5
+      },
+      {
+        "x": 195,
+        "y": 115,
+        "r": 5
+      },
+      {
+        "x": 95,
+        "y": 115,
+        "r": 5
+      },
+      {
+        "x": 120,
+        "y": 81.5,
+        "r": 5
+      }
+    ],
+    "labels": [
+      {
+        "x": 129,
+        "y": 94,
+        "text": "Body centre"
+      }
+    ]
+  },
+  {
+    "questionId": "tg-bot-087",
+    "title": "Water-potential comparison",
+    "accessibleText": "Cell solute potential −0.9 MPa, cell pressure potential +0.4 MPa, external water potential −0.3 MPa. Determine initial net water movement.",
+    "lines": [
+      [
+        85,
+        32,
+        85,
+        140
+      ],
+      [
+        85,
+        32,
+        210,
+        32
+      ],
+      [
+        210,
+        32,
+        210,
+        140
+      ],
+      [
+        210,
+        140,
+        85,
+        140
+      ]
+    ],
+    "circles": [],
+    "labels": [
+      {
+        "x": 15,
+        "y": 20,
+        "text": "Outside: Ψw −0.3 MPa"
+      },
+      {
+        "x": 99,
+        "y": 73,
+        "text": "Cell Ψs −0.9 MPa"
+      },
+      {
+        "x": 99,
+        "y": 98,
+        "text": "Cell Ψp +0.4 MPa"
+      },
+      {
+        "x": 100,
+        "y": 158,
+        "text": "Membrane"
+      }
+    ]
+  },
+  {
+    "questionId": "tg-zoo-086",
+    "title": "Three trophic levels",
+    "accessibleText": "Producers store 20,000 kJ; transfer efficiency from producers to primary consumers and then secondary consumers is exactly 10% at each step. Determine energy at secondary consumer level.",
+    "lines": [
+      [
+        24,
+        145,
+        276,
+        145
+      ],
+      [
+        24,
+        145,
+        62,
+        100
+      ],
+      [
+        276,
+        145,
+        238,
+        100
+      ],
+      [
+        62,
+        100,
+        238,
+        100
+      ],
+      [
+        62,
+        100,
+        105,
+        55
+      ],
+      [
+        238,
+        100,
+        195,
+        55
+      ],
+      [
+        105,
+        55,
+        195,
+        55
+      ],
+      [
+        105,
+        55,
+        150,
+        10
+      ],
+      [
+        195,
+        55,
+        150,
+        10
+      ]
+    ],
+    "circles": [],
+    "labels": [
+      {
+        "x": 106,
+        "y": 134,
+        "text": "Producers: 20,000 kJ"
+      },
+      {
+        "x": 106,
+        "y": 86,
+        "text": "Primary consumers"
+      },
+      {
+        "x": 106,
+        "y": 44,
+        "text": "Secondary"
+      },
+      {
+        "x": 12,
+        "y": 80,
+        "text": "10% per step"
+      }
+    ]
+  }
+]

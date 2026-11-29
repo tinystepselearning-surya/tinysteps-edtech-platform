@@ -1,0 +1,2051 @@
+{
+  "schemaVersion": 1,
+  "exam": "jee-advanced",
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "subject": "mathematics",
+  "facultyApproved": false,
+  "publicationReady": false,
+  "lessons": [
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-01",
+        "ja26-mathematics-sets-functions-03",
+        "ja26-mathematics-sets-functions-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-sets-functions",
+      "title": "Inverse mappings and restricted domains",
+      "sourcePages": [
+        9
+      ],
+      "explanation": "An inverse is a function only when each output corresponds to exactly one allowed input. Restrictions can make a non-injective formula invertible.",
+      "derivation": [
+        "For f(x)=(x−2)²+1 restricted to x≥2, range is [1,∞).",
+        "Solve y=(x−2)²+1 for x; select the nonnegative square root because x−2≥0.",
+        "Thus f⁻¹(y)=2+√(y−1). Check both compositions on their respective domains."
+      ],
+      "workedExample": "f⁻¹(10)=5, since f(5)=10.",
+      "misconception": "Do not choose both signs when inverting a one-to-one restricted function.",
+      "visualBrief": "Graph a parabola and restricted branches reflected across y=x.",
+      "practiceIds": [
+        "ja-m-sets-functions-numeric",
+        "ja-m-sets-functions-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-02",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-complex",
+      "title": "Complex loci and roots of unity",
+      "sourcePages": [
+        9
+      ],
+      "explanation": "Modulus measures distance in the Argand plane. Algebraic modulus equations can express geometric constraints; cube roots of unity correspond to rotations through 120°.",
+      "derivation": [
+        "Write z=x+iy, so |z−a|²=(x−a)²+y² for real a.",
+        "Equating |z−a| and |z−b| gives the perpendicular bisector of the two corresponding points.",
+        "For a nonreal cube root ω of unity, ω³=1 and 1+ω+ω²=0, giving cancellation of the three rotation vectors."
+      ],
+      "workedExample": "The locus |z−1|=|z+3| is x=−1.",
+      "misconception": "Squaring moduli is safe because both sides are nonnegative; an argument constraint needs separate quadrant checks.",
+      "visualBrief": "Argand plane with movable point, distance segments and rotation triangle.",
+      "practiceIds": [
+        "ja-m-complex-numeric",
+        "ja-m-complex-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02",
+        "ja26-mathematics-quadratics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-quadratics",
+      "title": "Parameter constraints on roots",
+      "sourcePages": [
+        9
+      ],
+      "explanation": "Discriminants test real-root existence, while sums and products constrain signs and transformed roots.",
+      "derivation": [
+        "For x²−sx+p=0, roots α,β satisfy α+β=s and αβ=p.",
+        "Two positive real roots require s>0, p>0 and s²−4p≥0.",
+        "For transformed roots α²,β², their sum is s²−2p and product p²; form the new monic polynomial."
+      ],
+      "workedExample": "For roots of x²−5x+6=0, squared roots satisfy t²−13t+36=0.",
+      "misconception": "A positive product alone permits both roots to be negative.",
+      "visualBrief": "Parameter sliders for discriminant and the root locations on a number line.",
+      "practiceIds": [
+        "ja-m-quadratics-numeric",
+        "ja-m-quadratics-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-progressions",
+      "conceptIds": [
+        "ja26-mathematics-progressions-01",
+        "ja26-mathematics-progressions-02",
+        "ja26-mathematics-progressions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-progressions",
+      "title": "Series and weighted sums",
+      "sourcePages": [
+        9
+      ],
+      "explanation": "Finite and infinite sums require different conditions. An infinite geometric series converges exactly when the common ratio has magnitude below one (unless the first term is zero).",
+      "derivation": [
+        "For Sₙ=a+ar+…+arⁿ⁻¹, subtract rSₙ from Sₙ to obtain a(1−rⁿ)/(1−r) for r≠1.",
+        "For |r|<1 the limit is a/(1−r).",
+        "For power sums use known finite identities, such as Σk²=n(n+1)(2n+1)/6; preserve indexing."
+      ],
+      "workedExample": "The first five terms of 3,6,12,… sum to 3(2⁵−1)=93.",
+      "misconception": "Do not use the infinite-series formula for r=2.",
+      "visualBrief": "Show partial-sum convergence and AM–GM rectangle geometry.",
+      "practiceIds": [
+        "ja-m-progressions-numeric",
+        "ja-m-progressions-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-logarithms",
+      "conceptIds": [
+        "ja26-mathematics-logarithms-01",
+        "ja26-mathematics-logarithms-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-logarithms",
+      "title": "Domains before logarithmic transformations",
+      "sourcePages": [
+        9
+      ],
+      "explanation": "The logarithm requires a positive argument and a base positive and unequal to one. Increasing or decreasing behavior depends on the base.",
+      "derivation": [
+        "Before combining logarithms, impose positivity of every original argument.",
+        "For a>0, a≠1, logₐu+logₐv=logₐ(uv) only for u,v>0.",
+        "Solve the algebraic equation and substitute into the original domain; for inequalities reverse direction if 0<a<1."
+      ],
+      "workedExample": "log₂(x−1)+log₂(x+1)=3 gives x²−1=8 and x=3 because x>1.",
+      "misconception": "A positive product does not imply both logarithm arguments were positive.",
+      "visualBrief": "Plot logarithms of different bases and shade allowed domains.",
+      "practiceIds": [
+        "ja-m-logarithms-numeric",
+        "ja-m-logarithms-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-counting",
+      "title": "Constrained arrangements by gaps and complements",
+      "sourcePages": [
+        9
+      ],
+      "explanation": "Counting should divide outcomes into disjoint cases. A gap method converts nonadjacency into a choice of positions.",
+      "derivation": [
+        "Arrange the unrestricted distinct objects first.",
+        "For n arranged objects there are n+1 gaps including the ends.",
+        "Choose gaps for nonadjacent distinguished objects and multiply by their internal permutation count."
+      ],
+      "workedExample": "With four distinct ordinary objects and two distinct special objects that cannot be adjacent, count 4!×C(5,2)×2!=480.",
+      "misconception": "Do not count gaps before fixing the ordinary-object order, or allow two special objects in one gap.",
+      "visualBrief": "Drag distinct tokens into gaps; compare block and complement counts.",
+      "practiceIds": [
+        "ja-m-counting-numeric",
+        "ja-m-counting-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-01",
+        "ja26-mathematics-binomial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-binomial",
+      "title": "Coefficient extraction through index constraints",
+      "sourcePages": [
+        9
+      ],
+      "explanation": "A coefficient can receive contributions from several pairs of terms when polynomials are multiplied. Track exponent constraints rather than selecting a term by visual position.",
+      "derivation": [
+        "In (1+x)ⁿ, coefficient of xᵏ is C(n,k) for integer 0≤k≤n.",
+        "In a product, each valid pair of exponents summing to the target contributes the product of its coefficients.",
+        "Add only valid index pairs, treating out-of-range coefficients as zero."
+      ],
+      "workedExample": "Coefficient of x³ in (1+x)⁴(1+x²) is C(4,3)+C(4,1)=8.",
+      "misconception": "Do not multiply coefficients whose exponents fail to sum to the target.",
+      "visualBrief": "Highlight exponent pairs in two coefficient rows.",
+      "practiceIds": [
+        "ja-m-binomial-numeric",
+        "ja-m-binomial-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02",
+        "ja26-mathematics-matrices-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-matrices",
+      "title": "Parameter-dependent linear systems",
+      "sourcePages": [
+        10
+      ],
+      "explanation": "Elimination exposes when equations become dependent or inconsistent. A nonzero determinant ensures unique solvability for a square system.",
+      "derivation": [
+        "For equations x+y=2 and x+ky=b, subtract the first from the second to obtain (k−1)y=b−2.",
+        "If k≠1, solve uniquely for y and then x.",
+        "If k=1, consistency requires b=2; otherwise no solution exists. A consistent dependent pair has infinitely many solutions."
+      ],
+      "workedExample": "At k=3,b=6, y=2 and x=0.",
+      "misconception": "A zero determinant does not by itself imply no solution.",
+      "visualBrief": "Move k and b while showing intersecting, parallel and coincident lines.",
+      "practiceIds": [
+        "ja-m-matrices-numeric",
+        "ja-m-matrices-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-probability",
+      "title": "Bayesian partitioning and conditional information",
+      "sourcePages": [
+        10
+      ],
+      "explanation": "Conditional probability renormalizes the sample space. Bayes' theorem reverses conditioning by weighting each possible source by its prior and likelihood.",
+      "derivation": [
+        "For disjoint exhaustive sources Bᵢ, P(E)=ΣP(Bᵢ)P(E|Bᵢ).",
+        "Then P(Bⱼ|E)=P(Bⱼ)P(E|Bⱼ)/P(E) when P(E)>0.",
+        "For a discrete random variable, E[X]=Σxp(x), Var(X)=E[X²]−E[X]²."
+      ],
+      "workedExample": "Two equally likely boxes with red probabilities 1/2 and 1/4 give posterior 2/3 for the first box after a red draw.",
+      "misconception": "Do not confuse P(E|B) with P(B|E).",
+      "visualBrief": "Probability tree with branch weights and posterior normalization.",
+      "practiceIds": [
+        "ja-m-probability-numeric",
+        "ja-m-probability-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-statistics",
+      "conceptIds": [
+        "ja26-mathematics-statistics-01",
+        "ja26-mathematics-statistics-02",
+        "ja26-mathematics-statistics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-statistics",
+      "title": "Variance under transformations",
+      "sourcePages": [
+        10
+      ],
+      "explanation": "Variance measures average squared deviation around the mean. Equal means do not imply equal dispersion; translation changes location without changing dispersion.",
+      "derivation": [
+        "For a finite population, μ=Σx/n and σ²=Σx²/n−μ².",
+        "For y=ax+b, mean becomes aμ+b.",
+        "Since y−mean(y)=a(x−μ), variance becomes a²σ²."
+      ],
+      "workedExample": "If a dataset has variance 5, replacing x by 3x−2 gives variance 45.",
+      "misconception": "Variance scales with the square of the factor, not the factor itself.",
+      "visualBrief": "Compare distributions of identical means and transformed spreads.",
+      "practiceIds": [
+        "ja-m-statistics-numeric",
+        "ja-m-statistics-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "conceptIds": [
+        "ja26-mathematics-trigonometry-01",
+        "ja26-mathematics-trigonometry-02",
+        "ja26-mathematics-trigonometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-trigonometry",
+      "title": "Trigonometric equations and principal values",
+      "sourcePages": [
+        10
+      ],
+      "explanation": "A trigonometric equation has periodic solution families. An inverse trigonometric function returns only its chosen principal value.",
+      "derivation": [
+        "Use sin2x=2sin x cos x to rewrite an equation in compatible factors.",
+        "Solve each factor without dividing by expressions that could be zero.",
+        "Enumerate the solutions in the requested interval and remove duplicates."
+      ],
+      "workedExample": "sin2x=sin x gives sin x(2cos x−1)=0, so x=0,π,π/3,5π/3 on [0,2π).",
+      "misconception": "Dividing by sin x loses the solutions where sin x=0.",
+      "visualBrief": "Overlay sine curves and illustrate inverse-sine principal branch.",
+      "practiceIds": [
+        "ja-m-trigonometry-numeric",
+        "ja-m-trigonometry-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-lines",
+      "conceptIds": [
+        "ja26-mathematics-lines-01",
+        "ja26-mathematics-lines-02",
+        "ja26-mathematics-lines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-lines",
+      "title": "Triangle centres and line families",
+      "sourcePages": [
+        10,
+        11
+      ],
+      "explanation": "Triangle centres solve different geometric constraints: medians, perpendicular bisectors, altitudes and angle bisectors are not interchangeable.",
+      "derivation": [
+        "For vertices A,B,C, the centroid is (A+B+C)/3 in coordinate-vector notation.",
+        "A circumcentre O satisfies |O−A|²=|O−B|²=|O−C|²; subtract to get linear equations.",
+        "For lines L₁=0,L₂=0 intersecting at a unique point, combinations aL₁+bL₂=0 with nonzero coefficients not both zero describe the pencil through the intersection."
+      ],
+      "workedExample": "For A=(0,0), B=(6,0), C=(0,8), the circumcentre is (3,4) and centroid is (2,8/3).",
+      "misconception": "The circumcentre may lie outside an obtuse triangle.",
+      "visualBrief": "Move triangle vertices and show perpendicular bisectors and medians.",
+      "practiceIds": [
+        "ja-m-lines-numeric",
+        "ja-m-lines-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-circles",
+      "conceptIds": [
+        "ja26-mathematics-circles-01",
+        "ja26-mathematics-circles-02",
+        "ja26-mathematics-circles-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-circles",
+      "title": "Radical axes and circle intersections",
+      "sourcePages": [
+        11
+      ],
+      "explanation": "Subtracting normalized circle equations removes squared terms. Their intersection points lie on the resulting radical axis.",
+      "derivation": [
+        "Write each circle as x²+y²+Dx+Ey+F=0.",
+        "Subtract the equations to obtain a line, provided their linear coefficients differ.",
+        "Substitute the line into a circle to determine the real intersections; a normalized combination of the equations gives a circle family through both points when it has a positive squared radius."
+      ],
+      "workedExample": "x²+y²=25 and (x−6)²+y²=25 have radical axis x=3 and intersections (3,±4).",
+      "misconception": "The radical axis is not necessarily the perpendicular bisector of the centres for unequal radii.",
+      "visualBrief": "Move circle centres/radii and show the common chord.",
+      "practiceIds": [
+        "ja-m-circles-numeric",
+        "ja-m-circles-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01",
+        "ja26-mathematics-conics-02",
+        "ja26-mathematics-conics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-conics",
+      "title": "Parabolic parameters and tangent intersections",
+      "sourcePages": [
+        11
+      ],
+      "explanation": "Parametric coordinates turn geometric constraints into simpler algebra. For y²=4ax, the parameter t gives (at²,2at).",
+      "derivation": [
+        "Differentiate y²=4ax at y≠0 to get slope dy/dx=2a/y=1/t.",
+        "The tangent at parameter t is ty=x+at², also valid at t=0 as x=0.",
+        "Subtract tangent equations at distinct parameters t₁,t₂ to obtain y=a(t₁+t₂), then x=at₁t₂."
+      ],
+      "workedExample": "For a=2 and parameters 1,3, tangents meet at (6,8).",
+      "misconception": "The slope 1/t is undefined at the vertex; the tangent equation itself remains valid.",
+      "visualBrief": "Slider-driven parabola tangents, normals, focus and directrix.",
+      "practiceIds": [
+        "ja-m-conics-numeric",
+        "ja-m-conics-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-01",
+        "ja26-mathematics-spatial-02",
+        "ja26-mathematics-spatial-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-spatial",
+      "title": "Skew distances and plane projections",
+      "sourcePages": [
+        11
+      ],
+      "explanation": "A plane normal controls its distance formula and angles. The shortest segment between nonparallel skew lines is perpendicular to both direction vectors.",
+      "derivation": [
+        "For lines r=a+λu and r=b+μv with u×v≠0, a common perpendicular has direction u×v.",
+        "Project b−a onto its unit direction to get d=|(b−a)·(u×v)|/|u×v|.",
+        "For plane n·r=c, point distance is |n·p−c|/|n|; line-plane acute angle satisfies sinθ=|u·n|/(|u||n|)."
+      ],
+      "workedExample": "Lines parallel to the x and y axes at z=0 and z=4 have shortest distance 4.",
+      "misconception": "If directions are parallel, the cross-product formula has zero denominator; use point-to-line distance instead.",
+      "visualBrief": "Rotatable lines and planes with projected shortest segment.",
+      "practiceIds": [
+        "ja-m-spatial-numeric",
+        "ja-m-spatial-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-limits",
+      "conceptIds": [
+        "ja26-mathematics-limits-01",
+        "ja26-mathematics-limits-02",
+        "ja26-mathematics-limits-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-limits",
+      "title": "Boundary limits and continuity conditions",
+      "sourcePages": [
+        11
+      ],
+      "explanation": "Continuity at a junction requires both one-sided limits and the function value to agree. L'Hôpital's rule needs a valid indeterminate form and differentiability conditions.",
+      "derivation": [
+        "Find left and right limits independently at the junction.",
+        "Impose equality with the defined function value; solve resulting parameter conditions.",
+        "For continuous f on [a,b], if f(a) and f(b) have opposite signs, the intermediate value theorem ensures at least one zero in (a,b)."
+      ],
+      "workedExample": "For f(x)=ax+1 if x<2 and x²−1 if x≥2, continuity at 2 requires 2a+1=3, so a=1.",
+      "misconception": "The intermediate value theorem gives existence, not uniqueness.",
+      "visualBrief": "Graph two pieces with adjustable junction parameters and limit markers.",
+      "practiceIds": [
+        "ja-m-limits-numeric",
+        "ja-m-limits-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-01",
+        "ja26-mathematics-differential-02",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-differential",
+      "title": "Extrema, implicit derivatives and root counts",
+      "sourcePages": [
+        11,
+        12
+      ],
+      "explanation": "Derivative signs determine monotonic intervals and guide root-count arguments. Optimisation on a closed interval requires checking endpoints as well as stationary points.",
+      "derivation": [
+        "Differentiate implicitly when y is constrained by an equation; e.g. x²+y²=R² gives y′=−x/y for y≠0.",
+        "To count roots of a smooth function, partition the domain at critical points and compare signs with monotonicity.",
+        "Rolle's theorem gives a derivative zero between distinct equal function values when continuity and differentiability hypotheses hold."
+      ],
+      "workedExample": "For f(x)=x³−12x, critical points are ±2 and f(−2)=16, f(2)=−16. A horizontal level between them meets all three monotonic branches.",
+      "misconception": "Do not declare a stationary point a maximum without a sign or second-derivative check.",
+      "visualBrief": "Cubic curve with adjustable horizontal line and stationary-point markers.",
+      "practiceIds": [
+        "ja-m-differential-numeric",
+        "ja-m-differential-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-01",
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-integral",
+      "title": "Symmetry, signed integrals and geometric area",
+      "sourcePages": [
+        12
+      ],
+      "explanation": "A definite integral gives signed accumulation; geometric area uses nonnegative height and must split at curve intersections if their order changes.",
+      "derivation": [
+        "For continuous f, F(t)=∫ₐᵗ f(x)dx has derivative f(t).",
+        "On [−a,a], an odd integrand integrates to zero and an even integrand gives twice the integral on [0,a].",
+        "For bounded area between curves integrate |f−g|, splitting at each sign change."
+      ],
+      "workedExample": "Area between y=x and y=x² on [0,1] is ∫₀¹(x−x²)dx=1/6.",
+      "misconception": "Zero signed integral does not imply zero geometric area.",
+      "visualBrief": "Shade signed accumulation versus absolute area as intersections move.",
+      "practiceIds": [
+        "ja-m-integral-numeric",
+        "ja-m-integral-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-01",
+        "ja26-mathematics-ode-02",
+        "ja26-mathematics-ode-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-ode",
+      "title": "First-order equations and lost solutions",
+      "sourcePages": [
+        12
+      ],
+      "explanation": "Identify the form of a first-order differential equation before applying a method. Separation can exclude equilibrium solutions if a variable-dependent factor is divided out.",
+      "derivation": [
+        "For y′=g(x)h(y), first check h(y)=0 for constant solutions.",
+        "On intervals where h(y)≠0, integrate dy/h(y)=g(x)dx.",
+        "For linear y′+P(x)y=Q(x), multiply by integrating factor exp(∫P dx), then integrate the resulting product derivative."
+      ],
+      "workedExample": "For y′+y=2, integrating factor eˣ gives (eˣy)′=2eˣ, hence y=2+Ce⁻ˣ.",
+      "misconception": "Never divide by y without checking the possible solution y=0.",
+      "visualBrief": "Slope field and initial-value solution family with equilibrium curves.",
+      "practiceIds": [
+        "ja-m-ode-numeric",
+        "ja-m-ode-multi"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-vectors",
+      "conceptIds": [
+        "ja26-mathematics-vectors-01",
+        "ja26-mathematics-vectors-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lesson-vectors",
+      "title": "Triple products and geometric constraints",
+      "sourcePages": [
+        12
+      ],
+      "explanation": "Dot products quantify projection; cross products encode oriented area; the scalar triple product measures oriented volume.",
+      "derivation": [
+        "For vectors a,b,c, the scalar triple product a·(b×c) equals the determinant of their components.",
+        "Its absolute value gives parallelepiped volume; a zero value characterizes linear dependence of three vectors in R³.",
+        "The vector triple product a×(b×c)=b(a·c)−c(a·b) lies in the span of b,c."
+      ],
+      "workedExample": "For a=(2,0,0), b=(0,3,0), c=(1,2,4), the volume is |2×3×4|=24.",
+      "misconception": "The cross product is not associative; parenthesize triple products.",
+      "visualBrief": "Rotate a parallelepiped and compare signed determinant with volume.",
+      "practiceIds": [
+        "ja-m-vectors-numeric",
+        "ja-m-vectors-multi"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-01",
+        "ja26-mathematics-sets-functions-03",
+        "ja26-mathematics-sets-functions-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-sets-functions-numeric",
+      "format": "numeric",
+      "stem": "Let f(x)=|x−2|+3, restricted to x≤2. Find f⁻¹(8).",
+      "correct": "-3",
+      "solution": "For x≤2, f(x)=5−x. Solving 5−x=8 gives x=−3, which satisfies the domain.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-01",
+        "ja26-mathematics-sets-functions-03",
+        "ja26-mathematics-sets-functions-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-sets-functions-multi",
+      "format": "multiple-correct",
+      "stem": "For f(x)=(x−2)²+1 on x≥2, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "f is one-to-one."
+        },
+        {
+          "id": "b",
+          "text": "The range is [1,∞)."
+        },
+        {
+          "id": "c",
+          "text": "f⁻¹(5)=0."
+        },
+        {
+          "id": "d",
+          "text": "The inverse is defined on all real numbers."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "On the specified branch f increases strictly, and its outputs are ≥1. The inverse at 5 is 2+2=4, not 0.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-02",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-complex-numeric",
+      "format": "numeric",
+      "stem": "For complex z satisfying |z−2|=|z+4| and |z|=5 with Im(z)>0, find (Im z)².",
+      "correct": "24",
+      "solution": "Equal distances give Re(z)=(2−4)/2=−1. Then |z|²=1+y²=25, hence y²=24.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-02",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-complex-multi",
+      "format": "multiple-correct",
+      "stem": "Let ω be a nonreal cube root of unity. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "|ω|=1."
+        },
+        {
+          "id": "b",
+          "text": "The conjugate of ω equals ω²."
+        },
+        {
+          "id": "c",
+          "text": "1+ω+ω²=0."
+        },
+        {
+          "id": "d",
+          "text": "ω²=ω."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Since ω³=1 but ω≠1, division by ω−1 gives the sum identity. Modulus is one, so conjugation gives ω⁻¹=ω². ω²≠ω.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02",
+        "ja26-mathematics-quadratics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-quadratics-numeric",
+      "format": "numeric",
+      "stem": "The roots α,β of x²−7x+10=0 are transformed to α²+1 and β²+1. Find their product.",
+      "correct": "130",
+      "solution": "Their product is (αβ)²+(α²+β²)+1=100+(49−20)+1=130.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02",
+        "ja26-mathematics-quadratics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-quadratics-multi",
+      "format": "multiple-correct",
+      "stem": "For x²−sx+p=0 with real s,p and p>0, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A zero discriminant gives a repeated root."
+        },
+        {
+          "id": "b",
+          "text": "Positive p guarantees real roots."
+        },
+        {
+          "id": "c",
+          "text": "If s<0 and s²−4p≥0, both roots are negative."
+        },
+        {
+          "id": "d",
+          "text": "If s>0 and s²−4p≥0, both roots are positive."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "The discriminant is required for real roots. Positive product forces equal signs, determined by the sum; zero discriminant gives equality of roots.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-progressions",
+      "conceptIds": [
+        "ja26-mathematics-progressions-01",
+        "ja26-mathematics-progressions-02",
+        "ja26-mathematics-progressions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-progressions-numeric",
+      "format": "numeric",
+      "stem": "A positive geometric progression has first term 12 and infinite sum 48. Find the fourth term multiplied by 16.",
+      "correct": "81",
+      "solution": "48=12/(1−r), so r=3/4. Fourth term=12(3/4)³=81/16; multiplying by 16 gives 81.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-progressions",
+      "conceptIds": [
+        "ja26-mathematics-progressions-01",
+        "ja26-mathematics-progressions-02",
+        "ja26-mathematics-progressions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-progressions-multi",
+      "format": "multiple-correct",
+      "stem": "For a nonzero geometric series with real common ratio r, which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It converges for r=−1."
+        },
+        {
+          "id": "b",
+          "text": "If the first term is positive and r is positive below 1, partial sums increase."
+        },
+        {
+          "id": "c",
+          "text": "It converges for r=1/2."
+        },
+        {
+          "id": "d",
+          "text": "Every convergent geometric series has positive terms."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "solution": "Convergence requires |r|<1. A positive first term and positive r produce increasing partial sums; negative r within the convergence range alternates signs.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-logarithms",
+      "conceptIds": [
+        "ja26-mathematics-logarithms-01",
+        "ja26-mathematics-logarithms-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-logarithms-numeric",
+      "format": "numeric",
+      "stem": "Find the real solution of log₂(x−2)+log₂(x+2)=5.",
+      "correct": "6",
+      "solution": "Domain x>2. The sum becomes log₂(x²−4)=5, so x²=36. Only x=6 satisfies the domain.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-logarithms",
+      "conceptIds": [
+        "ja26-mathematics-logarithms-01",
+        "ja26-mathematics-logarithms-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-logarithms-multi",
+      "format": "multiple-correct",
+      "stem": "For logarithms of real positive arguments, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "logₐ(uv) is defined whenever both u and v are negative and is then equal to logₐu+logₐv in the reals."
+        },
+        {
+          "id": "b",
+          "text": "logₐ1=0 for every valid base."
+        },
+        {
+          "id": "c",
+          "text": "logₐ x increases in x for a>1."
+        },
+        {
+          "id": "d",
+          "text": "logₐ x decreases in x for 0<a<1."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Monotonicity depends on the base; a product of negative inputs can be positive but the individual real logarithms are undefined.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-counting-numeric",
+      "format": "numeric",
+      "stem": "How many permutations of seven distinct objects keep two specified objects nonadjacent?",
+      "correct": "3600",
+      "solution": "Total=7!=5040. Adjacent arrangements treat the pair as a block: 6!×2=1440. Difference=3600.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-counting-multi",
+      "format": "multiple-correct",
+      "stem": "For arranging distinct A,B,C,D,E in a line, which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A and B are adjacent in 48 permutations."
+        },
+        {
+          "id": "b",
+          "text": "There are 120 unrestricted permutations."
+        },
+        {
+          "id": "c",
+          "text": "A appears before B in exactly half the permutations."
+        },
+        {
+          "id": "d",
+          "text": "A and B are nonadjacent in 48 permutations."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Total 5!=120. Adjacent count 2×4!=48, nonadjacent=72. Swapping A and B pairs arrangements into equally sized order cases.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-01",
+        "ja26-mathematics-binomial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-binomial-numeric",
+      "format": "numeric",
+      "stem": "Find the coefficient of x⁵ in (1+x)⁶(1+x²)³.",
+      "correct": "84",
+      "solution": "Possible second-factor exponents 0,2,4 give C(6,5)+3C(6,3)+3C(6,1)=6+60+18=84.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-01",
+        "ja26-mathematics-binomial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-binomial-multi",
+      "format": "multiple-correct",
+      "stem": "For the positive-integral binomial expansion (1+x)⁸, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The constant coefficient is 8."
+        },
+        {
+          "id": "b",
+          "text": "The largest coefficient is that of x⁴."
+        },
+        {
+          "id": "c",
+          "text": "The coefficient sum is 128."
+        },
+        {
+          "id": "d",
+          "text": "The coefficients of x³ and x⁵ are equal."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "Symmetry gives C(8,3)=C(8,5); adjacent coefficient ratios show the peak at k=4. At x=1 the sum is 256, and the constant term is 1.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02",
+        "ja26-mathematics-matrices-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-matrices-numeric",
+      "format": "numeric",
+      "stem": "For x+y+z=6, x+2y+z=8, 2x+y+3z=11, find z.",
+      "correct": "1",
+      "solution": "Subtract the first equation from the second to get y=2. Then x+z=4. Subtract twice the first from the third to get −y+z=−1, hence z=1.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02",
+        "ja26-mathematics-matrices-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-matrices-multi",
+      "format": "multiple-correct",
+      "stem": "For real square matrices of order 2 or 3, which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A nonzero determinant implies invertibility."
+        },
+        {
+          "id": "b",
+          "text": "The transpose of a symmetric matrix equals its negative unless it is zero."
+        },
+        {
+          "id": "c",
+          "text": "A skew-symmetric real matrix has zero diagonal entries."
+        },
+        {
+          "id": "d",
+          "text": "A singular coefficient matrix always makes Ax=b inconsistent."
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Invertibility is equivalent to nonzero determinant. Singular systems can have solutions. Aᵀ=−A forces each diagonal entry to vanish. Symmetric means Aᵀ=A.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-probability-numeric",
+      "format": "numeric",
+      "stem": "Box A is chosen with probability 0.4 and B with 0.6. Red probabilities are 0.75 and 0.25 respectively. Find 3 times P(A|red).",
+      "correct": "2",
+      "solution": "P(red)=0.4×0.75+0.6×0.25=0.45. Posterior=0.30/0.45=2/3, so the requested value is 2.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02",
+        "ja26-mathematics-probability-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-probability-multi",
+      "format": "multiple-correct",
+      "stem": "For independent events A,B with probabilities strictly between 0 and 1, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A and B must be mutually exclusive."
+        },
+        {
+          "id": "b",
+          "text": "P(A∩B)=P(A)P(B)."
+        },
+        {
+          "id": "c",
+          "text": "A and the complement of B are independent."
+        },
+        {
+          "id": "d",
+          "text": "P(A|B)=P(A)."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Independence gives factorization and unchanged conditional probability. The positive intersection excludes mutual exclusivity. P(A∩Bᶜ)=P(A)(1−P(B)).",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-statistics",
+      "conceptIds": [
+        "ja26-mathematics-statistics-01",
+        "ja26-mathematics-statistics-02",
+        "ja26-mathematics-statistics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-statistics-numeric",
+      "format": "numeric",
+      "stem": "A population of four values is 1,3,5,7. Replace every value x by 2x+1. Find the resulting population variance.",
+      "correct": "20",
+      "solution": "Original mean=4; squared deviations sum=9+1+1+9=20, variance=5. New variance=2²×5=20.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-statistics",
+      "conceptIds": [
+        "ja26-mathematics-statistics-01",
+        "ja26-mathematics-statistics-02",
+        "ja26-mathematics-statistics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-statistics-multi",
+      "format": "multiple-correct",
+      "stem": "For any nonconstant finite population, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiplying values by −2 multiplies standard deviation by −2."
+        },
+        {
+          "id": "b",
+          "text": "Two populations with the same mean must have the same variance."
+        },
+        {
+          "id": "c",
+          "text": "Adding the same constant to every value preserves variance."
+        },
+        {
+          "id": "d",
+          "text": "Multiplying values by −2 multiplies variance by 4."
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Translation cancels from deviations. Standard deviation is nonnegative and scales by |−2|=2, while variance scales by 4. Equal means do not fix spread.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "conceptIds": [
+        "ja26-mathematics-trigonometry-01",
+        "ja26-mathematics-trigonometry-02",
+        "ja26-mathematics-trigonometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-trigonometry-numeric",
+      "format": "numeric",
+      "stem": "How many distinct solutions does sin(2x)=cos x have on [0,2π)?",
+      "correct": "4",
+      "solution": "cos x(2sin x−1)=0. cos x=0 gives π/2,3π/2; sin x=1/2 gives π/6,5π/6. The four are distinct.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "conceptIds": [
+        "ja26-mathematics-trigonometry-01",
+        "ja26-mathematics-trigonometry-02",
+        "ja26-mathematics-trigonometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-trigonometry-multi",
+      "format": "multiple-correct",
+      "stem": "Using principal real inverse trigonometric values, which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "arcsin(−1)=−π/2."
+        },
+        {
+          "id": "b",
+          "text": "arctan(tan(3π/4))=−π/4."
+        },
+        {
+          "id": "c",
+          "text": "arccos(cos(5π/3))=5π/3."
+        },
+        {
+          "id": "d",
+          "text": "arcsin(sin(5π/6))=π/6."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "arcsin ranges over [−π/2,π/2], arccos over [0,π] and arctan over (−π/2,π/2). arccos(cos(5π/3))=π/3.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-lines",
+      "conceptIds": [
+        "ja26-mathematics-lines-01",
+        "ja26-mathematics-lines-02",
+        "ja26-mathematics-lines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lines-numeric",
+      "format": "numeric",
+      "stem": "For the triangle with vertices (1,2),(7,2),(1,10), find the square of its circumradius.",
+      "correct": "25",
+      "solution": "The angle at (1,2) is right. The hypotenuse length is √(6²+8²)=10, so circumradius=5 and its square is 25.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-lines",
+      "conceptIds": [
+        "ja26-mathematics-lines-01",
+        "ja26-mathematics-lines-02",
+        "ja26-mathematics-lines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-lines-multi",
+      "format": "multiple-correct",
+      "stem": "For every nondegenerate Euclidean triangle, which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The centroid lies inside the triangle."
+        },
+        {
+          "id": "b",
+          "text": "The perpendicular bisectors are concurrent."
+        },
+        {
+          "id": "c",
+          "text": "The circumcentre always lies inside the triangle."
+        },
+        {
+          "id": "d",
+          "text": "The orthocentre of a right triangle is at the midpoint of its hypotenuse."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Medians meet inside. Perpendicular bisectors meet at the circumcentre, which may be outside. A right triangle's orthocentre is the right-angle vertex.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-circles",
+      "conceptIds": [
+        "ja26-mathematics-circles-01",
+        "ja26-mathematics-circles-02",
+        "ja26-mathematics-circles-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-circles-numeric",
+      "format": "numeric",
+      "stem": "Two circles x²+y²=25 and (x−8)²+y²=25 intersect. Find the common chord length.",
+      "correct": "6",
+      "solution": "Subtracting gives x=4. Then y²=25−16=9, so endpoints have y=±3; chord length=6.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-circles",
+      "conceptIds": [
+        "ja26-mathematics-circles-01",
+        "ja26-mathematics-circles-02",
+        "ja26-mathematics-circles-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-circles-multi",
+      "format": "multiple-correct",
+      "stem": "For two intersecting distinct circles with different centres and two common points, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The radical axis must pass through both centres."
+        },
+        {
+          "id": "b",
+          "text": "Both intersection points have equal power with respect to the two circles."
+        },
+        {
+          "id": "c",
+          "text": "Their common chord lies on the radical axis."
+        },
+        {
+          "id": "d",
+          "text": "The radical axis is perpendicular to the line joining centres."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Subtracting normalized equations gives the radical axis with normal along the centre difference. At the common points both powers are zero. The line need not pass through either centre.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01",
+        "ja26-mathematics-conics-02",
+        "ja26-mathematics-conics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-conics-numeric",
+      "format": "numeric",
+      "stem": "For y²=12x, tangents at parameters 2 and −1 intersect at (x,y). Find x+y.",
+      "correct": "-3",
+      "solution": "a=3. Intersection x=at₁t₂=−6 and y=a(t₁+t₂)=3, giving −3.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01",
+        "ja26-mathematics-conics-02",
+        "ja26-mathematics-conics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-conics-multi",
+      "format": "multiple-correct",
+      "stem": "For y²=4ax with a>0, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Directrix is x=−a."
+        },
+        {
+          "id": "b",
+          "text": "Focus is (a,0)."
+        },
+        {
+          "id": "c",
+          "text": "The point (at²,2at) lies on the parabola for every real t."
+        },
+        {
+          "id": "d",
+          "text": "The tangent at the vertex is y=0."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "The focus/directrix follow from the distance definition. The vertex tangent is x=0, not the axis y=0. Substituting the parameter gives 4a²t² on both sides.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-01",
+        "ja26-mathematics-spatial-02",
+        "ja26-mathematics-spatial-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-spatial-numeric",
+      "format": "numeric",
+      "stem": "Find the distance from (2,−1,4) to plane 2x−y+2z=4.",
+      "correct": "3",
+      "solution": "Normal magnitude=√(4+1+4)=3. Numerator=|4+1+8−4|=9. Distance=3.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-01",
+        "ja26-mathematics-spatial-02",
+        "ja26-mathematics-spatial-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-spatial-multi",
+      "format": "multiple-correct",
+      "stem": "For nonparallel lines with direction vectors u,v in R³, which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The direction of their common perpendicular is parallel to u+v."
+        },
+        {
+          "id": "b",
+          "text": "The shortest-distance formula based on u×v is valid without modification for parallel lines."
+        },
+        {
+          "id": "c",
+          "text": "If (b−a)·(u×v)=0, the lines are coplanar."
+        },
+        {
+          "id": "d",
+          "text": "u×v is perpendicular to both directions."
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "The cross product is normal to both directions and nonzero under the hypothesis. A zero scalar triple product implies coplanarity. u+v is in their span, not perpendicular in general.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-limits",
+      "conceptIds": [
+        "ja26-mathematics-limits-01",
+        "ja26-mathematics-limits-02",
+        "ja26-mathematics-limits-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-limits-numeric",
+      "format": "numeric",
+      "stem": "Let f(x)=(e^(3x)−1)/x for x≠0 and f(0)=a. Find a so that f is continuous at 0.",
+      "correct": "3",
+      "solution": "As x→0 the quotient is 0/0; L'Hôpital gives limit 3e^(3x)/1→3. Set f(0)=3.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-limits",
+      "conceptIds": [
+        "ja26-mathematics-limits-01",
+        "ja26-mathematics-limits-02",
+        "ja26-mathematics-limits-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-limits-multi",
+      "format": "multiple-correct",
+      "stem": "Which statements about real functions are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Continuity at a point implies differentiability there."
+        },
+        {
+          "id": "b",
+          "text": "Opposite endpoint signs alone guarantee a unique zero."
+        },
+        {
+          "id": "c",
+          "text": "A continuous function with opposite endpoint signs on a closed interval has a zero inside."
+        },
+        {
+          "id": "d",
+          "text": "Differentiability at a point implies continuity there."
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Differentiability implies continuity, not conversely (|x| at zero). The intermediate value theorem gives existence, not uniqueness.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-01",
+        "ja26-mathematics-differential-02",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-differential-numeric",
+      "format": "numeric",
+      "stem": "For f(x)=x³−12x+1, find the difference between its local maximum and local minimum values.",
+      "correct": "32",
+      "solution": "f′=3x²−12 vanishes at ±2. The local maximum at −2 equals 17; local minimum at 2 equals −15. Difference=32.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-01",
+        "ja26-mathematics-differential-02",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-differential-multi",
+      "format": "multiple-correct",
+      "stem": "For f continuous on [a,b] and differentiable on (a,b), which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There exists c with f′(c)=(f(b)−f(a))/(b−a) when a<b."
+        },
+        {
+          "id": "b",
+          "text": "If f(a)=f(b), there exists c in (a,b) with f′(c)=0."
+        },
+        {
+          "id": "c",
+          "text": "If f′ is strictly positive throughout (a,b), then f(a)=f(b)."
+        },
+        {
+          "id": "d",
+          "text": "Every stationary point is a local maximum or minimum."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Rolle and the mean value theorem give the first and third statements. x³ has a stationary inflection. A strictly positive derivative implies strict increase.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-01",
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-integral-numeric",
+      "format": "numeric",
+      "stem": "Find 12 times the geometric area between y=x and y=x³ on [−1,1].",
+      "correct": "6",
+      "solution": "On [0,1], x−x³≥0 and the negative half mirrors it in magnitude. Area=2(1/2−1/4)=1/2. Multiply by 12 to get 6.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-01",
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-integral-multi",
+      "format": "multiple-correct",
+      "stem": "For continuous f on [−a,a] with a>0, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "If f is even, its integral equals twice the integral on [0,a]."
+        },
+        {
+          "id": "b",
+          "text": "The integral of |f| is nonnegative."
+        },
+        {
+          "id": "c",
+          "text": "If f is odd, its signed integral is zero."
+        },
+        {
+          "id": "d",
+          "text": "A zero signed integral implies f is identically zero."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Substitution x→−x yields the symmetry identities. Positive and negative portions can cancel without f vanishing.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-01",
+        "ja26-mathematics-ode-02",
+        "ja26-mathematics-ode-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-ode-numeric",
+      "format": "numeric",
+      "stem": "The solution of y′+2y=6 satisfies y(0)=1. Find y(ln2).",
+      "correct": "2.5",
+      "solution": "General solution y=3+Ce⁻²ˣ. From y(0)=1, C=−2. At x=ln2, e⁻²ˣ=1/4, so y=3−1/2=2.5.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-01",
+        "ja26-mathematics-ode-02",
+        "ja26-mathematics-ode-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-ode-multi",
+      "format": "multiple-correct",
+      "stem": "For y′=y(y−1), which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The right-hand side depends only on y."
+        },
+        {
+          "id": "b",
+          "text": "Dividing by y(y−1) preserves every solution without any extra check."
+        },
+        {
+          "id": "c",
+          "text": "y=1 is a constant solution."
+        },
+        {
+          "id": "d",
+          "text": "y=0 is a constant solution."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Both roots of y(y−1) yield constant solutions. Division excludes them unless considered separately. The equation is autonomous.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-vectors",
+      "conceptIds": [
+        "ja26-mathematics-vectors-01",
+        "ja26-mathematics-vectors-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-vectors-numeric",
+      "format": "numeric",
+      "stem": "Vectors a=(1,2,0), b=(0,1,3), c=(2,0,1) form a parallelepiped. Find its volume.",
+      "correct": "13",
+      "solution": "b×c=(1,6,−2); dot with a gives 1+12=13. The volume is the absolute value.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-vectors",
+      "conceptIds": [
+        "ja26-mathematics-vectors-01",
+        "ja26-mathematics-vectors-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-vectors-multi",
+      "format": "multiple-correct",
+      "stem": "For vectors in R³, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a·(b×c)=b·(c×a)."
+        },
+        {
+          "id": "b",
+          "text": "If a·(b×c)=0, the three vectors are linearly dependent."
+        },
+        {
+          "id": "c",
+          "text": "a×(b×c)=(a×b)×c for all vectors."
+        },
+        {
+          "id": "d",
+          "text": "a×b is parallel to a whenever a,b are nonparallel."
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "Scalar triple products are invariant under cyclic permutation. Vector cross products are not generally associative. A vanishing determinant implies dependence, and a nonzero cross product is perpendicular to both vectors.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-01",
+        "ja26-mathematics-sets-functions-03",
+        "ja26-mathematics-sets-functions-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-sets-functions-challenge",
+      "format": "numeric",
+      "stem": "Let A={1,2,3,4,5,6}. Let f:A→A be defined by f(x)=7−x. Let B={1,3,5}. How many elements are in the symmetric difference B △ f(B)?",
+      "correct": "6",
+      "solution": "f(B)={6,4,2}, disjoint from B. The symmetric difference is their union of size six.",
+      "alternativeSolution": "Pair each odd number with its complementary even number under x↦7−x.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-complex-challenge",
+      "format": "numeric",
+      "stem": "Let z vary on |z−3|=2. Find the maximum value of |z+1|².",
+      "correct": "36",
+      "solution": "By the triangle inequality, |z+1|=|(z−3)+4|≤2+4=6. Equality holds at z=5, so the maximum square is 36.",
+      "alternativeSolution": "Geometrically the farthest point on the circle centred at 3 from −1 is the rightmost point 5.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-01",
+        "ja26-mathematics-quadratics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-quadratics-challenge",
+      "format": "numeric",
+      "stem": "For real roots α,β of x²−tx+9=0 with α,β>0 and α²+β²=31, find t.",
+      "correct": "7",
+      "solution": "α²+β²=t²−18=31 implies t²=49. Positive roots require t>0, so t=7; discriminant 49−36>0 verifies existence.",
+      "alternativeSolution": "Use (α+β)²=α²+β²+2αβ=49 directly, then check positivity.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-counting-challenge",
+      "format": "numeric",
+      "stem": "Eight distinct people include A,B,C. How many arrangements in a line have A and B adjacent but C adjacent to neither of them?",
+      "correct": "7200",
+      "solution": "Treat A,B as one block, with two internal orders. Among seven objects (block,C, five others), there are 7! arrangements; block and C adjacent in 2×6!. Multiply difference by 2: 2(5040−1440)=7200.",
+      "alternativeSolution": "Arrange the five other people with the AB block (6! orders), then place C in one of five allowed gaps, avoiding both sides of AB. Multiply by two internal orders.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-01",
+        "ja26-mathematics-binomial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-binomial-challenge",
+      "format": "numeric",
+      "stem": "Find the coefficient of x⁴ in (1+x)⁵(1−x)³.",
+      "correct": "0",
+      "solution": "Rewrite as (1+x)²(1−x²)³. For x⁴, contributions from exponents (0,4) and (2,2) are 3 and −3; sum=0.",
+      "alternativeSolution": "Direct convolution: C(5,4)−3C(5,3)+3C(5,2)−C(5,1)=5−30+30−5=0.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-matrices-challenge",
+      "format": "numeric",
+      "stem": "For the system x+y+z=3, x+2y+3z=6, x+3y+kz=9, find the real value of k for which there are infinitely many solutions.",
+      "correct": "5",
+      "solution": "Subtract the first equation from the second and third to get y+2z=3 and 2y+(k−1)z=6. Twice the first reduced equation equals 2y+4z=6. Infinite solutions require k−1=4, so k=5.",
+      "alternativeSolution": "The coefficient determinant equals k−5; at k=5, the third equation is twice the second minus the first, ensuring consistency.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-probability-challenge",
+      "format": "numeric",
+      "stem": "A fair coin is tossed three times. Given that at least one head occurred, find 7 times the conditional probability that exactly two heads occurred.",
+      "correct": "3",
+      "solution": "There are eight equally likely ordered outcomes. Exclude TTT, leaving seven; exactly two heads has three outcomes. Probability=3/7, so the requested value is 3.",
+      "alternativeSolution": "Use P(exactly two heads)/P(at least one head)=(3/8)/(7/8)=3/7.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01",
+        "ja26-mathematics-conics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-conics-challenge",
+      "format": "numeric",
+      "stem": "For parabola y²=8x, two tangents meet at (−6,4). Find the square of the difference of their parameters.",
+      "correct": "16",
+      "solution": "Here a=2. Tangent intersection gives t₁+t₂=4/2=2 and t₁t₂=−6/2=−3. Then (t₁−t₂)²=(t₁+t₂)²−4t₁t₂=4+12=16.",
+      "alternativeSolution": "The tangent equation at (−6,4) gives 4t=−6+2t², or t²−2t−3=0; roots 3 and −1 differ by four.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-01",
+        "ja26-mathematics-spatial-02",
+        "ja26-mathematics-spatial-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-spatial-challenge",
+      "format": "numeric",
+      "stem": "Line L₁ passes through (0,0,0) parallel to (1,0,1); L₂ passes through (1,2,3) parallel to (0,1,1). Find the square of their shortest distance.",
+      "correct": "0",
+      "solution": "u×v=(−1,−1,1). Dot with b−a=(1,2,3) gives −1−2+3=0, so the lines are coplanar and intersect; distance squared is 0.",
+      "alternativeSolution": "Solve (λ,0,λ)=(1,2+μ,3+μ); λ=1 and μ=−2 satisfy all three coordinates.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-02",
+        "ja26-mathematics-differential-03",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-differential-challenge",
+      "format": "numeric",
+      "stem": "Find the number of distinct real solutions of x³−9x=10.",
+      "correct": "3",
+      "solution": "Derivative 3x²−9 gives critical points ±√3, with maximum 6√3>10 and minimum −6√3<10. The cubic is monotone on each of three intervals, and its end limits are unbounded in opposite directions; exactly one crossing per interval.",
+      "alternativeSolution": "Factor x³−9x−10=(x+2)(x²−2x−5). Roots −2, 1+√6, 1−√6 are all distinct.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-02",
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-integral-challenge",
+      "format": "numeric",
+      "stem": "Find 30 times the geometric area between y=x² and y=x⁴ on [−1,1].",
+      "correct": "8",
+      "solution": "x²≥x⁴ on this interval, so area=2∫₀¹(x²−x⁴)dx=2(1/3−1/5)=4/15. Multiply by 30 to get 8.",
+      "alternativeSolution": "Integrate the even polynomial on [−1,1] directly using antiderivative x³/3−x⁵/5 and evaluate endpoints.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-02",
+        "ja26-mathematics-ode-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-m-ode-challenge",
+      "format": "numeric",
+      "stem": "For x>0, y satisfies y′−y/x=x and y(1)=2. Find y(3).",
+      "correct": "12",
+      "solution": "Integrating factor is 1/x, so (y/x)′=1. Thus y/x=x+C and y=x²+Cx. Initial value gives C=1, so y(3)=12.",
+      "alternativeSolution": "Substitute y=xv: y′=v+xv′, so xv′=x and v′=1. Recover y=x(x+1).",
+      "difficulty": "advanced-candidate"
+    }
+  ]
+}

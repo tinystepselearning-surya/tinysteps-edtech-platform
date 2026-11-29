@@ -1,0 +1,334 @@
+[
+  {
+    "id": "ap26-quality-q-001",
+    "chapterId": "ap26-mathematics-partial-fractions",
+    "conceptId": "ap26-mathematics-partial-fractions-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Decompose 5/[(x−2)(x+3)] into simple fractions.",
+    "options": [
+      "1/(x−2)−1/(x+3)",
+      "1/(x−2)+1/(x+3)",
+      "5/(x−2)−5/(x+3)",
+      "−1/(x−2)+1/(x+3)"
+    ],
+    "answer": 0,
+    "solution": "The difference has numerator (x+3)−(x−2)=5.",
+    "distractorRationales": [
+      "The difference has numerator (x+3)−(x−2)=5.",
+      "The sum has numerator 2x+1, not 5.",
+      "The numerator becomes 25.",
+      "The numerator becomes −5."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "distinct linear factors",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-002",
+    "chapterId": "ap26-mathematics-partial-fractions",
+    "conceptId": "ap26-mathematics-partial-fractions-topic-2",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "For |x|<1/2, what is the coefficient of x³ in the expansion of 1/(1−2x)?",
+    "options": [
+      "6",
+      "8",
+      "2",
+      "−8"
+    ],
+    "answer": 1,
+    "solution": "The geometric series is Σ(2x)ⁿ; the coefficient for n=3 is 2³=8.",
+    "distractorRationales": [
+      "This is not the third power of 2.",
+      "The geometric series is Σ(2x)ⁿ; the coefficient for n=3 is 2³=8.",
+      "This is the x coefficient.",
+      "The ratio is +2x, not −2x."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "rational function power series",
+    "sourcePages": {
+      "engineering": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-003",
+    "chapterId": "ap26-physics-laws-motion",
+    "conceptId": "ap26-physics-laws-motion-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "A frictionless road of radius 40 m is banked so tan θ=1/4. With g=10 m/s², find the design speed.",
+    "options": [
+      "5 m/s",
+      "20 m/s",
+      "10 m/s",
+      "100 m/s"
+    ],
+    "answer": 2,
+    "solution": "The normal-force components give tan θ=v²/(rg). Thus v=√(40×10/4)=10 m/s.",
+    "distractorRationales": [
+      "Squaring this gives 25, not rg tan θ=100.",
+      "Squaring this gives 400, not 100.",
+      "The normal-force components give tan θ=v²/(rg). Thus v=√(40×10/4)=10 m/s.",
+      "100 is v², not v."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "frictionless banking",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-004",
+    "chapterId": "ap26-physics-work-energy",
+    "conceptId": "ap26-physics-work-energy-topic-3",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Two bodies approach along their line of centres at relative speed 8 m/s and separate after collision at relative speed 2 m/s. Find the restitution coefficient.",
+    "options": [
+      "4",
+      "0.5",
+      "0",
+      "0.25"
+    ],
+    "answer": 3,
+    "solution": "e=relative separation speed/relative approach speed=2/8=0.25.",
+    "distractorRationales": [
+      "This inverts the ratio.",
+      "The separation speed is one quarter, not one half, of approach speed.",
+      "Zero requires no relative separation speed.",
+      "e=relative separation speed/relative approach speed=2/8=0.25."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "coefficient of restitution",
+    "sourcePages": {
+      "engineering": [
+        4
+      ],
+      "agriculture-pharmacy": [
+        9
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-005",
+    "chapterId": "ap26-chemistry-polymers",
+    "conceptId": "ap26-chemistry-polymers-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Equal numbers of polymer chains have molar masses 1000 and 3000 g/mol. What is the weight-average molar mass?",
+    "options": [
+      "2500 g/mol",
+      "2000 g/mol",
+      "4000 g/mol",
+      "1500 g/mol"
+    ],
+    "answer": 0,
+    "solution": "M_w=ΣNᵢMᵢ²/ΣNᵢMᵢ=(10⁶+9×10⁶)/4000=2500 g/mol.",
+    "distractorRationales": [
+      "M_w=ΣNᵢMᵢ²/ΣNᵢMᵢ=(10⁶+9×10⁶)/4000=2500 g/mol.",
+      "This is the number-average mass.",
+      "This adds the masses without averaging.",
+      "This is not the mass-weighted average."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "mass-weighted mean molar mass",
+    "sourcePages": {
+      "engineering": [
+        13
+      ],
+      "agriculture-pharmacy": [
+        18
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-006",
+    "chapterId": "ap26-chemistry-polymers",
+    "conceptId": "ap26-chemistry-polymers-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "A polymer has number-average molar mass 20000 g/mol and weight-average molar mass 30000 g/mol. Find its dispersity.",
+    "options": [
+      "2/3",
+      "1.5",
+      "1.0",
+      "10000 g/mol"
+    ],
+    "answer": 1,
+    "solution": "Dispersity is M_w/M_n=30000/20000=1.5, dimensionless.",
+    "distractorRationales": [
+      "This inverts the ratio.",
+      "Dispersity is M_w/M_n=30000/20000=1.5, dimensionless.",
+      "This would require equal averages.",
+      "This is a difference of masses, not their ratio."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "polymer dispersity",
+    "sourcePages": {
+      "engineering": [
+        13
+      ],
+      "agriculture-pharmacy": [
+        18
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-007",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "A living plant cell is placed in a sufficiently hypertonic solution. Which change indicates plasmolysis?",
+    "options": [
+      "Cell wall dissolves",
+      "Water enters and turgor rises",
+      "The protoplast shrinks away from the wall",
+      "The cell membrane becomes a cell wall"
+    ],
+    "answer": 2,
+    "solution": "Water loss by osmosis reduces protoplast volume so it separates from the rigid wall.",
+    "distractorRationales": [
+      "The wall normally remains intact.",
+      "Water leaves the cell instead.",
+      "Water loss by osmosis reduces protoplast volume so it separates from the rigid wall.",
+      "Membranes and walls are distinct structures."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "plasmolysis",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-008",
+    "chapterId": "ap26-botany-physiology",
+    "conceptId": "ap26-botany-physiology-topic-3",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "At fixed temperature and pH, a simple enzyme-catalysed reaction approaches maximum rate as substrate concentration increases. Why?",
+    "options": [
+      "All enzyme molecules are destroyed",
+      "Activation energy becomes infinite",
+      "The substrate becomes the enzyme",
+      "Most active sites are occupied"
+    ],
+    "answer": 3,
+    "solution": "At high substrate concentration, most active sites are occupied; further substrate gives little rate increase.",
+    "distractorRationales": [
+      "Denaturation is not implied by substrate saturation.",
+      "Enzymes lower activation barriers; the rate plateaus as binding sites become saturated.",
+      "The substrate is converted, not transformed into the enzyme.",
+      "At high substrate concentration, most active sites are occupied; further substrate gives little rate increase."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "enzyme activity and substrate concentration",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-009",
+    "chapterId": "ap26-zoology-physiology-2",
+    "conceptId": "ap26-zoology-physiology-2-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "When renal perfusion pressure falls, which enzyme released by juxtaglomerular cells initiates the renin–angiotensin system?",
+    "options": [
+      "Renin",
+      "Amylase",
+      "Pepsin",
+      "Trypsin"
+    ],
+    "answer": 0,
+    "solution": "Renin cleaves angiotensinogen to angiotensin I, initiating the pathway.",
+    "distractorRationales": [
+      "Renin cleaves angiotensinogen to angiotensin I, initiating the pathway.",
+      "Amylase digests starch.",
+      "Pepsin is a gastric protease.",
+      "Trypsin is a digestive protease."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "renin–angiotensin–aldosterone regulation",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        7
+      ]
+    }
+  },
+  {
+    "id": "ap26-quality-q-010",
+    "chapterId": "ap26-zoology-physiology-4",
+    "conceptId": "ap26-zoology-physiology-4-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "A newborn receives maternal IgG across the placenta. What type of immunity does this directly provide?",
+    "options": [
+      "Artificial active immunity",
+      "Naturally acquired passive immunity",
+      "Innate immunity only",
+      "Naturally acquired active immunity"
+    ],
+    "answer": 1,
+    "solution": "Maternal antibodies are transferred, providing temporary passive protection without the infant making those antibodies.",
+    "distractorRationales": [
+      "No vaccination-induced response is involved.",
+      "Maternal antibodies are transferred, providing temporary passive protection without the infant making those antibodies.",
+      "Transferred antigen-specific antibodies belong to acquired immunity.",
+      "Active immunity requires the recipient's own immune response."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "passive acquired immunity",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        7
+      ]
+    }
+  }
+]

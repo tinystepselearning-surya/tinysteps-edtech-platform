@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-depth-challenge-p-dynamics-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-02",
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 2 kg block rests on a 4 kg plank on a smooth horizontal floor. The static and kinetic friction coefficients between them are 0.3 and 0.2. Initially at rest, a constant horizontal force of 24 N pulls the plank. Take g=10 m/s². Find the relative displacement of the plank with respect to the block after 2 s, in metres. Assume the block remains on the plank.",
+      "correct": "6",
+      "solution": "If no slipping, a=24/6=4 m/s² and required friction on block=8 N, exceeding μ_s mg=6 N. Thus slip occurs. Kinetic friction=4 N, block acceleration=2 m/s², plank acceleration=(24−4)/4=5 m/s². Relative acceleration=3; from rest displacement=½×3×2²=6 m.",
+      "alternativeSolution": "Compare relative accelerations after testing the common-acceleration hypothesis; friction on the plank is opposite its motion.",
+      "reasoning": "Test the static constraint before selecting the kinetic regime.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-challenge-p-current-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-01",
+        "ja26-physics-current-02",
+        "ja26-physics-current-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 12 V ideal source is connected to a 3 Ω resistor in series with a parallel combination of an unknown resistor R and a 6 Ω resistor. The power in the 6 Ω resistor is 6 W. Find R in ohms.",
+      "correct": "6",
+      "solution": "Voltage across 6 Ω is √(6×6)=6 V. Series resistor drops 6 V, so total current=2 A. The 6 Ω branch carries 1 A, leaving 1 A through R; R=6 Ω.",
+      "alternativeSolution": "The series resistor and equivalent parallel load split 12 V equally, hence parallel equivalent is 3 Ω; 1/R=1/3−1/6.",
+      "reasoning": "Infer branch voltage from power and then enforce both Kirchhoff laws.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-challenge-p-electrostatic-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An ideal fixed electric dipole of moment p is in a uniform external electric field of magnitude E, with pE=12 J. It is initially at 120° to the field and released from rest to rotate frictionlessly about its fixed centre. Its moment of inertia is 2 kg m². Find angular speed in rad/s when it first reaches 60°. Round to six decimals.",
+      "correct": "3.464102",
+      "solution": "Potential energy U=−pE cosθ; U_i=+6 J, U_f=−6 J. Rotational kinetic energy=12 J, so ω=√(2×12/2)=√12=3.464102 rad/s to six decimals.",
+      "alternativeSolution": "Integrate aligning torque over the angular displacement: work=pE(cos60°−cos120°)=12 J.",
+      "reasoning": "Translate an angular field-energy change into rotational motion.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-challenge-c-equilibrium-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-equilibrium",
+      "conceptIds": [
+        "ja26-chemistry-equilibrium-01",
+        "ja26-chemistry-equilibrium-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "In an ideal dilute aqueous solution at 25°C, a weak monoprotic acid HA has Ka=10⁻⁵. Analytical acid concentration is 0.10 M. Strong base is added until the pH is 6.00, with total analytical concentration of acid species still 0.10 M. Ignore water autoionization and activity corrections for this accounting. Find 110 times the molar concentration of A⁻.",
+      "correct": "10",
+      "solution": "At pH 6, [A⁻]/[HA]=Ka/[H⁺]=10. Mass balance [HA]+[A⁻]=0.10 gives [A⁻]=1/11 M. 110×1/11=10.",
+      "alternativeSolution": "Use fractional dissociation Ka/(Ka+[H⁺])=10/11, multiply by analytical concentration.",
+      "reasoning": "Combine mass balance and prescribed equilibrium pH.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-challenge-c-coordination-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For octahedral complex MA₂B₂C₂ with three distinct monodentate ligand types A,B,C, count distinct geometrical isomers, treating mirror-image configurations as one geometrical isomer.",
+      "correct": "5",
+      "solution": "Classify arrangements by the three opposite-site pairs. All three like pairs trans: one. Exactly one like pair trans: three choices for its identity; the other four sites have unlike opposite pairs. No like pairs trans: opposite pairs AB, AC, BC; one geometry (the two enantiomers are counted together). Total 1+3+1=5.",
+      "alternativeSolution": "The number of like trans pairs cannot be exactly two because the remaining two sites would also be like. For no like pairs, each type appears in two mixed trans pairs, forcing AB, AC, BC.",
+      "reasoning": "Use opposite-pair combinatorics and distinguish geometry from optical isomer count.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-challenge-c-stoichiometry-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A hypothetical sequential yield problem starts with 0.30 mol of a compound A. A→2B occurs at 80% yield based on A, then 2B→C at 75% yield based on the isolated B, and finally C→D at 90% yield based on isolated C. Find mmol of D isolated.",
+      "correct": "162",
+      "solution": "B isolated=.30×2×.80=.48 mol. C isolated=(.48/2)×.75=.18 mol. D=.18×.90=.162 mol=162 mmol.",
+      "alternativeSolution": "Net ideal mole ratio A:D is 1:1. Multiply sequential independent yields .30×.80×.75×.90=0.162.",
+      "reasoning": "Keep stoichiometric coefficients and successive isolated yields separate.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-challenge-m-complex-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A complex number z satisfies both |z−1|≤2 and |z+1|≤2. Find the maximum possible value of |z|².",
+      "correct": "3",
+      "solution": "Writing z=x+iy gives x²+y²+1±2x≤4. Hence |z|²≤3−2|x|≤3. Equality is possible at x=0,y=±√3.",
+      "alternativeSolution": "Add the two squared-distance inequalities to get 2|z|²+2≤8; equality requires both boundaries attained, at their common points.",
+      "reasoning": "Combine simultaneous locus constraints and demonstrate equality attainment.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-challenge-m-counting-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Five distinct men and five distinct women sit in a row, alternating genders, with a specified man and specified woman forbidden to sit adjacent. Find the number of arrangements.",
+      "correct": "18432",
+      "solution": "For each of two alternating patterns there are 5!²=14400 arrangements. The specified man-woman pair can occupy any of nine adjacent position pairs; each pair fixes their respective seats, leaving 4!²=576 arrangements. Subtract 9×576=5184 per pattern, giving 2×9216=18432.",
+      "alternativeSolution": "In each alternating pattern there are 25 equally likely pairs of positions for specified people, nine adjacent. Multiply 2(5!)² by 16/25.",
+      "reasoning": "Use alternating position constraints and count forbidden adjacency without double counting.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-depth-challenge-m-integral-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For a>0, the region bounded by y=ax and y=x² in the first quadrant has area 36. Find a.",
+      "correct": "6",
+      "solution": "Intersections x=0 and x=a. Area=∫₀ᵃ(ax−x²)dx=a³/2−a³/3=a³/6=36, so a³=216 and a=6.",
+      "alternativeSolution": "Scale x=at, y=a²u. The area becomes a³∫₀¹(t−t²)dt=a³/6.",
+      "reasoning": "Find parameter-dependent intersection and infer the parameter from area.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}

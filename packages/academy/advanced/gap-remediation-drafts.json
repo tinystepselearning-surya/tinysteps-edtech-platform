@@ -1,0 +1,1078 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "lessons": [
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-physics-measurement-03",
+      "title": "Experimental readings, calibration and uncertainty",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "Instrument calibration and repeated readings answer different questions. A fixed offset is systematic; repeated readings estimate scatter but do not remove the offset. A slope from a graph may determine a physical quantity, provided units and calibration are correct.",
+      "derivation": [
+        "For a linear calibration y=ax+b, determine slope a and zero offset b separately.",
+        "For a length reading R with known positive zero offset z, corrected reading is R−z.",
+        "Use the fitted slope and its units to infer the physical quantity; compare repeated readings to estimate random scatter."
+      ],
+      "workedExample": "A meter reads 0.20 cm with jaws closed and 2.70 cm around an object. Corrected reading is 2.50 cm.",
+      "misconception": "Averaging repeat measurements does not remove a known fixed zero error.",
+      "practiceIds": [
+        "ja-gap-physics-measurement-03-numeric",
+        "ja-gap-physics-measurement-03-single"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-physics-kinematics-03",
+      "title": "Circular motion from translating frames",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "Velocity and acceleration are vectors. In a nonrotating frame translating with position R(t), relative velocity is v−R′ and relative acceleration a−R″. Circular motion relative to one origin need not appear circular in a translating frame.",
+      "derivation": [
+        "Write the circular trajectory r=(R cosωt,R sinωt).",
+        "Differentiate twice to get a=−ω²r.",
+        "Subtract the translating origin acceleration vector from the inertial acceleration; take magnitude only after subtraction."
+      ],
+      "workedExample": "At r=(2,0) m with ω=3 rad/s, acceleration is (−18,0) m/s². An observer accelerating left at 5 m/s² sees relative acceleration (−13,0) m/s².",
+      "misconception": "Do not subtract acceleration magnitudes when the vectors are not collinear.",
+      "practiceIds": [
+        "ja-gap-physics-kinematics-03-numeric",
+        "ja-gap-physics-kinematics-03-single"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-physics-thermal-01",
+      "title": "Thermal expansion and calorimetry with phase changes",
+      "sourcePages": [
+        14
+      ],
+      "explanation": "Heat transfer can change temperature or phase. In an insulated system heat lost equals heat gained; latent heat is included only for the mass changing phase. Thermal expansion follows a separate constitutive relation for small temperature changes.",
+      "derivation": [
+        "For small temperature change ΔT, ΔL≈αL₀ΔT.",
+        "For a single phase, Q=mcΔT; during ideal melting at the melting temperature Q=mL_f.",
+        "Compare available heat with required latent heat before assuming a final phase or temperature."
+      ],
+      "workedExample": "A 0.1 kg ice sample at 0°C needs 33.4 kJ to melt completely if L_f=334 kJ/kg.",
+      "misconception": "Do not apply mcΔT to heat supplied during an isothermal phase transition.",
+      "practiceIds": [
+        "ja-gap-physics-thermal-01-numeric",
+        "ja-gap-physics-thermal-01-single"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-physics-thermal-02",
+      "title": "Heat conduction and Newton cooling",
+      "sourcePages": [
+        14
+      ],
+      "explanation": "Steady one-dimensional conduction through a plane slab follows a temperature-gradient law. Thermal resistances in series add. Newton cooling is a lumped model valid when the body's internal temperature is approximately uniform and the surroundings remain fixed.",
+      "derivation": [
+        "For slab thickness L, area A, conductivity k, thermal resistance is L/(kA).",
+        "In steady series conduction, heat current equals total temperature difference divided by summed thermal resistance.",
+        "For Newton cooling, excess temperature θ follows dθ/dt=−λθ, hence θ=θ₀e⁻λt."
+      ],
+      "workedExample": "Two thermal resistances 2 and 3 K/W in series under 50 K difference carry 10 W.",
+      "misconception": "A series interface does not generally sit at the arithmetic mean temperature.",
+      "practiceIds": [
+        "ja-gap-physics-thermal-02-numeric",
+        "ja-gap-physics-thermal-02-single"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-physics-thermal-05",
+      "title": "Blackbody temperature and radiative power",
+      "sourcePages": [
+        14
+      ],
+      "explanation": "A blackbody spectrum shifts to shorter wavelength as temperature rises. Total emitted power per area scales as T⁴. Net exchange with large isothermal surroundings subtracts absorbed background radiation under the stated emissivity model.",
+      "derivation": [
+        "Wien's law for wavelength spectrum: λ_max T=b.",
+        "Stefan–Boltzmann emission P=εσAT⁴; for a blackbody ε=1.",
+        "For a gray body in large black surroundings, P_net=εσA(T⁴−T_s⁴). Use kelvin."
+      ],
+      "workedExample": "Doubling absolute temperature halves peak wavelength and increases emitted power by factor 16 at fixed area and emissivity.",
+      "misconception": "Do not substitute Celsius temperature into fourth-power laws.",
+      "practiceIds": [
+        "ja-gap-physics-thermal-05-numeric",
+        "ja-gap-physics-thermal-05-single"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-physics-magnetism-03",
+      "title": "Magnetic torque and moving-coil calibration",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "A planar current loop has magnetic moment vector μ=NIA n̂. A uniform magnetic field produces torque μ×B. A radial-field moving-coil meter has torque proportional to current, opposed by a torsional spring.",
+      "derivation": [
+        "For a uniform field, |τ|=NIAB sinθ, where θ is the angle between loop normal and field.",
+        "For a radial-field coil meter, torque magnitude is NIAB throughout working deflection.",
+        "Balance with restoring torque κφ to obtain φ=NIAB/κ."
+      ],
+      "workedExample": "A 100-turn coil of area 0.002 m² carrying 0.01 A in a 0.5 T radial field experiences torque 0.001 N m.",
+      "misconception": "The angle in the torque law is measured from the loop normal, not the plane itself.",
+      "practiceIds": [
+        "ja-gap-physics-magnetism-03-numeric",
+        "ja-gap-physics-magnetism-03-single"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-physics-induction-04",
+      "title": "Comparing AC and DC power",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "A resistive load converts electrical energy to heat according to instantaneous power i²R. A sinusoidal AC source is described by rms voltage for average resistive power; DC uses its steady voltage. AC circuits with reactive elements also need phase information.",
+      "derivation": [
+        "For sinusoidal voltage v=V₀ sinωt, V_rms=V₀/√2.",
+        "For a resistor, average AC power=V_rms²/R; steady DC power=V_DC²/R.",
+        "In a sinusoidal circuit average power=V_rms I_rms cosφ, with phase φ between voltage and current."
+      ],
+      "workedExample": "A 10 V DC source and sinusoidal AC source with rms 10 V supply equal average power to the same ideal resistor.",
+      "misconception": "Do not compare AC peak voltage directly to DC voltage as if both were rms.",
+      "practiceIds": [
+        "ja-gap-physics-induction-04-numeric",
+        "ja-gap-physics-induction-04-single"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-physics-ray-optics-03",
+      "title": "Prism deviation and dispersion",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "Refraction at two prism faces changes ray direction. At minimum deviation in a symmetric optical path, refraction angles inside are equal to half the apex angle. Dispersion follows wavelength-dependent refractive index.",
+      "derivation": [
+        "Prism geometry gives r₁+r₂=A and deviation δ=i₁+i₂−A.",
+        "At minimum deviation, i₁=i₂ and r₁=r₂=A/2.",
+        "Snell's law in air gives n=sin((A+δ_min)/2)/sin(A/2)."
+      ],
+      "workedExample": "For A=60° and δ_min=60°, n=sin60°/sin30°=√3.",
+      "misconception": "The thin-prism approximation δ≈(n−1)A is not exact for arbitrary angles.",
+      "practiceIds": [
+        "ja-gap-physics-ray-optics-03-numeric",
+        "ja-gap-physics-ray-optics-03-single"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-physics-nuclear-03",
+      "title": "Binding-energy accounting in fission and fusion",
+      "sourcePages": [
+        16
+      ],
+      "explanation": "Nuclear reaction energy is determined by rest-mass differences. If the products have greater total binding energy for the same conserved nucleon numbers, the energy difference is released. Compare total binding energies, not binding energy per nucleon alone.",
+      "derivation": [
+        "Write total binding energy as nucleon count times binding energy per nucleon for each nucleus.",
+        "For a balanced reaction, Q=(m_initial−m_final)c², equivalently product binding energy minus initial binding energy when nucleon types are conserved.",
+        "Fission of heavy nuclei and fusion of light nuclei may both move products toward larger binding energy per nucleon."
+      ],
+      "workedExample": "If initial total binding energy is 1000 MeV and product total is 1080 MeV for conserved nucleons, Q=80 MeV.",
+      "misconception": "A larger binding energy per nucleon does not itself specify total energy unless nucleon counts are included.",
+      "practiceIds": [
+        "ja-gap-physics-nuclear-03-numeric",
+        "ja-gap-physics-nuclear-03-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "conceptIds": [
+        "ja26-chemistry-hydrogen-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-chemistry-hydrogen-03",
+      "title": "Hydrogen peroxide redox accounting and applications",
+      "sourcePages": [
+        3
+      ],
+      "explanation": "In H₂O₂, oxygen has oxidation number −1. It can be reduced to oxygen in water (−2) or oxidized to O₂ (0), so its role depends on the reaction partner. Hydrogen is a chemical feedstock and energy carrier; these applications do not imply an energy source without production inputs.",
+      "derivation": [
+        "Assign oxygen −1 in peroxide using charge balance.",
+        "Compare oxygen oxidation states in products to count electrons transferred.",
+        "For reduction in acid, H₂O₂+2H⁺+2e⁻→2H₂O; for oxidation, H₂O₂→O₂+2H⁺+2e⁻."
+      ],
+      "workedExample": "One mole of peroxide reduced to water accepts two moles of electrons.",
+      "misconception": "Peroxide is not exclusively an oxidizing agent; redox role depends on conditions and partner.",
+      "practiceIds": [
+        "ja-gap-chemistry-hydrogen-03-numeric",
+        "ja-gap-chemistry-hydrogen-03-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-p-block",
+      "conceptIds": [
+        "ja26-chemistry-p-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-chemistry-p-block-03",
+      "title": "Oxygen and sulphur species: structure and oxidation",
+      "sourcePages": [
+        4
+      ],
+      "explanation": "Group 16 compounds exhibit different oxidation states, structures and acid-base behavior. Oxygen is usually −2 but is −1 in peroxides. Sulphur oxides differ in oxidation state and geometry; their hydration products illustrate acidic oxide behavior.",
+      "derivation": [
+        "Use charge balance to assign oxidation states in SO₂, SO₃ and sulphate.",
+        "For isolated SO₂ the central sulphur has three electron domains including a lone pair, giving bent geometry; monomeric SO₃ is trigonal planar.",
+        "Relate acid anhydrides to formal hydration products: SO₃+H₂O→H₂SO₄."
+      ],
+      "workedExample": "Sulphur in SO₂ is +4 and in SO₃ is +6. Oxidizing one S atom from +4 to +6 corresponds to loss of two electrons.",
+      "misconception": "Do not equate the three-dimensional shape of a molecule with its oxidation number.",
+      "practiceIds": [
+        "ja-gap-chemistry-p-block-03-numeric",
+        "ja-gap-chemistry-p-block-03-single"
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "conceptIds": [
+        "ja26-chemistry-organic-basics-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-chemistry-organic-basics-04",
+      "title": "Empirical formula, molecular formula and nomenclature",
+      "sourcePages": [
+        5,
+        6
+      ],
+      "explanation": "Empirical formula gives the simplest whole-number atomic ratio; molecular formula additionally requires molar mass. Systematic naming follows the selected parent structure, principal functional group and numbering rules.",
+      "derivation": [
+        "Convert element masses to moles and divide by the smallest nonzero amount to obtain an empirical ratio.",
+        "Divide measured molar mass by empirical formula mass to determine the integer multiplier.",
+        "Choose the appropriate parent chain containing the principal functional group and number it to give that group the required locant."
+      ],
+      "workedExample": "For empirical CH₂O and molar mass 180 g/mol, empirical mass 30 gives multiplier six, molecular formula C₆H₁₂O₆.",
+      "misconception": "An empirical formula alone cannot determine molecular structure or unique systematic name.",
+      "practiceIds": [
+        "ja-gap-chemistry-organic-basics-04-numeric",
+        "ja-gap-chemistry-organic-basics-04-single"
+      ]
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-lesson-mathematics-sets-functions-02",
+      "title": "Equivalence relations and partitions",
+      "sourcePages": [
+        9
+      ],
+      "explanation": "An equivalence relation is reflexive, symmetric and transitive on a specified set. Its equivalence classes partition the set into disjoint nonempty blocks. Congruence modulo a positive integer provides a concrete example.",
+      "derivation": [
+        "Reflexivity: each a relates to itself.",
+        "Symmetry: aRb implies bRa; transitivity: aRb and bRc imply aRc.",
+        "For integers, aRb when m divides a−b is an equivalence relation: zero, sign reversal and addition of multiples of m establish the three properties."
+      ],
+      "workedExample": "On {0,1,2,3,4,5}, congruence modulo 3 gives classes {0,3}, {1,4}, {2,5}.",
+      "misconception": "A relation can be symmetric and reflexive without being transitive.",
+      "practiceIds": [
+        "ja-gap-mathematics-sets-functions-02-numeric",
+        "ja-gap-mathematics-sets-functions-02-single"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-measurement-03-numeric",
+      "format": "numeric",
+      "stem": "A displacement sensor reads 0.4 mm at zero displacement and 12.4 mm for an object. Its gain is 2 indicated mm per actual mm. Find actual displacement in mm.",
+      "correct": "6",
+      "solution": "Subtract offset: 12.4−0.4=12 indicated mm. Divide by gain 2 to obtain 6 mm.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-measurement-03-single",
+      "format": "single-choice",
+      "stem": "A calibrated voltage-current graph for an ohmic resistor has voltage on the vertical axis, current on the horizontal axis. What does its slope represent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Power"
+        },
+        {
+          "id": "b",
+          "text": "Conductance"
+        },
+        {
+          "id": "c",
+          "text": "Charge"
+        },
+        {
+          "id": "d",
+          "text": "Resistance"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "V=IR, so dV/dI=R in ohms.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-kinematics-03-numeric",
+      "format": "numeric",
+      "stem": "A particle moves uniformly on a circle of radius 2 m with angular speed 2 rad/s. At the rightmost point its acceleration is leftward. A nonrotating observer accelerates upward at 6 m/s². Find magnitude of relative acceleration in m/s².",
+      "correct": "10",
+      "solution": "Inertial acceleration is (−8,0). Relative acceleration (−8,−6), magnitude √100=10.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-kinematics-03-single",
+      "format": "single-choice",
+      "stem": "A nonrotating frame translates at constant velocity. Which quantity is unchanged for a particle compared with the inertial laboratory frame?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Velocity vector"
+        },
+        {
+          "id": "b",
+          "text": "Speed magnitude"
+        },
+        {
+          "id": "c",
+          "text": "Position vector"
+        },
+        {
+          "id": "d",
+          "text": "Acceleration vector"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "The translating origin has zero acceleration, so relative acceleration is the same vector.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-thermal-01-numeric",
+      "format": "numeric",
+      "stem": "In an insulated ideal calorimeter, 0.1 kg water at 40°C transfers heat to ice at 0°C until all liquid is at 0°C. Using c=4200 J/(kg K), L_f=336000 J/kg, find mass of ice melted in grams. Assume enough ice remains.",
+      "correct": "50",
+      "solution": "Water releases 0.1×4200×40=16800 J. Melted ice=16800/336000=0.05 kg=50 g.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-thermal-01-single",
+      "format": "single-choice",
+      "stem": "A freely expanding rod has initial length L and linear expansion coefficient α. For small positive ΔT, its length increase is approximately:",
+      "options": [
+        {
+          "id": "a",
+          "text": "αL²ΔT"
+        },
+        {
+          "id": "b",
+          "text": "L/(αΔT)"
+        },
+        {
+          "id": "c",
+          "text": "αΔT/L"
+        },
+        {
+          "id": "d",
+          "text": "αLΔT"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Linear expansion is defined by ΔL/L≈αΔT.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-thermal-02-numeric",
+      "format": "numeric",
+      "stem": "Two ideal slabs of equal cross-sectional area have thermal resistances 2 and 6 K/W, in series between 100°C and 20°C. Find interface temperature in °C when the 2 K/W slab is adjacent to the hot side.",
+      "correct": "80",
+      "solution": "Heat current=(100−20)/8=10 W. Drop across hot-side slab=10×2=20 K. Interface 80°C.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-thermal-02-single",
+      "format": "single-choice",
+      "stem": "In Newton cooling under fixed surroundings, excess temperature halves every 10 minutes. What fraction of initial excess temperature remains after 30 minutes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "1/8"
+        },
+        {
+          "id": "c",
+          "text": "1/6"
+        },
+        {
+          "id": "d",
+          "text": "1/10"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Three equal halving intervals leave (1/2)³=1/8.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-thermal-05-numeric",
+      "format": "numeric",
+      "stem": "Two equal-area blackbodies have absolute temperatures 600 K and 300 K. Both are in large black surroundings at 300 K. Find net radiative loss of the hot body divided by the emitted power of the 300 K body.",
+      "correct": "15",
+      "solution": "Net hot loss=σA(600⁴−300⁴); reference emission σA300⁴. Ratio=2⁴−1=15.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-thermal-05-single",
+      "format": "single-choice",
+      "stem": "For the wavelength spectrum of an ideal blackbody, increasing temperature makes the peak wavelength:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unchanged"
+        },
+        {
+          "id": "b",
+          "text": "Proportional to T⁴"
+        },
+        {
+          "id": "c",
+          "text": "Longer, proportional to T"
+        },
+        {
+          "id": "d",
+          "text": "Shorter, proportional to 1/T"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Wien displacement law gives λ_max=b/T.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-magnetism-03-numeric",
+      "format": "numeric",
+      "stem": "A radial-field moving-coil meter has N=50, A=0.004 m², B=0.2 T, torsional constant 0.002 N m/rad. Find deflection in radians at 0.01 A.",
+      "correct": "0.2",
+      "solution": "Torque=50×0.004×0.2×0.01=0.0004 N m. Divide by κ=0.002 gives 0.2 rad.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-magnetism-03-single",
+      "format": "single-choice",
+      "stem": "For a planar current loop in a uniform field, torque magnitude is maximal when its magnetic moment is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Antiparallel to field"
+        },
+        {
+          "id": "b",
+          "text": "Parallel to field"
+        },
+        {
+          "id": "c",
+          "text": "Zero"
+        },
+        {
+          "id": "d",
+          "text": "Perpendicular to field"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "The sine factor is maximal at 90°.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-induction-04-numeric",
+      "format": "numeric",
+      "stem": "An ideal 20 Ω resistor is connected to a sinusoidal voltage of peak 40 V. Find average power in watts.",
+      "correct": "40",
+      "solution": "V_rms²=40²/2=800 V². P=800/20=40 W.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-induction-04-single",
+      "format": "single-choice",
+      "stem": "For ideal purely inductive sinusoidal steady-state AC, average power over a full cycle is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Always negative"
+        },
+        {
+          "id": "b",
+          "text": "Zero"
+        },
+        {
+          "id": "c",
+          "text": "V_peak I_peak"
+        },
+        {
+          "id": "d",
+          "text": "V_rms I_rms"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Current and voltage differ in phase by π/2; cosφ=0.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-ray-optics-03-numeric",
+      "format": "numeric",
+      "stem": "A prism in air has apex angle 60° and minimum deviation 60°. Find the square of its refractive index.",
+      "correct": "3",
+      "solution": "n=sin60°/sin30°=√3; square=3.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-ray-optics-03-single",
+      "format": "single-choice",
+      "stem": "In the normal-dispersion visible range, a thin glass prism usually deviates which light most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Red"
+        },
+        {
+          "id": "b",
+          "text": "Neither"
+        },
+        {
+          "id": "c",
+          "text": "Both equally at all wavelengths"
+        },
+        {
+          "id": "d",
+          "text": "Violet"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Normal dispersion gives a larger refractive index for violet light; thin-prism deviation increases with refractive index.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-nuclear-03-numeric",
+      "format": "numeric",
+      "stem": "In a hypothetical balanced nuclear rearrangement, 200 nucleons have initial average binding energy 7.5 MeV and final average 8.4 MeV. Find released energy in MeV, assuming conserved proton and neutron counts.",
+      "correct": "180",
+      "solution": "Total gain in binding energy=200×(8.4−7.5)=180 MeV.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-physics-nuclear-03-single",
+      "format": "single-choice",
+      "stem": "For a balanced nuclear reaction with positive Q, the total product rest mass is:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Less than initial mass"
+        },
+        {
+          "id": "b",
+          "text": "Greater than initial mass"
+        },
+        {
+          "id": "c",
+          "text": "Independent of Q"
+        },
+        {
+          "id": "d",
+          "text": "Equal to initial mass in every case"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Positive Q=(m_initial−m_final)c² implies lower product rest mass.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "conceptIds": [
+        "ja26-chemistry-hydrogen-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-chemistry-hydrogen-03-numeric",
+      "format": "numeric",
+      "stem": "In a theoretical half-reaction, 0.25 mol H₂O₂ is fully reduced to water. Find moles of electrons accepted.",
+      "correct": "0.5",
+      "solution": "Each peroxide molecule accepts two electrons in the balanced half-reaction. 0.25×2=0.50 mol.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-hydrogen",
+      "conceptIds": [
+        "ja26-chemistry-hydrogen-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-chemistry-hydrogen-03-single",
+      "format": "single-choice",
+      "stem": "When hydrogen peroxide is oxidized to O₂, its oxygen oxidation number changes from:",
+      "options": [
+        {
+          "id": "a",
+          "text": "−1 to 0"
+        },
+        {
+          "id": "b",
+          "text": "+1 to 0"
+        },
+        {
+          "id": "c",
+          "text": "−2 to −1"
+        },
+        {
+          "id": "d",
+          "text": "0 to −2"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Peroxide oxygen is −1; elemental oxygen is 0. Increase signifies oxidation.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-p-block",
+      "conceptIds": [
+        "ja26-chemistry-p-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-chemistry-p-block-03-numeric",
+      "format": "numeric",
+      "stem": "Find total moles of electrons formally released when 0.30 mol sulphur atoms change from oxidation state +4 to +6.",
+      "correct": "0.6",
+      "solution": "Each S atom loses two electrons; 0.30×2=0.60 mol electrons.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-p-block",
+      "conceptIds": [
+        "ja26-chemistry-p-block-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-chemistry-p-block-03-single",
+      "format": "single-choice",
+      "stem": "Which species is trigonal planar in the isolated monomer model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "H₂S"
+        },
+        {
+          "id": "b",
+          "text": "SO₃"
+        },
+        {
+          "id": "c",
+          "text": "SO₂"
+        },
+        {
+          "id": "d",
+          "text": "H₂O"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "SO₃ has three bonding domains around sulphur and no central lone pair in the elementary VSEPR description.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "conceptIds": [
+        "ja26-chemistry-organic-basics-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-chemistry-organic-basics-04-numeric",
+      "format": "numeric",
+      "stem": "A compound has empirical formula CH₂ and molar mass 84 g/mol. Using C=12, H=1, find total number of atoms in one molecule.",
+      "correct": "18",
+      "solution": "Empirical mass=14; multiplier=84/14=6. Molecular formula C₆H₁₂ has 18 atoms.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-organic-basics",
+      "conceptIds": [
+        "ja26-chemistry-organic-basics-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-chemistry-organic-basics-04-single",
+      "format": "single-choice",
+      "stem": "What is the systematic name of CH₃CH(OH)CH₂CH₃?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Butan-1-ol"
+        },
+        {
+          "id": "b",
+          "text": "2-methylpropan-1-ol"
+        },
+        {
+          "id": "c",
+          "text": "Butan-2-ol"
+        },
+        {
+          "id": "d",
+          "text": "Butan-2-one"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Four-carbon parent with hydroxyl on carbon 2 gives butan-2-ol.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-mathematics-sets-functions-02-numeric",
+      "format": "numeric",
+      "stem": "On S={0,1,2,3,4,5,6,7}, define aRb iff a−b is divisible by 3. Find the number of ordered pairs (a,b) in R.",
+      "correct": "22",
+      "solution": "Class sizes are 3,3,2. Ordered related pairs are within each class, so 3²+3²+2²=22.",
+      "difficulty": "bridge-or-advanced-candidate"
+    },
+    {
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-gap-mathematics-sets-functions-02-single",
+      "format": "single-choice",
+      "stem": "On integers, which relation is an equivalence relation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a−b is even"
+        },
+        {
+          "id": "b",
+          "text": "a+b=0"
+        },
+        {
+          "id": "c",
+          "text": "a<b"
+        },
+        {
+          "id": "d",
+          "text": "a divides b"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Even difference is reflexive, symmetric and transitive. The other relations fail at least one condition on the stated domain.",
+      "difficulty": "bridge-or-advanced-candidate"
+    }
+  ]
+}

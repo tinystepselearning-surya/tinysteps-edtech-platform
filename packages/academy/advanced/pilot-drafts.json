@@ -1,0 +1,147 @@
+[
+  {
+    "id": "ja-p-001",
+    "subject": "physics",
+    "conceptIds": [
+      "ja-impulsive-rotation"
+    ],
+    "format": "multiple-correct",
+    "stem": "An initially stationary uniform rod of mass M and length L is hinged frictionlessly at one end on a horizontal plane. A particle of mass M travelling perpendicular to the rod at speed v strikes its free end and sticks. Immediately after impact, which statements hold?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Angular momentum about the hinge is conserved during impact."
+      },
+      {
+        "id": "b",
+        "text": "Angular speed is 3v/(4L)."
+      },
+      {
+        "id": "c",
+        "text": "Kinetic energy is conserved."
+      },
+      {
+        "id": "d",
+        "text": "Final kinetic energy is 3Mv²/8."
+      }
+    ],
+    "correct": [
+      "a",
+      "b",
+      "d"
+    ],
+    "solution": "Initial angular momentum is MvL. Final inertia is ML²/3 + ML² = 4ML²/3. Equating angular momenta gives ω = 3v/(4L). Final kinetic energy is (1/2)(4ML²/3)(3v/(4L))² = 3Mv²/8, below the initial Mv²/2. The hinge impulse has zero moment about the hinge. Energy loss is Mv²/8.",
+    "provenance": "original-draft",
+    "review": "pending",
+    "contentVersion": 2
+  },
+  {
+    "id": "ja-p-002",
+    "subject": "physics",
+    "conceptIds": [
+      "ja-impulsive-rotation"
+    ],
+    "format": "numeric",
+    "stem": "A point mass m travelling at 8 m/s strikes and sticks to the rim of a stationary uniform disc of mass 2m, radius 0.5 m, rotating about a fixed frictionless central axis. The velocity is tangential. Find the angular speed in rad/s immediately afterward.",
+    "correct": "8",
+    "solution": "The disc inertia is (1/2)(2m)R² = mR². The attached mass contributes mR², so total inertia is 2mR². Angular momentum about the axis is conserved: m(8)R = 2mR²ω. Hence ω = 8/(2R) = 8 rad/s.",
+    "provenance": "original-draft",
+    "review": "pending"
+  },
+  {
+    "id": "ja-c-001",
+    "subject": "chemistry",
+    "conceptIds": [
+      "ja-buffer-coupling"
+    ],
+    "format": "multiple-correct",
+    "stem": "At 25°C, mix 100 mL of 0.20 M weak monoprotic acid HA (pKa = 5) with 50 mL of 0.20 M NaOH. Neglect volume non-additivity and use the Henderson–Hasselbalch approximation. Which statements hold?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.010 mol HA remains after stoichiometric neutralisation."
+      },
+      {
+        "id": "b",
+        "text": "0.010 mol A⁻ is produced by neutralisation."
+      },
+      {
+        "id": "c",
+        "text": "The approximate pH is 5."
+      },
+      {
+        "id": "d",
+        "text": "The solution contains excess strong base after neutralisation."
+      }
+    ],
+    "correct": [
+      "a",
+      "b",
+      "c"
+    ],
+    "solution": "Initial HA = 0.020 mol; OH⁻ = 0.010 mol. Neutralisation produces 0.010 mol A⁻ and leaves 0.010 mol HA, with no stoichiometric excess OH⁻. The ratio A⁻/HA is 1; pH ≈ pKa + log10(1) = 5. The approximation is appropriate for this concentrated buffer.",
+    "provenance": "original-draft",
+    "review": "pending"
+  },
+  {
+    "id": "ja-c-002",
+    "subject": "chemistry",
+    "conceptIds": [
+      "ja-common-ion"
+    ],
+    "format": "numeric",
+    "stem": "An ideal solution initially contains 0.10 M Cl⁻. AgCl is equilibrated with it at constant temperature with Ksp = 1.0 × 10⁻¹⁰. Neglect the change in chloride concentration and complex formation. Give the dissolved Ag⁺ concentration in units of 10⁻⁹ M.",
+    "correct": "1",
+    "solution": "Ksp = [Ag⁺][Cl⁻]. With [Cl⁻] ≈ 0.10 M, [Ag⁺] ≈ 1.0 × 10⁻¹⁰ / 0.10 = 1.0 × 10⁻⁹ M. The requested scaled numerical value is 1.",
+    "provenance": "original-draft",
+    "review": "pending"
+  },
+  {
+    "id": "ja-m-001",
+    "subject": "mathematics",
+    "conceptIds": [
+      "ja-extrema-roots"
+    ],
+    "format": "multiple-correct",
+    "stem": "Let f(x) = x³ − 3x + k for real k. Which statements are true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "For −2 < k < 2, f has three distinct real roots."
+      },
+      {
+        "id": "b",
+        "text": "At k = 2, f has a repeated real root."
+      },
+      {
+        "id": "c",
+        "text": "For k > 2, f has precisely one real root."
+      },
+      {
+        "id": "d",
+        "text": "For every k, f is increasing on (−1, 1)."
+      }
+    ],
+    "correct": [
+      "a",
+      "b",
+      "c"
+    ],
+    "solution": "f′(x)=3(x²−1), so f is increasing outside [−1,1] and decreasing inside. The local maximum f(−1)=k+2 and minimum f(1)=k−2 straddle zero exactly when −2<k<2. At k=2, f(1)=0 and f′(1)=0; f″(1)=6, so 1 is a double root. For k>2 both extrema are positive and only the left increasing branch crosses zero.",
+    "provenance": "original-draft",
+    "review": "pending"
+  },
+  {
+    "id": "ja-m-002",
+    "subject": "mathematics",
+    "conceptIds": [
+      "ja-integral-extrema"
+    ],
+    "format": "numeric",
+    "stem": "For 0 ≤ t ≤ 3 define F(t)=∫₀ᵗ x(3−2x) dx. Find 8 times the maximum value of F(t).",
+    "correct": "9",
+    "solution": "F′(t)=t(3−2t). It is positive on (0,1.5) and negative on (1.5,3), so the maximum is at t=3/2. F(t)=3t²/2−2t³/3; F(3/2)=27/8−9/4=9/8. The requested value is 9.",
+    "provenance": "original-draft",
+    "review": "pending"
+  }
+]

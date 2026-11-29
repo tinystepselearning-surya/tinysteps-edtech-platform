@@ -1,0 +1,2179 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent review of 100 original pending-review practice items; answer material excluded.",
+  "benchmark": "Official JEE Advanced 2025 Paper 1 and Paper 2 samples; historical, not 2027 format.",
+  "rubric": {
+    "modelSelection": "0 direct or recall; 1 select a model; 2 reconcile competing models",
+    "reasoningChain": "0 direct; 1 two deductions; 2 three or more linked deductions or non-routine argument",
+    "constraints": "0 routine; 1 explicit constraint; 2 coupled constraints or cases",
+    "representation": "0 standard; 1 transform a representation; 2 non-routine translation or cross-check"
+  },
+  "items": [
+    {
+      "id": "ja-exp-p-measurement-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A wire's resistance is determined from a balanced metre bridge, giving 6 Ω. Its length is 2 m and diameter is 1 mm. Worst-case fractional uncertainties in resistance, length and diameter are 1%, 0.5% and 2% respectively. Find worst-case first-order percentage uncertainty in resistivity.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-kinematics-01",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "A projectile is launched from the origin at (12,16) m/s under gravity 10 m/s². A target on the horizontal ground starts 8 m ahead and moves away at constant speed u. At the projectile's descending ground intersection it meets the target. Find u in m/s.",
+      "options": [
+        {
+          "id": "a",
+          "text": "9.5"
+        },
+        {
+          "id": "b",
+          "text": "14.5"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-dynamics-01",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A 3 kg block on a rough horizontal table is connected over an ideal pulley to a hanging 2 kg block. Static and kinetic friction coefficients on the table are 0.4 and 0.2. The system is released from rest; g=10 m/s². Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The friction force on the table block is 12 N."
+        },
+        {
+          "id": "b",
+          "text": "The string tension is 20 N."
+        },
+        {
+          "id": "c",
+          "text": "The acceleration magnitude is 2.8 m/s²."
+        },
+        {
+          "id": "d",
+          "text": "The blocks move from rest."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-energy-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A 2 kg particle moves on a smooth horizontal line under force F(x)=12−4x N from x=0 to x=5 m, starting at speed 2 m/s. At x=2 m, find instantaneous power in watts. Enter the nearest integer.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-collisions-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A 2 kg body moving at 8 m/s collides head-on with a stationary 6 kg body on a smooth line. Coefficient of restitution is 1/2. Find the kinetic energy lost in joules.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-rotation-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "An isolated rotating platform has moment of inertia 2 kg m² excluding two attached masses of 1 kg each, initially 1 m from its vertical axis. It rotates at 3 rad/s. The masses are slowly pulled radially inward to 0.5 m from the axis without external torque. Find the increase in rotational kinetic energy in joules.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-oscillations-01",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A mass 2 kg is connected to a spring of constant 8 N/m on a frictionless line. At displacement 0.3 m from equilibrium it has speed 0.8 m/s toward equilibrium. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Speed at equilibrium is 1 m/s."
+        },
+        {
+          "id": "b",
+          "text": "Total mechanical energy is 1 J."
+        },
+        {
+          "id": "c",
+          "text": "Maximum acceleration is 4 m/s²."
+        },
+        {
+          "id": "d",
+          "text": "Amplitude is 0.5 m."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-elasticity-01",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "Two ideal linearly elastic wire segments are joined in series. Segment 1 has length L, area A, Young modulus Y; segment 2 has length 2L, area A/2, modulus 2Y. Under the same tensile force, what fraction of total stored elastic energy is in segment 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "4/5"
+        },
+        {
+          "id": "c",
+          "text": "2/3"
+        },
+        {
+          "id": "d",
+          "text": "1/2"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-gravitation-01",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A satellite of mass m orbits a spherical planet at radius r, with circular speed v. A brief tangential impulse increases its speed to √2 v without changing radius. Neglect all other forces. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its new path remains circular."
+        },
+        {
+          "id": "b",
+          "text": "Its new total mechanical energy is zero."
+        },
+        {
+          "id": "c",
+          "text": "Its kinetic energy immediately after impulse is twice the original kinetic energy."
+        },
+        {
+          "id": "d",
+          "text": "Its immediate radial acceleration magnitude doubles."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-fluids-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "An ideal liquid exits horizontally through a small opening in a large open tank. The free surface is 5 m above the opening, which itself is 1.25 m above horizontal ground. Assume negligible free-surface speed, atmospheric pressure at surface and opening, and g=10 m/s². Find the horizontal distance in metres before the jet first meets the ground.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-waves-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "Two open-open pipes of lengths 0.50 m and 0.51 m sound their fundamental modes simultaneously. Take sound speed 340 m/s. Find the beat frequency in Hz, rounded to two decimals.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-thermal-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "One mole of ideal monatomic gas is heated reversibly at constant volume from T to 2T, then expands reversibly isothermally at 2T to twice its volume. Express total heat absorbed divided by RT; round to three decimals.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-electrostatic-01",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "An ideal point dipole consists of +q and −q separated by d along x. At a point a distance r from its centre on the perpendicular bisector (r≫d), choose correct statements in the dipole approximation.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Field points along the dipole moment."
+        },
+        {
+          "id": "b",
+          "text": "Doubling r makes field magnitude one-eighth."
+        },
+        {
+          "id": "c",
+          "text": "Potential is zero."
+        },
+        {
+          "id": "d",
+          "text": "Field magnitude is proportional to r⁻³."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-capacitors-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A 6 μF capacitor charged to 12 V is disconnected from its source, then connected in parallel to an initially uncharged 3 μF capacitor. After equilibrium a dielectric of relative permittivity 2 fully fills the original capacitor while the pair remains isolated. Find final voltage in volts.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-current-01",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A 12 V source with internal resistance 1 Ω supplies two parallel resistors 6 Ω and 3 Ω. The 3 Ω branch is disconnected while the 6 Ω branch remains. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Total current drawn from the source increases."
+        },
+        {
+          "id": "b",
+          "text": "Final terminal voltage is 72/7 V."
+        },
+        {
+          "id": "c",
+          "text": "Power in the 6 Ω resistor decreases."
+        },
+        {
+          "id": "d",
+          "text": "Initial terminal voltage is 8 V."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-magnetism-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A nonrelativistic ion of mass m and charge +q travels at speed v through a uniform magnetic field B perpendicular to its velocity. A second ion of mass 2m and charge +2q travels in the same field at the same kinetic energy. Find ratio of the second radius to first, squared.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-induction-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A 3 H inductor and 6 Ω resistor are in series with a 12 V DC source. Initially current is zero. After 0.5 ln 2 seconds the source is disconnected and the inductor is immediately closed through the same resistor. Find energy dissipated in this resistor during the next 0.5 ln 2 seconds, in joules.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-em-waves-01",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "A plane sinusoidal electromagnetic wave in vacuum has electric-field amplitude 300 V/m and frequency 100 MHz. Take c=3×10⁸ m/s. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wavelength is 3 m."
+        },
+        {
+          "id": "b",
+          "text": "Electric field is perpendicular to propagation direction."
+        },
+        {
+          "id": "c",
+          "text": "Magnetic-field amplitude is 1 μT."
+        },
+        {
+          "id": "d",
+          "text": "Electric and magnetic fields oscillate a quarter-cycle apart."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-ray-optics-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A converging thin lens of focal length 10 cm forms an image of a real object 15 cm to its left. A diverging thin lens of focal length −5 cm is inserted to the right of the first lens, before its image, so the emerging rays from an axial object point are parallel. Find the lens separation in cm.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-wave-optics-01",
+      "subject": "physics",
+      "format": "multiple-correct",
+      "stem": "In a double-slit experiment with equal narrow slit widths a and centre separation d=4a, each slit has a single-slit diffraction envelope. Assuming small angles, which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fourth-order interference maximum coincides with the first diffraction minimum."
+        },
+        {
+          "id": "b",
+          "text": "The first-order interference maximum coincides with the first diffraction minimum."
+        },
+        {
+          "id": "c",
+          "text": "The eighth-order interference maximum is missing."
+        },
+        {
+          "id": "d",
+          "text": "There are seven nominal interference maxima strictly between the first diffraction minima."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-nuclear-01",
+      "subject": "physics",
+      "format": "single-choice",
+      "stem": "An initially pure radioactive sample A decays to stable B with half-life 4 h. Another initially pure sample C decays to stable D with half-life 8 h. Initially there are twice as many C nuclei as A nuclei. Find the ratio of remaining C to remaining A after 16 h.",
+      "options": [
+        {
+          "id": "a",
+          "text": "16"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-quantum-01",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "Light of frequency f ejects electrons from a metal of work function hf/4. Light frequency is then doubled, keeping the metal unchanged. Find ratio of maximum photoelectron de Broglie wavelengths squared, new divided by old, rounded to six decimals.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-stoichiometry-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A 20 g sample consists only of CaCO₃ and inert solid. Excess acid produces 2.52 L of CO₂ measured at a molar gas volume of 22.4 L/mol. The collected gas is 75% of the theoretical amount. Using CaCO₃ molar mass 100 g/mol, find the sample's mass percentage of CaCO₃.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-gas-liquid-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "Ideal gases X and Y have molar masses 4 and 16 g/mol and absolute temperatures 400 and 900 K respectively. Find the square of the ratio of their rms speeds, X to Y. Round to six decimals.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-atomic-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A hydrogen atom emits photons in successive transitions n=4→2 and n=2→1. Find the ratio of the second photon energy to the first.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-bonding-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Consider isolated O₂, O₂⁺, O₂⁻ and O₂²⁻ in the elementary molecular-orbital model. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "O₂⁺ has a higher bond order than O₂."
+        },
+        {
+          "id": "b",
+          "text": "O₂⁻ has two unpaired electrons."
+        },
+        {
+          "id": "c",
+          "text": "O₂²⁻ is diamagnetic."
+        },
+        {
+          "id": "d",
+          "text": "O₂ and O₂⁻ are both diamagnetic."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-thermo-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For a hypothetical reaction at 300 K, ΔH=−36 kJ/mol and ΔS=−120 J/(mol K), both independent of temperature. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The reaction is thermodynamically favoured in the forward direction at 400 K under standard conditions."
+        },
+        {
+          "id": "b",
+          "text": "At 400 K, ΔG=−12 kJ/mol."
+        },
+        {
+          "id": "c",
+          "text": "ΔG=0 at 300 K."
+        },
+        {
+          "id": "d",
+          "text": "The reaction is thermodynamically favoured in the forward direction at 200 K under standard conditions."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-equilibrium-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "An ideal weak monoprotic acid HA (pKa=5) is initially present as 0.10 mol in a buffer with 0.20 mol A⁻. A theoretical addition of 0.05 mol strong acid converts A⁻ to HA quantitatively before equilibrium adjustment. Neglect volume and activity corrections. Find the resulting approximate pH.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-electrochem-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "Two ideal electrolysis cells in series pass the same charge. In one, Ag⁺ is reduced to Ag; in the other, Cu²⁺ is reduced to Cu, with 100% current efficiency. Using molar masses Ag=108 and Cu=64, find ratio of Ag mass to Cu mass.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-kinetics-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A first-order reaction reaches 75% conversion in 20 minutes at one temperature. At a second temperature its rate constant is twice as large. Find time in minutes to reach 87.5% conversion at the second temperature.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-solids-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A monatomic fcc crystal has 4 atoms per ideal unit cell. In a model crystal, 5% of atomic sites are vacant and the cell edge is 2% larger, with atomic mass unchanged. Find density ratio defective/ideal rounded to six decimals.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-solutions-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "A nonvolatile solute is completely dissociated into two ions in an ideal dilute solution. Another solute is undissociated. Both are dissolved separately at equal formula-unit molality in the same solvent. Which statements hold in the dilute colligative approximation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The dissociated solute gives twice the boiling-point elevation."
+        },
+        {
+          "id": "b",
+          "text": "Colligative changes depend only on solute molar mass, not particle concentration."
+        },
+        {
+          "id": "c",
+          "text": "The dissociated solute gives twice the freezing-point depression."
+        },
+        {
+          "id": "d",
+          "text": "Both solutions have equal osmotic pressure at equal formula-unit molarity."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-surfaces-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A normalized Freundlich adsorption model has q=kP^(1/n) with n=2. Increasing pressure from 4 to 36 units is accompanied by a decrease in k to half its original value. Find final adsorption divided by initial adsorption.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-periodicity-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Which statements about electronic structure and periodic trends are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "First ionization energy of Mg exceeds that of Al."
+        },
+        {
+          "id": "b",
+          "text": "Na⁺ is larger than Mg²⁺ in an isoelectronic comparison."
+        },
+        {
+          "id": "c",
+          "text": "First ionization energy of P exceeds that of S."
+        },
+        {
+          "id": "d",
+          "text": "First ionization energy of O necessarily exceeds N because O has larger nuclear charge."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-hydrogen-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare NaH and H₂O₂ using formal oxidation numbers. Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hydrogen is −1 in H₂O₂."
+        },
+        {
+          "id": "b",
+          "text": "NaH is commonly classified as a saline hydride."
+        },
+        {
+          "id": "c",
+          "text": "Hydrogen is −1 in NaH."
+        },
+        {
+          "id": "d",
+          "text": "Oxygen is −1 in H₂O₂."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-s-block-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "Theoretical thermal decomposition of 0.20 mol Li₂CO₃ gives Li₂O and CO₂ quantitatively. Separately, 0.10 mol MgCO₃ decomposes to MgO and CO₂ quantitatively. Find total moles of oxygen atoms in the two solid oxide products.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-p-block-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Consider H₃PO₂, SO₂, XeF₄ and H₃PO₄ in elementary structural models. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "H₃PO₄ has only one acidic O–H group."
+        },
+        {
+          "id": "b",
+          "text": "Isolated SO₂ is bent."
+        },
+        {
+          "id": "c",
+          "text": "XeF₄ has tetrahedral molecular geometry."
+        },
+        {
+          "id": "d",
+          "text": "H₃PO₂ is monobasic because it has one O–H group."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-d-block-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "In acidic solution, MnO₄⁻ is reduced to Mn²⁺ and Cr₂O₇²⁻ to Cr³⁺. A hypothetical mixture contains 0.10 mol of each anion; both reductions are complete. Find total moles of electrons accepted.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-f-block-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Consider idealized free-ion electron configurations of La³⁺, Ce³⁺, Gd³⁺ and Lu³⁺. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lu³⁺ has 4f¹³ configuration."
+        },
+        {
+          "id": "b",
+          "text": "La³⁺ has 4f⁰ configuration."
+        },
+        {
+          "id": "c",
+          "text": "Ce³⁺ has 4f¹ configuration."
+        },
+        {
+          "id": "d",
+          "text": "Gd³⁺ has 4f⁷ configuration."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-coordination-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For ideal octahedral complexes [Fe(CN)₆]⁴⁻ and [Fe(H₂O)₆]²⁺, assume low-spin and high-spin d⁶ respectively. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cyanide complex has zero unpaired electrons."
+        },
+        {
+          "id": "b",
+          "text": "The spin-only squared magnetic moment of the aqua complex is 8 BM²."
+        },
+        {
+          "id": "c",
+          "text": "Both have Fe in oxidation state +2."
+        },
+        {
+          "id": "d",
+          "text": "The aqua complex has two unpaired electrons."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-metallurgy-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "For an ideal extraction model, an oxide reduction step requires 120 kJ per mole of metal at the chosen temperature. An alternative coupled oxidation step releases 180 kJ per mole of metal. Treat these as Gibbs energies with identical stoichiometric basis. Find ΔG for the coupled reaction in kJ per mole metal.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-qualitative-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Two hypothetical monovalent cations M⁺ and N⁺ each start at concentration 0.01 M. Their chlorides have Ksp values 10⁻⁸ and 10⁻⁶ respectively. In the ideal dilute model, which statements are true before any precipitation changes cation concentrations?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MCl first reaches saturation at [Cl⁻]=10⁻⁶ M."
+        },
+        {
+          "id": "b",
+          "text": "NCl reaches saturation before MCl as chloride increases."
+        },
+        {
+          "id": "c",
+          "text": "NCl first reaches saturation at [Cl⁻]=10⁻⁴ M."
+        },
+        {
+          "id": "d",
+          "text": "At [Cl⁻]=10⁻⁵ M, the initial ion product for MCl exceeds its Ksp."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-environment-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A hypothetical wastewater stream has initial pollutant mass 80 kg/day. Source reduction decreases it by 25%, and downstream treatment removes 60% of the remaining mass. Find residual pollutant discharge in kg/day.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-organic-basics-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "For molecular formula C₄H₁₀O, consider only acyclic saturated alcohol constitutional isomers (not ethers). How many distinct alcohol constitutional isomers exist?",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-alkanes-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A hydrocarbon C₄H₁₀ is completely combusted. For 0.40 mol hydrocarbon, find moles of oxygen gas consumed.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-unsaturated-01",
+      "subject": "chemistry",
+      "format": "single-choice",
+      "stem": "Reductive ozonolysis of an acyclic alkene gives one mole acetone and one mole ethanal per mole alkene. Which parent structure is consistent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CH₂=CHCH₂CH₂CH₃"
+        },
+        {
+          "id": "b",
+          "text": "CH₂=C(CH₃)CH₂CH₃"
+        },
+        {
+          "id": "c",
+          "text": "CH₃CH₂CH=CHCH₃"
+        },
+        {
+          "id": "d",
+          "text": "CH₃CH=C(CH₃)₂"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-benzene-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Compare ideal textbook electrophilic aromatic substitution of toluene, nitrobenzene and chlorobenzene. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chlorobenzene is generally more reactive than benzene in nitration."
+        },
+        {
+          "id": "b",
+          "text": "Toluene generally directs new substituents ortho/para."
+        },
+        {
+          "id": "c",
+          "text": "Chlorobenzene generally directs meta because it is deactivated."
+        },
+        {
+          "id": "d",
+          "text": "Nitrobenzene generally directs meta."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-phenols-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Which statements are consistent with elementary phenol chemistry?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Phenoxide has resonance contributors placing charge on ring carbons."
+        },
+        {
+          "id": "b",
+          "text": "Phenolic oxygen can form an ester on acylation."
+        },
+        {
+          "id": "c",
+          "text": "Phenol is more acidic than ethanol."
+        },
+        {
+          "id": "d",
+          "text": "Phenol is generally less reactive than benzene toward electrophilic substitution."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-alkyl-halides-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In a textbook comparison, one pathway substitutes an enantiopure secondary alkyl halide by a concerted SN2 mechanism; another passes through a freely planar carbocation. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Carbocation rearrangements are impossible in every substrate."
+        },
+        {
+          "id": "b",
+          "text": "SN2 necessarily changes an R label to an S label regardless of priority changes."
+        },
+        {
+          "id": "c",
+          "text": "The planar carbocation route may allow attack from either face."
+        },
+        {
+          "id": "d",
+          "text": "SN2 produces inversion of configuration at the reacting stereocentre (geometric inversion)."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-alcohols-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A hypothetical complete oxidation converts 0.25 mol ethanol to ethanoic acid and 0.15 mol propan-2-ol to propanone, with no carbon cleavage. Find total moles of electrons formally lost by the organic substrates.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-ethers-01",
+      "subject": "chemistry",
+      "format": "single-choice",
+      "stem": "Which pair of reactants provides the most suitable elementary Williamson SN2 route to methyl tert-butyl ether?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sodium ethoxide and ethyl bromide"
+        },
+        {
+          "id": "b",
+          "text": "Sodium phenoxide and methyl iodide"
+        },
+        {
+          "id": "c",
+          "text": "Sodium methoxide and tert-butyl bromide"
+        },
+        {
+          "id": "d",
+          "text": "Sodium tert-butoxide and methyl iodide"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-carbonyls-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Consider acetaldehyde, benzaldehyde and acetone in textbook carbonyl reactions. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Benzaldehyde lacks an enolizable α-hydrogen and can undergo Cannizzaro under suitable conditions."
+        },
+        {
+          "id": "b",
+          "text": "Acetaldehyde can undergo self-aldol addition."
+        },
+        {
+          "id": "c",
+          "text": "Acetone cannot give the haloform reaction under suitable conditions."
+        },
+        {
+          "id": "d",
+          "text": "Acetone cannot undergo any aldol addition because it is a ketone."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-carboxylic-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A theoretical sequence converts 0.30 mol CH₃CH₂CN to propanoic acid quantitatively, then 80% of that acid to its ethyl ester. Find moles of carbon atoms in the isolated ester.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-amines-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Which statements about elementary amine transformations hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hofmann degradation of propanamide gives a two-carbon amine."
+        },
+        {
+          "id": "b",
+          "text": "Acylation of a primary amine can form an amide."
+        },
+        {
+          "id": "c",
+          "text": "Aromatic diazonium substitution necessarily retains the diazonium nitrogen atoms in the organic product."
+        },
+        {
+          "id": "d",
+          "text": "Reduction of propanenitrile gives a three-carbon primary amine."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-haloarenes-01",
+      "subject": "chemistry",
+      "format": "single-choice",
+      "stem": "Compare two aryl fluorides bearing a single nitro group: one para to fluorine and one meta. For the elementary addition–elimination substitution model, which statement explains their expected difference in reactivity?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The meta nitro group directly delocalizes the negative charge at the ipso position through the same resonance contributors as para nitro."
+        },
+        {
+          "id": "b",
+          "text": "The para nitro group can accept negative charge by resonance from the anionic addition intermediate."
+        },
+        {
+          "id": "c",
+          "text": "Both undergo an ordinary concerted SN2 displacement at the sp² carbon, so nitro position is irrelevant."
+        },
+        {
+          "id": "d",
+          "text": "The para nitro group activates solely by steric crowding of the fluorine atom."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-biomolecules-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "Consider sucrose, a linear tripeptide, and RNA. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A linear tripeptide has two peptide bonds."
+        },
+        {
+          "id": "b",
+          "text": "Complete hydrolysis of one mole of linear tripeptide consumes three moles of water solely for peptide-bond cleavage."
+        },
+        {
+          "id": "c",
+          "text": "Hydrolysis of sucrose yields glucose and fructose."
+        },
+        {
+          "id": "d",
+          "text": "RNA contains deoxyribose as its usual sugar."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-polymers-01",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "Consider ideal addition polymerization of 0.50 mol vinyl chloride, producing PVC with no loss of monomer units. Find moles of chlorine atoms in the polymer.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-everyday-01",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "In a simplified micelle model in water, which statements about ordinary surfactant molecules hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hydrophobic tails tend to cluster away from water."
+        },
+        {
+          "id": "b",
+          "text": "Micelle formation necessarily involves covalent polymerization of surfactant molecules."
+        },
+        {
+          "id": "c",
+          "text": "Hydrophilic heads tend to face the aqueous phase."
+        },
+        {
+          "id": "d",
+          "text": "Hydrophobic regions can help solubilize oily material."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-practical-organic-01",
+      "subject": "chemistry",
+      "format": "single-choice",
+      "stem": "An unknown compound is restricted to acetaldehyde, acetone, ethanol or benzaldehyde. It gives a positive carbonyl test and a positive aldehyde-specific oxidation test, under ideal textbook assumptions. It also gives a positive iodoform test. Which candidate is consistent with all three?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Benzaldehyde"
+        },
+        {
+          "id": "b",
+          "text": "Acetaldehyde"
+        },
+        {
+          "id": "c",
+          "text": "Acetone"
+        },
+        {
+          "id": "d",
+          "text": "Ethanol"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-sets-functions-01",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "A set of 8 elements is partitioned into exactly two nonempty, unlabeled equivalence classes. Exactly 2 elements belong to one class and 6 to the other. How many equivalence relations have this property?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14"
+        },
+        {
+          "id": "b",
+          "text": "28"
+        },
+        {
+          "id": "c",
+          "text": "70"
+        },
+        {
+          "id": "d",
+          "text": "56"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-complex-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Let z satisfy |z−2|=2|z+1| in the complex plane. Find the maximum value of |z|².",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-quadratics-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "The roots α,β of x²−tx+4=0 are real and strictly greater than 1. Find the number of integer values of t for which α and β are distinct.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-progressions-01",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Positive numbers a,b,c form a geometric progression with a+c=26 and abc=1000. Find (c−a)².",
+      "options": [
+        {
+          "id": "a",
+          "text": "276"
+        },
+        {
+          "id": "b",
+          "text": "176"
+        },
+        {
+          "id": "c",
+          "text": "676"
+        },
+        {
+          "id": "d",
+          "text": "100"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-logarithms-01",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "How many real x satisfy log₂(x−1)+log₂(5−x)=1?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "4"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-counting-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A committee of four is selected from 5 distinct teachers and 6 distinct students. It must contain at least one of each group, and a specified teacher and specified student cannot both be selected. Find the number of committees.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-binomial-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Let P(x)=(1+x)^8. Find the sum of coefficients of terms of even degree in P, excluding the constant term and x⁸ term.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-matrices-01",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "Let A be the real skew-symmetric matrix with rows (0,2,−1), (−2,0,3), (1,−3,0). Find det(I+A).",
+      "options": [
+        {
+          "id": "a",
+          "text": "0"
+        },
+        {
+          "id": "b",
+          "text": "14"
+        },
+        {
+          "id": "c",
+          "text": "15"
+        },
+        {
+          "id": "d",
+          "text": "−15"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-probability-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A box contains two fair coins and one double-headed coin. A coin is selected uniformly, tossed twice, and both outcomes are heads. The same coin is tossed once more. Find 6 times the conditional probability of a head on the third toss.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-statistics-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Two equally sized groups have means 3 and 9, and population variances 4 and 16. Find the population variance of their union.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-trigonometry-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Let θ=arctan(3/4) and φ=arctan(5/12), using principal values. Find tan(θ+φ). Round to five decimals.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-lines-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A triangle has vertices A=(0,0), B=(6,0), C=(2,4). Find the squared distance between its circumcentre and centroid. Round to six decimals.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-circles-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Two circles x²+y²=25 and (x−6)²+y²=9 meet at A and B. The line AB meets the x-axis at H. A point P=(13/3,10) lies on this line. Find the square of the length of a tangent from P to either circle, rounded to six decimals.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-conics-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "A point on the parabola y²=8x has positive y-coordinate and lies at distance 6 from its focus. Find the square of the slope of the tangent there.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-spatial-01",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "A line through P=(1,2,3) has direction d=(1,1,0). It meets plane x+2y+2z=17 at Q. Find the squared distance PQ².",
+      "options": [
+        {
+          "id": "a",
+          "text": "18"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-limits-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Define f(x)=a+x² for x≤1, and f(x)=bx+2 for x>1. It is continuous at 1 and f(0)=−2. Find the unique zero greater than 1, or enter 0 if no such zero exists.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-differential-01",
+      "subject": "mathematics",
+      "format": "single-choice",
+      "stem": "A rectangle in the first quadrant has one vertex at the origin, sides parallel to the axes and opposite vertex on y=12−x² with x≥0 and y≥0. Find its maximum area.",
+      "options": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "12"
+        },
+        {
+          "id": "c",
+          "text": "16"
+        },
+        {
+          "id": "d",
+          "text": "24"
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-integral-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Find the total geometric area between y=x³−x and the x-axis over [−2,2].",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-ode-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "For x>0, y′=1+y/x and y(1)=0. Find y(e)/e, where e is the natural exponential base.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-vectors-01",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Let a=(1,2,0), b=(0,1,2). Find the squared magnitude of a×(a×b).",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-energy-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A 2 kg block moving at 6 m/s enters a horizontal rough strip of length 4 m with kinetic friction coefficient 0.25. It then moves onto a smooth horizontal surface and compresses an initially uncompressed spring of constant 8 N/m. Assume g=10 m/s² and that it remains on the smooth surface throughout compression. Find maximum compression in metres.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-rotation-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A homogeneous solid sphere rolls without slipping from rest down a fixed incline with sinθ=3/5 and cosθ=4/5. Its moment of inertia is 2mR²/5. Find 70 times the minimum coefficient of static friction required for rolling without slipping.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-gravitation-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A satellite in a circular orbit of radius r around a point-mass planet receives an instantaneous tangential impulse. Its speed becomes √(3GM/(2r)), where M is the planet mass. Neglect all other forces. Find the ratio of the greatest radius of its subsequent orbit to r.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-thermal-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "One mole of ideal monatomic gas undergoes a clockwise rectangular reversible cycle in the P–V plane: (V₀,P₀)→(V₀,2P₀)→(3V₀,2P₀)→(3V₀,P₀)→(V₀,P₀). Find 23 times the thermal efficiency of the cycle.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-capacitors-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "An ideal 4 μF capacitor remains connected to a 10 V ideal voltage source. A dielectric of relative permittivity 3 is inserted quasistatically until it fills the gap completely. Neglect losses. Find the mechanical work, in μJ, done by the electric system on the external mechanism during insertion.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-magnetism-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A nonrelativistic positive ion passes undeflected through mutually perpendicular electric and magnetic fields of magnitudes 6000 V/m and 0.02 T, with velocity perpendicular to both. It then enters a region with only a perpendicular magnetic field 0.05 T and follows a circle of radius 0.12 m. Find its charge-to-mass ratio in units of 10⁶ C/kg.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-p-wave-optics-02",
+      "subject": "physics",
+      "format": "numeric",
+      "stem": "A double-slit experiment uses wavelength 600 nm, slit separation 0.30 mm and screen distance 1.5 m. A uniform transparent sheet of thickness 12 μm and refractive index 1.5 covers one slit, with normal incidence. Neglect amplitude changes and use the paraxial approximation. Find the magnitude of displacement of the zero optical-path-difference fringe in mm.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-stoichiometry-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "In an idealized stoichiometric acid–base accounting model, 0.10 mol CO₃²⁻ and 0.05 mol HCO₃⁻ are present initially. Add 0.15 mol H⁺. Assume the first 0.10 mol H⁺ converts carbonate completely to bicarbonate and remaining H⁺ converts bicarbonate to CO₂ and water, ignoring equilibrium corrections. Find moles of bicarbonate remaining.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-electrochem-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "At 298 K, a hypothetical two-electron galvanic reaction has standard cell voltage 0.118 V. Use E=E°−(0.059/n)log₁₀Q in volts. First find its equilibrium constant K, then consider Q=K/100. Find cell voltage at this Q in millivolts.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-kinetics-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A undergoes two irreversible parallel first-order reactions A→B and A→C with rate constants k_B and k_C, where k_B=3k_C. Starting with 0.80 mol A and no products, find moles of B when 75% of A has reacted. Assume constant volume and no secondary reactions.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-coordination-02",
+      "subject": "chemistry",
+      "format": "multiple-correct",
+      "stem": "For ideal octahedral d⁴ complexes compare high-spin t₂g³e_g¹ and low-spin t₂g⁴ configurations. Take each t₂g electron energy −0.4Δ, each e_g electron +0.6Δ, and pairing cost P per pair. Which statements hold in this simplified model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The energy difference E_low−E_high=P−Δ."
+        },
+        {
+          "id": "b",
+          "text": "High-spin CFSE excluding pairing is −0.6Δ."
+        },
+        {
+          "id": "c",
+          "text": "Low-spin is lower in energy than high-spin if Δ<P."
+        },
+        {
+          "id": "d",
+          "text": "Low-spin has two unpaired electrons."
+        }
+      ],
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-unsaturated-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "Acyclic monoalkenes of molecular formula C₆H₁₂ give, on ideal reductive ozonolysis, formaldehyde and a single C₅H₁₀O ketone that gives a positive iodoform test. How many distinct constitutional structures of the parent alkene satisfy these conditions? Exclude stereoisomers.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-carbonyls-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "An idealized mixture contains only ethanal and propanone. An aldehyde-selective quantitative oxidation indicates 0.12 mol ethanal. A separate equivalent sample gives 0.30 mol iodoform, with one mole iodoform per mole of either compound. Using molar masses 44 and 58 g/mol respectively, find mass of the mixture in grams.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-c-carboxylic-02",
+      "subject": "chemistry",
+      "format": "numeric",
+      "stem": "A hypothetical mixture of ethyl ethanoate and diethyl oxalate contains 0.20 mol total ester molecules. Complete alkaline hydrolysis consumes 0.30 mol OH⁻, one per ester group, with no other consumption. Using molar masses 88 and 146 g/mol respectively, find the initial mixture mass in grams.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-counting-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Eight distinct people A,B,C,D,E,F,G,H are arranged in a line. C and D must be adjacent, while A and B must not be adjacent and E and F must not be adjacent. Find the number of valid arrangements.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-probability-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Box A contains 3 red and 2 blue balls, box B contains 1 red and 4 blue balls. Choose a box uniformly, then draw two balls without replacement. Given exactly one red among those two balls, find the probability the third draw from the same box is red.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-complex-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Let z₁,z₂,z₃ be the three complex cube roots of unity. A real number a>1 satisfies |a−z₁||a−z₂||a−z₃|=26. Find a.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-matrices-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "For real t, let A(t) be a 3×3 matrix with diagonal entries t and every off-diagonal entry 1. The system A(t)x=(1,−1,0)ᵀ has infinitely many solutions for precisely one value of t. Find that value.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-conics-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "For the ellipse x²/25+y²/9=1, a point P in the first quadrant is at distance 3 from the right focus. Find 25 times the square of the slope of the tangent at P.",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-integral-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "For a positive a<4, the curve y=x²−a over 0≤x≤2 encloses equal geometric areas above and below the x-axis. Let S be the total geometric area. Find 243S².",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    },
+    {
+      "id": "ja-exp-m-differential-02",
+      "subject": "mathematics",
+      "format": "numeric",
+      "stem": "Define f(x)=ax²+bx for x≤1 and f(x)=4ln x+3 for x>1. Suppose f is differentiable at 1. Find its minimum value on the closed interval [−2,2].",
+      "review": {
+        "independentSolution": null,
+        "modelSelection": null,
+        "reasoningChain": null,
+        "constraints": null,
+        "representation": null,
+        "keyAssessment": null,
+        "reviewer": null
+      }
+    }
+  ]
+}

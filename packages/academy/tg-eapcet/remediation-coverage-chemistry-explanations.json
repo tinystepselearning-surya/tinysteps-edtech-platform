@@ -1,0 +1,767 @@
+[
+  {
+    "id": "tg-chem-058",
+    "expectedChoices": [
+      "Discrete allowed electron energies",
+      "Continuous spectrum of allowed energies",
+      "No nucleus",
+      "Electrons stationary inside nucleus"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Bohr postulated allowed stationary states with quantised energies.",
+    "optionRationales": [
+      "Bohr postulated allowed stationary states with quantised energies.",
+      "Continuous energies do not explain hydrogen's discrete line spectrum",
+      "Bohr's model retains a central positive nucleus",
+      "Electrons occupy allowed states outside the nucleus"
+    ]
+  },
+  {
+    "id": "tg-chem-059",
+    "expectedChoices": [
+      "4.9 eV",
+      "−1.9 eV",
+      "3.4 eV",
+      "1.9 eV"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Emitted energy=initial minus final=−1.5+3.4=1.9.",
+    "optionRationales": [
+      "Adds absolute magnitudes rather than taking their difference",
+      "Photon energy is nonnegative and equals energy lost by atom",
+      "Uses the final energy magnitude alone rather than the change",
+      "Emitted energy=initial minus final=−1.5+3.4=1.9."
+    ]
+  },
+  {
+    "id": "tg-chem-060",
+    "expectedChoices": [
+      "Increases",
+      "Remains exactly constant",
+      "Decreases",
+      "Becomes zero"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Increasing effective nuclear charge pulls same-shell electrons closer.",
+    "optionRationales": [
+      "Effective nuclear charge generally rises across the period and contracts the electron cloud",
+      "Valence shell number is constant but effective nuclear charge changes",
+      "Increasing effective nuclear charge pulls same-shell electrons closer.",
+      "Atomic radius remains finite"
+    ]
+  },
+  {
+    "id": "tg-chem-061",
+    "expectedChoices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Nitrogen has five valence electrons, three form bonds and two remain as one lone pair.",
+    "optionRationales": [
+      "Three bonds use three nitrogen valence electrons, leaving two unshared",
+      "Nitrogen has five valence electrons, three form bonds and two remain as one lone pair.",
+      "Two lone pairs would require four remaining nitrogen electrons",
+      "Three lone pairs would be incompatible with neutral NH₃'s valence count"
+    ]
+  },
+  {
+    "id": "tg-chem-062",
+    "expectedChoices": [
+      "sp",
+      "sp²",
+      "dsp²",
+      "sp³"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Four equivalent tetrahedral bonding directions are represented by sp³ hybrids.",
+    "optionRationales": [
+      "sp hybridisation has two principal bonding directions",
+      "sp² hybridisation has three planar directions",
+      "dsp² describes a square-planar model, not methane's tetrahedral geometry",
+      "Four equivalent tetrahedral bonding directions are represented by sp³ hybrids."
+    ]
+  },
+  {
+    "id": "tg-chem-063",
+    "expectedChoices": [
+      "5",
+      "6",
+      "3",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Bond order=(8−2)/2=3.",
+    "optionRationales": [
+      "Ignores the two antibonding electrons before dividing by two",
+      "Uses difference without dividing by two",
+      "Bond order=(8−2)/2=3.",
+      "Subtracts too many electrons"
+    ]
+  },
+  {
+    "id": "tg-chem-064",
+    "expectedChoices": [
+      "Higher",
+      "Lower",
+      "Always identical",
+      "Infinite"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Stronger attractions make escape from liquid to vapour less favourable.",
+    "optionRationales": [
+      "Stronger attractions hinder escape into vapour rather than promoting it",
+      "Stronger attractions make escape from liquid to vapour less favourable.",
+      "Vapour pressure depends on the intermolecular attractions",
+      "A liquid at finite temperature does not have infinite equilibrium vapour pressure"
+    ]
+  },
+  {
+    "id": "tg-chem-065",
+    "expectedChoices": [
+      "CH₂O",
+      "C₂H₄O₂",
+      "CHO",
+      "CH₄O"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "For 100 g, mole amounts≈3.33,6.67,3.33; divide by 3.33 for 1:2:1.",
+    "optionRationales": [
+      "For 100 g, mole amounts≈3.33,6.67,3.33; divide by 3.33 for 1:2:1.",
+      "This is twice the simplest whole-number ratio",
+      "The hydrogen-to-carbon mole ratio is two, not one",
+      "The hydrogen-to-carbon mole ratio is two, not four"
+    ]
+  },
+  {
+    "id": "tg-chem-066",
+    "expectedChoices": [
+      "+25 kJ/mol",
+      "0",
+      "−25 kJ/mol",
+      "−50 kJ/mol"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "At constant pressure qₚ=ΔH, heat release is negative.",
+    "optionRationales": [
+      "Heat leaving the reacting system has a negative sign",
+      "Nonzero heat transfer at constant pressure implies nonzero enthalpy change under the stated conditions",
+      "At constant pressure qₚ=ΔH, heat release is negative.",
+      "Doubles the specified heat per mole"
+    ]
+  },
+  {
+    "id": "tg-chem-067",
+    "expectedChoices": [
+      "Gas to liquid",
+      "Liquid to gas",
+      "Liquid to solid",
+      "Gas to solid"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Vapour has more accessible molecular configurations.",
+    "optionRationales": [
+      "Condensation usually reduces accessible molecular configurations",
+      "Vapour has more accessible molecular configurations.",
+      "Freezing typically reduces entropy of the substance",
+      "Deposition normally reduces entropy as gas becomes solid"
+    ]
+  },
+  {
+    "id": "tg-chem-068",
+    "expectedChoices": [
+      "−5 kJ/mol",
+      "−35 kJ/mol",
+      "+5 kJ/mol",
+      "−15020 kJ/mol"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Convert ΔS to −0.05 kJ/mol/K; ΔG=−20−300(−0.05)=−5.",
+    "optionRationales": [
+      "Convert ΔS to −0.05 kJ/mol/K; ΔG=−20−300(−0.05)=−5.",
+      "Adds the negative TΔS contribution instead of subtracting it",
+      "Reverses the sign of the calculated −5 kJ/mol",
+      "Fails to convert entropy from J to kJ"
+    ]
+  },
+  {
+    "id": "tg-chem-069",
+    "expectedChoices": [
+      "[N₂][H₂]³/[NH₃]²",
+      "[NH₃]/([N₂][H₂])",
+      "[NH₃]²/[H₂]³",
+      "[NH₃]²/([N₂][H₂]³)"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Product concentrations raised to coefficients divided by reactant terms.",
+    "optionRationales": [
+      "This is the reciprocal expression for the reverse reaction",
+      "Omits the stoichiometric powers for ammonia and hydrogen",
+      "Omits the nitrogen concentration from the denominator",
+      "Product concentrations raised to coefficients divided by reactant terms."
+    ]
+  },
+  {
+    "id": "tg-chem-070",
+    "expectedChoices": [
+      "4",
+      "10",
+      "14",
+      "−4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "pH+pOH=14 at 25°C.",
+    "optionRationales": [
+      "Four is pOH rather than pH",
+      "pH+pOH=14 at 25°C.",
+      "A pH of 14 corresponds approximately to pOH zero at 25°C",
+      "Subtracts pH and pOH using an incorrect relation"
+    ]
+  },
+  {
+    "id": "tg-chem-071",
+    "expectedChoices": [
+      "3×10⁻⁵ M",
+      "9×10⁻¹⁰ M",
+      "9×10⁻⁵ M",
+      "3×10⁻¹⁰ M"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Ksp=s², so s=√(9×10⁻¹⁰).",
+    "optionRationales": [
+      "Ksp=s², so s=√(9×10⁻¹⁰).",
+      "This is the numerical Ksp, not its square root",
+      "The square root of nine is three, not nine",
+      "Uses the original exponent rather than halving it"
+    ]
+  },
+  {
+    "id": "tg-chem-072",
+    "expectedChoices": [
+      "CH₄",
+      "NH₃",
+      "H₂S",
+      "NaH"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Sodium hydride consists of Na⁺ and H⁻.",
+    "optionRationales": [
+      "Methane contains covalent C–H bonds",
+      "Ammonia is a molecular covalent hydride",
+      "Hydrogen sulfide is a molecular covalent hydride",
+      "Sodium hydride consists of Na⁺ and H⁻."
+    ]
+  },
+  {
+    "id": "tg-chem-073",
+    "expectedChoices": [
+      "Na and Mg",
+      "Li and Be",
+      "Li and Mg",
+      "K and Ca"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Lithium and magnesium share similarities in several compound properties.",
+    "optionRationales": [
+      "Sodium and magnesium are neighbouring elements in the same period, not diagonally placed",
+      "Lithium and beryllium are adjacent in the same period",
+      "Lithium and magnesium share similarities in several compound properties.",
+      "Potassium and calcium are adjacent in the same period"
+    ]
+  },
+  {
+    "id": "tg-chem-074",
+    "expectedChoices": [
+      "Na₂B₄O₇·10H₂O",
+      "NaCl",
+      "Na₂CO₃·10H₂O",
+      "H₃PO₄"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Borax decahydrate is sodium tetraborate decahydrate.",
+    "optionRationales": [
+      "Borax decahydrate is sodium tetraborate decahydrate.",
+      "This is sodium chloride, not sodium tetraborate",
+      "This is washing soda decahydrate",
+      "This is phosphoric acid"
+    ]
+  },
+  {
+    "id": "tg-chem-075",
+    "expectedChoices": [
+      "Decreases",
+      "Always zero",
+      "Exactly unchanged",
+      "Increases"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Inert-pair effect favours lower oxidation state in heavier elements.",
+    "optionRationales": [
+      "The inert-pair effect stabilises the lower oxidation state down the group",
+      "Group 14 elements can form +2 compounds",
+      "Relative oxidation-state stability changes with atomic size and inert-pair effects",
+      "Inert-pair effect favours lower oxidation state in heavier elements."
+    ]
+  },
+  {
+    "id": "tg-chem-076",
+    "expectedChoices": [
+      "O₂",
+      "N₂",
+      "SO₂",
+      "Ar"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Sulfur dioxide can oxidise and form sulfuric acid in atmosphere.",
+    "optionRationales": [
+      "Oxygen participates in oxidation but is not the principal sulfur-containing precursor",
+      "Molecular nitrogen contains no sulfur",
+      "Sulfur dioxide can oxidise and form sulfuric acid in atmosphere.",
+      "Argon is a noble gas containing no sulfur"
+    ]
+  },
+  {
+    "id": "tg-chem-077",
+    "expectedChoices": [
+      "3-methylbutane",
+      "2-methylbutane",
+      "2-methylpentane",
+      "Pent-2-ene"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Longest chain has four carbons; branch gets locant 2.",
+    "optionRationales": [
+      "Number the chain to give the substituent the smaller locant",
+      "Longest chain has four carbons; branch gets locant 2.",
+      "The molecule has five carbons total, not six",
+      "The given molecule has no carbon-carbon double bond"
+    ]
+  },
+  {
+    "id": "tg-chem-078",
+    "expectedChoices": [
+      "−CH₃",
+      "−C₂H₅",
+      "−CH(CH₃)₂",
+      "−NO₂"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Nitro group withdraws electron density through sigma bonds.",
+    "optionRationales": [
+      "Methyl groups generally donate electron density by the inductive effect",
+      "Ethyl is an alkyl group with a generally electron-donating inductive effect",
+      "Isopropyl is an alkyl group rather than a strongly electron-withdrawing nitro group",
+      "Nitro group withdraws electron density through sigma bonds."
+    ]
+  },
+  {
+    "id": "tg-chem-079",
+    "expectedChoices": [
+      "Filtration",
+      "Magnetic separation",
+      "Fractional distillation",
+      "Sublimation"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Repeated vapour-liquid equilibria improve separation.",
+    "optionRationales": [
+      "Miscible liquids pass through ordinary filters together",
+      "Magnetic separation requires contrasting magnetic properties",
+      "Repeated vapour-liquid equilibria improve separation.",
+      "Sublimation separates substances through solid-to-vapour transitions, not these liquids"
+    ]
+  },
+  {
+    "id": "tg-chem-080",
+    "expectedChoices": [
+      "Ethyne",
+      "Ethane",
+      "Ethanol",
+      "Ethanal"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Hydrogen adds across C=C, forming saturated C₂H₆.",
+    "optionRationales": [
+      "Hydrogenation decreases unsaturation rather than forming a triple bond",
+      "Hydrogen adds across C=C, forming saturated C₂H₆.",
+      "No oxygen-containing reactant is supplied for hydration",
+      "Hydrogenation does not introduce an aldehyde group"
+    ]
+  },
+  {
+    "id": "tg-chem-081",
+    "expectedChoices": [
+      "Decreases",
+      "Increases",
+      "Remains exactly constant",
+      "Becomes zero"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Equal numbers of cation and anion vacancies reduce mass in comparable volume.",
+    "optionRationales": [
+      "Equal numbers of cation and anion vacancies reduce mass in comparable volume.",
+      "Removing ion pairs decreases mass per comparable crystal volume",
+      "Vacancies reduce the mass of the crystal",
+      "A crystal with a limited number of vacancies retains nonzero density"
+    ]
+  },
+  {
+    "id": "tg-chem-082",
+    "expectedChoices": [
+      "0.125 M",
+      "2 M",
+      "0.50 M",
+      "0.25 M"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Moles per litre=0.25/0.5.",
+    "optionRationales": [
+      "Multiplies by 0.5 L rather than dividing",
+      "Divides volume by amount rather than amount by volume",
+      "Moles per litre=0.25/0.5.",
+      "Uses the amount without accounting for final solution volume"
+    ]
+  },
+  {
+    "id": "tg-chem-083",
+    "expectedChoices": [
+      "20 kPa",
+      "80 kPa",
+      "125 kPa",
+      "100 kPa"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Raoult law p=xsolvent p°=80.",
+    "optionRationales": [
+      "Uses solute rather than solvent mole fraction",
+      "Raoult law p=xsolvent p°=80.",
+      "Divides pure solvent pressure by solvent mole fraction",
+      "Pure solvent pressure applies at solvent mole fraction one"
+    ]
+  },
+  {
+    "id": "tg-chem-084",
+    "expectedChoices": [
+      "0.005 S",
+      "200 S",
+      "0.02 S",
+      "100 S"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Conductance=1/R=1/200.",
+    "optionRationales": [
+      "Conductance=1/R=1/200.",
+      "Confuses resistance with its reciprocal, conductance",
+      "Uses an incorrect reciprocal",
+      "Halves resistance rather than taking its reciprocal"
+    ]
+  },
+  {
+    "id": "tg-chem-085",
+    "expectedChoices": [
+      "3",
+      "6",
+      "1/9",
+      "9"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Rate proportional to square of concentration.",
+    "optionRationales": [
+      "Uses first-order rather than second-order dependence",
+      "Multiplies the concentration factor by the order rather than raising it to that power",
+      "Inverts the rate factor",
+      "Rate proportional to square of concentration."
+    ]
+  },
+  {
+    "id": "tg-chem-086",
+    "expectedChoices": [
+      "Raises reaction enthalpy",
+      "Alternative pathway with lower activation barrier",
+      "Changes equilibrium constant",
+      "Increases molecular mass"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Catalyst changes kinetic pathway, not equilibrium thermodynamics.",
+    "optionRationales": [
+      "Catalysis changes kinetics without changing the overall reaction enthalpy",
+      "Catalyst changes kinetic pathway, not equilibrium thermodynamics.",
+      "At fixed temperature the equilibrium constant is unchanged",
+      "Catalysis does not require changing reactant molecular mass"
+    ]
+  },
+  {
+    "id": "tg-chem-087",
+    "expectedChoices": [
+      "Oil-in-water emulsion",
+      "Gas in solid",
+      "Solid in gas",
+      "True solution only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Fat droplets are dispersed in aqueous continuous phase.",
+    "optionRationales": [
+      "Fat droplets are dispersed in aqueous continuous phase.",
+      "Milk is not a solid foam",
+      "Milk is not an aerosol with gas as the dispersion medium",
+      "Dispersed fat droplets make milk a colloidal emulsion, not only a true molecular solution"
+    ]
+  },
+  {
+    "id": "tg-chem-088",
+    "expectedChoices": [
+      "Simple filtration",
+      "Direct water washing",
+      "Magnetic separation alone",
+      "Electrolysis of molten electrolyte"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Alumina dissolved in molten cryolite is electrolytically reduced.",
+    "optionRationales": [
+      "Filtration does not chemically reduce aluminium ions to metal",
+      "Water washing cannot reduce alumina",
+      "Magnetic separation alone cannot reduce alumina to aluminium",
+      "Alumina dissolved in molten cryolite is electrolytically reduced."
+    ]
+  },
+  {
+    "id": "tg-chem-089",
+    "expectedChoices": [
+      "Cl₂",
+      "Br₂",
+      "F₂",
+      "I₂"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Fluorine has highest standard reduction potential among these halogens.",
+    "optionRationales": [
+      "Chlorine has a lower standard reduction potential than fluorine",
+      "Bromine has a lower standard reduction potential than fluorine",
+      "Fluorine has highest standard reduction potential among these halogens.",
+      "Iodine has a lower standard reduction potential than fluorine"
+    ]
+  },
+  {
+    "id": "tg-chem-090",
+    "expectedChoices": [
+      "Electronic transitions involving split d orbitals",
+      "All d orbitals are always empty",
+      "All compounds emit X-rays",
+      "Only nuclear transitions"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Ligand fields can split partially filled d levels, allowing visible absorption.",
+    "optionRationales": [
+      "Ligand fields can split partially filled d levels, allowing visible absorption.",
+      "Partially occupied d orbitals are common for transition-metal ions",
+      "Visible colour does not require universal X-ray emission",
+      "Electronic transitions, not nuclear transitions, usually account for these colours"
+    ]
+  },
+  {
+    "id": "tg-chem-091",
+    "expectedChoices": [
+      "Linear",
+      "Tetrahedral with equivalent sites",
+      "Isolated atom",
+      "Square planar"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Adjacent and opposite positions differ in square-planar complexes.",
+    "optionRationales": [
+      "Linear two-coordinate geometry cannot accommodate four monodentate ligands in the stated complex",
+      "Equivalent tetrahedral positions do not yield the stated cis/trans pair",
+      "An isolated atom has no arrangement of four coordinated ligands",
+      "Adjacent and opposite positions differ in square-planar complexes."
+    ]
+  },
+  {
+    "id": "tg-chem-092",
+    "expectedChoices": [
+      "e_g",
+      "Both always equal",
+      "t₂g",
+      "All d orbitals absent"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "t₂g orbitals point between ligands and experience less repulsion.",
+    "optionRationales": [
+      "The e_g orbitals point along the ligand axes and are raised in energy",
+      "An octahedral ligand field splits the two sets",
+      "t₂g orbitals point between ligands and experience less repulsion.",
+      "The d orbitals exist even when some are unoccupied"
+    ]
+  },
+  {
+    "id": "tg-chem-093",
+    "expectedChoices": [
+      "Nylon-6,6",
+      "Polyethylene",
+      "Polyester from diol and diacid",
+      "Protein"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Ethene double bonds open during chain propagation.",
+    "optionRationales": [
+      "Nylon-6,6 is typically formed by step-growth condensation",
+      "Ethene double bonds open during chain propagation.",
+      "Diol-diacid polyester formation is typically step-growth condensation",
+      "Proteins form by amino-acid linkage rather than simple alkene chain addition"
+    ]
+  },
+  {
+    "id": "tg-chem-094",
+    "expectedChoices": [
+      "PVC",
+      "PTFE",
+      "Polystyrene",
+      "PHBV"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "PHBV is a microbial polyester susceptible to biological degradation.",
+    "optionRationales": [
+      "PVC has a carbon-chain backbone and is not readily biodegradable under ordinary conditions",
+      "PTFE is highly chemically resistant and not a biodegradable polyester",
+      "Polystyrene is a vinyl polymer rather than a biodegradable polyester",
+      "PHBV is a microbial polyester susceptible to biological degradation."
+    ]
+  },
+  {
+    "id": "tg-chem-095",
+    "expectedChoices": [
+      "Maltose",
+      "Lactose",
+      "Sucrose",
+      "Glucose"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Both anomeric carbons are involved in sucrose linkage.",
+    "optionRationales": [
+      "Maltose retains a free anomeric carbon and is reducing",
+      "Lactose retains a free anomeric carbon and is reducing",
+      "Both anomeric carbons are involved in sucrose linkage.",
+      "Glucose is a reducing monosaccharide rather than a disaccharide"
+    ]
+  },
+  {
+    "id": "tg-chem-096",
+    "expectedChoices": [
+      "Guanine",
+      "Uracil",
+      "Adenine",
+      "Cytosine"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "RNA commonly uses uracil instead of thymine.",
+    "optionRationales": [
+      "Guanine occurs in both DNA and RNA",
+      "RNA commonly uses uracil instead of thymine.",
+      "Adenine occurs in both DNA and RNA",
+      "Cytosine occurs in both DNA and RNA"
+    ]
+  },
+  {
+    "id": "tg-chem-097",
+    "expectedChoices": [
+      "Vitamin K",
+      "Vitamin C",
+      "Vitamin B₁",
+      "Vitamin D"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Vitamin K supports gamma-carboxylation of certain clotting proteins.",
+    "optionRationales": [
+      "Vitamin K supports gamma-carboxylation of certain clotting proteins.",
+      "Vitamin C is important for collagen synthesis and other functions, not the specified clotting-factor modification",
+      "Thiamine is involved in energy metabolism",
+      "Vitamin D chiefly regulates calcium and phosphate homeostasis"
+    ]
+  },
+  {
+    "id": "tg-chem-098",
+    "expectedChoices": [
+      "Antacids only",
+      "Antiseptics only",
+      "Analgesics",
+      "Antihistamines only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Analgesics reduce pain perception or signalling.",
+    "optionRationales": [
+      "Antacids neutralise excess gastric acid rather than acting as general pain relievers",
+      "Antiseptics inhibit microorganisms on living tissues",
+      "Analgesics reduce pain perception or signalling.",
+      "Antihistamines block histamine effects rather than being the general class of pain relievers"
+    ]
+  },
+  {
+    "id": "tg-chem-099",
+    "expectedChoices": [
+      "Methane",
+      "Methanol",
+      "Ethene",
+      "Ethanol"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "OH⁻ replaces bromide on methyl carbon.",
+    "optionRationales": [
+      "Replacing bromine by hydrogen would require reduction, not hydroxide substitution",
+      "OH⁻ replaces bromide on methyl carbon.",
+      "Methyl bromide has no second carbon for an alkene product",
+      "Ethanol contains two carbons, while the substrate has one"
+    ]
+  },
+  {
+    "id": "tg-chem-100",
+    "expectedChoices": [
+      "CH₃OCH₃",
+      "CH₃CH₂OH",
+      "CH₃CHO",
+      "CH₃COOH"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Ether oxygen connects two carbon groups.",
+    "optionRationales": [
+      "Ether oxygen connects two carbon groups.",
+      "This molecule contains an alcohol hydroxyl group",
+      "This molecule contains an aldehyde carbonyl group",
+      "This molecule contains a carboxylic acid group"
+    ]
+  },
+  {
+    "id": "tg-chem-101",
+    "expectedChoices": [
+      "Ethanol",
+      "Ethanal",
+      "Ethene",
+      "Ethanoic acid"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Carboxyl group is −COOH.",
+    "optionRationales": [
+      "Ethanol contains a hydroxyl group, not a carboxyl group",
+      "Ethanal contains an aldehyde group",
+      "Ethene contains a carbon-carbon double bond",
+      "Carboxyl group is −COOH."
+    ]
+  },
+  {
+    "id": "tg-chem-102",
+    "expectedChoices": [
+      "Benzene directly only",
+      "Benzenediazonium salt",
+      "Cyclohexane",
+      "Ethylamine"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "A primary aromatic amine undergoes diazotisation at low temperature.",
+    "optionRationales": [
+      "Benzene is not the immediate diazotisation product",
+      "A primary aromatic amine undergoes diazotisation at low temperature.",
+      "Cyclohexane would require aromatic ring hydrogenation",
+      "Ethylamine is a different aliphatic amine"
+    ]
+  }
+]

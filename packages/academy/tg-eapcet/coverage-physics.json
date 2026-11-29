@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "tg-phys-048",
+    "chapterId": "tg-physics-01",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-01-c1"
+    ],
+    "stem": "Which activity illustrates a central purpose of physics?",
+    "choices": [
+      "Classifying words by spelling",
+      "Memorising measurements without comparison",
+      "Testing quantitative models of natural phenomena",
+      "Replacing experiments with opinion"
+    ],
+    "correctIndex": 2,
+    "solution": "Physics develops and tests explanations using observation and measurement.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-049",
+    "chapterId": "tg-physics-02",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-02-c1"
+    ],
+    "stem": "SI base unit of electric current?",
+    "choices": [
+      "Volt",
+      "Ampere",
+      "Coulomb",
+      "Ohm"
+    ],
+    "correctIndex": 1,
+    "solution": "Current is a base quantity with unit ampere.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-050",
+    "chapterId": "tg-physics-02",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-02-c2"
+    ],
+    "stem": "Measured length 20 cm with absolute uncertainty 0.2 cm. Percentage uncertainty?",
+    "choices": [
+      "1%",
+      "10%",
+      "0.1%",
+      "2%"
+    ],
+    "correctIndex": 0,
+    "solution": "100×0.2/20=1%.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-051",
+    "chapterId": "tg-physics-02",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-02-c3"
+    ],
+    "stem": "How many significant figures in 0.004050?",
+    "choices": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "correctIndex": 3,
+    "solution": "Leading zeros excluded, internal and final decimal zeros count.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-052",
+    "chapterId": "tg-linear-motion",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-linear-motion-c2"
+    ],
+    "stem": "Position x=3t² in metres, t in seconds. Instantaneous velocity at t=2 s?",
+    "choices": [
+      "6 m/s",
+      "12 m/s",
+      "3 m/s",
+      "24 m/s"
+    ],
+    "correctIndex": 1,
+    "solution": "dx/dt=6t=12.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-053",
+    "chapterId": "tg-linear-motion",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-linear-motion-c4"
+    ],
+    "stem": "Two trains travel east at 25 and 15 m/s. Velocity of faster relative to slower?",
+    "choices": [
+      "10 m/s east",
+      "40 m/s east",
+      "10 m/s west",
+      "15 m/s east"
+    ],
+    "correctIndex": 0,
+    "solution": "Subtract reference velocity: 25−15.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-054",
+    "chapterId": "tg-physics-04",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-04-c1"
+    ],
+    "stem": "Perpendicular displacements 6 m north and 8 m east. Resultant magnitude?",
+    "choices": [
+      "14 m",
+      "2 m",
+      "48 m",
+      "10 m"
+    ],
+    "correctIndex": 3,
+    "solution": "√(36+64)=10.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-055",
+    "chapterId": "tg-physics-04",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-04-c3"
+    ],
+    "stem": "Body moves in a circle of radius 2 m at constant speed 6 m/s. Acceleration magnitude?",
+    "choices": [
+      "3 m/s²",
+      "12 m/s²",
+      "18 m/s²",
+      "0 m/s²"
+    ],
+    "correctIndex": 2,
+    "solution": "Centripetal acceleration v²/r=36/2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-056",
+    "chapterId": "tg-physics-05",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-05-c1"
+    ],
+    "stem": "Net force on 3 kg body is 12 N. Acceleration magnitude?",
+    "choices": [
+      "4 m/s²",
+      "36 m/s²",
+      "0.25 m/s²",
+      "12 m/s²"
+    ],
+    "correctIndex": 0,
+    "solution": "F=ma gives 12/3.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-057",
+    "chapterId": "tg-physics-05",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-05-c2"
+    ],
+    "stem": "Constant 8 N force acts for 0.5 s. Impulse magnitude?",
+    "choices": [
+      "16 N s",
+      "8 N s",
+      "0.0625 N s",
+      "4 N s"
+    ],
+    "correctIndex": 3,
+    "solution": "Impulse FΔt=4.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-058",
+    "chapterId": "tg-physics-06",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-06-c1"
+    ],
+    "stem": "Net work 18 J on a stationary 4 kg block. Final speed?",
+    "choices": [
+      "9 m/s",
+      "4.5 m/s",
+      "3 m/s",
+      "6 m/s"
+    ],
+    "correctIndex": 2,
+    "solution": "18=mv²/2=2v², so v=3.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-059",
+    "chapterId": "tg-physics-06",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-06-c2"
+    ],
+    "stem": "A motor lifts 120 J of load work in 4 s. Average useful power?",
+    "choices": [
+      "480 W",
+      "30 W",
+      "116 W",
+      "120 W"
+    ],
+    "correctIndex": 1,
+    "solution": "Power is work/time.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-060",
+    "chapterId": "tg-physics-07",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-07-c1"
+    ],
+    "stem": "Masses 2 kg at x=0 and 3 kg at x=10 m. Centre of mass?",
+    "choices": [
+      "4 m",
+      "5 m",
+      "10 m",
+      "6 m"
+    ],
+    "correctIndex": 3,
+    "solution": "Weighted mean (2×0+3×10)/5.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-061",
+    "chapterId": "tg-physics-07",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-07-c3"
+    ],
+    "stem": "Rigid rotor I=2 kg m², angular speed 5 rad/s. Angular momentum magnitude?",
+    "choices": [
+      "2.5 kg m²/s",
+      "25 kg m²/s",
+      "10 kg m²/s",
+      "5 kg m²/s"
+    ],
+    "correctIndex": 2,
+    "solution": "L=Iω=10.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-062",
+    "chapterId": "tg-physics-08",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-08-c3"
+    ],
+    "stem": "For a lightly damped driven oscillator, resonance amplitude is largest near which frequency?",
+    "choices": [
+      "Zero frequency always",
+      "Natural frequency",
+      "Infinite frequency",
+      "Twice the driving frequency always"
+    ],
+    "correctIndex": 1,
+    "solution": "Resonant response peaks near natural frequency for weak damping.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-063",
+    "chapterId": "tg-physics-09",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-09-c1"
+    ],
+    "stem": "Two planets orbit same star. Second orbit semimajor axis four times first. Period ratio T₂/T₁?",
+    "choices": [
+      "8",
+      "4",
+      "2",
+      "16"
+    ],
+    "correctIndex": 0,
+    "solution": "Kepler T²∝a³, ratio 4^(3/2)=8.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-064",
+    "chapterId": "tg-physics-09",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-09-c2"
+    ],
+    "stem": "Outside spherical mass M, gravitational potential with zero at infinity?",
+    "choices": [
+      "GM/r²",
+      "GM/r",
+      "−GM/r",
+      "−GM/r²"
+    ],
+    "correctIndex": 2,
+    "solution": "Potential is negative work per unit mass from infinity.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-065",
+    "chapterId": "tg-physics-10",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-10-c1"
+    ],
+    "stem": "Wire area 2 mm² carries tensile force 100 N. Stress?",
+    "choices": [
+      "50 Pa",
+      "5×10⁷ Pa",
+      "2×10⁸ Pa",
+      "200 Pa"
+    ],
+    "correctIndex": 1,
+    "solution": "2 mm²=2×10⁻⁶ m²; force/area.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-066",
+    "chapterId": "tg-physics-11",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-11-c2"
+    ],
+    "stem": "Horizontal ideal steady water flow speeds 2 and 4 m/s, density 1000 kg/m³. Downstream pressure change?",
+    "choices": [
+      "−6000 Pa",
+      "+6000 Pa",
+      "−2000 Pa",
+      "−12000 Pa"
+    ],
+    "correctIndex": 0,
+    "solution": "Bernoulli ΔP=ρ(v₁²−v₂²)/2=−6000.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-067",
+    "chapterId": "tg-physics-11",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-11-c3"
+    ],
+    "stem": "SI unit of dynamic viscosity?",
+    "choices": [
+      "Pa/s",
+      "N/m",
+      "kg/m³",
+      "Pa s"
+    ],
+    "correctIndex": 3,
+    "solution": "Viscosity relates shear stress to velocity gradient.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-068",
+    "chapterId": "tg-physics-11",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-11-c4"
+    ],
+    "stem": "A soap film has two surfaces, surface tension 0.03 N/m and movable edge length 0.1 m. Force magnitude?",
+    "choices": [
+      "0.003 N",
+      "0.006 N",
+      "0.3 N",
+      "0.06 N"
+    ],
+    "correctIndex": 1,
+    "solution": "Two surfaces give 2γL.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-069",
+    "chapterId": "tg-physics-12",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-12-c1"
+    ],
+    "stem": "Rod length 2 m, linear expansion coefficient 10⁻⁵ K⁻¹, temperature rise 50 K. Length increase?",
+    "choices": [
+      "1 mm",
+      "10 mm",
+      "0.1 mm",
+      "100 mm"
+    ],
+    "correctIndex": 0,
+    "solution": "αLΔT=0.001 m.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-070",
+    "chapterId": "tg-physics-12",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-12-c3"
+    ],
+    "stem": "Which heat transfer can occur through vacuum?",
+    "choices": [
+      "Conduction only",
+      "Convection only",
+      "Both conduction and convection",
+      "Thermal radiation"
+    ],
+    "correctIndex": 3,
+    "solution": "Electromagnetic radiation requires no material medium.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-071",
+    "chapterId": "tg-physics-13",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-13-c2"
+    ],
+    "stem": "Ideal gas undergoes isothermal expansion. Internal energy change?",
+    "choices": [
+      "Always positive",
+      "Always negative",
+      "Zero",
+      "Equal to pressure"
+    ],
+    "correctIndex": 2,
+    "solution": "Ideal-gas internal energy depends on temperature alone.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-072",
+    "chapterId": "tg-physics-13",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-13-c3"
+    ],
+    "stem": "Engine absorbs 800 J and rejects 500 J per cycle. Efficiency?",
+    "choices": [
+      "37.5%",
+      "62.5%",
+      "60%",
+      "100%"
+    ],
+    "correctIndex": 0,
+    "solution": "Work 300 J, efficiency 300/800.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-073",
+    "chapterId": "tg-physics-13",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-13-c4"
+    ],
+    "stem": "Carnot engine works between 600 K and 300 K. Efficiency?",
+    "choices": [
+      "25%",
+      "75%",
+      "100%",
+      "50%"
+    ],
+    "correctIndex": 3,
+    "solution": "1−Tc/Th=0.5.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-074",
+    "chapterId": "tg-physics-14",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-14-c1"
+    ],
+    "stem": "Ideal gas at constant volume, temperature doubles in kelvin. Pressure factor?",
+    "choices": [
+      "1/2",
+      "4",
+      "2",
+      "1"
+    ],
+    "correctIndex": 2,
+    "solution": "At fixed n,V, P∝T.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-075",
+    "chapterId": "tg-physics-14",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-14-c3"
+    ],
+    "stem": "At fixed temperature, increasing density of a dilute gas generally changes molecular mean free path how?",
+    "choices": [
+      "Increases",
+      "Decreases",
+      "Exactly unchanged",
+      "Becomes infinite"
+    ],
+    "correctIndex": 1,
+    "solution": "More molecules per volume increase collision probability.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-076",
+    "chapterId": "tg-physics-15",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-15-c1"
+    ],
+    "stem": "Wave frequency 50 Hz, wavelength 0.4 m. Speed?",
+    "choices": [
+      "125 m/s",
+      "0.008 m/s",
+      "50 m/s",
+      "20 m/s"
+    ],
+    "correctIndex": 3,
+    "solution": "v=fλ=20.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-077",
+    "chapterId": "tg-physics-15",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-15-c2"
+    ],
+    "stem": "String fixed at both ends, length 1.5 m, wave speed 120 m/s. Fundamental frequency?",
+    "choices": [
+      "80 Hz",
+      "180 Hz",
+      "40 Hz",
+      "60 Hz"
+    ],
+    "correctIndex": 2,
+    "solution": "Fundamental λ=2L=3 m, f=120/3.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-078",
+    "chapterId": "tg-physics-16",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-16-c1"
+    ],
+    "stem": "Concave mirror radius of curvature magnitude 30 cm. Focal length magnitude?",
+    "choices": [
+      "30 cm",
+      "15 cm",
+      "60 cm",
+      "10 cm"
+    ],
+    "correctIndex": 1,
+    "solution": "Paraxial spherical mirror f=R/2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-079",
+    "chapterId": "tg-physics-16",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-16-c3"
+    ],
+    "stem": "For ordinary glass in visible light, which colour typically deviates most through a prism?",
+    "choices": [
+      "Violet",
+      "Red",
+      "Yellow",
+      "All exactly equally"
+    ],
+    "correctIndex": 0,
+    "solution": "Normal dispersion gives larger refractive index at shorter visible wavelengths.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-080",
+    "chapterId": "tg-physics-16",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-16-c4"
+    ],
+    "stem": "In a simple astronomical refracting telescope, the objective typically has what relative focal length?",
+    "choices": [
+      "Always shorter",
+      "Zero",
+      "Longer than eyepiece",
+      "Exactly equal always"
+    ],
+    "correctIndex": 2,
+    "solution": "Angular magnification magnitude is fo/fe for normal adjustment.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-081",
+    "chapterId": "tg-physics-17",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-17-c1"
+    ],
+    "stem": "Huygens principle treats each point on a wavefront as what?",
+    "choices": [
+      "Stationary barrier",
+      "Source of secondary wavelets",
+      "Independent charged particle",
+      "Permanent node"
+    ],
+    "correctIndex": 1,
+    "solution": "Envelope of secondary wavelets constructs next wavefront.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-082",
+    "chapterId": "tg-physics-17",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-17-c3"
+    ],
+    "stem": "Single-slit diffraction first minimum satisfies which condition for width a?",
+    "choices": [
+      "a sinθ=λ",
+      "a sinθ=λ/2",
+      "a cosθ=λ",
+      "θ=0"
+    ],
+    "correctIndex": 0,
+    "solution": "First destructive minimum occurs at a sinθ=λ.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-083",
+    "chapterId": "tg-physics-17",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-17-c4"
+    ],
+    "stem": "Polarisation of light demonstrates which property?",
+    "choices": [
+      "Longitudinal-only motion",
+      "Zero electromagnetic field",
+      "Absence of interference",
+      "Transverse wave nature"
+    ],
+    "correctIndex": 3,
+    "solution": "Polarisation selects transverse field orientation.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-084",
+    "chapterId": "tg-physics-18",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-18-c2"
+    ],
+    "stem": "Uniform 10 N/C field perpendicular to flat area 3 m². Flux magnitude?",
+    "choices": [
+      "10/3 N m²/C",
+      "30 N m²/C",
+      "0",
+      "13 N m²/C"
+    ],
+    "correctIndex": 1,
+    "solution": "Flux EA cos0=30.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-085",
+    "chapterId": "tg-physics-18",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-18-c3"
+    ],
+    "stem": "Closed surface encloses net charge 2q. Net electric flux?",
+    "choices": [
+      "2q/ε₀",
+      "q/ε₀",
+      "Zero always",
+      "2qε₀"
+    ],
+    "correctIndex": 0,
+    "solution": "Gauss law flux equals enclosed charge/ε₀.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-086",
+    "chapterId": "tg-physics-19",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-19-c1"
+    ],
+    "stem": "Work by external agent to slowly move +2 C between points with potential rise 3 V?",
+    "choices": [
+      "1.5 J",
+      "−6 J",
+      "0 J",
+      "6 J"
+    ],
+    "correctIndex": 3,
+    "solution": "ΔU=qΔV=6 J.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-087",
+    "chapterId": "tg-physics-19",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-19-c2"
+    ],
+    "stem": "Isolated charged capacitor fully filled with dielectric constant 4. Capacitance factor?",
+    "choices": [
+      "1/4",
+      "2",
+      "4",
+      "1"
+    ],
+    "correctIndex": 2,
+    "solution": "For fixed geometry C=κε₀A/d.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-088",
+    "chapterId": "tg-physics-20",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-20-c1"
+    ],
+    "stem": "For fixed carrier density and area, doubling drift speed changes current how?",
+    "choices": [
+      "Doubles",
+      "Halves",
+      "Quadruples",
+      "Unchanged"
+    ],
+    "correctIndex": 0,
+    "solution": "I=nqAvd.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-089",
+    "chapterId": "tg-physics-20",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-20-c2"
+    ],
+    "stem": "Uniform wire length doubles with material and cross-sectional area fixed. Resistance factor?",
+    "choices": [
+      "1/2",
+      "4",
+      "1",
+      "2"
+    ],
+    "correctIndex": 3,
+    "solution": "R=ρL/A.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-090",
+    "chapterId": "tg-physics-20",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-20-c4"
+    ],
+    "stem": "A 12 V supply delivers 2 A to load for 5 s. Electrical energy supplied?",
+    "choices": [
+      "24 J",
+      "60 J",
+      "120 J",
+      "10 J"
+    ],
+    "correctIndex": 2,
+    "solution": "E=VIt=120.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-091",
+    "chapterId": "tg-physics-21",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-21-c2"
+    ],
+    "stem": "For a long straight wire, magnetic field at fixed current and distance doubled changes by?",
+    "choices": [
+      "2",
+      "1/2",
+      "1/4",
+      "4"
+    ],
+    "correctIndex": 1,
+    "solution": "B=μ₀I/(2πr).",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-092",
+    "chapterId": "tg-physics-21",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-21-c3"
+    ],
+    "stem": "Ampere law for circular path around long wire carrying I gives circulation of B equal to?",
+    "choices": [
+      "I/μ₀",
+      "Zero",
+      "μ₀I²",
+      "μ₀I"
+    ],
+    "correctIndex": 3,
+    "solution": "Line integral of B·dl=μ₀ enclosed current.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-093",
+    "chapterId": "tg-physics-21",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-21-c4"
+    ],
+    "stem": "To convert galvanometer into ammeter, connect what?",
+    "choices": [
+      "High resistance in series",
+      "Capacitor in series",
+      "Low resistance in parallel",
+      "Open circuit"
+    ],
+    "correctIndex": 2,
+    "solution": "Shunt carries most current.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-094",
+    "chapterId": "tg-physics-22",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-22-c1"
+    ],
+    "stem": "Magnetic dipole moment m perpendicular to uniform B. Torque magnitude?",
+    "choices": [
+      "Zero",
+      "mB",
+      "m/B",
+      "2mB"
+    ],
+    "correctIndex": 1,
+    "solution": "τ=mB sin90°.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-095",
+    "chapterId": "tg-physics-22",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-22-c2"
+    ],
+    "stem": "Magnetic inclination at magnetic equator ideally is?",
+    "choices": [
+      "0°",
+      "90°",
+      "180°",
+      "45° always"
+    ],
+    "correctIndex": 0,
+    "solution": "Field is horizontal at dip equator.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-096",
+    "chapterId": "tg-physics-23",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-23-c1"
+    ],
+    "stem": "Uniform magnetic field 0.5 T passes normally through loop area 0.2 m². Flux?",
+    "choices": [
+      "2.5 Wb",
+      "0 Wb",
+      "0.1 Wb",
+      "0.7 Wb"
+    ],
+    "correctIndex": 2,
+    "solution": "Φ=BA=0.1.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-097",
+    "chapterId": "tg-physics-23",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-23-c3"
+    ],
+    "stem": "Inductor L=0.4 H, current changes at 5 A/s. Self-induced emf magnitude?",
+    "choices": [
+      "12.5 V",
+      "2 V",
+      "0.08 V",
+      "5 V"
+    ],
+    "correctIndex": 1,
+    "solution": "Magnitude L di/dt=2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-098",
+    "chapterId": "tg-physics-24",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-24-c1"
+    ],
+    "stem": "Series RL circuit has R=3 Ω and inductive reactance 4 Ω. Impedance magnitude?",
+    "choices": [
+      "5 Ω",
+      "7 Ω",
+      "1 Ω",
+      "12 Ω"
+    ],
+    "correctIndex": 0,
+    "solution": "√(R²+XL²)=5.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-099",
+    "chapterId": "tg-physics-24",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-24-c2"
+    ],
+    "stem": "At series RLC resonance, which equality holds?",
+    "choices": [
+      "R=0 always",
+      "XL=0 always",
+      "XC=0 always",
+      "XL=XC"
+    ],
+    "correctIndex": 3,
+    "solution": "Inductive and capacitive reactances cancel.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-100",
+    "chapterId": "tg-physics-25",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-25-c1"
+    ],
+    "stem": "Displacement current in vacuum is proportional to rate of change of what?",
+    "choices": [
+      "Gravitational potential",
+      "Electric flux",
+      "Mass",
+      "Temperature only"
+    ],
+    "correctIndex": 1,
+    "solution": "Id=ε₀ dΦE/dt.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-101",
+    "chapterId": "tg-physics-25",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-25-c3"
+    ],
+    "stem": "EM wave frequency 150 MHz in vacuum. Wavelength with c=3×10⁸ m/s?",
+    "choices": [
+      "2 m",
+      "0.5 m",
+      "150 m",
+      "450 m"
+    ],
+    "correctIndex": 0,
+    "solution": "λ=c/f=2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-102",
+    "chapterId": "tg-physics-26",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-26-c2"
+    ],
+    "stem": "Nonrelativistic particle momentum doubles. de Broglie wavelength factor?",
+    "choices": [
+      "2",
+      "4",
+      "1",
+      "1/2"
+    ],
+    "correctIndex": 3,
+    "solution": "λ=h/p.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-103",
+    "chapterId": "tg-physics-27",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-27-c1"
+    ],
+    "stem": "Rutherford scattering supports which atomic feature?",
+    "choices": [
+      "Uniform positive charge throughout atom",
+      "No nucleus",
+      "Small dense positively charged nucleus",
+      "Electrons fixed in nucleus"
+    ],
+    "correctIndex": 2,
+    "solution": "Large-angle scattering implies concentrated positive charge.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-104",
+    "chapterId": "tg-physics-28",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-28-c1"
+    ],
+    "stem": "Nuclear mass defect 0.01 u, with 1 u c²=931.5 MeV. Binding energy?",
+    "choices": [
+      "9.315 MeV",
+      "93.15 MeV",
+      "931.5 MeV",
+      "0.01 MeV"
+    ],
+    "correctIndex": 0,
+    "solution": "Δmc²=0.01×931.5.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-105",
+    "chapterId": "tg-physics-28",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-28-c3"
+    ],
+    "stem": "Which process powers main-sequence stars such as the Sun?",
+    "choices": [
+      "Chemical combustion",
+      "Radioactive alpha decay alone",
+      "Nuclear fission of uranium",
+      "Nuclear fusion"
+    ],
+    "correctIndex": 3,
+    "solution": "Light nuclei combine, releasing binding energy.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-106",
+    "chapterId": "tg-physics-29",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-29-c1"
+    ],
+    "stem": "At equilibrium, depletion region of p–n junction contains mainly what fixed charges?",
+    "choices": [
+      "Free electrons only",
+      "Free holes only",
+      "Ionised donor and acceptor atoms",
+      "Neutral water molecules"
+    ],
+    "correctIndex": 2,
+    "solution": "Carrier diffusion leaves ionised dopants.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-107",
+    "chapterId": "tg-physics-29",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-29-c2"
+    ],
+    "stem": "In an ideal diode circuit under reverse bias, current is?",
+    "choices": [
+      "Very large always",
+      "Zero",
+      "Equal to forward current",
+      "Independent of bias at all values"
+    ],
+    "correctIndex": 1,
+    "solution": "Ideal reverse-biased diode is open circuit.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-108",
+    "chapterId": "tg-physics-29",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-29-c3"
+    ],
+    "stem": "Transistor base current 30 μA, collector current 3 mA in active operation. β?",
+    "choices": [
+      "10",
+      "0.01",
+      "90",
+      "100"
+    ],
+    "correctIndex": 3,
+    "solution": "β=3000/30.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-109",
+    "chapterId": "tg-physics-30",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-30-c1"
+    ],
+    "stem": "Main purpose of modulation in radio communication?",
+    "choices": [
+      "Eliminate all noise",
+      "Remove message permanently",
+      "Encode information onto a carrier suited to transmission",
+      "Make electromagnetic waves longitudinal"
+    ],
+    "correctIndex": 2,
+    "solution": "Modulation varies carrier properties with message.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-phys-110",
+    "chapterId": "tg-physics-30",
+    "subject": "physics",
+    "conceptIds": [
+      "tg-physics-30-c2"
+    ],
+    "stem": "Which radio propagation mode uses ionospheric refraction to reach beyond horizon?",
+    "choices": [
+      "Direct line of sight only",
+      "Sky wave",
+      "Optical fibre only",
+      "Sound wave"
+    ],
+    "correctIndex": 1,
+    "solution": "Sky waves can return from ionosphere to Earth.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  }
+]

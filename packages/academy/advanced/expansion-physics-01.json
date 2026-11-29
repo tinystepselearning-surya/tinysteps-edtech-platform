@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "subject": "physics",
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-exp-p-measurement-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-02",
+        "ja26-physics-measurement-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A wire's resistance is determined from a balanced metre bridge, giving 6 Ω. Its length is 2 m and diameter is 1 mm. Worst-case fractional uncertainties in resistance, length and diameter are 1%, 0.5% and 2% respectively. Find worst-case first-order percentage uncertainty in resistivity.",
+      "correct": "5.5",
+      "solution": "ρ=πRd²/(4L). The first-order worst-case fractional contributions add: 1+0.5+2×2=5.5%.",
+      "alternativeSolution": "Logarithmic differentiation gives dρ/ρ=dR/R+2dd/d−dL/L; maximize magnitude with independent worst-case signs.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-kinematics-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-01",
+        "ja26-physics-kinematics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A projectile is launched from the origin at (12,16) m/s under gravity 10 m/s². A target on the horizontal ground starts 8 m ahead and moves away at constant speed u. At the projectile's descending ground intersection it meets the target. Find u in m/s.",
+      "options": [
+        {
+          "id": "a",
+          "text": "9.5"
+        },
+        {
+          "id": "b",
+          "text": "14.5"
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "7"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Time of flight=2×16/10=3.2 s; landing x=38.4 m. Target travels 30.4 m in 3.2 s, hence u=9.5.",
+      "alternativeSolution": "Use relative horizontal velocity: (12−u)×3.2=8.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-dynamics-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-02",
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A 3 kg block on a rough horizontal table is connected over an ideal pulley to a hanging 2 kg block. Static and kinetic friction coefficients on the table are 0.4 and 0.2. The system is released from rest; g=10 m/s². Which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The friction force on the table block is 12 N."
+        },
+        {
+          "id": "b",
+          "text": "The string tension is 20 N."
+        },
+        {
+          "id": "c",
+          "text": "The acceleration magnitude is 2.8 m/s²."
+        },
+        {
+          "id": "d",
+          "text": "The blocks move from rest."
+        }
+      ],
+      "correct": [
+        "c",
+        "d"
+      ],
+      "solution": "Maximum static friction is 12 N, less than hanging weight 20 N. Kinetic friction is 6 N; a=(20−6)/5=2.8. Hanging block gives T=20−2×2.8=14.4 N, not 20. After motion starts the kinetic friction is 6 N, not its static maximum 12 N.",
+      "alternativeSolution": "Check tension from the table block: T=3×2.8+6=14.4 N.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-energy-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-01",
+        "ja26-physics-energy-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A 2 kg particle moves on a smooth horizontal line under force F(x)=12−4x N from x=0 to x=5 m, starting at speed 2 m/s. At x=2 m, find instantaneous power in watts. Enter the nearest integer.",
+      "correct": "18",
+      "solution": "Work to x=2 is ∫₀²(12−4x)dx=16 J. Initial kinetic energy=4 J, giving speed √20 m/s. Force at x=2 is 4 N, so power=4√20=17.89 W, nearest integer 18.",
+      "alternativeSolution": "Energy equation v²=4+2W/m=20, then P=Fv.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-collisions-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-collisions",
+      "conceptIds": [
+        "ja26-physics-collisions-02",
+        "ja26-physics-collisions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A 2 kg body moving at 8 m/s collides head-on with a stationary 6 kg body on a smooth line. Coefficient of restitution is 1/2. Find the kinetic energy lost in joules.",
+      "correct": "36",
+      "solution": "Reduced mass=2×6/8=1.5 kg. Loss=(1/2)μ(1−e²)(8−0)²=36 J.",
+      "alternativeSolution": "Momentum gives 2v₁+6v₂=16; restitution v₂−v₁=4, so v₁=−1, v₂=3. Initial KE=64, final=28.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-rotation-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-01",
+        "ja26-physics-rotation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An isolated rotating platform has moment of inertia 2 kg m² excluding two attached masses of 1 kg each, initially 1 m from its vertical axis. It rotates at 3 rad/s. The masses are slowly pulled radially inward to 0.5 m from the axis without external torque. Find the increase in rotational kinetic energy in joules.",
+      "correct": "10.8",
+      "solution": "Initial I=2+2×1²=4; final I=2+2×0.5²=2.5. Angular momentum=12, so initial energy=18 and final=144/(2×2.5)=28.8 J. Increase=10.8 J; work is supplied by the inward-pulling mechanism.",
+      "alternativeSolution": "With L fixed, ΔK=L²(1/I_f−1/I_i)/2=72(0.4−0.25)=10.8 J.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-oscillations-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-01",
+        "ja26-physics-oscillations-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A mass 2 kg is connected to a spring of constant 8 N/m on a frictionless line. At displacement 0.3 m from equilibrium it has speed 0.8 m/s toward equilibrium. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Speed at equilibrium is 1 m/s."
+        },
+        {
+          "id": "b",
+          "text": "Total mechanical energy is 1 J."
+        },
+        {
+          "id": "c",
+          "text": "Maximum acceleration is 4 m/s²."
+        },
+        {
+          "id": "d",
+          "text": "Amplitude is 0.5 m."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "ω=2; A²=x²+v²/ω²=.09+.16=.25. Energy=½kA²=1 J. Maximum acceleration=ω²A=2, not 4; v_max=ωA=1.",
+      "alternativeSolution": "Energy at stated point: ½×2×.64+½×8×.09=1.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-elasticity-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-elasticity",
+      "conceptIds": [
+        "ja26-physics-elasticity-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Two ideal linearly elastic wire segments are joined in series. Segment 1 has length L, area A, Young modulus Y; segment 2 has length 2L, area A/2, modulus 2Y. Under the same tensile force, what fraction of total stored elastic energy is in segment 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "4/5"
+        },
+        {
+          "id": "c",
+          "text": "2/3"
+        },
+        {
+          "id": "d",
+          "text": "1/2"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Compliance L/(AY) for segment 1 and 2L/((A/2)2Y)=2L/(AY) for segment 2. At common force U=F²C/2, so fraction=2/3.",
+      "alternativeSolution": "Equal force; extensions are in ratio 1:2 and energy is FΔL/2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-gravitation-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-01",
+        "ja26-physics-gravitation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A satellite of mass m orbits a spherical planet at radius r, with circular speed v. A brief tangential impulse increases its speed to √2 v without changing radius. Neglect all other forces. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its new path remains circular."
+        },
+        {
+          "id": "b",
+          "text": "Its new total mechanical energy is zero."
+        },
+        {
+          "id": "c",
+          "text": "Its kinetic energy immediately after impulse is twice the original kinetic energy."
+        },
+        {
+          "id": "d",
+          "text": "Its immediate radial acceleration magnitude doubles."
+        }
+      ],
+      "correct": [
+        "b",
+        "c"
+      ],
+      "solution": "At radius r, v²=GM/r; new KE=mGM/r cancels potential. Gravitational acceleration GM/r² unchanged at the impulse location. Circular motion requires v, not √2v. KE doubles. Gravity depends on position, not instantaneous speed; the acceleration does not double.",
+      "alternativeSolution": "Compare new speed with escape speed √(2GM/r).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-fluids-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An ideal liquid exits horizontally through a small opening in a large open tank. The free surface is 5 m above the opening, which itself is 1.25 m above horizontal ground. Assume negligible free-surface speed, atmospheric pressure at surface and opening, and g=10 m/s². Find the horizontal distance in metres before the jet first meets the ground.",
+      "correct": "5",
+      "solution": "Bernoulli gives exit speed √(2gh)=10 m/s. Free fall through 1.25 m takes √(2×1.25/10)=0.5 s. Range=5 m.",
+      "alternativeSolution": "Range=√(2gh)√(2H/g)=2√(hH)=2√(5×1.25)=5.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-waves-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-waves",
+      "conceptIds": [
+        "ja26-physics-waves-02",
+        "ja26-physics-waves-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two open-open pipes of lengths 0.50 m and 0.51 m sound their fundamental modes simultaneously. Take sound speed 340 m/s. Find the beat frequency in Hz, rounded to two decimals.",
+      "correct": "6.67",
+      "solution": "f₁=340/(2×.50)=340 Hz; f₂=340/(2×.51)=333.333… Hz; beat frequency is 6.666… Hz.",
+      "alternativeSolution": "Beat=340/2×|1/.50−1/.51|.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-thermal-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "One mole of ideal monatomic gas is heated reversibly at constant volume from T to 2T, then expands reversibly isothermally at 2T to twice its volume. Express total heat absorbed divided by RT; round to three decimals.",
+      "correct": "2.886",
+      "solution": "Isochoric heat=3RT/2; isothermal heat=2RT ln2. Sum/RT=1.5+2ln2=2.886294…",
+      "alternativeSolution": "First law: total ΔU=1.5RT; only isothermal leg does work 2RT ln2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-electrostatic-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-01",
+        "ja26-physics-electrostatic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "An ideal point dipole consists of +q and −q separated by d along x. At a point a distance r from its centre on the perpendicular bisector (r≫d), choose correct statements in the dipole approximation.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Field points along the dipole moment."
+        },
+        {
+          "id": "b",
+          "text": "Doubling r makes field magnitude one-eighth."
+        },
+        {
+          "id": "c",
+          "text": "Potential is zero."
+        },
+        {
+          "id": "d",
+          "text": "Field magnitude is proportional to r⁻³."
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Scalar potentials cancel exactly on the bisector. Dipole field there is opposite the dipole moment, with magnitude kp/r³ to leading order. Doubling distance divides by eight.",
+      "alternativeSolution": "Resolve individual fields: perpendicular components cancel, axial components point from +q toward −q.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-capacitors-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-01",
+        "ja26-physics-capacitors-02",
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 6 μF capacitor charged to 12 V is disconnected from its source, then connected in parallel to an initially uncharged 3 μF capacitor. After equilibrium a dielectric of relative permittivity 2 fully fills the original capacitor while the pair remains isolated. Find final voltage in volts.",
+      "correct": "4.8",
+      "solution": "Total charge=72 μC. Final capacitance=12+3=15 μF. Voltage=72/15=4.8 V.",
+      "alternativeSolution": "After first sharing voltage=8 V; inserting dielectric raises total capacitance 9→15, multiplying voltage by 9/15.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-current-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-01",
+        "ja26-physics-current-02",
+        "ja26-physics-current-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A 12 V source with internal resistance 1 Ω supplies two parallel resistors 6 Ω and 3 Ω. The 3 Ω branch is disconnected while the 6 Ω branch remains. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Total current drawn from the source increases."
+        },
+        {
+          "id": "b",
+          "text": "Final terminal voltage is 72/7 V."
+        },
+        {
+          "id": "c",
+          "text": "Power in the 6 Ω resistor decreases."
+        },
+        {
+          "id": "d",
+          "text": "Initial terminal voltage is 8 V."
+        }
+      ],
+      "correct": [
+        "b",
+        "d"
+      ],
+      "solution": "Initial load=2 Ω, I=4 A, terminal=8 V. Final load=6 Ω, I=12/7 A, terminal=72/7 V. P₆=V²/6 increases, not decreases. The effective load resistance rises, so total current decreases.",
+      "alternativeSolution": "Use voltage divider V=12R_L/(1+R_L), which rises with R_L.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-magnetism-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A nonrelativistic ion of mass m and charge +q travels at speed v through a uniform magnetic field B perpendicular to its velocity. A second ion of mass 2m and charge +2q travels in the same field at the same kinetic energy. Find ratio of the second radius to first, squared.",
+      "correct": "0.5",
+      "solution": "At fixed kinetic energy, p₂/p₁=√2. Radius p/(qB), so r₂/r₁=√2/2 and square=1/2.",
+      "alternativeSolution": "Alternatively v₂=v/√2; r₂=2m(v/√2)/(2qB)=r₁/√2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-induction-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-02",
+        "ja26-physics-induction-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 3 H inductor and 6 Ω resistor are in series with a 12 V DC source. Initially current is zero. After 0.5 ln 2 seconds the source is disconnected and the inductor is immediately closed through the same resistor. Find energy dissipated in this resistor during the next 0.5 ln 2 seconds, in joules.",
+      "correct": "1.125",
+      "solution": "Time constant L/R=0.5 s. Current at switching is (12/6)(1−e^(−ln2))=1 A; after equal discharge interval it is 0.5 A. Energy dissipated during discharge is (L/2)(1²−0.5²)=1.125 J.",
+      "alternativeSolution": "Integrate R I₀² e^(−2Rt/L) over the stated discharge interval to obtain (LI₀²/2)(1−1/4)=1.125.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-em-waves-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-em-waves",
+      "conceptIds": [
+        "ja26-physics-em-waves-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A plane sinusoidal electromagnetic wave in vacuum has electric-field amplitude 300 V/m and frequency 100 MHz. Take c=3×10⁸ m/s. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wavelength is 3 m."
+        },
+        {
+          "id": "b",
+          "text": "Electric field is perpendicular to propagation direction."
+        },
+        {
+          "id": "c",
+          "text": "Magnetic-field amplitude is 1 μT."
+        },
+        {
+          "id": "d",
+          "text": "Electric and magnetic fields oscillate a quarter-cycle apart."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "B₀=E₀/c=10⁻⁶ T; λ=c/f=3 m. In a travelling vacuum plane wave E and B are in phase and both transverse.",
+      "alternativeSolution": "Check units: E/B has dimensions of velocity and equals c.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-ray-optics-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-01",
+        "ja26-physics-ray-optics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A converging thin lens of focal length 10 cm forms an image of a real object 15 cm to its left. A diverging thin lens of focal length −5 cm is inserted to the right of the first lens, before its image, so the emerging rays from an axial object point are parallel. Find the lens separation in cm.",
+      "correct": "25",
+      "solution": "The first lens alone forms an image at v=1/(1/10−1/15)=30 cm. The second lens has f=−5 cm; to collimate it needs a virtual object 5 cm to its right. Thus separation=30−5=25 cm.",
+      "alternativeSolution": "Incoming vergence at the second lens must be +1/5 cm⁻¹ to cancel the diverging lens power −1/5 cm⁻¹.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-wave-optics-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-wave-optics",
+      "conceptIds": [
+        "ja26-physics-wave-optics-01",
+        "ja26-physics-wave-optics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "In a double-slit experiment with equal narrow slit widths a and centre separation d=4a, each slit has a single-slit diffraction envelope. Assuming small angles, which statements are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fourth-order interference maximum coincides with the first diffraction minimum."
+        },
+        {
+          "id": "b",
+          "text": "The first-order interference maximum coincides with the first diffraction minimum."
+        },
+        {
+          "id": "c",
+          "text": "The eighth-order interference maximum is missing."
+        },
+        {
+          "id": "d",
+          "text": "There are seven nominal interference maxima strictly between the first diffraction minima."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Interference maxima d sinθ=mλ; diffraction minima a sinθ=nλ. Coincidence m=4n. Strictly between ± first minima, m=−3,…,3, seven nominal maxima. m=1 is not missing.",
+      "alternativeSolution": "Divide the two angular conditions to obtain m/n=d/a=4.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-nuclear-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "An initially pure radioactive sample A decays to stable B with half-life 4 h. Another initially pure sample C decays to stable D with half-life 8 h. Initially there are twice as many C nuclei as A nuclei. Find the ratio of remaining C to remaining A after 16 h.",
+      "options": [
+        {
+          "id": "a",
+          "text": "16"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "A remaining=N/16; C remaining=2N/4=N/2. Ratio 8.",
+      "alternativeSolution": "Ratio=2×2^(16/4−16/8)=8.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-quantum-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-quantum",
+      "conceptIds": [
+        "ja26-physics-quantum-01",
+        "ja26-physics-quantum-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Light of frequency f ejects electrons from a metal of work function hf/4. Light frequency is then doubled, keeping the metal unchanged. Find ratio of maximum photoelectron de Broglie wavelengths squared, new divided by old, rounded to six decimals.",
+      "correct": "0.428571",
+      "solution": "K₁=3hf/4; K₂=7hf/4. λ²=h²/(2mK), so ratio=K₁/K₂=3/7.",
+      "alternativeSolution": "Momentum squared is proportional to kinetic energy; inverse squared wavelength scales with K.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}

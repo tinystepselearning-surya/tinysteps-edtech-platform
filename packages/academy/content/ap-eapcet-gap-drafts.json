@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "lessons": [
+    {
+      "id": "ap26-gap-lesson-mathematics-induction-1",
+      "unitId": "ap26-mathematics-induction",
+      "conceptId": "ap26-mathematics-induction-topic-1",
+      "subject": "mathematics",
+      "title": "Induction: proving a divisibility statement",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Prove a statement P(n) for every integer n ≥ 1 by establishing P(1), then deriving P(k+1) from P(k) for arbitrary k ≥ 1. The induction hypothesis is an assumption for that step, not a proof by checking examples."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Prove 7 divides 8ⁿ−1. At n=1, 8−1=7. Assume 8ᵏ−1=7m. Then 8ᵏ⁺¹−1=8(8ᵏ−1)+7=7(8m+1), so the implication holds."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Prove 3 divides 4ⁿ−1 for n≥1; use 4(4ᵏ−1)+3."
+        },
+        {
+          "kind": "misconception",
+          "text": "A true base case alone says nothing about the next integer."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Name the two proof obligations."
+        }
+      ],
+      "revision": "Prove a statement P(n) for every integer n ≥ 1 by establishing P(1), then deriving P(k+1) from P(k) for arbitrary k ≥ 1. The induction hypothesis is an assumption for that step, not a proof by checking examples."
+    },
+    {
+      "id": "ap26-gap-lesson-mathematics-demoivre-2",
+      "unitId": "ap26-mathematics-demoivre",
+      "conceptId": "ap26-mathematics-demoivre-topic-2",
+      "subject": "mathematics",
+      "title": "Roots of unity on the complex plane",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For z=r(cos θ+i sin θ), an integer power multiplies the angle by n and raises the modulus to rⁿ. The nth roots of unity have modulus 1 and angles 2πk/n for k=0,…,n−1. They are equally spaced around a circle."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For fourth roots, angles are 0, π/2, π, 3π/2; the roots are 1, i, −1, −i. Their sum is zero."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "List all sixth roots in polar form and find the angle between neighbours."
+        },
+        {
+          "kind": "misconception",
+          "text": "A root is not uniquely determined by dividing the principal argument by n; include every distinct angle."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why do nth roots of unity have modulus 1?"
+        }
+      ],
+      "revision": "For z=r(cos θ+i sin θ), an integer power multiplies the angle by n and raises the modulus to rⁿ. The nth roots of unity have modulus 1 and angles 2πk/n for k=0,…,n−1. They are equally spaced around a circle."
+    },
+    {
+      "id": "ap26-gap-lesson-physics-communications-3",
+      "unitId": "ap26-physics-communications",
+      "conceptId": "ap26-physics-communications-topic-3",
+      "subject": "physics",
+      "title": "Amplitude modulation and sidebands",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "In ideal sinusoidal AM, s(t)=Ac[1+m cos(2πfmt)]cos(2πfct). For 0≤m≤1 the envelope does not invert. Multiplication generates frequencies fc±fm in addition to the carrier. A single-tone AM signal occupies 2fm of bandwidth."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A 600 kHz carrier modulated by a 5 kHz tone has sidebands at 595 and 605 kHz; bandwidth is 10 kHz."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For fc=900 kHz and fm=8 kHz, identify both sidebands and the occupied bandwidth (892, 908 and 16 kHz)."
+        },
+        {
+          "kind": "misconception",
+          "text": "Bandwidth is not the carrier frequency, and a high carrier alone does not imply a wide signal."
+        },
+        {
+          "kind": "retrieval",
+          "text": "What changes in conventional AM: carrier frequency or amplitude envelope?"
+        }
+      ],
+      "revision": "In ideal sinusoidal AM, s(t)=Ac[1+m cos(2πfmt)]cos(2πfct). For 0≤m≤1 the envelope does not invert. Multiplication generates frequencies fc±fm in addition to the carrier. A single-tone AM signal occupies 2fm of bandwidth."
+    },
+    {
+      "id": "ap26-gap-lesson-physics-communications-2",
+      "unitId": "ap26-physics-communications",
+      "conceptId": "ap26-physics-communications-topic-2",
+      "subject": "physics",
+      "title": "Ground, sky and space wave propagation",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Ground waves follow Earth's surface and are important at lower radio frequencies. Sky waves can return to Earth after refraction through the ionosphere, enabling long-distance HF links. Space waves travel mainly by line-of-sight paths; the radio horizon depends on antenna heights."
+        },
+        {
+          "kind": "worked-example",
+          "text": "An HF broadcast received beyond the geometric horizon may use sky-wave propagation, while a local VHF television link commonly uses a space-wave path."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify a surface-following low-frequency signal and a line-of-sight microwave link."
+        },
+        {
+          "kind": "misconception",
+          "text": "The ionosphere is not a perfect mirror for every frequency; propagation depends on frequency and ionospheric conditions."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Which mechanism makes many HF long-distance links possible?"
+        }
+      ],
+      "revision": "Ground waves follow Earth's surface and are important at lower radio frequencies. Sky waves can return to Earth after refraction through the ionosphere, enabling long-distance HF links. Space waves travel mainly by line-of-sight paths; the radio horizon depends on antenna heights."
+    },
+    {
+      "id": "ap26-gap-lesson-chemistry-solid-state-2",
+      "unitId": "ap26-chemistry-solid-state",
+      "conceptId": "ap26-chemistry-solid-state-topic-2",
+      "subject": "chemistry",
+      "title": "Unit-cell density and interstitial voids",
+      "sourcePages": {
+        "engineering": [
+          10,
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "For a cubic unit cell with Z formula units, molar mass M, edge a and Avogadro constant NA, density is ZM/(NAa³). Use compatible units. A close-packed arrangement of N identical spheres has N octahedral and 2N tetrahedral voids."
+        },
+        {
+          "kind": "worked-example",
+          "text": "For an FCC elemental crystal with M=60 g/mol and a=4×10⁻⁸ cm, Z=4. Density =240/(6.022×10²³×64×10⁻²⁴)≈6.23 g/cm³."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Calculate the number of each kind of void for 12 close-packed spheres: 12 octahedral and 24 tetrahedral."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not use a in nm with M in g/mol unless you convert nm to cm."
+        },
+        {
+          "kind": "retrieval",
+          "text": "What is Z for a conventional BCC elemental cell?"
+        }
+      ],
+      "revision": "For a cubic unit cell with Z formula units, molar mass M, edge a and Avogadro constant NA, density is ZM/(NAa³). Use compatible units. A close-packed arrangement of N identical spheres has N octahedral and 2N tetrahedral voids."
+    },
+    {
+      "id": "ap26-gap-lesson-chemistry-surface-1",
+      "unitId": "ap26-chemistry-surface",
+      "conceptId": "ap26-chemistry-surface-topic-1",
+      "subject": "chemistry",
+      "title": "Surface adsorption and catalytic action",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16,
+          17
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Adsorption concentrates particles at a surface; absorption distributes them through a bulk phase. Physical adsorption relies on intermolecular attractions, while chemisorption involves chemical bonding. A heterogeneous catalyst can provide a surface pathway with lower activation energy; it does not change the equilibrium constant."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Activated charcoal can remove dissolved colour by adsorption. In catalysis, reactants occupy surface sites, react and products desorb, freeing sites."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Classify uptake of water throughout a sponge versus attachment of dye to charcoal."
+        },
+        {
+          "kind": "misconception",
+          "text": "A catalyst does not change the Gibbs energy difference between reactants and products."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Why can surface area affect a heterogeneous catalytic rate?"
+        }
+      ],
+      "revision": "Adsorption concentrates particles at a surface; absorption distributes them through a bulk phase. Physical adsorption relies on intermolecular attractions, while chemisorption involves chemical bonding. A heterogeneous catalyst can provide a surface pathway with lower activation energy; it does not change the equilibrium constant."
+    },
+    {
+      "id": "ap26-gap-lesson-botany-physiology-1",
+      "unitId": "ap26-botany-physiology",
+      "conceptId": "ap26-botany-physiology-topic-1",
+      "subject": "botany",
+      "title": "Water potential and long-distance transport",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Water moves spontaneously from higher water potential toward lower water potential across a suitable pathway. In a simple plant cell model Ψw=Ψs+Ψp. Solutes make Ψs more negative; positive turgor increases Ψp. Transpiration generates tension transmitted along cohesive water columns in xylem."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Cell A has Ψs=−0.7 MPa and Ψp=0.4 MPa, so Ψw=−0.3 MPa. Cell B has Ψw=−0.6 MPa. If connected by a water-permeable pathway, net flow is A→B."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "For Ψs=−0.9 and Ψp=0.3 MPa, calculate Ψw (−0.6 MPa)."
+        },
+        {
+          "kind": "misconception",
+          "text": "A larger negative magnitude is a lower water potential, not a higher one."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Which tissue normally conducts water from roots toward shoots?"
+        }
+      ],
+      "revision": "Water moves spontaneously from higher water potential toward lower water potential across a suitable pathway. In a simple plant cell model Ψw=Ψs+Ψp. Solutes make Ψs more negative; positive turgor increases Ψp. Transpiration generates tension transmitted along cohesive water columns in xylem."
+    },
+    {
+      "id": "ap26-gap-lesson-botany-physiology-2",
+      "unitId": "ap26-botany-physiology",
+      "conceptId": "ap26-botany-physiology-topic-2",
+      "subject": "botany",
+      "title": "Mineral nutrition and symbiotic nitrogen fixation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Mineral essentiality requires an element for normal life-cycle completion with a specific, non-substitutable function. Nitrogen is required in amino acids and nucleic acids. Nitrogen-fixing symbionts such as rhizobia convert N₂ into ammonia using nitrogenase; nodules maintain a low free-oxygen environment with leghemoglobin while respiration supplies ATP."
+        },
+        {
+          "kind": "worked-example",
+          "text": "A nitrogen-deficient plant often shows yellowing of older leaves first because nitrogen can be remobilised to developing tissue. A legume with effective nodules can gain biologically fixed nitrogen."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Explain why a nitrogen-fixing nodule needs both respiration and protection of nitrogenase from excess oxygen."
+        },
+        {
+          "kind": "misconception",
+          "text": "Nitrogen fixation is not the same as nitrification; nitrification oxidises reduced nitrogen compounds."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Which enzyme complex reduces atmospheric N₂?"
+        }
+      ],
+      "revision": "Mineral essentiality requires an element for normal life-cycle completion with a specific, non-substitutable function. Nitrogen is required in amino acids and nucleic acids. Nitrogen-fixing symbionts such as rhizobia convert N₂ into ammonia using nitrogenase; nodules maintain a low free-oxygen environment with leghemoglobin while respiration supplies ATP."
+    },
+    {
+      "id": "ap26-gap-lesson-zoology-protozoa-2",
+      "unitId": "ap26-zoology-protozoa",
+      "conceptId": "ap26-zoology-protozoa-topic-2",
+      "subject": "zoology",
+      "title": "Binary fission and conjugation in unicellular organisms",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          5
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Binary fission produces two daughter cells from one parent. Paramecium typically divides across its long axis; Euglena typically divides along it. Multiple fission produces several descendants after repeated nuclear divisions. Conjugation in Paramecium exchanges genetic material and reorganises nuclei without directly doubling the number of individuals."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Imagine one elongated cell splitting lengthwise into two elongated halves: this corresponds to longitudinal binary fission, as typically seen in Euglena."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Draw the long axis and compare division planes of Paramecium and Euglena."
+        },
+        {
+          "kind": "misconception",
+          "text": "Do not confuse exchange of genetic material with immediate multiplication of cells."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Which process can exchange genetic material without immediately increasing cell number?"
+        }
+      ],
+      "revision": "Binary fission produces two daughter cells from one parent. Paramecium typically divides across its long axis; Euglena typically divides along it. Multiple fission produces several descendants after repeated nuclear divisions. Conjugation in Paramecium exchanges genetic material and reorganises nuclei without directly doubling the number of individuals."
+    },
+    {
+      "id": "ap26-gap-lesson-zoology-cockroach-2",
+      "unitId": "ap26-zoology-cockroach",
+      "conceptId": "ap26-zoology-cockroach-topic-2",
+      "subject": "zoology",
+      "title": "Respiration and excretion in cockroach",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      },
+      "review": "draft",
+      "blocks": [
+        {
+          "kind": "explanation",
+          "text": "Cockroach has an open circulatory system. Air enters spiracles and travels through tracheae and tracheoles directly toward tissues. Malpighian tubules take up nitrogenous wastes from haemolymph and discharge them into the gut; uric acid excretion and water recovery conserve water."
+        },
+        {
+          "kind": "worked-example",
+          "text": "Trace air from a spiracle through trachea and fine tracheoles to a tissue. Trace nitrogenous waste from haemolymph through a Malpighian tubule to the gut."
+        },
+        {
+          "kind": "independent-practice",
+          "text": "Compare the oxygen pathway with the waste-removal pathway in a labelled schematic."
+        },
+        {
+          "kind": "misconception",
+          "text": "Haemolymph does not normally serve as the principal oxygen transport medium in insects."
+        },
+        {
+          "kind": "retrieval",
+          "text": "Name the principal excretory organs of cockroach."
+        }
+      ],
+      "revision": "Cockroach has an open circulatory system. Air enters spiracles and travels through tracheae and tracheoles directly toward tissues. Malpighian tubules take up nitrogenous wastes from haemolymph and discharge them into the gut; uric acid excretion and water recovery conserve water."
+    }
+  ],
+  "questions": [
+    {
+      "id": "ap26-gap-q-001",
+      "chapterId": "ap26-mathematics-induction",
+      "conceptId": "ap26-mathematics-induction-topic-1",
+      "lessonId": "ap26-gap-lesson-mathematics-induction-1",
+      "type": "single-correct-mcq",
+      "stem": "Which expression rewrites 5ᵏ⁺¹−1 using 5ᵏ−1?",
+      "options": [
+        "5(5ᵏ−1)+4",
+        "5(5ᵏ−1)−4",
+        "5ᵏ−1+5",
+        "4(5ᵏ−1)"
+      ],
+      "answer": 0,
+      "solution": "Expand 5(5ᵏ−1)+4 to obtain 5ᵏ⁺¹−1.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-002",
+      "chapterId": "ap26-mathematics-induction",
+      "conceptId": "ap26-mathematics-induction-topic-1",
+      "lessonId": "ap26-gap-lesson-mathematics-induction-1",
+      "type": "single-correct-mcq",
+      "stem": "To prove 1+3+…+(2n−1)=n² by induction, what must be added to k² in the induction step?",
+      "options": [
+        "2k−1",
+        "2k+1",
+        "k+1",
+        "2k"
+      ],
+      "answer": 1,
+      "solution": "The next odd term is 2(k+1)−1=2k+1; k²+2k+1=(k+1)².",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-003",
+      "chapterId": "ap26-mathematics-demoivre",
+      "conceptId": "ap26-mathematics-demoivre-topic-2",
+      "lessonId": "ap26-gap-lesson-mathematics-demoivre-2",
+      "type": "single-correct-mcq",
+      "stem": "What is the angular spacing of consecutive fifth roots of unity?",
+      "options": [
+        "π/5",
+        "π/2",
+        "2π/5",
+        "2π"
+      ],
+      "answer": 2,
+      "solution": "Five equally spaced points span 2π radians, so the spacing is 2π/5.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-004",
+      "chapterId": "ap26-mathematics-demoivre",
+      "conceptId": "ap26-mathematics-demoivre-topic-2",
+      "lessonId": "ap26-gap-lesson-mathematics-demoivre-2",
+      "type": "single-correct-mcq",
+      "stem": "Which number is a fourth root of unity but not a square root of unity?",
+      "options": [
+        "1",
+        "−1",
+        "0",
+        "i"
+      ],
+      "answer": 3,
+      "solution": "i⁴=1, whereas i²=−1, so i is not a square root of 1.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-005",
+      "chapterId": "ap26-physics-communications",
+      "conceptId": "ap26-physics-communications-topic-3",
+      "lessonId": "ap26-gap-lesson-physics-communications-3",
+      "type": "single-correct-mcq",
+      "stem": "A 1 MHz carrier is amplitude-modulated by a 4 kHz tone. What is the ideal occupied bandwidth?",
+      "options": [
+        "8 kHz",
+        "4 kHz",
+        "1 MHz",
+        "1004 kHz"
+      ],
+      "answer": 0,
+      "solution": "The lower and upper sidebands are 996 and 1004 kHz, separated by 8 kHz.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-006",
+      "chapterId": "ap26-physics-communications",
+      "conceptId": "ap26-physics-communications-topic-3",
+      "lessonId": "ap26-gap-lesson-physics-communications-3",
+      "type": "single-correct-mcq",
+      "stem": "An AM envelope has maximum amplitude 9 V and minimum amplitude 3 V. What is the modulation index?",
+      "options": [
+        "1/3",
+        "1/2",
+        "2",
+        "3/4"
+      ],
+      "answer": 1,
+      "solution": "m=(Amax−Amin)/(Amax+Amin)=(9−3)/(9+3)=0.5.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-007",
+      "chapterId": "ap26-physics-communications",
+      "conceptId": "ap26-physics-communications-topic-2",
+      "lessonId": "ap26-gap-lesson-physics-communications-2",
+      "type": "single-correct-mcq",
+      "stem": "Which mode can enable an HF radio signal to return to Earth far beyond the transmitter's horizon?",
+      "options": [
+        "Ground wave only",
+        "Optical fibre",
+        "Sky wave",
+        "Direct space wave only"
+      ],
+      "answer": 2,
+      "solution": "Ionospheric refraction can return suitable HF waves to Earth beyond the geometric horizon.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-008",
+      "chapterId": "ap26-physics-communications",
+      "conceptId": "ap26-physics-communications-topic-2",
+      "lessonId": "ap26-gap-lesson-physics-communications-2",
+      "type": "single-correct-mcq",
+      "stem": "For a line-of-sight radio link over level terrain, what generally increases its radio horizon?",
+      "options": [
+        "Lowering both antennas",
+        "Reducing antenna height to zero",
+        "Using a shorter cable only",
+        "Raising the transmitting antenna"
+      ],
+      "answer": 3,
+      "solution": "A higher antenna extends the distance to the horizon, assuming comparable propagation conditions.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-009",
+      "chapterId": "ap26-chemistry-solid-state",
+      "conceptId": "ap26-chemistry-solid-state-topic-2",
+      "lessonId": "ap26-gap-lesson-chemistry-solid-state-2",
+      "type": "single-correct-mcq",
+      "stem": "A close-packed crystal contains 18 host spheres. How many tetrahedral voids correspond to this number?",
+      "options": [
+        "36",
+        "18",
+        "9",
+        "72"
+      ],
+      "answer": 0,
+      "solution": "There are two tetrahedral voids per close-packed host sphere, giving 2×18=36.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-010",
+      "chapterId": "ap26-chemistry-solid-state",
+      "conceptId": "ap26-chemistry-solid-state-topic-2",
+      "lessonId": "ap26-gap-lesson-chemistry-solid-state-2",
+      "type": "single-correct-mcq",
+      "stem": "An elemental cubic crystal has Z=2, M=60 g/mol and cell volume 5×10⁻²³ cm³. Using NA=6×10²³ mol⁻¹, what is its density?",
+      "options": [
+        "2 g/cm³",
+        "4 g/cm³",
+        "8 g/cm³",
+        "12 g/cm³"
+      ],
+      "answer": 1,
+      "solution": "Density =2×60/(6×10²³×5×10⁻²³)=120/30=4 g/cm³.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-011",
+      "chapterId": "ap26-chemistry-surface",
+      "conceptId": "ap26-chemistry-surface-topic-1",
+      "lessonId": "ap26-gap-lesson-chemistry-surface-1",
+      "type": "single-correct-mcq",
+      "stem": "Which process describes concentration of a dissolved dye on activated charcoal?",
+      "options": [
+        "Absorption into a uniform bulk",
+        "Sublimation",
+        "Adsorption",
+        "Distillation"
+      ],
+      "answer": 2,
+      "solution": "Dye accumulates at the charcoal surface; the process is adsorption.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-012",
+      "chapterId": "ap26-chemistry-surface",
+      "conceptId": "ap26-chemistry-surface-topic-1",
+      "lessonId": "ap26-gap-lesson-chemistry-surface-1",
+      "type": "single-correct-mcq",
+      "stem": "At constant temperature, adding a catalyst to a reversible reaction changes which quantity?",
+      "options": [
+        "Equilibrium constant",
+        "Standard reaction Gibbs energy",
+        "Equilibrium composition",
+        "Rate of approach to equilibrium"
+      ],
+      "answer": 3,
+      "solution": "A catalyst lowers kinetic barriers for both directions and accelerates equilibration without changing the equilibrium constant.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-013",
+      "chapterId": "ap26-botany-physiology",
+      "conceptId": "ap26-botany-physiology-topic-1",
+      "lessonId": "ap26-gap-lesson-botany-physiology-1",
+      "type": "single-correct-mcq",
+      "stem": "A cell has solute potential −0.8 MPa and pressure potential +0.2 MPa. What is its water potential in the simple model?",
+      "options": [
+        "−0.6 MPa",
+        "−1.0 MPa",
+        "+0.6 MPa",
+        "+1.0 MPa"
+      ],
+      "answer": 0,
+      "solution": "Add the two potentials: −0.8+0.2=−0.6 MPa.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-014",
+      "chapterId": "ap26-botany-physiology",
+      "conceptId": "ap26-botany-physiology-topic-1",
+      "lessonId": "ap26-gap-lesson-botany-physiology-1",
+      "type": "single-correct-mcq",
+      "stem": "Two cells have water potentials −0.2 MPa and −0.5 MPa. Which net water movement is favoured?",
+      "options": [
+        "From −0.5 to −0.2",
+        "From −0.2 to −0.5",
+        "No net movement",
+        "Direction depends only on cell size"
+      ],
+      "answer": 1,
+      "solution": "Water tends toward lower water potential, from −0.2 to −0.5 MPa.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-015",
+      "chapterId": "ap26-botany-physiology",
+      "conceptId": "ap26-botany-physiology-topic-2",
+      "lessonId": "ap26-gap-lesson-botany-physiology-2",
+      "type": "single-correct-mcq",
+      "stem": "Which enzyme complex performs biological reduction of atmospheric nitrogen?",
+      "options": [
+        "Amylase",
+        "Rubisco",
+        "Nitrogenase",
+        "Nitrate reductase"
+      ],
+      "answer": 2,
+      "solution": "Nitrogenase converts N₂ to ammonia using energy and reducing equivalents.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-016",
+      "chapterId": "ap26-botany-physiology",
+      "conceptId": "ap26-botany-physiology-topic-2",
+      "lessonId": "ap26-gap-lesson-botany-physiology-2",
+      "type": "single-correct-mcq",
+      "stem": "Why is leghemoglobin important in an effective legume root nodule?",
+      "options": [
+        "It fixes nitrogen directly",
+        "It converts nitrate to nitrite",
+        "It replaces nitrogenase",
+        "It regulates free oxygen availability"
+      ],
+      "answer": 3,
+      "solution": "Leghemoglobin binds oxygen, helping maintain low free oxygen while supporting bacterial respiration.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-017",
+      "chapterId": "ap26-zoology-protozoa",
+      "conceptId": "ap26-zoology-protozoa-topic-2",
+      "lessonId": "ap26-gap-lesson-zoology-protozoa-2",
+      "type": "single-correct-mcq",
+      "stem": "What is the typical direction of binary fission in Euglena?",
+      "options": [
+        "Longitudinal",
+        "Transverse",
+        "Only oblique",
+        "No cell division"
+      ],
+      "answer": 0,
+      "solution": "Euglena normally divides along its longitudinal axis.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-018",
+      "chapterId": "ap26-zoology-protozoa",
+      "conceptId": "ap26-zoology-protozoa-topic-2",
+      "lessonId": "ap26-gap-lesson-zoology-protozoa-2",
+      "type": "single-correct-mcq",
+      "stem": "Which process in Paramecium exchanges genetic material without immediately increasing the number of individuals?",
+      "options": [
+        "Transverse fission",
+        "Conjugation",
+        "Multiple fission",
+        "Budding"
+      ],
+      "answer": 1,
+      "solution": "Conjugation involves genetic exchange and nuclear reorganisation, not immediate multiplication.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-019",
+      "chapterId": "ap26-zoology-cockroach",
+      "conceptId": "ap26-zoology-cockroach-topic-2",
+      "lessonId": "ap26-gap-lesson-zoology-cockroach-2",
+      "type": "single-correct-mcq",
+      "stem": "Which structures deliver air directly to tissues in cockroach?",
+      "options": [
+        "Pulmonary veins",
+        "Blood capillaries",
+        "Tracheae and tracheoles",
+        "Nephridia"
+      ],
+      "answer": 2,
+      "solution": "The insect tracheal system carries air from spiracles through branching tubes toward tissues.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-gap-q-020",
+      "chapterId": "ap26-zoology-cockroach",
+      "conceptId": "ap26-zoology-cockroach-topic-2",
+      "lessonId": "ap26-gap-lesson-zoology-cockroach-2",
+      "type": "single-correct-mcq",
+      "stem": "Which organs take nitrogenous wastes from haemolymph into the gut of a cockroach?",
+      "options": [
+        "Gills",
+        "Flame cells",
+        "Nephridia",
+        "Malpighian tubules"
+      ],
+      "answer": 3,
+      "solution": "Malpighian tubules collect wastes and discharge them into the alimentary canal, facilitating water conservation.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    }
+  ]
+}

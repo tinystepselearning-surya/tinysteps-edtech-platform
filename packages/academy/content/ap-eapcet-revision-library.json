@@ -1,0 +1,1232 @@
+[
+  {
+    "id": "ap26-revision-mathematics-functions",
+    "unitId": "ap26-mathematics-functions",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "f⁻¹(f(x))=x for x in the domain of an invertible function.",
+    "misconception": "Check one-to-one and onto conditions on the stated sets before taking an inverse.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-induction",
+    "unitId": "ap26-mathematics-induction",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "P(n₀) and P(k)⇒P(k+1) for every k≥n₀.",
+    "misconception": "The induction step alone does not establish the starting case.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-matrices",
+    "unitId": "ap26-mathematics-matrices",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "For A=[[a,b],[c,d]], det A=ad−bc; A⁻¹=adj(A)/det A.",
+    "misconception": "An inverse exists only for a square nonsingular matrix.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-complex",
+    "unitId": "ap26-mathematics-complex",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "z=r(cos θ+i sin θ), r=√(x²+y²).",
+    "misconception": "Use the correct quadrant to find the argument.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-demoivre",
+    "unitId": "ap26-mathematics-demoivre",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "[r(cos θ+i sin θ)]ⁿ=rⁿ(cos nθ+i sin nθ) for integer n (z≠0 for negative n).",
+    "misconception": "All nth roots require angles (θ+2πk)/n, k=0,…,n−1.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-quadratic",
+    "unitId": "ap26-mathematics-quadratic",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "x=(−b±√(b²−4ac))/(2a), a≠0.",
+    "misconception": "A negative discriminant gives no real roots; the vertex is at −b/(2a).",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-equations",
+    "unitId": "ap26-mathematics-equations",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "For monic x³+ax²+bx+c, Σroots=−a, Σpairwise products=b, product=−c.",
+    "misconception": "Count roots with multiplicity, including complex roots.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-counting",
+    "unitId": "ap26-mathematics-counting",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "ⁿPᵣ=n!/(n−r)!; ⁿCᵣ=n!/[r!(n−r)!].",
+    "misconception": "Use permutations for ordered choices, combinations for unordered choices.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-binomial",
+    "unitId": "ap26-mathematics-binomial",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "Term Tᵣ₊₁=ⁿCᵣaⁿ⁻ʳbʳ for integer n≥0.",
+    "misconception": "For noninteger powers, check the convergence condition of the infinite series.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-partial-fractions",
+    "unitId": "ap26-mathematics-partial-fractions",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "1/[(x−a)(x−b)]=[1/(x−a)−1/(x−b)]/(a−b), a≠b.",
+    "misconception": "Divide improper rational functions before decomposition.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-trig-ratios",
+    "unitId": "ap26-mathematics-trig-ratios",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "sin A+sin B=2sin((A+B)/2)cos((A−B)/2).",
+    "misconception": "Use half-sum and half-difference, not full angles.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-trig-equations",
+    "unitId": "ap26-mathematics-trig-equations",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "sin x=sin α ⇒ x=nπ+(−1)ⁿα, n integer.",
+    "misconception": "Restrict general solutions to the required interval.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-inverse-trig",
+    "unitId": "ap26-mathematics-inverse-trig",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "arcsin x∈[−π/2,π/2], arccos x∈[0,π].",
+    "misconception": "Inverse functions return principal values.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-hyperbolic-functions",
+    "unitId": "ap26-mathematics-hyperbolic-functions",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "sinh x=(eˣ−e⁻ˣ)/2, cosh x=(eˣ+e⁻ˣ)/2; cosh²x−sinh²x=1.",
+    "misconception": "cosh is even and needs domain restriction for a single-valued inverse.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-triangles",
+    "unitId": "ap26-mathematics-triangles",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "Area Δ=rs=abc/(4R), where s=(a+b+c)/2.",
+    "misconception": "Use circumradius R and inradius r distinctly.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-vector-addition",
+    "unitId": "ap26-mathematics-vector-addition",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "A line through a with direction b≠0 is r=a+tb.",
+    "misconception": "A plane instead needs two independent directions or a normal.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-vector-products",
+    "unitId": "ap26-mathematics-vector-products",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "a·(b×c)=0 iff the three vectors are coplanar (linearly dependent).",
+    "misconception": "A zero scalar triple product does not imply every pair is parallel.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-dispersion",
+    "unitId": "ap26-mathematics-dispersion",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "Population variance=(Σx²)/n−(Σx/n)².",
+    "misconception": "Do not use n−1 unless a sample variance estimator is requested.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-probability",
+    "unitId": "ap26-mathematics-probability",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "P(A∣B)=P(A∩B)/P(B), P(B)>0.",
+    "misconception": "Mutual exclusivity and independence are different conditions.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-random-variables",
+    "unitId": "ap26-mathematics-random-variables",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "E(X)=Σxp(x); Var(X)=E(X²)−[E(X)]².",
+    "misconception": "Expectation of X² is not generally the square of expectation.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-locus",
+    "unitId": "ap26-mathematics-locus",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "Equidistance from A and B means PA²=PB².",
+    "misconception": "Translate geometry into equations and retain domain restrictions.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-axes",
+    "unitId": "ap26-mathematics-axes",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "For axes rotated anticlockwise θ: X=x cosθ+y sinθ, Y=−x sinθ+y cosθ.",
+    "misconception": "Rotating the point is not the same as rotating the axes.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-straight-lines",
+    "unitId": "ap26-mathematics-straight-lines",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "If L₁=0 and L₂=0 intersect, L₁+λL₂=0 passes through their intersection.",
+    "misconception": "Include L₂ separately when using this one-parameter form.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-line-pairs",
+    "unitId": "ap26-mathematics-line-pairs",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "ax²+2hxy+by²=0 represents real distinct intersecting lines if h²>ab.",
+    "misconception": "Equality corresponds to repeated lines for a nonzero quadratic of this form.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-circles",
+    "unitId": "ap26-mathematics-circles",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "For centre separation d and radii R,r, external tangency occurs at d=R+r.",
+    "misconception": "Internal tangency occurs at d=∣R−r∣ for noncoincident circles.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-circle-systems",
+    "unitId": "ap26-mathematics-circle-systems",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "For two normalized circle equations S₁=0 and S₂=0, radical axis satisfies S₁−S₂=0 (distinct centres).",
+    "misconception": "The radical axis equalizes powers, not distances to centres.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-parabola",
+    "unitId": "ap26-mathematics-parabola",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "For y²=4ax, focus=(a,0), directrix x=−a.",
+    "misconception": "The focal distance equals the perpendicular distance to the directrix.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-ellipse",
+    "unitId": "ap26-mathematics-ellipse",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "For x²/a²+y²/b²=1, tangent at (x₁,y₁): xx₁/a²+yy₁/b²=1.",
+    "misconception": "The specified point must lie on the ellipse.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-hyperbola",
+    "unitId": "ap26-mathematics-hyperbola",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "For x²/a²−y²/b²=1, asymptotes y=±bx/a.",
+    "misconception": "For the standard horizontal hyperbola, eccentricity exceeds one.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-space-coordinates",
+    "unitId": "ap26-mathematics-space-coordinates",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "Centroid of n equally weighted points is their coordinatewise mean.",
+    "misconception": "Use weighted averages for unequal masses.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-direction-cosines",
+    "unitId": "ap26-mathematics-direction-cosines",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "l²+m²+n²=1.",
+    "misconception": "Normalize direction ratios by their Euclidean magnitude.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-planes",
+    "unitId": "ap26-mathematics-planes",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "Plane through a with normal n≠0: n·(r−a)=0.",
+    "misconception": "The normal, not a vector in the plane, sets the coefficients.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-limits",
+    "unitId": "ap26-mathematics-limits",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "lim x→0 sin x/x=1 with x in radians.",
+    "misconception": "A limit depends on nearby values, not necessarily the function value.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-derivatives",
+    "unitId": "ap26-mathematics-derivatives",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "d(f(g(x)))/dx=f′(g(x))g′(x).",
+    "misconception": "Retain the derivative of the inner function.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-derivative-applications",
+    "unitId": "ap26-mathematics-derivative-applications",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "Tangent to y=f(x) at x=a: y−f(a)=f′(a)(x−a) if derivative finite.",
+    "misconception": "A stationary point need not be an extremum.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-integration",
+    "unitId": "ap26-mathematics-integration",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "∫u dv=uv−∫v du.",
+    "misconception": "For a definite integral with substitution, transform both bounds.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-definite-integrals",
+    "unitId": "ap26-mathematics-definite-integrals",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "∫ₐᵇ f(x)dx=F(b)−F(a) for continuous f and F′=f.",
+    "misconception": "Signed integral and geometric area differ below the axis.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-mathematics-differential-equations",
+    "unitId": "ap26-mathematics-differential-equations",
+    "subject": "mathematics",
+    "kind": "formula-or-principle",
+    "summary": "y′+P(x)y=Q(x): integrating factor I=e^(∫P dx).",
+    "misconception": "Multiply the entire equation by I, then integrate (Iy)′=IQ.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-physical-world",
+    "unitId": "ap26-physics-physical-world",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "A physical model relates measurable quantities under stated assumptions.",
+    "misconception": "Laws are tested by evidence; a model may fail outside its domain.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-measurements",
+    "unitId": "ap26-physics-measurements",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Fractional uncertainty=absolute uncertainty/measurement (nonzero magnitude).",
+    "misconception": "An equation must be dimensionally consistent, but consistency alone does not prove correctness.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-kinematics",
+    "unitId": "ap26-physics-kinematics",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "v=u+at; s=ut+at²/2 for constant acceleration.",
+    "misconception": "Displacement and velocity are signed; distance and speed are nonnegative.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-plane-motion",
+    "unitId": "ap26-physics-plane-motion",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "v(A relative B)=vA−vB; for ideal projectile R=u²sin2θ/g on level ground.",
+    "misconception": "Use components and consistent directions.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-laws-motion",
+    "unitId": "ap26-physics-laws-motion",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "ΣF=ma; friction magnitude fₖ=μₖN for sliding contact.",
+    "misconception": "Centripetal force is a net radial force, not an extra interaction.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-work-energy",
+    "unitId": "ap26-physics-work-energy",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "W=∫F·dr; net work=ΔK.",
+    "misconception": "Force perpendicular to displacement does no instantaneous work.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-rotation",
+    "unitId": "ap26-physics-rotation",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "τ=Iα for a fixed axis with constant I; rolling without slipping v=ωR.",
+    "misconception": "Torque depends on the chosen axis.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-oscillations",
+    "unitId": "ap26-physics-oscillations",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "a=−ω²x; ideal spring period T=2π√(m/k).",
+    "misconception": "Driven resonance depends on damping and driving frequency.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-gravitation",
+    "unitId": "ap26-physics-gravitation",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "g=GM/r² outside a spherical mass; escape speed √(2GM/r).",
+    "misconception": "Use distance from the centre, not altitude alone.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-solids",
+    "unitId": "ap26-physics-solids",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Elastic energy density=½ stress×strain in the linear elastic range.",
+    "misconception": "Hooke's law is not valid beyond the proportional limit.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-fluids",
+    "unitId": "ap26-physics-fluids",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Capillary rise h=2γcosθ/(ρgr) in an ideal narrow circular tube.",
+    "misconception": "Contact angle determines rise or depression.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-thermal",
+    "unitId": "ap26-physics-thermal",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Q=mcΔT with no phase change; Q=mL at a phase transition.",
+    "misconception": "Use the relevant heat capacity and consistent units.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-thermodynamics",
+    "unitId": "ap26-physics-thermodynamics",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "ΔU=Q−W with W work done by system; ideal Carnot efficiency 1−Tc/Th.",
+    "misconception": "Temperatures in efficiency formulas must be absolute.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-kinetic-theory",
+    "unitId": "ap26-physics-kinetic-theory",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "vᵣₘₛ=√(3RT/M) for an ideal gas, M in kg/mol.",
+    "misconception": "RMS speed is not the mean velocity.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-waves",
+    "unitId": "ap26-physics-waves",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "v=fλ; beat frequency=∣f₁−f₂∣.",
+    "misconception": "Wave speed in a fixed medium is not generally set by source frequency.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-ray-optics",
+    "unitId": "ap26-physics-ray-optics",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Thin lens 1/v−1/u=1/f with Cartesian signs.",
+    "misconception": "The sign of object and image distances matters.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-wave-optics",
+    "unitId": "ap26-physics-wave-optics",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Young fringe spacing β=λD/d in small-angle geometry.",
+    "misconception": "Polarization demonstrates transverse wave behaviour.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-charges",
+    "unitId": "ap26-physics-charges",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "∮E·dA=Q_enclosed/ε₀.",
+    "misconception": "Zero net flux does not imply zero field everywhere.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-capacitors",
+    "unitId": "ap26-physics-capacitors",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "C=εA/d for ideal parallel plates; U=½CV².",
+    "misconception": "When inserting dielectric, distinguish isolated and battery-connected conditions.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-current",
+    "unitId": "ap26-physics-current",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "R=ρL/A; P=VI=I²R for an ohmic resistor.",
+    "misconception": "Series components share current; parallel branches share voltage.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-moving-charges",
+    "unitId": "ap26-physics-moving-charges",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "F=q(v×B); magnitude for perpendicular motion ∣q∣vB.",
+    "misconception": "Magnetic force does no work on a point charge.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-magnetism",
+    "unitId": "ap26-physics-magnetism",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Magnetic dipole torque τ=m×B.",
+    "misconception": "Diamagnetic, paramagnetic and ferromagnetic responses differ.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-induction",
+    "unitId": "ap26-physics-induction",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "ε=−N dΦ/dt for identical turns.",
+    "misconception": "Lenz's law opposes the change in flux, not necessarily the original field.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-ac",
+    "unitId": "ap26-physics-ac",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "For ideal series RLC, resonance ω₀=1/√(LC); P=VrmsIrms cosφ.",
+    "misconception": "Do not substitute peak values into RMS power formulas.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-em-waves",
+    "unitId": "ap26-physics-em-waves",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "In vacuum c=1/√(μ₀ε₀), E₀=cB₀ for plane waves.",
+    "misconception": "Electromagnetic waves require no material medium.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-dual-nature",
+    "unitId": "ap26-physics-dual-nature",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Kmax=hf−φ; de Broglie wavelength λ=h/p.",
+    "misconception": "Intensity alone cannot overcome a below-threshold photon frequency.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-atoms",
+    "unitId": "ap26-physics-atoms",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Hydrogen energy Eₙ=−13.6/n² eV in the Bohr model.",
+    "misconception": "Emission occurs in downward energy transitions.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-nuclei",
+    "unitId": "ap26-physics-nuclei",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "N=N₀2^(−t/T½); binding energy=Δmc².",
+    "misconception": "Mass defect is the mass difference, not the binding energy itself.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-semiconductors",
+    "unitId": "ap26-physics-semiconductors",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "For a transistor in common-emitter active region β≈IC/IB.",
+    "misconception": "The approximation does not apply unchanged in cutoff or saturation.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-physics-communications",
+    "unitId": "ap26-physics-communications",
+    "subject": "physics",
+    "kind": "formula-or-principle",
+    "summary": "Conventional double-sideband AM bandwidth=2fm,max.",
+    "misconception": "Carrier frequency is not signal bandwidth.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-atomic",
+    "unitId": "ap26-chemistry-atomic",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Ephoton=hν=hc/λ; subshell orbitals=2l+1.",
+    "misconception": "An orbital holds at most two electrons with opposite spin.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-periodic",
+    "unitId": "ap26-chemistry-periodic",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Across a period, atomic radius generally decreases as effective nuclear charge increases.",
+    "misconception": "Trends have exceptions; compare ions by electron count and nuclear charge.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-bonding",
+    "unitId": "ap26-chemistry-bonding",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "MO bond order=(Nb−Na)/2.",
+    "misconception": "Molecular shape excludes lone pairs from the named atom arrangement.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-gases-liquids",
+    "unitId": "ap26-chemistry-gases-liquids",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "PV=nRT; real gas compressibility Z=PV/(nRT).",
+    "misconception": "Z=1 is ideal behaviour, not necessarily zero intermolecular forces at every state.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-stoichiometry",
+    "unitId": "ap26-chemistry-stoichiometry",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "n=m/M; use balanced equation coefficients as mole ratios.",
+    "misconception": "The limiting reagent sets theoretical product yield.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-thermodynamics",
+    "unitId": "ap26-chemistry-thermodynamics",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "ΔH=ΔU+Δ(PV); at constant pressure with only PV work Qp=ΔH.",
+    "misconception": "Use a consistent sign convention and energy units.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-equilibrium",
+    "unitId": "ap26-chemistry-equilibrium",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "K is the activity ratio of products to reactants, each raised to its stoichiometric coefficient.",
+    "misconception": "Pure solids and liquids have unit activity in standard treatments.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-hydrogen",
+    "unitId": "ap26-chemistry-hydrogen",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "In H₂O₂ oxygen oxidation state is −1.",
+    "misconception": "Hydrides may be ionic, covalent or interstitial.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-s-block",
+    "unitId": "ap26-chemistry-s-block",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Group 1 metals commonly form M⁺; Group 2 commonly form M²⁺.",
+    "misconception": "Lithium and beryllium display anomalous behaviour relative to their groups.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-boron",
+    "unitId": "ap26-chemistry-boron",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "BF₃ is electron deficient and acts as a Lewis acid.",
+    "misconception": "B₂H₆ contains three-centre two-electron bridges.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-carbon",
+    "unitId": "ap26-chemistry-carbon",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "CO and CO₂ are distinct oxides; CO is a strong ligand and toxic.",
+    "misconception": "Do not equate graphite conductivity with diamond conductivity.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-environment",
+    "unitId": "ap26-chemistry-environment",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Stratospheric ozone absorbs ultraviolet radiation.",
+    "misconception": "Ground-level ozone is a pollutant; location matters.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-organic",
+    "unitId": "ap26-chemistry-organic",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "A nucleophile donates an electron pair; an electrophile accepts one.",
+    "misconception": "The reaction pathway depends on substrate, reagent and conditions.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-solid-state",
+    "unitId": "ap26-chemistry-solid-state",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Cubic cell density ρ=ZM/(Nₐa³).",
+    "misconception": "Convert edge length to units consistent with the requested density.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-solutions",
+    "unitId": "ap26-chemistry-solutions",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Raoult: pᵢ=xᵢpᵢ° for an ideal solution.",
+    "misconception": "A nonvolatile solute lowers solvent vapour pressure at fixed temperature.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-electro-kinetics",
+    "unitId": "ap26-chemistry-electro-kinetics",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "E°cell=E°cathode−E°anode using reduction potentials; t½=ln2/k for first order.",
+    "misconception": "Do not multiply standard electrode potentials by stoichiometric coefficients.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-surface",
+    "unitId": "ap26-chemistry-surface",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Adsorption accumulates material at an interface; absorption distributes it into a bulk phase.",
+    "misconception": "Catalysts change reaction rates, not equilibrium constants.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-metallurgy",
+    "unitId": "ap26-chemistry-metallurgy",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "ΔG°=ΔH°−TΔS°; Ellingham plots compare oxidation free energies.",
+    "misconception": "Thermodynamic feasibility does not establish a fast reaction rate.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-p-block",
+    "unitId": "ap26-chemistry-p-block",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Halogen oxidizing ability generally decreases from F₂ to I₂ under standard aqueous conditions.",
+    "misconception": "Noble gases are not absolutely chemically inert.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-transition",
+    "unitId": "ap26-chemistry-transition",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Crystal-field splitting depends on metal, ligands, geometry and oxidation state.",
+    "misconception": "High-spin versus low-spin depends on splitting relative to pairing energy.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-polymers",
+    "unitId": "ap26-chemistry-polymers",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Number-average molar mass Mₙ=ΣNᵢMᵢ/ΣNᵢ.",
+    "misconception": "A polymer sample can contain chains of many different lengths.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-biomolecules",
+    "unitId": "ap26-chemistry-biomolecules",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Peptide bonds link amino acid residues; phosphodiester bonds link nucleotides.",
+    "misconception": "Enzymes are catalysts; not every enzyme is a protein.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-everyday",
+    "unitId": "ap26-chemistry-everyday",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Soaps are salts of long-chain fatty acids; Ca²⁺ and Mg²⁺ may form insoluble scum.",
+    "misconception": "A chemical class does not by itself establish safe medical use.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-halo",
+    "unitId": "ap26-chemistry-halo",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "SN2 is a concerted substitution with backside attack and inversion at a stereogenic centre.",
+    "misconception": "Steric hindrance and solvent affect the pathway.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-oxygen",
+    "unitId": "ap26-chemistry-oxygen",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Primary alcohol oxidation can yield aldehydes then carboxylic acids under suitable conditions.",
+    "misconception": "Phenols and ordinary alcohols differ in acidity.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-chemistry-nitrogen",
+    "unitId": "ap26-chemistry-nitrogen",
+    "subject": "chemistry",
+    "kind": "formula-or-principle",
+    "summary": "Aniline's nitrogen lone pair is delocalised into the aromatic ring.",
+    "misconception": "Basicity depends on resonance, inductive effects and solvation.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-diversity",
+    "unitId": "ap26-botany-diversity",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Alternation of generations alternates haploid gametophyte and diploid sporophyte.",
+    "misconception": "The dominant generation differs among plant groups.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-morphology",
+    "unitId": "ap26-botany-morphology",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Nodes and internodes identify stems; roots usually lack them.",
+    "misconception": "A storage organ can be a modified stem or root.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-plant-reproduction",
+    "unitId": "ap26-botany-plant-reproduction",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Syngamy forms the zygote; triple fusion typically forms triploid endosperm nucleus.",
+    "misconception": "Pollen transfer and fertilisation are different events.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-systematics",
+    "unitId": "ap26-botany-systematics",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Phylogenetic classification aims to reflect evolutionary relationships.",
+    "misconception": "Superficial similarity need not indicate close ancestry.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-cell",
+    "unitId": "ap26-botany-cell",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Mitosis usually preserves chromosome number; meiosis reduces ploidy.",
+    "misconception": "DNA replication doubles DNA content before division, not chromosome count by centromeres.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-anatomy",
+    "unitId": "ap26-botany-anatomy",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Xylem conducts water/minerals; phloem transports assimilates from sources to sinks.",
+    "misconception": "Phloem transport direction depends on source and sink, not gravity.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-ecology",
+    "unitId": "ap26-botany-ecology",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Energy flows through food webs; matter cycles through ecosystems.",
+    "misconception": "Energy is not recycled in the same way as nutrients.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-physiology",
+    "unitId": "ap26-botany-physiology",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "In a simple cell, Ψw=Ψs+Ψp; water moves toward lower potential.",
+    "misconception": "Negative water potential with larger magnitude is lower.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-microbiology",
+    "unitId": "ap26-botany-microbiology",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Transformation takes up DNA; transduction uses phage; conjugation uses cell contact.",
+    "misconception": "These horizontal gene transfers are not sexual reproduction in the usual eukaryotic sense.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-inheritance",
+    "unitId": "ap26-botany-inheritance",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "For Aa×Aa with complete dominance, genotype ratio 1:2:1 and phenotype ratio 3:1.",
+    "misconception": "Linkage, incomplete dominance and other conditions alter standard ratios.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-molecular",
+    "unitId": "ap26-botany-molecular",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "DNA replication is semiconservative; transcription makes RNA; translation makes polypeptide.",
+    "misconception": "RNA polymerase and ribosomes have distinct roles.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-biotech",
+    "unitId": "ap26-botany-biotech",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Restriction enzymes cut specific DNA sites; ligase joins DNA backbone breaks.",
+    "misconception": "Recombinant DNA and gene expression are distinct steps.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-botany-welfare",
+    "unitId": "ap26-botany-welfare",
+    "subject": "botany",
+    "kind": "concept-reference",
+    "summary": "Totipotency enables whole-plant regeneration under appropriate culture conditions.",
+    "misconception": "Not every differentiated cell regenerates under arbitrary conditions.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-diversity",
+    "unitId": "ap26-zoology-diversity",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Biodiversity includes genetic, species and ecosystem diversity.",
+    "misconception": "Species richness alone does not measure every aspect of biodiversity.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-structure",
+    "unitId": "ap26-zoology-structure",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "A true coelom is completely lined by mesoderm.",
+    "misconception": "A digestive lumen is not a coelom.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-invertebrates",
+    "unitId": "ap26-zoology-invertebrates",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Echinoderms have a water vascular system; annelids show segmentation.",
+    "misconception": "Adult echinoderm radial symmetry differs from larval bilateral symmetry.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-chordates",
+    "unitId": "ap26-zoology-chordates",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Chordates possess a notochord at some developmental stage.",
+    "misconception": "Not all chordates possess a vertebral column.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-protozoa",
+    "unitId": "ap26-zoology-protozoa",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Amoeba uses pseudopodia, Paramecium cilia, Euglena flagella.",
+    "misconception": "Conjugation in Paramecium exchanges genetic material without immediate multiplication.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-health",
+    "unitId": "ap26-zoology-health",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Malaria is caused by Plasmodium and transmitted by infected female Anopheles mosquitoes.",
+    "misconception": "A vector transmits the pathogen; it is not the pathogen itself.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-cockroach",
+    "unitId": "ap26-zoology-cockroach",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Spiracles lead to tracheae; Malpighian tubules remove nitrogenous wastes.",
+    "misconception": "Insect haemolymph is not the principal oxygen transport medium.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-ecology",
+    "unitId": "ap26-zoology-ecology",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Population growth may be limited by resource availability and carrying capacity.",
+    "misconception": "The 10% trophic transfer rule is an approximation, not universal.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-physiology-1",
+    "unitId": "ap26-zoology-physiology-1",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Bile salts emulsify fat; pancreatic lipase hydrolyses triglycerides.",
+    "misconception": "Bile salts are not digestive enzymes.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-physiology-2",
+    "unitId": "ap26-zoology-physiology-2",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Cardiac output=heart rate×stroke volume.",
+    "misconception": "Use volume per beat and beats per minute with consistent units.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-physiology-3",
+    "unitId": "ap26-zoology-physiology-3",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Actin and myosin slide relative to one another during muscle contraction.",
+    "misconception": "Filaments do not themselves shorten in the sliding-filament model.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-physiology-4",
+    "unitId": "ap26-zoology-physiology-4",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Insulin lowers blood glucose through regulated uptake and storage.",
+    "misconception": "Antibodies and hormones are distinct signalling or effector molecules.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-reproduction",
+    "unitId": "ap26-zoology-reproduction",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Fertilisation typically occurs near the ampullary-isthmic junction of the uterine tube.",
+    "misconception": "Implantation normally occurs in the uterus.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-genetics",
+    "unitId": "ap26-zoology-genetics",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "In typical human XX/XY inheritance, the sperm contributes X or Y.",
+    "misconception": "Chromosomal sex determination systems differ among organisms.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-evolution",
+    "unitId": "ap26-zoology-evolution",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "Hardy–Weinberg for two alleles: p+q=1; p²+2pq+q²=1 under model assumptions.",
+    "misconception": "Allele frequencies may change when assumptions are violated.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  },
+  {
+    "id": "ap26-revision-zoology-applied",
+    "unitId": "ap26-zoology-applied",
+    "subject": "zoology",
+    "kind": "concept-reference",
+    "summary": "PCR amplifies a selected DNA sequence using primers and thermal cycling.",
+    "misconception": "PCR detects a target sequence; it does not directly measure every disease outcome.",
+    "review": "pending",
+    "sourceStatus": "historical-heading-candidate"
+  }
+]

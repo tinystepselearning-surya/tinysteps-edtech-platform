@@ -1,0 +1,1190 @@
+[
+  {
+    "id": "tg-chem-134",
+    "chapterId": "tg-chemistry-02",
+    "subject": "chemistry",
+    "clauseId": "tg26-c2-01",
+    "stem": "Modern periodic law relates recurring elemental properties primarily to which quantity?",
+    "choices": [
+      "Atomic mass alone",
+      "Neutron number alone",
+      "Atomic number",
+      "Density"
+    ],
+    "correctIndex": 2,
+    "solution": "Atomic number determines nuclear charge and electronic configuration, which underlie periodicity.",
+    "optionRationales": [
+      "Mass alone does not resolve isotopes or anomalous ordering",
+      "Neutron count does not set electron configuration of neutral atoms",
+      "Atomic number determines nuclear charge and electronic configuration, which underlie periodicity.",
+      "Density is a property, not ordering variable"
+    ],
+    "revision": "The modern periodic table is ordered by atomic number.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-135",
+    "chapterId": "tg-chemistry-02",
+    "subject": "chemistry",
+    "clauseId": "tg26-c2-02",
+    "stem": "An element with ground-state outer configuration 4s²4p³ belongs to which block?",
+    "choices": [
+      "s-block",
+      "d-block",
+      "f-block",
+      "p-block"
+    ],
+    "correctIndex": 3,
+    "solution": "The differentiating electron enters a p subshell.",
+    "optionRationales": [
+      "The outer s subshell is filled",
+      "No differentiating d electron",
+      "No differentiating f electron",
+      "The differentiating electron enters a p subshell."
+    ],
+    "revision": "Blocks reflect the subshell receiving the differentiating electron.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-136",
+    "chapterId": "tg-chemistry-02",
+    "subject": "chemistry",
+    "clauseId": "tg26-c2-05",
+    "stem": "Which group 16 element commonly has oxidation state −2 and rarely exhibits positive states except in compounds with fluorine?",
+    "choices": [
+      "Oxygen",
+      "Sulfur",
+      "Selenium",
+      "Tellurium"
+    ],
+    "correctIndex": 0,
+    "solution": "Oxygen's high electronegativity favours negative oxidation states, with positive states in fluorine compounds.",
+    "optionRationales": [
+      "Oxygen's high electronegativity favours negative oxidation states, with positive states in fluorine compounds.",
+      "Sulfur commonly reaches +4 and +6",
+      "Selenium has positive oxidation states",
+      "Tellurium exhibits positive states"
+    ],
+    "revision": "Electronegativity and bonding explain anomalous first-member behaviour.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-137",
+    "chapterId": "tg-chemistry-03",
+    "subject": "chemistry",
+    "clauseId": "tg26-c3-02",
+    "stem": "In an ideal sodium chloride crystal, what is the coordination number of each Na⁺ ion with respect to Cl⁻?",
+    "choices": [
+      "4",
+      "6",
+      "8",
+      "12"
+    ],
+    "correctIndex": 1,
+    "solution": "Rock-salt structure gives octahedral coordination, six nearest oppositely charged neighbours.",
+    "optionRationales": [
+      "Four describes tetrahedral coordination",
+      "Rock-salt structure gives octahedral coordination, six nearest oppositely charged neighbours.",
+      "Eight describes CsCl-type coordination",
+      "Twelve refers to close-packed same-sublattice neighbours"
+    ],
+    "revision": "Distinguish coordination of opposite ions from packing of a single sublattice.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-138",
+    "chapterId": "tg-chemistry-03",
+    "subject": "chemistry",
+    "clauseId": "tg26-c3-03",
+    "stem": "Why does linear CO₂ have zero permanent molecular dipole despite polar C=O bonds?",
+    "choices": [
+      "Its C=O bonds are completely nonpolar",
+      "The molecule has no electrons",
+      "Equal bond dipoles cancel as opposite vectors",
+      "Dipole moments are scalar quantities"
+    ],
+    "correctIndex": 2,
+    "solution": "The symmetric linear structure gives equal and opposite bond dipole contributions.",
+    "optionRationales": [
+      "C=O bonds are polar",
+      "CO₂ contains electrons",
+      "The symmetric linear structure gives equal and opposite bond dipole contributions.",
+      "Dipoles are vectors"
+    ],
+    "revision": "Molecular dipole depends on bond polarity and geometry.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-139",
+    "chapterId": "tg-chemistry-04",
+    "subject": "chemistry",
+    "clauseId": "tg26-c4-04",
+    "stem": "Above a gas's critical temperature, can it be liquefied by pressure alone?",
+    "choices": [
+      "Yes at every finite pressure",
+      "Only by reducing pressure",
+      "Only by adding an ideal gas",
+      "No"
+    ],
+    "correctIndex": 3,
+    "solution": "Above the critical temperature no distinct liquid–gas phase boundary can be crossed by compression alone.",
+    "optionRationales": [
+      "Pressure alone cannot produce ordinary condensation",
+      "Expansion does not solve the temperature condition",
+      "Adding gas does not guarantee liquefaction",
+      "Above the critical temperature no distinct liquid–gas phase boundary can be crossed by compression alone."
+    ],
+    "revision": "Critical temperature is the upper temperature for liquefaction by compression.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-140",
+    "chapterId": "tg-chemistry-04",
+    "subject": "chemistry",
+    "clauseId": "tg26-c4-05",
+    "stem": "A pure liquid is heated in a sealed container while liquid and vapour both remain at equilibrium. What generally happens to its saturation vapour pressure?",
+    "choices": [
+      "Increases with temperature",
+      "Decreases at every temperature",
+      "Remains fixed until all liquid evaporates",
+      "Depends only on the area of liquid surface"
+    ],
+    "correctIndex": 0,
+    "solution": "Increasing temperature increases the equilibrium tendency to vaporise, so saturation vapour pressure rises below the critical temperature.",
+    "optionRationales": [
+      "Increasing temperature increases the equilibrium tendency to vaporise, so saturation vapour pressure rises below the critical temperature.",
+      "Opposite trend",
+      "Vapour pressure changes while both phases coexist",
+      "Area changes equilibration rate, not equilibrium pressure"
+    ],
+    "revision": "Saturation vapour pressure rises with temperature; boiling occurs when it equals surrounding pressure.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-141",
+    "chapterId": "tg-chemistry-05",
+    "subject": "chemistry",
+    "clauseId": "tg26-c5-01",
+    "stem": "A closed reaction vessel contains 12 g of reactants before reaction. What is total mass after an ordinary chemical reaction if nothing enters or leaves?",
+    "choices": [
+      "6 g",
+      "12 g",
+      "24 g",
+      "Depends on catalyst"
+    ],
+    "correctIndex": 1,
+    "solution": "Conservation of mass in ordinary chemical stoichiometry gives unchanged total mass.",
+    "optionRationales": [
+      "Mass is not halved by reaction",
+      "Conservation of mass in ordinary chemical stoichiometry gives unchanged total mass.",
+      "Mass is not doubled",
+      "Catalyst does not alter mass conservation"
+    ],
+    "revision": "Balance chemical reactions using conservation of atoms.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-142",
+    "chapterId": "tg-chemistry-06",
+    "subject": "chemistry",
+    "clauseId": "tg26-c6-01",
+    "stem": "Which is a state function?",
+    "choices": [
+      "Heat transferred",
+      "Work done",
+      "Internal energy",
+      "Path length of a piston"
+    ],
+    "correctIndex": 2,
+    "solution": "Internal energy depends on the thermodynamic state, unlike heat and work.",
+    "optionRationales": [
+      "Heat depends on process path",
+      "Work depends on process path",
+      "Internal energy depends on the thermodynamic state, unlike heat and work.",
+      "Piston travel is process-dependent"
+    ],
+    "revision": "State functions depend on endpoints, not the process.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-143",
+    "chapterId": "tg-chemistry-06",
+    "subject": "chemistry",
+    "clauseId": "tg26-c6-02",
+    "stem": "A 100 g sample absorbs 840 J of heat. If its specific heat is 4.2 J/(g K), find temperature rise with no phase change.",
+    "choices": [
+      "20 K",
+      "0.2 K",
+      "8.4 K",
+      "2 K"
+    ],
+    "correctIndex": 3,
+    "solution": "ΔT=q/(mc)=840/(100×4.2)=2 K.",
+    "optionRationales": [
+      "Tenfold error",
+      "Tenfold error",
+      "Omits specific heat or uses wrong mass",
+      "ΔT=q/(mc)=840/(100×4.2)=2 K."
+    ],
+    "revision": "Use q=mcΔT when specific heat is constant and phase unchanged.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-144",
+    "chapterId": "tg-chemistry-06",
+    "subject": "chemistry",
+    "clauseId": "tg26-c6-06",
+    "stem": "Under the third law of thermodynamics, entropy of a perfect crystal with a unique ground state approaches what at absolute zero?",
+    "choices": [
+      "Zero",
+      "Infinite",
+      "Its molar mass",
+      "One joule for every substance"
+    ],
+    "correctIndex": 0,
+    "solution": "A unique perfectly ordered ground state has statistical weight one, so entropy approaches zero.",
+    "optionRationales": [
+      "A unique perfectly ordered ground state has statistical weight one, so entropy approaches zero.",
+      "No divergence for the specified crystal",
+      "Molar mass has different units",
+      "No universal nonzero value"
+    ],
+    "revision": "The third law supplies an absolute entropy reference for perfect crystals.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-145",
+    "chapterId": "tg-chemistry-07",
+    "subject": "chemistry",
+    "clauseId": "tg26-c7-04",
+    "stem": "In NH₃+H₂O⇌NH₄⁺+OH⁻, which species acts as Brønsted base in the forward reaction?",
+    "choices": [
+      "NH₄⁺",
+      "NH₃",
+      "H₂O",
+      "H⁺"
+    ],
+    "correctIndex": 1,
+    "solution": "Ammonia accepts a proton from water to form ammonium.",
+    "optionRationales": [
+      "This is the conjugate acid",
+      "Ammonia accepts a proton from water to form ammonium.",
+      "Water donates a proton here",
+      "A proton is transferred, not the base"
+    ],
+    "revision": "A Brønsted base accepts a proton.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-146",
+    "chapterId": "tg-chemistry-08",
+    "subject": "chemistry",
+    "clauseId": "tg26-c8-01",
+    "stem": "Which hydrogen isotope has one proton and two neutrons?",
+    "choices": [
+      "Protium",
+      "Deuterium",
+      "Tritium",
+      "Helium-3"
+    ],
+    "correctIndex": 2,
+    "solution": "Tritium is hydrogen-3, with Z=1 and A=3.",
+    "optionRationales": [
+      "Protium has no neutron",
+      "Deuterium has one neutron",
+      "Tritium is hydrogen-3, with Z=1 and A=3.",
+      "Helium has two protons"
+    ],
+    "revision": "Isotopes share atomic number but differ in neutron count.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-147",
+    "chapterId": "tg-chemistry-08",
+    "subject": "chemistry",
+    "clauseId": "tg26-c8-02",
+    "stem": "Which balanced equation represents hydrogen formation when zinc reacts with dilute hydrochloric acid?",
+    "choices": [
+      "Zn+HCl→ZnCl₂+H₂",
+      "Zn+2HCl→ZnH₂+Cl₂",
+      "ZnCl₂→Zn+H₂",
+      "Zn+2HCl→ZnCl₂+H₂"
+    ],
+    "correctIndex": 3,
+    "solution": "Zinc displaces hydrogen ions, forming Zn²⁺ and hydrogen gas; chloride balances the product salt.",
+    "optionRationales": [
+      "Hydrogen and chlorine atoms are not balanced",
+      "Does not represent the acid displacement products",
+      "Hydrogen is absent from the reactant",
+      "Zinc displaces hydrogen ions, forming Zn²⁺ and hydrogen gas; chloride balances the product salt."
+    ],
+    "revision": "Metal–acid reactions can release H₂ for suitable reactive metals.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-148",
+    "chapterId": "tg-chemistry-09",
+    "subject": "chemistry",
+    "clauseId": "tg26-c9-03",
+    "stem": "What is the common chemical formula of washing soda?",
+    "choices": [
+      "Na₂CO₃·10H₂O",
+      "NaHCO₃",
+      "NaOH",
+      "NaCl"
+    ],
+    "correctIndex": 0,
+    "solution": "Washing soda is sodium carbonate decahydrate.",
+    "optionRationales": [
+      "Washing soda is sodium carbonate decahydrate.",
+      "Baking soda",
+      "Caustic soda",
+      "Common salt"
+    ],
+    "revision": "Distinguish hydrated sodium carbonate from sodium hydrogencarbonate.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-149",
+    "chapterId": "tg-chemistry-09",
+    "subject": "chemistry",
+    "clauseId": "tg26-c9-05",
+    "stem": "Which property helps explain the relatively covalent character of many beryllium compounds?",
+    "choices": [
+      "Be²⁺ has no charge",
+      "Small Be²⁺ ion with high polarising power",
+      "Beryllium has the largest Group 2 radius",
+      "Beryllium readily forms Be⁴⁻ in these compounds"
+    ],
+    "correctIndex": 1,
+    "solution": "Small doubly charged Be²⁺ strongly polarises anions, favouring covalent character.",
+    "optionRationales": [
+      "It has +2 charge",
+      "Small doubly charged Be²⁺ strongly polarises anions, favouring covalent character.",
+      "Be is the smallest Group 2 member",
+      "That is not its usual ionic state"
+    ],
+    "revision": "Small highly charged cations tend to polarise anions strongly.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-150",
+    "chapterId": "tg-chemistry-09",
+    "subject": "chemistry",
+    "clauseId": "tg26-c9-06",
+    "stem": "Which formula represents gypsum?",
+    "choices": [
+      "CaSO₄·½H₂O",
+      "CaO",
+      "CaSO₄·2H₂O",
+      "CaCO₃"
+    ],
+    "correctIndex": 2,
+    "solution": "Gypsum is calcium sulfate dihydrate.",
+    "optionRationales": [
+      "Plaster of Paris",
+      "Quicklime",
+      "Gypsum is calcium sulfate dihydrate.",
+      "Calcium carbonate"
+    ],
+    "revision": "Hydration state distinguishes gypsum from plaster of Paris.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-151",
+    "chapterId": "tg-chemistry-10",
+    "subject": "chemistry",
+    "clauseId": "tg26-c10-04",
+    "stem": "Why is aluminium often suitable for lightweight structural alloys?",
+    "choices": [
+      "It is the densest common structural metal",
+      "Its compounds never oxidise",
+      "It has no metallic bonding",
+      "Low density combined with useful strength when alloyed"
+    ],
+    "correctIndex": 3,
+    "solution": "Aluminium alloys can offer high strength relative to mass.",
+    "optionRationales": [
+      "Aluminium is comparatively low density",
+      "Its surface oxidises and can passivate",
+      "Metallic bonding exists",
+      "Aluminium alloys can offer high strength relative to mass."
+    ],
+    "revision": "Material selection depends on properties such as density and strength.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-152",
+    "chapterId": "tg-chemistry-12",
+    "subject": "chemistry",
+    "clauseId": "tg26-c12-02",
+    "stem": "Which atmospheric pollutants are major precursors of acid rain?",
+    "choices": [
+      "Sulfur dioxide and nitrogen oxides",
+      "Argon and helium",
+      "Oxygen and nitrogen alone",
+      "Water vapour and neon"
+    ],
+    "correctIndex": 0,
+    "solution": "Atmospheric oxidation of SO₂ and NOₓ yields acidic species such as sulfuric and nitric acids.",
+    "optionRationales": [
+      "Atmospheric oxidation of SO₂ and NOₓ yields acidic species such as sulfuric and nitric acids.",
+      "Noble gases are relatively inert",
+      "Ordinary major air components are not the principal acid-rain precursors",
+      "Neon is inert"
+    ],
+    "revision": "Distinguish acid rain precursors from greenhouse gases and inert gases.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-153",
+    "chapterId": "tg-chemistry-12",
+    "subject": "chemistry",
+    "clauseId": "tg26-c12-04",
+    "stem": "Excess fertiliser runoff into a lake most directly contributes to what process?",
+    "choices": [
+      "Stratospheric ozone recovery",
+      "Eutrophication",
+      "Metal refining",
+      "Radioactive decay"
+    ],
+    "correctIndex": 1,
+    "solution": "Nutrient enrichment promotes excessive algal growth and may deplete oxygen during decomposition.",
+    "optionRationales": [
+      "Unrelated atmospheric process",
+      "Nutrient enrichment promotes excessive algal growth and may deplete oxygen during decomposition.",
+      "Industrial purification",
+      "Nuclear process"
+    ],
+    "revision": "Nutrient pollution can reduce aquatic oxygen through biomass decomposition.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-154",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "clauseId": "tg26-c13-03",
+    "stem": "Homolytic cleavage of a covalent bond generally produces what?",
+    "choices": [
+      "A cation and an anion necessarily",
+      "Two neutrons",
+      "Two radicals",
+      "Only unchanged molecules"
+    ],
+    "correctIndex": 2,
+    "solution": "Each atom retains one electron from the shared pair, producing radicals.",
+    "optionRationales": [
+      "This describes heterolytic cleavage",
+      "Chemical bond cleavage does not release neutrons",
+      "Each atom retains one electron from the shared pair, producing radicals.",
+      "The bond is broken"
+    ],
+    "revision": "Homolysis splits the electron pair equally.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-155",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "clauseId": "tg26-c13-06",
+    "stem": "A pure organic compound yields CO₂ and H₂O upon complete combustion. Which elements are directly quantified by measuring these products?",
+    "choices": [
+      "Nitrogen and sulfur",
+      "Chlorine and bromine",
+      "Sodium and potassium",
+      "Carbon and hydrogen"
+    ],
+    "correctIndex": 3,
+    "solution": "Carbon converts to CO₂ and hydrogen to water, allowing their amounts to be calculated.",
+    "optionRationales": [
+      "Not directly measured by these products",
+      "Halogens need other analyses",
+      "Alkali metals are not quantified this way",
+      "Carbon converts to CO₂ and hydrogen to water, allowing their amounts to be calculated."
+    ],
+    "revision": "Combustion analysis uses product stoichiometry to determine composition.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-156",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "clauseId": "tg26-c13-07",
+    "stem": "Which conformation of ethane is generally lowest in energy?",
+    "choices": [
+      "Staggered",
+      "Eclipsed",
+      "A planar arrangement with all atoms collinear",
+      "All torsional angles have identical energy"
+    ],
+    "correctIndex": 0,
+    "solution": "Staggered ethane minimises torsional strain relative to eclipsed ethane.",
+    "optionRationales": [
+      "Staggered ethane minimises torsional strain relative to eclipsed ethane.",
+      "Eclipsing raises torsional energy",
+      "Does not describe tetrahedral carbon",
+      "Rotation has an energy barrier"
+    ],
+    "revision": "Conformations differ by rotation about single bonds.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-157",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "clauseId": "tg26-c13-09",
+    "stem": "Why is ethyne more acidic than ethene in the usual hydrocarbon comparison?",
+    "choices": [
+      "Ethyne has no hydrogen",
+      "Its conjugate base holds the negative charge on an sp-hybridised carbon with greater s character",
+      "Ethene has only ionic bonds",
+      "sp² carbon has greater s character than sp"
+    ],
+    "correctIndex": 1,
+    "solution": "Greater s character stabilises the acetylide anion relative to a vinyl anion.",
+    "optionRationales": [
+      "Ethyne has terminal hydrogen atoms",
+      "Greater s character stabilises the acetylide anion relative to a vinyl anion.",
+      "Ethene has covalent bonds",
+      "sp has 50% s character, sp² about 33%"
+    ],
+    "revision": "Terminal alkynes are relatively acidic among simple hydrocarbons.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-158",
+    "chapterId": "tg-chemistry-13",
+    "subject": "chemistry",
+    "clauseId": "tg26-c13-10",
+    "stem": "In electrophilic aromatic substitution of toluene, the methyl group generally directs incoming electrophiles where?",
+    "choices": [
+      "Meta only",
+      "Only to methyl carbon",
+      "Ortho and para positions",
+      "All ring positions equally"
+    ],
+    "correctIndex": 2,
+    "solution": "Methyl donation stabilises ortho/para arenium-ion intermediates relative to meta.",
+    "optionRationales": [
+      "Not the usual methyl directing effect",
+      "Ring substitution is specified",
+      "Methyl donation stabilises ortho/para arenium-ion intermediates relative to meta.",
+      "Positions are not equally favoured"
+    ],
+    "revision": "Electron-donating alkyl groups generally direct ortho/para.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-159",
+    "chapterId": "tg-chemistry-14",
+    "subject": "chemistry",
+    "clauseId": "tg26-c14-01",
+    "stem": "Which property distinguishes an ideal single crystal from an amorphous solid?",
+    "choices": [
+      "Absence of all local order",
+      "Every atom moves freely as a gas",
+      "No definable structure",
+      "Long-range periodic order"
+    ],
+    "correctIndex": 3,
+    "solution": "Crystals possess long-range translational order, whereas amorphous solids may retain short-range order.",
+    "optionRationales": [
+      "Amorphous materials can have local order",
+      "Solids are not gases",
+      "Crystal structure is definable",
+      "Crystals possess long-range translational order, whereas amorphous solids may retain short-range order."
+    ],
+    "revision": "Crystalline and amorphous solids differ in long-range order.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-160",
+    "chapterId": "tg-chemistry-14",
+    "subject": "chemistry",
+    "clauseId": "tg26-c14-05",
+    "stem": "What generally accounts for electrical conduction in a typical metal band model?",
+    "choices": [
+      "Available electronic states near the Fermi level",
+      "A completely filled band separated by a large gap with no available carriers",
+      "Only proton diffusion",
+      "The absence of electrons"
+    ],
+    "correctIndex": 0,
+    "solution": "Partly filled or overlapping bands provide accessible states for electrons under an electric field.",
+    "optionRationales": [
+      "Partly filled or overlapping bands provide accessible states for electrons under an electric field.",
+      "This resembles an insulating band structure",
+      "Metal conduction is electronic",
+      "Metals have electrons"
+    ],
+    "revision": "Conduction requires mobile carriers and accessible states.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-161",
+    "chapterId": "tg-chemistry-15",
+    "subject": "chemistry",
+    "clauseId": "tg26-c15-05",
+    "stem": "For reverse osmosis purification, what pressure must be applied to the concentrated side in the idealised membrane model?",
+    "choices": [
+      "Exactly zero",
+      "Greater than the osmotic pressure difference",
+      "Always less than osmotic pressure difference",
+      "Negative absolute pressure"
+    ],
+    "correctIndex": 1,
+    "solution": "Applied pressure exceeding osmotic pressure difference drives solvent against normal osmotic flow.",
+    "optionRationales": [
+      "Ordinary osmosis would occur",
+      "Applied pressure exceeding osmotic pressure difference drives solvent against normal osmotic flow.",
+      "Insufficient to reverse flow",
+      "Not the required physical mechanism"
+    ],
+    "revision": "Reverse osmosis drives solvent through a semipermeable membrane using pressure.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-162",
+    "chapterId": "tg-chemistry-16",
+    "subject": "chemistry",
+    "clauseId": "tg26-c16-05",
+    "stem": "Why does sacrificial zinc coating help protect iron from corrosion when electrically connected in a suitable electrolyte?",
+    "choices": [
+      "Zinc is more noble and forces iron to oxidise",
+      "Iron turns into zinc",
+      "Zinc is preferentially oxidised",
+      "Water can no longer exist nearby"
+    ],
+    "correctIndex": 2,
+    "solution": "Zinc is more readily oxidised and serves as a sacrificial anode.",
+    "optionRationales": [
+      "Reverses the electrochemical roles",
+      "No elemental transmutation",
+      "Zinc is more readily oxidised and serves as a sacrificial anode.",
+      "Electrolyte can still be present"
+    ],
+    "revision": "Sacrificial protection uses a more readily oxidised metal.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-163",
+    "chapterId": "tg-chemistry-17",
+    "subject": "chemistry",
+    "clauseId": "tg26-c17-02",
+    "stem": "Which feature generally distinguishes chemisorption from physisorption?",
+    "choices": [
+      "Only weak dispersion forces in every case",
+      "No dependence on surface chemistry",
+      "Always many identical layers",
+      "Formation of chemical bonds between adsorbate and surface"
+    ],
+    "correctIndex": 3,
+    "solution": "Chemisorption involves specific chemical bonding and often a higher adsorption enthalpy.",
+    "optionRationales": [
+      "Describes typical physisorption",
+      "Chemical specificity matters",
+      "Chemisorption is often limited to a monolayer",
+      "Chemisorption involves specific chemical bonding and often a higher adsorption enthalpy."
+    ],
+    "revision": "Physical and chemical adsorption differ in interaction strength and specificity.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-164",
+    "chapterId": "tg-chemistry-17",
+    "subject": "chemistry",
+    "clauseId": "tg26-c17-04",
+    "stem": "Which method removes small dissolved ions from a colloidal dispersion while retaining colloidal particles behind a suitable membrane?",
+    "choices": [
+      "Dialysis",
+      "Ordinary sedimentation alone",
+      "Combustion",
+      "Fractional distillation of the solid"
+    ],
+    "correctIndex": 0,
+    "solution": "Small ions diffuse through the dialysis membrane while colloidal particles are retained.",
+    "optionRationales": [
+      "Small ions diffuse through the dialysis membrane while colloidal particles are retained.",
+      "Does not selectively remove dissolved ions",
+      "Destroys the dispersion",
+      "Not the membrane separation described"
+    ],
+    "revision": "Dialysis purifies colloids by size-selective membrane transport.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-165",
+    "chapterId": "tg-chemistry-18",
+    "subject": "chemistry",
+    "clauseId": "tg26-c18-02",
+    "stem": "In the roasting of a metal sulfide ore, which change is commonly sought?",
+    "choices": [
+      "Conversion of oxide to sulfide by adding water",
+      "Conversion to oxide with release of sulfur dioxide",
+      "Formation of a noble gas from the metal",
+      "Removal of all oxygen by freezing"
+    ],
+    "correctIndex": 1,
+    "solution": "Roasting in air can oxidise sulfides to oxides and SO₂.",
+    "optionRationales": [
+      "Opposite conversion",
+      "Roasting in air can oxidise sulfides to oxides and SO₂.",
+      "Chemical processing does not transmute elements",
+      "Freezing is not roasting"
+    ],
+    "revision": "Roasting typically involves heating an ore in an oxidising atmosphere.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-166",
+    "chapterId": "tg-chemistry-19",
+    "subject": "chemistry",
+    "clauseId": "tg26-c19-02",
+    "stem": "In SO₂, what is sulfur's oxidation state assuming oxygen is −2?",
+    "choices": [
+      "−4",
+      "+2",
+      "+4",
+      "+6"
+    ],
+    "correctIndex": 2,
+    "solution": "Charge balance gives x+2(−2)=0, hence x=+4.",
+    "optionRationales": [
+      "Wrong sign",
+      "+2 gives net −2",
+      "Charge balance gives x+2(−2)=0, hence x=+4.",
+      "+6 gives net +2"
+    ],
+    "revision": "Oxidation numbers sum to the overall species charge.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-167",
+    "chapterId": "tg-chemistry-20",
+    "subject": "chemistry",
+    "clauseId": "tg26-c20-01",
+    "stem": "Why do many transition elements exhibit multiple oxidation states?",
+    "choices": [
+      "Only their inner 1s electrons participate",
+      "They have no valence electrons",
+      "Their nuclear charge changes in chemical reactions",
+      "Comparable energies of ns and (n−1)d electrons permit different bonding or electron removal patterns"
+    ],
+    "correctIndex": 3,
+    "solution": "Accessible s and d valence electrons contribute to variable oxidation states.",
+    "optionRationales": [
+      "Inner 1s electrons are not ordinary valence electrons",
+      "They possess valence electrons",
+      "Chemical reactions do not change proton count",
+      "Accessible s and d valence electrons contribute to variable oxidation states."
+    ],
+    "revision": "Transition-metal redox behaviour reflects accessible valence configurations.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-168",
+    "chapterId": "tg-chemistry-20",
+    "subject": "chemistry",
+    "clauseId": "tg26-c20-03",
+    "stem": "In acidic solution, Mn in MnO₄⁻ is reduced to Mn²⁺. How many electrons are gained per Mn?",
+    "choices": [
+      "5",
+      "2",
+      "7",
+      "3"
+    ],
+    "correctIndex": 0,
+    "solution": "Mn starts at +7 and ends at +2, gaining five electrons.",
+    "optionRationales": [
+      "Mn starts at +7 and ends at +2, gaining five electrons.",
+      "Final oxidation number alone",
+      "Initial oxidation number alone",
+      "Incorrect difference"
+    ],
+    "revision": "Electron transfer equals the change in oxidation number per atom.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-169",
+    "chapterId": "tg-chemistry-22",
+    "subject": "chemistry",
+    "clauseId": "tg26-c22-03",
+    "stem": "What does an enzyme generally do to the activation free energy of a reaction?",
+    "choices": [
+      "Raises it to force equilibrium",
+      "Lowers it by providing an alternative pathway",
+      "Changes the standard equilibrium constant at fixed temperature",
+      "Makes all reactions spontaneous"
+    ],
+    "correctIndex": 1,
+    "solution": "Catalysis reduces the kinetic barrier without changing overall thermodynamic equilibrium.",
+    "optionRationales": [
+      "Would usually slow reaction",
+      "Catalysis reduces the kinetic barrier without changing overall thermodynamic equilibrium.",
+      "Equilibrium constant is thermodynamic",
+      "Catalysis cannot make every reaction favourable"
+    ],
+    "revision": "Enzymes affect reaction rate rather than equilibrium position.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-170",
+    "chapterId": "tg-chemistry-22",
+    "subject": "chemistry",
+    "clauseId": "tg26-c22-06",
+    "stem": "Which is a peptide hormone that helps lower blood glucose in normal physiology?",
+    "choices": [
+      "Thyroxine",
+      "Testosterone",
+      "Insulin",
+      "Cortisol"
+    ],
+    "correctIndex": 2,
+    "solution": "Insulin is a peptide hormone promoting glucose uptake and storage in responsive tissues.",
+    "optionRationales": [
+      "An iodinated amino acid derivative",
+      "A steroid androgen",
+      "Insulin is a peptide hormone promoting glucose uptake and storage in responsive tissues.",
+      "A steroid glucocorticoid"
+    ],
+    "revision": "Hormones differ in molecular class, receptors and physiological action.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-171",
+    "chapterId": "tg-chemistry-23",
+    "subject": "chemistry",
+    "clauseId": "tg26-c23-01",
+    "stem": "Why can a competitive receptor antagonist reduce the effect of an agonist?",
+    "choices": [
+      "It permanently increases agonist concentration in all cases",
+      "It destroys every receptor immediately",
+      "It always activates the same receptor maximally",
+      "It competes for receptor binding without activating that receptor"
+    ],
+    "correctIndex": 3,
+    "solution": "A competitive antagonist occupies binding sites and reduces agonist occupancy under suitable conditions.",
+    "optionRationales": [
+      "Not the binding mechanism",
+      "Reversible competition need not destroy receptors",
+      "An antagonist does not activate like an agonist",
+      "A competitive antagonist occupies binding sites and reduces agonist occupancy under suitable conditions."
+    ],
+    "revision": "Drug action often depends on selective interaction with molecular targets.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-172",
+    "chapterId": "tg-chemistry-24",
+    "subject": "chemistry",
+    "clauseId": "tg26-c24-03",
+    "stem": "At the same pressure, which generally has the higher normal boiling point: chloromethane or 1-chloropropane?",
+    "choices": [
+      "1-Chloropropane",
+      "Chloromethane",
+      "They must have identical boiling points",
+      "Neither can exist as a liquid at any pressure"
+    ],
+    "correctIndex": 0,
+    "solution": "The larger 1-chloropropane molecule has stronger dispersion interactions, generally requiring a higher temperature to boil.",
+    "optionRationales": [
+      "The larger 1-chloropropane molecule has stronger dispersion interactions, generally requiring a higher temperature to boil.",
+      "Smaller molecule generally has weaker dispersion interactions",
+      "Same functional group does not imply identical boiling point",
+      "Both can be liquefied under suitable conditions"
+    ],
+    "revision": "For related haloalkanes, molecular size and shape affect dispersion forces and boiling point.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-173",
+    "chapterId": "tg-chemistry-24",
+    "subject": "chemistry",
+    "clauseId": "tg26-c24-06",
+    "stem": "Why is chlorobenzene less susceptible than a typical primary alkyl chloride to ordinary SN2 substitution?",
+    "choices": [
+      "Chlorobenzene contains no chlorine",
+      "The aryl C–Cl bond has partial double-bond character and backside substitution at sp² carbon is unfavourable",
+      "Its carbon–chlorine bond is purely ionic",
+      "The ring carbon is tetrahedral sp³"
+    ],
+    "correctIndex": 1,
+    "solution": "Resonance and aryl geometry disfavor ordinary SN2 substitution.",
+    "optionRationales": [
+      "Cl is present",
+      "Resonance and aryl geometry disfavor ordinary SN2 substitution.",
+      "The bond is covalent",
+      "The substituted ring carbon is sp²"
+    ],
+    "revision": "Aryl halides do not undergo ordinary alkyl SN2 readily.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-174",
+    "chapterId": "tg-chemistry-24",
+    "subject": "chemistry",
+    "clauseId": "tg26-c24-07",
+    "stem": "Why can persistent chlorofluorocarbons harm stratospheric ozone?",
+    "choices": [
+      "They directly create ozone with every collision",
+      "They contain no halogen atoms",
+      "UV photolysis releases chlorine radicals that catalytically destroy ozone",
+      "They only react with liquid water at ground level"
+    ],
+    "correctIndex": 2,
+    "solution": "Chlorine radicals participate in cycles converting ozone to oxygen while regenerating the radical.",
+    "optionRationales": [
+      "Opposite effect",
+      "CFCs contain chlorine and fluorine",
+      "Chlorine radicals participate in cycles converting ozone to oxygen while regenerating the radical.",
+      "They can reach the stratosphere"
+    ],
+    "revision": "Persistent halogen compounds may release catalytic radicals under stratospheric UV.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-175",
+    "chapterId": "tg-chemistry-25",
+    "subject": "chemistry",
+    "clauseId": "tg26-c25-02",
+    "stem": "Why is phenol more acidic than cyclohexanol?",
+    "choices": [
+      "Cyclohexanol lacks oxygen",
+      "Phenol has no acidic hydrogen",
+      "Cyclohexoxide is more resonance-stabilised",
+      "Phenoxide ion is resonance-stabilised"
+    ],
+    "correctIndex": 3,
+    "solution": "Phenoxide delocalises negative charge into the aromatic system.",
+    "optionRationales": [
+      "Cyclohexanol contains OH",
+      "Phenol has an OH proton",
+      "Cyclohexoxide lacks aromatic delocalisation",
+      "Phenoxide delocalises negative charge into the aromatic system."
+    ],
+    "revision": "Conjugate-base stability influences acidity.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-176",
+    "chapterId": "tg-chemistry-25",
+    "subject": "chemistry",
+    "clauseId": "tg26-c25-04",
+    "stem": "Under controlled oxidation of a primary alcohol, which product class can be obtained before further oxidation to acid?",
+    "choices": [
+      "Aldehyde",
+      "Ketone necessarily",
+      "Alkane",
+      "Ether necessarily"
+    ],
+    "correctIndex": 0,
+    "solution": "Primary alcohol oxidation can yield an aldehyde, which may oxidise further to acid.",
+    "optionRationales": [
+      "Primary alcohol oxidation can yield an aldehyde, which may oxidise further to acid.",
+      "Secondary alcohols typically yield ketones",
+      "Alkanes would require reduction or deoxygenation",
+      "Ether formation is not this oxidation"
+    ],
+    "revision": "Primary and secondary alcohol oxidation give different carbonyl products.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-chem-177",
+    "chapterId": "tg-chemistry-26",
+    "subject": "chemistry",
+    "clauseId": "tg26-c26-04",
+    "stem": "Which connectivity describes an alkyl isocyanide rather than an alkyl cyanide?",
+    "choices": [
+      "R–C≡N",
+      "R–N≡C",
+      "R–NH₂",
+      "R–OH"
+    ],
+    "correctIndex": 1,
+    "solution": "Isocyanides attach the alkyl group through nitrogen, whereas nitriles attach through carbon.",
+    "optionRationales": [
+      "This is a nitrile",
+      "Isocyanides attach the alkyl group through nitrogen, whereas nitriles attach through carbon.",
+      "Primary amine",
+      "Alcohol"
+    ],
+    "revision": "Cyanides and isocyanides are linkage isomers with different reactivity.",
+    "format": "application",
+    "difficulty": "application",
+    "targetSeconds": 75,
+    "review": "draft",
+    "publicationReady": false
+  }
+]

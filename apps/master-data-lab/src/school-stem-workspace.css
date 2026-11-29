@@ -1,0 +1,85 @@
+/* Scoped student workspace, independent of the public Academy theme. */
+.stem-workspace { --stem-ink:#18324b; --stem-accent:#086e78; --stem-surface:#f0f7f7; --stem-line:#cadde2; color:var(--stem-ink); }
+.stem-workspace .stem-hero { background:linear-gradient(120deg,#102e49,#075b64); color:#fff; border-radius:1.25rem; padding:clamp(1.25rem,4vw,2.8rem); margin-block-end:1.25rem; }
+.stem-workspace .stem-hero h1,.stem-workspace .stem-hero p { color:inherit; }
+.stem-workspace .stem-hero .eyebrow { color:#d2f5f0; letter-spacing:.12em; }
+.stem-workspace .stem-hero-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap:.65rem; margin-top:1.2rem; }
+.stem-workspace .stem-hero-summary > div { border:1px solid #ffffff66; border-radius:.8rem; padding:.75rem; background:#ffffff12; }
+.stem-workspace .stem-hero-summary strong { display:block; font-size:1.45rem; }
+.stem-workspace .stem-nav { display:flex; flex-wrap:wrap; gap:.55rem; padding:.8rem; background:var(--stem-surface); border:1px solid var(--stem-line); border-radius:1rem; margin-bottom:1rem; }
+.stem-workspace .stem-nav button { background:white; color:var(--stem-ink); border:1px solid #9bbac0; min-height:44px; padding:.65rem 1rem; border-radius:.7rem; font-weight:650; }
+.stem-workspace .stem-filter-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.7rem 1rem; }
+.stem-workspace .stem-filter-grid > * { min-width:0; }
+.stem-workspace .stem-filter-grid input,.stem-workspace .stem-filter-grid select { width:100%; max-width:100%; min-height:44px; }
+.stem-workspace .stem-lesson { border:1px solid var(--stem-line); border-radius:1.15rem; margin-block:1rem; padding:clamp(1rem,3vw,1.7rem); box-shadow:0 8px 22px #18324b0c; }
+.stem-workspace .stem-lesson-kicker { color:var(--stem-accent); font-size:.82rem; font-weight:700; letter-spacing:.045em; }
+.stem-workspace .stem-example,.stem-workspace .stem-investigation { border-radius:.8rem; padding:1rem; margin:1rem 0; background:#edf7f5; border-left:4px solid #087f8c; }
+.stem-workspace .stem-investigation { background:#fbf6e9; border-left-color:#95600c; }
+.stem-workspace .stem-example h3,.stem-workspace .stem-investigation h3 { margin-top:0; }
+.stem-workspace fieldset { border:1px solid #b7cbd2; border-radius:.75rem; padding:.8rem; overflow-wrap:anywhere; }
+.stem-workspace fieldset legend { font-weight:650; max-width:100%; }
+.stem-workspace fieldset label { min-height:44px; box-sizing:border-box; }
+.stem-workspace :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible { outline:3px solid #086e78; outline-offset:3px; }
+.stem-workspace .stem-focus-target:focus { outline:3px solid #086e78; outline-offset:4px; }
+.stem-workspace .stem-focus-target { scroll-margin-top:6rem; }
+.stem-workspace .stem-progress { width:100%; accent-color:#086e78; height:.7rem; }
+.stem-workspace .stem-empty { border:1px dashed #9bbac0; padding:1.2rem; border-radius:.8rem; }
+.stem-workspace .stem-review-note { color:#425c70; font-size:.9rem; }
+@media (prefers-reduced-motion:reduce) { .stem-workspace * { scroll-behavior:auto !important; } }
+
+/* Chapter-first student experience; the full catalogue remains an explicit review option. */
+.stem-workspace [hidden] { display:none !important; }
+.stem-workspace .stem-class-bar { display:flex; align-items:end; flex-wrap:wrap; gap:.7rem 1rem; padding:1rem; margin-bottom:1rem; border:1px solid var(--stem-line); border-radius:1rem; background:white; }
+.stem-workspace .stem-class-bar .inst-field { margin:0; flex:0 1 10rem; }
+.stem-workspace .stem-class-bar select { min-height:44px; }
+.stem-workspace .stem-class-bar p { flex:1 1 14rem; margin:0; padding-bottom:.6rem; }
+.stem-workspace .stem-class-bar button { min-height:44px; }
+.stem-workspace .stem-review-switch { font-size:.85rem; color:#425c70; background:white; border:1px solid var(--stem-line); }
+.stem-workspace .stem-nav button[aria-current="page"] { color:white; background:var(--stem-accent); border-color:var(--stem-accent); }
+.stem-workspace .stem-learning-grid { display:grid; grid-template-columns:minmax(0,17rem) minmax(0,1fr); gap:1.25rem; align-items:start; }
+.stem-workspace .stem-learning-grid:not(:has(.stem-chapter-list)) { grid-template-columns:minmax(0,1fr); }
+.stem-workspace .stem-chapter-browser { min-width:0; background:white; border:1px solid var(--stem-line); border-radius:1rem; padding:1rem; }
+.stem-workspace .stem-chapter-browser h3 { margin:0 0 .75rem; }
+.stem-workspace .stem-chapter-browser .stem-filter-grid { grid-template-columns:minmax(0,1fr); }
+.stem-workspace .stem-chapter-browser:not(:has(.stem-chapter-list)) .stem-filter-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.stem-workspace .stem-chapter-browser .inst-field { min-width:0; }
+.stem-workspace .stem-chapter-browser select { min-width:0; text-overflow:ellipsis; }
+.stem-workspace .stem-chapter-list,.stem-workspace .stem-concept-list { display:grid; gap:.35rem; max-height:19rem; overflow:auto; padding:.2rem; }
+.stem-workspace .stem-chapter-list button,.stem-workspace .stem-concept-list button { display:flex; align-items:center; text-align:left; gap:.55rem; justify-content:space-between; min-height:44px; padding:.65rem; border:1px solid #d8e4e7; border-radius:.65rem; background:#fff; color:var(--stem-ink); overflow-wrap:anywhere; }
+.stem-workspace .stem-chapter-list button small { color:#425c70; flex-shrink:0; font-size:.7rem; }
+.stem-workspace .stem-chapter-list button[aria-pressed="true"],.stem-workspace .stem-concept-list button[aria-pressed="true"] { border-color:var(--stem-accent); background:#e4f4f3; font-weight:700; }
+.stem-workspace .stem-concept-path { background:white; border:1px solid var(--stem-line); border-radius:1rem; padding:1rem; }
+.stem-workspace .stem-concept-path p { font-weight:700; color:var(--stem-accent); margin:0 0 .5rem; }
+.stem-workspace .stem-concept-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); max-height:12rem; }
+.stem-workspace .stem-concept-list button { justify-content:flex-start; }
+.stem-workspace .stem-concept-list button span { border-radius:50%; display:inline-flex; justify-content:center; align-items:center; background:#d7e9ea; width:1.6rem; height:1.6rem; flex:0 0 1.6rem; font-size:.8rem; }
+.stem-workspace .stem-lesson-pane { min-width:0; }
+.stem-workspace .stem-lesson h2 { font-size:clamp(1.4rem,2.5vw,2rem); line-height:1.25; }
+.stem-workspace .stem-thinking { border-left:4px solid #087f8c; background:#eff6f8; border-radius:.7rem; padding:1rem; margin:1rem 0; }
+.stem-workspace .stem-thinking h3 { margin-top:0; }
+.stem-workspace .stem-lesson svg[role="img"] { display:block; max-width:100%; width:min(100%,34rem); height:auto; max-height:300px; margin:.75rem auto; }
+@media(max-width:780px) {
+ .stem-workspace .stem-learning-grid { grid-template-columns:minmax(0,1fr); }
+ .stem-workspace .stem-chapter-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); max-height:11rem; }
+ .stem-workspace .stem-concept-list { max-height:10rem; }
+ .stem-workspace .stem-nav button { flex:1 1 9rem; }
+}
+@media print {
+ .stem-workspace .stem-learning-grid { display:block; }
+ .stem-workspace .stem-chapter-browser,.stem-workspace .stem-class-bar,.stem-workspace .stem-nav,.stem-workspace .stem-concept-path { display:none; }
+ .stem-workspace .stem-lesson svg[role="img"] { max-height:210px; max-width:95%; break-inside:avoid; }
+ .stem-workspace .stem-example,.stem-workspace .stem-investigation,.stem-workspace fieldset { break-inside:avoid; }
+}
+
+.stem-workspace .stem-concept-illustration { margin:1rem 0; padding:1rem; border:1px solid var(--stem-line); border-radius:.9rem; background:#f7fbfb; }
+.stem-workspace .stem-concept-illustration figcaption { font-size:.95rem; line-height:1.5; color:var(--stem-ink); }
+.stem-workspace .stem-practice-step { font-weight:700; color:var(--stem-accent); font-size:.9rem; }
+@media print { .stem-workspace .stem-concept-illustration { break-inside:avoid; } }
+
+.stem-workspace .stem-visual-example { margin:1rem 0 0; padding:clamp(.65rem,2vw,1.2rem); background:white; border:1px solid var(--stem-line); border-radius:.8rem; }
+.stem-workspace .stem-visual-example h3 { font-size:1.1rem; margin-bottom:.7rem; }
+.stem-workspace .stem-visual-example svg { background:#fff; }
+.stem-workspace .stem-worked-steps { padding-inline-start:1.5rem; line-height:1.6; }
+.stem-workspace .stem-worked-steps li { padding:.3rem 0; }
+.stem-workspace .stem-visual-example figcaption { color:var(--stem-ink); font-weight:650; font-size:.95rem; border-top:1px solid var(--stem-line); padding-top:.7rem; }
+@media print { .stem-workspace .stem-visual-example { break-inside:avoid; } }

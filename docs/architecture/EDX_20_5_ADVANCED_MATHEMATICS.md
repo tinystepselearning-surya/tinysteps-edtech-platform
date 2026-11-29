@@ -1,0 +1,9 @@
+# EDX 20.5 — Advanced Mathematics draft batch
+
+Base 308c617e59400cb205d2266e29f048c97bf28be9; Phase 20.3 Physics CI run 46235121781 passed. Chemistry Phase 20.4 CI was still in progress at branch creation; this Mathematics candidate intentionally branches from verified Physics, without inheriting the unverified Chemistry candidate. Later integration needs explicit approval and combined CI. No merge or deployment.
+
+Official 2026 Mathematics syllabus pages 9–12 visually inspected on 2026-11-29: https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf. 2027 syllabus listing https://jeeadv.ac.in/syllabus.html remains pending. Historical candidate only; exact clause-level reconciliation pending. Respect principal-value restrictions, positive-integral binomial indices, specified matrix orders and first-order ODE scope.
+
+20 lessons and 52 questions (32 numeric, 20 multiple-correct), including 12 challenge problems with alternate derivations or checking methods; 58 of 59 objective IDs have candidate associations. Associations do not prove full objective depth. Each lesson includes explanation, three reasoning steps, example, misconception, visual brief and linked practice. Some items are bridge-level and require difficulty calibration. Prior two Maths pilot questions remain separate. Visual briefs are not implemented simulations.
+
+Tests enforce draft gates, source links, scoring, answer diversity and numerical-key recomputation; numeric checks include some fixed analytical counts and do not establish independent mathematical proof or faculty approval. No shared files, public UI, routes, sitemap, workflows or production settings modified. Next: verify both subject candidates; propose explicit combined integration and full CI before Phase 20.6 visual models, assessment UI and publication gates.

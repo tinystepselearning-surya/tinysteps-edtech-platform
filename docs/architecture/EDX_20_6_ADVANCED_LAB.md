@@ -1,0 +1,9 @@
+# EDX 20.6 — Advanced scientific and mathematical lab
+
+Combined candidate starts from verified Mathematics 18861ddc7adc44d522fdbdc89ffbab0b8b74d4ea (CI 46237511964); exact four additive Chemistry files copied from verified c913b94890adeb9546ccf9dece628cecc01016dc (CI 46236875832) in commit 8d236dc700a37d72a42dbcfc604725c8905144e1. This is an integration candidate, not a Git merge or deployment. 79 lessons, 186 subject batch questions plus six pilot questions. No faculty approval or publication status changed.
+
+15 deterministic interactive chart models, five per subject. Each includes bounded controls, reset, computed metrics, formulas, assumptions, stable chapter/lesson/practice IDs and a learner prompt. Existing three Main models unchanged. Crystal density is a ratio plot, not a 3D lattice; ligand occupancy is discrete, not molecular rendering; spatial distance is a normal-coordinate projection, not a 3D scene. Remaining 64 historical visual briefs are not implemented, and some model concepts need deeper treatment. No official 2027 syllabus claim.
+
+Preview only: npm ci; npx vite apps/academy-public --host 127.0.0.1 --port 4176 --strictPort; open http://127.0.0.1:4176/?advancedLab=1. The development-only lazy gate is off by default, including regular local homepage; Vite production build has the gate disabled. No new indexable routes, sitemap changes or public answer-bank imports. Query switch is not authentication and must not be used as an access-control mechanism. No production deployment.
+
+Tests cover cross-subject draft linkage, formula anchors, exact critical boundary, finite outputs across all supported control grids, draft gates, and preview gate source. CI required for typecheck, build, existing browser/SEO regressions. Actual Advanced preview browser visual and keyboard review still required. Next: 20.7 configurable dual-paper practice engine with separate review and release gates.

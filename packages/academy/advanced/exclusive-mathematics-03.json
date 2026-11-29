@@ -1,0 +1,1040 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-exclusive-m-sets-functions-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "In a universe of 100 elements, |A|=52, |B|=48, |C|=40. Pairwise intersections have sizes 25, 20 and 18, and the triple intersection has size 10. How many elements belong to exactly one set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "63"
+        },
+        {
+          "id": "b",
+          "text": "44"
+        },
+        {
+          "id": "c",
+          "text": "87"
+        },
+        {
+          "id": "d",
+          "text": "47"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Exactly-one count is sum of single sizes minus twice the sum of pair sizes plus three times triple size: 140−126+30=44. A triple member contributes 3−6+3=0.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-sets-functions-04",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-sets-functions",
+      "conceptIds": [
+        "ja26-mathematics-sets-functions-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "How many integers k satisfy the equation floor(x)+|x−2|=k for at least one x in [0,4)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "2"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "For x∈[0,2), write x=n+t, 0≤t<1: expression=2−t ∈(1,2]. For x∈[2,4), expression=2n−2+t, giving [2,3) and [4,5). Attainable integers are 2 and 4 only.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-complex-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A complex number z not equal to −2 or 4 satisfies arg((z+2)/(z−4))=π/2, using the principal argument. Find the maximum possible magnitude of its imaginary part.",
+      "correct": "3",
+      "solution": "The angle between vectors z+2 and z−4 is a right angle. Equivalently Re((z+2)overline(z−4))=0 gives (x−1)²+y²=9. Positive imaginary part of the ratio selects the lower semicircle; at (1,−3) the ratio is +i. Thus |Im z|=3 at the lowest point.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-complex-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Let ω be a nonreal cube root of unity. Find |(2−ω)(2−ω²)|.",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "9"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "ω+ω²=−1, ω³=1. Product=4−2(−1)+1=7. Equivalently (2³−1)/(2−1)=7.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-quadratics-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Distinct nonzero roots α,β of x²−5x+3=0 are given. Find the sum of roots of the monic quadratic whose roots are α/β and β/α, multiplied by 3.",
+      "correct": "19",
+      "solution": "Sum=(α²+β²)/(αβ)=(25−6)/3=19/3; product=1. The scaled sum is 19.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-quadratics-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-quadratics",
+      "conceptIds": [
+        "ja26-mathematics-quadratics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "For real x, how many distinct solutions does √(x+6)=x have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3"
+        },
+        {
+          "id": "c",
+          "text": "1"
+        },
+        {
+          "id": "d",
+          "text": "0"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Squaring gives x²−x−6=0, roots 3 and −2. The original equation requires x≥0, so only 3 qualifies.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-progressions-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-progressions",
+      "conceptIds": [
+        "ja26-mathematics-progressions-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A geometric sequence has first term a>0 and common ratio 0<r<1. Its infinite sum is 12 and sum of squares of its terms is 48. Find r.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2/3"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "3/4"
+        },
+        {
+          "id": "d",
+          "text": "1/3"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "a/(1−r)=12, a²/(1−r²)=48. Divide the second by the square of first: (1−r)/(1+r)=1/3, giving r=1/2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-progressions-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-progressions",
+      "conceptIds": [
+        "ja26-mathematics-progressions-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Three positive numbers form a geometric progression with product 64 and arithmetic mean 5. Find the squared difference between the largest and smallest.",
+      "correct": "57",
+      "solution": "Middle term=4 and outer product=16. Outer sum=15−4=11, so squared difference=121−64=57.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-logarithms-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-logarithms",
+      "conceptIds": [
+        "ja26-mathematics-logarithms-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Solve log₂(x−1)+log₂(x+2)=3. How many real solutions exist?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "0"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Domain x>1. Product equals 8: x²+x−10=0, roots (−1±√41)/2. Only positive root exceeds 1; negative root is outside domain.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-logarithms-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-logarithms",
+      "conceptIds": [
+        "ja26-mathematics-logarithms-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For x>1, compare log_x(x+1) with log_(x+1)x. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first is greater than 1"
+        },
+        {
+          "id": "b",
+          "text": "Both are greater than 1"
+        },
+        {
+          "id": "c",
+          "text": "Their product is 1"
+        },
+        {
+          "id": "d",
+          "text": "The first is always smaller than the second"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Change base gives A=ln(x+1)/ln x>1; B=1/A<1. Hence product 1 and A>B.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-counting-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Six distinct people include A,B,C. How many linear arrangements have A before B, B before C, and A not adjacent to B?",
+      "options": [
+        {
+          "id": "a",
+          "text": "80"
+        },
+        {
+          "id": "b",
+          "text": "60"
+        },
+        {
+          "id": "c",
+          "text": "100"
+        },
+        {
+          "id": "d",
+          "text": "120"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Total with A<B<C is 6!/3!=120. Treat AB as an ordered block before C: 5!/2=60, leaving 60.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-binomial-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-binomial",
+      "conceptIds": [
+        "ja26-mathematics-binomial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "For (1+x)¹⁰, coefficients of x^r and x^(r+1) have ratio 4:7 in that order. Find r.",
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "5"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "2"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "C(10,r)/C(10,r+1)=(r+1)/(10−r)=4/7, so 7r+7=40−4r, giving r=3.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-matrices-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A 3×3 matrix has rows (2,3,4),(3,4,5),(4,5,7). Find its determinant.",
+      "correct": "-1",
+      "solution": "Subtract row1 from row2 and row2 original from row3, giving rows (2,3,4),(1,1,1),(1,1,2). Subtract row2 from row3, giving (0,0,1). Determinant of leading 2×2 is 2−3=−1.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-matrices-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A real 3×3 skew-symmetric matrix A has upper entries A₁₂=1,A₁₃=2,A₂₃=2. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "tr(A²)=−18"
+        },
+        {
+          "id": "b",
+          "text": "A is invertible"
+        },
+        {
+          "id": "c",
+          "text": "det A=0"
+        },
+        {
+          "id": "d",
+          "text": "A² is skew-symmetric"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Odd-order skew-symmetry implies det A=det(−A)=−det A. A² is symmetric; trace A²=−2(1²+2²+2²)=−18.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-probability-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Two boxes are chosen with probabilities 1/3 and 2/3. Box A has 2 red and 1 blue; B has 1 red and 3 blue. Two draws without replacement from the chosen box yield exactly one red. Find the posterior probability of A.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2/3"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "1/3"
+        },
+        {
+          "id": "d",
+          "text": "2/5"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Likelihood A=2/3, B=1/2. Weighted likelihoods 2/9 and 1/3; posterior=(2/9)/(5/9)=2/5.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-statistics-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-statistics",
+      "conceptIds": [
+        "ja26-mathematics-statistics-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Dataset X contains −2,0,2; dataset Y contains −3,0,3. Both have mean zero. Find Var(Y)/Var(X), using population variance.",
+      "options": [
+        {
+          "id": "a",
+          "text": "9/4"
+        },
+        {
+          "id": "b",
+          "text": "2"
+        },
+        {
+          "id": "c",
+          "text": "3/2"
+        },
+        {
+          "id": "d",
+          "text": "4/9"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Y=(3/2)X; variance scales by square of multiplier. Directly X variance 8/3 and Y variance 18/3; ratio 9/4.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-statistics-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-statistics",
+      "conceptIds": [
+        "ja26-mathematics-statistics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A dataset has mean 4 and population variance 9. Define new observations y=−2x+5. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "New variance is 36"
+        },
+        {
+          "id": "b",
+          "text": "New mean is −3"
+        },
+        {
+          "id": "c",
+          "text": "New standard deviation is −6"
+        },
+        {
+          "id": "d",
+          "text": "New variance is −18"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "E[y]=−2(4)+5=−3. Var(y)=4Var(x)=36. Standard deviation is nonnegative and equals 6.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-trigonometry-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "conceptIds": [
+        "ja26-mathematics-trigonometry-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "How many distinct solutions in [0,2π) satisfy sin(3x)=sin x?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5"
+        },
+        {
+          "id": "b",
+          "text": "8"
+        },
+        {
+          "id": "c",
+          "text": "6"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Difference=2cos2x sin x. sin x=0 gives 0,π; cos2x=0 gives π/4,3π/4,5π/4,7π/4. Sets are disjoint, giving 6.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-trigonometry-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-trigonometry",
+      "conceptIds": [
+        "ja26-mathematics-trigonometry-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "For real x, find maximum value of sin²x+sin x cos x+cos²x.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "3/2"
+        },
+        {
+          "id": "c",
+          "text": "√2"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Expression=1+(1/2)sin2x. Maximum 3/2 attained at x=π/4 modulo π.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-lines-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-lines",
+      "conceptIds": [
+        "ja26-mathematics-lines-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Point P divides segment A=(−2,1), B=(4,7) internally in ratio AP:PB=1:2. Shift the origin to P without rotating axes. Find squared distance of old origin from new origin.",
+      "correct": "9",
+      "solution": "Section formula P=(2A+B)/3=(0,3), so squared separation=9.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-lines-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-lines",
+      "conceptIds": [
+        "ja26-mathematics-lines-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Triangle vertices are A=(0,0), B=(8,0), C=(2,6). Find squared distance between circumcentre and orthocentre.",
+      "correct": "4",
+      "solution": "Circumcentre O=(4,2) from perpendicular bisectors. Altitude through C is x=2; slope AC=3 so altitude from B has slope −1/3, giving H=(2,2). Squared distance=4.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-circles-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-circles",
+      "conceptIds": [
+        "ja26-mathematics-circles-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Circle x²+y²=25 has a chord whose midpoint is (3,0). Find the chord's length.",
+      "options": [
+        {
+          "id": "a",
+          "text": "8"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "4"
+        },
+        {
+          "id": "d",
+          "text": "10"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "Radius to chord midpoint is perpendicular to chord. Half-length √(25−9)=4; full length 8.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-circles-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-circles",
+      "conceptIds": [
+        "ja26-mathematics-circles-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Find the radius squared of the circle passing through the intersections of x²+y²−4x=0 and x²+y²−4y=0 and also through (1,3).",
+      "correct": "2.5",
+      "solution": "Common points are (0,0),(2,2). General circle x²+y²+Dx+Ey=0 has D+E=−4. Point (1,3) gives D+3E=−10, so E=−3,D=−1. Radius²=(D²+E²)/4=2.5.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-conics-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "On the right branch of hyperbola x²/16−y²/9=1 a point has x=8. Find its distance from the right focus.",
+      "correct": "6",
+      "solution": "Here a=4,c=5,e=5/4; right directrix x=16/5. Distance to right focus is e(8−16/5)=6. Check y²=27, so distance √((8−5)²+27)=6.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-conics-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "For parabola y²=4x, normals at parameters t=1 and t=2 intersect at P. The normal is y=−tx+2t+t³. Find x-coordinate of P.",
+      "correct": "9",
+      "solution": "First normal y=−x+3; second y=−2x+12. Equate to get x=9, y=−6.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-spatial-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two parallel planes 2x−y+2z=3 and 4x−2y+4z=18 are given. Find their perpendicular separation.",
+      "correct": "2",
+      "solution": "Normalize second: 2x−y+2z=9. Distance |9−3|/√(4+1+4)=2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-spatial-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-spatial",
+      "conceptIds": [
+        "ja26-mathematics-spatial-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A line has direction vector (1,2,2); a plane has normal (2,1,2). Find 81 times squared sine of the acute angle between line and plane.",
+      "correct": "64",
+      "solution": "sinθ=|d·n|/(|d||n|)=|2+2+4|/(3×3)=8/9. Scaled square 64.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-differential-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "For curve y=x³−3x, find the x-coordinate greater than zero where its tangent is parallel to the line y=9x+1.",
+      "correct": "2",
+      "solution": "Derivative 3x²−3=9 implies x²=4. Positive x=2; the intercept of reference line is irrelevant.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-differential-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Polynomial f(x)=x⁵−5x+1 has derivative zero only at x=±1. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has exactly three real zeros by sign changes across intervals"
+        },
+        {
+          "id": "b",
+          "text": "It has at most three distinct real zeros by Rolle's theorem"
+        },
+        {
+          "id": "c",
+          "text": "Four distinct real zeros would be consistent with only two derivative zeros"
+        },
+        {
+          "id": "d",
+          "text": "It must have five distinct real roots"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "solution": "f′=5(x⁴−1) has exactly two real roots. Four distinct real zeros force at least three distinct derivative zeros. f(−1)=5, f(1)=−3, and opposite infinite-end signs yield one zero in each of three intervals.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-differential-04",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "For x∈[0,3], find the maximum of f(x)=x³−6x²+9x.",
+      "correct": "4",
+      "solution": "f′=3(x−1)(x−3), critical x=1,3. Values f(0)=0,f(1)=4,f(3)=0. Hence maximum 4, not simply the value at a stationary endpoint.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-integral-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "Evaluate ∫₀¹ x/(1+x²) dx divided by ln2.",
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "1/4"
+        },
+        {
+          "id": "d",
+          "text": "1"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Use u=1+x², du=2x dx. Integral=(1/2)ln2. This directly checks substitution and limits.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-integral-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Let f be continuous with f(x)+f(2−x)=x²+(2−x)². Find 3∫₀² f(x) dx.",
+      "correct": "8",
+      "solution": "By substitution, ∫₀² f(2−x)dx=∫₀² f(x)dx. Thus 2I=2∫₀²x²dx=16/3; I=8/3, scaled value 8.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-ode-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "For x>0, solve y′+y/x=2x with y(1)=1. Find y(2), rounded to six decimals.",
+      "correct": "2.833333",
+      "solution": "Integrating factor x: (xy)′=2x², hence xy=(2/3)x³+C. Initial condition gives C=1/3. y(2)=8/3+1/6=17/6.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-ode-03",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-ode",
+      "conceptIds": [
+        "ja26-mathematics-ode-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "Solve y′=−y² with y(0)=2. Which statements hold for the maximal interval of the solution containing 0?",
+      "options": [
+        {
+          "id": "a",
+          "text": "y=2/(1+2x)"
+        },
+        {
+          "id": "b",
+          "text": "It is defined at x=−1/2"
+        },
+        {
+          "id": "c",
+          "text": "The interval is (−1/2,∞)"
+        },
+        {
+          "id": "d",
+          "text": "The solution y=0 satisfies the initial condition"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Separation gives 1/y=x+1/2; solution has a pole at −1/2 and remains defined to the right. Equilibrium y=0 fails y(0)=2.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-vectors-01",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-vectors",
+      "conceptIds": [
+        "ja26-mathematics-vectors-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Vectors a=(2,1,2), b=(1,−2,2). Find squared area of the parallelogram spanned by them.",
+      "correct": "65",
+      "solution": "|a|²=9, |b|²=9, a·b=4. Cross-product square=81−16=65.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exclusive-m-vectors-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-vectors",
+      "conceptIds": [
+        "ja26-mathematics-vectors-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "For a=(1,0,2), b=(2,1,0), c=(0,3,1), find the absolute volume of the parallelepiped.",
+      "correct": "13",
+      "solution": "b×c=(1,−2,6). Dot a·(b×c)=1+12=13; absolute value is volume.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}

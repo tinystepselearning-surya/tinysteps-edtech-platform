@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-exp-p-energy-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-01",
+        "ja26-physics-energy-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 2 kg block moving at 6 m/s enters a horizontal rough strip of length 4 m with kinetic friction coefficient 0.25. It then moves onto a smooth horizontal surface and compresses an initially uncompressed spring of constant 8 N/m. Assume g=10 m/s² and that it remains on the smooth surface throughout compression. Find maximum compression in metres.",
+      "correct": "2",
+      "solution": "Initial kinetic energy=36 J. Friction removes μmgd=20 J, leaving 16 J. At maximum compression speed is zero, so ½kx²=16, giving x=2 m.",
+      "alternativeSolution": "The speed squared at the end of the rough strip is 36−2μgd=16; on the smooth spring segment energy gives x=v√(m/k)=2.",
+      "reasoning": "Identify energy changes across two different surface regimes.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-rotation-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-02",
+        "ja26-physics-rotation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A homogeneous solid sphere rolls without slipping from rest down a fixed incline with sinθ=3/5 and cosθ=4/5. Its moment of inertia is 2mR²/5. Find 70 times the minimum coefficient of static friction required for rolling without slipping.",
+      "correct": "15",
+      "solution": "Translation: mg sinθ−f=ma. Rotation: fR=(2mR²/5)(a/R), so f=2ma/5 and a=5g sinθ/7. Thus f=2mg sinθ/7. With N=mg cosθ, μ_min=(2/7)tanθ=3/14; 70μ_min=15.",
+      "alternativeSolution": "Use a=g sinθ/(1+I/(mR²)), then f=mg sinθ−ma; divide by the normal reaction.",
+      "reasoning": "Combine torque, translational dynamics and friction inequality.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-gravitation-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-01",
+        "ja26-physics-gravitation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A satellite in a circular orbit of radius r around a point-mass planet receives an instantaneous tangential impulse. Its speed becomes √(3GM/(2r)), where M is the planet mass. Neglect all other forces. Find the ratio of the greatest radius of its subsequent orbit to r.",
+      "correct": "3",
+      "solution": "Specific energy ε=3GM/(4r)−GM/r=−GM/(4r); specific angular momentum h=r√(3GM/(2r)). At a turning radius R, radial speed is zero and ε=h²/(2R²)−GM/R. With x=R/r this reduces to x²−4x+3=0. Roots 1 and 3; greatest radius is 3r.",
+      "alternativeSolution": "Semimajor axis from ε=−GM/(2a) is 2r. The impulse makes the original radius the periapsis, so apoapsis=2a−r=3r.",
+      "reasoning": "Apply conserved energy and angular momentum at radial turning points.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-thermal-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-03",
+        "ja26-physics-thermal-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "One mole of ideal monatomic gas undergoes a clockwise rectangular reversible cycle in the P–V plane: (V₀,P₀)→(V₀,2P₀)→(3V₀,2P₀)→(3V₀,P₀)→(V₀,P₀). Find 23 times the thermal efficiency of the cycle.",
+      "correct": "4",
+      "solution": "Net work=(2P₀−P₀)(3V₀−V₀)=2P₀V₀. Heat enters in the first constant-volume leg, Q₁=3P₀V₀/2, and second constant-pressure leg, Q₂=(5/2)×2P₀×2V₀=10P₀V₀. Total heat in=23P₀V₀/2, so η=4/23.",
+      "alternativeSolution": "Compute heat on each leg via ΔU+W, with U=3PV/2. The other two legs have negative heat, so Q_in is unchanged.",
+      "reasoning": "Distinguish net cycle work from total positive heat input.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-capacitors-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-01",
+        "ja26-physics-capacitors-02",
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An ideal 4 μF capacitor remains connected to a 10 V ideal voltage source. A dielectric of relative permittivity 3 is inserted quasistatically until it fills the gap completely. Neglect losses. Find the mechanical work, in μJ, done by the electric system on the external mechanism during insertion.",
+      "correct": "400",
+      "solution": "Capacitance rises 4→12 μF. Source supplies VΔQ=V²ΔC=800 μJ; field energy rises ½V²ΔC=400 μJ. Energy conservation leaves 400 μJ as mechanical work by the electrical system.",
+      "alternativeSolution": "At fixed voltage, the incremental mechanical work delivered is ½V²dC; integrate over the 8 μF increase.",
+      "reasoning": "Distinguish source energy, stored-field energy and mechanical work.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-magnetism-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A nonrelativistic positive ion passes undeflected through mutually perpendicular electric and magnetic fields of magnitudes 6000 V/m and 0.02 T, with velocity perpendicular to both. It then enters a region with only a perpendicular magnetic field 0.05 T and follows a circle of radius 0.12 m. Find its charge-to-mass ratio in units of 10⁶ C/kg.",
+      "correct": "50",
+      "solution": "Velocity selector gives v=E/B₁=300000 m/s. Circular motion gives q/m=v/(B₂r)=300000/0.006=5×10⁷ C/kg, or 50 in requested units.",
+      "alternativeSolution": "Equate electric and magnetic forces in selector, then magnetic force to centripetal force in analyzer; q/m=E/(B₁B₂r).",
+      "reasoning": "Infer an unknown particle property using two distinct field regimes.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-p-wave-optics-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-wave-optics",
+      "conceptIds": [
+        "ja26-physics-wave-optics-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A double-slit experiment uses wavelength 600 nm, slit separation 0.30 mm and screen distance 1.5 m. A uniform transparent sheet of thickness 12 μm and refractive index 1.5 covers one slit, with normal incidence. Neglect amplitude changes and use the paraxial approximation. Find the magnitude of displacement of the zero optical-path-difference fringe in mm.",
+      "correct": "30",
+      "solution": "Sheet adds optical path (n−1)t=6 μm=10λ. Fringe spacing λD/d=3 mm. Zero optical-path-difference fringe shifts by 10 spacings, or 30 mm.",
+      "alternativeSolution": "Balance geometrical path difference d x/D against sheet delay; |x|=(n−1)tD/d=0.03 m.",
+      "reasoning": "Link optical path delay to interference geometry.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-c-stoichiometry-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-stoichiometry",
+      "conceptIds": [
+        "ja26-chemistry-stoichiometry-01",
+        "ja26-chemistry-stoichiometry-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "In an idealized stoichiometric acid–base accounting model, 0.10 mol CO₃²⁻ and 0.05 mol HCO₃⁻ are present initially. Add 0.15 mol H⁺. Assume the first 0.10 mol H⁺ converts carbonate completely to bicarbonate and remaining H⁺ converts bicarbonate to CO₂ and water, ignoring equilibrium corrections. Find moles of bicarbonate remaining.",
+      "correct": "0.1",
+      "solution": "After first stage bicarbonate is .05+.10=.15 mol. Remaining acid=.05 mol consumes .05 mol bicarbonate; .10 mol remains.",
+      "alternativeSolution": "Total initial carbon=.15 mol, and second stage liberates .05 mol CO₂; remaining carbon as bicarbonate=.10 mol.",
+      "reasoning": "Track acid equivalents through consecutive neutralization steps.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-c-electrochem-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-electrochem",
+      "conceptIds": [
+        "ja26-chemistry-electrochem-01"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "At 298 K, a hypothetical two-electron galvanic reaction has standard cell voltage 0.118 V. Use E=E°−(0.059/n)log₁₀Q in volts. First find its equilibrium constant K, then consider Q=K/100. Find cell voltage at this Q in millivolts.",
+      "correct": "59",
+      "solution": "At equilibrium E=0, log K=nE°/.059=4, K=10000. Q=100; E=.118−(.059/2)×2=.059 V=59 mV.",
+      "alternativeSolution": "Eliminate E° using equilibrium: E=(.059/n)log(K/Q)=.059 V.",
+      "reasoning": "Use equilibrium condition and nonstandard reaction quotient together.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-c-kinetics-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-kinetics",
+      "conceptIds": [
+        "ja26-chemistry-kinetics-01",
+        "ja26-chemistry-kinetics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A undergoes two irreversible parallel first-order reactions A→B and A→C with rate constants k_B and k_C, where k_B=3k_C. Starting with 0.80 mol A and no products, find moles of B when 75% of A has reacted. Assume constant volume and no secondary reactions.",
+      "correct": "0.45",
+      "solution": "Total A consumed=.80×.75=.60 mol. Instantaneous product rates have constant ratio 3:1, so B receives 3/4 of consumed A: .45 mol.",
+      "alternativeSolution": "Integrating dB/dt=k_B A and dC/dt=k_C A gives B=3C. Since B+C=.60, B=.45.",
+      "reasoning": "Use competing kinetic rates and conservation of reacted material.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-c-coordination-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-coordination",
+      "conceptIds": [
+        "ja26-chemistry-coordination-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "For ideal octahedral d⁴ complexes compare high-spin t₂g³e_g¹ and low-spin t₂g⁴ configurations. Take each t₂g electron energy −0.4Δ, each e_g electron +0.6Δ, and pairing cost P per pair. Which statements hold in this simplified model?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The energy difference E_low−E_high=P−Δ."
+        },
+        {
+          "id": "b",
+          "text": "High-spin CFSE excluding pairing is −0.6Δ."
+        },
+        {
+          "id": "c",
+          "text": "Low-spin is lower in energy than high-spin if Δ<P."
+        },
+        {
+          "id": "d",
+          "text": "Low-spin has two unpaired electrons."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "High-spin energy=−1.2Δ+.6Δ=−.6Δ, no pair. Low-spin energy=−1.6Δ+P, with two unpaired electrons. Difference=P−Δ, so low spin favoured when Δ>P, not Δ<P.",
+      "alternativeSolution": "Count individual occupied levels and pairs, then subtract the total energies.",
+      "reasoning": "Connect electron occupancy, spin state and pairing energy.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-c-unsaturated-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-unsaturated",
+      "conceptIds": [
+        "ja26-chemistry-unsaturated-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Acyclic monoalkenes of molecular formula C₆H₁₂ give, on ideal reductive ozonolysis, formaldehyde and a single C₅H₁₀O ketone that gives a positive iodoform test. How many distinct constitutional structures of the parent alkene satisfy these conditions? Exclude stereoisomers.",
+      "correct": "2",
+      "solution": "Formaldehyde implies terminal CH₂=C(R)(R′). The ketone must be CH₃CO–C₃H₇; the three-carbon alkyl group is either n-propyl or isopropyl. The parent structures CH₂=C(CH₃)CH₂CH₂CH₃ and CH₂=C(CH₃)CH(CH₃)₂ are distinct. Total 2.",
+      "alternativeSolution": "Enumerate methyl ketones with five carbons: pentan-2-one and 3-methylbutan-2-one. Reverse the cleavage by reconnecting each carbonyl carbon to formaldehyde.",
+      "reasoning": "Combine cleavage evidence, functional-group test and constitutional enumeration.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-c-carbonyls-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carbonyls",
+      "conceptIds": [
+        "ja26-chemistry-carbonyls-02",
+        "ja26-chemistry-carbonyls-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An idealized mixture contains only ethanal and propanone. An aldehyde-selective quantitative oxidation indicates 0.12 mol ethanal. A separate equivalent sample gives 0.30 mol iodoform, with one mole iodoform per mole of either compound. Using molar masses 44 and 58 g/mol respectively, find mass of the mixture in grams.",
+      "correct": "15.72",
+      "solution": "Both compounds contribute one mole iodoform per mole, so total=.30 mol. Propanone=.30−.12=.18 mol. Mass=.12×44+.18×58=5.28+10.44=15.72 g.",
+      "alternativeSolution": "Solve the two linear observation equations n_ethanal=.12 and n_ethanal+n_propanone=.30; apply mass balance.",
+      "reasoning": "Interpret overlapping selective-test evidence and stoichiometry.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-c-carboxylic-02",
+      "subject": "chemistry",
+      "chapterId": "ja26-chemistry-carboxylic",
+      "conceptIds": [
+        "ja26-chemistry-carboxylic-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A hypothetical mixture of ethyl ethanoate and diethyl oxalate contains 0.20 mol total ester molecules. Complete alkaline hydrolysis consumes 0.30 mol OH⁻, one per ester group, with no other consumption. Using molar masses 88 and 146 g/mol respectively, find the initial mixture mass in grams.",
+      "correct": "23.4",
+      "solution": "Let x,y denote ester molecule amounts. x+y=.20, x+2y=.30, so y=.10 and x=.10. Mass=.10×88+.10×146=23.4 g.",
+      "alternativeSolution": "The extra .10 mol OH⁻ beyond one per molecule measures the diester amount directly.",
+      "reasoning": "Infer mixture composition from functional group equivalents.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-counting-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-counting",
+      "conceptIds": [
+        "ja26-mathematics-counting-01",
+        "ja26-mathematics-counting-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Eight distinct people A,B,C,D,E,F,G,H are arranged in a line. C and D must be adjacent, while A and B must not be adjacent and E and F must not be adjacent. Find the number of valid arrangements.",
+      "correct": "5280",
+      "solution": "Treat CD as one block with two orders. There are 7! placements. Exclude AB adjacency: 2×6!, and EF adjacency: 2×6!. Add back both adjacencies: 4×5!. Multiply by CD's two orders: 2(5040−1440−1440+480)=5280.",
+      "alternativeSolution": "Inclusion–exclusion over the two forbidden adjacency events within the CD-block arrangement space.",
+      "reasoning": "Combine required block, two forbidden events and overlap correction.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-probability-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-probability",
+      "conceptIds": [
+        "ja26-mathematics-probability-01",
+        "ja26-mathematics-probability-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Box A contains 3 red and 2 blue balls, box B contains 1 red and 4 blue balls. Choose a box uniformly, then draw two balls without replacement. Given exactly one red among those two balls, find the probability the third draw from the same box is red.",
+      "correct": "0.4",
+      "solution": "P(one red|A)=C(3,1)C(2,1)/C(5,2)=.6; for B=.4. Equal priors imply posterior A=.6. In A, 2 of 3 remaining balls are red; B has none. Predictive probability=.6×2/3=.4.",
+      "alternativeSolution": "Joint probability of the evidence and third red=.5×.6×2/3=.2; evidence probability=.5. Divide to get .4.",
+      "reasoning": "Use hypergeometric likelihood, posterior probability and updated sample composition.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-complex-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-complex",
+      "conceptIds": [
+        "ja26-mathematics-complex-02",
+        "ja26-mathematics-complex-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Let z₁,z₂,z₃ be the three complex cube roots of unity. A real number a>1 satisfies |a−z₁||a−z₂||a−z₃|=26. Find a.",
+      "correct": "3",
+      "solution": "Factor x³−1=∏(x−z_j). Taking modulus gives |a³−1|=26. Since a>1, a³=27, so a=3.",
+      "alternativeSolution": "One root is 1; the conjugate pair yields product of distances squared a²+a+1. Multiply (a−1)(a²+a+1)=26.",
+      "reasoning": "Connect roots-of-unity factorization and multiplicativity of modulus.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-matrices-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-matrices",
+      "conceptIds": [
+        "ja26-mathematics-matrices-01",
+        "ja26-mathematics-matrices-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For real t, let A(t) be a 3×3 matrix with diagonal entries t and every off-diagonal entry 1. The system A(t)x=(1,−1,0)ᵀ has infinitely many solutions for precisely one value of t. Find that value.",
+      "correct": "-2",
+      "solution": "A=(t−1)I+J, with J the all-ones matrix. Determinant=(t−1)²(t+2), so singular at 1 or −2. At t=1 all rows are equal, inconsistent with unequal RHS. At t=−2, RHS has zero sum and is in the plane on which A acts as −3I; a solution exists and nullspace contains (1,1,1). Thus t=−2.",
+      "alternativeSolution": "Subtract equations to get (t−1)(x₁−x₂)=2 and (t−1)(x₂−x₃)=−1. Sum equations to obtain (t+2)Σx=0. Only t=−2 allows one free common shift.",
+      "reasoning": "Use singularity conditions and compatibility, not determinant alone.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-conics-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-conics",
+      "conceptIds": [
+        "ja26-mathematics-conics-01",
+        "ja26-mathematics-conics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For the ellipse x²/25+y²/9=1, a point P in the first quadrant is at distance 3 from the right focus. Find 25 times the square of the slope of the tangent at P.",
+      "correct": "3",
+      "solution": "Foci at (±4,0), eccentricity 4/5. Distance to right focus=5−4x/5, so x=5/2. Then y²=9(1−1/4)=27/4. Implicit derivative y′=−9x/(25y), so 25y′²=25×81×(25/4)/(625×27/4)=3.",
+      "alternativeSolution": "Parametrize x=5cosθ,y=3sinθ. Focal distance yields cosθ=1/2; slope=−(3/5)cotθ, so 25 slope²=9/3=3.",
+      "reasoning": "Combine focal geometry, parameter or implicit tangent calculation.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-integral-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-integral",
+      "conceptIds": [
+        "ja26-mathematics-integral-03",
+        "ja26-mathematics-integral-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "For a positive a<4, the curve y=x²−a over 0≤x≤2 encloses equal geometric areas above and below the x-axis. Let S be the total geometric area. Find 243S².",
+      "correct": "1024",
+      "solution": "Equal positive and negative areas imply ∫₀²(x²−a)dx=0, so a=4/3. The zero is √a; S=2∫₀^√a(a−x²)dx=(4/3)a^(3/2). Thus S²=(16/9)(64/27)=1024/243; scaled result 1024.",
+      "alternativeSolution": "Use the signed-area condition first, then double the negative area computed from the antiderivative ax−x³/3.",
+      "reasoning": "Infer a parameter from signed integral and then compute absolute area.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-exp-m-differential-02",
+      "subject": "mathematics",
+      "chapterId": "ja26-mathematics-differential",
+      "conceptIds": [
+        "ja26-mathematics-differential-01",
+        "ja26-mathematics-differential-02",
+        "ja26-mathematics-differential-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Define f(x)=ax²+bx for x≤1 and f(x)=4ln x+3 for x>1. Suppose f is differentiable at 1. Find its minimum value on the closed interval [−2,2].",
+      "correct": "-1",
+      "solution": "Continuity gives a+b=3, derivative matching gives 2a+b=4, so a=1,b=2. On [−2,1], f=(x+1)²−1, min −1 at −1. On (1,2] the log branch increases from 3. Global min −1.",
+      "alternativeSolution": "Find the stationary point of the quadratic and compare with endpoints and the junction; the log branch has positive derivative.",
+      "reasoning": "Combine differentiability at a junction with constrained global optimization.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}
