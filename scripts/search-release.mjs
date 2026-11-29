@@ -5,6 +5,8 @@ import {resolve,sep} from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 export const origins=Object.freeze({academy:'https://academy.tinystepslearning.com',admissions:'https://admissions.tinystepslearning.com'});
+export const publicationPolicy=JSON.parse(readFileSync(new URL('../infrastructure/search/publication-policy.json',import.meta.url),'utf8'));
+const crawlerTokens=[...publicationPolicy.searchCrawlers,...publicationPolicy.userRetrievalAgents].map(s=>s.toLowerCase());
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const forbidden=p=>/(?:^|\/)(?:surya|admin|crm|review|preview|internal|owner|owner-portal|staff|dashboard|api|auth|login|private)(?:\/|$)/i.test(p);
 export function sitemapUrls(xml,origin){
@@ -29,11 +31,38 @@ function attrs(tag){return Object.fromEntries([...tag.matchAll(/([a-zA-Z][\w:-]*
 export function checkHtml(html,url){
  const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
  assert.ok(head,'Missing head: '+url);
- const robots=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).filter(a=>['robots','googlebot','bingbot','oai-searchbot'].includes(a.name?.toLowerCase()));
+ const robots=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).filter(a=>['robots',...crawlerTokens].includes(a.name?.toLowerCase()));
  assert.ok(robots.some(a=>a.name.toLowerCase()==='robots'&&/\bindex\b/i.test(a.content??'')),'Missing index policy: '+url);
  assert.ok(robots.every(a=>!/\b(?:noindex|none)\b/i.test(a.content??'')),'Noindex: '+url);
  const canon=[...head.matchAll(/<link\b[^>]*>/gi)].map(m=>attrs(m[0])).filter(a=>a.rel?.toLowerCase()==='canonical');
  assert.deepEqual(canon.map(a=>a.href),[url],'Canonical mismatch: '+url);
+}
+const plain=s=>s.replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/\s+/g,' ').trim();
+export function checkPublicContent(html,url){
+ const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]??'';
+ const titles=[...head.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map(m=>plain(m[1]));
+ assert.ok(titles.length===1&&titles[0], 'Missing or ambiguous title: '+url);
+ const descriptions=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).filter(a=>a.name?.toLowerCase()==='description').map(a=>plain(a.content??''));
+ assert.ok(descriptions.length===1&&descriptions[0],'Missing or ambiguous description: '+url);
+ const headings=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m=>plain(m[1]));
+ assert.ok(headings.length===1&&headings[0],'Missing or ambiguous H1: '+url);
+ const body=html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1]??'';
+ assert.ok(plain(body.replace(/<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)>/gi,'')).length>0,'Missing static body text: '+url);
+ const schemas=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>attrs(m[1]).type?.toLowerCase()==='application/ld+json');
+ for(const schema of schemas){try{const j=JSON.parse(schema[2]);assert.ok(j&&typeof j==='object');}catch{throw new Error('Invalid JSON-LD: '+url);}}
+ return {title:titles[0],description:descriptions[0],h1:headings[0],structuredData:schemas.length>0};
+}
+export function summarizeContent(rows){
+ const duplicates=key=>{
+  const map=new Map();for(const [url,row] of Object.entries(rows)){const value=row[key].toLowerCase().replace(/\s+/g,' ').trim();const urls=map.get(value)??[];urls.push(url);map.set(value,urls);}
+  return [...map.values()].filter(urls=>urls.length>1);
+ };
+ return {checked:Object.keys(rows).length,duplicateTitles:duplicates('title'),duplicateDescriptions:duplicates('description'),missingStructuredData:Object.entries(rows).filter(([,r])=>!r.structuredData).map(([u])=>u),semanticReviewRequired:true};
+}
+export function checkHeldHtml(html,path){
+ const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]??'';
+ const tags=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0]));
+ assert.ok(tags.some(a=>a.name?.toLowerCase()==='robots'&&/\bnoindex\b/i.test(a.content??'')),'Unsitemapped HTML lacks noindex: '+path);
 }
 export function checkRobots(text,origin,urls){
  const groups=[];let group=null;const maps=[];
@@ -43,12 +72,12 @@ export function checkRobots(text,origin,urls){
   const k=m[1].toLowerCase(),v=m[2];
   if(k==='sitemap'){maps.push(v);continue;}
   if(k==='user-agent'){
-   if(!group||group.rules.length){group={agents:[],rules:[]};groups.push(group);}
+   if(!group||group.hasRule){group={agents:[],rules:[],hasRule:false};groups.push(group);}
    group.agents.push(v.toLowerCase());
-  }else if((k==='allow'||k==='disallow')&&group&&v)group.rules.push({k,v});
+  }else if((k==='allow'||k==='disallow')&&group){group.hasRule=true;if(v)group.rules.push({k,v});}
  }
  assert.ok(maps.includes(origin+'/sitemap.xml'),'Missing sitemap declaration');
- for(const bot of ['googlebot','bingbot','oai-searchbot']){
+ for(const bot of crawlerTokens){
   const exact=groups.filter(g=>g.agents.includes(bot));
   const selected=exact.length?exact:groups.filter(g=>g.agents.includes('*'));
   for(const url of urls){
@@ -88,12 +117,15 @@ export function validateArtifact(site,dir,manifest,config){
   assert.equal(digest(bytes),sha256,'IndexNow key metadata hash mismatch');
   assert.equal(sha256,hashes.get(path),'IndexNow key missing from manifest hashes');
  }
+ const contentRows={};
+ const publicFiles=new Set(urls.map(pageFile));
+ for(const [p,h] of hashes){if(!p.endsWith('.html')||publicFiles.has(p))continue;const bytes=read(p);assert.equal(digest(bytes),h,'Manifest hash mismatch: '+p);checkHeldHtml(bytes.toString(),p);}
  const pages=Object.fromEntries(urls.map(url=>{
   const p=pageFile(url),bytes=read(p),hash=digest(bytes);
   assert.equal(hash,hashes.get(p),'Manifest hash mismatch: '+p);
-  checkHtml(bytes.toString(),url);return [url,hash];
+  checkHtml(bytes.toString(),url);contentRows[url]=checkPublicContent(bytes.toString(),url);return [url,hash];
  }));
- return {site,origin,sourceHead:manifest.sourceHead,urls:pages,sitemapHash:digest(xml),robotsHash:digest(robots)};
+ return {site,origin,sourceHead:manifest.sourceHead,urls:pages,sitemapHash:digest(xml),robotsHash:digest(robots),policyVersion:publicationPolicy.version,crawlerPolicy:{search:publicationPolicy.searchCrawlers,retrieval:publicationPolicy.userRetrievalAgents,robotsCompatibilityChecked:true,actualBotReachabilityVerified:false},contentQuality:summarizeContent(contentRows)};
 }
 export function delta(current,previous){
  assert.equal(previous.site,current.site,'Previous report site mismatch');assert.equal(previous.origin,current.origin,'Previous report origin mismatch');

@@ -42,7 +42,12 @@ export function enrichAggregate(path,html,layout='baseline'){
  const insert=layout==='r02'?appendR02:append;
  if(path===primary){
   const title='Academic results: source and data access';
-  const result=insert(html,'academic-data-access',title,'<p><strong>'+esc(datasetName)+'</strong></p><p>'+esc(datasetDescription)+'</p><p>'+esc(historical)+'</p><p>Source: '+brochureFacts.sources.map(s=>link(s.url,s.edition+' brochure (PDF)')).join(' · ')+'</p><p>'+link(datasetPath,'Download structured academic results (JSON)')+'</p>');
+  // Results-first R02 already has the single provenance section. Reuse it
+  // instead of appending another brochure-first section after counselling.
+  const existing=/<section class="content-section sr-results-section" id="section-5">[\s\S]*?<\/section>/;
+  const hasResults=layout==='r02'&&html.includes('class="sr-result-metrics"');
+  if(hasResults){assert.match(html,existing);assert.ok(!html.includes('id="academic-data-access"'));}
+  const result=hasResults?html.replace(existing,block=>'<div id="academic-data-access">'+block.replace('</section>','<p class="source-note">'+link(datasetPath,'Download structured academic results (JSON)')+'</p></section>')+'</div>'):insert(html,'academic-data-access',title,'<p><strong>'+esc(datasetName)+'</strong></p><p>'+esc(datasetDescription)+'</p><p>'+esc(historical)+'</p><p>Source: '+brochureFacts.sources.map(s=>link(s.url,s.edition+' brochure (PDF)')).join(' · ')+'</p><p>'+link(datasetPath,'Download structured academic results (JSON)')+'</p>');
   const pattern=/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;const matches=[...result.matchAll(pattern)];assert.equal(matches.length,1);
   return result.replace(pattern,(_,raw)=>{const graph=JSON.parse(raw);assert.ok(Array.isArray(graph['@graph']));graph['@graph'].push(datasetSchema());return '<script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>';});
  }

@@ -6,10 +6,10 @@ import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {planPostDeploy} from '../scripts/search-postdeploy.mjs';
 import {provision,writeIndexNowKey} from '../scripts/indexnow-key.mjs';
-import {origins,sitemapUrls,checkHtml,checkRobots,validateArtifact,delta} from '../scripts/search-release.mjs';
+import {origins,sitemapUrls,checkHtml,checkRobots,validateArtifact,delta,checkPublicContent,summarizeContent,checkHeldHtml,publicationPolicy} from '../scripts/search-release.mjs';
 const origin=origins.academy,home=origin+'/',other=origin+'/jee-main/';
 const xml=urls=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>\n';
-const html=url=>'<html><head><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"></head><body>Public</body></html>';
+const html=url=>'<html><head><title>Public topic</title><meta name="description" content="Useful explanation"><meta name="robots" content="index,follow"><link rel="canonical" href="'+url+'"></head><body><h1>Public topic</h1><p>Useful explanation</p></body></html>';
 const robots='User-agent: *\nAllow: /\nDisallow: /review/\nSitemap: '+origin+'/sitemap.xml\n';
 test('sitemap rejects duplicates, foreign hosts, private routes and query strings',()=>{
  assert.deepEqual(sitemapUrls(xml([home,other]),origin),[home,other]);
@@ -80,4 +80,24 @@ test('post-deployment planning is explicit, host scoped and preserves an existin
  assert.throws(()=>planPostDeploy('academy','site','manifest.json','config.json','state',['--deploy'],true));
  const next=planPostDeploy('admissions','site','manifest.json','config.json','state',['--submit'],true);
  assert.equal(next.submit,true);assert.equal(next.baseline,join('state','accepted.json'));
+});
+
+test('R12 crawler policy rejects search and retrieval blocks without changing training preferences',()=>{
+ for(const bot of [...publicationPolicy.searchCrawlers,...publicationPolicy.userRetrievalAgents]){
+  assert.throws(()=>checkRobots(robots+'User-agent: '+bot+'\nDisallow: /\n',origin,[home]));
+ }
+ checkRobots(robots+'User-agent: GPTBot\nDisallow: /\nUser-agent: ClaudeBot\nDisallow: /\n',origin,[home]);
+ checkRobots('User-agent: *\nDisallow: /\nUser-agent: OAI-SearchBot\nDisallow:\nUser-agent: Googlebot\nAllow: /\nUser-agent: Bingbot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: Claude-User\nAllow: /\nUser-agent: Perplexity-User\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n',origin,[home]);
+});
+test('R12 structural content checks and human-review report',()=>{
+ const row=checkPublicContent(html(home),home);
+ assert.equal(row.title,'Public topic');
+ assert.throws(()=>checkPublicContent(html(home).replace('<title>Public topic</title>',''),home));
+ assert.throws(()=>checkPublicContent(html(home).replace('<h1>Public topic</h1>',''),home));
+ assert.throws(()=>checkPublicContent(html(home).replace('</head>','<script type="application/ld+json">{broken}</script></head>'),home));
+ const summary=summarizeContent({[home]:row,[other]:row});
+ assert.equal(summary.duplicateTitles.length,1);assert.equal(summary.duplicateDescriptions.length,1);
+ assert.equal(summary.missingStructuredData.length,2);
+ assert.throws(()=>checkHeldHtml(html(home),'held/index.html'));
+ checkHeldHtml(html(home).replace('index,follow','noindex,follow'),'held/index.html');
 });
