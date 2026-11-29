@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {reconcileNeetCohort} from './reconcile-academy-neet-cohort.mjs';
 import {provisionalApInputs,verifyProvisionalScope} from '../packages/academy/site/provisional-release-scope.mjs';
@@ -107,6 +108,11 @@ try{
   result.syntheticSourceHead=current;result.unifiedFoundationHead=report.foundationCheckout;result.reconciledTree=report.reconciledTree;
   writeFileSync(join(releaseDir,'release.json'),JSON.stringify(result,null,2)+'\n');
   step.status='passed';save();
+  const ownerStep={label:'six-programme owner-review package',status:'started'};report.steps.push(ownerStep);save();
+  const ownerScript=join(worktree,'scripts/build-academy-owner-preview.mjs');
+  const {buildOwnerPreview}=await import(pathToFileURL(ownerScript).href);
+  const owner=await buildOwnerPreview({root:worktree,releaseDir,candidate:result});
+  report.ownerPreview={routes:owner.routes,programmes:owner.programmes,deployAuthorized:false};ownerStep.status='passed';save();
  }
 }catch(error){report.error=String(error);save();throw error;}
 finally{if(worktreeCreated)git(['worktree','remove','--force',worktree]);rmSync(temporary,{recursive:true,force:true});console.log(JSON.stringify(report,null,2));}
