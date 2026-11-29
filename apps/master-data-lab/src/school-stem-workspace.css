@@ -83,3 +83,13 @@
 .stem-workspace .stem-worked-steps li { padding:.3rem 0; }
 .stem-workspace .stem-visual-example figcaption { color:var(--stem-ink); font-weight:650; font-size:.95rem; border-top:1px solid var(--stem-line); padding-top:.7rem; }
 @media print { .stem-workspace .stem-visual-example { break-inside:avoid; } }
+
+.stem-workspace .stem-walkthrough-count { font-weight:650; color:var(--stem-accent); font-size:.875rem; margin:.7rem 0 .2rem; }
+.stem-workspace .stem-walkthrough-controls { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+.stem-workspace .stem-walkthrough-controls button { min-height:44px; padding:.55rem .75rem; border-radius:.55rem; border:1px solid var(--stem-line); background:#f0f7f7; color:var(--stem-ink); font-weight:600; }
+.stem-workspace .stem-walkthrough-controls button:disabled { opacity:.6; cursor:default; }
+@media print {
+ .stem-workspace .stem-concept-figure li[hidden] { display:list-item !important; }
+ .stem-workspace .stem-concept-figure figcaption[hidden] { display:block !important; }
+ .stem-workspace .stem-walkthrough-controls,.stem-workspace .stem-walkthrough-count { display:none !important; }
+}
