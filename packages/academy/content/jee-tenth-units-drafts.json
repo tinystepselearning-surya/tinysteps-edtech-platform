@@ -380,7 +380,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find the distance between (−2,1) and (4,9).",
-      "solution": "Δx=6 and Δy=8. Pythagoras gives √(36+64)=10.",
+      "solution": "Subtract corresponding coordinates to get the displacement (6,8). Its Euclidean length is √(6²+8²)=√100=10. The signs of coordinate differences do not affect the squared distance.",
       "answer": {
         "type": "numeric",
         "value": "10"
@@ -401,29 +401,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "R divides the segment from P=(0,2) to Q=(9,8) with PR:RQ=2:1. Find R.",
-      "solution": "R=(P+2Q)/3=(6,6). Check that the displacement PR is two thirds of PQ.",
+      "solution": "Internal division with PR:RQ=2:1 puts R two thirds of the way from P to Q. The displacement Q−P=(9,6); adding two thirds of it to P gives (0,2)+(6,4)=(6,6).",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "(3,4)",
-            "rationale": "This reverses the endpoint weights."
+            "rationale": "This point is one third of the way from P, reversing the specified ratio."
           },
           {
             "id": "choice-2",
             "text": "(6,6)",
-            "rationale": "Correct: R is two thirds of the way from P to Q."
+            "rationale": "Two thirds of the displacement from P gives exactly (6,6)."
           },
           {
             "id": "choice-3",
             "text": "(4.5,5)",
-            "rationale": "This is the midpoint, not the 2:1 division."
+            "rationale": "This is the midpoint and would require an equal division ratio."
           },
           {
             "id": "choice-4",
             "text": "(9,8)",
-            "rationale": "This is endpoint Q."
+            "rationale": "This is endpoint Q rather than an internal division point."
           }
         ],
         "correctId": "choice-2"
@@ -444,7 +444,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find the distance from (2,3) to 3x+4y−3=0.",
-      "solution": "Absolute numerator=|6+12−3|=15. Normal length=√(9+16)=5. Distance=3.",
+      "solution": "For Ax+By+C=0, perpendicular distance is |Ax₀+By₀+C|/√(A²+B²). The numerator is |6+12−3|=15 and the normal length is 5. Thus the distance is 3 units.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -465,29 +465,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A=(0,0), B=(8,0), C=(0,6). Where is the circumcentre?",
-      "solution": "The triangle is right-angled at A. The hypotenuse midpoint is (4,3), at distance 5 from each vertex.",
+      "solution": "The sides from A lie along perpendicular coordinate axes, making A a right angle. The circumcentre of a right triangle is the midpoint of its hypotenuse BC. That midpoint is (4,3), at distance 5 from all three vertices.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "(0,0)",
-            "rationale": "This is the orthocentre."
+            "rationale": "A vertex cannot be equidistant from all three distinct vertices."
           },
           {
             "id": "choice-2",
             "text": "(8/3,2)",
-            "rationale": "This is the centroid."
+            "rationale": "This is the centroid, not the centre of the circumcircle."
           },
           {
             "id": "choice-3",
             "text": "(4,3)",
-            "rationale": "Correct: midpoint of hypotenuse BC."
+            "rationale": "The hypotenuse midpoint is equidistant from A, B and C."
           },
           {
             "id": "choice-4",
             "text": "(8,6)",
-            "rationale": "This point is not equidistant from all vertices."
+            "rationale": "Its distances from the three vertices are not all equal."
           }
         ],
         "correctId": "choice-3"
@@ -509,7 +509,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For x²+y²−4x−6y=12 and the line y=3, find the larger x-coordinate of their intersection.",
-      "solution": "Complete squares: (x−2)²+(y−3)²=25. Set y=3 to obtain x−2=±5; x=7 or −3. Larger x=7.",
+      "solution": "Complete squares to obtain (x−2)²+(y−3)²=25. On the line y=3, the equation reduces to (x−2)²=25. Hence x=2±5, giving −3 and 7. The larger intersection coordinate is 7.",
       "answer": {
         "type": "numeric",
         "value": "7"
@@ -530,29 +530,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which conic has equation x²/16−y²/9=1, and what is the distance from its centre to either focus?",
-      "solution": "The opposite signs identify a hyperbola with transverse axis along x. Its focal distance satisfies c²=a²+b²=16+9=25.",
+      "solution": "The equation has opposite signs on the squared coordinates and matches x²/a²−y²/b²=1 with a²=16, b²=9. For this horizontal hyperbola c²=a²+b²=25, so each focus is 5 units from the centre.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Ellipse, 5",
-            "rationale": "The minus sign excludes the standard ellipse."
+            "rationale": "An ellipse has like signs on its two squared-coordinate terms."
           },
           {
             "id": "choice-2",
             "text": "Hyperbola, √7",
-            "rationale": "This incorrectly uses the ellipse focal relation."
+            "rationale": "Subtracting b² from a² uses the ellipse focal-distance rule."
           },
           {
             "id": "choice-3",
             "text": "Parabola, 4",
-            "rationale": "Both variables are squared."
+            "rationale": "A standard parabola has only one squared-coordinate term."
           },
           {
             "id": "choice-4",
             "text": "Hyperbola, 5",
-            "rationale": "Correct: c²=16+9=25."
+            "rationale": "The hyperbola rule gives c=√(16+9)=5."
           }
         ],
         "correctId": "choice-4"
@@ -573,7 +573,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "A 2 kg mass is attached to an ideal spring of constant 50 N/m. Find angular frequency in rad/s.",
-      "solution": "ω=√(k/m)=√(50/2)=5 rad/s.",
+      "solution": "For an ideal mass-spring oscillator the angular frequency is ω=√(k/m). Here the restoring coefficient divided by mass is 50/2=25 s⁻²; taking its square root gives 5 rad/s. Ordinary frequency would be ω/(2π).",
       "answer": {
         "type": "numeric",
         "value": "5"
@@ -593,30 +593,30 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "An undamped oscillator is at its positive maximum displacement. Which statement is correct?",
-      "solution": "At x=A the speed is zero and acceleration is −ω²A; the acceleration magnitude is greatest.",
+      "stem": "An ideal simple harmonic oscillator is at its positive maximum displacement. Which statement is correct?",
+      "solution": "For simple harmonic motion, a=−ω²x and v²=ω²(A²−x²). At x=+A the speed is zero, while acceleration is −ω²A, directed toward equilibrium and maximal in magnitude.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Speed zero; acceleration negative and maximum in magnitude",
-            "rationale": "Correct: a=−ω²A."
+            "rationale": "At the positive turning point velocity is zero and acceleration is −ω²A."
           },
           {
             "id": "choice-2",
             "text": "Speed maximum; acceleration zero",
-            "rationale": "This describes equilibrium."
+            "rationale": "Maximum speed and zero acceleration occur at equilibrium, not at +A."
           },
           {
             "id": "choice-3",
             "text": "Both speed and acceleration zero",
-            "rationale": "Restoring acceleration remains nonzero."
+            "rationale": "Velocity vanishes at the turning point, but the restoring acceleration does not."
           },
           {
             "id": "choice-4",
             "text": "Speed zero; acceleration positive",
-            "rationale": "Acceleration points toward equilibrium."
+            "rationale": "Restoring acceleration at positive displacement points in the negative direction."
           }
         ],
         "correctId": "choice-1"
@@ -637,7 +637,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For an ideal spring oscillator with k=200 N/m and A=0.2 m, find kinetic energy in joules at x=0.1 m.",
-      "solution": "E=200×0.04/2=4 J. U=200×0.01/2=1 J. K=E−U=3 J.",
+      "solution": "Total energy is kA²/2=200×0.2²/2=4 J. At x=0.1 m the spring potential energy is kx²/2=1 J. Conservation of mechanical energy gives kinetic energy 4−1=3 J.",
       "answer": {
         "type": "numeric",
         "value": "3"
@@ -658,29 +658,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For y=0.02 sin(4πx+20πt) in SI units, identify propagation direction and speed.",
-      "solution": "A constant phase satisfies 4πx+20πt=constant. Hence dx/dt=−5 m/s.",
+      "solution": "A fixed phase satisfies 4πx+20πt=constant. Differentiating gives 4π dx/dt+20π=0, or dx/dt=−5 m/s. The negative sign specifies direction; the speed magnitude is 5 m/s.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Positive x, 5 m/s",
-            "rationale": "The plus sign corresponds to negative x."
+            "rationale": "The magnitude is right but the plus sign in the phase implies negative-x propagation."
           },
           {
             "id": "choice-2",
             "text": "Negative x, 5 m/s",
-            "rationale": "Correct: constant phase gives dx/dt=−20π/(4π)."
+            "rationale": "Keeping phase fixed gives dx/dt=−20π/(4π)=−5 m/s."
           },
           {
             "id": "choice-3",
             "text": "Negative x, 20π m/s",
-            "rationale": "20π is angular frequency, not propagation speed."
+            "rationale": "20π is angular frequency in rad/s, not propagation speed."
           },
           {
             "id": "choice-4",
             "text": "Positive x, 0.2 m/s",
-            "rationale": "This uses an inverted ratio and incorrect direction."
+            "rationale": "This uses the reciprocal ratio and reverses the propagation direction."
           }
         ],
         "correctId": "choice-2"
@@ -701,7 +701,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "An ideal closed-open pipe of length 0.5 m has sound speed 340 m/s. Find the second allowed resonance frequency in Hz.",
-      "solution": "The fundamental is v/(4L)=170 Hz. Only odd harmonics are allowed, so the second allowed resonance is 3×170=510 Hz.",
+      "solution": "A closed-open pipe has a displacement node at the closed end and an antinode at the open end. Allowed frequencies are nv/(4L) for odd positive n. The second allowed resonance uses n=3, so f=3×340/(4×0.5)=510 Hz.",
       "answer": {
         "type": "numeric",
         "value": "510"
@@ -722,30 +722,30 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "A fixed string of length 0.8 m has wave speed 128 m/s. Its third harmonic interferes with a 244 Hz source. What is the beat frequency?",
-      "solution": "Fundamental=128/(2×0.8)=80 Hz. Third harmonic=240 Hz. Beat frequency=|244−240|=4 Hz.",
+      "stem": "A string fixed at both ends has length 0.8 m and wave speed 128 m/s. Its third harmonic interferes with a 244 Hz source. What is the beat frequency?",
+      "solution": "For a string fixed at both ends, the fundamental is v/(2L)=128/1.6=80 Hz. The third harmonic is 240 Hz. Beats occur at the magnitude of the frequency difference, |244−240|=4 Hz.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "80 Hz",
-            "rationale": "This is the fundamental frequency."
+            "rationale": "80 Hz is the fundamental of the string, not the beat frequency."
           },
           {
             "id": "choice-2",
             "text": "164 Hz",
-            "rationale": "This subtracts the fundamental rather than the third harmonic."
+            "rationale": "This subtracts the fundamental rather than the third harmonic from 244 Hz."
           },
           {
             "id": "choice-3",
             "text": "4 Hz",
-            "rationale": "Correct: third harmonic is 240 Hz."
+            "rationale": "The frequency difference between 244 Hz and 240 Hz is 4 Hz."
           },
           {
             "id": "choice-4",
             "text": "484 Hz",
-            "rationale": "Beat frequency is the difference, not the sum."
+            "rationale": "This adds the frequencies instead of taking their absolute difference."
           }
         ],
         "correctId": "choice-3"
@@ -766,29 +766,29 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "An atom has outer configuration ns²np⁵ (n≥2). Which group is it in?",
-      "solution": "For p-block groups 13–18, the group number is 10 plus the typical valence electron count. ns²np⁵ has seven.",
+      "solution": "The valence configuration ns²np⁵ contains seven electrons. In the main-group p block, groups 13 through 18 correspond to three through eight valence electrons. Seven therefore identifies group 17, the halogens.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Group 15",
-            "rationale": "Group 15 typically has np³."
+            "rationale": "Group 15 corresponds to the ns²np³ valence configuration."
           },
           {
             "id": "choice-2",
             "text": "Group 16",
-            "rationale": "Group 16 typically has np⁴."
+            "rationale": "Group 16 corresponds to the ns²np⁴ valence configuration."
           },
           {
             "id": "choice-3",
             "text": "Group 18",
-            "rationale": "Group 18 typically has np⁶, except helium."
+            "rationale": "Group 18 generally has a filled ns²np⁶ valence shell, apart from helium."
           },
           {
             "id": "choice-4",
             "text": "Group 17",
-            "rationale": "Correct: seven valence electrons."
+            "rationale": "Group 17 has the seven-electron ns²np⁵ valence configuration."
           }
         ],
         "correctId": "choice-4"
@@ -809,7 +809,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find the oxidation number of sulfur in neutral SO₃, taking oxygen as −2.",
-      "solution": "Let sulfur be x. x+3(−2)=0, so x=+6.",
+      "solution": "In neutral SO₃, the oxidation numbers sum to zero. Assign oxygen −2 as specified and let sulfur be x: x+3(−2)=0. Solving gives sulfur oxidation number +6, a formal bookkeeping value.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -830,29 +830,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Which pair illustrates the greater relative stability of a lower oxidation state in heavier group 14 chemistry?",
-      "solution": "The ns² pair becomes less available for bonding in heavier congeners; Pb(II) is relatively stable. Conditions still matter.",
+      "solution": "Down group 14, the valence ns² pair tends to be less available for bonding. Consequently the +2 oxidation state becomes relatively more stable for heavier members such as lead. This is a trend, with actual stability depending on the chemical environment.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Pb(II) compared with Pb(IV)",
-            "rationale": "Correct: the lower state is increasingly favoured down the group."
+            "rationale": "Lead is a heavy group 14 element for which the +2 state is relatively favoured."
           },
           {
             "id": "choice-2",
             "text": "C(II) compared with C(IV)",
-            "rationale": "This does not illustrate the heavier-element trend."
+            "rationale": "Carbon is the lightest group 14 member and does not illustrate the heavy-element trend."
           },
           {
             "id": "choice-3",
             "text": "F(I) compared with F(−I)",
-            "rationale": "Fluorine has oxidation number −1 in compounds."
+            "rationale": "Fluorine belongs to group 17, not group 14."
           },
           {
             "id": "choice-4",
             "text": "Ne(II) compared with Ne(IV)",
-            "rationale": "These are not common neon oxidation states."
+            "rationale": "Neon is a noble gas, not a group 14 element."
           }
         ],
         "correctId": "choice-1"
@@ -873,29 +873,29 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Why does water have a substantially higher normal boiling point than H₂S?",
-      "solution": "Hydrogen bonding between water molecules requires additional energy to overcome during vaporisation.",
+      "solution": "Water molecules form extensive intermolecular hydrogen bonds because of polar O–H bonds and oxygen lone pairs. These attractions require considerable energy to overcome during vaporisation. H₂S does not form comparably strong conventional hydrogen bonds.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "Water has greater molar mass",
-            "rationale": "Water has lower molar mass."
+            "rationale": "H₂S has greater molar mass than water, so this reverses the mass comparison."
           },
           {
             "id": "choice-2",
             "text": "Water forms strong intermolecular hydrogen bonds",
-            "rationale": "Correct: intermolecular association raises its boiling point."
+            "rationale": "Intermolecular hydrogen bonding substantially raises water's boiling point."
           },
           {
             "id": "choice-3",
             "text": "H₂S is nonpolar",
-            "rationale": "H₂S is bent and polar."
+            "rationale": "H₂S is bent and polar, even though its intermolecular attractions are weaker."
           },
           {
             "id": "choice-4",
             "text": "Water has ionic O−H bonds",
-            "rationale": "O−H bonds are polar covalent."
+            "rationale": "The O–H bonds in water are polar covalent, not ionic."
           }
         ],
         "correctId": "choice-2"
@@ -916,29 +916,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which explanation best connects nitrogen's strong N≡N bond with first-element behaviour?",
-      "solution": "N₂ has one σ and two π bonds; effective overlap of compact 2p orbitals contributes to strong multiple bonding.",
+      "solution": "Nitrogen atoms use their compact valence 2p orbitals to achieve effective side-on overlap. The N≡N bond contains one sigma and two pi bonds. This strong multiple bonding is a characteristic contrast with many heavier group members.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "A larger atomic radius always strengthens π overlap",
-            "rationale": "Large diffuse orbitals do not guarantee strong overlap."
+            "rationale": "A larger radius does not automatically improve side-on pi overlap."
           },
           {
             "id": "choice-2",
             "text": "Nitrogen uses occupied 3d orbitals to form its triple bond",
-            "rationale": "Nitrogen's valence shell is n=2."
+            "rationale": "Ground-state nitrogen has no occupied 3d valence orbitals for this bond."
           },
           {
             "id": "choice-3",
             "text": "Compact 2p orbitals overlap effectively for π bonding",
-            "rationale": "Correct: the short bond allows effective lateral overlap."
+            "rationale": "Compact 2p orbitals give effective side-on overlap in the pi bonds."
           },
           {
             "id": "choice-4",
             "text": "Nitrogen has a completely filled p subshell",
-            "rationale": "Its ground-state valence configuration is 2s²2p³."
+            "rationale": "Nitrogen has a half-filled 2p subshell, not a completely filled one."
           }
         ],
         "correctId": "choice-3"
@@ -960,29 +960,29 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "Which statement is scientifically defensible?",
-      "solution": "Different periodic trends have different physical causes. The statement distinguishes effective 2p overlap from the relative availability of ns² electrons.",
+      "solution": "Different periodic trends have different origins. Compact second-period orbitals favour effective pi overlap, whereas the inert-pair trend concerns reduced availability of valence ns² electrons in heavier p-block elements. Neither principle is an exceptionless rule.",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
             "id": "choice-1",
             "text": "All first-member anomalies arise exclusively from hydrogen bonding",
-            "rationale": "Many involve size, charge density or orbital overlap."
+            "rationale": "Size and orbital effects also explain first-member behaviour; hydrogen bonding is not universal."
           },
           {
             "id": "choice-2",
             "text": "Oxidation number always equals measured atomic charge",
-            "rationale": "Oxidation number is formal bookkeeping."
+            "rationale": "Oxidation number is a formal assignment, not generally a measured partial charge."
           },
           {
             "id": "choice-3",
             "text": "Every trend across a period is strictly monotonic",
-            "rationale": "Subshell and pairing effects produce exceptions."
+            "rationale": "Many periodic trends have exceptions because multiple physical effects compete."
           },
           {
             "id": "choice-4",
             "text": "Compact 2p orbitals help explain multiple bonding; heavier-element lower oxidation states may be favoured by the inert-pair trend",
-            "rationale": "Correct: these are distinct explanatory mechanisms."
+            "rationale": "The statement distinguishes two relevant trends without making either an absolute rule."
           }
         ],
         "correctId": "choice-4"
