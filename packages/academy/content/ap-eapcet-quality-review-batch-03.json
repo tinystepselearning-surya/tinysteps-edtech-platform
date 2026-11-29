@@ -1310,25 +1310,25 @@
   },
   {
     "id": "ap26-bank-chem-018",
-    "expectedStem": "Which concentration method is commonly used for sulfide ores?",
+    "expectedStem": "Which ore-concentration method commonly exploits selective attachment of sulfide mineral particles to air bubbles?",
     "expectedOptions": [
-      "Crystallisation of metal vapour",
+      "Gravity separation",
       "Froth flotation",
-      "Simple distillation",
-      "Sublimation"
+      "Magnetic separation",
+      "Electrolytic refining"
     ],
     "expectedAnswer": 1,
-    "expectedSolution": "Collectors make sulfide particles preferentially attach to air bubbles and separate in froth.",
+    "expectedSolution": "In froth flotation, collectors increase the hydrophobicity of selected sulfide particles so they attach to air bubbles and rise into the froth. Gangue is separated by differential wettability.",
     "expectedChapterId": "ap26-chemistry-metallurgy",
     "expectedConceptId": "ap26-chemistry-metallurgy-topic-1",
     "expectedDifficulty": "foundation",
     "expectedSubject": "chemistry",
-    "reason": "Froth flotation preferentially wets sulfide ore particles with collector and carries them in froth.",
+    "reason": "The defining process is selective particle attachment to air bubbles and separation in froth; sulfide minerals are commonly concentrated this way.",
     "optionRationales": [
-      "Not conventional concentration method.",
-      "Correct separation.",
-      "Separates by volatility, not ore flotation.",
-      "Not conventional sulfide concentration."
+      "Gravity separation exploits density differences rather than selective attachment to bubbles.",
+      "Froth flotation uses bubble attachment and differential wettability.",
+      "Magnetic separation exploits magnetic susceptibility.",
+      "Electrolytic refining purifies metal after extraction, not by bubble-assisted ore concentration."
     ],
     "proposedConceptId": null,
     "historicalClause": {
@@ -2013,25 +2013,25 @@
   },
   {
     "id": "ap26-bank-zoo-014",
-    "expectedStem": "Which simple measure interrupts the fecal–oral transmission of many enteric infections?",
+    "expectedStem": "A household's drinking-water source is contaminated by sewage. Which measure most directly interrupts this route of enteric infection?",
     "expectedOptions": [
-      "Avoiding all sunlight",
-      "Handwashing with soap after toilet use",
-      "Sharing unwashed utensils",
-      "Drinking untreated sewage water"
+      "Refrigerating the untreated water",
+      "Boiling the water and storing it safely in a clean covered container",
+      "Passing the water only through a coarse cloth",
+      "Adding ice made from the same untreated water"
     ],
     "expectedAnswer": 1,
-    "expectedSolution": "Handwashing reduces transfer of infectious material from hands to food or the mouth.",
+    "expectedSolution": "Adequate boiling inactivates common waterborne pathogens. Safe covered storage limits recontamination; refrigeration, coarse filtration alone and contaminated ice do not reliably disinfect water.",
     "expectedChapterId": "ap26-zoology-health",
     "expectedConceptId": "ap26-zoology-health-topic-2",
     "expectedDifficulty": "foundation",
     "expectedSubject": "zoology",
-    "reason": "Soap handwashing after toilet use reduces transfer of faecal pathogens to food and mouth.",
+    "reason": "Faecal contamination of drinking water can transmit enteric pathogens; adequate boiling followed by safe storage directly reduces exposure through this route.",
     "optionRationales": [
-      "Not a faecal–oral prevention measure.",
-      "Correct hygiene measure.",
-      "Promotes cross-contamination.",
-      "Increases pathogen exposure."
+      "Refrigeration does not reliably kill pathogens.",
+      "Adequate boiling inactivates common pathogens, and safe storage reduces recontamination.",
+      "Coarse cloth may remove debris but is not reliable disinfection.",
+      "Ice made from the same contaminated water can retain infectious organisms."
     ],
     "proposedConceptId": null,
     "historicalClause": {
