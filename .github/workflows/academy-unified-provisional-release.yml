@@ -2,6 +2,7 @@ name: Unified provisional release rehearsal (no deployment)
 on:
   pull_request:
     paths:
+      - 'docs/architecture/evidence/EDX_24_4_REFRESHED_INTEGRATION_INPUTS.json'
       - 'docs/architecture/evidence/EDX_24_2_PROVISIONAL_RELEASE_INPUTS.json'
       - 'packages/academy/site/provisional-release-scope.mjs'
       - 'scripts/academy-combined-rehearsal.mjs'
