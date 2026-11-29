@@ -294,3 +294,5 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 }
 @media(max-width:360px){.sr-hero .w77-title-main{font-size:clamp(2.2rem,10.5vw,2.6rem)}.sr-hero .w77-title-sub{font-size:clamp(1rem,5vw,1.12rem)}}
 @media print{.sr-hero-orbits{max-height:100px}}
+
+@media(max-width:420px){.sr-hero-graphic{padding:12px}.sr-hero-orbits{margin-bottom:6px}.sr-hero-stats{margin-top:8px;padding-top:8px}.sr-hero-campus-link{min-height:32px;gap:7px}.sr-hero-paths{gap:5px}}
