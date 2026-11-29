@@ -1,0 +1,1166 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-physics-001",
+      "subject": "physics",
+      "unitId": "neet26-physics-01",
+      "conceptId": "physics-significant-figures",
+      "stem": "0.004560 has how many significant figures?",
+      "choices": [
+        {
+          "text": "4",
+          "rationale": "Leading zeros locate the decimal; the final zero after 6 is significant."
+        },
+        {
+          "text": "3",
+          "rationale": "The final zero is significant."
+        },
+        {
+          "text": "6",
+          "rationale": "Leading zeros are not significant."
+        },
+        {
+          "text": "5",
+          "rationale": "Only 4, 5, 6 and the final zero count."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-002",
+      "subject": "physics",
+      "unitId": "neet26-physics-01",
+      "conceptId": "physics-measurement-error",
+      "stem": "A rectangle has length 20.0 ± 0.2 cm and width 10.0 ± 0.1 cm. What is the approximate maximum relative uncertainty in its area?",
+      "choices": [
+        {
+          "text": "1%",
+          "rationale": "This is the uncertainty of only one dimension."
+        },
+        {
+          "text": "2%",
+          "rationale": "For a product, add the maximum relative uncertainties: 1% + 1%."
+        },
+        {
+          "text": "0.02%",
+          "rationale": "The decimal 0.02 is 2%, not 0.02%."
+        },
+        {
+          "text": "4%",
+          "rationale": "The product does not double each individual relative error."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-003",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-constant-acceleration",
+      "stem": "A body accelerates uniformly from 4 to 16 m/s in 6 s. What distance does it travel?",
+      "choices": [
+        {
+          "text": "72 m",
+          "rationale": "This is change in velocity multiplied by time."
+        },
+        {
+          "text": "96 m",
+          "rationale": "This assumes final speed throughout."
+        },
+        {
+          "text": "60 m",
+          "rationale": "Mean velocity is (4+16)/2=10 m/s; distance is 10×6."
+        },
+        {
+          "text": "24 m",
+          "rationale": "This assumes initial speed throughout."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-004",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-projectile",
+      "stem": "A projectile is launched at 20 m/s at 30° to horizontal. With g=10 m/s² and level landing, what is its time of flight?",
+      "choices": [
+        {
+          "text": "1 s",
+          "rationale": "This is the time to the highest point."
+        },
+        {
+          "text": "4 s",
+          "rationale": "This uses total speed instead of its vertical component."
+        },
+        {
+          "text": "√3 s",
+          "rationale": "Horizontal velocity does not set flight time."
+        },
+        {
+          "text": "2 s",
+          "rationale": "Vertical launch speed is 10 m/s; flight time 2u_y/g=2 s."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-005",
+      "subject": "physics",
+      "unitId": "neet26-physics-03",
+      "conceptId": "physics-friction",
+      "stem": "A 5 kg block rests on a horizontal surface with static friction coefficient 0.4. A horizontal force of 12 N acts. Take g=10 m/s². What is friction magnitude?",
+      "choices": [
+        {
+          "text": "12 N",
+          "rationale": "Static friction matches applied force until its maximum of 20 N."
+        },
+        {
+          "text": "20 N",
+          "rationale": "This is limiting static friction, not actual friction here."
+        },
+        {
+          "text": "0 N",
+          "rationale": "Friction prevents motion under the applied force."
+        },
+        {
+          "text": "8 N",
+          "rationale": "The difference from maximum is not the friction force."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-006",
+      "subject": "physics",
+      "unitId": "neet26-physics-03",
+      "conceptId": "physics-momentum-impulse",
+      "stem": "A 0.2 kg ball moving east at 10 m/s rebounds west at 5 m/s. What is the magnitude of impulse?",
+      "choices": [
+        {
+          "text": "1 N s",
+          "rationale": "This incorrectly subtracts speed magnitudes."
+        },
+        {
+          "text": "3 N s",
+          "rationale": "Change in signed momentum is 0.2×(-5−10)=-3 kg m/s."
+        },
+        {
+          "text": "2 N s",
+          "rationale": "This is initial momentum magnitude."
+        },
+        {
+          "text": "0.3 N s",
+          "rationale": "The mass and velocity change product is 3."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-007",
+      "subject": "physics",
+      "unitId": "neet26-physics-04",
+      "conceptId": "physics-work-power",
+      "stem": "A force F(x)=3x N acts along displacement from x=0 to 4 m. What work is done?",
+      "choices": [
+        {
+          "text": "48 J",
+          "rationale": "This treats the final force as constant."
+        },
+        {
+          "text": "12 J",
+          "rationale": "The integral is twice this value."
+        },
+        {
+          "text": "24 J",
+          "rationale": "Integrate 3x dx from 0 to 4, giving 1.5×16."
+        },
+        {
+          "text": "6 J",
+          "rationale": "This does not account for the full displacement."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-008",
+      "subject": "physics",
+      "unitId": "neet26-physics-04",
+      "conceptId": "physics-collisions",
+      "stem": "A 2 kg cart moving at 6 m/s sticks to a stationary 4 kg cart on a frictionless track. How much kinetic energy is lost?",
+      "choices": [
+        {
+          "text": "12 J",
+          "rationale": "This is final kinetic energy."
+        },
+        {
+          "text": "36 J",
+          "rationale": "Not all initial kinetic energy disappears."
+        },
+        {
+          "text": "0 J",
+          "rationale": "Momentum, not kinetic energy, is conserved in this collision."
+        },
+        {
+          "text": "24 J",
+          "rationale": "Final speed is 2 m/s; initial KE 36 J, final KE 12 J."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-009",
+      "subject": "physics",
+      "unitId": "neet26-physics-05",
+      "conceptId": "physics-torque",
+      "stem": "A 10 N force acts at the end of a 0.4 m lever at 30° to the lever. What torque magnitude results?",
+      "choices": [
+        {
+          "text": "2 N m",
+          "rationale": "Torque rF sinθ=0.4×10×0.5."
+        },
+        {
+          "text": "4 N m",
+          "rationale": "This assumes a perpendicular force."
+        },
+        {
+          "text": "3.46 N m",
+          "rationale": "This uses cosine instead of sine."
+        },
+        {
+          "text": "0.2 N m",
+          "rationale": "This omits force magnitude."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-010",
+      "subject": "physics",
+      "unitId": "neet26-physics-05",
+      "conceptId": "physics-angular-motion",
+      "stem": "A wheel of moment of inertia 0.5 kg m² experiences constant net torque 2 N m from rest. What angular speed follows after 3 s?",
+      "choices": [
+        {
+          "text": "4 rad/s",
+          "rationale": "This is angular acceleration numerically."
+        },
+        {
+          "text": "12 rad/s",
+          "rationale": "α=τ/I=4 rad/s²; ω=αt=12."
+        },
+        {
+          "text": "6 rad/s",
+          "rationale": "This ignores the moment of inertia."
+        },
+        {
+          "text": "3 rad/s",
+          "rationale": "Time alone does not determine angular speed."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-011",
+      "subject": "physics",
+      "unitId": "neet26-physics-06",
+      "conceptId": "physics-orbits",
+      "stem": "An object moves in a circular orbit at radius r around a planet. A second circular orbit has radius 4r. What is its orbital speed relative to the first?",
+      "choices": [
+        {
+          "text": "1/4",
+          "rationale": "Speed does not scale as inverse radius."
+        },
+        {
+          "text": "2",
+          "rationale": "Larger circular radius gives lower speed."
+        },
+        {
+          "text": "1/2",
+          "rationale": "Circular speed is proportional to r^(-1/2)."
+        },
+        {
+          "text": "4",
+          "rationale": "This reverses the relationship."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-012",
+      "subject": "physics",
+      "unitId": "neet26-physics-06",
+      "conceptId": "physics-gravity-potential",
+      "stem": "At the surface of a spherical planet, escape speed is v. What is escape speed at twice the planet's radius, ignoring atmosphere?",
+      "choices": [
+        {
+          "text": "v/2",
+          "rationale": "The square root is missing."
+        },
+        {
+          "text": "√2 v",
+          "rationale": "Escape speed decreases with radius."
+        },
+        {
+          "text": "v",
+          "rationale": "Escape speed is not independent of location."
+        },
+        {
+          "text": "v/√2",
+          "rationale": "Escape speed √(2GM/r) scales with inverse square root of radius."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-013",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-fluid-pressure",
+      "stem": "A water column is 3 m high. With density 1000 kg/m³ and g=10 m/s², what gauge pressure is at its base?",
+      "choices": [
+        {
+          "text": "30 kPa",
+          "rationale": "Gauge pressure ρgh=30000 Pa."
+        },
+        {
+          "text": "3 kPa",
+          "rationale": "The density and gravity product gives 10000 Pa per metre."
+        },
+        {
+          "text": "300 kPa",
+          "rationale": "This is ten times the calculated pressure."
+        },
+        {
+          "text": "130 kPa",
+          "rationale": "This includes approximate atmospheric pressure."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-014",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-surface-tension",
+      "stem": "A soap film has two surfaces and a movable wire 0.10 m long. If surface tension is 0.025 N/m, what force balances the film pull?",
+      "choices": [
+        {
+          "text": "0.0025 N",
+          "rationale": "This counts only one interface."
+        },
+        {
+          "text": "0.005 N",
+          "rationale": "Two interfaces pull: F=2γl."
+        },
+        {
+          "text": "0.025 N",
+          "rationale": "This is the numerical surface tension, not force."
+        },
+        {
+          "text": "0.05 N",
+          "rationale": "This ignores wire length."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-015",
+      "subject": "physics",
+      "unitId": "neet26-physics-08",
+      "conceptId": "physics-first-law",
+      "stem": "A gas absorbs 500 J of heat and does 180 J of work on surroundings. What is its internal energy change?",
+      "choices": [
+        {
+          "text": "+680 J",
+          "rationale": "This adds work done by the gas."
+        },
+        {
+          "text": "−320 J",
+          "rationale": "The gas gains more heat than work it loses."
+        },
+        {
+          "text": "+320 J",
+          "rationale": "With work by gas positive, ΔU=Q−W."
+        },
+        {
+          "text": "−680 J",
+          "rationale": "Both heat and work signs are misapplied."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-016",
+      "subject": "physics",
+      "unitId": "neet26-physics-08",
+      "conceptId": "physics-thermo-processes",
+      "stem": "An ideal gas undergoes an isothermal expansion. Which statement is correct?",
+      "choices": [
+        {
+          "text": "No work is done",
+          "rationale": "Expansion against a finite pressure does work."
+        },
+        {
+          "text": "No heat enters",
+          "rationale": "Heat may enter to replace work done."
+        },
+        {
+          "text": "Pressure must remain constant",
+          "rationale": "For fixed amount at constant T, P decreases as V increases."
+        },
+        {
+          "text": "Its internal energy remains constant",
+          "rationale": "Ideal-gas internal energy depends only on temperature."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-017",
+      "subject": "physics",
+      "unitId": "neet26-physics-09",
+      "conceptId": "physics-molecular-motion",
+      "stem": "At fixed temperature, compare rms speeds of gas molecules of masses m and 4m.",
+      "choices": [
+        {
+          "text": "2:1",
+          "rationale": "Rms speed scales as 1/√m."
+        },
+        {
+          "text": "4:1",
+          "rationale": "This omits the square root."
+        },
+        {
+          "text": "1:2",
+          "rationale": "Heavier molecules have lower rms speed."
+        },
+        {
+          "text": "1:1",
+          "rationale": "Equal temperature implies equal mean translational kinetic energy, not equal speed."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-018",
+      "subject": "physics",
+      "unitId": "neet26-physics-09",
+      "conceptId": "physics-equipartition",
+      "stem": "For one mole of ideal monatomic gas, what is the molar heat capacity at constant volume?",
+      "choices": [
+        {
+          "text": "5R/2",
+          "rationale": "This is the ideal monatomic Cp."
+        },
+        {
+          "text": "3R/2",
+          "rationale": "Three translational degrees of freedom contribute R/2 each."
+        },
+        {
+          "text": "R",
+          "rationale": "This is Cp−Cv for an ideal gas."
+        },
+        {
+          "text": "3R",
+          "rationale": "This assigns R rather than R/2 per quadratic degree."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-019",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-shm",
+      "stem": "A mass on a spring has period T. If mass is quadrupled while spring constant is unchanged, what is the new period?",
+      "choices": [
+        {
+          "text": "4T",
+          "rationale": "Period scales with square root of mass."
+        },
+        {
+          "text": "T/2",
+          "rationale": "Increasing mass slows oscillation."
+        },
+        {
+          "text": "2T",
+          "rationale": "T=2π√(m/k), so quadrupling m doubles period."
+        },
+        {
+          "text": "T",
+          "rationale": "Period depends on mass."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-020",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-standing-waves",
+      "stem": "A pipe closed at one end has length 0.85 m. Take sound speed 340 m/s and neglect end correction. What is its fundamental frequency?",
+      "choices": [
+        {
+          "text": "200 Hz",
+          "rationale": "This applies the open-pipe half-wave condition."
+        },
+        {
+          "text": "400 Hz",
+          "rationale": "This uses L as the wavelength."
+        },
+        {
+          "text": "50 Hz",
+          "rationale": "This assumes wavelength 8L."
+        },
+        {
+          "text": "100 Hz",
+          "rationale": "Closed-pipe fundamental has wavelength 4L=3.4 m."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-021",
+      "subject": "physics",
+      "unitId": "neet26-physics-11",
+      "conceptId": "physics-electric-field",
+      "stem": "Two equal positive charges are fixed symmetrically about a point P. What is electric field at their midpoint P?",
+      "choices": [
+        {
+          "text": "Zero",
+          "rationale": "Equal fields point in opposite directions and cancel."
+        },
+        {
+          "text": "Twice one charge's field",
+          "rationale": "Fields are vectors, not scalar sums."
+        },
+        {
+          "text": "Directed toward either charge",
+          "rationale": "Symmetry gives no preferred direction."
+        },
+        {
+          "text": "Infinite",
+          "rationale": "P is not at either charge."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-022",
+      "subject": "physics",
+      "unitId": "neet26-physics-11",
+      "conceptId": "physics-capacitance",
+      "stem": "An isolated charged capacitor has its plate separation doubled, neglecting fringing. What happens to stored energy?",
+      "choices": [
+        {
+          "text": "It halves",
+          "rationale": "This would hold for fixed voltage when C halves."
+        },
+        {
+          "text": "It doubles",
+          "rationale": "Charge is fixed; C halves and U=Q²/(2C) doubles."
+        },
+        {
+          "text": "It is unchanged",
+          "rationale": "Mechanical work changes electrostatic energy."
+        },
+        {
+          "text": "It quadruples",
+          "rationale": "Capacitance changes by factor two, not four."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-023",
+      "subject": "physics",
+      "unitId": "neet26-physics-12",
+      "conceptId": "physics-dc-networks",
+      "stem": "A 6 Ω and 3 Ω resistor are in parallel across an ideal 12 V source. What is total current?",
+      "choices": [
+        {
+          "text": "2 A",
+          "rationale": "This is current in the 6 Ω branch."
+        },
+        {
+          "text": "4 A",
+          "rationale": "This is current in the 3 Ω branch."
+        },
+        {
+          "text": "6 A",
+          "rationale": "Equivalent resistance 2 Ω; I=12/2."
+        },
+        {
+          "text": "4/3 A",
+          "rationale": "This treats the resistors as series."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-024",
+      "subject": "physics",
+      "unitId": "neet26-physics-12",
+      "conceptId": "physics-electrical-power",
+      "stem": "A 60 W lamp rated 120 V is treated as having constant resistance. What power does it dissipate at 60 V?",
+      "choices": [
+        {
+          "text": "30 W",
+          "rationale": "This assumes power is proportional to voltage."
+        },
+        {
+          "text": "60 W",
+          "rationale": "Rated power applies at rated voltage."
+        },
+        {
+          "text": "120 W",
+          "rationale": "Power decreases, not increases, at lower voltage."
+        },
+        {
+          "text": "15 W",
+          "rationale": "With fixed R, P scales as V²; half voltage gives quarter power."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-025",
+      "subject": "physics",
+      "unitId": "neet26-physics-13",
+      "conceptId": "physics-magnetic-force",
+      "stem": "A charge of magnitude 2 μC moves at 3×10⁴ m/s perpendicular to a 0.5 T field. What is magnetic force magnitude?",
+      "choices": [
+        {
+          "text": "0.03 N",
+          "rationale": "F=qvB=2×10⁻⁶×3×10⁴×0.5."
+        },
+        {
+          "text": "0.06 N",
+          "rationale": "This omits the field factor 0.5."
+        },
+        {
+          "text": "0 N",
+          "rationale": "Velocity is perpendicular, not parallel."
+        },
+        {
+          "text": "3 N",
+          "rationale": "The power-of-ten conversion is incorrect."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-026",
+      "subject": "physics",
+      "unitId": "neet26-physics-13",
+      "conceptId": "physics-magnetic-fields",
+      "stem": "A long straight wire carries 5 A. At distance 0.10 m, what field magnitude follows using μ₀=4π×10⁻⁷ T m/A?",
+      "choices": [
+        {
+          "text": "1 μT",
+          "rationale": "This is ten times too small."
+        },
+        {
+          "text": "10 μT",
+          "rationale": "B=μ₀I/(2πr)=10⁻⁵ T."
+        },
+        {
+          "text": "100 μT",
+          "rationale": "This is ten times too large."
+        },
+        {
+          "text": "0.5 T",
+          "rationale": "The permeability factor is essential."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-027",
+      "subject": "physics",
+      "unitId": "neet26-physics-14",
+      "conceptId": "physics-induction",
+      "stem": "A single loop's magnetic flux changes uniformly from 0.06 Wb to 0.02 Wb in 0.10 s. What emf magnitude is induced?",
+      "choices": [
+        {
+          "text": "0.04 V",
+          "rationale": "This is flux change, not its rate."
+        },
+        {
+          "text": "0.8 V",
+          "rationale": "This adds initial and final flux magnitudes."
+        },
+        {
+          "text": "0.4 V",
+          "rationale": "Magnitude of ΔΦ/Δt=0.04/0.10."
+        },
+        {
+          "text": "4 V",
+          "rationale": "The division by time gives 0.4, not 4."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-028",
+      "subject": "physics",
+      "unitId": "neet26-physics-14",
+      "conceptId": "physics-transformer",
+      "stem": "An ideal transformer has 100 primary and 400 secondary turns. Primary voltage is 12 V rms. What is secondary voltage?",
+      "choices": [
+        {
+          "text": "3 V",
+          "rationale": "This uses the inverse ratio."
+        },
+        {
+          "text": "12 V",
+          "rationale": "Turns ratio is not unity."
+        },
+        {
+          "text": "192 V",
+          "rationale": "Voltage does not scale as turns ratio squared."
+        },
+        {
+          "text": "48 V",
+          "rationale": "Voltage ratio equals turns ratio, 4."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-029",
+      "subject": "physics",
+      "unitId": "neet26-physics-15",
+      "conceptId": "physics-em-spectrum",
+      "stem": "Which electromagnetic radiation has the highest photon energy among the options?",
+      "choices": [
+        {
+          "text": "X-rays",
+          "rationale": "Photon energy increases with frequency; X-rays have highest listed frequency."
+        },
+        {
+          "text": "Microwaves",
+          "rationale": "Microwaves have much lower frequency."
+        },
+        {
+          "text": "Infrared",
+          "rationale": "Infrared lies below visible frequencies."
+        },
+        {
+          "text": "Radio waves",
+          "rationale": "Radio frequencies are lower still."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-030",
+      "subject": "physics",
+      "unitId": "neet26-physics-15",
+      "conceptId": "physics-em-propagation",
+      "stem": "A plane EM wave in vacuum has electric-field amplitude 300 V/m. With c=3×10⁸ m/s, what is magnetic-field amplitude?",
+      "choices": [
+        {
+          "text": "1 mT",
+          "rationale": "This is 1000 times too large."
+        },
+        {
+          "text": "1 μT",
+          "rationale": "E/B=c; B=300/(3×10⁸)=10⁻⁶ T."
+        },
+        {
+          "text": "100 μT",
+          "rationale": "This is 100 times too large."
+        },
+        {
+          "text": "9×10¹⁰ T",
+          "rationale": "The fields are related by division, not multiplication."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-031",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-ray-optics",
+      "stem": "A convex lens of focal length 20 cm has an object 30 cm in front. Where is the real image formed?",
+      "choices": [
+        {
+          "text": "12 cm on opposite side",
+          "rationale": "This adds reciprocal object and focal distances."
+        },
+        {
+          "text": "30 cm on same side",
+          "rationale": "The object is beyond focus, producing a real image."
+        },
+        {
+          "text": "60 cm on opposite side",
+          "rationale": "1/f=1/v+1/u for positive magnitudes, hence 1/v=1/20−1/30."
+        },
+        {
+          "text": "20 cm on opposite side",
+          "rationale": "This is the focal plane for distant objects."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-032",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-wave-optics",
+      "stem": "In Young's double slit setup, slit separation is doubled and screen distance unchanged. What happens to fringe spacing?",
+      "choices": [
+        {
+          "text": "Doubles",
+          "rationale": "Fringe spacing is inversely proportional to d."
+        },
+        {
+          "text": "Remains unchanged",
+          "rationale": "Slit spacing affects fringe spacing."
+        },
+        {
+          "text": "Becomes four times",
+          "rationale": "There is no squared dependence on d."
+        },
+        {
+          "text": "Halves",
+          "rationale": "β=λD/d, so doubling d halves β."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-033",
+      "subject": "physics",
+      "unitId": "neet26-physics-17",
+      "conceptId": "physics-photoelectric",
+      "stem": "Light photons of energy 5 eV strike a metal of work function 2 eV. What is maximum photoelectron kinetic energy?",
+      "choices": [
+        {
+          "text": "3 eV",
+          "rationale": "Einstein's equation Kmax=hν−φ."
+        },
+        {
+          "text": "7 eV",
+          "rationale": "Work function is energy required to escape, not added."
+        },
+        {
+          "text": "2 eV",
+          "rationale": "This is the work function."
+        },
+        {
+          "text": "0 eV",
+          "rationale": "Photon energy exceeds threshold."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-034",
+      "subject": "physics",
+      "unitId": "neet26-physics-17",
+      "conceptId": "physics-matter-waves",
+      "stem": "Two nonrelativistic particles have the same momentum magnitude but different masses. Compare their de Broglie wavelengths.",
+      "choices": [
+        {
+          "text": "Larger for heavier particle",
+          "rationale": "Mass matters only through momentum here."
+        },
+        {
+          "text": "Equal",
+          "rationale": "λ=h/p depends on momentum alone."
+        },
+        {
+          "text": "Larger for lighter particle",
+          "rationale": "Momentum is already fixed."
+        },
+        {
+          "text": "Cannot compare without charge",
+          "rationale": "Charge does not enter the de Broglie relation."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-035",
+      "subject": "physics",
+      "unitId": "neet26-physics-18",
+      "conceptId": "physics-atomic-model",
+      "stem": "In the hydrogen Bohr model, what is the energy needed to excite the atom from n=1 to n=2 if ground energy is −13.6 eV?",
+      "choices": [
+        {
+          "text": "13.6 eV",
+          "rationale": "This is ground-state ionisation energy."
+        },
+        {
+          "text": "3.4 eV",
+          "rationale": "This is ionisation energy from n=2."
+        },
+        {
+          "text": "10.2 eV",
+          "rationale": "E₂=−3.4 eV, difference 10.2 eV."
+        },
+        {
+          "text": "17.0 eV",
+          "rationale": "The signed energy difference is used."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-036",
+      "subject": "physics",
+      "unitId": "neet26-physics-18",
+      "conceptId": "physics-nuclear-binding",
+      "stem": "A nucleus has mass defect 0.010 u. With 1 u c²≈931.5 MeV, what is its total binding energy?",
+      "choices": [
+        {
+          "text": "93.15 MeV",
+          "rationale": "This uses 0.1 u."
+        },
+        {
+          "text": "0.9315 MeV",
+          "rationale": "This uses 0.001 u."
+        },
+        {
+          "text": "931.5 MeV",
+          "rationale": "This is the equivalent energy of 1 u."
+        },
+        {
+          "text": "9.315 MeV",
+          "rationale": "Mass defect times conversion gives 0.010×931.5."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-037",
+      "subject": "physics",
+      "unitId": "neet26-physics-19",
+      "conceptId": "physics-logic-gates",
+      "stem": "An AND gate has inputs A=1, B=0. Its output is inverted by a NOT gate. What is final output?",
+      "choices": [
+        {
+          "text": "1",
+          "rationale": "AND gives 0, then NOT gives 1; this is NAND behaviour."
+        },
+        {
+          "text": "0",
+          "rationale": "This is the intermediate AND output."
+        },
+        {
+          "text": "2",
+          "rationale": "Binary logic outputs are 0 or 1."
+        },
+        {
+          "text": "Undefined",
+          "rationale": "Both inputs are specified."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-038",
+      "subject": "physics",
+      "unitId": "neet26-physics-19",
+      "conceptId": "physics-semiconductor-diode",
+      "stem": "What is the main function of a forward-biased p-n junction diode in a basic rectifier?",
+      "choices": [
+        {
+          "text": "Produce AC from DC alone",
+          "rationale": "Rectification converts AC toward DC, not the reverse."
+        },
+        {
+          "text": "Conduct preferentially in one direction",
+          "rationale": "Forward bias reduces the barrier; reverse bias largely suppresses conduction."
+        },
+        {
+          "text": "Maintain equal resistance in both directions",
+          "rationale": "A rectifier relies on asymmetric conduction."
+        },
+        {
+          "text": "Store magnetic energy",
+          "rationale": "Magnetic energy storage is associated with inductors."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-039",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-dimensions",
+      "stem": "A vernier caliper has 10 vernier divisions equal to 9 main scale divisions of 1 mm each. What is its least count?",
+      "choices": [
+        {
+          "text": "0.9 mm",
+          "rationale": "This is one vernier division."
+        },
+        {
+          "text": "1 mm",
+          "rationale": "This is one main scale division."
+        },
+        {
+          "text": "0.1 mm",
+          "rationale": "One VSD=0.9 mm; least count=1−0.9=0.1 mm."
+        },
+        {
+          "text": "9 mm",
+          "rationale": "This is length of the whole vernier segment."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-040",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-electric",
+      "stem": "In a metre bridge with a uniform wire, balance occurs at 40 cm from the left. If the left-gap resistor is 4 Ω, what is the right-gap resistor?",
+      "choices": [
+        {
+          "text": "8 Ω",
+          "rationale": "This does not use the balance-length ratio."
+        },
+        {
+          "text": "2.67 Ω",
+          "rationale": "This reverses the ratio."
+        },
+        {
+          "text": "4 Ω",
+          "rationale": "Equal resistances would balance at 50 cm."
+        },
+        {
+          "text": "6 Ω",
+          "rationale": "R_left/R_right=40/60; right resistance=6 Ω."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}
