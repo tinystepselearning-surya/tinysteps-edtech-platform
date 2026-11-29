@@ -68,6 +68,32 @@ try{
  if(process.env.EDX_REVIEW_BUILT){
   await page.goto(origin+'/classes-6-10/');
   await page.getByRole('heading',{name:'School STEM foundations',exact:true,level:1}).waitFor();
+  // Validate the default student experience before opting into the legacy comprehensive review.
+  assert.equal(await page.locator('.stem-lesson').count(),1);
+  assert.equal(await page.getByRole('combobox',{name:'Chapter filter',exact:true}).inputValue(),'g6-math-1');
+  assert.equal(await page.locator('#stem-evidence').isVisible(),false);
+  assert.equal(await page.locator('#stem-practice').isVisible(),false);
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g6-math-7');
+  await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).waitFor();
+  assert.equal(await page.locator('.stem-lesson').count(),1);
+  const studentNav=page.getByRole('navigation',{name:'STEM student workspace navigation',exact:true});
+  await studentNav.getByRole('button',{name:'Practise',exact:true}).click();
+  await page.locator('#stem-practice').waitFor({state:'visible'});
+  await page.waitForFunction(()=>document.activeElement?.id==='stem-practice');
+  assert.equal(await page.locator('#stem-learning').isVisible(),false);
+  await studentNav.getByRole('button',{name:'Learn concepts',exact:true}).click();
+  await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Next lesson',exact:true}).click();
+  assert.equal(await page.locator('.stem-lesson').count(),1);
+  assert.notEqual(await page.getByRole('combobox',{name:'Lesson view',exact:true}).inputValue(),'stem-fractions');
+  await page.getByRole('button',{name:'Previous lesson',exact:true}).click();
+  await page.getByRole('heading',{name:'Fractions of the same whole',exact:true}).waitFor();
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Chapter workspace mobile overflow');
+  await page.setViewportSize({width:1440,height:900});
+  await page.getByRole('button',{name:'Open full review catalogue',exact:true}).click();
+  assert.equal(await page.locator('.stem-lesson').count(),70);
+  assert.equal(await page.locator('#stem-evidence').isVisible(),true);
   const lab=page.getByRole('region',{name:'Interactive fraction model'});
   await lab.getByRole('slider',{name:'Equal parts',exact:true}).fill('8');
   await lab.getByRole('slider',{name:'Selected parts',exact:true}).fill('4');
@@ -287,7 +313,7 @@ try{
   await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('all');
   await moon.waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Quality review Grade 7 mobile overflow');
-  await page.screenshot({path:'release-evidence/browser/academy-school-stem-grade7-mobile.png',fullPage:true});
+  await page.screenshot({path:'release-evidence/browser/academy-school-stem-grade7-mobile.png',fullPage:false});
   await page.setViewportSize({width:1440,height:900});
   await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('10');
   await page.getByText('Lessons and assessments for this class are not yet available.',{exact:true}).waitFor();
@@ -365,7 +391,7 @@ try{
   await storage.getByRole('slider',{name:'Demand litres',exact:true}).fill('100');
   await storage.getByRole('img',{name:'0 litres remaining in 100 litre tank',exact:true}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Quality review Grade 6 mobile overflow');
-  await page.screenshot({path:'release-evidence/browser/academy-school-stem-mobile.png',fullPage:true});
+  await page.screenshot({path:'release-evidence/browser/academy-school-stem-mobile.png',fullPage:false});
   await page.setViewportSize({width:1440,height:900});
  }
  if(process.env.EDX_REVIEW_BUILT){await page.goto(origin+'/jee-main/mathematics/matrices-determinants/');await page.getByRole('heading',{name:'Matrices and determinants',level:1,exact:true}).waitFor();await page.getByRole('button',{name:'Practise this chapter'}).click();assert.match(await page.getByRole('region',{name:'Practice assessment lab'}).innerText(),/7 available questions/);await page.goto(origin+'/jee-main/physics/');await page.getByRole('heading',{name:'JEE Main Physics',level:1,exact:true}).waitFor();await page.goto(origin+'/jee-main/exam/');await page.getByRole('heading',{name:'JEE Main examination guide',level:1,exact:true}).waitFor();}
