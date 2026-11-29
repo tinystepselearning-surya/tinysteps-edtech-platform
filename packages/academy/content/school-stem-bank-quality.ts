@@ -6,6 +6,7 @@ import {starterMathAudit} from './school-stem-mcq-audit.ts';
 import {starterScienceAudit} from './school-stem-science-audit.ts';
 import {remainingBankAudit,remainingWrittenReview} from './school-stem-remaining-bank-audit.ts';
 import {expandedAnswerAudit,expandedWrittenReview} from './school-stem-expanded-audit.ts';
+import {lessonAnswerAudit} from './school-stem-lesson-audit.ts';
 import {numericAudit} from './school-stem-quality-review.ts';
 type Item={id:string;chapterId:string;origin:'lesson'|'checkpoint'|'bank';question:MixedItem};
 const toMcq=(q:typeof lessons[number]['questions'][number],chapterId:string):MixedItem=>({...q,chapterId,kind:'mcq',origin:'independent-chapter-bank'});
@@ -37,7 +38,7 @@ export function inspectAcademicItems(items:readonly Item[]){
 }
 export function academicQualityStatus(grade:6|7){
  const items=academicItems().filter(i=>chapters.some(c=>c.id===i.chapterId&&c.grade===grade));
- const checked=new Set([...starterMathAudit(),...starterScienceAudit(),...expandedAnswerAudit(),...remainingBankAudit()].filter(x=>x.match&&x.uniqueChoice).map(x=>x.itemId).concat(numericAudit().filter(x=>x.match).map(x=>x.id)));
+ const checked=new Set([...starterMathAudit(),...starterScienceAudit(),...expandedAnswerAudit(),...remainingBankAudit(),...lessonAnswerAudit()].filter(x=>x.match&&x.uniqueChoice).map(x=>x.itemId).concat(numericAudit().filter(x=>x.match).map(x=>x.id)));
  const writtenChecked=new Set([...expandedWrittenReview(),...remainingWrittenReview()].filter(x=>x.exists).map(x=>x.id));
  const report=inspectAcademicItems(items);
  return {...report,independentlyChecked:items.filter(i=>checked.has(i.id)).length,remainingObjective:items.filter(i=>i.question.kind!=='written'&&!checked.has(i.id)).length,writtenReviewed:items.filter(i=>i.question.kind==='written'&&writtenChecked.has(i.id)).length,writtenPending:items.filter(i=>i.question.kind==='written'&&!writtenChecked.has(i.id)).length};
