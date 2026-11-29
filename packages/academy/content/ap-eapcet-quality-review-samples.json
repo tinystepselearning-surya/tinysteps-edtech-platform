@@ -19,7 +19,11 @@
     ],
     "proposedConceptId": null,
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-mathematics-matrices",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-002",
@@ -41,7 +45,11 @@
     ],
     "proposedConceptId": null,
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-mathematics-matrices",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-003",
@@ -63,7 +71,11 @@
     ],
     "proposedConceptId": "ap26-physics-kinematics-topic-2",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-physics-kinematics",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-004",
@@ -85,7 +97,11 @@
     ],
     "proposedConceptId": "ap26-physics-kinematics-topic-2",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-physics-kinematics",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-005",
@@ -107,7 +123,11 @@
     ],
     "proposedConceptId": "ap26-chemistry-bonding-topic-2",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-chemistry-bonding",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-006",
@@ -129,7 +149,11 @@
     ],
     "proposedConceptId": "ap26-chemistry-bonding-topic-2",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-chemistry-bonding",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-007",
@@ -151,7 +175,11 @@
     ],
     "proposedConceptId": "ap26-botany-plant-reproduction-topic-3",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-botany-plant-reproduction",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-008",
@@ -173,7 +201,11 @@
     ],
     "proposedConceptId": "ap26-botany-plant-reproduction-topic-3",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-botany-plant-reproduction",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-009",
@@ -195,7 +227,11 @@
     ],
     "proposedConceptId": "ap26-zoology-physiology-2-topic-2",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-zoology-physiology-2",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-010",
@@ -217,7 +253,11 @@
     ],
     "proposedConceptId": "ap26-zoology-physiology-2-topic-1",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-zoology-physiology-2",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-011",
@@ -239,7 +279,11 @@
     ],
     "proposedConceptId": "ap26-mathematics-hyperbolic-functions-topic-3",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-mathematics-hyperbolic-functions",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-012",
@@ -261,7 +305,11 @@
     ],
     "proposedConceptId": "ap26-chemistry-solid-state-topic-1",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-chemistry-solid-state",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-original-013",
@@ -283,7 +331,11 @@
     ],
     "proposedConceptId": "ap26-zoology-protozoa-topic-1",
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-zoology-protozoa",
+    "expectedConceptId": null,
+    "expectedDifficulty": null,
+    "expectedSubject": null
   },
   {
     "id": "ap26-bank-math-019",
@@ -305,7 +357,11 @@
     ],
     "proposedConceptId": null,
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-mathematics-partial-fractions",
+    "expectedConceptId": "ap26-mathematics-partial-fractions-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics"
   },
   {
     "id": "ap26-mock-math-014",
@@ -327,7 +383,11 @@
     ],
     "proposedConceptId": null,
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-mathematics-partial-fractions",
+    "expectedConceptId": "ap26-mathematics-partial-fractions-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics"
   },
   {
     "id": "ap26-bank-bot-021",
@@ -349,7 +409,11 @@
     ],
     "proposedConceptId": null,
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-botany-ecology",
+    "expectedConceptId": "ap26-botany-ecology-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany"
   },
   {
     "id": "ap26-revision-q-065",
@@ -371,7 +435,11 @@
     ],
     "proposedConceptId": null,
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-chemistry-s-block",
+    "expectedConceptId": "ap26-chemistry-s-block-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry"
   },
   {
     "id": "ap26-bank-phys-003",
@@ -393,7 +461,11 @@
     ],
     "proposedConceptId": null,
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-physics-kinematics",
+    "expectedConceptId": "ap26-physics-kinematics-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics"
   },
   {
     "id": "ap26-revision-q-081",
@@ -415,6 +487,10 @@
     ],
     "proposedConceptId": null,
     "reviewMethod": "assistant-rederivation-not-independent-faculty",
-    "reviewedOn": "2026-11-29"
+    "reviewedOn": "2026-11-29",
+    "expectedChapterId": "ap26-chemistry-polymers",
+    "expectedConceptId": "ap26-chemistry-polymers-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry"
   }
 ]
