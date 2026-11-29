@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "remediations": [
+    {
+      "id": "neet19-7-physics-012",
+      "reason": "Specify radial distance from centre, not altitude.",
+      "before": {
+        "stem": "At the surface of a spherical planet, escape speed is v. What is escape speed at twice the planet's radius, ignoring atmosphere?",
+        "choices": [
+          {
+            "text": "v/2",
+            "rationale": "The square root is missing."
+          },
+          {
+            "text": "√2 v",
+            "rationale": "Escape speed decreases with radius."
+          },
+          {
+            "text": "v",
+            "rationale": "Escape speed is not independent of location."
+          },
+          {
+            "text": "v/√2",
+            "rationale": "Escape speed √(2GM/r) scales with inverse square root of radius."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-gravity-potential"
+        ]
+      },
+      "after": {
+        "stem": "At the surface of a spherical planet of radius R, escape speed is v. What is the escape speed at a distance 2R from its centre, ignoring atmosphere?",
+        "choices": [
+          {
+            "text": "v/2",
+            "rationale": "The square root is missing."
+          },
+          {
+            "text": "√2 v",
+            "rationale": "Escape speed decreases with radius."
+          },
+          {
+            "text": "v",
+            "rationale": "Escape speed is not independent of location."
+          },
+          {
+            "text": "v/√2",
+            "rationale": "Escape speed √(2GM/r) scales with inverse square root of radius."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-gravity-potential"
+        ]
+      },
+      "independentAnswer": 3,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-024",
+      "reason": "Explicitly name the geometries being compared.",
+      "before": {
+        "stem": "Which pair of geometries permits cis-trans isomerism in [MA2B2] when all ligands are monodentate?",
+        "choices": [
+          {
+            "text": "Both permit it",
+            "rationale": "Tetrahedral MA2B2 has no distinct cis-trans pair."
+          },
+          {
+            "text": "Neither permits it",
+            "rationale": "Square planar MA2B2 has two arrangements."
+          },
+          {
+            "text": "Only tetrahedral permits it",
+            "rationale": "This reverses the geometric result."
+          },
+          {
+            "text": "Square planar permits it; tetrahedral does not",
+            "rationale": "Square planar positions can be adjacent or opposite; tetrahedral positions are equivalent in this respect."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-coordination-isomers"
+        ]
+      },
+      "after": {
+        "stem": "Which statement about cis-trans isomerism in square-planar and tetrahedral [MA2B2] complexes is correct when A and B are distinct monodentate ligands?",
+        "choices": [
+          {
+            "text": "Both permit it",
+            "rationale": "Tetrahedral MA2B2 has no distinct cis-trans pair."
+          },
+          {
+            "text": "Neither permits it",
+            "rationale": "Square planar MA2B2 has two arrangements."
+          },
+          {
+            "text": "Only tetrahedral permits it",
+            "rationale": "This reverses the geometric result."
+          },
+          {
+            "text": "Square planar permits it; tetrahedral does not",
+            "rationale": "Square planar positions can be adjacent or opposite; tetrahedral positions are equivalent in this respect."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-coordination-isomers"
+        ]
+      },
+      "independentAnswer": 3,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b032",
+      "reason": "Distinguish the observation of saturation from an unproven specific limiting factor.",
+      "before": {
+        "stem": "Light intensity increases but photosynthesis plateaus at constant CO2 and temperature. What conclusion is supported?",
+        "choices": [
+          {
+            "text": "Photosynthesis never requires light",
+            "rationale": "The plateau does not establish that."
+          },
+          {
+            "text": "All chlorophyll has necessarily been destroyed",
+            "rationale": "A stable plateau can occur without pigment destruction."
+          },
+          {
+            "text": "Increasing CO2 can never affect rate",
+            "rationale": "CO2 may become limiting."
+          },
+          {
+            "text": "Light is no longer the only limiting factor",
+            "rationale": "Another constraint can set the plateau, including carbon availability or enzyme capacity."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-photosynthesis-08"
+        ]
+      },
+      "after": {
+        "stem": "Light intensity increases but photosynthesis plateaus at constant CO2 and temperature. What conclusion is supported?",
+        "choices": [
+          {
+            "text": "Photosynthesis never requires light",
+            "rationale": "The plateau does not establish that."
+          },
+          {
+            "text": "All chlorophyll has necessarily been destroyed",
+            "rationale": "A stable plateau can occur without pigment destruction."
+          },
+          {
+            "text": "Increasing CO2 can never affect rate",
+            "rationale": "CO2 may become limiting."
+          },
+          {
+            "text": "Increasing light alone no longer raises the rate under these conditions",
+            "rationale": "The plateau establishes saturation of the observed light response; additional experiments are needed to identify the specific limiting process."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-photosynthesis-08"
+        ]
+      },
+      "independentAnswer": 3,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-b054",
+      "reason": "Specify a simple alkene and replace implausible distractors.",
+      "before": {
+        "stem": "Which observation is commonly associated with a positive test for an unsaturated compound using dilute bromine solution under suitable conditions?",
+        "choices": [
+          {
+            "text": "Formation of a universal blue precipitate",
+            "rationale": "This is not the ordinary bromine test observation."
+          },
+          {
+            "text": "Decolourisation of bromine solution",
+            "rationale": "Addition across a double or triple bond consumes bromine, though other reactions can also decolourise it."
+          },
+          {
+            "text": "Release of pure nitrogen in every case",
+            "rationale": "Unsaturation does not imply nitrogen release."
+          },
+          {
+            "text": "The bromine colour always intensifies",
+            "rationale": "Consumption generally decreases the colour."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-practical-organic"
+        ]
+      },
+      "after": {
+        "stem": "A simple alkene is mixed with dilute bromine solution under ordinary addition-test conditions, without competing reactions. Which observation is expected?",
+        "choices": [
+          {
+            "text": "An insoluble white silver halide precipitate forms",
+            "rationale": "Silver halide precipitation requires silver ions and suitable halide ions; this is a different qualitative test."
+          },
+          {
+            "text": "Decolourisation of bromine solution",
+            "rationale": "Addition across a double or triple bond consumes bromine, though other reactions can also decolourise it."
+          },
+          {
+            "text": "Carbon dioxide bubbles form from an acid-carbonate reaction",
+            "rationale": "The alkene bromine addition reaction does not involve a carbonate."
+          },
+          {
+            "text": "The orange-brown colour persists unchanged",
+            "rationale": "Addition across the carbon–carbon double bond consumes bromine, reducing its colour."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-practical-organic"
+        ]
+      },
+      "independentAnswer": 1,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-b073",
+      "reason": "Express slope-to-constant relationship without reversing proportionality.",
+      "before": {
+        "stem": "What physical quantity is proportional to the slope of this graph, with proportionality factor 1/e?",
+        "choices": [
+          {
+            "text": "Planck constant h",
+            "rationale": "eVs=hν−φ, so slope=h/e."
+          },
+          {
+            "text": "Work function φ",
+            "rationale": "Work function controls the intercept, not slope."
+          },
+          {
+            "text": "Speed of light c",
+            "rationale": "The graph slope is not c/e."
+          },
+          {
+            "text": "Electron mass",
+            "rationale": "Electron mass does not enter this linear relationship."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-photoelectric"
+        ]
+      },
+      "after": {
+        "stem": "For the stopping-potential versus frequency graph shown, which physical constant equals the slope multiplied by the elementary charge e?",
+        "choices": [
+          {
+            "text": "Planck constant h",
+            "rationale": "eVs=hν−φ, so slope=h/e."
+          },
+          {
+            "text": "Work function φ",
+            "rationale": "Work function controls the intercept, not slope."
+          },
+          {
+            "text": "Speed of light c",
+            "rationale": "The graph slope is not c/e."
+          },
+          {
+            "text": "Electron mass",
+            "rationale": "Electron mass does not enter this linear relationship."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-photoelectric"
+        ]
+      },
+      "independentAnswer": 0,
+      "facultyApproved": false,
+      "publicationReady": false
+    }
+  ]
+}
