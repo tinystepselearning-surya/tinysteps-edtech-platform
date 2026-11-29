@@ -69,6 +69,55 @@ test('canonical staff demo adapter: separate authority, scope, revisions, atomic
   assert.equal(audits.size,2);assert.equal(receipts.size,2);
   assert.ok(audits.docs.every(x=>x.data().actorPersonId===a.personId&&x.data().tenantId===scope.tenantId));
   assert.doesNotMatch(JSON.stringify(audits.docs.map(x=>x.data())),/example\.invalid|providerSubject|password/);
+  // P05.8: persisted reservation, provider interruption, lease expiry and recovery.
+  const reservation={version:1,requestId:randomUUID(),displayName:'Sample Staff Pending',email:'sample-canonical-pending@example.invalid'};
+  const reserved=await svc.reserveStaff(a.token,reservation);
+  assert.equal(reserved.state,'reserved');assert.deepEqual(await svc.reserveStaff(a.token,reservation),reserved);
+  await assert.rejects(()=>svc.reserveStaff(a.token,{...reservation,displayName:'Sample Staff Different'}),/unavailable/);
+  await assert.rejects(()=>svc.reserveStaff(c.token,{...reservation,requestId:randomUUID()}),/unavailable/);
+  await assert.rejects(()=>svc.reserveStaff(b.token,{...reservation,requestId:randomUUID()}),/unavailable/);
+  await assert.rejects(()=>svc.recoverStaff(c.token,{requestId:reservation.requestId}),/unavailable/);
+  let intent=(await db.collection(reviewCollections.provisioning).where('personId','==',reserved.personId).get()).docs[0];
+  assert.equal((await doc('people',reserved.personId).get()).exists,false);
+  const interrupted=createCanonicalStaffService({...env,afterProviderCreated:async()=>{throw Error('synthetic interruption');}});
+  await assert.rejects(()=>interrupted.recoverStaff(a.token,{requestId:reservation.requestId}),/synthetic interruption/);
+  const pendingUser=await auth.getUserByEmail(reservation.email);assert.equal(pendingUser.disabled,true);assert.equal(pendingUser.emailVerified,false);
+  await assert.rejects(()=>svc.recoverStaff(a.token,{requestId:reservation.requestId}),/unavailable/);
+  await intent.ref.update({leaseUntil:Date.now()-1}); // fixture-controlled expiry, not a public operation.
+  const recovered=await svc.recoverStaff(a.token,{requestId:reservation.requestId});
+  assert.deepEqual(recovered,{personId:reserved.personId,state:'completed',productionAuthorized:false});
+  assert.deepEqual(await svc.recoverStaff(a.token,{requestId:reservation.requestId}),recovered);
+  assert.deepEqual(await svc.reserveStaff(a.token,reservation),recovered);
+  intent=await intent.ref.get();
+  assert.equal(intent.data().fence,2);assert.equal(intent.data().email,undefined);
+  const identity=(await doc('authIdentities',intent.data().authIdentityId).get()).data();
+  assert.equal(identity.status,'disabled');assert.equal(identity.providerSubject,pendingUser.uid);
+  assert.equal((await doc('organisationMemberships',intent.data().organisationMembershipId).get()).data().status,'inactive');
+  assert.equal((await doc('tenantMemberships',intent.data().tenantMembershipId).get()).data().status,'inactive');
+  assert.equal((await doc('outboxEvents',intent.data().outboxEventId).get()).data().status,'completed');
+  assert.equal((await db.collection('auditLogs').where('entityReference','==',reserved.personId).get()).size,2);
+  await assert.rejects(()=>svc.detail(a.token,{personId:reserved.personId}),/unavailable/);
+  const conflict={...reservation,requestId:randomUUID(),email:'sample-canonical-target@example.invalid'};
+  const conflictRecord=await svc.reserveStaff(a.token,conflict);
+  await assert.rejects(()=>svc.recoverStaff(a.token,{requestId:conflict.requestId}),/unavailable/);
+  assert.equal((await auth.getUser(b.uid)).disabled,false);
+  assert.equal((await doc('people',conflictRecord.personId).get()).exists,false);
+  // Stale lease holder cannot commit after a second worker completes the same intent.
+  const racing={...reservation,requestId:randomUUID(),email:'sample-canonical-race@example.invalid'};
+  const racingRecord=await svc.reserveStaff(a.token,racing);
+  let reached,release;
+  const reachedProvider=new Promise(ok=>{reached=ok;}),resume=new Promise(ok=>{release=ok;});
+  const stale=createCanonicalStaffService({...env,afterProviderCreated:async()=>{reached();await resume;}});
+  const staleResult=stale.recoverStaff(a.token,{requestId:racing.requestId}).then(()=>false,()=>true);
+  try{
+   await Promise.race([reachedProvider,staleResult.then(()=>{throw Error('stale worker failed before provider hook');})]);
+   const row=(await db.collection(reviewCollections.provisioning).where('personId','==',racingRecord.personId).get()).docs[0];
+   await row.ref.update({leaseUntil:Date.now()-1});
+   assert.equal((await svc.recoverStaff(a.token,{requestId:racing.requestId})).state,'completed');
+  }finally{release();}
+  assert.equal(await staleResult,true);
+  assert.equal((await db.collection('auditLogs').where('entityReference','==',racingRecord.personId).get()).size,2);
+  assert.equal((await auth.getUserByEmail(racing.email)).disabled,true);
   await doc(reviewCollections.grant,reviewGrantKey(a.uid)).update({status:'inactive',revision:2});
   await assert.rejects(()=>svc.rename(a.token,request),/unavailable/);
   await assert.rejects(()=>svc.detail(a.token,{personId:b.personId}),/unavailable/);
