@@ -5,15 +5,15 @@
     "conceptId": "ap26-chemistry-atomic-topic-2",
     "subject": "chemistry",
     "difficulty": "application",
-    "stem": "How many orbitals are present in a subshell with l=2?",
+    "stem": "How many possible magnetic quantum numbers exist for an orbital subshell with l=3?",
     "options": [
+      "7",
       "5",
       "3",
-      "7",
-      "2"
+      "14"
     ],
     "answer": 0,
-    "solution": "For a given l, ml ranges from −l to +l, giving 2l+1=5 orbitals.",
+    "solution": "The allowed values are −3, −2, −1, 0, +1, +2 and +3, seven in all.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
@@ -265,15 +265,15 @@
     "conceptId": "ap26-chemistry-solid-state-topic-1",
     "subject": "chemistry",
     "difficulty": "application",
-    "stem": "How many atoms contribute to a conventional face-centred cubic unit cell?",
+    "stem": "What fraction of the volume of an ideal FCC unit cell is occupied by identical touching spheres, approximately?",
     "options": [
-      "8",
-      "4",
-      "2",
-      "1"
+      "100%",
+      "74%",
+      "68%",
+      "52%"
     ],
     "answer": 1,
-    "solution": "Eight corners contribute 8/8=1; six face centres contribute 6/2=3; total 4.",
+    "solution": "In FCC, four spheres occupy 4×(4πr³/3), and a=2√2r. Dividing by a³ gives π/(3√2)≈0.7405.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
@@ -573,7 +573,7 @@
       "0"
     ],
     "answer": 0,
-    "solution": "There are two more pairs of bonding than antibonding electrons in the valence MO count: (8−4)/2=2.",
+    "solution": "In the valence molecular orbitals of O₂, eight electrons occupy bonding orbitals and four occupy antibonding orbitals. Bond order=(8−4)/2=2.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
