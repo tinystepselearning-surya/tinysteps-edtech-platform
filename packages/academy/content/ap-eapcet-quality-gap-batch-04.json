@@ -1,0 +1,344 @@
+[
+  {
+    "id": "ap26-quality-q-041",
+    "chapterId": "ap26-mathematics-circle-systems",
+    "conceptId": "ap26-mathematics-circle-systems-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Three circles have equations x²+y²=9, (x−4)²+y²=9 and x²+(y−6)²=9. Find their radical centre.",
+    "options": [
+      "(2,3)",
+      "(4,6)",
+      "(3,2)",
+      "(0,0)"
+    ],
+    "answer": 0,
+    "solution": "Equal powers for the first two give x=2; equal powers for the first and third give y=3. Their intersection is (2,3).",
+    "distractorRationales": [
+      "Equal powers for the first two give x=2; equal powers for the first and third give y=3. Their intersection is (2,3).",
+      "This is not on either radical axis.",
+      "The coordinates are interchanged.",
+      "Powers at the origin differ."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Radical centre of three circles",
+    "sourcePages": {
+      "engineering": [
+        3
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-001"
+  },
+  {
+    "id": "ap26-quality-q-042",
+    "chapterId": "ap26-mathematics-hyperbola",
+    "conceptId": "ap26-mathematics-hyperbola-topic-1",
+    "subject": "mathematics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "For x²/a²−y²/b²=1 with positive a,b, which condition makes the hyperbola rectangular?",
+    "options": [
+      "a=2b",
+      "a=b",
+      "a=√2 b",
+      "a=3b"
+    ],
+    "answer": 1,
+    "solution": "The asymptote slopes ±b/a are perpendicular when their product −b²/a²=−1, so a=b.",
+    "distractorRationales": [
+      "Asymptote slopes ±1/2 have product −1/4, not −1.",
+      "The asymptote slopes ±b/a are perpendicular when their product −b²/a²=−1, so a=b.",
+      "The slopes have product −1/2.",
+      "The slopes have product −1/9."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Rectangular hyperbola",
+    "sourcePages": {
+      "engineering": [
+        3
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-002"
+  },
+  {
+    "id": "ap26-quality-q-043",
+    "chapterId": "ap26-physics-dual-nature",
+    "conceptId": "ap26-physics-dual-nature-topic-1",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "For a metal illuminated by monochromatic light, the maximum emitted-electron kinetic energy is 2.4 eV. What is the magnitude of stopping potential?",
+    "options": [
+      "1.2 V",
+      "4.8 V",
+      "2.4 V",
+      "0.24 V"
+    ],
+    "answer": 2,
+    "solution": "The stopping voltage satisfies eVₛ=Kmax; 2.4 eV corresponds to 2.4 V.",
+    "distractorRationales": [
+      "This voltage removes only 1.2 eV of energy per electron.",
+      "This is greater than needed to stop the most energetic electrons.",
+      "The stopping voltage satisfies eVₛ=Kmax; 2.4 eV corresponds to 2.4 V.",
+      "This is too small by a factor of ten."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Stopping potential in the photoelectric effect",
+    "sourcePages": {
+      "engineering": [
+        7
+      ],
+      "agriculture-pharmacy": [
+        12
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-003"
+  },
+  {
+    "id": "ap26-quality-q-044",
+    "chapterId": "ap26-physics-communications",
+    "conceptId": "ap26-physics-communications-topic-2",
+    "subject": "physics",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "An ideal quarter-wave antenna is designed for a 100 MHz signal in free space. Take c=3×10⁸ m/s. Estimate its length.",
+    "options": [
+      "3 m",
+      "1.5 m",
+      "0.375 m",
+      "0.75 m"
+    ],
+    "answer": 3,
+    "solution": "λ=c/f=3 m. A quarter wavelength is .75 m.",
+    "distractorRationales": [
+      "This is the full wavelength.",
+      "This is half the wavelength.",
+      "This is one eighth of the wavelength.",
+      "λ=c/f=3 m. A quarter wavelength is .75 m."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Quarter-wavelength antenna estimate",
+    "sourcePages": {
+      "engineering": [
+        7
+      ],
+      "agriculture-pharmacy": [
+        12
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-004"
+  },
+  {
+    "id": "ap26-quality-q-045",
+    "chapterId": "ap26-chemistry-bonding",
+    "conceptId": "ap26-chemistry-bonding-topic-1",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Among LiCl, NaCl, KCl and CsCl, which is predicted by Fajans' rules to have the greatest covalent character, considering cation size?",
+    "options": [
+      "LiCl",
+      "NaCl",
+      "KCl",
+      "CsCl"
+    ],
+    "answer": 0,
+    "solution": "Li⁺ is the smallest cation here and has greatest polarising power for the same charge and anion.",
+    "distractorRationales": [
+      "Li⁺ is the smallest cation here and has greatest polarising power for the same charge and anion.",
+      "Na⁺ is larger than Li⁺ and less polarising.",
+      "K⁺ is larger and less polarising.",
+      "Cs⁺ is largest and least polarising among these."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Polarising power and covalent character",
+    "sourcePages": {
+      "engineering": [
+        8
+      ],
+      "agriculture-pharmacy": [
+        13
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-005"
+  },
+  {
+    "id": "ap26-quality-q-046",
+    "chapterId": "ap26-chemistry-electro-kinetics",
+    "conceptId": "ap26-chemistry-electro-kinetics-topic-3",
+    "subject": "chemistry",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "A reaction has a positive activation energy and an approximately constant Arrhenius pre-exponential factor. What happens to its rate constant when absolute temperature increases?",
+    "options": [
+      "It decreases because collisions become less frequent",
+      "It increases because exp(−Eₐ/RT) increases",
+      "It remains constant",
+      "It becomes exactly zero"
+    ],
+    "answer": 1,
+    "solution": "As T rises, −Eₐ/(RT) becomes less negative, increasing k=A exp(−Eₐ/RT).",
+    "distractorRationales": [
+      "The Arrhenius factor increases for positive Eₐ.",
+      "As T rises, −Eₐ/(RT) becomes less negative, increasing k=A exp(−Eₐ/RT).",
+      "This would not follow for positive Eₐ and constant A.",
+      "The Arrhenius exponential is positive at positive T."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Arrhenius temperature dependence",
+    "sourcePages": {
+      "engineering": [
+        11
+      ],
+      "agriculture-pharmacy": [
+        16
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-006"
+  },
+  {
+    "id": "ap26-quality-q-047",
+    "chapterId": "ap26-botany-molecular",
+    "conceptId": "ap26-botany-molecular-topic-1",
+    "subject": "botany",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "Bacteria with DNA fully labelled with heavy nitrogen are transferred to light-nitrogen medium. After one replication cycle, semiconservative replication predicts which DNA density pattern?",
+    "options": [
+      "Only fully heavy DNA",
+      "Separate fully heavy and fully light bands",
+      "One intermediate-density band",
+      "Only fully light DNA"
+    ],
+    "answer": 2,
+    "solution": "Every daughter duplex contains one heavy parental strand and one light new strand, producing an intermediate band.",
+    "distractorRationales": [
+      "Each daughter duplex receives a newly synthesized light strand.",
+      "This is the prediction of fully conservative replication after one cycle.",
+      "Every daughter duplex contains one heavy parental strand and one light new strand, producing an intermediate band.",
+      "Each daughter retains one heavy parental strand."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Experimental evidence for DNA replication",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        3
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-007"
+  },
+  {
+    "id": "ap26-quality-q-048",
+    "chapterId": "ap26-botany-microbiology",
+    "conceptId": "ap26-botany-microbiology-topic-1",
+    "subject": "botany",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "A bacteriophage accidentally packages a fragment of bacterial DNA and introduces it into another bacterium. Which transfer process is this?",
+    "options": [
+      "Conjugation",
+      "Transformation",
+      "Translation",
+      "Transduction"
+    ],
+    "answer": 3,
+    "solution": "Transduction uses bacteriophage-mediated DNA transfer.",
+    "distractorRationales": [
+      "Conjugation requires direct donor-recipient contact.",
+      "Transformation takes up extracellular DNA without phage delivery.",
+      "Translation synthesizes protein from mRNA.",
+      "Transduction uses bacteriophage-mediated DNA transfer."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Bacteriophage-mediated gene transfer",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        3
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-008"
+  },
+  {
+    "id": "ap26-quality-q-049",
+    "chapterId": "ap26-zoology-evolution",
+    "conceptId": "ap26-zoology-evolution-topic-1",
+    "subject": "zoology",
+    "difficulty": "application",
+    "type": "single-correct-mcq",
+    "stem": "A population of insects contains heritable variation in body colour. Under sustained selection, the frequency of one extreme colour phenotype increases over generations. Which type of selection is illustrated?",
+    "options": [
+      "Directional",
+      "Stabilising",
+      "Disruptive",
+      "Random mating alone"
+    ],
+    "answer": 0,
+    "solution": "Directional selection favours one end of a trait distribution.",
+    "distractorRationales": [
+      "Directional selection favours one end of a trait distribution.",
+      "Stabilising selection favours intermediate phenotypes.",
+      "Disruptive selection favours both extremes over intermediates.",
+      "Random mating alone does not systematically favour one phenotype."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Directional natural selection",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        8
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-009"
+  },
+  {
+    "id": "ap26-quality-q-050",
+    "chapterId": "ap26-zoology-applied",
+    "conceptId": "ap26-zoology-applied-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "type": "single-correct-mcq",
+    "stem": "Which diagnostic imaging method primarily uses a strong magnetic field and radiofrequency signals to generate soft-tissue images, without ionising X-rays?",
+    "options": [
+      "CT",
+      "MRI",
+      "EEG",
+      "Conventional X-ray radiography"
+    ],
+    "answer": 1,
+    "solution": "MRI uses nuclear magnetic resonance, usually of hydrogen nuclei, with radiofrequency excitation and signal detection.",
+    "distractorRationales": [
+      "CT uses X-ray attenuation.",
+      "MRI uses nuclear magnetic resonance, usually of hydrogen nuclei, with radiofrequency excitation and signal detection.",
+      "EEG records electrical activity rather than soft-tissue images.",
+      "Radiography uses ionising X-rays."
+    ],
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-clause-candidate",
+    "clause": "Magnetic resonance imaging principle",
+    "sourcePages": {
+      "agriculture-pharmacy": [
+        8
+      ]
+    },
+    "clauseTargetId": "ap26-clause-qa04-010"
+  }
+]
