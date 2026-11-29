@@ -1,0 +1,2000 @@
+{
+  "schemaVersion": 1,
+  "exam": "jee-advanced",
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "subject": "physics",
+  "facultyApproved": false,
+  "publicationReady": false,
+  "lessons": [
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-01",
+        "ja26-physics-measurement-02",
+        "ja26-physics-measurement-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-measurement",
+      "title": "Uncertainty in a resistivity experiment",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "A measured resistance and wire geometry determine resistivity. Repeated readings can reduce random variation but do not automatically remove calibration bias. Distinguish maximum fractional uncertainty from a statistical standard deviation.",
+      "derivation": [
+        "From R=ρL/A and A=πd²/4, obtain ρ=πRd²/(4L).",
+        "Taking the first-order differential gives dρ/ρ=dR/R+2dd/d−dL/L.",
+        "For small independent bounded errors, the worst-case fractional estimate is |ΔR|/R+2|Δd|/d+|ΔL|/L."
+      ],
+      "workedExample": "With respective percentage bounds 1%, 0.5%, 2%, the first-order bound is 1+1+2=4%.",
+      "misconception": "Do not add signed errors when seeking a worst-case bound; do not confuse this bound with root-sum-square uncertainty.",
+      "visualBrief": "Wire diameter and bridge reading diagram; compare uncertainty contributions.",
+      "practiceIds": [
+        "ja-p-measurement-numeric",
+        "ja-p-measurement-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-01",
+        "ja26-physics-kinematics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-kinematics",
+      "title": "Projectile interception in a moving frame",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "Choose a common inertial frame or subtract the target velocity from the projectile. Uniform horizontal target motion does not alter the projectile's vertical acceleration.",
+      "derivation": [
+        "For launch speed u and components ux, uy, x=ux t and y=uy t−gt²/2.",
+        "For a target initially at x=D moving at constant w, xrelative=(ux−w)t−D.",
+        "At equal launch and landing heights, t=2uy/g; interception requires D=(ux−w)2uy/g."
+      ],
+      "workedExample": "With ux=12, uy=5, w=2 m/s and g=10 m/s², t=1 s and D=10 m.",
+      "misconception": "A moving target is not necessarily at its original position when the projectile returns to launch height.",
+      "visualBrief": "Animate both trajectories and their horizontal separation versus time.",
+      "practiceIds": [
+        "ja-p-kinematics-numeric",
+        "ja-p-kinematics-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-01",
+        "ja26-physics-dynamics-02",
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-dynamics",
+      "title": "Friction in an accelerating reference frame",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "A translating frame accelerating with A requires an inertial force −mA. Friction must be solved as a constraint before checking whether static friction can supply it.",
+      "derivation": [
+        "For a block at rest relative to a horizontal accelerating platform, the required horizontal friction is mA.",
+        "Vertical force balance gives N=mg if there is no vertical acceleration.",
+        "No slip requires |A|≤μs g; after slip, kinetic friction has magnitude μk mg and opposes relative motion."
+      ],
+      "workedExample": "A platform accelerates at 3 m/s² with μs=0.4 and g=10. Required friction is below its 4m newton limit, so no slip.",
+      "misconception": "Static friction is not always equal to μsN; it adjusts up to that limit.",
+      "visualBrief": "Show block free-body diagrams in ground and platform frames.",
+      "practiceIds": [
+        "ja-p-dynamics-numeric",
+        "ja-p-dynamics-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-01",
+        "ja26-physics-energy-02",
+        "ja26-physics-energy-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-energy",
+      "title": "Work, power and piecewise forces",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "Work is the signed area under the force-displacement graph. Kinetic friction removes mechanical energy; internal spring forces are represented by potential energy instead of being counted twice.",
+      "derivation": [
+        "For one-dimensional motion, Wnet=∫Fnet dx=ΔK.",
+        "On a rough horizontal track with constant kinetic friction f, Δ(K+U)=Wapplied−fΔx.",
+        "Instantaneous power from an applied force is Fv along the direction of motion."
+      ],
+      "workedExample": "A 1 kg object starts at rest; a 5 N force over 2 m opposes 1 N friction. Net work 8 J implies speed 4 m/s.",
+      "misconception": "Do not equate applied work with kinetic energy change when friction or stored energy changes.",
+      "visualBrief": "Plot applied force, friction and cumulative kinetic energy on aligned axes.",
+      "practiceIds": [
+        "ja-p-energy-numeric",
+        "ja-p-energy-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-collisions",
+      "conceptIds": [
+        "ja26-physics-collisions-01",
+        "ja26-physics-collisions-02",
+        "ja26-physics-collisions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-collisions",
+      "title": "Centre-of-mass energy and restitution",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "Momentum conservation constrains motion of the centre of mass. Restitution constrains relative normal speed; kinetic energy conservation is a separate special case.",
+      "derivation": [
+        "For two collinear masses, V=(m1u1+m2u2)/(m1+m2).",
+        "With reduced mass μ=m1m2/(m1+m2), K=½(m1+m2)V²+½μ(u1−u2)².",
+        "For an isolated impact with restitution e, the relative separation speed is e times approach speed. Energy loss is ½μ(1−e²)(u1−u2)²."
+      ],
+      "workedExample": "Equal 1 kg masses, initial speeds 4 and 0 m/s, e=0: V=2 m/s and 4 J is lost.",
+      "misconception": "Conservation of momentum does not imply conservation of kinetic energy.",
+      "visualBrief": "Display centre-of-mass and relative velocities before and after impact.",
+      "practiceIds": [
+        "ja-p-collisions-numeric",
+        "ja-p-collisions-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-02",
+        "ja26-physics-rotation-03",
+        "ja26-physics-rotation-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-rotation",
+      "title": "Rolling constraints and rotational inertia",
+      "sourcePages": [
+        13
+      ],
+      "explanation": "For a rigid body rolling without slipping on a fixed incline, contact-point velocity is zero instantaneously. Translation and rotation share energy according to inertia.",
+      "derivation": [
+        "Let I=κmR². Along the incline, mg sinθ−f=ma.",
+        "Torque about the centre gives fR=Iα, and a=Rα.",
+        "Substitution yields a=g sinθ/(1+κ), f=κma; energy gives v²=2gh/(1+κ)."
+      ],
+      "workedExample": "A thin ring has κ=1; descending from rest through height 2 m with g=10 gives v²=20 m²/s².",
+      "misconception": "Static friction can exert torque without doing work at the instantaneous stationary contact on a fixed surface.",
+      "visualBrief": "Compare ring, cylinder and solid sphere rolling down the same incline.",
+      "practiceIds": [
+        "ja-p-rotation-numeric",
+        "ja-p-rotation-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-01",
+        "ja26-physics-oscillations-02",
+        "ja26-physics-oscillations-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-oscillations",
+      "title": "Driven oscillations and resonance",
+      "sourcePages": [
+        13,
+        14
+      ],
+      "explanation": "A damped oscillator loses energy through velocity-dependent resistance. A periodic force supplies energy; a steady oscillation has an amplitude and phase depending on frequency.",
+      "derivation": [
+        "Model m x″+b x′+kx=F0 cosωt, with b>0.",
+        "Substituting x=A cos(ωt−δ) and matching sine and cosine coefficients gives A=F0/√((k−mω²)²+b²ω²).",
+        "At ω0=√(k/m), elastic and inertial terms cancel, δ=π/2 and A=F0/(bω0). The displacement amplitude peak need not be exactly at ω0."
+      ],
+      "workedExample": "For m=1 kg, k=16 N/m, b=2 kg/s, F0=8 N, driving at ω0=4 rad/s gives A=1 m in the linear model.",
+      "misconception": "Do not identify every resonance peak with the undamped natural frequency; distinguish displacement from velocity response.",
+      "visualBrief": "Plot amplitude and phase versus drive frequency for several damping coefficients.",
+      "practiceIds": [
+        "ja-p-oscillations-numeric",
+        "ja-p-oscillations-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-elasticity",
+      "conceptIds": [
+        "ja26-physics-elasticity-01",
+        "ja26-physics-elasticity-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-elasticity",
+      "title": "Elastic energy and composite wires",
+      "sourcePages": [
+        14
+      ],
+      "explanation": "Under small linear strain, a wire behaves as a spring with stiffness YA/L. Wires in series carry equal tension and have additive elongations.",
+      "derivation": [
+        "Young modulus Y=(F/A)/(ΔL/L), giving ΔL=FL/(YA).",
+        "For two series segments, ΔLtotal=F(L1/Y1A1+L2/Y2A2).",
+        "Energy stored under slowly applied tension is U=½FΔLtotal."
+      ],
+      "workedExample": "Two identical wire springs of stiffness 100 N/m in series have effective stiffness 50 N/m. A 5 N load stretches them by 0.1 m.",
+      "misconception": "Do not add stiffnesses for series elements; add compliances.",
+      "visualBrief": "Show series and parallel wires with proportional elongation.",
+      "practiceIds": [
+        "ja-p-elasticity-numeric",
+        "ja-p-elasticity-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-01",
+        "ja26-physics-gravitation-02",
+        "ja26-physics-gravitation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-gravitation",
+      "title": "Orbital energy and escape conditions",
+      "sourcePages": [
+        14
+      ],
+      "explanation": "For circular orbits around a spherical central mass, gravity supplies centripetal acceleration. Escape depends on total energy, not merely the local force.",
+      "derivation": [
+        "GMm/r²=mv²/r gives vc²=GM/r.",
+        "E=½mv²−GMm/r=−GMm/(2r) in a circular orbit.",
+        "At fixed r, zero total energy requires vesc²=2GM/r, and Kepler period satisfies T²=4π²r³/(GM)."
+      ],
+      "workedExample": "Moving from radius r to 4r reduces circular speed by a factor 2 and increases period by factor 8.",
+      "misconception": "Escape speed is not twice the circular speed; it is √2 times it.",
+      "visualBrief": "Plot circular and escape speeds versus orbital radius, plus orbital energy.",
+      "practiceIds": [
+        "ja-p-gravitation-numeric",
+        "ja-p-gravitation-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-01",
+        "ja26-physics-fluids-03",
+        "ja26-physics-fluids-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-fluids",
+      "title": "Continuity, pressure and energy in flow",
+      "sourcePages": [
+        14
+      ],
+      "explanation": "Steady incompressible inviscid flow conserves volume flux and mechanical energy along a streamline. Keep hydrostatic height terms when sections are at different elevations.",
+      "derivation": [
+        "Continuity gives A1v1=A2v2.",
+        "Bernoulli gives P1+½ρv1²+ρgz1=P2+½ρv2²+ρgz2.",
+        "For a horizontal contraction, P1−P2=½ρ(v2²−v1²). Real viscous losses require a different energy balance."
+      ],
+      "workedExample": "If a horizontal tube area halves, speed doubles. With ρ=1000 kg/m³ and initial speed 1 m/s, ideal pressure drop is 1500 Pa.",
+      "misconception": "Bernoulli cannot be applied across arbitrary dissipative flows without accounting for losses.",
+      "visualBrief": "Animate streamline narrowing with speed arrows and pressure gauges.",
+      "practiceIds": [
+        "ja-p-fluids-numeric",
+        "ja-p-fluids-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-waves",
+      "conceptIds": [
+        "ja26-physics-waves-01",
+        "ja26-physics-waves-02",
+        "ja26-physics-waves-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-waves",
+      "title": "Standing waves and boundary conditions",
+      "sourcePages": [
+        14
+      ],
+      "explanation": "The allowed wavelengths depend on the type of boundary at each end. For sound in a pipe, a closed end is a displacement node and an open end approximates a displacement antinode.",
+      "derivation": [
+        "For an ideal closed-open pipe, L=(2n−1)λ/4, n=1,2,3,…",
+        "Using v=fλ, allowed frequencies are (2n−1)v/(4L).",
+        "For an open-open pipe, L=nλ/2 and allowed frequencies are nv/(2L). Compare spectra before assigning harmonics."
+      ],
+      "workedExample": "With v=320 m/s and L=0.4 m, a closed-open pipe has first frequencies 200, 600 and 1000 Hz.",
+      "misconception": "The second allowed mode of a closed-open pipe is the third harmonic, not the second harmonic.",
+      "visualBrief": "Draw displacement nodes and antinodes for both pipe types.",
+      "practiceIds": [
+        "ja-p-waves-numeric",
+        "ja-p-waves-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-03",
+        "ja26-physics-thermal-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-thermal",
+      "title": "Heat engines and energy bookkeeping",
+      "sourcePages": [
+        14
+      ],
+      "explanation": "Use the first law consistently with work done by the gas positive. Internal energy of an ideal gas depends only on temperature; cycle net heat equals cycle net work.",
+      "derivation": [
+        "ΔU=Q−W and over a closed cycle ΔU=0.",
+        "For a reversible engine between Th and Tc, Qc/Qh=Tc/Th (heat magnitudes).",
+        "Therefore η=W/Qh=1−Tc/Th. Irreversible engines between the same reservoirs cannot exceed this efficiency."
+      ],
+      "workedExample": "A reversible engine between 600 K and 300 K receiving 800 J rejects 400 J and performs 400 J of work.",
+      "misconception": "Use absolute temperature in efficiency ratios; do not infer net work from one leg alone.",
+      "visualBrief": "Draw a labelled p-V cycle and heat-flow balance.",
+      "practiceIds": [
+        "ja-p-thermal-numeric",
+        "ja-p-thermal-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-01",
+        "ja26-physics-electrostatic-02",
+        "ja26-physics-electrostatic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-electrostatic",
+      "title": "Superposition of fields and potentials",
+      "sourcePages": [
+        14,
+        15
+      ],
+      "explanation": "Electric potential is scalar; field is vector. A zero potential at a point does not imply a zero field. Choose symmetry only when charge distributions justify it.",
+      "derivation": [
+        "For point charges, V=Σkqi/ri and E=Σkqi r̂i/ri².",
+        "Two equal and opposite charges +q and −q at x=−a and +a give V(0)=0.",
+        "Their midpoint fields both point toward the negative charge, so magnitude is 2kq/a²."
+      ],
+      "workedExample": "For q=1 nC and a=0.3 m with k=9×10⁹, the midpoint field is 200 N/C while potential vanishes.",
+      "misconception": "Do not replace vector field addition with scalar potential addition.",
+      "visualBrief": "Show vector field arrows and equipotential contours near two charges.",
+      "practiceIds": [
+        "ja-p-electrostatic-numeric",
+        "ja-p-electrostatic-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-01",
+        "ja26-physics-capacitors-02",
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-capacitors",
+      "title": "Dielectrics with different electrical constraints",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "Capacitor energy depends on which quantity remains fixed. Inserting a dielectric changes capacitance, but a connected ideal battery also exchanges charge and energy.",
+      "derivation": [
+        "For full insertion, C′=κC. The general energy expression is U=½CV²=Q²/(2C).",
+        "For an isolated charged capacitor Q is fixed: V′=V/κ and U′=U/κ.",
+        "With constant V, Q′=κQ and U′=κU. Energy exchanged with the source must be included when analysing mechanical work."
+      ],
+      "workedExample": "An isolated 4 μF capacitor charged to 10 V stores 200 μJ. With κ=2 fully inserted, its voltage is 5 V and energy 100 μJ.",
+      "misconception": "Do not assume voltage remains fixed after the battery is disconnected.",
+      "visualBrief": "Compare connected and isolated capacitors with a full-insertion control.",
+      "practiceIds": [
+        "ja-p-capacitors-numeric",
+        "ja-p-capacitors-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-01",
+        "ja26-physics-current-02",
+        "ja26-physics-current-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-current",
+      "title": "Circuit reduction and internal resistance",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "A real source with emf ε and series internal resistance r delivers terminal voltage ε−Ir while discharging. Load power and total power are distinct.",
+      "derivation": [
+        "For a resistive load R, I=ε/(R+r).",
+        "Load power PR=I²R=ε²R/(R+r)².",
+        "Differentiating with respect to positive R gives derivative proportional to r−R, so maximum load power occurs at R=r."
+      ],
+      "workedExample": "For ε=12 V and r=2 Ω, a matched load R=2 Ω draws 3 A and receives 18 W.",
+      "misconception": "Maximum load power is not maximum efficiency; the matched condition dissipates equal power internally.",
+      "visualBrief": "Plot delivered power and efficiency versus load resistance.",
+      "practiceIds": [
+        "ja-p-current-numeric",
+        "ja-p-current-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-01",
+        "ja26-physics-magnetism-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-magnetism",
+      "title": "Magnetic trajectories and field superposition",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "A static magnetic field does no work on a point charge. The perpendicular velocity component bends into circular motion while the parallel component remains constant.",
+      "derivation": [
+        "From |q|v⊥B=mv⊥²/r, obtain r=mv⊥/(|q|B).",
+        "Angular speed is |q|B/m and period T=2πm/(|q|B).",
+        "The helical pitch is v∥T; changing v⊥ changes radius but not period in the nonrelativistic regime."
+      ],
+      "workedExample": "If v⊥ doubles and v∥ stays fixed, radius doubles but pitch and period stay unchanged.",
+      "misconception": "Do not use total speed in the radius formula for an oblique trajectory.",
+      "visualBrief": "Animate a helix with separate parallel and perpendicular velocity components.",
+      "practiceIds": [
+        "ja-p-magnetism-numeric",
+        "ja-p-magnetism-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-01",
+        "ja26-physics-induction-02",
+        "ja26-physics-induction-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-induction",
+      "title": "Transient circuits and energy transfer",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "Initial conditions matter: capacitor voltage cannot jump without an impulsive current; inductor current cannot jump without an impulsive voltage. The circuit law gives an exponential response for a first-order network.",
+      "derivation": [
+        "Charging an initially uncharged capacitor through R from constant ε gives R dq/dt+q/C=ε.",
+        "Integrating gives q=Cε(1−e^(−t/RC)) and I=(ε/R)e^(−t/RC).",
+        "For an initially current-free series LR circuit, L dI/dt+RI=ε gives I=(ε/R)(1−e^(−Rt/L))."
+      ],
+      "workedExample": "An RC time constant 2 s means after 2 s the charge is about 63.2% of its final value and the current about 36.8% of its initial value.",
+      "misconception": "A capacitor is not a short circuit in every transient; its initial voltage constrains the initial current.",
+      "visualBrief": "Plot RC and LR response curves against normalized time t/τ.",
+      "practiceIds": [
+        "ja-p-induction-numeric",
+        "ja-p-induction-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-em-waves",
+      "conceptIds": [
+        "ja26-physics-em-waves-01",
+        "ja26-physics-em-waves-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-em-waves",
+      "title": "Electromagnetic wave scaling",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "In vacuum electromagnetic waves travel at c. Changing frequency changes wavelength, not propagation speed. Spectral region is determined by frequency or vacuum wavelength.",
+      "derivation": [
+        "A monochromatic wave advances one wavelength per period, giving c=fλ.",
+        "For two vacuum waves, f1/f2=λ2/λ1.",
+        "Electromagnetic plane-wave electric and magnetic fields are transverse, with E0/B0=c in SI."
+      ],
+      "workedExample": "A 600 nm vacuum wave has frequency 5×10¹⁴ Hz using c=3×10⁸ m/s.",
+      "misconception": "Do not assume higher frequency travels faster in vacuum.",
+      "visualBrief": "Show synchronized transverse E and B and a wavelength scale.",
+      "practiceIds": [
+        "ja-p-em-waves-numeric",
+        "ja-p-em-waves-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-01",
+        "ja26-physics-ray-optics-02",
+        "ja26-physics-ray-optics-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-ray-optics",
+      "title": "Two-lens image relay",
+      "sourcePages": [
+        15
+      ],
+      "explanation": "Apply the thin-lens equation separately to each element, using the first image as the second object's position. Use Cartesian signs with light moving left to right.",
+      "derivation": [
+        "For each thin lens, 1/f=1/v−1/u and transverse magnification m=v/u.",
+        "If first image is at x=v1 relative to lens 1 and lens separation is D, the second signed object distance is u2=v1−D.",
+        "Total signed magnification is m1m2; a positive u2 represents a virtual object for lens 2."
+      ],
+      "workedExample": "With f1=10 cm and u1=−20 cm, v1=20 cm. A second 10 cm lens at D=40 cm sees u2=−20 cm and forms v2=20 cm; total magnification +1.",
+      "misconception": "Do not use the original object distance for lens 2.",
+      "visualBrief": "Trace rays through two adjustable thin lenses and mark intermediate image.",
+      "practiceIds": [
+        "ja-p-ray-optics-numeric",
+        "ja-p-ray-optics-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-wave-optics",
+      "conceptIds": [
+        "ja26-physics-wave-optics-01",
+        "ja26-physics-wave-optics-02",
+        "ja26-physics-wave-optics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-wave-optics",
+      "title": "Interference versus diffraction",
+      "sourcePages": [
+        15,
+        16
+      ],
+      "explanation": "In Young's experiment fringes arise from path difference between two coherent sources; finite slit width adds a diffraction envelope. The two length scales are different.",
+      "derivation": [
+        "For screen distance D much greater than slit separation d, path difference is approximately dy/D.",
+        "Bright interference positions satisfy y=mλD/d and fringe spacing β=λD/d.",
+        "Single-slit first minimum satisfies a sinθ=λ; at small angle y≈λD/a for slit width a."
+      ],
+      "workedExample": "With λ=500 nm, D=2 m and d=0.5 mm, β=2 mm. If a=0.1 mm, first diffraction minimum is about 10 mm from centre.",
+      "misconception": "Do not substitute slit width for slit separation in the interference spacing.",
+      "visualBrief": "Overlay equally spaced fringes with a single-slit diffraction envelope.",
+      "practiceIds": [
+        "ja-p-wave-optics-numeric",
+        "ja-p-wave-optics-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-01",
+        "ja26-physics-nuclear-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-nuclear",
+      "title": "Decay and activity reasoning",
+      "sourcePages": [
+        16
+      ],
+      "explanation": "Radioactive decay is statistical. For a single isolated radioactive species with constant decay coefficient, expected population and activity follow the same exponential factor.",
+      "derivation": [
+        "dN/dt=−λN integrates to N=N0e^(−λt).",
+        "Activity A=λN, so A/A0=2^(−t/T½) with T½=ln2/λ.",
+        "Mean lifetime is τ=1/λ, not the half-life."
+      ],
+      "workedExample": "A sample with half-life 4 h has 1/8 of initial activity after 12 h.",
+      "misconception": "Do not subtract a fixed number of nuclei during each equal interval; the fraction is fixed.",
+      "visualBrief": "Plot expected remaining nuclei and activity on linear and logarithmic scales.",
+      "practiceIds": [
+        "ja-p-nuclear-numeric",
+        "ja-p-nuclear-multi"
+      ]
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-quantum",
+      "conceptIds": [
+        "ja26-physics-quantum-01",
+        "ja26-physics-quantum-02",
+        "ja26-physics-quantum-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-lesson-quantum",
+      "title": "Photon thresholds and X-ray spectra",
+      "sourcePages": [
+        16
+      ],
+      "explanation": "Photoelectric emission and continuous X-ray cutoff are energy-conservation problems with different physical roles. Characteristic X-ray lines arise from atomic transitions.",
+      "derivation": [
+        "For photoemission, Kmax=hf−φ if hf≥φ; stopping voltage satisfies eVs=Kmax.",
+        "For an electron accelerated from rest across voltage V, maximum bremsstrahlung photon energy is eV, so λmin=hc/(eV).",
+        "For a fixed characteristic series, Moseley's relation has √f proportional to Z−σ in the elementary screened model."
+      ],
+      "workedExample": "At 20 kV, the cutoff wavelength using hc≈1240 eV nm is 1240/20000=0.062 nm. Characteristic wavelengths need not equal cutoff.",
+      "misconception": "Increasing incident light intensity does not increase maximum photoelectron energy at fixed frequency.",
+      "visualBrief": "Compare continuous cutoff with characteristic line markers and show energy-level transitions.",
+      "practiceIds": [
+        "ja-p-quantum-numeric",
+        "ja-p-quantum-multi"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-01",
+        "ja26-physics-measurement-02",
+        "ja26-physics-measurement-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-measurement-numeric",
+      "format": "numeric",
+      "stem": "R has a 2% maximum error, diameter 1.5%, length 1%. Find the first-order maximum percentage error of resistivity.",
+      "correct": "6",
+      "solution": "ρ is proportional to Rd²/L. The bound is 2+2(1.5)+1=6%.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-01",
+        "ja26-physics-measurement-02",
+        "ja26-physics-measurement-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-measurement-multi",
+      "format": "multiple-correct",
+      "stem": "A wire resistivity is inferred from ρ=πRd²/(4L), with R resistance, d diameter and L length. Which statements hold to first order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Doubling the fractional diameter error doubles its contribution."
+        },
+        {
+          "id": "b",
+          "text": "A positive length bias alone raises inferred resistivity."
+        },
+        {
+          "id": "c",
+          "text": "Zero calibration error of the micrometer may affect resistivity."
+        },
+        {
+          "id": "d",
+          "text": "Resistivity has units Ω m."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "The diameter contribution is twice its fractional error. A larger measured L reduces inferred ρ, not increases it. A micrometer zero error shifts d. From RA/L the units are Ω m.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-01",
+        "ja26-physics-kinematics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-kinematics-numeric",
+      "format": "numeric",
+      "stem": "A projectile is launched with components 18 and 10 m/s. A target at the same height moves away horizontally at 3 m/s. If g=10 m/s², find the initial separation in metres for interception on landing.",
+      "correct": "30",
+      "solution": "Vertical flight time is 2(10)/10=2 s. Relative horizontal speed is 18−3=15 m/s. Initial separation must be 15×2=30 m.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-kinematics",
+      "conceptIds": [
+        "ja26-physics-kinematics-01",
+        "ja26-physics-kinematics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-kinematics-multi",
+      "format": "multiple-correct",
+      "stem": "For a projectile and target moving at constant horizontal speed on level ground, neglect air drag. Which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vertical flight time is independent of target speed."
+        },
+        {
+          "id": "b",
+          "text": "Relative horizontal velocity remains constant."
+        },
+        {
+          "id": "c",
+          "text": "Relative vertical acceleration is zero."
+        },
+        {
+          "id": "d",
+          "text": "The projectile acceleration is unchanged in the target frame."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "A target frame translating uniformly is inertial. Subtracting its constant horizontal velocity changes neither vertical motion nor acceleration. Relative vertical acceleration is −g.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-01",
+        "ja26-physics-dynamics-02",
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-dynamics-numeric",
+      "format": "numeric",
+      "stem": "A 2 kg block rides a platform accelerating horizontally at 6 m/s². μs=0.4, μk=0.3, g=10 m/s². Find the magnitude of block acceleration relative to the platform in m/s² after sliding begins.",
+      "correct": "3",
+      "solution": "Required static friction is 12 N, above maximum 8 N. Kinetic friction is 6 N, so ground acceleration is 3 m/s². Relative acceleration is 3−6=−3 m/s², magnitude 3.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-01",
+        "ja26-physics-dynamics-02",
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-dynamics-multi",
+      "format": "multiple-correct",
+      "stem": "A 2 kg block rides a platform accelerating horizontally at 6 m/s². μs=0.4, μk=0.3, g=10 m/s². After sliding begins, which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Friction on the block points along platform acceleration."
+        },
+        {
+          "id": "b",
+          "text": "Relative acceleration points opposite platform acceleration."
+        },
+        {
+          "id": "c",
+          "text": "Normal reaction is 20 N."
+        },
+        {
+          "id": "d",
+          "text": "Ground-frame horizontal acceleration is 6 m/s²."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "The platform moves ahead relative to the block, so friction on the block acts forward. N=mg=20 N. The block accelerates at μkg=3 m/s², hence relative acceleration is −3 m/s².",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-01",
+        "ja26-physics-energy-02",
+        "ja26-physics-energy-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-energy-numeric",
+      "format": "numeric",
+      "stem": "A 2 kg block starts from rest. An applied force F=6+2x N acts over 3 m on a horizontal track with constant kinetic friction 3 N. Find the final kinetic energy in joules.",
+      "correct": "18",
+      "solution": "Applied work is ∫₀³(6+2x)dx=18+9=27 J. Friction work is −9 J. The net work is 18 J, equal to final kinetic energy.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-01",
+        "ja26-physics-energy-02",
+        "ja26-physics-energy-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-energy-multi",
+      "format": "multiple-correct",
+      "stem": "A 2 kg block starts from rest. An applied force F=6+2x N acts over 3 m on a horizontal track with constant kinetic friction 3 N. Which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Applied work is 27 J."
+        },
+        {
+          "id": "b",
+          "text": "Mechanical energy gained is 18 J."
+        },
+        {
+          "id": "c",
+          "text": "Friction does positive work on the moving block."
+        },
+        {
+          "id": "d",
+          "text": "The instantaneous applied power at x=3 is 12v watts."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Integrating gives 27 J; friction removes 9 J. The end force is 12 N, giving power 12v. Friction acts opposite displacement.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-collisions",
+      "conceptIds": [
+        "ja26-physics-collisions-01",
+        "ja26-physics-collisions-02",
+        "ja26-physics-collisions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-collisions-numeric",
+      "format": "numeric",
+      "stem": "Masses 2 kg and 3 kg approach head-on at 4 and 1 m/s respectively. They stick. Find the kinetic energy lost in joules.",
+      "correct": "15",
+      "solution": "Take initial velocities +4 and −1. Relative speed is 5; reduced mass is 6/5 kg. Loss=½(6/5)25=15 J. Final velocity is (8−3)/5=1 m/s.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-collisions",
+      "conceptIds": [
+        "ja26-physics-collisions-01",
+        "ja26-physics-collisions-02",
+        "ja26-physics-collisions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-collisions-multi",
+      "format": "multiple-correct",
+      "stem": "For an isolated two-body collision with e=0.5, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Total momentum is conserved."
+        },
+        {
+          "id": "b",
+          "text": "Relative kinetic energy after impact is one-quarter of its initial value."
+        },
+        {
+          "id": "c",
+          "text": "Total kinetic energy after impact must be one-quarter of its initial value in every inertial frame."
+        },
+        {
+          "id": "d",
+          "text": "The centre-of-mass velocity is unchanged."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "The relative speed halves, so relative kinetic energy quarters. Translational centre-of-mass energy remains unchanged; hence total kinetic energy need not quarter.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-02",
+        "ja26-physics-rotation-03",
+        "ja26-physics-rotation-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-rotation-numeric",
+      "format": "numeric",
+      "stem": "A uniform solid cylinder rolls without slipping from rest down a fixed incline through vertical height 3 m, g=10 m/s². Find v² in m²/s².",
+      "correct": "40",
+      "solution": "For a solid cylinder I=½mR². Energy balance mgh=½mv²+¼mv²=¾mv². Therefore v²=4gh/3=40.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-02",
+        "ja26-physics-rotation-03",
+        "ja26-physics-rotation-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-rotation-multi",
+      "format": "multiple-correct",
+      "stem": "A ring and solid sphere of equal mass and radius roll without slipping from rest down the same fixed incline. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sphere has greater acceleration."
+        },
+        {
+          "id": "b",
+          "text": "The ring has a larger rotational fraction of total kinetic energy."
+        },
+        {
+          "id": "c",
+          "text": "Both have equal total kinetic energy after the same vertical descent."
+        },
+        {
+          "id": "d",
+          "text": "The ring reaches the bottom first."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "κring=1 and κsphere=2/5. The sphere has greater a. The rotational fraction κ/(1+κ) is 1/2 versus 2/7. Both convert mgh to kinetic energy, so the sphere arrives first.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-01",
+        "ja26-physics-oscillations-02",
+        "ja26-physics-oscillations-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-oscillations-numeric",
+      "format": "numeric",
+      "stem": "A linear oscillator has m=2 kg, k=18 N/m, b=4 kg/s and driving force amplitude 24 N. At angular frequency √(k/m), find steady amplitude in metres.",
+      "correct": "2",
+      "solution": "ω0=√(18/2)=3 rad/s. The steady amplitude at that frequency is F0/(bω0)=24/(4×3)=2 m.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-01",
+        "ja26-physics-oscillations-02",
+        "ja26-physics-oscillations-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-oscillations-multi",
+      "format": "multiple-correct",
+      "stem": "For a linear oscillator with positive viscous damping driven at its undamped natural frequency, which are true in steady state?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Displacement lags the driving force by π/2."
+        },
+        {
+          "id": "b",
+          "text": "Average dissipated power is positive for nonzero amplitude."
+        },
+        {
+          "id": "c",
+          "text": "Amplitude is finite for positive damping."
+        },
+        {
+          "id": "d",
+          "text": "The restoring force is identically zero."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "At k=mω², the response denominator is bω. The velocity is in phase with the force, supplying average power b⟨v²⟩. The restoring force still varies with displacement.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-elasticity",
+      "conceptIds": [
+        "ja26-physics-elasticity-01",
+        "ja26-physics-elasticity-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-elasticity-numeric",
+      "format": "numeric",
+      "stem": "Two ideal elastic wire segments of stiffness 200 and 300 N/m are joined in series and slowly loaded with 12 N. Find total stored elastic energy in joules.",
+      "correct": "0.6",
+      "solution": "Equivalent compliance is 1/200+1/300=1/120 m/N. Total elongation is 12/120=0.1 m. Energy=½×12×0.1=0.6 J.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-elasticity",
+      "conceptIds": [
+        "ja26-physics-elasticity-01",
+        "ja26-physics-elasticity-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-elasticity-multi",
+      "format": "multiple-correct",
+      "stem": "Two linear elastic wire segments in series have equal cross-sectional area and equal tension. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their longitudinal stresses are equal."
+        },
+        {
+          "id": "b",
+          "text": "Their strains must be equal even if Young moduli differ."
+        },
+        {
+          "id": "c",
+          "text": "Their extensions add."
+        },
+        {
+          "id": "d",
+          "text": "Each segment stores positive elastic energy under a nonzero load."
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "Stress F/A is common, but strain is stress/Y. Extensions and elastic energies add. Energy per segment is F²/(2k).",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-01",
+        "ja26-physics-gravitation-02",
+        "ja26-physics-gravitation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-gravitation-numeric",
+      "format": "numeric",
+      "stem": "A satellite in circular orbit has speed 6 km/s. At a radius nine times larger around the same body, find the circular speed in km/s.",
+      "correct": "2",
+      "solution": "Circular speed scales as r⁻¹ᐟ². At 9r it is 6/3=2 km/s.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-01",
+        "ja26-physics-gravitation-02",
+        "ja26-physics-gravitation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-gravitation-multi",
+      "format": "multiple-correct",
+      "stem": "For two circular orbits of the same satellite around the same central mass, with radii r and 4r, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The outer period is eight times the inner period."
+        },
+        {
+          "id": "b",
+          "text": "The outer speed is half the inner speed."
+        },
+        {
+          "id": "c",
+          "text": "Outer orbital energy is more negative."
+        },
+        {
+          "id": "d",
+          "text": "Outer angular momentum magnitude is twice the inner value."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "T∝r³ᐟ², v∝r⁻¹ᐟ², E=−GMm/(2r) becomes less negative, and L=mrv∝√r.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-01",
+        "ja26-physics-fluids-03",
+        "ja26-physics-fluids-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-fluids-numeric",
+      "format": "numeric",
+      "stem": "Water of density 1000 kg/m³ flows steadily through a horizontal ideal tube. Areas are 6 and 2 cm² and speed at the wide section is 2 m/s. Find pressure drop in pascals.",
+      "correct": "16000",
+      "solution": "Continuity gives narrow speed 6 m/s. Pressure drop=½(1000)(36−4)=16000 Pa.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-01",
+        "ja26-physics-fluids-03",
+        "ja26-physics-fluids-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-fluids-multi",
+      "format": "multiple-correct",
+      "stem": "For an ideal steady horizontal contraction carrying an incompressible fluid, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Volume flux is unchanged."
+        },
+        {
+          "id": "b",
+          "text": "The narrower section has lower static pressure."
+        },
+        {
+          "id": "c",
+          "text": "Speed is proportional to cross-sectional area."
+        },
+        {
+          "id": "d",
+          "text": "The sum of static pressure and kinetic energy per unit volume is constant along a streamline."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Av is constant, so v increases as A decreases. Bernoulli keeps P+½ρv² constant, requiring pressure to fall.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-waves",
+      "conceptIds": [
+        "ja26-physics-waves-01",
+        "ja26-physics-waves-02",
+        "ja26-physics-waves-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-waves-numeric",
+      "format": "numeric",
+      "stem": "An ideal closed-open pipe has length 0.5 m and sound speed 340 m/s. Find the frequency in hertz of its second allowed mode.",
+      "correct": "510",
+      "solution": "The fundamental is v/(4L)=170 Hz. The second allowed mode is three times fundamental, giving 510 Hz.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-waves",
+      "conceptIds": [
+        "ja26-physics-waves-01",
+        "ja26-physics-waves-02",
+        "ja26-physics-waves-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-waves-multi",
+      "format": "multiple-correct",
+      "stem": "For equal-length ideal open-open and closed-open pipes with the same sound speed, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The open-open fundamental is twice the closed-open fundamental."
+        },
+        {
+          "id": "b",
+          "text": "The closed-open pipe has only odd harmonics of its fundamental."
+        },
+        {
+          "id": "c",
+          "text": "Their first overtones have equal frequencies."
+        },
+        {
+          "id": "d",
+          "text": "At a rigid closed end, particle displacement is a node."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Open-open frequencies are multiples of v/(2L), while closed-open frequencies are odd multiples of v/(4L). First overtones are 4 and 3 times the closed-open fundamental, respectively.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-03",
+        "ja26-physics-thermal-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-thermal-numeric",
+      "format": "numeric",
+      "stem": "A reversible engine works between 750 K and 450 K. It rejects 360 J per cycle. Find work output in joules.",
+      "correct": "240",
+      "solution": "Qc/Qh=450/750=0.6, so Qh=360/0.6=600 J. W=Qh−Qc=240 J.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-03",
+        "ja26-physics-thermal-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-thermal-multi",
+      "format": "multiple-correct",
+      "stem": "For a reversible heat engine completing one cycle between fixed reservoirs, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Net internal energy change of the working gas is zero."
+        },
+        {
+          "id": "b",
+          "text": "Its efficiency is independent of the ideal-gas amount."
+        },
+        {
+          "id": "c",
+          "text": "Heat rejected must be zero for nonzero cold-reservoir temperature."
+        },
+        {
+          "id": "d",
+          "text": "Increasing hot temperature with cold temperature fixed raises Carnot efficiency."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "State functions return to initial values. η=1−Tc/Th depends on reservoir temperatures, not amount of gas. For Tc>0 and Qh>0, Qc>0.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-01",
+        "ja26-physics-electrostatic-02",
+        "ja26-physics-electrostatic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-electrostatic-numeric",
+      "format": "numeric",
+      "stem": "Charges +2 nC and −2 nC are separated by 0.6 m in vacuum. Using k=9×10⁹, find the field magnitude at the midpoint in N/C.",
+      "correct": "400",
+      "solution": "Each charge contributes kq/(0.3)²=200 N/C. The two field vectors align toward the negative charge; total is 400 N/C.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-01",
+        "ja26-physics-electrostatic-02",
+        "ja26-physics-electrostatic-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-electrostatic-multi",
+      "format": "multiple-correct",
+      "stem": "At the midpoint of equal opposite point charges separated by a nonzero distance, which are true with potential zero at infinity?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Potential is zero."
+        },
+        {
+          "id": "b",
+          "text": "Electric field is nonzero."
+        },
+        {
+          "id": "c",
+          "text": "A positive test charge experiences force toward the negative charge."
+        },
+        {
+          "id": "d",
+          "text": "Electric potential energy of the two source charges is zero."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Potentials cancel while fields reinforce. A positive test charge follows the field. Source interaction energy is −kq²/separation, not zero.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-01",
+        "ja26-physics-capacitors-02",
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-capacitors-numeric",
+      "format": "numeric",
+      "stem": "An isolated 6 μF capacitor initially at 12 V receives a dielectric with κ=3 fully filling the gap. Find the final stored energy in microjoules.",
+      "correct": "144",
+      "solution": "Initial energy=½×6×12²=432 μJ. Charge stays fixed and capacitance triples, so final energy=432/3=144 μJ.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-01",
+        "ja26-physics-capacitors-02",
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-capacitors-multi",
+      "format": "multiple-correct",
+      "stem": "An ideal battery stays connected to a parallel-plate capacitor while a dielectric fully fills the gap. κ>1. Which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Voltage remains fixed."
+        },
+        {
+          "id": "b",
+          "text": "Charge magnitude increases."
+        },
+        {
+          "id": "c",
+          "text": "Stored electrical energy decreases."
+        },
+        {
+          "id": "d",
+          "text": "Capacitance increases."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "At fixed V, C grows by κ; Q=CV and U=½CV² both grow by κ. The battery supplies charge.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-01",
+        "ja26-physics-current-02",
+        "ja26-physics-current-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-current-numeric",
+      "format": "numeric",
+      "stem": "A 10 V source has internal resistance 2 Ω. Two identical 8 Ω resistors are connected in parallel as its load. Find total load power in watts rounded to two decimals.",
+      "correct": "11.11",
+      "solution": "Parallel load is 4 Ω. Current=10/(2+4)=5/3 A. Load power=(25/9)×4=100/9 W≈11.11 W.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-01",
+        "ja26-physics-current-02",
+        "ja26-physics-current-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-current-multi",
+      "format": "multiple-correct",
+      "stem": "For a source with positive fixed internal resistance and adjustable positive load, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Short-circuit terminal voltage tends to zero."
+        },
+        {
+          "id": "b",
+          "text": "Maximum load power occurs when load resistance equals internal resistance."
+        },
+        {
+          "id": "c",
+          "text": "At maximum load power, load efficiency is 100%."
+        },
+        {
+          "id": "d",
+          "text": "Open-circuit current tends to zero."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "The terminal voltage is IR. At R=r, load and internal dissipation are equal, so efficiency is 50%. Current vanishes as R tends to infinity.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-01",
+        "ja26-physics-magnetism-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-magnetism-numeric",
+      "format": "numeric",
+      "stem": "A nonrelativistic particle has v∥=3 m/s, v⊥=4 m/s and cyclotron period 2 s in a uniform magnetic field. Find helix pitch in metres.",
+      "correct": "6",
+      "solution": "Pitch is the parallel displacement during one revolution: v∥T=3×2=6 m. Perpendicular velocity sets radius only.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-01",
+        "ja26-physics-magnetism-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-magnetism-multi",
+      "format": "multiple-correct",
+      "stem": "A charged nonrelativistic particle enters a uniform static magnetic field obliquely. Which quantities remain constant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Speed magnitude."
+        },
+        {
+          "id": "b",
+          "text": "Velocity component parallel to the field."
+        },
+        {
+          "id": "c",
+          "text": "Full velocity vector."
+        },
+        {
+          "id": "d",
+          "text": "Kinetic energy."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Magnetic force is perpendicular to velocity and field. It changes direction of perpendicular velocity without changing speed, energy or parallel component.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-01",
+        "ja26-physics-induction-02",
+        "ja26-physics-induction-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-induction-numeric",
+      "format": "numeric",
+      "stem": "An uncharged capacitor is charged through 4 kΩ from a 12 V ideal source. At the instant its voltage is 9 V, find current in milliamperes.",
+      "correct": "0.75",
+      "solution": "Kirchhoff's law gives resistor voltage 12−9=3 V. Current=3/4000 A=0.75 mA, independent of the capacitor value at this instant.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-01",
+        "ja26-physics-induction-02",
+        "ja26-physics-induction-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-induction-multi",
+      "format": "multiple-correct",
+      "stem": "For charging an initially uncharged capacitor through positive R from a constant ideal source, which hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Initial current is ε/R."
+        },
+        {
+          "id": "b",
+          "text": "At long times capacitor voltage approaches ε."
+        },
+        {
+          "id": "c",
+          "text": "Current grows monotonically."
+        },
+        {
+          "id": "d",
+          "text": "The source supplies energy while the resistor dissipates energy."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "From I=(ε/R)e^(−t/RC), current begins at ε/R and decays. Capacitor voltage rises to ε. The source supplies εI; resistor dissipates I²R.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-em-waves",
+      "conceptIds": [
+        "ja26-physics-em-waves-01",
+        "ja26-physics-em-waves-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-em-waves-numeric",
+      "format": "numeric",
+      "stem": "Two vacuum electromagnetic waves have wavelengths 300 and 600 nm. Find the ratio of the first frequency to the second.",
+      "correct": "2",
+      "solution": "In vacuum f=c/λ. The ratio is 600/300=2.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-em-waves",
+      "conceptIds": [
+        "ja26-physics-em-waves-01",
+        "ja26-physics-em-waves-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-em-waves-multi",
+      "format": "multiple-correct",
+      "stem": "For ideal plane electromagnetic waves in vacuum, which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Electric and magnetic fields are transverse to propagation."
+        },
+        {
+          "id": "b",
+          "text": "Different frequencies have the same vacuum speed."
+        },
+        {
+          "id": "c",
+          "text": "A higher-frequency wave has a longer vacuum wavelength."
+        },
+        {
+          "id": "d",
+          "text": "An electromagnetic wave can carry energy through vacuum."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Vacuum waves are transverse and travel at c. λ=c/f decreases with frequency. They transport electromagnetic energy.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-01",
+        "ja26-physics-ray-optics-02",
+        "ja26-physics-ray-optics-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-ray-optics-numeric",
+      "format": "numeric",
+      "stem": "A converging lens of focal length 10 cm has an object 15 cm to its left. A second converging lens of focal length 10 cm is 50 cm to the right of the first. Find final real image distance from the second lens in cm.",
+      "correct": "20",
+      "solution": "First lens: 1/v1=1/10−1/15=1/30. The intermediate image is 30 cm from first lens. Second object is 20 cm left of second, so 1/v2=1/10−1/20=1/20.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-01",
+        "ja26-physics-ray-optics-02",
+        "ja26-physics-ray-optics-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-ray-optics-multi",
+      "format": "multiple-correct",
+      "stem": "A converging lens of focal length 10 cm has an object 15 cm to its left. A second converging lens of focal length 10 cm is 50 cm right of the first. Which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "First image is real."
+        },
+        {
+          "id": "b",
+          "text": "The second lens forms a real image."
+        },
+        {
+          "id": "c",
+          "text": "Final image is inverted relative to original object."
+        },
+        {
+          "id": "d",
+          "text": "Overall signed magnification is +2."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "First magnification=30/(−15)=−2; second=20/(−20)=−1. Overall +2, so final image is upright relative to original. Both v values are positive.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-wave-optics",
+      "conceptIds": [
+        "ja26-physics-wave-optics-01",
+        "ja26-physics-wave-optics-02",
+        "ja26-physics-wave-optics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-wave-optics-numeric",
+      "format": "numeric",
+      "stem": "In Young's experiment λ=600 nm, D=1.5 m, d=0.3 mm. Find fringe spacing in millimetres under the small-angle approximation.",
+      "correct": "3",
+      "solution": "β=λD/d=(600×10⁻⁹×1.5)/(0.3×10⁻³)=0.003 m=3 mm.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-wave-optics",
+      "conceptIds": [
+        "ja26-physics-wave-optics-01",
+        "ja26-physics-wave-optics-02",
+        "ja26-physics-wave-optics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-wave-optics-multi",
+      "format": "multiple-correct",
+      "stem": "With wavelength and screen distance fixed, which statements hold under small-angle conditions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Doubling slit separation halves interference fringe spacing."
+        },
+        {
+          "id": "b",
+          "text": "Doubling individual slit width halves the distance to its first diffraction minimum."
+        },
+        {
+          "id": "c",
+          "text": "Interference spacing depends only on the individual slit width."
+        },
+        {
+          "id": "d",
+          "text": "Central maxima occur at zero angle for symmetric normal illumination."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Interference spacing is λD/d; first diffraction minimum is λD/a. At zero angle the path difference vanishes and the single-slit contributions are in phase.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-01",
+        "ja26-physics-nuclear-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-nuclear-numeric",
+      "format": "numeric",
+      "stem": "A pure radioactive sample initially has activity 960 Bq and half-life 3 h. Find activity in Bq after 12 h.",
+      "correct": "60",
+      "solution": "Twelve hours equals four half-lives. A=960/2⁴=960/16=60 Bq.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-nuclear",
+      "conceptIds": [
+        "ja26-physics-nuclear-01",
+        "ja26-physics-nuclear-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-nuclear-multi",
+      "format": "multiple-correct",
+      "stem": "For an isolated single radioactive species with constant decay coefficient, which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Expected number remaining decreases exponentially."
+        },
+        {
+          "id": "b",
+          "text": "Activity is proportional to remaining radioactive nuclei."
+        },
+        {
+          "id": "c",
+          "text": "Mean lifetime equals half-life."
+        },
+        {
+          "id": "d",
+          "text": "After two half-lives one-quarter of the initial activity remains."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "N=N0e^(−λt) and A=λN. Mean life 1/λ exceeds half-life ln2/λ. Two half-lives leave 1/4.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-quantum",
+      "conceptIds": [
+        "ja26-physics-quantum-01",
+        "ja26-physics-quantum-02",
+        "ja26-physics-quantum-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-quantum-numeric",
+      "format": "numeric",
+      "stem": "An X-ray tube is operated at 25 kV. Using hc=1240 eV nm, find the theoretical minimum wavelength in picometres to one decimal place.",
+      "correct": "49.6",
+      "solution": "Maximum photon energy is 25000 eV. λmin=1240/25000 nm=0.0496 nm=49.6 pm.",
+      "difficulty": "advanced-candidate"
+    },
+    {
+      "subject": "physics",
+      "chapterId": "ja26-physics-quantum",
+      "conceptIds": [
+        "ja26-physics-quantum-01",
+        "ja26-physics-quantum-02",
+        "ja26-physics-quantum-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "provenance": "original-draft",
+      "review": "pending",
+      "id": "ja-p-quantum-multi",
+      "format": "multiple-correct",
+      "stem": "For ideal photoelectric emission and X-ray production, which are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Photoelectric maximum kinetic energy increases with incident frequency above threshold."
+        },
+        {
+          "id": "b",
+          "text": "Increasing X-ray tube voltage decreases the continuous-spectrum cutoff wavelength."
+        },
+        {
+          "id": "c",
+          "text": "Characteristic line frequencies depend on target element."
+        },
+        {
+          "id": "d",
+          "text": "At fixed above-threshold light frequency, increasing intensity necessarily increases stopping voltage."
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ],
+      "solution": "Einstein's equation gives Kmax=hf−φ. The X-ray cutoff scales inversely with accelerating voltage. Atomic energy levels depend on target element. Intensity changes emission rate rather than maximum energy in the elementary model.",
+      "difficulty": "advanced-candidate"
+    }
+  ]
+}
