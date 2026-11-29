@@ -14,3 +14,13 @@ test('P08A CRM foundation preserves shared registry, existing roles, metric grai
  for(const k of ['contactCapture','consentCapture','automaticIdentityMerge','actualQualification','actualAdmission','canonicalWrites','financialWrites','publicIntake','appendAfterQualification','conversionMetricEnabled'])assert.equal(m.reviewPolicy[k],false);
  for(const k of ['syntheticOnly','explicitLeadLinkOnly','oneCasePerLead','canonicalAuditEvidence'])assert.equal(m.reviewPolicy[k],true);
 });
+
+test('P08B keeps source attribution separate from funnel and never approves prospect identity or consent',()=>{
+ const m=read('../infrastructure/admissions/production/crm-intake-review.proposed.json'),b=read('../infrastructure/admissions/production/crm-foundation-review.proposed.json');
+ assert.equal(m.source.osCommit,b.source.osCommit);assert.equal(m.status,'review-only');assert.equal(m.productionAuthorized,false);assert.equal(m.productionEndpoint,null);assert.equal(m.extensionAllocation,null);
+ assert.deepEqual(m.sources.physical,['website','whatsapp','telephone','walk-in','referral','digital-marketing']);assert.deepEqual(m.sources.online,m.sources.physical.filter(x=>x!=='walk-in'));assert.equal(m.sources.syntheticOnly,true);assert.equal(m.sources.liveConnectors,false);
+ assert.deepEqual(m.duplicatePolicy.scope,['tenant','organisation','channel']);assert.equal(m.duplicatePolicy.automaticMerge,false);assert.equal(m.duplicatePolicy.explicitLink,true);assert.equal(m.duplicatePolicy.sharedFamilyNotIdentity,true);
+ for(const k of ['rawContactCapture','contactVerified','consentVerified','marketingAuthorized','canonicalCampaignWrite','campusPreferenceIsAssignment'])assert.equal(m.prospectPolicy[k],false);
+ for(const k of ['requiresNoCase','retainPriorDecision','requiresNewInquiryForRequalification'])assert.equal(m.reopeningPolicy[k],true);
+ assert.equal(m.reopeningPolicy.actualQualification,false);assert.equal(m.reopeningPolicy.actualAdmission,false);assert.ok(m.heldGaps.every(x=>b.heldGaps.includes(x)));assert.equal(m.canonicalCrmWrites,false);assert.equal(m.financialWrites,false);
+});
