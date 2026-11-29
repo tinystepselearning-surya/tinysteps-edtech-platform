@@ -197,3 +197,7 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 
 /* W07.8F: concise source-linked answers; no keyword stuffing or hidden text. */
 .sr-search-wrap{padding-block:0 20px}.sr-search-answer{padding:clamp(18px,3vw,30px);border:1px solid #d7e3f1;border-left:3px solid #a51531;border-radius:12px;background:#f8fafc;scroll-margin-top:100px}.sr-search-answer h2{font-size:clamp(1.25rem,2.1vw,1.85rem);line-height:1.25;margin:0 0 12px}.sr-search-answer>p:not(.sr-kicker){max-width:85ch;color:#475973;font-size:.94rem;line-height:1.65}.sr-search-source a{font-size:.8rem;color:#285b90;text-underline-offset:3px}.sr-search-answer nav{display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid #dbe3ee;padding-top:12px}.sr-search-answer nav a{font-size:.84rem;font-weight:750;color:#a51531;overflow-wrap:anywhere}.sr-search-answer .sr-search-source{margin-bottom:12px}
+
+/* W07.9B: keyboard access to overflow tables and skip target. */
+.table-scroll:focus-visible,main#content:focus-visible{outline:3px solid #245b91;outline-offset:3px}.hero a:focus-visible,.hero summary:focus-visible,footer a:focus-visible{outline-color:#f4d69a}.section-links a:focus-visible{outline-offset:1px}main#content{scroll-margin-top:90px}
+@media(max-width:360px){.sr-hero .w77-title-sub{font-size:clamp(.95rem,5vw,1.12rem)}.sr-hero .w77-title-main{font-size:clamp(2.35rem,10.5vw,2.7rem)}.sr-enquiry-contact{padding:12px}.sr-enquiry-actions a{flex-basis:100%}}

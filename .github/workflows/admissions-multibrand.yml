@@ -8,6 +8,7 @@ on:
       - 'scripts/*admissions-permanent-review*'
       - 'firebase.admissions-permanent-review.json'
       - 'scripts/verify-admissions-integration-local.mjs'
+      - 'scripts/audit-admissions-quality.mjs'
       - 'infrastructure/admissions/owner-portal/web/**'
       - 'firebase.admissions-owner-portal.json'
       - '.github/workflows/admissions-multibrand.yml'
@@ -31,6 +32,8 @@ jobs:
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/prepare-admissions-permanent-review.mjs
       - run: node scripts/verify-admissions-integration-local.mjs
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2 axe-core@4.10.3 lighthouse@12.8.2 chrome-launcher@1.2.0
+      - run: node scripts/audit-admissions-quality.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -43,3 +46,8 @@ jobs:
             release-evidence/admissions-multibrand/browser-lab.json
             release-evidence/admissions-multibrand/permanent-review-manifest.json
             release-evidence/admissions-multibrand/integration-local-evidence.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admissions-w079-quality-audit
+          path: release-evidence/admissions-multibrand/quality-audit/

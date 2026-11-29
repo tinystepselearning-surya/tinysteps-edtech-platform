@@ -9,3 +9,6 @@
 
 /* Decorative brand animation obeys the existing site-wide motion control. */
 .ts-paused .ts-mark-core{animation:none!important;color:#aabfff;text-shadow:none}.ts-paused .ts-mark-orbit{display:none}@media(prefers-reduced-motion:reduce){.ts-mark-core{animation:none!important;text-shadow:none}.ts-mark-orbit{display:none}}
+
+/* W07.9B: keyboard focus and compact viewport resilience without visual redesign. */
+.ts-skip:focus{position:fixed;top:12px;z-index:100}.ts-ecosystem:focus-visible{outline:3px solid #1767a4;outline-offset:-3px}.ts-menu{min-height:44px}.ts-nav a:focus-visible{outline-color:#b4e7ff}@media(max-width:360px){.ts-header{padding-inline:12px;gap:8px}.ts-brand{font-size:17px;gap:6px}.ts-mark{flex-basis:26px;width:26px}.ts-menu{padding-inline:10px}.ts-nav a{padding-block:7px}}

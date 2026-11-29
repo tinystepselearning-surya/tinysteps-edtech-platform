@@ -132,6 +132,17 @@ export function enrichMultibrand(out){
   for(const page of pages){const h=readFileSync(new URL(page.path.slice(1)+'index.html',out),'utf8');assert.ok(!h.includes('/assets/founder-vijay-vardhan.jpeg'),'Old portrait still referenced '+page.path);}
   rmSync(new URL('assets/founder-vijay-vardhan.jpeg',out));
  }
+ // Make historical results and configuration tables discoverable and keyboard-scrollable.
+ for(const page of [...pages.filter(p=>p.path!=='/'),{path:fees}]){
+  const f=new URL(page.path.slice(1)+'index.html',out);
+  let html=readFileSync(f,'utf8'),count=0;
+  html=html.replace(/<div class="table-scroll"><table><caption>([^<]+)<\/caption>/g,(_,caption)=>{
+   const id='sr-table-caption-'+(++count);
+   return '<div class="table-scroll" role="region" tabindex="0" aria-labelledby="'+id+'"><table><caption id="'+id+'">'+caption+'</caption>';
+  });
+  html=html.replace('<main id="content">','<main id="content" tabindex="-1">');
+  writeFileSync(f,html);
+ }
  const seo=optimiseSearch(out);
  const all=[...pages.map(x=>x.path),fees],known=new Set(all),titles=new Set(),descs=new Set(),routes=[];
  for(const path of all){
