@@ -1,3 +1,4 @@
+import type {RecallRatings} from '../../../packages/academy/resources/recall';
 import {useCallback,useEffect,useState} from 'react';
 import {Registry,type Actor,type Entry,type RecordData,type Division} from '../../../packages/master-data/registry';
 import '../../../packages/design-system/academy-tokens.css';
@@ -35,6 +36,7 @@ export function Lab({initialView,prerendered=false}:{initialView:View;prerendere
  // Server and first client render match exactly; mount retained workspaces after hydration.
  useEffect(()=>{setReady(true);},[]);
  const [history,setHistory]=useState<SessionRecord[]>([]),[lessonViews,setLessonViews]=useState<LessonView[]>([]);
+ const [recallRatings,setRecallRatings]=useState<RecallRatings>({});
  const trackLesson=useCallback((entry:LessonView)=>setLessonViews(old=>old.some(x=>x.lessonId===entry.lessonId&&x.step===entry.step&&x.total===entry.total)?old:recordLessonView(old,entry)),[]);
  function trackResult(source:SessionRecord['source'],scope:number,result:AssessmentResult,title:string){setHistory(old=>recordSession(old,{key:source+':'+scope+':'+result.attemptId,source,title,result}));}
  const [practiceRequest,setPracticeRequest]=useState<{id?:string;questionIds?:string[];sequence:number}>();
@@ -68,7 +70,7 @@ export function Lab({initialView,prerendered=false}:{initialView:View;prerendere
  {(ready||view==='site-plan')&&<div hidden={view!=='site-plan'}><div className="workspace-heading"><p className="eyebrow">WEBSITE DEVELOPMENT REVIEW</p><h1>Academy website structure</h1></div><SiteReviewWorkspace onResources={()=>navigate('resources')} onPractice={()=>navigate('practice')}/></div>}
  {(view==='exam-guide'||view.startsWith('subject-')||view.startsWith('chapter-'))&&<KnowledgeWorkspace view={view} go={navigate} onLesson={openLesson} onPractice={openChapterPractice} onConceptPractice={openSelectedPractice}/>}
  {(view.startsWith('concept-')||view.startsWith('solved-'))&&<AcademicResourcePage view={view} go={navigate} onPractice={openSelectedPractice}/>}
- {(view==='revision'||view==='concepts'||view==='coverage')&&<RevisionWorkspace history={history} key={view} view={view} go={navigate} onLesson={openLesson} onPractice={openSelectedPractice}/>}
+ {(view==='revision'||view==='concepts'||view==='coverage')&&<RevisionWorkspace history={history} ratings={recallRatings} onRate={(id,rating)=>setRecallRatings(old=>({...old,[id]:rating}))} key={view} view={view} go={navigate} onLesson={openLesson} onPractice={openSelectedPractice}/>}
  {(view==='question-bank'||view==='daily-practice')&&<QuestionBankWorkspace key={view} daily={view==='daily-practice'} go={navigate} onPractice={openSelectedPractice}/>}
  {(ready||view==='test-centre')&&<div hidden={view!=='test-centre'}><TestCentreWorkspace onActiveChange={setTimedActive} otherAssessmentActive={practiceActive} onPractice={openSelectedPractice} onLesson={openLesson} completedQuestionIds={completedTimedQuestionIds(history)} onComplete={(r,title)=>trackResult('timed-test',0,r,title)}/></div>}
  {view==='performance'&&<PerformanceWorkspace history={history} views={lessonViews} go={navigate} onPractice={openSelectedPractice} onLesson={openLesson}/>}
