@@ -21,11 +21,12 @@ test('worked solution and rubric remediation remains visible in actual learner r
 });
 test('academic readiness remains blocked despite structural checks and partial academic reviews',()=>{
  const a=academicQualityStatus(6),b=academicQualityStatus(7);
- assert.equal(a.writtenReviewed,22);assert.equal(b.writtenReviewed,27);
+ assert.equal(a.writtenReviewed,44);assert.equal(b.writtenReviewed,54);
  const release=stemReleaseReadiness();
- assert.equal(release.objectiveChecked,226);assert.equal(release.writtenReviewed,49);assert.equal(release.unresolved.length,14);
+ assert.equal(release.objectiveChecked,422);assert.equal(release.writtenReviewed,98);assert.equal(release.unresolved.length,14);
  assert.equal(release.eligible,false);assert.equal(release.publicRoute,false);
- for(const id of ['objective','written','curriculum'])assert.equal(release.gates.find(x=>x.id===id).status,'blocked');
+ for(const id of ['objective','curriculum'])assert.equal(release.gates.find(x=>x.id===id).status,'blocked');
+ assert.equal(release.gates.find(x=>x.id==='written').status,'passed');
  for(const id of ['faculty','permissions','accessibility','technical','release'])assert.equal(release.gates.find(x=>x.id===id).status,'pending');
  assert.equal(release.gates.find(x=>x.id==='structural').status,'passed');
 });
