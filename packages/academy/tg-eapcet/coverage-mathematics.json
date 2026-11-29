@@ -1,0 +1,1080 @@
+[
+  {
+    "id": "tg-math-072",
+    "chapterId": "tg-functions",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-functions-c3"
+    ],
+    "stem": "Which real function is even?",
+    "choices": [
+      "x³",
+      "x²",
+      "sin x",
+      "x+1"
+    ],
+    "correctIndex": 1,
+    "solution": "f(−x)=f(x) for x².",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-073",
+    "chapterId": "tg-mathematics-03",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-03-c1"
+    ],
+    "stem": "For A=[[1,2],[0,1]], B=[[2,0],[3,1]], find entry (1,1) of AB.",
+    "choices": [
+      "8",
+      "2",
+      "5",
+      "3"
+    ],
+    "correctIndex": 0,
+    "solution": "Row 1 dot column 1 gives 2+6=8.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-074",
+    "chapterId": "tg-mathematics-03",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-03-c2"
+    ],
+    "stem": "Determinant of [[3,2],[5,4]]?",
+    "choices": [
+      "22",
+      "−2",
+      "12",
+      "2"
+    ],
+    "correctIndex": 3,
+    "solution": "3×4−2×5=2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-075",
+    "chapterId": "tg-mathematics-04",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-04-c1"
+    ],
+    "stem": "Argand quadrant of −2+3i?",
+    "choices": [
+      "I",
+      "III",
+      "II",
+      "IV"
+    ],
+    "correctIndex": 2,
+    "solution": "Negative real and positive imaginary components.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-076",
+    "chapterId": "tg-mathematics-04",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-04-c3"
+    ],
+    "stem": "Evaluate (2+i)(3−2i).",
+    "choices": [
+      "8−i",
+      "4−i",
+      "6−i",
+      "8+i"
+    ],
+    "correctIndex": 0,
+    "solution": "Expand using i²=−1.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-077",
+    "chapterId": "tg-mathematics-06",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-06-c1"
+    ],
+    "stem": "Larger root of x²−7x+12=0?",
+    "choices": [
+      "3",
+      "7",
+      "12",
+      "4"
+    ],
+    "correctIndex": 3,
+    "solution": "Factor (x−3)(x−4).",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-078",
+    "chapterId": "tg-mathematics-06",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-06-c2"
+    ],
+    "stem": "Where is (x−1)(x−5) negative?",
+    "choices": [
+      "x<1 or x>5",
+      "All x",
+      "1<x<5",
+      "x=1 or 5"
+    ],
+    "correctIndex": 2,
+    "solution": "Opposite factor signs occur between roots.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-079",
+    "chapterId": "tg-mathematics-07",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-07-c2"
+    ],
+    "stem": "Real-coefficient polynomial has root 2−3i. Which must also be a root?",
+    "choices": [
+      "−2−3i",
+      "2+3i",
+      "−2+3i",
+      "3+2i"
+    ],
+    "correctIndex": 1,
+    "solution": "Nonreal roots occur in conjugate pairs.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-080",
+    "chapterId": "tg-mathematics-08",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-08-c1"
+    ],
+    "stem": "Choose captain and deputy from 7 students. Number of assignments?",
+    "choices": [
+      "21",
+      "49",
+      "14",
+      "42"
+    ],
+    "correctIndex": 3,
+    "solution": "Ordered roles: 7×6.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-081",
+    "chapterId": "tg-mathematics-09",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-09-c3"
+    ],
+    "stem": "First-order binomial estimate of (1.02)^5?",
+    "choices": [
+      "1.02",
+      "1.50",
+      "1.10",
+      "1.01"
+    ],
+    "correctIndex": 2,
+    "solution": "1+5×0.02, ignoring higher powers.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-082",
+    "chapterId": "tg-mathematics-11",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-11-c1"
+    ],
+    "stem": "Evaluate cos(60°−30°).",
+    "choices": [
+      "1/2",
+      "√3/2",
+      "0",
+      "1"
+    ],
+    "correctIndex": 1,
+    "solution": "cos30°=√3/2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-083",
+    "chapterId": "tg-mathematics-11",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-11-c2"
+    ],
+    "stem": "Least positive period of sin(4x) in radians?",
+    "choices": [
+      "π/2",
+      "2π",
+      "4π",
+      "π/4"
+    ],
+    "correctIndex": 0,
+    "solution": "2π/4.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-084",
+    "chapterId": "tg-mathematics-12",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-12-c2"
+    ],
+    "stem": "General solution of cos x=0, n integer?",
+    "choices": [
+      "x=nπ",
+      "x=2nπ",
+      "x=π/2+nπ",
+      "x=π/2+2nπ"
+    ],
+    "correctIndex": 2,
+    "solution": "Zeros are spaced π apart.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-085",
+    "chapterId": "tg-mathematics-13",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-13-c1"
+    ],
+    "stem": "Domain of real arcsin x?",
+    "choices": [
+      "All real numbers",
+      "[−1,1]",
+      "[0,π]",
+      "(−∞,0]"
+    ],
+    "correctIndex": 1,
+    "solution": "Sine takes values between −1 and 1.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-086",
+    "chapterId": "tg-mathematics-13",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-13-c3"
+    ],
+    "stem": "Horizontal asymptotes of arctan x?",
+    "choices": [
+      "y=±π/2",
+      "y=±π",
+      "x=±π/2",
+      "y=0"
+    ],
+    "correctIndex": 0,
+    "solution": "Limits at ±∞ are ±π/2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-087",
+    "chapterId": "tg-mathematics-16",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-16-c1"
+    ],
+    "stem": "Vector magnitude 10 at 60° to positive x-axis. x component?",
+    "choices": [
+      "5√3",
+      "10",
+      "0",
+      "5"
+    ],
+    "correctIndex": 3,
+    "solution": "10cos60°=5.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-088",
+    "chapterId": "tg-mathematics-16",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-16-c3"
+    ],
+    "stem": "Parametric line through (1,2,3) with direction (2,0,−1)?",
+    "choices": [
+      "(2+t,t,−1+3t)",
+      "(1+2t,2,3−t)",
+      "(1,2+t,3)",
+      "(2t,0,−t)"
+    ],
+    "correctIndex": 1,
+    "solution": "Point plus t times direction.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-089",
+    "chapterId": "tg-mathematics-17",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-17-c1"
+    ],
+    "stem": "Dot product of (1,2,0) and (3,−1,4)?",
+    "choices": [
+      "1",
+      "5",
+      "−1",
+      "4"
+    ],
+    "correctIndex": 0,
+    "solution": "3−2+0=1.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-090",
+    "chapterId": "tg-mathematics-17",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-17-c3"
+    ],
+    "stem": "Which condition is necessary and sufficient for three vectors to be coplanar?",
+    "choices": [
+      "All pairwise dot products positive",
+      "All magnitudes equal",
+      "Every cross product zero",
+      "Scalar triple product zero"
+    ],
+    "correctIndex": 3,
+    "solution": "Determinant zero implies linear dependence.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-091",
+    "chapterId": "tg-mathematics-17",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-17-c4"
+    ],
+    "stem": "Lines r=(t,0,0) and r=(0,s,3) have shortest separation?",
+    "choices": [
+      "0",
+      "√3",
+      "3",
+      "6"
+    ],
+    "correctIndex": 2,
+    "solution": "Squared separation t²+s²+9 minimized at t=s=0.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-092",
+    "chapterId": "tg-mathematics-18",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-18-c2"
+    ],
+    "stem": "Population variance 49. Standard deviation?",
+    "choices": [
+      "7",
+      "49",
+      "2401",
+      "24.5"
+    ],
+    "correctIndex": 0,
+    "solution": "Nonnegative square root.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-093",
+    "chapterId": "tg-mathematics-18",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-18-c3"
+    ],
+    "stem": "Mean 40, SD 8. Coefficient of variation?",
+    "choices": [
+      "5%",
+      "32%",
+      "80%",
+      "20%"
+    ],
+    "correctIndex": 3,
+    "solution": "100×8/40.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-094",
+    "chapterId": "tg-mathematics-19",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-19-c1"
+    ],
+    "stem": "P(A∩B)=0.12, P(B)=0.3. P(A given B)?",
+    "choices": [
+      "0.036",
+      "0.18",
+      "0.4",
+      "2.5"
+    ],
+    "correctIndex": 2,
+    "solution": "0.12/0.3.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-095",
+    "chapterId": "tg-mathematics-19",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-19-c2"
+    ],
+    "stem": "Independent events probabilities 0.4 and 0.5. Joint probability?",
+    "choices": [
+      "0.9",
+      "0.2",
+      "0.1",
+      "0.45"
+    ],
+    "correctIndex": 1,
+    "solution": "Multiply independent probabilities.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-096",
+    "chapterId": "tg-mathematics-21",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-21-c1"
+    ],
+    "stem": "Point (x,y) lies 4 units from (1,−2). Condition?",
+    "choices": [
+      "(x+1)²+(y−2)²=16",
+      "(x−1)²+(y+2)²=4",
+      "x+y=4",
+      "(x−1)²+(y+2)²=16"
+    ],
+    "correctIndex": 3,
+    "solution": "Square distance equals 16.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-097",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-23-c1"
+    ],
+    "stem": "Line with x-intercept 4 and y-intercept 6 in intercept form?",
+    "choices": [
+      "x/6+y/4=1",
+      "4x+6y=1",
+      "x/4+y/6=1",
+      "x/4+y/6=0"
+    ],
+    "correctIndex": 2,
+    "solution": "Use x/a+y/b=1.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-098",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-23-c3"
+    ],
+    "stem": "Distance from (2,1) to 3x+4y−5=0?",
+    "choices": [
+      "5",
+      "1",
+      "2",
+      "11/5"
+    ],
+    "correctIndex": 1,
+    "solution": "Absolute numerator 5 divided by normal length 5.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-099",
+    "chapterId": "tg-mathematics-23",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-23-c4"
+    ],
+    "stem": "Lines x+y=5 and x−y=1 intersect. Which third line is concurrent?",
+    "choices": [
+      "2x+y=8",
+      "x+y=6",
+      "x=2",
+      "y=3"
+    ],
+    "correctIndex": 0,
+    "solution": "Intersection (3,2) satisfies first option.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-100",
+    "chapterId": "tg-mathematics-24",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-24-c3"
+    ],
+    "stem": "Which equation represents two distinct parallel lines?",
+    "choices": [
+      "x²−y²=0",
+      "x²+y²=4",
+      "x²−5x+6=0",
+      "xy=0"
+    ],
+    "correctIndex": 2,
+    "solution": "Factors x−2 and x−3 define vertical lines.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-101",
+    "chapterId": "tg-mathematics-25",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-25-c2"
+    ],
+    "stem": "Tangent to x²+y²=25 at (3,4)?",
+    "choices": [
+      "4x+3y=25",
+      "3x+4y=25",
+      "3x−4y=25",
+      "x+y=25"
+    ],
+    "correctIndex": 1,
+    "solution": "Normal is radius vector (3,4).",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-102",
+    "chapterId": "tg-mathematics-27",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-27-c2"
+    ],
+    "stem": "Tangent to y²=8x at (2,4)?",
+    "choices": [
+      "y=x+2",
+      "y=2x",
+      "y=−x+6",
+      "y=4"
+    ],
+    "correctIndex": 0,
+    "solution": "Derivative 8/(2y)=1 at point.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-103",
+    "chapterId": "tg-mathematics-28",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-28-c2"
+    ],
+    "stem": "Tangent to x²/16+y²/9=1 at (4,0)?",
+    "choices": [
+      "y=0",
+      "x=16",
+      "y=3",
+      "x=4"
+    ],
+    "correctIndex": 3,
+    "solution": "Right vertex has horizontal normal.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-104",
+    "chapterId": "tg-mathematics-29",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-29-c2"
+    ],
+    "stem": "Tangent to x²/9−y²/4=1 at (3,0)?",
+    "choices": [
+      "y=0",
+      "x=3",
+      "x=−3",
+      "y=2"
+    ],
+    "correctIndex": 1,
+    "solution": "Right vertex has vertical tangent.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-105",
+    "chapterId": "tg-mathematics-30",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-30-c2"
+    ],
+    "stem": "Distance between (1,2,3) and (3,5,9)?",
+    "choices": [
+      "7",
+      "11",
+      "49",
+      "5"
+    ],
+    "correctIndex": 0,
+    "solution": "√(4+9+36)=7.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-106",
+    "chapterId": "tg-mathematics-31",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-31-c2"
+    ],
+    "stem": "Angle between directions (1,1,0) and (1,−1,0)?",
+    "choices": [
+      "0°",
+      "45°",
+      "180°",
+      "90°"
+    ],
+    "correctIndex": 3,
+    "solution": "Dot product zero.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-107",
+    "chapterId": "tg-mathematics-33",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-33-c2"
+    ],
+    "stem": "f(x)=x² for x≠2, f(2)=k. Which k makes f continuous?",
+    "choices": [
+      "2",
+      "0",
+      "4",
+      "8"
+    ],
+    "correctIndex": 2,
+    "solution": "Limit at 2 equals 4.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-108",
+    "chapterId": "tg-mathematics-34",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-34-c1"
+    ],
+    "stem": "Derivative of x²eˣ?",
+    "choices": [
+      "eˣ(x²+2x)",
+      "2xeˣ",
+      "x²eˣ",
+      "eˣ(2+x)"
+    ],
+    "correctIndex": 0,
+    "solution": "Differentiate both factors using product rule.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-109",
+    "chapterId": "tg-mathematics-34",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-34-c2"
+    ],
+    "stem": "Second derivative of x⁴−3x²?",
+    "choices": [
+      "4x³−6x",
+      "12x−6",
+      "24x",
+      "12x²−6"
+    ],
+    "correctIndex": 3,
+    "solution": "Differentiate 4x³−6x again.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-110",
+    "chapterId": "tg-mathematics-35",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-35-c1"
+    ],
+    "stem": "Normal to y=x² at (1,1) has slope?",
+    "choices": [
+      "2",
+      "1/2",
+      "−1/2",
+      "−2"
+    ],
+    "correctIndex": 2,
+    "solution": "Negative reciprocal of tangent slope 2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-111",
+    "chapterId": "tg-mathematics-35",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-35-c2"
+    ],
+    "stem": "Circle radius increases at 3 cm/s. Rate of area increase at radius 4 cm?",
+    "choices": [
+      "12π cm²/s",
+      "24π cm²/s",
+      "16π cm²/s",
+      "6π cm²/s"
+    ],
+    "correctIndex": 1,
+    "solution": "dA/dt=2πr dr/dt.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-112",
+    "chapterId": "tg-mathematics-35",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-35-c3"
+    ],
+    "stem": "Mean value theorem for f(x)=x² on [1,5]. Find c.",
+    "choices": [
+      "2",
+      "4",
+      "6",
+      "3"
+    ],
+    "correctIndex": 3,
+    "solution": "Secant slope 6, so 2c=6.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-113",
+    "chapterId": "tg-mathematics-36",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-36-c2"
+    ],
+    "stem": "Integral of xeˣ dx?",
+    "choices": [
+      "xeˣ+C",
+      "eˣ(x+1)+C",
+      "eˣ(x−1)+C",
+      "x²eˣ/2+C"
+    ],
+    "correctIndex": 2,
+    "solution": "Integration by parts gives xeˣ−eˣ.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-114",
+    "chapterId": "tg-mathematics-36",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-36-c3"
+    ],
+    "stem": "Integral of 1/((x−1)(x+1)) on x>1?",
+    "choices": [
+      "ln((x−1)/(x+1))+C",
+      "½ ln((x−1)/(x+1))+C",
+      "½ ln((x−1)(x+1))+C",
+      "arctan x+C"
+    ],
+    "correctIndex": 1,
+    "solution": "Split into half the difference of reciprocal factors.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-115",
+    "chapterId": "tg-mathematics-36",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-36-c4"
+    ],
+    "stem": "Iₙ=∫₀^(π/2)sinⁿx dx. Ratio I₄/I₂?",
+    "choices": [
+      "3/4",
+      "1/2",
+      "4/3",
+      "2/3"
+    ],
+    "correctIndex": 0,
+    "solution": "Iₙ=(n−1)Iₙ₋₂/n.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-116",
+    "chapterId": "tg-mathematics-37",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-37-c1"
+    ],
+    "stem": "Derivative of F(x)=∫₀ˣ cos(t²)dt?",
+    "choices": [
+      "−2x sin(x²)",
+      "cos x",
+      "cos(x²)",
+      "0"
+    ],
+    "correctIndex": 2,
+    "solution": "Fundamental theorem gives integrand at upper limit.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-117",
+    "chapterId": "tg-mathematics-37",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-37-c2"
+    ],
+    "stem": "Integral of continuous odd f over [−3,3]?",
+    "choices": [
+      "2∫₀³ f(x)dx",
+      "0",
+      "3f(3)",
+      "∫₀³ f(x)dx"
+    ],
+    "correctIndex": 1,
+    "solution": "Opposite halves cancel.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-118",
+    "chapterId": "tg-mathematics-38",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-38-c1"
+    ],
+    "stem": "Order and degree of (y″)³+y′=0?",
+    "choices": [
+      "2 and 3",
+      "3 and 2",
+      "1 and 3",
+      "2 and 1"
+    ],
+    "correctIndex": 0,
+    "solution": "Highest derivative order 2, power 3.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-119",
+    "chapterId": "tg-mathematics-38",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-38-c3"
+    ],
+    "stem": "For x≠0 substitute y=vx in dy/dx=y/x+1. Result?",
+    "choices": [
+      "dv/dx=1",
+      "v+x dv/dx=1",
+      "x dv/dx=v+1",
+      "x dv/dx=1"
+    ],
+    "correctIndex": 3,
+    "solution": "v+xv′=v+1.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-math-120",
+    "chapterId": "tg-mathematics-38",
+    "subject": "mathematics",
+    "conceptIds": [
+      "tg-mathematics-38-c4"
+    ],
+    "stem": "Integrating factor for y′+3y=x?",
+    "choices": [
+      "e^(−3x)",
+      "e^(3x)",
+      "3x",
+      "e^(x²/2)"
+    ],
+    "correctIndex": 1,
+    "solution": "exp(∫3dx).",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  }
+]

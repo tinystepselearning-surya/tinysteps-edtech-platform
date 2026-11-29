@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "tg-bot-028",
+    "chapterId": "tg-botany-01",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-01-c2"
+    ],
+    "stem": "Five-kingdom classification of Whittaker places bacteria primarily in which kingdom?",
+    "choices": [
+      "Protista",
+      "Fungi",
+      "Plantae",
+      "Monera"
+    ],
+    "correctIndex": 3,
+    "solution": "Monera is the historical kingdom for prokaryotes in this system.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-029",
+    "chapterId": "tg-botany-01",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-01-c3"
+    ],
+    "stem": "Which plant group has dominant gametophyte and dependent sporophyte?",
+    "choices": [
+      "Angiosperms",
+      "Gymnosperms",
+      "Bryophytes",
+      "Most ferns"
+    ],
+    "correctIndex": 2,
+    "solution": "Bryophyte sporophyte is nutritionally dependent on gametophyte.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-030",
+    "chapterId": "tg-botany-01",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-01-c4"
+    ],
+    "stem": "A prion is primarily an infectious form of what?",
+    "choices": [
+      "Double-stranded DNA virus",
+      "Misfolded protein",
+      "Bacterium",
+      "Polysaccharide"
+    ],
+    "correctIndex": 1,
+    "solution": "Prions propagate aberrant protein conformations without nucleic acid genome.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-031",
+    "chapterId": "tg-botany-02",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-02-c2"
+    ],
+    "stem": "In racemose inflorescence, main axis typically does what?",
+    "choices": [
+      "Continues growth with younger flowers toward apex",
+      "Terminates in oldest central flower always",
+      "Produces no flowers",
+      "Becomes a root"
+    ],
+    "correctIndex": 0,
+    "solution": "Racemose inflorescence has indeterminate axis and acropetal flowering.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-032",
+    "chapterId": "tg-botany-02",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-02-c3"
+    ],
+    "stem": "A typical mature tomato fruit develops primarily from which floral structure?",
+    "choices": [
+      "Anther",
+      "Stigma only",
+      "Ovary",
+      "Sepal only"
+    ],
+    "correctIndex": 2,
+    "solution": "Ovary develops into fruit after fertilisation.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-033",
+    "chapterId": "tg-plant-reproduction",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-plant-reproduction-c1"
+    ],
+    "stem": "Which method is an example of vegetative propagation?",
+    "choices": [
+      "Fusion of gametes",
+      "Stem cutting",
+      "Cross-pollination",
+      "Meiosis alone"
+    ],
+    "correctIndex": 1,
+    "solution": "A stem cutting can develop into new genetically similar plant.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-034",
+    "chapterId": "tg-plant-reproduction",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-plant-reproduction-c2"
+    ],
+    "stem": "In typical angiosperms, pollen grain represents what?",
+    "choices": [
+      "Male gametophyte",
+      "Diploid embryo",
+      "Female gametophyte",
+      "Triploid endosperm"
+    ],
+    "correctIndex": 0,
+    "solution": "Microspore develops into haploid male gametophyte.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-035",
+    "chapterId": "tg-botany-04",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-04-c1"
+    ],
+    "stem": "Phylogenetic classification primarily aims to reflect what?",
+    "choices": [
+      "Only plant height",
+      "Alphabetical order",
+      "Only habitat colour",
+      "Evolutionary relationships"
+    ],
+    "correctIndex": 3,
+    "solution": "Phylogenetic systems group taxa by common ancestry.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-036",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c1"
+    ],
+    "stem": "Which organelle contains thylakoid membranes?",
+    "choices": [
+      "Nucleus",
+      "Chloroplast",
+      "Golgi apparatus",
+      "Peroxisome"
+    ],
+    "correctIndex": 1,
+    "solution": "Light-dependent photosynthetic reactions occur on thylakoid membranes.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-037",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c2"
+    ],
+    "stem": "What chromosome region holds sister chromatids together through cohesion before separation?",
+    "choices": [
+      "Centromere region",
+      "Cell wall",
+      "Nucleolus only",
+      "Plasma membrane"
+    ],
+    "correctIndex": 0,
+    "solution": "Cohesion at centromeres persists until appropriate separation stage.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-038",
+    "chapterId": "tg-botany-05",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-05-c3"
+    ],
+    "stem": "Which biomolecule is composed of glucose units joined mainly by β(1→4) linkages?",
+    "choices": [
+      "Starch amylose",
+      "Protein",
+      "DNA",
+      "Cellulose"
+    ],
+    "correctIndex": 3,
+    "solution": "Cellulose chains contain β-linked glucose units.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-039",
+    "chapterId": "tg-botany-06",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-06-c2"
+    ],
+    "stem": "Which tissue regulates radial entry of water into root vascular cylinder through Casparian strips?",
+    "choices": [
+      "Epidermis only",
+      "Pith",
+      "Endodermis",
+      "Cork of mature bark only"
+    ],
+    "correctIndex": 2,
+    "solution": "Casparian strips restrict apoplastic passage at root endodermis.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-040",
+    "chapterId": "tg-botany-07",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-07-c3"
+    ],
+    "stem": "Which is an ecosystem service of flowering plants and their pollinators?",
+    "choices": [
+      "Pollination enabling crop reproduction",
+      "Eliminating all pathogens",
+      "Stopping all erosion instantly",
+      "Creating energy from nothing"
+    ],
+    "correctIndex": 0,
+    "solution": "Animal-mediated pollination supports seed and fruit formation in many crops.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-041",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c3"
+    ],
+    "stem": "Most enzymes increase reaction rates by changing what?",
+    "choices": [
+      "Overall equilibrium constant",
+      "Atomic numbers",
+      "Net standard Gibbs energy change",
+      "Activation energy"
+    ],
+    "correctIndex": 3,
+    "solution": "Enzymes lower effective activation barriers without changing equilibrium.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-042",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c5"
+    ],
+    "stem": "Where does glycolysis occur in typical plant cells?",
+    "choices": [
+      "Thylakoid lumen",
+      "Cell wall",
+      "Cytosol",
+      "Nucleolus"
+    ],
+    "correctIndex": 2,
+    "solution": "Glycolytic enzymes act in cytosol.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-043",
+    "chapterId": "tg-botany-08",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-08-c6"
+    ],
+    "stem": "Which hormone commonly promotes seed dormancy and stomatal closure under water stress?",
+    "choices": [
+      "Gibberellin only",
+      "Abscisic acid",
+      "Auxin only",
+      "Ethylene only"
+    ],
+    "correctIndex": 1,
+    "solution": "ABA supports dormancy and stress responses including closure.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-044",
+    "chapterId": "tg-botany-09",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-09-c1"
+    ],
+    "stem": "What polymer is typical of most bacterial cell walls?",
+    "choices": [
+      "Cellulose exclusively",
+      "Chitin exclusively",
+      "Starch",
+      "Peptidoglycan"
+    ],
+    "correctIndex": 3,
+    "solution": "Peptidoglycan is characteristic of bacterial walls.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-045",
+    "chapterId": "tg-botany-10",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-10-c2"
+    ],
+    "stem": "Two loci show recombination frequency 8% in a standard mapping cross. Approximate map distance for closely linked loci?",
+    "choices": [
+      "0.08 cM",
+      "80 cM",
+      "8 cM",
+      "50 cM"
+    ],
+    "correctIndex": 2,
+    "solution": "For small distances, percent recombination approximates centimorgans.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-046",
+    "chapterId": "tg-botany-10",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-10-c3"
+    ],
+    "stem": "A change in DNA sequence that is heritable by daughter cells is called what?",
+    "choices": [
+      "Translation",
+      "Mutation",
+      "Transpiration",
+      "Pollination"
+    ],
+    "correctIndex": 1,
+    "solution": "Mutation is a change in genetic sequence.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-047",
+    "chapterId": "tg-botany-11",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-11-c2"
+    ],
+    "stem": "Which enzyme synthesises RNA using DNA template during transcription?",
+    "choices": [
+      "RNA polymerase",
+      "DNA ligase",
+      "Ribosome",
+      "ATP synthase"
+    ],
+    "correctIndex": 0,
+    "solution": "RNA polymerase copies DNA sequence into RNA.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-048",
+    "chapterId": "tg-botany-11",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-11-c3"
+    ],
+    "stem": "What molecule matches an mRNA codon with an amino acid during translation?",
+    "choices": [
+      "rRNA alone",
+      "DNA ligase",
+      "tRNA",
+      "Cellulose"
+    ],
+    "correctIndex": 2,
+    "solution": "Transfer RNA bears an anticodon and a corresponding amino acid.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-049",
+    "chapterId": "tg-botany-11",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-11-c4"
+    ],
+    "stem": "In the classic lac operon, allolactose induces expression primarily by doing what?",
+    "choices": [
+      "Destroying RNA polymerase",
+      "Binding repressor and reducing its operator binding",
+      "Binding ribosome to stop all translation",
+      "Deleting lac genes"
+    ],
+    "correctIndex": 1,
+    "solution": "Inducer changes repressor conformation, reducing operator affinity.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-050",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-12-c1"
+    ],
+    "stem": "Which enzyme joins compatible DNA fragments by forming phosphodiester bonds?",
+    "choices": [
+      "DNA ligase",
+      "Restriction endonuclease only",
+      "Pepsin",
+      "Lipase"
+    ],
+    "correctIndex": 0,
+    "solution": "Ligase seals DNA backbone.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-051",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-12-c3"
+    ],
+    "stem": "Bt cotton contains genes derived from which organism?",
+    "choices": [
+      "Rhizobium leguminosarum",
+      "Saccharomyces cerevisiae",
+      "Plasmodium",
+      "Bacillus thuringiensis"
+    ],
+    "correctIndex": 3,
+    "solution": "Bt cry genes originate from B. thuringiensis.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-052",
+    "chapterId": "tg-botany-12",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-12-c4"
+    ],
+    "stem": "Why assess non-target organism effects before releasing a genetically engineered crop?",
+    "choices": [
+      "Guarantee every crop is identical",
+      "Evaluate ecological risks",
+      "Avoid all evidence collection",
+      "Prove no mutation ever occurs"
+    ],
+    "correctIndex": 1,
+    "solution": "Biosafety assessment examines intended and unintended environmental effects.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-053",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-13-c1"
+    ],
+    "stem": "Crossing selected genetically distinct plant parents to combine desirable traits is what?",
+    "choices": [
+      "Hybridisation",
+      "Transpiration",
+      "Seed dormancy",
+      "Photolysis"
+    ],
+    "correctIndex": 0,
+    "solution": "Plant breeding uses controlled crosses to combine traits.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-054",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-13-c2"
+    ],
+    "stem": "Which material is normally cultured to initiate plant micropropagation?",
+    "choices": [
+      "Pure mineral salt only",
+      "Carbon dioxide gas only",
+      "Dead lignin only",
+      "Explant"
+    ],
+    "correctIndex": 3,
+    "solution": "Explant is living plant material used to establish culture.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-055",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-13-c3"
+    ],
+    "stem": "Yeast alcoholic fermentation converts sugars principally into what products?",
+    "choices": [
+      "Oxygen and cellulose",
+      "Urea and oxygen",
+      "Ethanol and CO₂",
+      "Starch and nitrogen"
+    ],
+    "correctIndex": 2,
+    "solution": "Anaerobic alcoholic fermentation regenerates NAD⁺ and produces ethanol and CO₂.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-bot-056",
+    "chapterId": "tg-botany-13",
+    "subject": "botany",
+    "conceptIds": [
+      "tg-botany-13-c4"
+    ],
+    "stem": "In activated-sludge sewage treatment, aeration primarily supports what?",
+    "choices": [
+      "Aerobic microorganisms degrading organic matter",
+      "Immediate evaporation of all wastewater",
+      "Photosynthesis exclusively",
+      "Sterilisation by boiling"
+    ],
+    "correctIndex": 0,
+    "solution": "Aerobic microbes reduce biodegradable organic load.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-034",
+    "chapterId": "tg-zoology-01",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-01-c2"
+    ],
+    "stem": "On a rooted phylogenetic tree, a branching node usually represents what?",
+    "choices": [
+      "A fixed absolute age without scale",
+      "A living organism always",
+      "A habitat boundary",
+      "Common ancestor of descendant lineages"
+    ],
+    "correctIndex": 3,
+    "solution": "Branch point represents ancestral lineage splitting.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-035",
+    "chapterId": "tg-zoology-01",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-01-c3"
+    ],
+    "stem": "Which is an example of in situ biodiversity conservation?",
+    "choices": [
+      "Seed bank alone",
+      "Captive breeding alone",
+      "Protected natural habitat",
+      "Museum specimen storage"
+    ],
+    "correctIndex": 2,
+    "solution": "In situ conservation protects organisms in native ecosystems.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-036",
+    "chapterId": "tg-zoology-02",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-02-c1"
+    ],
+    "stem": "Which symmetry divides an animal into matching left and right halves along one principal plane?",
+    "choices": [
+      "Radial",
+      "Bilateral",
+      "Spherical",
+      "Asymmetry"
+    ],
+    "correctIndex": 1,
+    "solution": "Bilateral symmetry has a single principal mirror plane.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-037",
+    "chapterId": "tg-zoology-02",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-02-c3"
+    ],
+    "stem": "Which tissue connects muscle to bone in a typical vertebrate tendon?",
+    "choices": [
+      "Nervous tissue",
+      "Simple squamous epithelium",
+      "Cardiac muscle",
+      "Dense regular connective tissue"
+    ],
+    "correctIndex": 3,
+    "solution": "Parallel collagen bundles resist tensile forces.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-038",
+    "chapterId": "tg-zoology-04",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-04-c1"
+    ],
+    "stem": "Which vertebrate class typically has feathers?",
+    "choices": [
+      "Reptilia other than birds in traditional classification",
+      "Amphibia",
+      "Aves",
+      "Mammalia"
+    ],
+    "correctIndex": 2,
+    "solution": "Feathers are characteristic of birds.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-039",
+    "chapterId": "tg-zoology-06",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-06-c1"
+    ],
+    "stem": "Which stage of Plasmodium is injected into humans by an infected female Anopheles mosquito?",
+    "choices": [
+      "Gametocyte",
+      "Sporozoite",
+      "Ookinete",
+      "Oocyst"
+    ],
+    "correctIndex": 1,
+    "solution": "Sporozoites travel to liver after mosquito transmission.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-040",
+    "chapterId": "tg-zoology-06",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-06-c3"
+    ],
+    "stem": "What is a key characteristic of substance dependence?",
+    "choices": [
+      "Difficulty controlling use despite harmful consequences",
+      "Every occasional use always implies dependence",
+      "Permanent immunity to drug effects",
+      "Guaranteed improved health"
+    ],
+    "correctIndex": 0,
+    "solution": "Dependence can involve impaired control and persistent use despite harm.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-041",
+    "chapterId": "tg-zoology-07",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-07-c1"
+    ],
+    "stem": "How many pairs of walking legs does an adult cockroach normally have?",
+    "choices": [
+      "Two",
+      "Four",
+      "Three",
+      "Five"
+    ],
+    "correctIndex": 2,
+    "solution": "One pair attaches to each of three thoracic segments.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-042",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-08-c1"
+    ],
+    "stem": "Population starts at 100, with 20 births, 8 deaths, 5 immigrants and 7 emigrants. Final count?",
+    "choices": [
+      "120",
+      "110",
+      "100",
+      "140"
+    ],
+    "correctIndex": 1,
+    "solution": "100+20−8+5−7=110.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-043",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-08-c2"
+    ],
+    "stem": "Which organisms are primary producers in many open-water lake ecosystems?",
+    "choices": [
+      "Phytoplankton",
+      "Carnivorous fish",
+      "Zooplankton only",
+      "Decomposer bacteria only"
+    ],
+    "correctIndex": 0,
+    "solution": "Photosynthetic plankton fix carbon and support food webs.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-044",
+    "chapterId": "tg-zoology-08",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-08-c4"
+    ],
+    "stem": "Which nitrogen-cycle process converts ammonium to nitrite and then nitrate?",
+    "choices": [
+      "Denitrification",
+      "Nitrogen fixation",
+      "Transpiration",
+      "Nitrification"
+    ],
+    "correctIndex": 3,
+    "solution": "Nitrifying microbes oxidise reduced inorganic nitrogen.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-045",
+    "chapterId": "tg-zoology-09",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-09-c2"
+    ],
+    "stem": "During quiet inspiration in humans, diaphragm does what?",
+    "choices": [
+      "Relaxes and domes upward",
+      "Contracts and flattens",
+      "Does not move",
+      "Contracts and raises thoracic floor"
+    ],
+    "correctIndex": 1,
+    "solution": "Contraction increases thoracic volume and lowers alveolar pressure.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-046",
+    "chapterId": "tg-circulation",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-circulation-c4"
+    ],
+    "stem": "ADH normally increases water reabsorption mainly by acting on which nephron region?",
+    "choices": [
+      "Collecting ducts",
+      "Glomerular capillary only",
+      "Bowman capsule only",
+      "Ureter"
+    ],
+    "correctIndex": 0,
+    "solution": "ADH promotes aquaporin insertion in collecting duct principal cells.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-047",
+    "chapterId": "tg-zoology-11",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-11-c1"
+    ],
+    "stem": "During skeletal muscle contraction, which sarcomere band retains its length?",
+    "choices": [
+      "I band",
+      "H zone",
+      "All bands shorten equally",
+      "A band"
+    ],
+    "correctIndex": 3,
+    "solution": "Thick filament length stays constant while overlap increases.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-048",
+    "chapterId": "tg-zoology-12",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-12-c2"
+    ],
+    "stem": "Long-term deficiency of thyroid hormone in adults generally causes which pattern?",
+    "choices": [
+      "Uncontrolled increase in metabolism always",
+      "No physiological change",
+      "Reduced metabolic rate",
+      "Excess insulin secretion always"
+    ],
+    "correctIndex": 2,
+    "solution": "Thyroid hormones regulate basal metabolic activity.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-049",
+    "chapterId": "tg-zoology-12",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-12-c3"
+    ],
+    "stem": "Which cells secrete large quantities of antibodies in adaptive immunity?",
+    "choices": [
+      "Plasma cells",
+      "Erythrocytes",
+      "Platelets",
+      "Skeletal muscle fibres"
+    ],
+    "correctIndex": 0,
+    "solution": "Activated B cells differentiate into antibody-secreting plasma cells.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-050",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-13-c1"
+    ],
+    "stem": "One primary spermatocyte normally produces how many haploid spermatids after meiosis?",
+    "choices": [
+      "One",
+      "Two",
+      "Eight",
+      "Four"
+    ],
+    "correctIndex": 3,
+    "solution": "Meiosis I and II produce four haploid products.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-051",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-13-c2"
+    ],
+    "stem": "In typical human reproduction, fertilisation most commonly occurs in which region?",
+    "choices": [
+      "Cervix",
+      "Ovary surface always",
+      "Ampulla of uterine tube",
+      "Vagina"
+    ],
+    "correctIndex": 2,
+    "solution": "Sperm and oocyte typically meet in the ampullary region.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-052",
+    "chapterId": "tg-zoology-13",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-13-c4"
+    ],
+    "stem": "Which contraceptive method also reduces risk of many sexually transmitted infections when used correctly?",
+    "choices": [
+      "Copper IUD alone",
+      "Condom",
+      "Oral hormonal pill alone",
+      "Calendar method alone"
+    ],
+    "correctIndex": 1,
+    "solution": "Barrier condoms reduce contact and exchange of infectious fluids.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-053",
+    "chapterId": "tg-zoology-14",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-14-c3"
+    ],
+    "stem": "In typical human XX/XY inheritance, which gamete determines whether embryo receives paternal X or Y?",
+    "choices": [
+      "Oocyte",
+      "Both always carry Y",
+      "Neither gamete",
+      "Sperm"
+    ],
+    "correctIndex": 3,
+    "solution": "Oocyte normally carries X, sperm can carry X or Y.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-054",
+    "chapterId": "tg-zoology-14",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-14-c4"
+    ],
+    "stem": "Sickle-cell disease is classically associated with a mutation in which protein chain?",
+    "choices": [
+      "Collagen type I",
+      "Insulin A chain",
+      "β-globin",
+      "Actin only"
+    ],
+    "correctIndex": 2,
+    "solution": "A variant of HBB alters the β-globin chain.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-055",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-15-c1"
+    ],
+    "stem": "Vertebrate forelimbs sharing basic bone arrangement despite different functions illustrate what?",
+    "choices": [
+      "Analogy only",
+      "Homology",
+      "No shared ancestry",
+      "Identical functions always"
+    ],
+    "correctIndex": 1,
+    "solution": "Shared structural plan reflects common ancestry.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-056",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-15-c2"
+    ],
+    "stem": "If a heritable trait increases reproductive success in a particular environment, natural selection tends to do what?",
+    "choices": [
+      "Increase its frequency over generations",
+      "Guarantee all individuals acquire it instantly",
+      "Remove all variation",
+      "Stop inheritance"
+    ],
+    "correctIndex": 0,
+    "solution": "Differential reproduction changes allele frequencies over generations.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-057",
+    "chapterId": "tg-zoology-15",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-15-c4"
+    ],
+    "stem": "Which process can contribute to allopatric speciation?",
+    "choices": [
+      "Complete unrestricted gene flow forever",
+      "Identical selection with constant interbreeding only",
+      "Geographic isolation reducing gene flow",
+      "No heritable variation ever"
+    ],
+    "correctIndex": 2,
+    "solution": "Physical isolation can permit divergence and reproductive isolation.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-058",
+    "chapterId": "tg-zoology-16",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-16-c1"
+    ],
+    "stem": "In animal breeding, mating unrelated individuals within same breed is termed what?",
+    "choices": [
+      "Inbreeding",
+      "Outcrossing",
+      "Interspecific hybridisation",
+      "Cloning"
+    ],
+    "correctIndex": 1,
+    "solution": "Outcrossing can increase heterozygosity within a breed.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-059",
+    "chapterId": "tg-zoology-16",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-16-c3"
+    ],
+    "stem": "Recombinant human insulin production commonly uses what principle?",
+    "choices": [
+      "Engineered cells expressing human insulin-related sequences",
+      "Extracting insulin from rocks",
+      "Turning antibodies into DNA without enzymes",
+      "Producing hormones solely by filtration"
+    ],
+    "correctIndex": 0,
+    "solution": "Recombinant DNA permits host cells to express target protein sequences.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  },
+  {
+    "id": "tg-zoo-060",
+    "chapterId": "tg-zoology-16",
+    "subject": "zoology",
+    "conceptIds": [
+      "tg-zoology-16-c4"
+    ],
+    "stem": "Which property defines pluripotent stem cells?",
+    "choices": [
+      "Can form only red blood cells",
+      "Cannot divide",
+      "Always form complete organism including placenta",
+      "Can differentiate into derivatives of all three embryonic germ layers"
+    ],
+    "correctIndex": 3,
+    "solution": "Pluripotency allows diverse body-cell lineages but not full totipotent development.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "review": "draft",
+    "authoring": "independent-original",
+    "referenceCycle": 2026
+  }
+]
