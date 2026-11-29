@@ -212,6 +212,15 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'New Grade 7 lab overflow');
   const qa7=page.getByRole('region',{name:'STEM curriculum quality review',exact:true});
   assert.match(await qa7.getByRole('status').innerText(),/16 of 27 chapter references.*18 of 18 numerical answers/);
+  await qa7.getByText('Inspect science starter MCQ re-solve',{exact:true}).click();
+  await qa7.getByText(/36 of 36 starter science MCQs match/).waitFor();
+  await qa7.getByText('Inspect science starter MCQ re-solve',{exact:true}).click();
+  await qa7.getByText('Inspect full question inventory quality',{exact:true}).click();
+  await qa7.getByText(/536 authored items · 99 AI re-solved or recalculated/).waitFor();
+  await qa7.getByText('Inspect full question inventory quality',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g7-science-8');
+  await page.getByRole('heading',{name:'Convert speed units before comparing motion',exact:true}).waitFor();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('all');
   const litmus=page.getByRole('region',{name:'Litmus reference lab',exact:true});
   await litmus.getByRole('combobox',{name:'Ideal reference',exact:true}).selectOption('base');
   await litmus.getByRole('img',{name:'Red paper becomes blue; blue paper becomes blue',exact:true}).waitFor();
@@ -255,6 +264,12 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'New Grade 6 lab overflow');
   const qa6=page.getByRole('region',{name:'STEM curriculum quality review',exact:true});
   assert.match(await qa6.getByRole('status').innerText(),/19 of 22 chapter references.*12 of 12 numerical answers/);
+  await qa6.getByText('Inspect full question inventory quality',{exact:true}).click();
+  await qa6.getByText(/450 authored items · 78 AI re-solved or recalculated/).waitFor();
+  await qa6.getByText('Inspect full question inventory quality',{exact:true}).click();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g6-math-1');
+  await page.getByRole('heading',{name:'Build triangular numbers by adding rows',exact:true}).waitFor();
+  await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('all');
   const factors=page.getByRole('region',{name:'Factor array lab',exact:true});
   await factors.getByRole('slider',{name:'Number of counters',exact:true}).fill('36');
   await factors.getByRole('combobox',{name:'Factor pair',exact:true}).selectOption('4');
