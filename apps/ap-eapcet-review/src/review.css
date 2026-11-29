@@ -3,3 +3,10 @@
 @media(max-width:1050px){.shell{grid-template-columns:190px minmax(0,1fr)}.reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.header-title{display:none}.exam-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.header{position:static}.header-inner{min-height:auto;flex-wrap:wrap;gap:9px 12px;padding:12px 16px}.brand-mark{width:36px;height:36px}.review-label{font-size:.68rem;margin-left:auto}.stream-picker{width:100%;justify-content:space-between}.stream-picker select{flex:1;max-width:70%}.shell{display:block}.sidebar{position:static;min-height:0;border-right:0;border-bottom:1px solid var(--ac-line);padding:8px 12px}.sidebar>.eyebrow,.side-note{display:none}.sidebar nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.sidebar nav button{font-size:.72rem;min-height:44px;padding:7px;justify-content:center;text-align:center}.sidebar nav button span{display:none}main{padding:14px}.hero{grid-template-columns:1fr;min-height:0;padding:24px}.hero-orbit{max-width:180px;display:none}.hero h1{font-size:2.4rem}.metric-grid,.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stream-grid,.revision-grid,.reference-grid,.split{grid-template-columns:minmax(0,1fr)}.chapter-list{max-height:270px}.filters label,.filters label.search-label{flex:1 1 100%;min-width:0}.exam-top{top:0;gap:6px}.exam-top .metric{padding:10px}.exam-top .metric>span{font-size:.64rem}.exam-top .metric strong{font-size:1.1rem}.panel{padding:16px}.review-banner{margin-bottom:14px}.section-head{margin-top:20px}.analytics-list>div{flex-wrap:wrap}.hero .actions .button{flex:1}.palette{grid-template-columns:repeat(auto-fit,minmax(34px,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Score and distribution SVG geometry uses attributes, not inline styles. */
+.bar>svg,.distribution>svg{display:block;width:100%;height:100%}
+.bar>svg>rect{fill:var(--ac-teal)}
+.distribution>svg>.good{fill:#14725d}
+.distribution>svg>.bad{fill:#b95044}
+.distribution>svg>.neutral{fill:#a4b5c1}

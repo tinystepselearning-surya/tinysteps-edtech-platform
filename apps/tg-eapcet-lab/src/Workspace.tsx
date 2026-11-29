@@ -20,7 +20,7 @@ function Plot({plot:p}:{plot:ModelOutput['plot']}){
  {xlo<=0&&xhi>=0&&<line x1={sx(0)} x2={sx(0)} y1={30} y2={270} className="axis"/>}{ylo<=0&&yhi>=0&&<line x1={80} x2={320} y1={sy(0)} y2={sy(0)} className="axis"/>}
  {p.series.map((s,i)=><g key={s.label} fill={colours[i%colours.length]} stroke={colours[i%colours.length]}>{p.kind==='bar'?s.points.map(v=><rect key={v.x} x={sx(v.x)-barWidth/2} y={Math.min(baseline,sy(v.y))} width={barWidth} height={Math.max(.5,Math.abs(baseline-sy(v.y)))} opacity={.9}/>):p.kind==='scatter'||s.points.length===1?s.points.map((v,j)=><circle key={j} cx={sx(v.x)} cy={sy(v.y)} r={5}/>):<polyline points={s.points.map(v=>sx(v.x)+','+sy(v.y)).join(' ')} fill="none" strokeWidth={2}/>}</g>)}
  <text x={200} y={310} textAnchor="middle" className="axis-label">{p.xLabel}</text><text transform="translate(16 150) rotate(-90)" textAnchor="middle" className="axis-label">{p.yLabel}</text>
- </svg><figcaption>{p.series.map((s,i)=><span key={s.label}><i style={{background:colours[i%colours.length]}}/>{s.label}</span>)}</figcaption></figure>;
+ </svg><figcaption>{p.series.map((s,i)=><span key={s.label}><svg className="plot-legend-swatch" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><rect width="9" height="9" rx="2" fill={colours[i%colours.length]}/></svg>{s.label}</span>)}</figcaption></figure>;
 }
 type Model=typeof library.models[number];type Diagram=typeof library.schematics[number];
 function Guide({item}:{item:{prediction:string;experiment:string;answer:string}}){return <section className="guide"><h3>Predict · Explore · Explain</h3><p>{item.prediction}</p><p className="muted">{item.experiment}</p><details><summary>Check your reasoning</summary><p>{item.answer}</p></details></section>;}
