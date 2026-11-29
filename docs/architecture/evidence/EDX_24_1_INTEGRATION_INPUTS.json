@@ -16,11 +16,11 @@
     },
     {
       "id": "neet",
-      "branch": "dev/edx-19-8e-neet-biology-review",
-      "sha": "3e7273533498f4554ce3880fe02ecf80b5a5cdc8",
+      "branch": "dev/edx-19-9a2-neet-clause-evidence",
+      "sha": "96de94513aefe151a35aa505adc8d29078467857",
       "ci": [
         {
-          "run": 46253260420,
+          "run": 46257156883,
           "status": "success"
         }
       ]
