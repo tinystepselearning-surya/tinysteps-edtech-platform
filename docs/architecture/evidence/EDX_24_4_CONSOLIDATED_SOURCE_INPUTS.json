@@ -179,7 +179,30 @@
       "packages/academy/neet/academic-review-19-8.mjs",
       "packages/academy/neet/final-target-19-7c.mjs",
       "packages/academy/neet/shared-review-19-8f.mjs"
-    ]
+    ],
+    "ciFirstAttempt": {
+      "run": 46259797568,
+      "tests": 621,
+      "passed": 620,
+      "failed": 1,
+      "rootCause": "node:crypto in browser bundle",
+      "remediation": "exact serialized payload equality, preserves historical source and fingerprint APIs; no test removed"
+    }
   },
-  "admissionsIndependentIntegration": "92f7bf62fd2e25d94e6f7573fe35385899b9660d"
+  "admissionsIndependentIntegration": "92f7bf62fd2e25d94e6f7573fe35385899b9660d",
+  "phase24UpstreamUpdate": {
+    "sha": "24b347fedeebbdc780ee8eb97dd2e7dd2ca64b07",
+    "ci": [
+      46259327195,
+      46259327196,
+      46259327202
+    ],
+    "paths": [
+      ".github/workflows/academy-unified-provisional-release.yml",
+      "scripts/academy-combined-rehearsal.mjs",
+      "scripts/rehearse-unified-provisional.sh",
+      "scripts/academy-owner-preview-smoke.mjs",
+      "scripts/build-academy-owner-preview.mjs"
+    ]
+  }
 }

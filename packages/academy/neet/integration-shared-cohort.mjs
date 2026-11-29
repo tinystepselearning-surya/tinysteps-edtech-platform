@@ -21,7 +21,6 @@ import b19 from './integration-historical-shared/jee-nineteenth-units-drafts.jso
 import b20 from './integration-historical-shared/jee-twentieth-units-drafts.json' with {type:'json'};
 import b21 from './integration-historical-shared/jee-targeted-gap-drafts.json' with {type:'json'};
 import b22 from './integration-historical-shared/jee-assessment-depth-drafts.json' with {type:'json'};
-import {createHash} from 'node:crypto';
 import {auditSharedCandidates} from './shared-candidate-audit.mjs';
 // Immutable source blobs from NEET 19.8E; 19.9A.2 retains these exact 23 blobs.
 // Historical evidence is not re-bound to newer shared questions or promoted to student-facing content.
@@ -30,7 +29,8 @@ const historical=[b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15,b16,b17,
 const prior=auditSharedCandidates(historical);
 const ids=new Set(prior.candidates.map(q=>q.id));
 if(ids.size!==151||prior.counts.physics.mappedSingleChoice!==69||prior.counts.chemistry.mappedSingleChoice!==82)throw Error('Historical NEET cohort mismatch');
-const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+// Exact serialized comparison for detecting source changes; no browser-incompatible crypto dependency.
+const serialized=x=>JSON.stringify(x);
 const payload=r=>({id:r.id,conceptIds:r.conceptIds,body:r.body,provenance:r.provenance});
 export function historicalNeetSharedRecords(records){
  if(!Array.isArray(records))throw Error('Expected shared draft records');
@@ -43,7 +43,7 @@ export function integratedSharedCohortReport(records){
  const latest=auditSharedCandidates(records),byId=new Map(latest.candidates.map(q=>[q.id,q]));
  const before=new Map(historical.map(q=>[q.id,q])),after=new Map(records.filter(r=>r?.body?.kind==='question').map(q=>[q.id,q]));
  const missing=[...ids].filter(id=>!byId.has(id));
- const changed=[...ids].filter(id=>after.has(id)&&digest(payload(before.get(id)))!==digest(payload(after.get(id))));
+ const changed=[...ids].filter(id=>after.has(id)&&serialized(payload(before.get(id)))!==serialized(payload(after.get(id))));
  const additional=latest.candidates.filter(r=>!ids.has(r.id)).map(r=>({...r,review:'pending-neet-scope-and-faculty-review',eligibleForPublication:false}));
  return {mode:'HISTORICAL_NEET_COHORT_RECONCILIATION',sourceSha,historical:{physics:69,chemistry:82,total:151},currentStructural:{physics:latest.counts.physics.mappedSingleChoice,chemistry:latest.counts.chemistry.mappedSingleChoice,total:latest.candidates.length},missing,changed,additional,facultyApproved:0,publicationAuthorized:false};
 }

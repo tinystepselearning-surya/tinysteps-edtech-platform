@@ -6,6 +6,9 @@ on:
       - 'packages/academy/site/provisional-release-scope.mjs'
       - 'scripts/academy-combined-rehearsal.mjs'
       - 'scripts/rehearse-unified-provisional.sh'
+      - 'scripts/reconcile-academy-neet-cohort.mjs'
+      - 'scripts/build-academy-owner-preview.mjs'
+      - 'scripts/academy-owner-preview-smoke.mjs'
       - 'tests/academy-provisional-release-scope.test.mjs'
       - '.github/workflows/academy-unified-provisional-release.yml'
 permissions:
@@ -36,4 +39,15 @@ jobs:
             release-evidence/academy-combined-rehearsal.json
             release-evidence/unified-provisional-release.json
             release-evidence/unified-provisional-hosting.json
+            release-evidence/owner-review-manifest.json
+            release-evidence/owner-review-hosting.json
           if-no-files-found: ignore
+
+      - name: Deliver exact owner-review preview package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-owner-review-preview
+          path: release-evidence/academy-owner-review-preview.tar.gz
+          if-no-files-found: error
+          retention-days: 7
