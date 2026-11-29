@@ -120,7 +120,7 @@
     "optionRationales": [
       "Only squares first diagonal",
       "Only first diagonal of product",
-      "Determinant of A, not trace",
+      "Negative value is not the sum of the diagonal entries of A².",
       "Sum of both diagonal entries"
     ],
     "proposedConceptId": null,
