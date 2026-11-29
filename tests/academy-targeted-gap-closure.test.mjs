@@ -11,8 +11,10 @@ test('targeted additions are valid and close every historical zero-question conc
  const library=new ContentLibrary(academicReference,validateReference);
  const actor={id:'gap-author',role:'author',subjects:['mathematics','physics','chemistry']};
  for(const d of allDrafts)library.create(d,actor);
- const before=inventoryCoverage(academicReference,allDrafts.slice(0,-targetedGapDrafts.length));
- const after=inventoryCoverage(academicReference,allDrafts);
+ const start=allDrafts.findIndex(d=>d.id===targetedGapDrafts[0].id);
+ assert.ok(start>=0);
+ const before=inventoryCoverage(academicReference,allDrafts.slice(0,start));
+ const after=inventoryCoverage(academicReference,allDrafts.slice(0,start+targetedGapDrafts.length));
  assert.deepEqual(before.concepts.filter(c=>!c.total).map(c=>c.id).sort(),targets.slice().sort());
  assert.equal(after.concepts.filter(c=>!c.total).length,0);
  assert.equal(after.total.total,399);
