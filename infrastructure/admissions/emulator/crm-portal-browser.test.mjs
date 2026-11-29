@@ -33,8 +33,19 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   const fixture=await seedCrmPilot(env,{password}),physical=fixture.scopes.find(s=>s.channel==='physical'),online=fixture.scopes.find(s=>s.channel==='online'),s={organisationId:physical.organisationId,channel:'physical'};
   const cmd=extra=>({...s,version:1,requestId:randomUUID(),expectedGrantRevision:1,...extra});
   await p.locator('#refresh').click();await wait('guidanceCap','Review');await choose('scope',physical.organisationId+':physical');await wait('scopeNote','physical');
-  await nav('intake','Enquiry intake');await click('Save fictional enquiry');
-  await choose('source','whatsapp');await p.getByRole('button',{name:'Check duplicate candidates',exact:true}).click();await p.getByRole('button',{name:/same synthetic prospect/}).click();await click('Save fictional enquiry');
+  await nav('intake','Enquiry intake');
+  // Simulate a committed request whose HTTP response is lost. Retry must reuse the frozen payload even after rebuilding the form.
+  const family=await p.locator('#family').inputValue(),prospect=await p.locator('#prospect').inputValue();
+  const lost=async route=>{const response=await route.fetch();assert.equal(response.status(),200);await route.abort();};
+  await p.route('**/surya/api/crm-intake',lost);await p.getByRole('button',{name:'Save fictional enquiry',exact:true}).click();
+  await p.waitForFunction(()=>document.querySelector('main').getAttribute('aria-busy')==='false'&&!document.getElementById('retryPending').hidden);
+  await p.unroute('**/surya/api/crm-intake',lost);
+  assert.equal((await svc.crmOverview(fixture.idToken,{...s,kind:'lead',leadId:null,limit:10,after:null})).records.length,1);
+  await choose('scope',online.organisationId+':online');await wait('scopeNote','online');assert.equal(await p.locator('#retryPending').isDisabled(),true);
+  await choose('scope',physical.organisationId+':physical');await wait('scopeNote','physical');assert.equal(await p.locator('#retryPending').isEnabled(),true);
+  await click('Retry exact request');assert.equal(await p.locator('#family').inputValue(),family);assert.equal(await p.locator('#prospect').inputValue(),prospect);
+  assert.equal((await svc.crmOverview(fixture.idToken,{...s,kind:'lead',leadId:null,limit:10,after:null})).records[0].inquiryCount,1);
+  await choose('source','whatsapp');await p.getByRole('button',{name:'Check duplicate candidates',exact:true}).click();await p.getByRole('button',{name:/same synthetic prospect/}).click();await p.getByRole('button',{name:'New prospect in this family',exact:true}).click();assert.equal(await p.getByRole('button',{name:/same synthetic prospect/}).count(),0);await fill('prospect',prospect);await p.getByRole('button',{name:'Check duplicate candidates',exact:true}).click();await p.getByRole('button',{name:/same synthetic prospect/}).click();await click('Save fictional enquiry');
   await nav('leads','Lead directory');await pick();await wait('history','whatsapp');await click('Ready for case review');await click('Open held admission case');
   await nav('board','Admissions pipeline');await pick();await wait('board','unassigned');
   const roster=(await svc.pipelineOverview(fixture.idToken,{...s,kind:'roster',admissionCaseId:null,limit:10,after:null})).records[0];
@@ -64,6 +75,7 @@ test('CRM browser: independent scopes, intake to readiness, histories and respon
   await env.db.collection('reviewCrmGrants').doc(key).update({status:'inactive',revision:2});
   assert.equal((await post('crm-guidance',{...s,admissionCaseId:ac.admissionCaseId,kind:'readiness',limit:10,after:null},fixture.idToken)).status,403);
   await p.locator('#refresh').click();await wait('guidanceCap','Held');await wait('rows','Permission held');assert.equal(await p.locator('#actions button').count(),0);
+  await nav('leads','Lead directory');await pick();await p.route('**/surya/api/crm-context',route=>route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:'Review context unavailable'})}));await p.locator('#refresh').click();await wait('status','Review context unavailable');assert.equal(await p.locator('#scope option').count(),0);assert.equal(await p.locator('#actions button').count(),0);assert.equal(await p.locator('#selected').textContent(),'No record selected');await wait('scopeNote','unavailable');
   for(const collection of ['leads','admissionCases','academicRecommendations','applications','enrollments','commercialAgreements','billingCharges','payments','roleAssignments','notificationIntents','outboxEvents'])assert.equal((await env.db.collection(collection).get()).size,0);
   await p.locator('#logout').click();await p.locator('#login').waitFor({state:'visible'});assert.deepEqual(errors,[]);
  }finally{if(browser)await browser.close();if(server)await new Promise(ok=>server.close(ok));await env.close();}
