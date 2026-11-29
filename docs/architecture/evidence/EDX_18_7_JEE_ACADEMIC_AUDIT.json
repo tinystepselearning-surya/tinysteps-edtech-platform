@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "phase": "18.7",
+  "date": "2026-11-29",
+  "baselineCommit": "b1c808af41de342c3953edf309a2078a39edad95",
+  "baselineCI": 46237148750,
+  "baselineTests": 215,
+  "inventorySha256": "1d320aa7c22ced8e2525473f4185b30de851d7420b1f59aff8a37cca82f70f30",
+  "inventoryArtifact": 15300721133,
+  "scope": "audit only; no academic or application changes",
+  "syllabus": {
+    "officialListing": "https://jeemain.nta.nic.in/document/syllabus-2027/",
+    "pdf": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024683680768.pdf",
+    "listingReconfirmed": true,
+    "pdfRetrievalThisAudit": "unavailable",
+    "previousReconciliation": "packages/academy/knowledge/jee-main-2027-reconciliation.json",
+    "mappedUnits": 54,
+    "mappedConcepts": 205,
+    "explicitSubtopicTeachingEvidence": 9,
+    "explicitSubtopicAssessmentEvidence": 9,
+    "linkedAssessmentQuestions": 18,
+    "currentCycleVerified": false
+  },
+  "inventory": {
+    "lessons": 180,
+    "questions": 459,
+    "units": 54,
+    "concepts": 205,
+    "conceptsWithBoth": 205,
+    "conceptsWithOneQuestion": 46,
+    "conceptsBelowThree": 119,
+    "conceptsWithoutDedicatedLesson": 95,
+    "unitsBelowTen": 33,
+    "unitsBelowFifteen": 51,
+    "minQuestionsPerUnit": 6,
+    "maxQuestionsPerUnit": 19,
+    "unitsMissingDifficulty": 0,
+    "unitsMissingResponseType": 0,
+    "models": 23,
+    "unitsWithRegisteredModels": 20,
+    "guidedExperiments": 16,
+    "formulas": 243,
+    "conceptCards": 18,
+    "flashcards": 261,
+    "lessonsMissingRequiredBlockKinds": 0,
+    "shortSolutions": 255,
+    "exactStemGroups": 0,
+    "exactSolutionGroups": 0,
+    "nearStemPairsSameSubjectScreen": 0,
+    "duplicateChoiceTextQuestions": 0
+  },
+  "screen": {
+    "questionStemAndStoredKeyRecordsRead": 459,
+    "formulaEntriesRead": 243,
+    "originalConceptCardsRead": 18,
+    "explicitExpectedAnswerRegressionChecks": {
+      "count": 111,
+      "numeric": 75,
+      "mcq": 36,
+      "tests": [
+        "tests/academy-worked-solutions.test.mjs",
+        "tests/academy-phase18-1.test.mjs",
+        "tests/academy-phase18-3-learning-expansion.test.mjs"
+      ],
+      "qualification": "These three nonoverlapping suites verify expected values or selected answer text; other existing tests may contain additional checks. Not independent faculty approval or fresh item-by-item solution/distractor validation."
+    },
+    "shortRationaleQuestions": 175,
+    "shortRationales": 534,
+    "totalChoiceRationales": 920,
+    "correctRationaleOnlyCorrect": 143,
+    "integerEligibleQuestions": 197,
+    "decimalKeysExcludedFromPattern": 32,
+    "patternCountOnlyDisjointUpperBound": 3
+  },
+  "subjects": [
+    {
+      "subject": "mathematics",
+      "units": 14,
+      "lessons": 45,
+      "questions": 147,
+      "mcq": 71,
+      "numeric": 76,
+      "integerEligible": 70,
+      "shortSolutions": 83,
+      "shortRationaleQuestions": 58,
+      "shortRationales": 179,
+      "correctRationaleOnlyCorrect": 43,
+      "correctPositions": [
+        14,
+        21,
+        22,
+        14
+      ]
+    },
+    {
+      "subject": "physics",
+      "units": 20,
+      "lessons": 67,
+      "questions": 154,
+      "mcq": 72,
+      "numeric": 82,
+      "integerEligible": 72,
+      "shortSolutions": 92,
+      "shortRationaleQuestions": 51,
+      "shortRationales": 153,
+      "correctRationaleOnlyCorrect": 45,
+      "correctPositions": [
+        15,
+        20,
+        22,
+        15
+      ]
+    },
+    {
+      "subject": "chemistry",
+      "units": 20,
+      "lessons": 68,
+      "questions": 158,
+      "mcq": 87,
+      "numeric": 71,
+      "integerEligible": 55,
+      "shortSolutions": 80,
+      "shortRationaleQuestions": 66,
+      "shortRationales": 202,
+      "correctRationaleOnlyCorrect": 55,
+      "correctPositions": [
+        17,
+        28,
+        23,
+        19
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "A17-01",
+      "priority": "P0 release gate",
+      "status": "open",
+      "scope": "54 units / 205 concepts",
+      "finding": "Historical mapping is broad but complete official subtopic-level reconciliation and faculty signoff are absent; direct 2027 PDF retrieval failed in this audit.",
+      "recommendation": "Reacquire official PDF; create atomic subtopic IDs and map explanations, practice, solutions and review decisions. Retain false certification flags until reviewed."
+    },
+    {
+      "id": "A17-02",
+      "priority": "P0 release gate",
+      "status": "open",
+      "scope": "459 scored questions",
+      "finding": "Three disjoint suites provide 111 explicit expected-answer checks; structural CI is not exhaustive independent correctness validation.",
+      "recommendation": "Two-pass item review: independent solution without key, compare key, validate all alternatives and assumptions, version/hash evidence; preserve question identity and quarantine demonstrated invalid items before release."
+    },
+    {
+      "id": "A17-03",
+      "priority": "P1",
+      "status": "open",
+      "scope": "119 concepts / 51 units",
+      "finding": "119 concepts have fewer than three questions; 46 have one; 51 units have fewer than fifteen. Counts overlap through multi-tag items.",
+      "recommendation": "Prioritise single-item concepts and units with fewest questions from the existing audit priority lists, then representative multi-concept applications."
+    },
+    {
+      "id": "A17-04",
+      "priority": "P1",
+      "status": "open",
+      "scope": "255 solutions / 175 MCQs",
+      "finding": "255 solutions under 80 characters, 175 MCQs have at least one rationale under 30 characters, and 143 correct-choice rationales consist only of Correct with optional punctuation.",
+      "recommendation": "Replace generic rationale with diagnostic explanations, stepwise reasoning, units, and common-error analysis; length screens are editorial triage not correctness tests."
+    },
+    {
+      "id": "A17-05",
+      "priority": "P1",
+      "status": "open",
+      "records": [
+        "question-matter-wave-ratio",
+        "q-matter-wave-momentum"
+      ],
+      "finding": "Cross-subject semantic duplicate: both ask change in de Broglie wavelength when momentum triples, both answer one third. Exact stems differ; same-subject near-stem screen misses this pair.",
+      "recommendation": "Keep both subject mappings where academically appropriate but use a shared equivalence family or vary one problem meaningfully; exclude near-equivalent questions from the same full paper; do not blindly delete."
+    },
+    {
+      "id": "A17-06",
+      "priority": "P1",
+      "status": "open",
+      "records": [
+        "q-bridge-resistance-observation",
+        "question-rotation-axis",
+        "q-refraction-critical-angle"
+      ],
+      "finding": "Metre bridge stem omits explicit uniform 100 cm bridge; parallel-axis stem says central-axis instead of centre-of-mass axis; TIR stem asks at what angle rather than which listed angle. Stored answers are defensible with assumptions/choices.",
+      "recommendation": "Make assumptions and selected-option intent explicit; re-solve and check all distractors before release."
+    },
+    {
+      "id": "A17-07",
+      "priority": "P1",
+      "status": "open",
+      "scope": "full-length practice",
+      "finding": "230 MCQ and 197 integer-key eligible numerical questions. Count-only upper bound of three nonoverlapping 75-question papers is limited by Maths and Physics MCQs. Planner checks quotas and prefers diverse concept tags, but does not enforce per-unit coverage, equivalence-family exclusion, calibrated difficulty or balanced answer positions.",
+      "recommendation": "Add coverage blueprint and semantic families, track actual integer eligibility, enforce capacity/shortfalls, and test overlap and representative syllabus distribution."
+    },
+    {
+      "id": "A17-08",
+      "priority": "P2",
+      "status": "open",
+      "records": [
+        "jm26-chemistry-06:0",
+        "jm26-mathematics-11:3",
+        "jm26-chemistry-03:2"
+      ],
+      "finding": "Reaction-direction formula card back says only Compare Q with K, not forward/reverse/equality; angle-between-lines condition calls angle acute although perpendicular lines give 90 degrees; bond-dipole sum is a qualitative molecular polarity model, not universal exact dipole calculation.",
+      "recommendation": "Strengthen conditions and recall prompts at canonical formula source so derived cards inherit the improvements."
+    },
+    {
+      "id": "A17-09",
+      "priority": "P2",
+      "status": "open",
+      "records": [
+        "complexPlane"
+      ],
+      "finding": "Boundary issue: Math.atan2(-0,-1) yields -180 degrees, while diagram advertises (-180,180]. No normal slider reproduction established.",
+      "recommendation": "Normalise negative-axis result to +180 and add signed-zero regression test."
+    },
+    {
+      "id": "A17-10",
+      "priority": "P2",
+      "status": "open",
+      "scope": "23 models / 261 cards",
+      "finding": "Model and recall CI passed; 243 cards derive from formula entries and only 18 are independent conceptual cards across six units. Scientific model registry covers 20/54 units; independent review of all model assumptions and all rendered visuals incomplete.",
+      "recommendation": "Faculty review and expand concept-level active recall, verify all lab formulas, limits, units and accessible displays; distinguish heuristic self-rating from mastery."
+    }
+  ],
+  "reviewBoundary": {
+    "fullIndependentQuestionResolves": false,
+    "fullDistractorReview": false,
+    "fullLessonBlockScientificReview": false,
+    "completeOfficialSubtopicReview": false,
+    "fullVisualReview": false,
+    "facultyApproved": false,
+    "publicationReady": false,
+    "releaseRecommendation": "needs academic revision before claiming full current-cycle coverage or exam-calibrated mock quality"
+  }
+}
