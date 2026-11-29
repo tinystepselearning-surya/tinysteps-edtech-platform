@@ -21,7 +21,10 @@
     "audit:academy-seo": "node scripts/academy-seo-baseline.mjs",
     "audit:academy-academic": "node scripts/academy-academic-inventory.mjs",
     "build:academy-public": "npm run typecheck && vite build apps/academy-public && vite build apps/academy-public --ssr src/entry-server.tsx --outDir .ssr && node scripts/build-academy-public-routes.mjs",
-    "preview:academy-public": "vite preview apps/academy-public --host 127.0.0.1 --port 4176 --strictPort"
+    "preview:academy-public": "vite preview apps/academy-public --host 127.0.0.1 --port 4176 --strictPort",
+    "dev:ap-eapcet-review": "vite apps/ap-eapcet-review --host 127.0.0.1 --port 4177 --strictPort",
+    "build:ap-eapcet-review": "vite build apps/ap-eapcet-review",
+    "preview:ap-eapcet-review": "vite preview apps/ap-eapcet-review --host 127.0.0.1 --port 4177 --strictPort"
   },
   "dependencies": {
     "react": "~19.2.0",
