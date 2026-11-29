@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID,createHash} from 'node:crypto';
+import {openStaffEmulator} from './staff-service.mjs';
+import {createCanonicalStaffService,reviewCollections,reviewGrantKey} from './canonical-staff-service.mjs';
+import {seedCanonicalPilot} from './seed-canonical-pilot.mjs';
+test('institution pilot: independent grant, scoped inactive campuses, replay and revocation',async()=>{
+ const env=openStaffEmulator(),{db,auth}=env,doc=(c,id)=>db.collection(c).doc(id);
+ try{
+  const email='sample-canonical-owner@example.invalid';
+  const {scope,idToken}=await seedCanonicalPilot(env,{email,password:randomUUID()});
+  const owner=await auth.getUserByEmail(email),a=(await doc(reviewCollections.grant,reviewGrantKey(owner.uid)).get()).data();
+  const org=randomUUID(),other=randomUUID(),foreignTenant=randomUUID(),foreignOrg=randomUUID();
+  for(const [organisationId,tenantId] of [[org,scope.tenantId],[other,scope.tenantId],[foreignOrg,foreignTenant]])await doc('organisations',organisationId).create({organisationId,tenantId,type:'school',name:'Sample School',status:'active'});
+  const svc=createCanonicalStaffService(env),input={version:1,requestId:randomUUID(),organisationId:org,expectedGrantRevision:1,name:'Sample Campus Alpha'};
+  const list=(organisationId=org,limit=10,after=null)=>svc.institutionOverview(idToken,{organisationId,limit,after});
+  await assert.rejects(()=>list(),/unavailable/);
+  await assert.rejects(()=>svc.createReviewCampus(idToken,input),/unavailable/);
+  const grantKey=id=>createHash('sha256').update(JSON.stringify([a.personId,a.tenantId,id])).digest('hex');
+  const grant=id=>({kind:'institution-review-pilot',permission:'campus-master-review',status:'active',actorPersonId:a.personId,staffGrantRevision:a.revision,tenantId:a.tenantId,organisationId:id,revision:1});
+  await doc('reviewInstitutionAdministrationGrants',grantKey(org)).create(grant(org));
+  await doc('reviewInstitutionAdministrationGrants',grantKey(foreignOrg)).create(grant(foreignOrg));
+  await assert.rejects(()=>list(other),/unavailable/);
+  await assert.rejects(()=>list(foreignOrg),/unavailable/);
+  await assert.rejects(()=>list(org,11),/unavailable/);
+  await assert.rejects(()=>svc.createReviewCampus(idToken,{...input,name:'Sri Raama'}),/unavailable/);
+  await assert.rejects(()=>svc.createReviewCampus(idToken,{...input,expectedGrantRevision:2}),/unavailable/);
+  const created=await svc.createReviewCampus(idToken,input);assert.equal(created.status,'inactive');
+  assert.deepEqual(await svc.createReviewCampus(idToken,input),created);
+  await assert.rejects(()=>svc.createReviewCampus(idToken,{...input,name:'Sample Campus Other'}),/unavailable/);
+  await assert.rejects(()=>svc.createReviewCampus(idToken,{...input,requestId:randomUUID(),name:'Sample Campus alpha'}),/unavailable/);
+  const second={...input,requestId:randomUUID(),name:'Sample Campus Beta'};
+  const competing=await Promise.allSettled([svc.createReviewCampus(idToken,second),svc.createReviewCampus(idToken,{...second,requestId:randomUUID()})]);
+  assert.equal(competing.filter(x=>x.status==='fulfilled').length,1);
+  const page=await list(org,1);assert.equal(page.campuses.length,1);assert.ok(page.nextCursor);
+  const next=await list(org,1,page.nextCursor);assert.equal(next.campuses.length,1);assert.notEqual(next.campuses[0].campusId,page.campuses[0].campusId);
+  assert.equal(next.nextCursor,null);assert.equal(next.partnershipDelegation,false);
+  const foreignCampus=randomUUID();await doc('campuses',foreignCampus).create({campusId:foreignCampus,tenantId:scope.tenantId,organisationId:other,name:'Sample Campus Elsewhere',timeZone:'Asia/Kolkata',status:'inactive'});
+  await assert.rejects(()=>list(org,1,foreignCampus),/unavailable/);
+  const audit=await db.collection('auditLogs').where('entityReference','==',created.campusId).get();assert.equal(audit.size,1);
+  assert.equal((await db.collection('schoolPartnerships').get()).size,0);
+  assert.equal((await db.collection('roleAssignments').get()).size,0);
+  await doc('reviewInstitutionAdministrationGrants',grantKey(org)).update({status:'inactive',revision:2});
+  await assert.rejects(()=>list(),/unavailable/);await assert.rejects(()=>svc.createReviewCampus(idToken,input),/unavailable/);
+ }finally{await env.close();}
+});
