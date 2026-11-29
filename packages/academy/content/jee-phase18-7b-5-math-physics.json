@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "p187b5-m-01",
+    "title": "Difference and union",
+    "conceptIds": [
+      "math-set-operations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Let A={1,2,4,7} and B={2,3,7,9}. Find the number of elements of (A∪B) excluding A∩B.",
+      "solution": "The union is {1,2,3,4,7,9} and the intersection is {2,7}. Removing the common elements leaves {1,3,4,9}, so the requested cardinality is four.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-01",
+    "title": "Energy dimension check",
+    "conceptIds": [
+      "physics-dimensional-check"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A proposed energy expression is mv², where m is mass and v is speed. What are its dimensions?",
+      "solution": "Speed has dimensions LT⁻¹. Squaring it and multiplying by mass gives ML²T⁻², which is the dimension of energy. Dimensional agreement alone does not establish a complete physical law.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "MLT⁻¹",
+            "rationale": "These are momentum dimensions rather than energy dimensions."
+          },
+          {
+            "id": "option-b",
+            "text": "ML²T⁻²",
+            "rationale": "Speed has dimensions LT⁻¹. Squaring it and multiplying by mass gives ML²T⁻², which is the dimension of energy. Dimensional agreement alone does not establish a complete physical law."
+          },
+          {
+            "id": "option-c",
+            "text": "MLT⁻²",
+            "rationale": "These are force dimensions, not energy dimensions."
+          },
+          {
+            "id": "option-d",
+            "text": "ML²T⁻¹",
+            "rationale": "Squaring speed also squares its inverse time factor."
+          }
+        ],
+        "correctId": "option-b"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-02",
+    "title": "Uniform acceleration displacement",
+    "conceptIds": [
+      "physics-constant-acceleration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A body starts from rest and accelerates uniformly at 3 m/s² for 4 s. Find its displacement in metres.",
+      "solution": "For constant acceleration, displacement equals ut+at²/2. The initial velocity is zero, giving 3×4²/2=24 m. Acceleration acts in the chosen positive direction.",
+      "answer": {
+        "type": "numeric",
+        "value": "24"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-03",
+    "title": "Horizontal launch time",
+    "conceptIds": [
+      "physics-projectile"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A projectile is launched horizontally from a height of 45 m. Neglect drag and use g=10 m/s². Find flight time in seconds.",
+      "solution": "Initial vertical velocity is zero. The vertical fall satisfies 45=gt²/2=5t², so t²=9. The physical positive flight time is 3 s, independently of horizontal speed.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-04",
+    "title": "Angular separation time",
+    "conceptIds": [
+      "physics-relative-circular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Two particles start at the same point on a circular track and run in opposite directions at angular speeds 0.3 and 0.2 rad/s. Find their first angular separation of 1 rad in seconds.",
+      "solution": "The relative angular speed for opposite directions is 0.3+0.2=0.5 rad/s. Starting together, the first separation of one radian occurs at 1/0.5=2 s.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-05",
+    "title": "Impulse from force",
+    "conceptIds": [
+      "physics-momentum-impulse"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A constant net force of 12 N acts on a body for 0.5 s along a fixed direction. Find impulse magnitude in N s.",
+      "solution": "Impulse is the time integral of net force. For a constant force it equals FΔt, giving 12×0.5=6 N s. The impulse equals the change in momentum.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-06",
+    "title": "Vertical spring energy",
+    "conceptIds": [
+      "physics-spring-vertical-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A 1 kg mass hangs from an ideal spring of constant 100 N/m. With g=10 m/s², find elastic potential energy in millijoules at static equilibrium, measured from the unstretched spring.",
+      "solution": "Static force balance gives extension mg/k=10/100=0.1 m. Elastic energy is kx²/2=100×0.1²/2=0.5 J. Multiplying by 1000 gives 500 mJ.",
+      "answer": {
+        "type": "numeric",
+        "value": "500"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-07",
+    "title": "Centre of mass after redistribution",
+    "conceptIds": [
+      "physics-centre-mass"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Three point masses of 1 kg, 2 kg and 3 kg lie at x=0, 3 and 8 m. The 3 kg mass moves to x=4 m while the others stay fixed. Find the new centre-of-mass coordinate in metres.",
+      "solution": "The new mass-weighted coordinate is (1×0+2×3+3×4)/(1+2+3)=18/6=3 m. The centre depends on the current positions and masses, not their initial coordinates.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-08",
+    "title": "Force through pivot",
+    "conceptIds": [
+      "physics-torque"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A nonzero force acts on a rigid body along a line passing through its fixed pivot. What is the torque magnitude about the pivot?",
+      "solution": "The moment arm is the perpendicular distance from the pivot to the force line. That distance is zero, so torque magnitude F times moment arm is zero.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Zero",
+            "rationale": "The moment arm is the perpendicular distance from the pivot to the force line. That distance is zero, so torque magnitude F times moment arm is zero."
+          },
+          {
+            "id": "option-b",
+            "text": "Force magnitude",
+            "rationale": "Torque and force have different physical dimensions."
+          },
+          {
+            "id": "option-c",
+            "text": "Always positive",
+            "rationale": "A force through the pivot has zero moment arm."
+          },
+          {
+            "id": "option-d",
+            "text": "Infinite",
+            "rationale": "There is no singularity in the torque expression here."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-09",
+    "title": "Elastic wire extension",
+    "conceptIds": [
+      "physics-elasticity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A uniform wire of length 2 m, area 2 mm² and Young modulus 2×10¹¹ Pa is stretched by 400 N within its elastic range. Find the extension in millimetres.",
+      "solution": "Young modulus Y=(F/A)/(ΔL/L), so ΔL=FL/(AY). Convert area to 2×10⁻⁶ m². The extension is 800/(4×10⁵)=0.002 m, or 2 mm.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-10",
+    "title": "Pressure difference",
+    "conceptIds": [
+      "physics-fluid-pressure"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In a stationary liquid of density 800 kg/m³, two points differ vertically by 0.5 m. With g=10 m/s², find the magnitude of the pressure difference in pascals.",
+      "solution": "For a liquid of constant density in hydrostatic equilibrium, pressure increases by ρgΔh with depth. The difference is 800×10×0.5=4000 Pa.",
+      "answer": {
+        "type": "numeric",
+        "value": "4000"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-11",
+    "title": "Continuity in pipe",
+    "conceptIds": [
+      "physics-fluid-flow"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A steady incompressible flow passes from a pipe section of area 6 cm² into a section of area 2 cm². Its initial mean speed is 2 m/s. Find the final mean speed in m/s.",
+      "solution": "Volume flow rate is conserved for steady incompressible flow, so A₁v₁=A₂v₂. The downstream speed is 6×2/2=6 m/s; the area units cancel in the ratio.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-12",
+    "title": "Force on liquid film",
+    "conceptIds": [
+      "physics-surface-tension"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A straight movable wire of length 0.1 m bounds a soap film with two free surfaces. Its surface tension is 0.03 N/m. Find the film's pulling force in millinewtons.",
+      "solution": "Each of the two film surfaces contributes surface tension times wire length. Hence F=2×0.03×0.1=0.006 N, or 6 mN, for the specified geometry.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-13",
+    "title": "Heat conduction direction",
+    "conceptIds": [
+      "physics-thermal-transfer"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In a stationary conducting slab with unequal end temperatures, what is the direction of spontaneous heat transfer?",
+      "solution": "For ordinary conduction with positive thermal conductivity, heat flows down the temperature gradient. It transfers from the hotter end to the cooler end.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "No transfer until melting",
+            "rationale": "Conduction can occur in solids without a phase transition."
+          },
+          {
+            "id": "option-b",
+            "text": "From higher to lower temperature",
+            "rationale": "For ordinary conduction with positive thermal conductivity, heat flows down the temperature gradient. It transfers from the hotter end to the cooler end."
+          },
+          {
+            "id": "option-c",
+            "text": "From lower to higher temperature",
+            "rationale": "This is opposite to spontaneous conductive heat transfer."
+          },
+          {
+            "id": "option-d",
+            "text": "Only vertically upward",
+            "rationale": "Conduction follows the temperature gradient, not gravity alone."
+          }
+        ],
+        "correctId": "option-b"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-14",
+    "title": "Combined gas state ratio",
+    "conceptIds": [
+      "physics-ideal-gas"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A sealed ideal gas changes from 300 K and 2 L to 450 K and 3 L. Find the ratio of final pressure to initial pressure.",
+      "solution": "For fixed amount of ideal gas, pV/T is constant. Thus p₂/p₁=(450/300)(2/3)=1. The temperature and volume increase by the same factor, leaving pressure unchanged.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-15",
+    "title": "Speed and temperature",
+    "conceptIds": [
+      "physics-molecular-motion"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For the same classical ideal gas, the absolute temperature is increased by a factor of four. Find the factor by which the rms molecular speed increases.",
+      "solution": "The rms speed is proportional to the square root of absolute temperature at fixed molecular mass. Therefore the speed factor is √4=2, not four.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-16",
+    "title": "Monatomic degrees of freedom",
+    "conceptIds": [
+      "physics-equipartition"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many translational quadratic degrees of freedom does a classical monatomic ideal gas molecule have?",
+      "solution": "Independent velocity components occur along the three spatial axes. Each contributes one quadratic kinetic-energy term, giving three translational degrees of freedom.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-17",
+    "title": "Spring period ratio",
+    "conceptIds": [
+      "physics-shm"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "The spring constant of an ideal mass-spring oscillator is increased to four times its original value at fixed mass. Find the original period divided by the new period.",
+      "solution": "The period is T=2π√(m/k). Increasing k by four divides T by √4=2. Therefore the original period is twice the new period.",
+      "answer": {
+        "type": "numeric",
+        "value": "2"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-18",
+    "title": "Wave frequency",
+    "conceptIds": [
+      "physics-traveling-waves"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A sinusoidal wave has speed 18 m/s and wavelength 3 m. Find its frequency in hertz.",
+      "solution": "For a travelling wave, speed equals frequency times wavelength. Dividing 18 m/s by 3 m gives 6 s⁻¹, or 6 Hz. This is the number of oscillations per second.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-19",
+    "title": "String node count",
+    "conceptIds": [
+      "physics-standing-waves"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A string fixed at both ends vibrates in its fourth harmonic. How many displacement nodes, including both ends, are present?",
+      "solution": "The fourth harmonic fits four half-wavelength segments into the string. Their boundaries include both fixed ends, so there are 4+1=5 displacement nodes.",
+      "answer": {
+        "type": "numeric",
+        "value": "5"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-20",
+    "title": "Coulomb force ratio",
+    "conceptIds": [
+      "physics-electric-force"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "The separation of two fixed point charges in vacuum triples while one charge doubles. What is the new force magnitude divided by the original magnitude?",
+      "solution": "Coulomb force is proportional to the product of charge magnitudes and inversely proportional to squared separation. The ratio is 2/3²=2/9.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "2/9",
+            "rationale": "Coulomb force is proportional to the product of charge magnitudes and inversely proportional to squared separation. The ratio is 2/3²=2/9."
+          },
+          {
+            "id": "option-b",
+            "text": "2/3",
+            "rationale": "This treats the separation dependence as inverse first power."
+          },
+          {
+            "id": "option-c",
+            "text": "9/2",
+            "rationale": "This reverses the requested final-to-original force ratio."
+          },
+          {
+            "id": "option-d",
+            "text": "18",
+            "rationale": "This multiplies by the squared separation instead of dividing."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-21",
+    "title": "Field cancellation at midpoint",
+    "conceptIds": [
+      "physics-electric-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Two equal positive point charges are held at opposite ends of a line segment in vacuum. What is the net electric field at its midpoint?",
+      "solution": "The midpoint is equally distant from both equal charges. Each field has equal magnitude but points away from its source in the opposite direction to the other. Their vector sum is zero.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Perpendicular to the segment",
+            "rationale": "Both field vectors lie along the line segment."
+          },
+          {
+            "id": "option-b",
+            "text": "Zero",
+            "rationale": "The midpoint is equally distant from both equal charges. Each field has equal magnitude but points away from its source in the opposite direction to the other. Their vector sum is zero."
+          },
+          {
+            "id": "option-c",
+            "text": "Twice the individual field",
+            "rationale": "This adds magnitudes without accounting for opposite directions."
+          },
+          {
+            "id": "option-d",
+            "text": "One individual field",
+            "rationale": "Both sources contribute; neither field can simply be ignored."
+          }
+        ],
+        "correctId": "option-b"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-22",
+    "title": "Charge on capacitor",
+    "conceptIds": [
+      "physics-capacitance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "An ideal 5 μF capacitor has 6 V across its plates. Find the charge magnitude on either plate in microcoulombs.",
+      "solution": "Capacitance is charge magnitude per potential difference: Q=CV. Multiplying 5 μF by 6 V gives 30 μC. The two plates carry opposite charges of this magnitude.",
+      "answer": {
+        "type": "numeric",
+        "value": "30"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-23",
+    "title": "Wire stretching",
+    "conceptIds": [
+      "physics-current-resistance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A uniform wire is stretched to twice its original length, keeping volume and resistivity constant. Find the new resistance divided by the original resistance.",
+      "solution": "Constant volume implies that doubling length halves cross-sectional area. Since resistance is ρL/A, the length factor two divided by area factor one half gives four.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-24",
+    "title": "Series current",
+    "conceptIds": [
+      "physics-dc-networks"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Two ideal resistors of 4 Ω and 8 Ω are connected in series to a 12 V ideal supply. Find the current in amperes.",
+      "solution": "Series resistances add to 4+8=12 Ω. The same current flows through both resistors. Ohm's law gives I=12/12=1 A.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-25",
+    "title": "Power in resistor",
+    "conceptIds": [
+      "physics-electrical-power"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A 10 Ω resistor carries a steady current of 2 A. Find its electrical power dissipation in watts.",
+      "solution": "For an ohmic resistor, power is I²R. Substituting gives 2²×10=40 W. This is the rate of electrical energy conversion to heat.",
+      "answer": {
+        "type": "numeric",
+        "value": "40"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-26",
+    "title": "Two wire fields",
+    "conceptIds": [
+      "physics-magnetic-fields"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "Two long parallel wires carry equal currents in the same direction. At their midpoint, what is the net magnetic field due to the wires?",
+      "solution": "Both wires are equally distant from the midpoint and produce equal field magnitudes. The right-hand rule gives opposite field directions there for currents in the same direction, so they cancel.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Along the wires",
+            "rationale": "Each straight-wire field circulates around its wire."
+          },
+          {
+            "id": "option-b",
+            "text": "Along the line joining the wires",
+            "rationale": "At the midpoint the individual fields are perpendicular to that line."
+          },
+          {
+            "id": "option-c",
+            "text": "Zero",
+            "rationale": "Both wires are equally distant from the midpoint and produce equal field magnitudes. The right-hand rule gives opposite field directions there for currents in the same direction, so they cancel."
+          },
+          {
+            "id": "option-d",
+            "text": "Twice one wire's field",
+            "rationale": "The fields oppose at the midpoint rather than reinforce."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-27",
+    "title": "Force on perpendicular charge",
+    "conceptIds": [
+      "physics-magnetic-force"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "A particle of charge magnitude 2 μC moves at 100 m/s perpendicular to a uniform 0.5 T magnetic field. Find the magnetic force magnitude in micronewtons.",
+      "solution": "Magnetic force magnitude is |q|vB sin θ. At 90° the sine is one, so F=2×10⁻⁶×100×0.5=10⁻⁴ N, or 100 μN.",
+      "answer": {
+        "type": "numeric",
+        "value": "100"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-28",
+    "title": "Flux change in coil",
+    "conceptIds": [
+      "physics-induction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A 50-turn coil experiences a uniform change of magnetic flux per turn of 0.02 Wb in 0.1 s. Find the average induced emf magnitude in volts.",
+      "solution": "Faraday's law gives average induced emf magnitude N|ΔΦ|/Δt. Thus 50×0.02/0.1=10 V. The sign of emf would require a specified loop orientation.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-29",
+    "title": "Pure resistor AC phase",
+    "conceptIds": [
+      "physics-ac-circuit"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In an ideal purely resistive circuit driven by a sinusoidal voltage, how are current and voltage phased?",
+      "solution": "Ohm's law holds instantaneously as i(t)=v(t)/R for a positive constant resistor. The two sinusoids have matching zero crossings and peaks.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "They differ by 180°",
+            "rationale": "A positive resistor gives current with the same sign as applied voltage."
+          },
+          {
+            "id": "option-b",
+            "text": "In phase",
+            "rationale": "Ohm's law holds instantaneously as i(t)=v(t)/R for a positive constant resistor. The two sinusoids have matching zero crossings and peaks."
+          },
+          {
+            "id": "option-c",
+            "text": "Current leads by 90°",
+            "rationale": "This is the ideal pure capacitive phase relation."
+          },
+          {
+            "id": "option-d",
+            "text": "Current lags by 90°",
+            "rationale": "This is the ideal pure inductive phase relation."
+          }
+        ],
+        "correctId": "option-b"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-30",
+    "title": "Transformer turns ratio",
+    "conceptIds": [
+      "physics-transformer"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "An ideal transformer has 500 primary turns and 100 secondary turns. For a primary RMS voltage of 200 V, find secondary RMS voltage in volts.",
+      "solution": "The ideal transformer voltage ratio equals the turns ratio Ns/Np. The secondary voltage is 200×100/500=40 V, assuming ideal alternating operation.",
+      "answer": {
+        "type": "numeric",
+        "value": "40"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-31",
+    "title": "Mirror magnification",
+    "conceptIds": [
+      "physics-ray-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A real object is 30 cm in front of a concave mirror of focal length magnitude 15 cm. Find the magnitude of linear magnification.",
+      "solution": "The object lies at twice the focal length, the centre of curvature. The concave mirror forms a real inverted image at the same distance. Magnification magnitude is therefore 30/30=1.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-32",
+    "title": "Coherent sources",
+    "conceptIds": [
+      "physics-wave-optics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which condition characterises two mutually coherent monochromatic sources?",
+      "solution": "Mutual coherence requires a stable phase relation between the waves. For monochromatic sources, a constant phase difference permits a stable interference pattern.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "A constant phase difference",
+            "rationale": "Mutual coherence requires a stable phase relation between the waves. For monochromatic sources, a constant phase difference permits a stable interference pattern."
+          },
+          {
+            "id": "option-b",
+            "text": "Different frequencies with drifting phase",
+            "rationale": "Unequal frequencies cause a continuously changing relative phase."
+          },
+          {
+            "id": "option-c",
+            "text": "Identical amplitudes only",
+            "rationale": "Equal amplitudes alone do not establish a stable relative phase."
+          },
+          {
+            "id": "option-d",
+            "text": "Both sources emit no waves",
+            "rationale": "Coherence refers to a phase relation of emitted waves."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-33",
+    "title": "Ideal diode circuit",
+    "conceptIds": [
+      "physics-semiconductor-diode"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "An ideal forward-biased diode and 200 Ω resistor are in series with an ideal 6 V DC source. Find current in milliamperes.",
+      "solution": "The ideal conducting diode has zero voltage drop. All six volts appear across the resistor, giving I=6/200=0.03 A, or 30 mA.",
+      "answer": {
+        "type": "numeric",
+        "value": "30"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-34",
+    "title": "LED energy conversion",
+    "conceptIds": [
+      "physics-semiconductor-devices"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "What is the principal intended function of an ordinary light-emitting diode operated in forward bias?",
+      "solution": "Electron-hole recombination in an appropriate semiconductor can emit photons. An LED is designed to provide light from electrical input in its normal operating regime.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Stores magnetic energy",
+            "rationale": "An inductor is the usual magnetic-energy storage component."
+          },
+          {
+            "id": "option-b",
+            "text": "Maintains voltage by reverse breakdown",
+            "rationale": "This describes a conventional Zener regulation use."
+          },
+          {
+            "id": "option-c",
+            "text": "Converts electrical energy into light",
+            "rationale": "Electron-hole recombination in an appropriate semiconductor can emit photons. An LED is designed to provide light from electrical input in its normal operating regime."
+          },
+          {
+            "id": "option-d",
+            "text": "Converts light to a measured current only",
+            "rationale": "That is the intended sensing role of a photodiode."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-35",
+    "title": "AND truth table",
+    "conceptIds": [
+      "physics-logic-gates"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For a two-input AND gate, how many of the four binary input combinations give output one?",
+      "solution": "An AND gate gives one only when both inputs equal one. The possible ordered input pairs are 00, 01, 10 and 11. Only the final pair qualifies.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-36",
+    "title": "Instrument zero correction",
+    "conceptIds": [
+      "physics-experiment-dimensions"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A measuring instrument reads 4.28 cm for a length and has a signed zero error of +0.03 cm. Find the corrected reading in hundredths of a centimetre.",
+      "solution": "A positive zero error is subtracted from the observed reading. The corrected length is 4.28−0.03=4.25 cm. Expressing this in hundredths of a centimetre gives 425.",
+      "answer": {
+        "type": "numeric",
+        "value": "425"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-37",
+    "title": "Pressure dimensions",
+    "conceptIds": [
+      "physics-dimensional-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which dimensional expression represents pressure?",
+      "solution": "Pressure is normal force divided by area. Force dimensions MLT⁻² divided by L² produce ML⁻¹T⁻², the same dimensions as energy per unit volume.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "M⁻¹LT²",
+            "rationale": "This is the reciprocal of pressure dimensions."
+          },
+          {
+            "id": "option-b",
+            "text": "ML⁻¹T⁻²",
+            "rationale": "Pressure is normal force divided by area. Force dimensions MLT⁻² divided by L² produce ML⁻¹T⁻², the same dimensions as energy per unit volume."
+          },
+          {
+            "id": "option-c",
+            "text": "MLT⁻²",
+            "rationale": "This is the dimension of force before dividing by area."
+          },
+          {
+            "id": "option-d",
+            "text": "ML²T⁻²",
+            "rationale": "This is the dimension of energy or work."
+          }
+        ],
+        "correctId": "option-b"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-38",
+    "title": "Density unit conversion",
+    "conceptIds": [
+      "physics-measurement-units"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A material has density 2.7 g/cm³. Express its density in kg/m³.",
+      "solution": "One gram equals 10⁻³ kg and one cubic centimetre equals 10⁻⁶ m³. Their quotient gives 10³ kg/m³ per g/cm³, so 2.7 becomes 2700.",
+      "answer": {
+        "type": "numeric",
+        "value": "2700"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-39",
+    "title": "Vernier resolution",
+    "conceptIds": [
+      "physics-least-count"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "For a direct vernier, 10 vernier divisions equal 9 main scale divisions. Each main scale division is 1 mm. Find least count in micrometres.",
+      "solution": "One vernier division is 9/10 mm. The direct-vernier least count is one main division minus one vernier division, or 0.1 mm=100 μm.",
+      "answer": {
+        "type": "numeric",
+        "value": "100"
+      }
+    }
+  },
+  {
+    "id": "p187b5-p-40",
+    "title": "Power-law uncertainty",
+    "conceptIds": [
+      "physics-measurement-error"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A quantity Z=x²/y depends on positive measured x and y. Their first-order maximum fractional uncertainties are 2% and 3%. Find the first-order maximum percentage uncertainty in Z.",
+      "solution": "For a product of powers, first-order maximum relative uncertainties add with absolute exponents. Thus ΔZ/Z≈2Δx/x+Δy/y=2×2%+3%=7%.",
+      "answer": {
+        "type": "numeric",
+        "value": "7"
+      }
+    }
+  }
+]
