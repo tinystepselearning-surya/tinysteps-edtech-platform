@@ -65,7 +65,7 @@ export async function buildApProvisional(out=outputRoot){
  const virtual='\0ap-provisional-student-data';
  let intercepted=false;
  await build({root:reviewRoot,configFile:false,mode:'ap-public-practice',base:'/ap-eapcet/practice/',publicDir:false,logLevel:'warn',plugins:[{
-  name:'ap-public-student-data',
+  name:'ap-public-student-data',enforce:'pre',
   resolveId(id,importer){if(id==='./data.mjs'&&importer?.endsWith('/src/main.jsx')){intercepted=true;return virtual;}},
   load(id){if(id===virtual)return studentModule(snapshot);},
   transformIndexHtml(html){return html.replace('noindex,nofollow,noarchive','noindex,follow').replace('Internal Tiny Steps Academy AP EAPCET learning and assessment review. Historical 2026 draft resources; not a public release.','AP EAPCET original practice, revision and timed mock tests based on the historical 2026 syllabus. Faculty review pending.').replace('AP EAPCET | Tiny Steps Academy — review','AP EAPCET Practice | Tiny Steps Academy').replace('AP EAPCET development review','AP EAPCET practice').replace('internal learning workspace','learning workspace');}
