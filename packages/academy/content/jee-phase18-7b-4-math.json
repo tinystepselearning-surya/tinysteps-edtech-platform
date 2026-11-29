@@ -18,27 +18,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "{2} is an element of A",
             "rationale": "The outer set lists the singleton {2} and the number 3. The singleton is one element, while the number 2 itself is not directly listed."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "2 is an element of A",
             "rationale": "The number is inside a listed singleton, not directly in A."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "A has three elements",
             "rationale": "The outer braces list exactly two distinct objects."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "The empty set is an element of A",
             "rationale": "Neither of the two listed objects is the empty set."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -61,27 +61,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "{−2,3}",
             "rationale": "All intermediate integers satisfy the inequality as well."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "{−2,−1,0,1,2,3}",
             "rationale": "Factor the quadratic as (x−3)(x+2). Its leading coefficient is positive, so the expression is nonpositive between the roots inclusive. The integer roster has six entries."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "{−1,0,1,2}",
             "rationale": "Both roots also satisfy the non-strict inequality."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "{−3,−2,−1,0,1,2}",
             "rationale": "The roots are negative two and positive three, not the reversed endpoints."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -104,27 +104,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "Vertex (−2,3); no x-intercepts",
             "rationale": "Subtracting three moves the vertex below the axis."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Vertex (−2,−3); intercepts −3 and 3",
             "rationale": "The intercepts must be centred on x=−2."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Vertex (−2,−3); x-intercepts −5 and 1",
             "rationale": "The absolute value reaches zero at x=−2, making y=−3. To find intercepts solve |x+2|=3, giving x=−5 or x=1."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Vertex (2,−3); intercepts −1 and 5",
             "rationale": "The horizontal shift is left two, not right two."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -147,27 +147,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "6",
             "rationale": "This is the original median before replacing and reordering."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "2",
             "rationale": "This is the second ordered observation, not the middle one."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "4.2",
-            "rationale": "This is the new arithmetic mean, not the median."
+            "rationale": "This is the new arithmetic mean, 21 divided by five, not the median."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "4",
             "rationale": "After replacement, reorder the observations as 1,2,4,6,8. With five observations the third is the median, so the median becomes four."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   },
@@ -190,27 +190,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "8",
             "rationale": "Choose which of p and q is included in two ways. Each of the other two elements can independently be included or excluded, giving 2×2²=8 subsets."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "4",
             "rationale": "This fixes the choice between p and q instead of allowing both possibilities."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "12",
             "rationale": "This counts subsets containing at least one of p and q."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "16",
             "rationale": "This is the unrestricted count of all subsets of four elements."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -233,27 +233,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "12",
             "rationale": "This counts the excluded common elements themselves."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "48",
             "rationale": "The complement of the intersection consists of every object except the 12 common to both sets. Subtract from the universe size: 60−12=48."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "17",
             "rationale": "This is the count outside the union, not outside the intersection."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "43",
             "rationale": "This is the union size found by inclusion–exclusion."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -276,27 +276,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "A∩B",
             "rationale": "This counts elements in both sets rather than in neither."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "Aᶜ∩B",
             "rationale": "This includes objects in B, which cannot be outside the union."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "Aᶜ∩Bᶜ",
             "rationale": "An object is outside the union precisely when it belongs to neither A nor B. It must therefore lie in both complements, which is their intersection."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "Aᶜ∪Bᶜ",
             "rationale": "This describes the complement of the intersection instead."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -319,27 +319,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "0",
             "rationale": "Composition is not generally commutative for these two functions."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "−4",
             "rationale": "This subtracts the compositions in the reverse order."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "6",
             "rationale": "This overlooks the constant two in the reversed composition."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "4",
             "rationale": "First compose g with f: g(f(x))=3(x+2)=3x+6. The reversed composition is f(g(x))=3x+2. Their difference is four for all real x."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   },
@@ -357,32 +357,32 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A rectangle has perimeter 40 cm. What is its maximum possible area?",
-      "solution": "If one side is x, the other is 20−x. Area x(20−x)=100−(x−10)² is maximised at x=10, giving a square of area 100 cm².",
+      "solution": "If one side is x, the other is 20−x. Area A=x(20−x) has derivative 20−2x, zero at x=10. Its second derivative is negative, and area tends to zero at either boundary. The maximum is 100 cm².",
       "answer": {
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "100 cm²",
             "rationale": "If one side is x, the other is 20−x. Area x(20−x)=100−(x−10)² is maximised at x=10, giving a square of area 100 cm²."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "80 cm²",
             "rationale": "A smaller area is possible but is not the global maximum."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "200 cm²",
             "rationale": "This exceeds the maximum from the perimeter constraint."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "400 cm²",
             "rationale": "A side length of twenty would leave no positive adjacent side."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -405,27 +405,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "(5,7)",
             "rationale": "This is outside the triangle and not the altitude intersection."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "(0,0)",
             "rationale": "The two coordinate-axis sides meet at a right angle. Each is perpendicular to the other, so two altitudes coincide with those sides and meet at the origin."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "(5/2,7/2)",
             "rationale": "This is the midpoint of the hypotenuse and the circumcentre."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "(5/3,7/3)",
             "rationale": "This is the centroid obtained by averaging the vertices."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -448,27 +448,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "(x+2)²+(y+2)²=9",
             "rationale": "The signs inside the brackets locate the wrong centre."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "(x−5)²+(y−2)²=9",
             "rationale": "This uses one endpoint rather than the midpoint as centre."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "(x−2)²+(y−2)²=9",
             "rationale": "The centre is the midpoint (2,2). The diameter length is six, so the radius is three. Substitute the centre and squared radius into the circle equation."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "(x−2)²+(y−2)²=36",
             "rationale": "This uses the diameter rather than the radius."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -491,27 +491,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "(0,3)",
             "rationale": "This would belong to a parabola opening along the y-axis."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "(12,0)",
             "rationale": "The coefficient is four times the focal parameter, not the parameter itself."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "(−3,0)",
             "rationale": "The positive coefficient makes the parabola open to the right."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "(3,0)",
             "rationale": "Compare with the standard right-opening parabola y²=4ax. Here 4a=12, so a=3. Its focus is (a,0), namely (3,0)."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   },
@@ -534,27 +534,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "x+y+z=7",
             "rationale": "Average corresponding coordinates to obtain (4,2,1). Their sum is seven, so this point satisfies the stated plane equation."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "x+y+z=14",
             "rationale": "This is the sum of the endpoint coordinate sums, not their average."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "x−y+z=7",
             "rationale": "For the midpoint the left-hand side equals three."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "x+y−z=7",
             "rationale": "For the midpoint the left-hand side equals five."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   },
@@ -577,27 +577,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "5",
             "rationale": "This does not satisfy the zero-dot-product equation."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "1",
             "rationale": "Nonzero perpendicular vectors have zero dot product. Here a·b=2k+4−6=2k−2. Solving 2k−2=0 gives k=1."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "−1",
             "rationale": "This makes the dot product negative four, not zero."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "2",
             "rationale": "This makes the dot product positive two, not zero."
           }
         ],
-        "correctId": "b"
+        "correctId": "option-b"
       }
     }
   },
@@ -620,27 +620,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "0.65",
             "rationale": "This is the probability at least one event occurs."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "0.85",
             "rationale": "This is the complement of both occurring, not neither occurring."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "0.35",
             "rationale": "The union probability is 0.35+0.45−0.15=0.65. Neither event is the complement of the union, giving 1−0.65=0.35."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "0.20",
             "rationale": "This subtracts both marginal probabilities without correcting overlap."
           }
         ],
-        "correctId": "c"
+        "correctId": "option-c"
       }
     }
   },
@@ -663,27 +663,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "3",
             "rationale": "This is the second moment before subtracting the squared mean."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "1",
             "rationale": "This is the mean, not the spread around the mean."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "4",
             "rationale": "This does not follow from the probability-weighted squared deviations."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "2",
             "rationale": "The mean is −1/4+1/2+3/4=1. The second moment is 1/4+1/2+9/4=3. Variance is E(X²)−[E(X)]²=3−1=2."
           }
         ],
-        "correctId": "d"
+        "correctId": "option-d"
       }
     }
   },
@@ -706,27 +706,27 @@
         "type": "single-choice",
         "choices": [
           {
-            "id": "a",
+            "id": "option-a",
             "text": "[−3,1]",
             "rationale": "Sine ranges from negative one to positive one, inclusive. Multiplying by two gives [−2,2] and subtracting one gives [−3,1]. Both endpoints are attained."
           },
           {
-            "id": "b",
+            "id": "option-b",
             "text": "[−2,2]",
             "rationale": "This ignores the final downward vertical shift."
           },
           {
-            "id": "c",
+            "id": "option-c",
             "text": "[−1,1]",
             "rationale": "This is the untransformed sine range."
           },
           {
-            "id": "d",
+            "id": "option-d",
             "text": "[−1,3]",
             "rationale": "This would result from adding one rather than subtracting one."
           }
         ],
-        "correctId": "a"
+        "correctId": "option-a"
       }
     }
   }
