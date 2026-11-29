@@ -265,15 +265,15 @@
     "conceptId": "ap26-mathematics-partial-fractions-topic-1",
     "subject": "mathematics",
     "difficulty": "application",
-    "stem": "Decompose 3/(x²−1) using simple fractions.",
+    "stem": "Decompose (x+3)/[(x−1)(x²+1)] over the reals.",
     "options": [
-      "3/(x−1)−3/(x+1)",
-      "3/[2(x−1)]−3/[2(x+1)]",
-      "3/(x−1)+3/(x+1)",
-      "1/(x−1)−1/(x+1)"
+      "1/(x−1)+(x+1)/(x²+1)",
+      "2/(x−1)+(−2x−1)/(x²+1)",
+      "2/(x−1)+(2x+1)/(x²+1)",
+      "1/(x−1)+(−x+2)/(x²+1)"
     ],
     "answer": 1,
-    "solution": "Subtract reciprocal factors: 1/(x−1)−1/(x+1)=2/(x²−1). Multiply by 3/2.",
+    "solution": "Set numerator x+3=A(x²+1)+(Bx+C)(x−1). At x=1, A=2. Comparing coefficients gives B=−2 and C=−1. Recombining yields x+3.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
