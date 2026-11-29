@@ -1025,15 +1025,15 @@
     "conceptId": "ap26-mathematics-circle-systems-topic-2",
     "subject": "mathematics",
     "difficulty": "application",
-    "stem": "Two circles have radii 3 and 4 and centre separation 5. How do they intersect?",
+    "stem": "Two circles of radii 3 and 4 intersect, with centre separation √13. Find the acute angle between their tangents at an intersection.",
     "options": [
-      "Externally tangent",
-      "Internally tangent",
-      "Coincident",
-      "Orthogonally"
+      "30°",
+      "45°",
+      "90°",
+      "60°"
     ],
     "answer": 3,
-    "solution": "Orthogonal intersection requires d²=r₁²+r₂²; 25=9+16.",
+    "solution": "The angle between radii at their intersection satisfies cos θ=(9+16−13)/(2×3×4)=1/2. Thus θ=60°, also the acute angle between their perpendicular tangents.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
@@ -1145,15 +1145,15 @@
     "conceptId": "ap26-mathematics-hyperbola-topic-2",
     "subject": "mathematics",
     "difficulty": "application",
-    "stem": "Find the eccentricity of x²/9−y²/16=1.",
+    "stem": "Which line is tangent at the right-hand vertex of x²/9−y²/16=1?",
     "options": [
-      "1/3",
-      "5/3",
-      "4/3",
-      "3/5"
+      "y=0",
+      "x=3",
+      "x=−3",
+      "y=4"
     ],
     "answer": 1,
-    "solution": "c²=a²+b²=25, so e=c/a=5/3.",
+    "solution": "The right-hand vertex is (3,0). The tangent there is perpendicular to the horizontal transverse axis, hence x=3.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
