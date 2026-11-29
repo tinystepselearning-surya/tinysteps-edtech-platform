@@ -36,7 +36,8 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
      textRects.push(...Array.from(range.getClientRects()).filter(r=>r.width>0).map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom})));
     }
     const lines=new Set(textRects.map(r=>Math.round(r.top))).size;
-    return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,hero:box(hero),copy:box(copy),model:box(model),heading:box(h1),lines,textRects,fontSize:parseFloat(getComputedStyle(h1).fontSize),actions:[...hero.querySelectorAll('.premium-actions a')].map(box)};
+    const cards=[...document.querySelectorAll('.academy-programme-card')].map(box);
+    return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,hero:box(hero),copy:box(copy),model:box(model),heading:box(h1),lines,textRects,cards,fontSize:parseFloat(getComputedStyle(h1).fontSize),actions:[...hero.querySelectorAll('.premium-actions a')].map(box)};
    });
    const label=engine+' '+width+'x'+height;
    assert.ok(layout.scrollWidth<=width+1,label+' homepage horizontal overflow '+JSON.stringify(layout));
@@ -44,6 +45,8 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.ok(layout.textRects.every(r=>r.left>=layout.copy.left-1&&r.right<=layout.copy.right+1),label+' clipped headline');
    assert.ok(layout.hero.left>=0&&layout.hero.right<=width+1&&layout.hero.width>=Math.min(width,1800)*.90,label+' hero width');
    assert.ok(layout.model.left>=layout.hero.left&&layout.model.right<=layout.hero.right+1,label+' model clipped');
+   assert.equal(layout.cards.length,6,label+' programme directory');
+   assert.ok(layout.cards.every(r=>r.left>=0&&r.right<=width+1),label+' programme card clipped');
    assert.ok(layout.actions.every(r=>r.left>=layout.hero.left&&r.right<=layout.hero.right+1&&r.height>=40),label+' action clipped');
    if(width>920)assert.ok(layout.model.left>=layout.copy.right-1,label+' desktop columns overlap');
    else assert.ok(layout.model.top>=layout.copy.bottom-1,label+' stacked model overlaps');

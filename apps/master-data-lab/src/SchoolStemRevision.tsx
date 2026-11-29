@@ -24,6 +24,6 @@ export function SchoolStemRevision({grade,recommended,openChapter}:Props){
  <button type="button" onClick={()=>start(plan.chapterIds)}>Restart recall session</button> <button type="button" onClick={()=>{setPlan(null);setRatings({});setRevealed(false);setActiveId('');}}>End recall session</button></div>}
  </details>
  <details><summary>Formula and scientific concept references</summary><label className="inst-field">Reference chapter<select aria-label="Reference chapter" value={referenceChapter} onChange={e=>setReferenceChapter(e.target.value)}><option value="all">All reference topics</option>{available.filter(c=>referencesFor(grade,c.id).length>0).map(c=><option key={c.id} value={c.id}>{c.topic}</option>)}</select></label>
- {referencesFor(grade,referenceChapter).map((r,i)=><article key={i} style={{marginBlock:'1rem'}}><h3>{r.title}</h3><p>{r.rule}</p><p>Example: {r.example}</p><p>When to use: {r.condition}</p></article>)}</details>
+ {referencesFor(grade,referenceChapter).map((r,i)=><article key={i} className="stem-revision-reference"><h3>{r.title}</h3><p>{r.rule}</p><p>Example: {r.example}</p><p>When to use: {r.condition}</p></article>)}</details>
  <p>Recall cards reuse existing lesson questions without multiple-choice cues. No additional original assessment questions are counted. Ratings and recommendations are not saved after reload or class change.</p></section>;
 }

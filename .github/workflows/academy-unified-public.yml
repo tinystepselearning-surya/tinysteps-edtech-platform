@@ -1,0 +1,57 @@
+name: Unified Academy student Hosting verification (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'apps/academy-public/**'
+      - 'scripts/build-academy-unified-public.mjs'
+      - 'scripts/academy-unified-public-smoke.mjs'
+      - 'scripts/build-academy-owner-preview.mjs'
+      - '.github/workflows/academy-unified-public.yml'
+permissions:
+  contents: read
+jobs:
+  student:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: node scripts/build-academy-unified-public.mjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/edx-tools"
+          npm install --prefix "$RUNNER_TEMP/edx-tools" --ignore-scripts --no-fund --no-audit playwright@1.65.1 firebase-tools@15.37.0
+          "$RUNNER_TEMP/edx-tools/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Verify complete student Hosting artifact
+        env:
+          CI: "true"
+          FIREBASE_CLI_DISABLE_UPDATE_CHECK: "true"
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCLOUD_PROJECT
+          export EDX_TOOL_DIR="$RUNNER_TEMP/edx-tools"
+          "$EDX_TOOL_DIR/node_modules/.bin/firebase" emulators:exec --non-interactive --only hosting --project demo-edx-academy-unified --config release-evidence/academy-unified-public/firebase.unified-emulator.json "node scripts/academy-unified-public-smoke.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academy-unified-public-verification
+          path: |
+            release-evidence/academy-unified-public/manifest.json
+            release-evidence/academy-unified-public/hosting-verification.json
+            release-evidence/academy-unified-public/csp-diagnostics.json
+            release-evidence/academy-unified-public/screenshots/
+          if-no-files-found: ignore
+      - name: Package verified student candidate
+        if: success()
+        run: tar -czf release-evidence/academy-unified-public.tar.gz -C release-evidence/academy-unified-public site firebase.unified-public.json manifest.json hosting-verification.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: academy-unified-public-candidate
+          path: release-evidence/academy-unified-public.tar.gz
+          if-no-files-found: error
+          retention-days: 7

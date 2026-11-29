@@ -29,7 +29,20 @@ try{
  }
  // Do not silently claim main reconciliation from a stale source checkout.
  const main=git(['rev-parse','refs/remotes/origin/main']);
- assert.equal(main,manifest.main,'Main advanced: refresh consolidated source manifest and reconcile again');
+ const successorPath='docs/architecture/evidence/EDX_ACADEMY_R04_SOURCE_SUCCESSOR.json';
+ const successor=existsSync(successorPath)?json(successorPath):null;
+ assert.equal(main,successor?.baselineMain??manifest.main,'Main advanced: refresh consolidated source manifest and reconcile again');
+ if(successor){
+  assert.equal(successor.scope,'ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT');
+  assert.equal(successor.publicationAuthorized,false);assert.equal(successor.deployAuthorized,false);
+  for(const sha of [successor.priorAcceptedSource,successor.baselineMain]){assert.match(sha,/^[0-9a-f]{40}$/);git(['merge-base','--is-ancestor',sha,head]);}
+  git(['merge-base','--is-ancestor',successor.priorAcceptedSource,successor.baselineMain]);
+  assert.equal(git(['rev-parse',successor.baselineMain+'^{tree}']),successor.baselineTree);
+  const changedBetween=(a,b)=>git(['diff','--name-only','--no-renames','-z',a,b]).split('\0').filter(Boolean).sort();
+  assert.deepEqual(changedBetween(successor.priorAcceptedSource,successor.baselineMain),[...successor.priorAcceptedChanges].sort(),'Unexpected accepted baseline delta');
+  assert.deepEqual(changedBetween(successor.baselineMain,head),[...successor.allowedCandidateChanges].sort(),'Unexpected R04 delta');
+  report.successorSource={baselineMain:main,baselineTree:successor.baselineTree,priorAcceptedSource:successor.priorAcceptedSource,changedPaths:successor.allowedCandidateChanges};save();
+ }
  assert.equal(git(['rev-parse','HEAD']),head);
  // A materialized release is not a disposable historical merge. Verify the frozen
  // exact tree and every input lineage, then allow only explicitly recorded CI fixes.
@@ -43,7 +56,7 @@ try{
    git(['merge-base','--is-ancestor',sha,head]);
   }
   assert.equal(git(['rev-parse',freeze.frozenSource+'^{tree}']),freeze.frozenTree);
-  const changed=git(['diff','--name-only','--no-renames','-z',freeze.frozenSource,head]).split('\0').filter(Boolean).sort();
+  const changed=git(['diff','--name-only','--no-renames','-z',freeze.frozenSource,successor?.priorAcceptedSource??head]).split('\0').filter(Boolean).sort();
   assert.deepEqual(changed,[...freeze.allowedFollowupPaths].sort(),'Unexpected source changes after final integration freeze');
   report.sourcePreservation={frozenSource:freeze.frozenSource,frozenTree:freeze.frozenTree,verifiedBaselinePaths:freeze.verifiedLeafPaths,approvedControlChanges:changed,inputAncestryVerified:true};save();
  }

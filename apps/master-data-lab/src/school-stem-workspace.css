@@ -93,3 +93,8 @@
  .stem-workspace .stem-concept-figure figcaption[hidden] { display:block !important; }
  .stem-workspace .stem-walkthrough-controls,.stem-workspace .stem-walkthrough-count { display:none !important; }
 }
+
+/* R04: equivalent question and revision layout without inline style attributes. */
+.stem-workspace .stem-question-fieldset{min-width:0;margin-block:1rem}
+.stem-workspace .stem-question-choice{display:block;padding:.35rem}
+.stem-workspace .stem-revision-reference{margin-block:1rem}
