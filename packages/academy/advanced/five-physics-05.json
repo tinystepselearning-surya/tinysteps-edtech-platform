@@ -1,0 +1,827 @@
+{
+  "schemaVersion": 1,
+  "facultyApproved": false,
+  "publicationReady": false,
+  "questions": [
+    {
+      "id": "ja-five-p-dynamics-01",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-02",
+        "ja26-physics-dynamics-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A 2 kg block is on a 4 kg plank on a frictionless horizontal floor. A constant 18 N force pulls the block to the right for 2 s, then reverses to 18 N leftward. Between block and plank μs=0.4 and μk=0.25; g=10 m/s². Both start from rest, and the block stays on the plank. How long after reversal do their velocities first coincide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "14/13 s"
+        },
+        {
+          "id": "b",
+          "text": "14/17 s"
+        },
+        {
+          "id": "c",
+          "text": "17/14 s"
+        },
+        {
+          "id": "d",
+          "text": "2 s"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "During rightward forcing, common acceleration would be 3 m/s², requiring 12 N on plank, beyond static limit 8 N. Kinetic friction 5 N gives a_block=6.5 and a_plank=1.25 m/s²; relative speed after 2 s is 10.5 m/s. After reversal, while block still slides right relative to plank, accelerations are −11.5 and +1.25; relative acceleration −12.75. Time=10.5/12.75=14/17 s.",
+      "alternativeSolution": "Relative acceleration before reversal is F/m−f(1/m+1/M)=21/4; afterward −F/m−f(1/m+1/M)=−51/4, so time=2×21/51.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-rotation-02",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-01",
+        "ja26-physics-rotation-02",
+        "ja26-physics-rotation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A solid cylinder of mass M and radius R initially rests on a rough horizontal floor. A brief horizontal impulse J passes through its centre. Assume the floor delivers negligible impulse during application; subsequently kinetic friction makes it roll without slipping. What fraction of the initial post-impulse kinetic energy remains when rolling begins?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "3/4"
+        },
+        {
+          "id": "c",
+          "text": "2/3"
+        },
+        {
+          "id": "d",
+          "text": "4/9"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Initial speed J/M, spin zero. During slipping, friction impulse j reduces speed by j/M and produces clockwise angular speed jR/I=2j/(MR). Rolling requires (J−j)/M=2j/M, hence j=J/3. Final translational speed 2J/(3M); total rolling energy=(3/4)M v²=J²/(3M). Initial J²/(2M), ratio 2/3.",
+      "alternativeSolution": "Angular momentum about a fixed point in the floor plane is conserved during slipping since the contact friction has zero moment about the floor plane point, and normal/weight moments cancel. L=JR, final effective inertia I+MR²=3MR²/2; K=L²/[2(I+MR²)].",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-gravitation-03",
+      "subject": "physics",
+      "chapterId": "ja26-physics-gravitation",
+      "conceptIds": [
+        "ja26-physics-gravitation-01",
+        "ja26-physics-gravitation-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A satellite is at periapsis r in an elliptical orbit whose apoapsis is 3r. At periapsis a tangential impulse reduces its speed to the circular speed at r. What is the ratio of kinetic energy removed by the impulse to the pre-impulse kinetic energy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2/3"
+        },
+        {
+          "id": "b",
+          "text": "1/2"
+        },
+        {
+          "id": "c",
+          "text": "1/4"
+        },
+        {
+          "id": "d",
+          "text": "1/3"
+        }
+      ],
+      "correct": [
+        "d"
+      ],
+      "solution": "Semimajor axis 2r. Vis-viva gives v_p²=GM(2/r−1/(2r))=3GM/(2r); circular v²=GM/r. K removed fraction=(1.5−1)/1.5=1/3.",
+      "alternativeSolution": "Conservation of angular momentum and energy at r,3r gives v_p²=3GM/(2r); compare circular energy.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-oscillations-04",
+      "subject": "physics",
+      "chapterId": "ja26-physics-oscillations",
+      "conceptIds": [
+        "ja26-physics-oscillations-01",
+        "ja26-physics-oscillations-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "single-choice",
+      "stem": "A vertical spring of stiffness k holds mass m at its equilibrium. A second mass m is attached gently so that immediately after attachment both masses are stationary at the original equilibrium. What is the maximum additional downward displacement measured from the original equilibrium, ignoring damping?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2mg/k"
+        },
+        {
+          "id": "b",
+          "text": "√2 mg/k"
+        },
+        {
+          "id": "c",
+          "text": "mg/k"
+        },
+        {
+          "id": "d",
+          "text": "4mg/k"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "solution": "New equilibrium moves down mg/k; initial displacement relative to new equilibrium is −mg/k and velocity zero. Amplitude mg/k. Lowest point is another mg/k below new equilibrium, total 2mg/k.",
+      "alternativeSolution": "Using displacement x from old equilibrium, net gravitational minus spring work is mgx−kx²/2; the next turning point has zero kinetic energy, yielding x=2mg/k.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-capacitors-05",
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-01",
+        "ja26-physics-capacitors-02",
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "Two capacitors C and 2C are connected in series across an ideal voltage V. The source is disconnected while their series connection remains intact and the intermediate node remains electrically isolated. The smaller capacitor is filled completely with dielectric κ=3. What is the new voltage across the entire pair divided by V?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3"
+        },
+        {
+          "id": "b",
+          "text": "5/9"
+        },
+        {
+          "id": "c",
+          "text": "3/5"
+        },
+        {
+          "id": "d",
+          "text": "2/3"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Original equivalent capacitance 2C/3, hence series charge Q=2CV/3. After dielectric insertion, equivalent capacitance=(3C·2C)/(5C)=6C/5. With fixed end-node charges, V_f/V=(2/3)/(6/5)=5/9.",
+      "alternativeSolution": "Sum individual voltages Q/(3C)+Q/(2C) and divide by V.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-current-06",
+      "subject": "physics",
+      "chapterId": "ja26-physics-current",
+      "conceptIds": [
+        "ja26-physics-current-01",
+        "ja26-physics-current-02",
+        "ja26-physics-current-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "An ideal 12 V source is connected across nodes A and D. Between A and B is 2 Ω, B and D 4 Ω, A and C 4 Ω, C and D 2 Ω. A 3 Ω resistor is connected between B and C. What power is dissipated in the 3 Ω resistor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "48/17 W"
+        },
+        {
+          "id": "b",
+          "text": "144/289 W"
+        },
+        {
+          "id": "c",
+          "text": "432/289 W"
+        },
+        {
+          "id": "d",
+          "text": "16/3 W"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "Open-circuit B=8 V and C=4 V. With source shorted, the two midpoint resistances to common node are each 2||4=4/3 Ω, giving Thevenin resistance 8/3 Ω. Link current=4/(3+8/3)=12/17 A; power=3(12/17)²=432/289 W.",
+      "alternativeSolution": "KCL yields midpoint equations (13B−4C)=72 and (−4B+13C)=36 after multiplication by 12; difference B−C=36/17 V.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-induction-07",
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-01",
+        "ja26-physics-induction-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "An ideal inductor L carries current I₀. It is switched into a closed circuit containing an initially uncharged ideal capacitor C and no resistor. At the first instant when inductor current equals I₀/2 and remains positive, the capacitor is disconnected and replaced by an identical initially uncharged capacitor without interrupting inductor current (idealized instantaneous switching). What is the maximum voltage subsequently reached by the replacement capacitor?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(√3 I₀/2)√(L/C)"
+        },
+        {
+          "id": "b",
+          "text": "(I₀/2)√(L/C)"
+        },
+        {
+          "id": "c",
+          "text": "I₀√(2L/C)"
+        },
+        {
+          "id": "d",
+          "text": "I₀√(L/C)"
+        }
+      ],
+      "correct": [
+        "b"
+      ],
+      "solution": "Just before switching, the inductor retains energy LI₀²/8. The old capacitor retains the rest; it is removed from the new isolated LC circuit. New capacitor begins uncharged and current I₀/2. At peak voltage its energy equals LI₀²/8, giving V=(I₀/2)√(L/C).",
+      "alternativeSolution": "In the new LC oscillator, maximum charge is initial current divided by angular frequency, q_max=(I₀/2)√(LC), and V=q_max/C.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-ray-optics-08",
+      "subject": "physics",
+      "chapterId": "ja26-physics-ray-optics",
+      "conceptIds": [
+        "ja26-physics-ray-optics-01",
+        "ja26-physics-ray-optics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "single-choice",
+      "stem": "A small object lies 30 cm left of a converging lens of focal length 20 cm. A plane mirror is placed 10 cm to the right of the lens. After reflection, light passes through the lens again. Where is the final paraxial image measured from the lens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40 cm to the left of the lens"
+        },
+        {
+          "id": "b",
+          "text": "At infinity"
+        },
+        {
+          "id": "c",
+          "text": "40/3 cm to the left of the lens"
+        },
+        {
+          "id": "d",
+          "text": "20 cm to the right of the lens"
+        }
+      ],
+      "correct": [
+        "c"
+      ],
+      "solution": "First lens would focus 60 cm right. Mirror at 10 cm reverses the converging bundle toward mirror image x=20−60=−40 cm. On return the beam converges toward a virtual object 40 cm beyond the lens, so 1/v=1/20+1/40=3/40, giving real image 40/3 cm left.",
+      "alternativeSolution": "Unfold reflection to obtain a returning virtual object distance of −40 cm in the real-positive object convention, then apply the lens formula.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-energy-09",
+      "subject": "physics",
+      "chapterId": "ja26-physics-energy",
+      "conceptIds": [
+        "ja26-physics-energy-01",
+        "ja26-physics-energy-02",
+        "ja26-physics-energy-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A 1 kg particle moves in one dimension under F(x)=6−2x N for x≥0. It starts at x=0 with kinetic energy 4 J. Which statements are correct before its first turning point?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The force does positive work for every x between 0 and the turning point"
+        },
+        {
+          "id": "b",
+          "text": "At x=6 m its kinetic energy equals its initial value"
+        },
+        {
+          "id": "c",
+          "text": "The first turning point is at x=3+√13 m"
+        },
+        {
+          "id": "d",
+          "text": "Its kinetic energy is greatest at x=3 m"
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "K(x)=4+6x−x²=13−(x−3)². Maximum at 3, first positive zero 3+√13; K(6)=4. Force negative for x>3, so incremental work becomes negative.",
+      "alternativeSolution": "Potential U=x²−6x and constant E=4; complete square in U to locate minimum and turning point.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-dynamics-10",
+      "subject": "physics",
+      "chapterId": "ja26-physics-dynamics",
+      "conceptIds": [
+        "ja26-physics-dynamics-01",
+        "ja26-physics-dynamics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A smooth wedge fixed in a vehicle has inclination θ with tanθ=3/4; its surface rises to the right. A block rests relative to the wedge while vehicle accelerates leftward at 7.5 m/s² (g=10). Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The effective gravitational acceleration in the vehicle has magnitude 12.5 m/s²"
+        },
+        {
+          "id": "b",
+          "text": "The normal force is mg cosθ"
+        },
+        {
+          "id": "c",
+          "text": "The normal reaction is 12.5 times the block mass in newtons (mass in kg)"
+        },
+        {
+          "id": "d",
+          "text": "The block is at rest in the inertial ground frame for all time"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Effective gravity vector is (7.5,−10) in m/s², perpendicular to incline (cosθ,sinθ)=(.8,.6). Magnitude 12.5; N=m×12.5. Ground-frame block accelerates with vehicle.",
+      "alternativeSolution": "Resolve forces in ground frame: normal has horizontal left component N sinθ=7.5m and vertical component N cosθ=10m.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-rotation-11",
+      "subject": "physics",
+      "chapterId": "ja26-physics-rotation",
+      "conceptIds": [
+        "ja26-physics-rotation-01",
+        "ja26-physics-rotation-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A hoop and a solid sphere of equal mass and radius roll down identical fixed inclines from rest, without slipping. They travel through the same vertical height. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their total kinetic energies at the bottom are equal"
+        },
+        {
+          "id": "b",
+          "text": "The sphere's translational kinetic energy is larger"
+        },
+        {
+          "id": "c",
+          "text": "The hoop reaches the bottom sooner"
+        },
+        {
+          "id": "d",
+          "text": "The hoop has the larger rotational-energy fraction"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "For rolling κ=I/(mR²), v²=2gh/(1+κ). Hoop κ=1, sphere κ=2/5; sphere faster and has more translational KE. Total mgh equal; rotational fraction κ/(1+κ) greater for hoop. Acceleration gsinθ/(1+κ), so sphere arrives sooner.",
+      "alternativeSolution": "Compare the two kinetic-energy partitions mgh/(1+κ) and κmgh/(1+κ).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-thermal-12",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-03",
+        "ja26-physics-thermal-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "One mole of monatomic ideal gas undergoes A→B at constant pressure P₀ with volume V₀→2V₀, then B→C at constant volume 2V₀ with pressure P₀→P₀/2, then C→A reversibly isothermally. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cycle has clockwise orientation in the PV plane"
+        },
+        {
+          "id": "b",
+          "text": "Net internal-energy change over the cycle is negative"
+        },
+        {
+          "id": "c",
+          "text": "Net work by the gas is P₀V₀(1−ln2)"
+        },
+        {
+          "id": "d",
+          "text": "Heat input occurs on A→B"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "A→B work P₀V₀, heat=(5/2)P₀V₀. B→C work zero, heat negative. C→A compression at T₀ gives work −P₀V₀ln2 and heat negative. Net positive work clockwise; ΔU=0.",
+      "alternativeSolution": "Use PV=T R at A,C and integrate P= P₀V₀/V along return; state function U returns to original.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-electrostatic-13",
+      "subject": "physics",
+      "chapterId": "ja26-physics-electrostatic",
+      "conceptIds": [
+        "ja26-physics-electrostatic-01",
+        "ja26-physics-electrostatic-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A spherical conductor of radius R carries nonzero charge Q and is centred within a concentric conducting shell of inner radius 2R and outer radius 3R, initially neutral and isolated. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The field between R and 2R is the same as that of a point charge Q at the centre"
+        },
+        {
+          "id": "b",
+          "text": "The inner surface of the shell carries −Q"
+        },
+        {
+          "id": "c",
+          "text": "The potential of the shell relative to infinity is zero"
+        },
+        {
+          "id": "d",
+          "text": "The outer surface carries +Q"
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ],
+      "solution": "Gauss law in shell metal requires inner charge −Q, neutrality forces outer +Q. Spherical symmetry gives E=kQ/r² in gap. Outside, field is kQ/r² and shell potential kQ/(3R), nonzero for Q≠0.",
+      "alternativeSolution": "Separate the spherical regions and integrate radial field to infinity; a conductor need not be grounded to be equipotential.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-magnetism-14",
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-01",
+        "ja26-physics-magnetism-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A positive ion with speed v travels perpendicular to uniform magnetic field B in a circle of radius r. At one point its speed is doubled instantly without changing its direction, and field magnitude is simultaneously halved. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The new angular frequency is half the original"
+        },
+        {
+          "id": "b",
+          "text": "The new centripetal acceleration is four times the original"
+        },
+        {
+          "id": "c",
+          "text": "The new radius is 4r"
+        },
+        {
+          "id": "d",
+          "text": "The new kinetic energy is four times the original"
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ],
+      "solution": "r=mv/(qB), so doubling v and halving B multiplies radius by 4. ω=qB/m halves. K∝v² quadruples. a=v²/r remains unchanged.",
+      "alternativeSolution": "From force qvB the product vB stays constant, so force and acceleration do not change.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-induction-15",
+      "subject": "physics",
+      "chapterId": "ja26-physics-induction",
+      "conceptIds": [
+        "ja26-physics-induction-02",
+        "ja26-physics-induction-03",
+        "ja26-physics-induction-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "At fixed angular frequency an ideal series RLC circuit has X_L=8 Ω, X_C=2 Ω and R=8 Ω. The rms source voltage is 20 V. A capacitor is substituted so its reactance becomes 8 Ω at the same frequency. Which statements hold?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The initial power factor is 0.6"
+        },
+        {
+          "id": "b",
+          "text": "Average power increases from 32 W to 50 W"
+        },
+        {
+          "id": "c",
+          "text": "Final rms current is 2.5 A"
+        },
+        {
+          "id": "d",
+          "text": "Initial rms current is 2 A"
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ],
+      "solution": "Initial impedance √(8²+6²)=10; I=2 and P=I²R=32. Resonance after substitution gives Z=8, I=2.5, P=50. Initial power factor R/Z=.8.",
+      "alternativeSolution": "Compare reactive impedance cancellation before and after substitution; apparent power differs from average power initially.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-wave-optics-16",
+      "subject": "physics",
+      "chapterId": "ja26-physics-wave-optics",
+      "conceptIds": [
+        "ja26-physics-wave-optics-01",
+        "ja26-physics-wave-optics-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "multiple-correct",
+      "stem": "A double-slit system has centre spacing d and each slit width d/3. Light of wavelength λ is used in the Fraunhofer regime. Which statements hold for nominal interference maxima within the central diffraction lobe (small-angle approximation)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The third-order interference maximum coincides with the first single-slit minimum"
+        },
+        {
+          "id": "b",
+          "text": "The second-order maximum is missing"
+        },
+        {
+          "id": "c",
+          "text": "There are five nominal maxima strictly inside the central lobe"
+        },
+        {
+          "id": "d",
+          "text": "The sixth-order maximum is inside the central lobe"
+        }
+      ],
+      "correct": [
+        "a",
+        "c"
+      ],
+      "solution": "Interference maxima d sinθ=mλ; diffraction minima (d/3)sinθ=nλ, hence missing orders m=3n. Strictly within first minima, m=−2,−1,0,1,2: five. Sixth order lies outside.",
+      "alternativeSolution": "Ratio d/a=3 establishes missing-order multiples and bounds central-lobe order.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-measurement-17",
+      "subject": "physics",
+      "chapterId": "ja26-physics-measurement",
+      "conceptIds": [
+        "ja26-physics-measurement-02",
+        "ja26-physics-measurement-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A potentiometer wire has uniform potential gradient k. An unknown cell balances at 80 cm without load and 60 cm when connected across a 6 Ω resistor. Find its internal resistance in Ω.",
+      "correct": "2",
+      "solution": "Open-circuit emf E=k80; loaded terminal voltage V=k60. V/E=R/(R+r)=3/4. Solve r=R(E/V−1)=6(4/3−1)=2.",
+      "alternativeSolution": "Cell current is k60/6; internal drop k(80−60); divide drop by current.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-fluids-18",
+      "subject": "physics",
+      "chapterId": "ja26-physics-fluids",
+      "conceptIds": [
+        "ja26-physics-fluids-01",
+        "ja26-physics-fluids-04"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "Water flows steadily through a horizontal pipe of area 4 cm² into a section of area 2 cm². The pressure difference is 6000 Pa, density 1000 kg/m³. The smaller section then discharges horizontally from height 1.25 m above ground at the same speed, with g=10. Find horizontal range in metres in the ideal flow model.",
+      "correct": "2",
+      "solution": "Continuity gives v₂=2v₁. Bernoulli gives 6000=500(4−1)v₁², v₁=2, v₂=4 m/s. Fall time=.5 s; range=2 m.",
+      "alternativeSolution": "Use pressure difference and area ratio to directly solve v₂²=2ΔP/[ρ(1−(A₂/A₁)²)]=16.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-collisions-19",
+      "subject": "physics",
+      "chapterId": "ja26-physics-collisions",
+      "conceptIds": [
+        "ja26-physics-collisions-01",
+        "ja26-physics-collisions-02",
+        "ja26-physics-collisions-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 2 kg cart moving at 6 m/s collides elastically with a stationary 4 kg cart on a smooth track. The latter then collides perfectly inelastically with another stationary 4 kg cart. Find total kinetic energy lost in joules across both collisions.",
+      "correct": "16",
+      "solution": "First collision elastic, v₂=2m₁u/(m₁+m₂)=4 m/s. Second collision merges equal masses at 2 m/s; KE before=32 J, after=16 J. Total loss 16 J.",
+      "alternativeSolution": "First cart rebounds at −2 m/s; final total KE=4+16=20 J vs initial 36 J.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-waves-20",
+      "subject": "physics",
+      "chapterId": "ja26-physics-waves",
+      "conceptIds": [
+        "ja26-physics-waves-02",
+        "ja26-physics-waves-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "Two identical strings initially have fundamental frequency 200 Hz. One has its length reduced by 10% and tension decreased by 19%, with linear density unchanged. The other tension rises by 21% at fixed length. Find beat frequency in Hz when both vibrate in their fundamentals.",
+      "correct": "20",
+      "solution": "String 1 frequency factor √.81/.9=1, so 200 Hz. String 2 factor √1.21=1.1, so 220 Hz. Beat 20 Hz.",
+      "alternativeSolution": "Use proportionality f∝√T/L independently for each string.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-capacitors-21",
+      "subject": "physics",
+      "chapterId": "ja26-physics-capacitors",
+      "conceptIds": [
+        "ja26-physics-capacitors-02",
+        "ja26-physics-capacitors-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A 6 μF capacitor is divided into two equal plate-area regions, one completely filled through the gap by dielectric κ=5 and one empty. It is charged to 8 V and isolated. The dielectric is then removed. Find final energy in μJ, treating 6 μF as the vacuum capacitance of the whole capacitor.",
+      "correct": "1728",
+      "solution": "Filled capacitance=3+15=18 μF. Initial charge=144 μC. After removal C=6 μF, so U=Q²/(2C)=20736/12=1728 μJ.",
+      "alternativeSolution": "Final voltage=24 V, so U=½×6×24².",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-thermal-22",
+      "subject": "physics",
+      "chapterId": "ja26-physics-thermal",
+      "conceptIds": [
+        "ja26-physics-thermal-01",
+        "ja26-physics-thermal-05"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "An ideal black sphere has radius R and temperature 600 K in large surroundings at 300 K. A second sphere has radius 2R and is maintained at temperature T such that net radiative power equals the first. Find 4(T/300)^4.",
+      "correct": "19",
+      "solution": "Net power∝R²(T⁴−300⁴). Equality gives 4(T⁴−300⁴)=600⁴−300⁴=15×300⁴, hence 4(T/300)^4=19.",
+      "alternativeSolution": "Normalize both net powers to 4πR²σ300⁴; first 16−1=15, second 4(t⁴−1).",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-magnetism-23",
+      "subject": "physics",
+      "chapterId": "ja26-physics-magnetism",
+      "conceptIds": [
+        "ja26-physics-magnetism-02",
+        "ja26-physics-magnetism-03"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "bridge-or-advanced-candidate",
+      "format": "numeric",
+      "stem": "A nonrelativistic singly charged ion accelerated through potential V passes into a perpendicular uniform magnetic field B. Its circular orbit radius is r. A second ion has twice the charge and three times the mass, and is accelerated through V/2 in the same B. Find 4 times the ratio of squared orbital periods (second to first).",
+      "correct": "9",
+      "solution": "Cyclotron period T=2πm/(qB), independent of speed. Ratio T₂/T₁=3/2, so 4×(3/2)²=9.",
+      "alternativeSolution": "Combine r=mv/(qB) and period=2πr/v; accelerating potential cancels.",
+      "calibrationStatus": "pending-independent-review"
+    },
+    {
+      "id": "ja-five-p-quantum-24",
+      "subject": "physics",
+      "chapterId": "ja26-physics-quantum",
+      "conceptIds": [
+        "ja26-physics-quantum-01",
+        "ja26-physics-quantum-02"
+      ],
+      "referenceCycle": 2026,
+      "targetCycle": 2027,
+      "review": "pending",
+      "provenance": "original-draft",
+      "difficulty": "advanced-candidate",
+      "format": "numeric",
+      "stem": "A hydrogen atom transition n=3→2 emits a photon incident on a hypothetical metal of work function 1.00 eV. Use hydrogen ground-state binding energy 13.6 eV. The fastest emitted electrons enter a retarding potential of 0.50 V. Find remaining maximum kinetic energy in eV, rounded to six decimals.",
+      "correct": "0.388889",
+      "solution": "Photon energy=13.6(1/4−1/9)=1.888888… eV. Subtract work function 1.00 and retarding energy .50: .388888… eV, rounds .388889.",
+      "alternativeSolution": "Energy balance hν=φ+eV_ret+K_remaining; threshold is met.",
+      "calibrationStatus": "pending-independent-review"
+    }
+  ]
+}
