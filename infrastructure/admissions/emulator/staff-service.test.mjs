@@ -174,10 +174,26 @@ test('one-time owner bootstrap, scoped delegation, protected accounts and pagina
   const a=await staff('Alpha'),b=await staff('Beta');
   await new Promise(r=>setTimeout(r,1150));
   const at=await signIn(auth,a.email,a.password),bt=await signIn(auth,b.email,b.password);
+  assert.deepEqual(await svc.delegationState(owner.token,ownerPerson.personId),{available:false,productionAuthorized:false});
+  assert.deepEqual(await svc.delegationState(owner.token,a.r.personId),{available:true,revision:0,active:false,current:false,canGrant:true,canRevoke:false,productionAuthorized:false});
+  await assert.rejects(()=>svc.delegationState(stranger.token,a.r.personId));
+  await assert.rejects(()=>svc.auditHistory(stranger.token,{personId:a.r.personId,limit:1,after:null}));
+  await assert.rejects(()=>svc.auditHistory(owner.token,{personId:a.r.personId,limit:26,after:null}));
+  const auditFirst=await svc.auditHistory(owner.token,{personId:a.r.personId,limit:1,after:null});
+  assert.equal(auditFirst.events.length,1);assert.ok(auditFirst.nextCursor);
+  assert.doesNotMatch(JSON.stringify(auditFirst),/providerSubject|example\\.invalid|actor/);
+  const auditSecond=await svc.auditHistory(owner.token,{personId:a.r.personId,limit:1,after:auditFirst.nextCursor});
+  assert.equal(auditSecond.events.length,1);assert.notEqual(auditSecond.nextCursor,auditFirst.nextCursor);
+  await assert.rejects(()=>svc.auditHistory(owner.token,{personId:b.r.personId,limit:1,after:auditFirst.nextCursor}),/cursor unavailable/);
   const grantA=cmd('grant',{personId:a.r.personId,expectedRevision:0});
   await assert.rejects(()=>svc.delegate(at,grantA));
   const g=await svc.delegate(owner.token,grantA);assert.equal(g.active,true);
   assert.deepEqual(await svc.delegate(owner.token,grantA),g);
+  assert.deepEqual(await svc.delegationState(owner.token,a.r.personId),{available:true,revision:1,active:true,current:true,canGrant:false,canRevoke:true,productionAuthorized:false});
+  assert.deepEqual(await svc.delegationState(at,b.r.personId),{available:false,productionAuthorized:false});
+  await assert.rejects(()=>svc.auditHistory(at,{personId:b.r.personId,limit:1,after:null}),/Owner authority/);
+  const history=await svc.auditHistory(owner.token,{personId:a.r.personId,limit:25,after:null});
+  assert.ok(history.events.some(e=>e.action==='admin-grant'));assert.equal(history.nextCursor,null);
   assert.equal((await svc.list(at)).people.length,3);
   const page=await svc.list(at,{limit:1,after:null});assert.equal(page.people.length,1);assert.ok(page.nextCursor);
   const next=await svc.list(at,{limit:1,after:page.nextCursor});assert.equal(next.people.length,1);assert.notEqual(next.people[0].personId,page.people[0].personId);assert.ok(next.nextCursor);const last=await svc.list(at,{limit:1,after:next.nextCursor});assert.equal(last.people.length,1);assert.equal(last.nextCursor,null);assert.equal(new Set([page.people[0].personId,next.people[0].personId,last.people[0].personId]).size,3);
@@ -196,6 +212,7 @@ test('one-time owner bootstrap, scoped delegation, protected accounts and pagina
   await svc.execute(owner.token,cmd('activate',target(suspended)));
   await new Promise(r=>setTimeout(r,1150));const fresh=await signIn(auth,a.email,a.password);
   await assert.rejects(()=>svc.list(fresh),/Delegated administration unavailable/);
+  const staleGrant=await svc.delegationState(owner.token,a.r.personId);assert.equal(staleGrant.active,true);assert.equal(staleGrant.current,false);assert.equal(staleGrant.canGrant,false);assert.equal(staleGrant.canRevoke,true);
   // Old grant is tied to the prior activation epoch; explicit revoke and new grant required.
   await svc.delegate(owner.token,cmd('revoke',{personId:a.r.personId,expectedRevision:3}));
   await svc.delegate(owner.token,cmd('grant',{personId:a.r.personId,expectedRevision:4}));assert.equal((await svc.list(fresh)).people.length,3);
