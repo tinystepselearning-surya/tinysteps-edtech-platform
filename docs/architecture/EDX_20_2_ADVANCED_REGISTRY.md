@@ -1,0 +1,11 @@
+# EDX 20.2 — Advanced historical syllabus registry and reuse audit
+
+Base: 0de0e371bc5f51b8290e652b484629331dfddfea; Phase 20.1 CI run 46233348629 passed. Independent stacked branch; no deployment or merge.
+
+Official 2026 syllabus: https://jeeadv.ac.in/documents/jee-advanced-2026-syllabus.pdf (16 pages, extracted text and page images reviewed 2026-11-29). Target 2027 page https://jeeadv.ac.in/syllabus.html still pending. No source binary checksum available. This index decomposes all major topic families into original teaching objectives, with source page anchors, not a verbatim syllabus or an independently signed clause-by-clause reconciliation.
+
+Inventory: {"physics":{"chapters":22,"objectives":71,"linked":22},"chemistry":{"chapters":37,"objectives":111,"linked":33},"mathematics":{"chapters":20,"objectives":59,"linked":20}}. Chapters are Academy teaching divisions, not an official chapter count. Existing Main unit links are broad reuse/prerequisite candidates; they do not certify equivalence or suitability. Explicit gap notes flag missing dedicated units and depth requirements. All six Phase 20.1 pilot objectives map exactly once to historical chapters. Main-only units not linked by this registry should not be automatically published for Advanced; review each concept against source scope.
+
+Run node scripts/academy-advanced-coverage.mjs to produce a reproducible JSON matrix against actual imported Main draft inventory (lessons/questions with stable IDs; aggregate counts deduplicated across overlapping chapters). Tests run under existing npm test. No shared app, route, content library, scoring engine, workflows, sitemap or production config modified. No indexable routes created. Reviewers must check exact source clauses, topic-specific exclusions, candidate resource depth, difficulty, correctness and authority; no 2027 alignment or faculty approval claimed.
+
+Next: 20.3 Physics authoring prioritized by depth gaps: rotational impacts, accelerated frames, angular and forced oscillation, thermal cycles, transient circuits, X-ray and measurement reasoning. Reconcile target syllabus when published. Keep all new resources draft until reviewed; later add programme-specific routes only with useful verified content.
