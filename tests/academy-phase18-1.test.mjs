@@ -51,7 +51,7 @@ test('Phase 18.1: fourth batch 24 worked answers match reference calculations an
 });
 test('Phase 18.1: preserve academic inventory and reduce the short-solution screen without duplicates',()=>{
  const {summary,publicationReady,currentCycleVerified}=auditAcademic();
- assert.equal(summary.lessons,180);assert.equal(summary.questions,471);
+ assert.equal(summary.lessons,180);assert.equal(summary.questions,556);
  assert.equal(summary.conceptsWithQuestions,205);assert.equal(summary.shortSolutionScreen,0);
  assert.equal(summary.exactStemGroups,0);assert.equal(summary.exactSolutionGroups,0);
  assert.equal(publicationReady,false);assert.equal(currentCycleVerified,false);
