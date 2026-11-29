@@ -13,12 +13,12 @@ test('23B.6 meets initial per-chapter and overall inventory thresholds with uniq
  assert.equal(expandedBanks.filter(b=>b.items.length===10).length,19);
  assert.equal(expandedBanks.filter(b=>b.items.length===11).length,30);
  const all=[...mixedItems,...lessons.flatMap(l=>l.questions),...chapterChecks.flatMap(c=>c.questions)];
- assert.equal(all.length,854);assert.equal(new Set(all.map(q=>q.id)).size,854);
+ assert.equal(all.length,986);assert.equal(new Set(all.map(q=>q.id)).size,986);
  for(const b of expandedBanks){const p=prepareMixedAssessment(b.grade,[b.chapterId]);assert.equal(p.items.length,b.items.length);assert.ok(p.items.every(q=>q.chapterId===b.chapterId));}
 });
 test('eight new lessons retain explicit chapter and prerequisite links',()=>{
  assert.equal(completionLessons.length,8);assert.equal(completionLinks.length,8);assert.equal(completionPrerequisites.length,8);
- assert.equal(lessonsFor(6).length,48);assert.equal(lessonsFor(7).length,58);
+ assert.equal(lessonsFor(6).length,70);assert.equal(lessonsFor(7).length,80);
  for(const l of completionLessons){assert.ok(lessons.some(x=>x.id===l.id));assert.ok(links.some(x=>x.lessonId===l.id));assert.ok(prerequisites.some(x=>x.lessonId===l.id));}
  assert.equal(isPublicRoute('foundation'),false);
 });
