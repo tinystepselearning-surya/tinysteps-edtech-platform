@@ -1,17 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {biologyDraft,biologyEngine,biologyCoverage,mergeBiologyDrafts} from '../packages/academy/neet/biology-inventory.mjs';
+import {biologyDraft,biologyEngine,biologyCoverage,mergeBiologyDrafts,phase193Draft} from '../packages/academy/neet/biology-inventory.mjs';
 import {lungVolumes,chromosomeCounts,nephronStages} from '../packages/academy/neet/physiology-models.mjs';
 import {createNeetReviewEngine} from '../packages/academy/neet/engine.mjs';
 import registry from '../packages/academy/neet/registry.json' with {type:'json'};
 import crosswalk from '../packages/academy/neet/source-crosswalk.json' with {type:'json'};
-test('expanded draft inventory has 15 lessons and 95 questions without publication authority',()=>{
- const inv=biologyEngine.inventory();assert.equal(inv.lessons,15);assert.equal(inv.questions,95);assert.equal(inv.chapters,32);assert.equal(inv.publicationReady,false);
- const coverage=biologyCoverage(),complete=coverage.filter(c=>c.chapterGroupCoverage);
- assert.equal(complete.length,12);assert.equal(complete.reduce((n,c)=>n+c.concepts,0),71);
- assert.equal(coverage.filter(c=>c.lessons===0).length,20);assert.ok(coverage.every(c=>!c.publicationReady));
- assert.equal(coverage.reduce((n,c)=>n+c.questions,0),95);
- assert.equal(coverage.reduce((n,c)=>n+c.lessons,0),15);
+test('Phase 19.3 snapshot remains intact after further expansion',()=>{
+ const prior=createNeetReviewEngine(registry,phase193Draft,crosswalk),inv=prior.inventory();assert.equal(inv.lessons,15);assert.equal(inv.questions,95);assert.equal(inv.chapters,32);assert.equal(inv.publicationReady,false);
+ const complete=registry.chapters.filter(c=>{const v=prior.chapter(c.id);return c.concepts.every(x=>v.lessons.some(l=>l.concepts.includes(x.id))&&v.questions.some(q=>q.concept===x.id))});assert.equal(complete.length,12);assert.equal(complete.reduce((n,c)=>n+c.concepts.length,0),71);
 });
 test('new questions have unique normalized stems, valid chapter links, and explanations',()=>{
  const questions=biologyDraft.questions,ids=new Set(questions.map(q=>q.id));
