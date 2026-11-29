@@ -39,13 +39,15 @@ test('institution workspace: independent permissions, paused institution, inacti
   await p.locator('#campusArchive').click();await wait(p,'campusState','archived');assert.equal(await p.locator('#campusSave').isDisabled(),true);
   await p.locator('#navPartnerships').click();await wait(p,'heading','Partnerships');
   await p.locator('#direction').selectOption('school-provider');await p.locator('#startDay').fill('2027-01-01');await p.locator('#endDay').fill('2028-01-01');await p.locator('#propose').click();await wait(p,'partnerRows','Held · No delegation');
+  assert.equal(await p.locator('#status').evaluate(e=>getComputedStyle(e).position),'static');
+  assert.equal(await p.locator('#workspace').evaluate(e=>e.inert),false);
   const evidence=resolve('release-evidence/admissions-staff-browser');await mkdir(evidence,{recursive:true});
-  for(const width of [1440,768,390]){await p.setViewportSize({width,height:900});for(const [id,label] of [['navInstitutions','Institutions'],['navCampuses','Campuses'],['navPartnerships','Partnerships'],['navGovernance','Governance']]){await p.locator('#'+id).click();await wait(p,'heading',label);const d=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));assert.ok(d.scroll<=d.width+1,'Overflow '+label+' '+width);await p.screenshot({path:resolve(evidence,'institution-'+label.toLowerCase()+'-'+width+'.png'),fullPage:true});}}
+  for(const width of [1440,768,390]){await p.setViewportSize({width,height:900});for(const [id,label] of [['navInstitutions','Institutions'],['navCampuses','Campuses'],['navPartnerships','Partnerships'],['navGovernance','Governance']]){await p.locator('#'+id).click();await wait(p,'heading',label);await p.locator('#'+id).hover();const nav=await p.locator('#'+id).evaluate(e=>({fg:getComputedStyle(e).color,bg:getComputedStyle(e).backgroundColor}));assert.equal(nav.fg,'rgb(255, 255, 255)');assert.equal(nav.bg,'rgb(50, 68, 92)');const d=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));assert.ok(d.scroll<=d.width+1,'Overflow '+label+' '+width);await p.screenshot({path:resolve(evidence,'institution-'+label.toLowerCase()+'-'+width+'.png'),fullPage:true});}}
   assert.equal((await env.db.collection('schoolPartnerships').get()).size,0);assert.equal((await env.db.collection('roleAssignments').get()).size,0);
   const key=createHash('sha256').update(JSON.stringify([fixture.actorPersonId,scope.tenantId,'institution-onboarding-review'])).digest('hex');
   await env.db.collection('reviewInstitutionDomainGrants').doc(key).update({status:'inactive',revision:2});
   assert.equal((await post('institution-list',{limit:10,after:null},idToken)).status,403);
-  await p.locator('#refresh').click();await wait(p,'onboardCap','Held');assert.equal(await p.locator('#onboard').isDisabled(),true);
+  await p.locator('#refresh').click();await wait(p,'onboardCap','Held');assert.equal(await p.locator('#onboard').isDisabled(),true);assert.equal(await p.locator('#schoolSelected').textContent(),'Select an institution');assert.equal(await p.locator('#institutionRows').textContent(),'Onboarding permission held.');assert.equal(await p.locator('#propose').isDisabled(),true);
   await p.locator('#logout').click();await p.locator('#login').waitFor({state:'visible'});assert.deepEqual(errors,[]);
  }finally{if(browser)await browser.close();if(server)await new Promise(ok=>server.close(ok));await env.close();}
 });
