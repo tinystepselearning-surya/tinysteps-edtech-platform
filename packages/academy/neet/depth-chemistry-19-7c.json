@@ -884,8 +884,8 @@
           "rationale": "A methyl carbocation is highly unstable and SN2 is favoured."
         },
         {
-          "text": "Bromomethane in every solvent",
-          "rationale": "Bromomethane is methyl bromide and does not favour SN1."
+          "text": "Bromoethane",
+          "rationale": "A primary ethyl carbocation is comparatively unstable; SN2 is generally favoured."
         },
         {
           "text": "tert-Butyl bromide",
