@@ -1,0 +1,85 @@
+// R02: assemble informational Hosting candidate only. Never calls Firebase or enables enterprise authority.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync,rmSync,cpSync,readdirSync,lstatSync,existsSync} from 'node:fs';
+import {resolve,relative,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=p=>readFileSync(resolve(root,p),'utf8'),json=p=>JSON.parse(read(p));
+const source=resolve(root,'release-evidence/admissions-multibrand/site');
+const out=resolve(root,'release-evidence/admissions-hosting-release/site');
+const config=json('firebase.admissions-multibrand-public.json');
+const old=json('firebase.admissions-owner-portal.json');
+const preview=json('firebase.admissions-multibrand-preview.json');
+const policy=json('infrastructure/admissions/w079c-release-policy.json');
+assert.equal(policy.productionAuthorized,false);assert.equal(policy.cloudDeploymentAuthorized,false);
+assert.deepEqual(Object.keys(config),['hosting']);
+const h=config.hosting,previous=old.hosting;
+assert.equal(h.site,'tiny-steps-admissions');assert.equal(h.public,'release-evidence/admissions-hosting-release/site');
+assert.equal(h.trailingSlash,true);assert.deepEqual(h.ignore,previous.ignore);assert.deepEqual(h.rewrites,previous.rewrites);
+assert.ok(!h.redirects&&!h.predeploy&&!h.postdeploy&&!h.target);
+const header=(c,p)=>c.headers.find(x=>x.source===p);
+for(const rule of previous.headers){
+ const now=header(h,rule.source);assert.ok(now,rule.source);
+ if(rule.source==='/'){
+  const expected=structuredClone(rule);
+  expected.headers.find(x=>x.key==='Content-Security-Policy').value=preview.hosting.headers[0].headers.find(x=>x.key==='Content-Security-Policy').value;
+  assert.deepEqual(now,expected);
+ }else if(rule.source==='/404.html'){
+  assert.deepEqual(now.headers,[...rule.headers,{key:'X-Robots-Tag',value:'noindex, follow'}]);
+ }else assert.deepEqual(now,rule);
+}
+assert.deepEqual(header(h,'/images/**').headers,header(previous,'/assets/**').headers);
+assert.equal(h.headers.length,previous.headers.length+1);
+assert.ok(!header(h,'**').headers.some(x=>x.key==='X-Robots-Tag'));
+for(const p of ['/surya','/surya/**']){
+ const values=Object.fromEntries(header(h,p).headers.map(x=>[x.key,x.value]));
+ assert.match(values['X-Robots-Tag'],/noindex/);assert.equal(values['Cache-Control'],'no-store');
+ assert.match(values['Content-Security-Policy'],/connect-src 'self' https:\/\/identitytoolkit\.googleapis\.com/);
+}
+const audit=json('release-evidence/admissions-multibrand/seo-audit.json');
+const search=json('release-evidence/admissions-multibrand/search-candidate.json');
+const manifest=json('release-evidence/admissions-multibrand/preview-manifest.json');
+const lab=json('release-evidence/admissions-multibrand/browser-lab.json');
+assert.equal(audit.mode,'PREVIEW_ONLY');assert.equal(audit.routes.length,29);assert.equal(audit.reachableFromRoot,29);assert.equal(audit.priorEligible,23);assert.equal(audit.held,6);assert.deepEqual(audit.findings,[]);
+assert.equal(manifest.totalPreviewRoutes,29);assert.equal(manifest.mode,'LOCAL_PREVIEW_ONLY');assert.equal(lab.rows.length,87);
+assert.equal(search.enquiry.mode,'CONTACT_HANDOFF_ONLY');assert.equal(search.enquiry.crm.enabled,false);assert.equal(search.enquiry.whatsapp.enabled,false);assert.ok(search.combinations.every(x=>x.publication==='BLOCKED'));
+const origin='https://admissions.tinystepslearning.com';
+const routeFiles=new Set(audit.routes.map(r=>r.path.slice(1)+'index.html'));
+assert.equal(routeFiles.size,29);
+function walk(dir){const files=[];function visit(d){for(const name of readdirSync(d).sort()){const p=resolve(d,name),s=lstatSync(p);assert.ok(!s.isSymbolicLink(),p);if(s.isDirectory())visit(p);else{assert.ok(s.isFile(),p);files.push(relative(dir,p).split(sep).join('/'));}}}visit(dir);return files.sort();}
+const allowed=p=>routeFiles.has(p)||['robots.txt','404.html','assets/tiny-steps-icon.svg','assets/sri-raama-logo.jpg','assets/founder-vijay-vardhan.webp','assets/academic-director-hari-prasad.webp','assets/founder-vijay-vardhan.jpeg','assets/space-grotesk.ttf','assets/manrope.ttf','assets/space-grotesk-OFL.txt','assets/manrope-OFL.txt','assets/site.css'].includes(p)||/^assets\/index-[A-Za-z0-9_-]+\.(css|js)$/.test(p)||/^images\/homepage\/(?:academy|admissions|english|hero-master|hero-mobile)\.webp$/.test(p);
+const files=walk(source);assert.ok(files.every(allowed),'Unexpected files '+files.filter(p=>!allowed(p)).join(', '));assert.equal(files.filter(p=>routeFiles.has(p)).length,29);
+assert.ok(!existsSync(resolve(source,'sitemap.xml')));
+const sitemap=read('release-evidence/admissions-multibrand/production-sitemap-candidate.xml');
+const expected=audit.routes.filter(r=>!r.hold).map(r=>r.canonicalCandidate);
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),expected);assert.equal(new Set(expected).size,23);
+rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});cpSync(source,out,{recursive:true});
+for(const r of audit.routes){
+ assert.match(r.path,/^\/(?:[a-z0-9-]+\/)*$/);
+ const p=resolve(out,r.path.slice(1)+'index.html'),before=readFileSync(p,'utf8');
+ const matches=before.match(/<meta name="robots" content="noindex,nofollow">/g);assert.equal(matches?.length,1,r.path);
+ const after=r.hold?before:before.replace(matches[0],'<meta name="robots" content="index,follow">');
+ assert.equal(after.slice(after.indexOf('</head>')),before.slice(before.indexOf('</head>')),'Body altered '+r.path);
+ if(r.hold){assert.equal(r.canonicalCandidate,null);assert.doesNotMatch(after,/rel="canonical"|type="application\/ld\+json"/);assert.match(after,/noindex,nofollow/);}
+ else{assert.equal(r.canonicalCandidate,origin+r.path);assert.ok(after.includes('<link rel="canonical" href="'+r.canonicalCandidate+'">'));assert.equal((after.match(/type="application\/ld\+json"/g)||[]).length,1);assert.match(after,/name="robots" content="index,follow"/);}
+ assert.equal((after.match(/<h1(?:\s|>)/g)||[]).length,1);assert.doesNotMatch(after,/<(?:form|input|textarea|iframe)\b/i);
+ if(r.path!=='/')assert.doesNotMatch(after,/<script\b(?! type="application\/ld\+json">)/i);
+ writeFileSync(p,after);
+}
+writeFileSync(resolve(out,'sitemap.xml'),sitemap);
+writeFileSync(resolve(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
+const admin=['index.html','portal.js','portal.css'];mkdirSync(resolve(out,'surya'));
+for(const name of admin)cpSync(resolve(root,'infrastructure/admissions/owner-portal/web',name),resolve(out,'surya',name),{errorOnExist:true,force:false});
+assert.match(readFileSync(resolve(out,'surya/index.html'),'utf8'),/noindex,nofollow,noarchive/);
+assert.match(readFileSync(resolve(out,'404.html'),'utf8'),/noindex/);
+const all=walk(out);
+assert.deepEqual(all,[...files,'sitemap.xml',...admin.map(n=>'surya/'+n)].sort());
+const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const entries=all.map(path=>({path,sha256:hash(resolve(out,path))}));
+for(const name of admin)assert.equal(hash(resolve(out,'surya',name)),hash(resolve(root,'infrastructure/admissions/owner-portal/web',name)));
+const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+const result={mode:'INFORMATIONAL_HOSTING_CANDIDATE_ONLY',sourceHead:head,site:h.site,routes:audit.routes.map(r=>({path:r.path,indexable:!r.hold,hold:r.hold})),indexable:23,held:6,adminFiles:admin.map(n=>'surya/'+n),existingRewrite:h.rewrites,files:entries,productionAuthorized:false,enterprisePublicationAuthorized:false,liveBaselineVerified:false,deployAuthorized:false};
+writeFileSync(resolve(out,'../manifest.json'),JSON.stringify(result,null,2)+'\n');
+console.log('Hosting candidate: '+all.length+' files, 29 public pages, 23 eligible, six held, existing admin files and rewrite preserved. No deployment.');
