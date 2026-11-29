@@ -16,3 +16,13 @@ test('P06A source parity, no canonical allocation or partnership authority',()=>
  assert.equal(m.partnership.providerOrganisationId,null);assert.equal(m.partnership.customerOrganisationId,null);assert.equal(m.partnership.delegationApproved,false);
  assert.deepEqual(m.funnels.map(x=>x.id),['physical','online']);assert.ok(m.funnels.every(x=>x.productionEnabled===false));
 });
+
+test('P06B lifecycle review cannot activate institutions or delegate partnership authority',()=>{
+ const m=JSON.parse(read('../infrastructure/admissions/production/institution-lifecycle-review.proposed.json'));
+ const b=JSON.parse(read('../infrastructure/admissions/production/institution-binding.proposed.json'));
+ assert.equal(m.source.osCommit,b.source.osCommit);assert.equal(m.status,'review-only');assert.equal(m.productionAuthorized,false);assert.equal(m.productionEndpoint,null);assert.equal(m.extensionAllocation,null);
+ assert.equal(m.authority.staffGrantSufficient,false);assert.equal(m.authority.grantIssuerEnabled,false);assert.equal(new Set([m.authority.onboarding,m.authority.campus,m.authority.partnership]).size,3);
+ assert.deepEqual(m.institution.canonicalStates,['paused','archived']);assert.equal(m.institution.activationEnabled,false);assert.equal(m.institution.legalIdentityVerified,false);
+ assert.equal(m.campus.canonicalState,'inactive');assert.equal(m.campus.activationEnabled,false);assert.equal(m.campus.nameReservationRetained,true);
+ for(const k of ['canonicalWrite','approval','physicalScopeApproved','onlineScopeApproved'])assert.equal(m.partnership[k],false);
+});
