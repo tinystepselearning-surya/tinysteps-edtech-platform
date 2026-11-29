@@ -91,7 +91,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
  const reservationId=(a,key)=>hash(JSON.stringify(['provision',a.personId,a.tenantId,a.organisationId,key]));
  async function reserveStaff(token,input){
   const t=await tokenClaims(token);
-  need(exact(input,['version','requestId','displayName','email'])&&input.version===1&&uuid(input.requestId)&&typeof input.displayName==='string'&&/^Sample Staff [A-Za-z][A-Za-z0-9 -]{0,39}$/.test(input.displayName)&&typeof input.email==='string'&&/^sample-[a-z0-9-]{1,48}@example\\.invalid$/.test(input.email));
+  need(exact(input,['version','requestId','displayName','email'])&&input.version===1&&uuid(input.requestId)&&typeof input.displayName==='string'&&/^Sample Staff [A-Za-z][A-Za-z0-9 -]{0,39}$/.test(input.displayName)&&typeof input.email==='string'&&/^sample-[a-z0-9-]{1,48}@example\.invalid$/.test(input.email));
   const fingerprint=hash(JSON.stringify([input.version,input.displayName,input.email]));
   const ids=Object.fromEntries(['personId','authIdentityId','organisationMembershipId','tenantMembershipId','outboxEventId','auditEventId'].map(k=>[k,randomUUID()]));
   const providerSubject='staff-'+randomUUID(),emailKey=hash(input.email);
