@@ -1,0 +1,966 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-biology-b054",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-01",
+      "stem": "How many haploid microspores normally result from meiosis of one diploid microspore mother cell?",
+      "choices": [
+        {
+          "text": "Two",
+          "rationale": "This is the usual number of products after meiosis I alone."
+        },
+        {
+          "text": "Four",
+          "rationale": "Two meiotic divisions produce a tetrad of four haploid microspores."
+        },
+        {
+          "text": "Eight",
+          "rationale": "There are two successive divisions, not three."
+        },
+        {
+          "text": "One",
+          "rationale": "One functional megaspore is a different developmental context."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b055",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-02",
+      "stem": "Which floral adaptation separates anther maturation and stigma receptivity in time, reducing self-pollination?",
+      "choices": [
+        {
+          "text": "Cleistogamy",
+          "rationale": "Closed flowers typically favour self-pollination."
+        },
+        {
+          "text": "Apomixis",
+          "rationale": "This forms seeds without fertilisation."
+        },
+        {
+          "text": "Dichogamy",
+          "rationale": "Temporal separation of male and female function can promote outcrossing."
+        },
+        {
+          "text": "Parthenocarpy",
+          "rationale": "This produces fruit without fertilisation."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b056",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-07",
+      "stem": "Two embryos develop within a single seed. Which term directly describes this observation?",
+      "choices": [
+        {
+          "text": "Parthenocarpy",
+          "rationale": "It concerns fruit development without fertilisation."
+        },
+        {
+          "text": "Autogamy",
+          "rationale": "It describes self-pollination within a flower."
+        },
+        {
+          "text": "Triple fusion",
+          "rationale": "This is one fertilisation event involving polar nuclei."
+        },
+        {
+          "text": "Polyembryony",
+          "rationale": "It means occurrence of multiple embryos in one seed."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b057",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-01",
+      "stem": "Which testicular cells support developing germ cells within seminiferous tubules?",
+      "choices": [
+        {
+          "text": "Sertoli cells",
+          "rationale": "Sertoli cells provide structural and metabolic support for spermatogenesis."
+        },
+        {
+          "text": "Leydig cells",
+          "rationale": "These are interstitial androgen-producing cells."
+        },
+        {
+          "text": "Erythrocytes",
+          "rationale": "These transport oxygen in blood."
+        },
+        {
+          "text": "Osteocytes",
+          "rationale": "These are bone cells."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b058",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-02",
+      "stem": "Which meiotic stage is a human primary oocyte typically arrested in for years before resumption of meiosis?",
+      "choices": [
+        {
+          "text": "Anaphase II",
+          "rationale": "The secondary oocyte commonly arrests at metaphase II, not this stage."
+        },
+        {
+          "text": "Prophase I",
+          "rationale": "Primary oocytes begin meiosis before birth and arrest in prophase I."
+        },
+        {
+          "text": "Mitotic telophase",
+          "rationale": "Primary oocytes are already in meiosis."
+        },
+        {
+          "text": "S phase immediately before each ovulation",
+          "rationale": "The long arrest is in prophase I."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b059",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-06",
+      "stem": "Which hormone primarily supports milk production rather than milk ejection during lactation?",
+      "choices": [
+        {
+          "text": "Oxytocin",
+          "rationale": "Oxytocin mainly drives milk ejection through myoepithelial contraction."
+        },
+        {
+          "text": "Glucagon",
+          "rationale": "Glucagon primarily regulates blood glucose."
+        },
+        {
+          "text": "Prolactin",
+          "rationale": "Prolactin promotes milk synthesis by mammary epithelial cells."
+        },
+        {
+          "text": "Calcitonin",
+          "rationale": "Calcitonin is associated with calcium regulation."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b060",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-reproductive-health",
+      "conceptId": "neet-bio-reproductive-health-01",
+      "stem": "Why can timely screening for sexually transmitted infections be important even without symptoms?",
+      "choices": [
+        {
+          "text": "Every infection causes immediate visible symptoms",
+          "rationale": "Many infections have asymptomatic phases."
+        },
+        {
+          "text": "Screening itself guarantees permanent immunity",
+          "rationale": "Screening detects infection; it does not confer immunity."
+        },
+        {
+          "text": "Only inherited disorders can be asymptomatic",
+          "rationale": "Infectious conditions may also be asymptomatic."
+        },
+        {
+          "text": "Some infections can be asymptomatic and still be transmissible",
+          "rationale": "Absence of symptoms does not establish absence of infection."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b061",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-reproductive-health",
+      "conceptId": "neet-bio-reproductive-health-02",
+      "stem": "Which mechanism is most directly associated with a copper-containing intrauterine device in contraception?",
+      "choices": [
+        {
+          "text": "Local effects impair sperm function and reduce the likelihood of fertilisation",
+          "rationale": "Copper ions and local responses impair sperm viability and motility."
+        },
+        {
+          "text": "It physically blocks the fallopian tubes by surgical ligation",
+          "rationale": "This describes a different contraceptive method."
+        },
+        {
+          "text": "It removes the ovaries",
+          "rationale": "An IUD does not remove reproductive organs."
+        },
+        {
+          "text": "It treats every sexually transmitted infection",
+          "rationale": "An IUD is not STI treatment or barrier protection."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b062",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-02",
+      "stem": "In a single-gene system with incomplete dominance, heterozygotes have an intermediate phenotype. What phenotypic ratio is expected from crossing two heterozygotes?",
+      "choices": [
+        {
+          "text": "3:1",
+          "rationale": "This is a complete dominance phenotypic ratio."
+        },
+        {
+          "text": "1:2:1",
+          "rationale": "All three genotypes have distinguishable phenotypes."
+        },
+        {
+          "text": "9:3:3:1",
+          "rationale": "This applies to an unlinked dihybrid cross with complete dominance."
+        },
+        {
+          "text": "1:1",
+          "rationale": "This can occur in certain testcrosses, not this heterozygote cross."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b063",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-03",
+      "stem": "A mother has ABO genotype IAi and a father has genotype ii. Which blood groups can their children have under ordinary ABO inheritance?",
+      "choices": [
+        {
+          "text": "A or B",
+          "rationale": "Neither parent carries IB."
+        },
+        {
+          "text": "AB only",
+          "rationale": "AB requires both IA and IB."
+        },
+        {
+          "text": "A or O",
+          "rationale": "The mother transmits IA or i and the father transmits i."
+        },
+        {
+          "text": "B or O",
+          "rationale": "No IB allele is present."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b064",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-04",
+      "stem": "A trait varies continuously because multiple genes contribute to its phenotype. Which inheritance pattern is best illustrated?",
+      "choices": [
+        {
+          "text": "Pleiotropy",
+          "rationale": "Pleiotropy describes one gene affecting multiple traits."
+        },
+        {
+          "text": "Complete linkage by definition",
+          "rationale": "Continuous variation need not require complete linkage."
+        },
+        {
+          "text": "Cytoplasmic inheritance exclusively",
+          "rationale": "Multiple nuclear loci can produce quantitative variation."
+        },
+        {
+          "text": "Polygenic inheritance",
+          "rationale": "Multiple loci contribute to the quantitative trait."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b065",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-06",
+      "stem": "In the typical avian ZW system, which parent produces two types of sex-chromosome-bearing gametes?",
+      "choices": [
+        {
+          "text": "Female",
+          "rationale": "Females are ZW and produce Z- or W-bearing ova."
+        },
+        {
+          "text": "Male",
+          "rationale": "Males are typically ZZ in this system."
+        },
+        {
+          "text": "Both always produce X and Y gametes",
+          "rationale": "Birds use Z and W chromosomes in this system."
+        },
+        {
+          "text": "Neither produces sex-chromosome-bearing gametes",
+          "rationale": "Gametes receive one sex chromosome."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b066",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-08",
+      "stem": "A karyotype shows 47 chromosomes, including XXY sex chromosomes. Which classic chromosomal syndrome is associated with this pattern?",
+      "choices": [
+        {
+          "text": "Turner syndrome",
+          "rationale": "Turner syndrome commonly involves monosomy X."
+        },
+        {
+          "text": "Klinefelter syndrome",
+          "rationale": "XXY is the usual karyotype in Klinefelter syndrome."
+        },
+        {
+          "text": "Down syndrome exclusively",
+          "rationale": "Down syndrome typically involves trisomy 21."
+        },
+        {
+          "text": "Haemophilia by definition",
+          "rationale": "Haemophilia commonly results from specific gene variants, not XXY."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b067",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-01",
+      "stem": "In the Hershey–Chase experiment, radioactive phosphorus preferentially labelled which phage component?",
+      "choices": [
+        {
+          "text": "Protein coat",
+          "rationale": "Radioactive sulfur preferentially labelled many phage proteins."
+        },
+        {
+          "text": "Lipids only",
+          "rationale": "The classic T2 phage labelling contrast was DNA versus protein."
+        },
+        {
+          "text": "DNA",
+          "rationale": "DNA contains phosphate in its backbone."
+        },
+        {
+          "text": "Glucose",
+          "rationale": "Glucose lacks phosphorus in its ordinary structure."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b068",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-02",
+      "stem": "A double-stranded DNA sample contains 30% adenine. Assuming ordinary complementary base pairing, what percentage is guanine?",
+      "choices": [
+        {
+          "text": "30%",
+          "rationale": "This would make all four bases total more than 100%."
+        },
+        {
+          "text": "40%",
+          "rationale": "This is G+C combined."
+        },
+        {
+          "text": "70%",
+          "rationale": "This counts all non-adenine bases."
+        },
+        {
+          "text": "20%",
+          "rationale": "A=T=30%; remaining 40% is G+C, each 20%."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b069",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-03",
+      "stem": "Which protein structures package eukaryotic DNA into nucleosomes?",
+      "choices": [
+        {
+          "text": "Histone octamers",
+          "rationale": "DNA winds around a core of eight histone proteins."
+        },
+        {
+          "text": "Ribosomal subunits",
+          "rationale": "Ribosomes translate RNA."
+        },
+        {
+          "text": "Actin filaments exclusively",
+          "rationale": "Actin is a cytoskeletal protein."
+        },
+        {
+          "text": "Cellulose fibres",
+          "rationale": "Cellulose is a polysaccharide."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b070",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-04",
+      "stem": "After one round of semiconservative DNA replication starting from a duplex with two heavy-isotope-labelled strands in light-isotope medium, what is the expected duplex composition?",
+      "choices": [
+        {
+          "text": "One duplex is all heavy and the other all light",
+          "rationale": "This is the conservative model prediction."
+        },
+        {
+          "text": "Both products contain one heavy parental and one light new strand",
+          "rationale": "Each parental strand templates a newly synthesised strand."
+        },
+        {
+          "text": "All strands become light immediately",
+          "rationale": "Parental strands persist after one round."
+        },
+        {
+          "text": "Both products remain entirely heavy",
+          "rationale": "New strands incorporate light-labelled nucleotides."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b071",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-07",
+      "stem": "In a simplified lac operon model, when lactose-derived inducer is absent, what does the active lac repressor normally do?",
+      "choices": [
+        {
+          "text": "Binds every ribosome and stops all protein synthesis",
+          "rationale": "The repressor acts on specific regulatory DNA."
+        },
+        {
+          "text": "Cuts the lactose molecule into glucose directly",
+          "rationale": "Lactose hydrolysis is catalysed by beta-galactosidase."
+        },
+        {
+          "text": "Binds the operator and reduces transcription",
+          "rationale": "Operator binding interferes with transcription of structural genes."
+        },
+        {
+          "text": "Activates all genes in the bacterial genome",
+          "rationale": "Its regulatory role is locus specific."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b072",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-02",
+      "stem": "Why do vertebrate forelimbs with similar basic bone arrangements but different functions provide evidence of common ancestry?",
+      "choices": [
+        {
+          "text": "They are analogous only because their functions differ",
+          "rationale": "Analogy concerns similarity arising independently, often of function."
+        },
+        {
+          "text": "They prove every vertebrate has identical DNA",
+          "rationale": "Homology does not imply genome identity."
+        },
+        {
+          "text": "They show that natural selection never occurs",
+          "rationale": "Evolutionary modification is compatible with selection."
+        },
+        {
+          "text": "They are homologous structures modified for different functions",
+          "rationale": "Shared structural organisation reflects ancestry and divergent evolution."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b073",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-05",
+      "stem": "A few individuals colonise an island and their descendants have allele frequencies different from the source population by chance. Which mechanism fits?",
+      "choices": [
+        {
+          "text": "Founder effect",
+          "rationale": "A small founding sample can have unrepresentative allele frequencies."
+        },
+        {
+          "text": "Directional selection necessarily",
+          "rationale": "No differential fitness is specified."
+        },
+        {
+          "text": "Artificial selection",
+          "rationale": "No deliberate breeding is described."
+        },
+        {
+          "text": "Convergent evolution exclusively",
+          "rationale": "The scenario concerns sampling of alleles."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b074",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-07",
+      "stem": "A single ancestral lineage of finches gives rise to several species adapted to different feeding niches. Which process best describes this?",
+      "choices": [
+        {
+          "text": "Co-extinction",
+          "rationale": "That involves disappearance of dependent species."
+        },
+        {
+          "text": "Adaptive radiation",
+          "rationale": "Related lineages diversify into different ecological roles."
+        },
+        {
+          "text": "Convergent evolution only",
+          "rationale": "Convergence concerns independently evolved similarity."
+        },
+        {
+          "text": "Binary fission",
+          "rationale": "This is cellular reproduction."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b075",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-01",
+      "stem": "Which pair correctly matches disease with its causative agent?",
+      "choices": [
+        {
+          "text": "Ascariasis — Plasmodium",
+          "rationale": "Ascariasis is caused by Ascaris roundworms."
+        },
+        {
+          "text": "Ringworm — HIV",
+          "rationale": "Ringworm is caused by dermatophyte fungi."
+        },
+        {
+          "text": "Typhoid — Salmonella Typhi",
+          "rationale": "Typhoid fever is caused by this bacterium."
+        },
+        {
+          "text": "Dengue — Entamoeba histolytica",
+          "rationale": "Dengue is caused by a virus."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b076",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-01",
+      "stem": "Which pair correctly matches disease with a standard transmission route or vector?",
+      "choices": [
+        {
+          "text": "Typhoid — exclusively inhaled pollen",
+          "rationale": "Typhoid commonly spreads through contaminated food or water."
+        },
+        {
+          "text": "Amoebiasis — inherited through chromosomes only",
+          "rationale": "It spreads through ingestion of infective cysts, often via contamination."
+        },
+        {
+          "text": "Ringworm — always through Anopheles bites",
+          "rationale": "Dermatophytes spread through contact or contaminated materials."
+        },
+        {
+          "text": "Filariasis — infected mosquitoes",
+          "rationale": "Mosquito vectors transmit lymphatic filarial worms."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b077",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-04",
+      "stem": "What distinguishes a malignant tumour from a benign tumour in the standard biological description?",
+      "choices": [
+        {
+          "text": "Capacity for invasion and potentially metastasis",
+          "rationale": "Malignant cells can invade nearby tissues and spread."
+        },
+        {
+          "text": "Absence of all cell division",
+          "rationale": "Tumour growth involves abnormal proliferation."
+        },
+        {
+          "text": "Guaranteed harmless behaviour",
+          "rationale": "Malignant tumours can cause serious harm."
+        },
+        {
+          "text": "Production of oxygen as a universal feature",
+          "rationale": "This is not a criterion for malignancy."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b078",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-microbes",
+      "conceptId": "neet-bio-microbes-03",
+      "stem": "What is the principal combustible gas in typical biogas generated by anaerobic digestion?",
+      "choices": [
+        {
+          "text": "Nitrogen",
+          "rationale": "Nitrogen is not combustible under ordinary conditions."
+        },
+        {
+          "text": "Methane",
+          "rationale": "Methanogenic archaea produce methane, the major fuel component."
+        },
+        {
+          "text": "Oxygen",
+          "rationale": "Oxygen supports combustion but is not the principal biogas fuel."
+        },
+        {
+          "text": "Argon",
+          "rationale": "Argon is chemically inert."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b079",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-microbes",
+      "conceptId": "neet-bio-microbes-04",
+      "stem": "Which association is a standard example of microbial biological control of plant pests or pathogens?",
+      "choices": [
+        {
+          "text": "Plasmodium used as a routine crop biofertiliser",
+          "rationale": "Plasmodium is a parasite, not a standard biofertiliser."
+        },
+        {
+          "text": "HIV used to increase soil nitrogen",
+          "rationale": "HIV is a human pathogen, not a soil inoculant."
+        },
+        {
+          "text": "Trichoderma species used against certain plant pathogens",
+          "rationale": "These fungi can suppress some plant-pathogenic fungi."
+        },
+        {
+          "text": "Ascaris used to produce bread",
+          "rationale": "Bread leavening uses yeast."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b080",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-principles",
+      "conceptId": "neet-bio-biotech-principles-01",
+      "stem": "Why are restriction endonucleases useful for analysing or manipulating DNA at a conceptual level?",
+      "choices": [
+        {
+          "text": "They translate mRNA into proteins",
+          "rationale": "Ribosomes catalyse translation."
+        },
+        {
+          "text": "They synthesise entire chromosomes without templates",
+          "rationale": "Restriction enzymes cleave DNA rather than synthesise it."
+        },
+        {
+          "text": "They convert proteins directly into DNA",
+          "rationale": "No such general conversion is catalysed."
+        },
+        {
+          "text": "They recognise particular nucleotide sequences and cleave DNA at or near them",
+          "rationale": "Sequence-specific cleavage can produce defined fragments."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b081",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-applications",
+      "conceptId": "neet-bio-biotech-applications-01",
+      "stem": "Why must recombinant insulin intended for medical use be purified and quality tested?",
+      "choices": [
+        {
+          "text": "Correct molecular identity, activity and purity must be established",
+          "rationale": "Manufacturing can introduce impurities or incorrectly processed products."
+        },
+        {
+          "text": "All recombinant products are automatically identical and pure",
+          "rationale": "Production requires verification."
+        },
+        {
+          "text": "Insulin is effective only when contaminated with host proteins",
+          "rationale": "Contamination can undermine quality and safety."
+        },
+        {
+          "text": "Quality testing changes insulin into DNA",
+          "rationale": "Insulin is a protein hormone."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b082",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-populations",
+      "conceptId": "neet-bio-populations-01",
+      "stem": "An orchid grows on a tree branch using it for support without drawing nutrients from the tree, which is assumed unaffected. Which interaction is illustrated?",
+      "choices": [
+        {
+          "text": "Parasitism",
+          "rationale": "Parasitism requires harm to the host."
+        },
+        {
+          "text": "Commensalism",
+          "rationale": "The orchid benefits while the tree is assumed neither benefited nor harmed."
+        },
+        {
+          "text": "Mutualism necessarily",
+          "rationale": "The scenario specifies no benefit to the tree."
+        },
+        {
+          "text": "Predation",
+          "rationale": "No consumption of prey occurs."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b083",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-03",
+      "stem": "Which environmental condition generally slows microbial decomposition of organic litter, other factors comparable?",
+      "choices": [
+        {
+          "text": "Warm moist aerated soil",
+          "rationale": "These conditions often favour decomposition."
+        },
+        {
+          "text": "Abundant readily degradable substrate alone",
+          "rationale": "Readily available substrate generally supports decomposer activity."
+        },
+        {
+          "text": "Low temperature and waterlogged oxygen-poor soil",
+          "rationale": "Low temperature and limited oxygen can reduce aerobic decomposer activity."
+        },
+        {
+          "text": "Higher oxygen availability in previously oxygen-limited soil",
+          "rationale": "This can promote aerobic decomposition."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b084",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-biodiversity",
+      "conceptId": "neet-bio-biodiversity-01",
+      "stem": "Which pattern is generally observed in terrestrial species richness from the equator toward the poles?",
+      "choices": [
+        {
+          "text": "Richness always increases toward both poles",
+          "rationale": "This reverses the usual broad pattern."
+        },
+        {
+          "text": "Species richness is exactly constant globally",
+          "rationale": "Geographic and ecological conditions vary."
+        },
+        {
+          "text": "Only polar ecosystems contain endemic species",
+          "rationale": "Endemism occurs in many regions."
+        },
+        {
+          "text": "Richness tends to decrease with increasing latitude",
+          "rationale": "Many groups show a latitudinal diversity gradient, with exceptions."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-b085",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-biodiversity",
+      "conceptId": "neet-bio-biodiversity-03",
+      "stem": "Which combination most directly characterises a recognised biodiversity hotspot in the standard conservation framework?",
+      "choices": [
+        {
+          "text": "High endemic plant richness and extensive loss of original habitat",
+          "rationale": "Hotspot criteria combine endemism and threat from habitat loss."
+        },
+        {
+          "text": "High human population only",
+          "rationale": "Human density alone is not the defining criterion."
+        },
+        {
+          "text": "Low species richness and no habitat loss",
+          "rationale": "These do not meet the hotspot concept."
+        },
+        {
+          "text": "Large area alone irrespective of biodiversity",
+          "rationale": "Size alone is insufficient."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}
