@@ -1,0 +1,2203 @@
+[
+  {
+    "id": "ap26-bank-phys-026",
+    "expectedStem": "Photon energy is 5 eV and metal work function is 2 eV. Find maximum photoelectron kinetic energy.",
+    "expectedOptions": [
+      "10 eV",
+      "3 eV",
+      "7 eV",
+      "2.5 eV"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Einstein equation Kmax=hf−φ=5−2=3 eV.",
+    "expectedChapterId": "ap26-physics-dual-nature",
+    "expectedConceptId": "ap26-physics-dual-nature-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Maximum kinetic energy=5−2=3 eV.",
+    "optionRationales": [
+      "Product rather than difference.",
+      "Correct excess photon energy.",
+      "Adds work function.",
+      "Divides by work function rather than subtracting."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Photoelectric energy balance",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-027",
+    "expectedStem": "For hydrogen, Eₙ=−13.6/n² eV. Find energy required to ionize an atom from n=2.",
+    "expectedOptions": [
+      "6.8 eV",
+      "10.2 eV",
+      "3.4 eV",
+      "13.6 eV"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "E₂=−3.4 eV; reaching the continuum at zero requires 3.4 eV.",
+    "expectedChapterId": "ap26-physics-atoms",
+    "expectedConceptId": "ap26-physics-atoms-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "E₂=−13.6/4=−3.4 eV; reaching zero requires +3.4 eV.",
+    "optionRationales": [
+      "Half ground-state binding rather than quarter.",
+      "Transition energy from n=1 to n=2.",
+      "Correct binding energy magnitude.",
+      "Ground-state ionisation energy."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hydrogen ionisation from excited state",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-028",
+    "expectedStem": "A radioactive sample initially contains 800 undecayed nuclei. What is the expected remaining number after three half-lives?",
+    "expectedOptions": [
+      "200",
+      "400",
+      "50",
+      "100"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Each half-life halves expected number: 800/2³=100.",
+    "expectedChapterId": "ap26-physics-nuclei",
+    "expectedConceptId": "ap26-physics-nuclei-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "800×(1/2)³=100.",
+    "optionRationales": [
+      "Two half-lives.",
+      "One half-life.",
+      "Four half-lives.",
+      "Correct three halvings."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Half-life decay",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-029",
+    "expectedStem": "What are majority charge carriers in an n-type semiconductor?",
+    "expectedOptions": [
+      "Electrons",
+      "Holes",
+      "Protons",
+      "Neutrons"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Donor impurities increase free electron concentration relative to holes.",
+    "expectedChapterId": "ap26-physics-semiconductors",
+    "expectedConceptId": "ap26-physics-semiconductors-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "Donor atoms contribute electrons, which outnumber holes.",
+    "optionRationales": [
+      "Correct majority carriers.",
+      "Minority carriers in n-type material.",
+      "Nuclear particles not mobile carriers.",
+      "Neutral nuclear particles."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Majority carriers in n-type semiconductor",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-030",
+    "expectedStem": "A baseband signal occupies frequencies from 0 to 6 kHz. What is its bandwidth?",
+    "expectedOptions": [
+      "0 kHz",
+      "6 kHz",
+      "12 kHz",
+      "3 kHz"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Bandwidth is the difference between upper and lower frequency limits, 6 kHz.",
+    "expectedChapterId": "ap26-physics-communications",
+    "expectedConceptId": "ap26-physics-communications-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Bandwidth is highest minus lowest frequency, 6−0=6 kHz.",
+    "optionRationales": [
+      "Zero lower frequency is not zero bandwidth.",
+      "Correct frequency span.",
+      "Doubles positive frequency range.",
+      "Half the span."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Baseband bandwidth",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-031",
+    "expectedStem": "Measured length is 20.0 cm with absolute uncertainty .2 cm. Find percentage uncertainty.",
+    "expectedOptions": [
+      "0.1%",
+      "4%",
+      "1%",
+      "10%"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Relative uncertainty .2/20=.01, multiplied by 100 gives 1%.",
+    "expectedChapterId": "ap26-physics-measurements",
+    "expectedConceptId": "ap26-physics-measurements-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "100×.2/20=1%.",
+    "optionRationales": [
+      "Ten times too small.",
+      "Not relative uncertainty.",
+      "Correct percentage.",
+      "Ten times too large."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Relative measurement uncertainty",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-032",
+    "expectedStem": "A force of 10 N makes 60° with the positive x-axis. Find its x-component.",
+    "expectedOptions": [
+      "5√3 N",
+      "10 N",
+      "0 N",
+      "5 N"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Fx=F cos60°=10/2=5 N.",
+    "expectedChapterId": "ap26-physics-plane-motion",
+    "expectedConceptId": "ap26-physics-plane-motion-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "F_x=10 cos60°=5 N.",
+    "optionRationales": [
+      "This is y-component.",
+      "Full magnitude.",
+      "Would require perpendicular vector.",
+      "Correct horizontal projection."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Vector resolution",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-033",
+    "expectedStem": "A constant force of 8 N acts for 3 s on a body. Find impulse.",
+    "expectedOptions": [
+      "24 N s",
+      "8/3 N s",
+      "11 N s",
+      "5 N s"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Impulse is force multiplied by duration, 8×3.",
+    "expectedChapterId": "ap26-physics-laws-motion",
+    "expectedConceptId": "ap26-physics-laws-motion-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "J=FΔt=8×3=24 N s.",
+    "optionRationales": [
+      "Correct force-time product.",
+      "Divides instead of multiplying.",
+      "Adds incompatible quantities.",
+      "Subtracts incompatible quantities."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Impulse of constant force",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-034",
+    "expectedStem": "A 1 kg cart at 6 m/s sticks to a stationary 2 kg cart. Find kinetic energy lost.",
+    "expectedOptions": [
+      "4 J",
+      "12 J",
+      "6 J",
+      "18 J"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Momentum gives common speed 2 m/s. Initial KE=18 J, final KE=6 J, loss=12 J.",
+    "expectedChapterId": "ap26-physics-work-energy",
+    "expectedConceptId": "ap26-physics-work-energy-topic-3",
+    "expectedDifficulty": "challenge",
+    "expectedSubject": "physics",
+    "reason": "Momentum 6 kg m/s gives combined speed 2; loss=.5×1×36−.5×3×4=12 J.",
+    "optionRationales": [
+      "Not the energy difference.",
+      "Correct difference.",
+      "Final kinetic energy.",
+      "Initial kinetic energy."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Kinetic energy lost in inelastic collision",
+      "sourcePages": {
+        "engineering": [
+          4
+        ],
+        "agriculture-pharmacy": [
+          9
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-035",
+    "expectedStem": "An incompressible fluid flows steadily through a pipe whose cross-sectional area halves. How does speed change?",
+    "expectedOptions": [
+      "Quadruples",
+      "Remains unchanged",
+      "Doubles",
+      "Halves"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Continuity Av=constant implies speed doubles when area halves.",
+    "expectedChapterId": "ap26-physics-fluids",
+    "expectedConceptId": "ap26-physics-fluids-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Steady incompressible flow conserves volume rate Av. Halving A doubles v.",
+    "optionRationales": [
+      "Would follow quartering area.",
+      "Violates continuity.",
+      "Correct inverse proportionality.",
+      "Would follow doubling area."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Continuity equation",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-036",
+    "expectedStem": "How much heat melts 0.2 kg of ice at 0°C if latent heat is 3.34×10⁵ J/kg?",
+    "expectedOptions": [
+      "1670000 J",
+      "33400 J",
+      "6680 J",
+      "66800 J"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Q=mL=.2×3.34×10⁵=66800 J.",
+    "expectedChapterId": "ap26-physics-thermal",
+    "expectedConceptId": "ap26-physics-thermal-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Q=mL=.2×334000=66800 J.",
+    "optionRationales": [
+      "Divides by mass.",
+      "Uses .1 kg.",
+      "Ten times too small.",
+      "Correct heat at melting temperature."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Latent heat of fusion",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-037",
+    "expectedStem": "Find equivalent capacitance of 6 μF and 3 μF connected in series.",
+    "expectedOptions": [
+      "2 μF",
+      "9 μF",
+      "3 μF",
+      "18 μF"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "1/Ceq=1/6+1/3=1/2 in inverse μF.",
+    "expectedChapterId": "ap26-physics-capacitors",
+    "expectedConceptId": "ap26-physics-capacitors-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Ceq=6×3/(6+3)=2 μF.",
+    "optionRationales": [
+      "Correct smaller-than-either capacitance.",
+      "Parallel combination.",
+      "One capacitor alone.",
+      "Product has wrong units."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Series capacitance",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-038",
+    "expectedStem": "A wire's length doubles while its area and resistivity stay fixed. How does resistance change?",
+    "expectedOptions": [
+      "Unchanged",
+      "Doubles",
+      "Halves",
+      "Quadruples"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "R=ρL/A, directly proportional to length for fixed area and resistivity.",
+    "expectedChapterId": "ap26-physics-current",
+    "expectedConceptId": "ap26-physics-current-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "R=ρL/A; fixed A and ρ means doubling L doubles R.",
+    "optionRationales": [
+      "Ignores length change.",
+      "Correct proportionality.",
+      "Inverts dependence.",
+      "Would require extra factor from area change."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Geometrical dependence of resistance",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-039",
+    "expectedStem": "An ideal transformer steps 240 V down to 12 V. Find primary-to-secondary turns ratio.",
+    "expectedOptions": [
+      "10:1",
+      "2:1",
+      "20:1",
+      "1:20"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Vp/Vs=Np/Ns=240/12=20.",
+    "expectedChapterId": "ap26-physics-ac",
+    "expectedConceptId": "ap26-physics-ac-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Np/Ns=Vp/Vs=240/12=20.",
+    "optionRationales": [
+      "Would imply secondary 24 V.",
+      "Would imply secondary 120 V.",
+      "Correct 20:1 ratio.",
+      "Reverses primary and secondary."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ideal transformer turns ratio",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-040",
+    "expectedStem": "For a two-input NAND gate, which input combination gives output zero?",
+    "expectedOptions": [
+      "Both inputs 0",
+      "Only first input 1",
+      "Only second input 1",
+      "Both inputs 1"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "NAND negates AND; only 1 AND 1 is 1 before negation.",
+    "expectedChapterId": "ap26-physics-semiconductors",
+    "expectedConceptId": "ap26-physics-semiconductors-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "NAND=NOT(A AND B), so only input 11 gives zero.",
+    "optionRationales": [
+      "00 gives one.",
+      "10 gives one.",
+      "01 gives one.",
+      "Correct both high."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "NAND truth table",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-025",
+    "expectedStem": "Which functional group is detected by a positive Tollens test for ethanal?",
+    "expectedOptions": [
+      "Aldehyde",
+      "Ether",
+      "Alkane",
+      "Ketone only"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Ethanal is oxidised while silver(I) is reduced to metallic silver.",
+    "expectedChapterId": "ap26-chemistry-oxygen",
+    "expectedConceptId": "ap26-chemistry-oxygen-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Ethanal contains −CHO and reduces Tollens silver(I) while being oxidized to acetate under alkaline conditions.",
+    "optionRationales": [
+      "Correct group in ethanal.",
+      "Ether is not −CHO.",
+      "Alkane has no carbonyl.",
+      "Ethanal is not ketone."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Oxidation of ethanal",
+      "sourcePages": {
+        "engineering": [
+          14
+        ],
+        "agriculture-pharmacy": [
+          19
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-026",
+    "expectedStem": "Why is aniline less basic than methylamine in water under comparable conditions?",
+    "expectedOptions": [
+      "Aniline contains a permanent positive charge",
+      "The nitrogen lone pair is delocalised into the aromatic ring",
+      "Aniline has no nitrogen lone pair",
+      "Methylamine is an acid only"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Resonance makes the aniline lone pair less available for protonation.",
+    "expectedChapterId": "ap26-chemistry-nitrogen",
+    "expectedConceptId": "ap26-chemistry-nitrogen-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Aniline nitrogen lone pair conjugates with aromatic π system, reducing proton acceptance compared with methylamine.",
+    "optionRationales": [
+      "Neutral aniline has no permanent positive charge.",
+      "Correct delocalization explanation.",
+      "Aniline has a lone pair.",
+      "Methylamine is a base."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Amine basicity and resonance",
+      "sourcePages": {
+        "engineering": [
+          14
+        ],
+        "agriculture-pharmacy": [
+          19
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-027",
+    "expectedStem": "Which ground-state electronic configuration belongs to Mg (Z=12)?",
+    "expectedOptions": [
+      "[Ar]3s²",
+      "[He]2s²2p⁶3p²",
+      "[Ne]3s²",
+      "[Ne]3p²"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "After filling the ten-electron neon core, the next two electrons occupy 3s.",
+    "expectedChapterId": "ap26-chemistry-atomic",
+    "expectedConceptId": "ap26-chemistry-atomic-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Z=12: 10-electron neon core plus two 3s electrons.",
+    "optionRationales": [
+      "Argon already has 18 electrons.",
+      "Incorrect ground-state subshell.",
+      "Correct Aufbau filling.",
+      "3p is not filled before 3s."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Ground-state magnesium electron configuration",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-028",
+    "expectedStem": "For the isoelectronic ions O²⁻, F⁻, Na⁺ and Mg²⁺, which has the smallest radius?",
+    "expectedOptions": [
+      "O²⁻",
+      "F⁻",
+      "Na⁺",
+      "Mg²⁺"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "All have ten electrons; Mg has the greatest nuclear charge, pulling them closer.",
+    "expectedChapterId": "ap26-chemistry-periodic",
+    "expectedConceptId": "ap26-chemistry-periodic-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Each ion has ten electrons; greatest nuclear charge (12) attracts them most strongly.",
+    "optionRationales": [
+      "O nucleus has only 8 protons.",
+      "F nucleus has 9.",
+      "Na nucleus has 11.",
+      "Mg nucleus has 12."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Isoelectronic ionic radii",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-029",
+    "expectedStem": "Using elementary MO theory, what is the bond order of O₂?",
+    "expectedOptions": [
+      "2",
+      "1",
+      "3",
+      "0"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "In the valence molecular orbitals of O₂, eight electrons occupy bonding orbitals and four occupy antibonding orbitals. Bond order=(8−4)/2=2.",
+    "expectedChapterId": "ap26-chemistry-bonding",
+    "expectedConceptId": "ap26-chemistry-bonding-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "O₂ has 8 bonding and 4 antibonding valence electrons; (8−4)/2=2.",
+    "optionRationales": [
+      "Correct bond order.",
+      "Would require difference 2.",
+      "Would require difference 6.",
+      "Would require equal populations."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Molecular orbital bond order",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-030",
+    "expectedStem": "Equal-temperature H₂ and O₂ effuse through a pinhole. Using molar masses 2 and 32, what is r(H₂)/r(O₂)?",
+    "expectedOptions": [
+      "2",
+      "4",
+      "16",
+      "1/4"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Graham's law gives √(32/2)=4.",
+    "expectedChapterId": "ap26-chemistry-gases-liquids",
+    "expectedConceptId": "ap26-chemistry-gases-liquids-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Rate ratio rH₂/rO₂=√(32/2)=4.",
+    "optionRationales": [
+      "Incorrect square root.",
+      "Correct inverse square-root dependence.",
+      "Mass ratio, not rate ratio.",
+      "Reversed rate ratio."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Graham effusion rate ratio",
+      "sourcePages": {
+        "engineering": [
+          8
+        ],
+        "agriculture-pharmacy": [
+          13
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-031",
+    "expectedStem": "Find the oxidation number of sulfur in SO₄²⁻.",
+    "expectedOptions": [
+      "−2",
+      "+2",
+      "+6",
+      "+4"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Let x be sulfur oxidation number. x+4(−2)=−2, so x=+6.",
+    "expectedChapterId": "ap26-chemistry-stoichiometry",
+    "expectedConceptId": "ap26-chemistry-stoichiometry-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "x+4(−2)=−2 implies x=+6.",
+    "optionRationales": [
+      "Confuses ion charge with sulfur number.",
+      "Not charge-balanced.",
+      "Correct oxidation number.",
+      "Would make total −4."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Oxidation number in sulfate",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-032",
+    "expectedStem": "C+O₂→CO₂ has ΔH=−394 kJ/mol; CO+½O₂→CO₂ has ΔH=−283 kJ/mol. Find ΔH for C+½O₂→CO.",
+    "expectedOptions": [
+      "−677 kJ/mol",
+      "+111 kJ/mol",
+      "+677 kJ/mol",
+      "−111 kJ/mol"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Subtract the second reaction from the first using Hess's law: −394−(−283)=−111.",
+    "expectedChapterId": "ap26-chemistry-thermodynamics",
+    "expectedConceptId": "ap26-chemistry-thermodynamics-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Reverse CO combustion and add to carbon combustion: −394+283=−111 kJ/mol.",
+    "optionRationales": [
+      "Adds two combustion enthalpies without reversal.",
+      "Wrong direction.",
+      "Wrong direction and sum.",
+      "Correct cancellation of CO₂ and half O₂."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hess law reaction enthalpy",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-033",
+    "expectedStem": "For AgCl(s) ⇌ Ag⁺+Cl⁻ in pure water, Ksp=1.6×10⁻¹⁰. Find molar solubility neglecting other equilibria.",
+    "expectedOptions": [
+      "1.26×10⁻⁵ M",
+      "1.6×10⁻¹⁰ M",
+      "3.2×10⁻¹⁰ M",
+      "1.6×10⁻⁵ M"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Ksp=s²; taking its square root gives √1.6×10⁻⁵≈1.26×10⁻⁵.",
+    "expectedChapterId": "ap26-chemistry-equilibrium",
+    "expectedConceptId": "ap26-chemistry-equilibrium-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "In pure water [Ag⁺]=[Cl⁻]=s, so s=√(1.6×10⁻¹⁰)=1.265×10⁻⁵ M.",
+    "optionRationales": [
+      "Correct approximate square root.",
+      "Ksp, not solubility.",
+      "Twice Ksp, not square root.",
+      "Squaring gives 2.56×10⁻¹⁰."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Solubility product of 1:1 salt",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-034",
+    "expectedStem": "What is the oxidation state of oxygen in hydrogen peroxide?",
+    "expectedOptions": [
+      "+1",
+      "−1",
+      "−2",
+      "0"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Hydrogen contributes +2 in H₂O₂; the two equivalent oxygens must total −2.",
+    "expectedChapterId": "ap26-chemistry-hydrogen",
+    "expectedConceptId": "ap26-chemistry-hydrogen-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "2(+1)+2x=0; equivalent O atoms have oxidation state −1.",
+    "optionRationales": [
+      "Wrong sign.",
+      "Correct peroxide value.",
+      "Typical oxide value, not peroxide.",
+      "Elemental oxygen value."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Peroxide oxidation number",
+      "sourcePages": {
+        "engineering": [
+          9
+        ],
+        "agriculture-pharmacy": [
+          14
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-035",
+    "expectedStem": "Which defect involves paired cation and anion vacancies that preserve stoichiometry?",
+    "expectedOptions": [
+      "Metal excess from anion vacancies only",
+      "Interstitial impurity only",
+      "Schottky defect",
+      "Frenkel defect"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Equal stoichiometric numbers of ions are absent, maintaining electrical neutrality.",
+    "expectedChapterId": "ap26-chemistry-solid-state",
+    "expectedConceptId": "ap26-chemistry-solid-state-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Schottky defect removes ions in charge-balanced stoichiometric proportions from lattice sites.",
+    "optionRationales": [
+      "Anion vacancies alone can cause nonstoichiometry.",
+      "Impurity defect, not paired vacancies.",
+      "Correct defect.",
+      "Frenkel defect relocates an ion to interstitial site."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Stoichiometric vacancy defect",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-036",
+    "expectedStem": "For a non-electrolyte aqueous solution of molality .50 mol/kg, Kf=1.86 K kg/mol. Find freezing point depression.",
+    "expectedOptions": [
+      "3.72 K",
+      "1.86 K",
+      "0.50 K",
+      "0.93 K"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "ΔTf=iKfm=1×1.86×.50=.93 K.",
+    "expectedChapterId": "ap26-chemistry-solutions",
+    "expectedConceptId": "ap26-chemistry-solutions-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "ΔTf=iKfm=1×1.86×.50=.93 K for nondissociating solute.",
+    "optionRationales": [
+      "Would require i×m=2.",
+      "Would require molality 1.",
+      "Molality alone, wrong units.",
+      "Correct depression."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cryoscopic depression",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-037",
+    "expectedStem": "A galvanic cell has E°cathode=+0.34 V and E°anode(reduction)=−0.76 V. Find E°cell.",
+    "expectedOptions": [
+      "1.10 V",
+      "−0.42 V",
+      "0.42 V",
+      "−1.10 V"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Subtract anode reduction potential from cathode reduction potential: .34−(−.76)=1.10 V.",
+    "expectedChapterId": "ap26-chemistry-electro-kinetics",
+    "expectedConceptId": "ap26-chemistry-electro-kinetics-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "E°cell=E°cathode−E°anode(reduction)=.34−(−.76)=1.10 V.",
+    "optionRationales": [
+      "Correct difference.",
+      "Sum of listed reduction potentials.",
+      "Wrong sign of their sum.",
+      "Reverses electrodes."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Galvanic standard cell voltage",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-038",
+    "expectedStem": "What is the coordination number of Fe in [Fe(CN)₆]⁴⁻?",
+    "expectedOptions": [
+      "8",
+      "6",
+      "4",
+      "2"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Each of six cyanide ligands is monodentate, donating through one atom.",
+    "expectedChapterId": "ap26-chemistry-transition",
+    "expectedConceptId": "ap26-chemistry-transition-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Six monodentate CN⁻ ligands supply six donor atoms to Fe.",
+    "optionRationales": [
+      "Too many donor atoms.",
+      "Correct coordination number.",
+      "Magnitude of complex charge, not coordination number.",
+      "Oxidation number of iron, not coordination number."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Coordination number of complex",
+      "sourcePages": {
+        "engineering": [
+          12
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-039",
+    "expectedStem": "Which polymer is produced by copolymerising butadiene and styrene?",
+    "expectedOptions": [
+      "Teflon",
+      "Polyvinyl chloride",
+      "Buna-S",
+      "Nylon-6,6"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Buna-S is a synthetic rubber made from 1,3-butadiene and styrene.",
+    "expectedChapterId": "ap26-chemistry-polymers",
+    "expectedConceptId": "ap26-chemistry-polymers-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Copolymer of styrene and 1,3-butadiene is styrene-butadiene rubber, Buna-S.",
+    "optionRationales": [
+      "Tetrafluoroethene polymer.",
+      "Vinyl chloride polymer.",
+      "Correct copolymer.",
+      "Condensation polyamide."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Styrene-butadiene copolymer",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-040",
+    "expectedStem": "Which compound reacts with aqueous sodium bicarbonate to release CO₂ readily?",
+    "expectedOptions": [
+      "Ethanol",
+      "Diethyl ether",
+      "Propanone",
+      "Ethanoic acid"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "A carboxylic acid protonates bicarbonate to carbonic acid, which decomposes to CO₂ and water.",
+    "expectedChapterId": "ap26-chemistry-oxygen",
+    "expectedConceptId": "ap26-chemistry-oxygen-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Ethanoic acid is acidic enough to protonate bicarbonate; carbonic acid decomposes to CO₂ and water.",
+    "optionRationales": [
+      "Ethanol is too weakly acidic.",
+      "Ether does not donate acidic proton.",
+      "Propanone does not produce this reaction readily.",
+      "Correct carboxylic acid."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Carboxylic acid bicarbonate reaction",
+      "sourcePages": {
+        "engineering": [
+          14
+        ],
+        "agriculture-pharmacy": [
+          19
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-026",
+    "expectedStem": "Transfer of bacterial DNA through direct cell-to-cell contact is called what?",
+    "expectedOptions": [
+      "Translation",
+      "Conjugation",
+      "Transformation",
+      "Transduction"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Conjugation involves cell contact and transfer of genetic material, often plasmid DNA.",
+    "expectedChapterId": "ap26-botany-microbiology",
+    "expectedConceptId": "ap26-botany-microbiology-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Conjugation transfers DNA between contacting cells, often using conjugative plasmids.",
+    "optionRationales": [
+      "Protein synthesis from RNA.",
+      "Correct contact-dependent transfer.",
+      "Uptake of extracellular DNA.",
+      "Bacteriophage-mediated transfer."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Bacterial genetic transfer by contact",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-027",
+    "expectedStem": "During a bacteriophage lytic cycle, what directly releases newly assembled phages?",
+    "expectedOptions": [
+      "Formation of root nodules",
+      "Photosynthesis",
+      "Lysis of host cell",
+      "Meiosis of phage"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Phage-induced lysis disrupts the bacterial cell and releases progeny.",
+    "expectedChapterId": "ap26-botany-microbiology",
+    "expectedConceptId": "ap26-botany-microbiology-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Lytic phages disrupt host envelope to liberate assembled progeny.",
+    "optionRationales": [
+      "Plant symbiotic structure.",
+      "Unrelated energy pathway.",
+      "Correct cell rupture.",
+      "Phages do not undergo meiosis."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Bacteriophage progeny release",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-028",
+    "expectedStem": "What is a prophage in a typical lysogenic bacterium?",
+    "expectedOptions": [
+      "A ribosome inside the phage",
+      "A released virion only",
+      "A bacterial flagellum",
+      "Phage DNA maintained in the host genome"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "In lysogeny, phage DNA can integrate into the host chromosome and replicate with it.",
+    "expectedChapterId": "ap26-botany-microbiology",
+    "expectedConceptId": "ap26-botany-microbiology-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "A typical prophage is phage genetic material integrated into host chromosome, maintained during host replication.",
+    "optionRationales": [
+      "Phage lacks its own ribosome.",
+      "Extracellular virus is not integrated prophage.",
+      "Motility structure.",
+      "Correct lysogenic state."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Lysogenic phage state",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-029",
+    "expectedStem": "A heterozygous tall pea Tt is crossed with tt. With complete dominance, what fraction of offspring is tall?",
+    "expectedOptions": [
+      "1/2",
+      "1/4",
+      "3/4",
+      "1"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The cross produces Tt and tt equally; only Tt is tall.",
+    "expectedChapterId": "ap26-botany-inheritance",
+    "expectedConceptId": "ap26-botany-inheritance-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "Tt makes T or t gametes equally, tt only t; Tt tall and tt short in 1:1 ratio.",
+    "optionRationales": [
+      "Correct fraction.",
+      "Would require different genotype cross.",
+      "Typical heterozygote self-cross dominant fraction.",
+      "Requires every offspring inherit T."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Monohybrid test cross",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-030",
+    "expectedStem": "Red RR crossed with white rr gives pink Rr under incomplete dominance. What fraction of Rr×Rr offspring is pink?",
+    "expectedOptions": [
+      "1",
+      "1/2",
+      "1/4",
+      "3/4"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Genotypes segregate 1 RR:2 Rr:1 rr, with heterozygotes pink.",
+    "expectedChapterId": "ap26-botany-inheritance",
+    "expectedConceptId": "ap26-botany-inheritance-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "Rr×Rr produces RR:Rr:rr=1:2:1; only Rr pink.",
+    "optionRationales": [
+      "Not every offspring heterozygous.",
+      "Correct heterozygote fraction.",
+      "Frequency of either homozygote.",
+      "Dominance-style aggregation not appropriate."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Incomplete dominance segregation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-031",
+    "expectedStem": "Genes very close together on the same chromosome generally show what?",
+    "expectedOptions": [
+      "Exactly 100% recombination",
+      "Absence of inheritance",
+      "Low recombination frequency",
+      "Independent assortment in every cross"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Close loci are less likely to be separated by crossing over.",
+    "expectedChapterId": "ap26-botany-inheritance",
+    "expectedConceptId": "ap26-botany-inheritance-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Crossovers between close loci are less frequent, making parental combinations common.",
+    "optionRationales": [
+      "Recombination frequency cannot exceed 50% in standard two-locus analysis.",
+      "Linked genes still inherited.",
+      "Correct low frequency.",
+      "Independent assortment not typical of tightly linked loci."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Linkage and recombination",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-032",
+    "expectedStem": "DNA replication produces two molecules each with one parental strand and one new strand. What is this mechanism called?",
+    "expectedOptions": [
+      "Conservative",
+      "Dispersive only",
+      "Random degradation",
+      "Semiconservative"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Each daughter DNA double helix retains one strand of the parental molecule.",
+    "expectedChapterId": "ap26-botany-molecular",
+    "expectedConceptId": "ap26-botany-molecular-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Each daughter duplex contains one old and one newly synthesized strand.",
+    "optionRationales": [
+      "Old duplex remains intact in conservative model.",
+      "Dispersive model mixes old and new segments within strands.",
+      "DNA degradation is not replication.",
+      "Correct model."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Semiconservative DNA replication",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-033",
+    "expectedStem": "Which mRNA codon is complementary to the DNA template triplet 3′-TAC-5′?",
+    "expectedOptions": [
+      "5′-AUG-3′",
+      "5′-UAC-3′",
+      "5′-ATG-3′",
+      "5′-GUA-3′"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "RNA is antiparallel and complementary to the DNA template; A pairs with T, U with A, G with C.",
+    "expectedChapterId": "ap26-botany-molecular",
+    "expectedConceptId": "ap26-botany-molecular-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "Antiparallel RNA pairs T→A, A→U, C→G with template 3′-TAC-5′.",
+    "optionRationales": [
+      "Correct 5′-AUG-3′.",
+      "Not complementary.",
+      "Contains thymine rather than uracil.",
+      "Wrong order of bases."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Transcription template pairing",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-034",
+    "expectedStem": "In the lac operon, which molecule directly binds the repressor to reduce its operator binding?",
+    "expectedOptions": [
+      "ATP only",
+      "Allolactose",
+      "Glucose",
+      "DNA polymerase"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Allolactose is the natural inducer that changes repressor conformation.",
+    "expectedChapterId": "ap26-botany-molecular",
+    "expectedConceptId": "ap26-botany-molecular-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Allolactose binds lac repressor, reducing its affinity for operator DNA.",
+    "optionRationales": [
+      "ATP is not this specific inducer.",
+      "Correct allosteric inducer.",
+      "Glucose influences catabolite regulation, not direct repressor binding here.",
+      "Replication enzyme, not inducer."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Natural lac operon inducer",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-035",
+    "expectedStem": "Which enzyme joins compatible DNA fragments by forming phosphodiester bonds?",
+    "expectedOptions": [
+      "RNA polymerase",
+      "Amylase",
+      "DNA ligase",
+      "Restriction endonuclease"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "DNA ligase seals breaks in the sugar-phosphate backbone.",
+    "expectedChapterId": "ap26-botany-biotech",
+    "expectedConceptId": "ap26-botany-biotech-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "DNA ligase catalyzes formation of phosphodiester linkages between compatible DNA ends.",
+    "optionRationales": [
+      "Synthesizes RNA.",
+      "Hydrolyses starch.",
+      "Correct joining enzyme.",
+      "Cuts DNA at recognition sequences."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "DNA fragment joining",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-036",
+    "expectedStem": "Bt crops express insecticidal proteins derived from which organism?",
+    "expectedOptions": [
+      "Rhizobium leguminosarum",
+      "Saccharomyces cerevisiae",
+      "Lactobacillus acidophilus",
+      "Bacillus thuringiensis"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "B. thuringiensis produces Cry proteins used against susceptible insects.",
+    "expectedChapterId": "ap26-botany-biotech",
+    "expectedConceptId": "ap26-botany-biotech-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Cry proteins used in Bt crops derive from Bacillus thuringiensis.",
+    "optionRationales": [
+      "Nitrogen-fixing symbiont.",
+      "Fermentation yeast.",
+      "Lactic-acid bacterium.",
+      "Correct bacterial source."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Bt insecticidal proteins",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          4
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-037",
+    "expectedStem": "Why is a biosafety assessment needed before environmental release of a genetically modified crop?",
+    "expectedOptions": [
+      "To evaluate possible effects on health and ecosystems",
+      "To guarantee all plants have identical yields",
+      "To eliminate all mutations in nature",
+      "To replace field trials with advertising"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Risk assessment examines traits and plausible effects on organisms, gene flow and environment.",
+    "expectedChapterId": "ap26-botany-biotech",
+    "expectedConceptId": "ap26-botany-biotech-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "Assessment examines trait-specific risks and potential health/ecological impacts.",
+    "optionRationales": [
+      "Correct risk-evaluation goal.",
+      "Cannot guarantee yields.",
+      "Natural mutation cannot be eliminated.",
+      "Evidence requires actual testing, not advertising."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Biosafety before crop release",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          4
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-038",
+    "expectedStem": "What property enables a single suitable plant cell to regenerate a whole plant under appropriate culture conditions?",
+    "expectedOptions": [
+      "Plasmolysis",
+      "Totipotency",
+      "Photoperiodism",
+      "Transpiration"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Totipotency is the capacity of a cell to regenerate a complete organism under suitable conditions.",
+    "expectedChapterId": "ap26-botany-welfare",
+    "expectedConceptId": "ap26-botany-welfare-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Totipotency is ability of suitable cells to give rise to a whole plant under appropriate conditions.",
+    "optionRationales": [
+      "Water loss causing protoplast shrinkage.",
+      "Correct regenerative capacity.",
+      "Response to day length.",
+      "Water vapour loss."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Plant-cell regenerative potential",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          4
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-039",
+    "expectedStem": "Which microorganism commonly ferments sugar to ethanol in bread and brewing?",
+    "expectedOptions": [
+      "Plasmodium",
+      "Rhizopus only",
+      "Saccharomyces cerevisiae",
+      "Nostoc"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Yeast converts sugars into ethanol and carbon dioxide during alcoholic fermentation.",
+    "expectedChapterId": "ap26-botany-welfare",
+    "expectedConceptId": "ap26-botany-welfare-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Saccharomyces cerevisiae converts sugars into ethanol and CO₂.",
+    "optionRationales": [
+      "Malaria parasite.",
+      "Some molds ferment substrates but this is not the usual bread and brewing yeast.",
+      "Correct common yeast.",
+      "Cyanobacterium."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Alcoholic fermentation by yeast",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          4
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-040",
+    "expectedStem": "What is the usual effect of effective secondary biological sewage treatment on BOD?",
+    "expectedOptions": [
+      "It increases BOD indefinitely",
+      "It leaves BOD unchanged by definition",
+      "It converts all water to oxygen",
+      "It decreases BOD"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Microbes degrade biodegradable organic matter, reducing oxygen demand.",
+    "expectedChapterId": "ap26-botany-welfare",
+    "expectedConceptId": "ap26-botany-welfare-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Microbial breakdown of biodegradable organics reduces biochemical oxygen demand.",
+    "optionRationales": [
+      "Effective treatment does not indefinitely increase demand.",
+      "BOD is measured, not fixed by definition.",
+      "Water is not converted entirely to oxygen.",
+      "Correct lower organic oxygen demand."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Biological sewage treatment and BOD",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          4
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-025",
+    "expectedStem": "Which nephron region is the main site of bulk reabsorption of filtered glucose in healthy humans?",
+    "expectedOptions": [
+      "Proximal convoluted tubule",
+      "Bowman's capsule",
+      "Glomerulus",
+      "Distal convoluted tubule only"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Transporters in the proximal tubule normally reclaim nearly all filtered glucose below their transport maximum.",
+    "expectedChapterId": "ap26-zoology-physiology-2",
+    "expectedConceptId": "ap26-zoology-physiology-2-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Proximal tubular sodium-glucose cotransport normally reclaims almost all filtered glucose below transport capacity.",
+    "optionRationales": [
+      "Correct main site.",
+      "Receives filtrate.",
+      "Filters plasma.",
+      "Not main glucose reabsorption site."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Renal glucose reabsorption",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-026",
+    "expectedStem": "How does increased ADH normally affect the collecting duct?",
+    "expectedOptions": [
+      "Stops blood flow to glomeruli",
+      "Increases water permeability",
+      "Eliminates water reabsorption",
+      "Increases glucose filtration"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "ADH promotes aquaporin insertion, allowing more water reabsorption and concentrating urine.",
+    "expectedChapterId": "ap26-zoology-physiology-2",
+    "expectedConceptId": "ap26-zoology-physiology-2-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "ADH stimulates insertion of aquaporin-2 channels, increasing water permeability.",
+    "optionRationales": [
+      "Does not normally stop glomerular blood flow.",
+      "Correct water permeability effect.",
+      "Opposite effect.",
+      "Glucose filtration is not the direct collecting-duct action."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "ADH action on collecting duct",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-027",
+    "expectedStem": "Which protein forms the main thin filaments in skeletal muscle sarcomeres?",
+    "expectedOptions": [
+      "Keratin",
+      "Collagen",
+      "Actin",
+      "Myosin"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Thin filaments are principally actin with regulatory proteins; myosin forms thick filaments.",
+    "expectedChapterId": "ap26-zoology-physiology-3",
+    "expectedConceptId": "ap26-zoology-physiology-3-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Thin filaments contain actin, tropomyosin and troponin; thick filaments contain myosin.",
+    "optionRationales": [
+      "Intermediate filament protein.",
+      "Extracellular structural protein.",
+      "Correct principal thin-filament protein.",
+      "Principal thick-filament protein."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Sarcomere filament composition",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-028",
+    "expectedStem": "The human elbow is primarily which type of synovial joint?",
+    "expectedOptions": [
+      "Ball and socket",
+      "Saddle",
+      "Pivot only",
+      "Hinge"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The humeroulnar articulation mainly allows flexion and extension like a hinge.",
+    "expectedChapterId": "ap26-zoology-physiology-3",
+    "expectedConceptId": "ap26-zoology-physiology-3-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "The main elbow articulation permits flexion and extension, a hinge mechanism.",
+    "optionRationales": [
+      "Hip and shoulder examples.",
+      "Thumb carpometacarpal joint example.",
+      "Proximal radioulnar articulation pivots but not main elbow flexion joint.",
+      "Correct main articulation."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Humeroulnar joint classification",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-029",
+    "expectedStem": "At a typical chemical synapse, which event triggers neurotransmitter release from the presynaptic terminal?",
+    "expectedOptions": [
+      "Entry of Ca²⁺ through voltage-gated channels",
+      "Exit of all sodium ions from the neuron",
+      "DNA replication",
+      "Breakdown of the postsynaptic nucleus"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Depolarisation opens calcium channels; calcium promotes synaptic vesicle fusion.",
+    "expectedChapterId": "ap26-zoology-physiology-3",
+    "expectedConceptId": "ap26-zoology-physiology-3-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Depolarization opens presynaptic voltage-gated calcium channels; calcium drives vesicle fusion.",
+    "optionRationales": [
+      "Correct trigger.",
+      "Does not trigger exocytosis by total sodium loss.",
+      "DNA replication is unrelated.",
+      "Postsynaptic nucleus does not break down."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Calcium-triggered neurotransmitter release",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-030",
+    "expectedStem": "Which pancreatic cells secrete insulin?",
+    "expectedOptions": [
+      "Delta cells",
+      "Beta cells",
+      "Alpha cells",
+      "Acinar cells"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Islet beta cells secrete insulin in response to increased blood glucose.",
+    "expectedChapterId": "ap26-zoology-physiology-4",
+    "expectedConceptId": "ap26-zoology-physiology-4-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Islet beta cells synthesize and release insulin.",
+    "optionRationales": [
+      "Delta cells secrete somatostatin.",
+      "Correct cell type.",
+      "Alpha cells secrete glucagon.",
+      "Acinar cells secrete digestive enzymes."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Pancreatic endocrine cells",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-031",
+    "expectedStem": "Which cells differentiate into antibody-secreting plasma cells?",
+    "expectedOptions": [
+      "Platelets",
+      "Neutrophils",
+      "B lymphocytes",
+      "Erythrocytes"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Activated B cells can become plasma cells that secrete specific antibodies.",
+    "expectedChapterId": "ap26-zoology-physiology-4",
+    "expectedConceptId": "ap26-zoology-physiology-4-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Activated B lymphocytes differentiate into plasma cells that secrete antibodies.",
+    "optionRationales": [
+      "Clotting fragments.",
+      "Innate phagocytes.",
+      "Correct adaptive lymphocyte lineage.",
+      "Oxygen-transport cells."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Antibody-secreting cell lineage",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-032",
+    "expectedStem": "Why does a booster vaccine often produce a faster immune response than the first dose?",
+    "expectedOptions": [
+      "All pathogens are permanently absent",
+      "Red blood cells produce antibodies",
+      "Vaccines suppress antigen recognition",
+      "Memory lymphocytes respond to the antigen"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Immunological memory enables a more rapid and often stronger secondary adaptive response.",
+    "expectedChapterId": "ap26-zoology-physiology-4",
+    "expectedConceptId": "ap26-zoology-physiology-4-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Memory lymphocytes generated during earlier exposure respond more rapidly on re-exposure.",
+    "optionRationales": [
+      "Pathogens need not be absent.",
+      "Red cells do not make antibodies.",
+      "Vaccines prime recognition.",
+      "Correct memory mechanism."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Secondary adaptive immune response",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-033",
+    "expectedStem": "Where does fertilisation normally occur in the human female reproductive tract?",
+    "expectedOptions": [
+      "Ampulla of the uterine tube, commonly near the isthmus",
+      "Cervix",
+      "Vagina",
+      "Uterine fundus"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Fertilisation typically occurs in the ampullary region of the oviduct.",
+    "expectedChapterId": "ap26-zoology-reproduction",
+    "expectedConceptId": "ap26-zoology-reproduction-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Fertilisation usually occurs in ampullary/ampullary-isthmic region of uterine tube.",
+    "optionRationales": [
+      "Correct typical site.",
+      "Cervix connects uterus and vagina.",
+      "Not usual site.",
+      "Implantation is normally uterine, not fertilisation."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Site of human fertilisation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-034",
+    "expectedStem": "What does IVF mean in assisted reproduction?",
+    "expectedOptions": [
+      "Artificial induction of menopause",
+      "Fertilisation of an oocyte outside the body",
+      "Fertilisation exclusively in the uterus",
+      "Removal of all ovarian follicles"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "In vitro fertilisation combines gametes outside the body before possible embryo transfer.",
+    "expectedChapterId": "ap26-zoology-reproduction",
+    "expectedConceptId": "ap26-zoology-reproduction-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Gametes are combined outside the body under laboratory conditions, with possible subsequent embryo transfer.",
+    "optionRationales": [
+      "Not menopause induction.",
+      "Correct meaning of in vitro.",
+      "Not exclusively inside uterus.",
+      "Follicles are not all removed."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "In vitro fertilisation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          7
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-035",
+    "expectedStem": "An unaffected carrier mother for an X-linked recessive condition has an unaffected father of her children. What proportion of sons is expected to inherit the condition?",
+    "expectedOptions": [
+      "0",
+      "1",
+      "1/2",
+      "1/4"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Sons receive Y from their father and one maternal X; half are expected to receive the affected allele.",
+    "expectedChapterId": "ap26-zoology-genetics",
+    "expectedConceptId": "ap26-zoology-genetics-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Carrier mother transmits either maternal X with probability .5; sons inherit Y from father.",
+    "optionRationales": [
+      "Some sons inherit affected allele.",
+      "Only half expected, not all.",
+      "Correct conditional proportion among sons.",
+      "Fraction of all children if equal sex ratio, not sons."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "X-linked recessive inheritance",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-036",
+    "expectedStem": "Which chromosomal change usually causes Down syndrome?",
+    "expectedOptions": [
+      "Monosomy X",
+      "Trisomy 18",
+      "Deletion of every autosome",
+      "Trisomy 21"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Most cases result from an extra copy of chromosome 21.",
+    "expectedChapterId": "ap26-zoology-genetics",
+    "expectedConceptId": "ap26-zoology-genetics-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Most cases are trisomy 21, extra chromosome 21 material.",
+    "optionRationales": [
+      "Typical Turner syndrome.",
+      "Edwards syndrome.",
+      "Loss of all autosomes is not viable.",
+      "Correct common chromosomal change."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Chromosomal cause of Down syndrome",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-037",
+    "expectedStem": "Homologous forelimb structures of a whale and a bat primarily indicate what?",
+    "expectedOptions": [
+      "Common ancestry",
+      "Identical current function",
+      "No evolutionary relationship",
+      "Absence of natural selection"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Shared underlying anatomy reflects inheritance from a common ancestor despite different functions.",
+    "expectedChapterId": "ap26-zoology-evolution",
+    "expectedConceptId": "ap26-zoology-evolution-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Similar skeletal plan despite functional divergence reflects descent from common ancestor.",
+    "optionRationales": [
+      "Correct evolutionary inference.",
+      "Whale swimming and bat flight differ.",
+      "Contradicts homology.",
+      "Homology does not rule out selection."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Homologous structures and ancestry",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-038",
+    "expectedStem": "In a Hardy–Weinberg population, recessive phenotype frequency is .09. Find the recessive allele frequency.",
+    "expectedOptions": [
+      "0.7",
+      "0.3",
+      "0.09",
+      "0.91"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "For a recessive phenotype, q²=.09; q=√.09=.3.",
+    "expectedChapterId": "ap26-zoology-evolution",
+    "expectedConceptId": "ap26-zoology-evolution-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Recessive phenotype q²=.09, so q=.3.",
+    "optionRationales": [
+      "Dominant allele frequency p.",
+      "Correct square root of recessive phenotype frequency.",
+      "Recessive phenotype frequency.",
+      "Complement of phenotype frequency, not allele frequency."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hardy-Weinberg allele frequency",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-039",
+    "expectedStem": "What is the main purpose of artificial insemination in animal breeding?",
+    "expectedOptions": [
+      "Eliminate inheritance",
+      "Replace animal nutrition",
+      "Introduce selected semen into a female reproductive tract",
+      "Produce embryos without gametes"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "It permits controlled breeding using semen from selected males.",
+    "expectedChapterId": "ap26-zoology-applied",
+    "expectedConceptId": "ap26-zoology-applied-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Selected semen is introduced into female reproductive tract to control parentage without natural mating.",
+    "optionRationales": [
+      "Inheritance is retained.",
+      "Nutrition still required.",
+      "Correct method.",
+      "Fertilisation still needs gametes."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Artificial insemination in breeding",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-040",
+    "expectedStem": "Which diagnostic technique records electrical activity of the brain from electrodes placed on the scalp?",
+    "expectedOptions": [
+      "ECG",
+      "MRI",
+      "ELISA",
+      "EEG"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Electroencephalography (EEG) records electrical activity of the brain via scalp electrodes. ECG records cardiac electrical activity, MRI produces images, and ELISA detects specific antigens or antibodies.",
+    "expectedChapterId": "ap26-zoology-applied",
+    "expectedConceptId": "ap26-zoology-applied-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "EEG records brain electrical potential differences through scalp electrodes.",
+    "optionRationales": [
+      "ECG records cardiac electrical activity.",
+      "MRI produces anatomical or functional images using magnetic resonance.",
+      "ELISA detects antigen or antibody by immunoassay.",
+      "Correct brain electrical recording."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Electrical recording of cerebral activity",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          8
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  }
+]
