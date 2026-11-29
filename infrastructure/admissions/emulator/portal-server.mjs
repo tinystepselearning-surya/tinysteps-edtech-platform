@@ -24,7 +24,7 @@ export function createPortalServer(service){
    if(req.method==='GET'&&Object.hasOwn(assets,req.url)){
     const [file,type]=assets[req.url];const contents=await readFile(new URL('./'+file,import.meta.url));res.writeHead(200,{...headers,'Content-Type':type});res.end(contents);return;
    }
-   if(req.method!=='POST'||!['/surya/api/login','/surya/api/list','/surya/api/detail','/surya/api/command'].includes(req.url)){send(res,404,{error:'Not found'});return;}
+   if(req.method!=='POST'||!['/surya/api/login','/surya/api/list','/surya/api/detail','/surya/api/command','/surya/api/delegation-state','/surya/api/delegate','/surya/api/audit'].includes(req.url)){send(res,404,{error:'Not found'});return;}
    if(req.headers.origin!==origin){send(res,403,{error:'Request denied'});return;}
    if(inflight>=8){send(res,429,{error:'Try again'});return;}
    inflight++;
@@ -46,6 +46,9 @@ export function createPortalServer(service){
     const token=match[1];let result;
     if(req.url.endsWith('/list'))result=await service.list(token,input);
     else if(req.url.endsWith('/detail')){if(!exact(input,['personId']))throw Error('Invalid detail');result=await service.detail(token,input.personId);}
+    else if(req.url.endsWith('/delegation-state')){if(!exact(input,['personId']))throw Error('Invalid detail');result=await service.delegationState(token,input.personId);}
+    else if(req.url.endsWith('/delegate'))result=await service.delegate(token,input);
+    else if(req.url.endsWith('/audit'))result=await service.auditHistory(token,input);
     else result=await service.execute(token,input);
     send(res,200,result);
    }catch{send(res,403,{error:'Operation unavailable. Check access or refresh the selected record. Retry an uncertain command with the same request key.'});}
