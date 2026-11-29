@@ -220,6 +220,13 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  assert.equal(await motionTab.locator('.sr-hero-stats strong').innerText(),'9');
  assert.equal(await motionTab.locator('.sr-hero-campus-link span').innerText(),'Offline campuses across Hyderabad');
  assert.equal(await motionTab.locator('.sr-hero-campus-link').getAttribute('href'),'/sri-rama/campuses/');
+ for(const path of ['/sri-rama/','/sri-rama/programmes/']){
+  await motionTab.goto(origin+path);const card=motionTab.locator('.sr-pathway-tg-eapcet');
+  assert.equal(await card.count(),1);assert.equal(await card.locator('strong').innerText(),'EAPCET (TG & AP)');
+  assert.equal(await card.locator('.sr-pathway-label').innerText(),'TELANGANA & ANDHRA PRADESH');
+  assert.match(await card.innerText(),/ask our admissions team about AP EAPCET options/);
+  assert.equal(await card.getAttribute('href'),'/sri-rama/programmes/tg-eapcet/');
+ }
  await motionContext.close();
  // Compact overview only. Measure real layout with motion disabled, no screenshots.
  for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[1440,900]]){

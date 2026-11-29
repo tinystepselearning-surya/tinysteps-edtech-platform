@@ -12,3 +12,5 @@ R04 owner review: enlarged artwork using a tighter SVG viewBox while retaining e
 Keep the cropped SVG viewBox origin at zero and translate the complete artwork group, preserving CSS transform-box orbit pivots and exact collision geometry. Small-screen spacing tightened to maintain measured artwork prominence.
 
 First R04 CI found the intrinsic SVG sizing intercepted programme link hover. Make the artwork block the sole sizing owner, position SVG absolutely within its reserved space, clip only decorative overflow, disable decorative pointer capture. Keep all real link hover tests and measured occupancy checks. Re-run CI.
+
+Owner local review: align shared academic pathway card on overview and programme directory to EAPCET (TG & AP), region label Telangana & Andhra Pradesh, and AP guidance wording. Preserve the verified TG detail link and route reachability; AP is an enquiry, not a published institutional offering. Previous exact head 821805d passed all four CI workflows. New label and link checks added; fresh CI required. No merge or deployment yet.
