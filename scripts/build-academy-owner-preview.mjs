@@ -27,13 +27,10 @@ const safeMarkup=h=>{
 // Student release changes only presentation labels, never questions, marking rules or academic status.
 function studentCopyPlugin(){
  const edits={
+ // Advanced public copy is now authored directly in the component. Keep only the student not-found metadata transformation.
  'apps/academy-public/src/AdvancedProgramme.tsx':[
- ['ACADEMIC DEVELOPMENT PREVIEW','INDEPENDENT SELF-STUDY'],
- ['Development only · no indexing · draft academic content · no production release','Provisional self-study · Historical 2026 reference · Faculty review pending'],
- ['This is an independent academic development preview based on','These are independent self-study resources based on'],
- ['must be reconciled with official publications before release','remain subject to reconciliation with official publications'],
- ['Preview page not found','Page not found'],
- ['Advanced preview not found','Advanced page not found']],
+ ['Advanced preview not found','Advanced page not found'],
+ ['Unknown development preview route.','Unknown learning resource.']],
  'apps/tg-eapcet-academy/src/main.tsx':[
  ['>Internal review<','>Self-study<'],
  ['Draft academic resources · Not for public release · No payment or account required','Original provisional learning resources · Faculty review pending · No payment or account required'],
@@ -58,7 +55,7 @@ function studentCopyPlugin(){
  ['Chemistry resource review','Chemistry practice'],
  ["e('p','Review queue: '+u.reviewQueue)","e('p','Historical scope; independent review pending')"]]
  };
- return {name:'student-release-copy',enforce:'pre',transform(s,id){const key=Object.keys(edits).find(k=>id.endsWith('/'+k));if(!key)return;for(const [from,to] of edits[key]){if(!s.includes(from))throw Error('Student copy drift: '+key+' '+from);s=s.replaceAll(from,to);}return s;},transformIndexHtml(h){return h.replaceAll('NEET UG · LOCAL REVIEW','NEET UG · SELF-STUDY').replaceAll('Local review · historical','Independent self-study · historical').replaceAll('Educational review only.','Educational self-study.').replaceAll('This local interactive review requires JavaScript.','This interactive learning workspace requires JavaScript.').replaceAll('NEET UG review experience','NEET UG self-study experience').replaceAll(' · Internal review','').replaceAll(' — review</title>','</title>').replaceAll(' · Draft Test Centre',' · Free Test Centre');}};
+ return {name:'student-release-copy',enforce:'pre',transform(s,id){const key=Object.keys(edits).find(k=>id.endsWith('/'+k));if(!key)return;if(key==='apps/academy-public/src/AdvancedProgramme.tsx'){assert.ok(s.includes('academy-public-indexing')&&s.includes('academy-owner-preview')&&s.includes('!publicRelease&&<div className="ja-disclosure">'),'Advanced public/review disclosure guard missing');assert.doesNotMatch(s,/ACADEMIC DEVELOPMENT PREVIEW|Development only · no indexing|no production release/,'Obsolete Advanced public copy');}for(const [from,to] of edits[key]){if(!s.includes(from))throw Error('Student copy drift: '+key+' '+from);s=s.replaceAll(from,to);}return s;},transformIndexHtml(h){return h.replaceAll('NEET UG · LOCAL REVIEW','NEET UG · SELF-STUDY').replaceAll('Local review · historical','Independent self-study · historical').replaceAll('Educational review only.','Educational self-study.').replaceAll('This local interactive review requires JavaScript.','This interactive learning workspace requires JavaScript.').replaceAll('NEET UG review experience','NEET UG self-study experience').replaceAll(' · Internal review','').replaceAll(' — review</title>','</title>').replaceAll(' · Draft Test Centre',' · Free Test Centre');}};
 }
 
 export async function buildProgrammeSubtrees({root,out,student=false}){

@@ -1,8 +1,8 @@
 {
   "scope": "ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT",
   "priorAcceptedSource": "702f5ef48c56b237a36ab40b3550f7f9fee26536",
-  "baselineMain": "11cbefdae221e3005c26ddc168e8c5828a34ecfc",
-  "baselineTree": "e98bcff4f46c34913040bde7179ddb859d41d598",
+  "baselineMain": "9f680625ac2a7b4e3b8f4ce2667e58f92ff9deeb",
+  "baselineTree": "e67b7643a3519e067f6f84c125d64ad8d3edec84",
   "priorAcceptedChanges": [
     ".github/pull_request_template.md",
     ".github/workflows/academy-responsive.yml",
@@ -40,6 +40,7 @@
     "docs/architecture/ADMISSIONS_AR09_AR11_PUBLICATION_REHEARSAL.md",
     "docs/architecture/ADMISSIONS_AR12_MAIN_CONSOLIDATION.md",
     "docs/architecture/ADMISSIONS_AR13A_EVIDENCE_COMPARISON.md",
+    "docs/architecture/ADMISSIONS_AR13B_ACHIEVEMENTS_POLISH.md",
     "docs/architecture/ADMISSIONS_HOMEPAGE_PROGRAMME_SHORTCUTS.md",
     "docs/architecture/EDX_ACADEMY_R03_RESPONSIVE_LANDING.md",
     "docs/architecture/EDX_ACADEMY_R04_PLATFORM_HOME.md",
@@ -93,6 +94,8 @@
     ".github/workflows/academy-r05-production-audit.yml",
     ".github/workflows/academy-unified-public.yml",
     "apps/academy-public/src/AcademyHome.tsx",
+    "apps/academy-public/src/AdvancedAssessment.tsx",
+    "apps/academy-public/src/AdvancedLab.tsx",
     "apps/academy-public/src/AdvancedProgramme.tsx",
     "apps/academy-public/src/PublicAcademy.tsx",
     "apps/master-data-lab/src/ScienceModels.tsx",
@@ -104,6 +107,7 @@
     "scripts/academy-r05-academic-evidence.mjs",
     "scripts/academy-r05-production-audit.mjs",
     "scripts/academy-unified-public-smoke.mjs",
+    "scripts/build-academy-owner-preview.mjs",
     "scripts/build-academy-unified-public.mjs",
     "tests/academy-public-indexing.test.mjs",
     "tests/academy-r05-production-audit.test.mjs"
