@@ -2318,23 +2318,23 @@
       "unitId": "neet26-biology-02",
       "chapterId": "neet-bio-flowering-plant-anatomy",
       "conceptId": "neet-bio-flowering-plant-anatomy-02",
-      "stem": "In a typical monocot root, how does the number of xylem poles compare with the usual dicot root pattern?",
+      "stem": "Which combination of xylem arrangement and pith development is typical of a monocot root compared with a typical dicot root?",
       "choices": [
         {
-          "text": "Monocot roots always lack vascular tissue",
-          "rationale": "They contain xylem and phloem."
+          "text": "Few xylem poles and a small or absent pith",
+          "rationale": "This combination is more typical of a dicot root."
         },
         {
-          "text": "Dicot roots always possess hundreds of xylem poles",
-          "rationale": "Typical dicot roots have fewer poles."
+          "text": "Many xylem poles and a small or absent pith",
+          "rationale": "Typical monocot roots have a well-developed central pith."
         },
         {
           "text": "Monocot roots commonly have many xylem poles and a prominent pith",
           "rationale": "A polyarch arrangement is a typical monocot-root feature."
         },
         {
-          "text": "Monocot roots lack a cortex",
-          "rationale": "A cortex is generally present."
+          "text": "Few xylem poles and a prominent pith",
+          "rationale": "Typical monocot roots are polyarch rather than having few xylem poles."
         }
       ],
       "correct": 2,
@@ -2408,23 +2408,23 @@
       "unitId": "neet26-biology-05",
       "chapterId": "neet-bio-excretion",
       "conceptId": "neet-bio-excretion-07",
-      "stem": "What term refers to abnormally high accumulation of urea and other nitrogenous wastes in blood associated with renal dysfunction?",
+      "stem": "Which term describes the clinical syndrome caused by retention of uraemic toxins in advanced kidney dysfunction, rather than merely elevated blood nitrogenous waste concentrations?",
       "choices": [
         {
-          "text": "Hypoglycaemia",
-          "rationale": "This means low blood glucose."
+          "text": "Azotaemia",
+          "rationale": "Azotaemia describes elevated nitrogenous waste concentrations in blood and need not cause the clinical syndrome."
         },
         {
           "text": "Uraemia",
-          "rationale": "Impaired renal clearance can cause retention of nitrogenous wastes."
+          "rationale": "Uraemia is the clinical syndrome arising from retained toxins and associated metabolic disturbances in severe kidney dysfunction."
         },
         {
-          "text": "Bradycardia",
-          "rationale": "This means abnormally slow heart rate."
+          "text": "Haematuria",
+          "rationale": "Haematuria denotes blood in urine."
         },
         {
-          "text": "Hyperventilation",
-          "rationale": "This refers to increased ventilation relative to metabolic need."
+          "text": "Proteinuria",
+          "rationale": "Proteinuria denotes excess protein in urine."
         }
       ],
       "correct": 1,
