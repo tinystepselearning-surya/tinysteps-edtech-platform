@@ -616,9 +616,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
  }
  // P06B: separate tenant onboarding and partnership review authority.
  const normalizedName=s=>s.toLowerCase().replace(/ +/g,' ');
- const fictionalName=(s,prefix)=>typeof s==='string'&&s===s.trim()&&new RegExp('^Sample '+prefix+' [A-Za-z][A-Za-z0-9 -]{0,39}
-}
-).test(s);
+ const fictionalName=(s,prefix)=>typeof s==='string'&&s===s.trim()&&(prefix==='School'?/^Sample School [A-Za-z][A-Za-z0-9 -]{0,39}$/:/^Sample Campus [A-Za-z][A-Za-z0-9 -]{0,39}$/).test(s);
  async function domainGrant(tx,t,permission){
   const a=await actor(tx,t),key=hash(JSON.stringify([a.personId,a.tenantId,permission]));
   const g=await get(tx,'reviewInstitutionDomainGrants',key);
