@@ -1,0 +1,2388 @@
+[
+  {
+    "id": "ap26-bank-math-021",
+    "expectedStem": "What is the fundamental period of sin(3x)?",
+    "expectedOptions": [
+      "2π/3",
+      "3π",
+      "π/3",
+      "2π"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The argument must increase by 2π, so x increases by 2π/3.",
+    "expectedChapterId": "ap26-mathematics-trig-ratios",
+    "expectedConceptId": "ap26-mathematics-trig-ratios-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "mathematics",
+    "reason": "sin(3(x+T))=sin(3x) for all x at smallest T=2π/3.",
+    "optionRationales": [
+      "Correct fundamental period.",
+      "Not the smallest period or an integer multiple of 2π/3.",
+      "Changes the sign in general.",
+      "A period but not fundamental."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Period of a scaled sine function",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-022",
+    "expectedStem": "If sin θ=3/5 and θ is acute, find sin 2θ.",
+    "expectedOptions": [
+      "12/25",
+      "24/25",
+      "7/25",
+      "3/5"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "cos θ=4/5, so 2sin θ cos θ=24/25.",
+    "expectedChapterId": "ap26-mathematics-trig-ratios",
+    "expectedConceptId": "ap26-mathematics-trig-ratios-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "cosθ=4/5 since acute; 2sinθcosθ=24/25.",
+    "optionRationales": [
+      "Omits factor two.",
+      "Correct product doubled.",
+      "This is cos2θ.",
+      "Original sine."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Double-angle sine",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-023",
+    "expectedStem": "How many solutions of sin x=1/2 lie in [0,2π)?",
+    "expectedOptions": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "They are π/6 and 5π/6.",
+    "expectedChapterId": "ap26-mathematics-trig-equations",
+    "expectedConceptId": "ap26-mathematics-trig-equations-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "The reference angle π/6 yields x=π/6 and 5π/6.",
+    "optionRationales": [
+      "Only two solutions.",
+      "Not four because sine positive only in quadrants I and II.",
+      "Correct count.",
+      "Misses quadrant II."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Sine equation in one period",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-024",
+    "expectedStem": "Solve cos 2x=0 for x in [0,π/2).",
+    "expectedOptions": [
+      "π/2",
+      "0",
+      "π/8",
+      "π/4"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "2x lies in [0,π), so 2x=π/2 and x=π/4.",
+    "expectedChapterId": "ap26-mathematics-trig-equations",
+    "expectedConceptId": "ap26-mathematics-trig-equations-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "2x lies in [0,π); the sole zero is π/2, hence x=π/4.",
+    "optionRationales": [
+      "Excluded endpoint, and cosπ≠0.",
+      "cos0=1.",
+      "cosπ/4≠0.",
+      "Correct solution."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cosine equation",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-025",
+    "expectedStem": "Evaluate arcsin(−1/2) in its principal range.",
+    "expectedOptions": [
+      "−π/6",
+      "7π/6",
+      "−5π/6",
+      "π/6"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The principal arcsine range is [−π/2,π/2]; −π/6 has sine −1/2.",
+    "expectedChapterId": "ap26-mathematics-inverse-trig",
+    "expectedConceptId": "ap26-mathematics-inverse-trig-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "mathematics",
+    "reason": "arcsin takes values in [−π/2,π/2]; sin(−π/6)=−1/2.",
+    "optionRationales": [
+      "Correct principal angle.",
+      "Outside principal range.",
+      "Outside principal range.",
+      "Sine is positive."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Principal inverse sine",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-026",
+    "expectedStem": "Evaluate arctan 1 + arctan(−1/√3).",
+    "expectedOptions": [
+      "π/6",
+      "π/12",
+      "5π/12",
+      "−π/12"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The principal angles are π/4 and −π/6, whose sum is π/12.",
+    "expectedChapterId": "ap26-mathematics-inverse-trig",
+    "expectedConceptId": "ap26-mathematics-inverse-trig-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "arctan1=π/4; arctan(−1/√3)=−π/6; sum=π/12.",
+    "optionRationales": [
+      "Wrong difference.",
+      "Correct difference.",
+      "Adds instead of subtracting.",
+      "Wrong sign."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Principal inverse tangent",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-027",
+    "expectedStem": "Evaluate sinh(ln 2).",
+    "expectedOptions": [
+      "1/2",
+      "2",
+      "3/4",
+      "5/4"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "sinh x=(eˣ−e⁻ˣ)/2; substitute 2 and 1/2 to obtain 3/4.",
+    "expectedChapterId": "ap26-mathematics-hyperbolic-functions",
+    "expectedConceptId": "ap26-mathematics-hyperbolic-functions-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "sinh(ln2)=(2−1/2)/2=3/4.",
+    "optionRationales": [
+      "This is e^(−ln2).",
+      "This is e^(ln2).",
+      "Correct evaluation.",
+      "This is cosh(ln2)."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hyperbolic sine definition",
+      "sourcePages": {
+        "engineering": [
+          1
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-028",
+    "expectedStem": "If sinh x=3/4 and x is real, find cosh x.",
+    "expectedOptions": [
+      "−5/4",
+      "1/4",
+      "7/4",
+      "5/4"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "cosh²x=1+9/16=25/16 and cosh x is positive.",
+    "expectedChapterId": "ap26-mathematics-hyperbolic-functions",
+    "expectedConceptId": "ap26-mathematics-hyperbolic-functions-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "cosh²x=1+sinh²x=25/16; cosh is positive for real x.",
+    "optionRationales": [
+      "Negative branch inadmissible.",
+      "Square root calculation incorrect.",
+      "Not the square root of 25/16.",
+      "Correct positive branch."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hyperbolic identity",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-029",
+    "expectedStem": "Two sides of a triangle measure 3 and 5 with included angle 60°. Find the third side.",
+    "expectedOptions": [
+      "√19",
+      "√34",
+      "√15",
+      "7"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Cosine rule: c²=9+25−2×3×5×1/2=19.",
+    "expectedChapterId": "ap26-mathematics-triangles",
+    "expectedConceptId": "ap26-mathematics-triangles-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "c²=9+25−2×3×5×1/2=19.",
+    "optionRationales": [
+      "Correct positive length.",
+      "Omits cosine cross term.",
+      "Cross term alone.",
+      "7 is not √19."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cosine rule",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-030",
+    "expectedStem": "Find the area of a triangle with sides 5 and 8 enclosing 30°.",
+    "expectedOptions": [
+      "5",
+      "10",
+      "20",
+      "40"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Area=(1/2)ab sin C=20×1/2=10.",
+    "expectedChapterId": "ap26-mathematics-triangles",
+    "expectedConceptId": "ap26-mathematics-triangles-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Area=(1/2)×5×8×sin30°=10.",
+    "optionRationales": [
+      "Applies the sine factor twice.",
+      "Correct half-product times sine.",
+      "Omits either half factor or sin30°.",
+      "Uses product of sides only."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Triangle area with included angle",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-031",
+    "expectedStem": "For a=(2,−1,3) and b=(1,4,−2), find 2a+b.",
+    "expectedOptions": [
+      "(5,−2,4)",
+      "(4,3,6)",
+      "(5,2,4)",
+      "(3,3,1)"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Double a to (4,−2,6), then add b componentwise.",
+    "expectedChapterId": "ap26-mathematics-vector-addition",
+    "expectedConceptId": "ap26-mathematics-vector-addition-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "2a=(4,−2,6); adding b=(1,4,−2) gives (5,2,4).",
+    "optionRationales": [
+      "Second component omits addition.",
+      "Not componentwise sum.",
+      "Correct all three components.",
+      "First component fails to double a."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Linear combination of vectors",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-032",
+    "expectedStem": "Find the midpoint of position vectors (1,2,3) and (5,−2,7).",
+    "expectedOptions": [
+      "(6,0,10)",
+      "(2,−2,2)",
+      "(3,2,5)",
+      "(3,0,5)"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Average each pair of components: (3,0,5).",
+    "expectedChapterId": "ap26-mathematics-vector-addition",
+    "expectedConceptId": "ap26-mathematics-vector-addition-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Average endpoints: ((1+5)/2,(2−2)/2,(3+7)/2)=(3,0,5).",
+    "optionRationales": [
+      "Sum, not average.",
+      "Half difference, not midpoint.",
+      "Incorrect y coordinate.",
+      "Correct component averages."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Midpoint position vector",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-033",
+    "expectedStem": "Find the area of the parallelogram formed by (2,0,0) and (0,3,0).",
+    "expectedOptions": [
+      "6",
+      "3",
+      "5",
+      "√13"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The magnitude of the cross product (0,0,6) is 6.",
+    "expectedChapterId": "ap26-mathematics-vector-products",
+    "expectedConceptId": "ap26-mathematics-vector-products-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "The vectors are perpendicular; area=2×3=6.",
+    "optionRationales": [
+      "Correct cross-product magnitude.",
+      "Only the second side length.",
+      "Sum of lengths.",
+      "Magnitude of diagonal."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Parallelogram vector area",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-034",
+    "expectedStem": "Find the scalar triple product of (1,0,0), (0,2,0), (0,0,3) in that order.",
+    "expectedOptions": [
+      "5",
+      "6",
+      "0",
+      "−6"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The cross product of the second and third vectors is (6,0,0); dot with the first gives 6.",
+    "expectedChapterId": "ap26-mathematics-vector-products",
+    "expectedConceptId": "ap26-mathematics-vector-products-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "a·(b×c)=(1,0,0)·(6,0,0)=6.",
+    "optionRationales": [
+      "Sum of two component magnitudes.",
+      "Correct oriented product.",
+      "Vectors are not coplanar.",
+      "Wrong orientation sign."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Scalar triple product",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-035",
+    "expectedStem": "Find the population variance of 2,4,6.",
+    "expectedOptions": [
+      "2",
+      "16/3",
+      "8/3",
+      "4"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Mean is 4; squared deviations are 4,0,4; divide their sum by 3.",
+    "expectedChapterId": "ap26-mathematics-dispersion",
+    "expectedConceptId": "ap26-mathematics-dispersion-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "Mean=4; squared deviations 4,0,4; divide sum 8 by 3.",
+    "optionRationales": [
+      "Not squared-deviation average.",
+      "Doubles the required result.",
+      "Correct population variance.",
+      "Sample variance with divisor 2."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Population variance",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-036",
+    "expectedStem": "A dataset has mean 40 and standard deviation 6. Find its coefficient of variation.",
+    "expectedOptions": [
+      "6.67%",
+      "24%",
+      "40%",
+      "15%"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "CV=(6/40)×100%=15%.",
+    "expectedChapterId": "ap26-mathematics-dispersion",
+    "expectedConceptId": "ap26-mathematics-dispersion-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "CV=100×6/40=15%.",
+    "optionRationales": [
+      "Inverts ratio incorrectly.",
+      "Not standard deviation divided by mean.",
+      "Mean itself, not CV.",
+      "Correct percentage."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Coefficient of variation",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-037",
+    "expectedStem": "A and B are mutually exclusive with probabilities .3 and .4. Find P(A∪B).",
+    "expectedOptions": [
+      "0.7",
+      "0.12",
+      "0.1",
+      "0.58"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Disjoint events have zero intersection, so add .3 and .4.",
+    "expectedChapterId": "ap26-mathematics-probability",
+    "expectedConceptId": "ap26-mathematics-probability-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "P(A∪B)=.3+.4−0=.7.",
+    "optionRationales": [
+      "Correct sum.",
+      "Product assumes independence, not disjoint union.",
+      "Difference of probabilities.",
+      "Subtracts .12 as though independent."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Addition rule for disjoint events",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-038",
+    "expectedStem": "P(A)=.5 and P(A∩B)=.2. Find P(B given A).",
+    "expectedOptions": [
+      "0.25",
+      "0.4",
+      "0.1",
+      "0.7"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Conditional probability is P(A∩B)/P(A)=.2/.5=.4.",
+    "expectedChapterId": "ap26-mathematics-probability",
+    "expectedConceptId": "ap26-mathematics-probability-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "P(B given A)=P(A∩B)/P(A)=.2/.5=.4.",
+    "optionRationales": [
+      "Not the required quotient.",
+      "Correct conditional probability.",
+      "Multiplies .2 by .5.",
+      "Not the conditional quotient."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Conditional probability",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-039",
+    "expectedStem": "X takes 0 and 4 with probabilities 1/4 and 3/4. Find E[X].",
+    "expectedOptions": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Weighted mean is 0×1/4+4×3/4=3.",
+    "expectedChapterId": "ap26-mathematics-random-variables",
+    "expectedConceptId": "ap26-mathematics-random-variables-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "E[X]=0×1/4+4×3/4=3.",
+    "optionRationales": [
+      "Unweighted mean of values.",
+      "Largest possible value, not mean.",
+      "Correct weighted mean.",
+      "Would arise from reversing probabilities."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Discrete expectation",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-math-040",
+    "expectedStem": "A binomial variable has n=8 and p=1/4. Find its variance.",
+    "expectedOptions": [
+      "2",
+      "6",
+      "0.75",
+      "1.5"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Variance=np(1−p)=8×1/4×3/4=1.5.",
+    "expectedChapterId": "ap26-mathematics-random-variables",
+    "expectedConceptId": "ap26-mathematics-random-variables-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "mathematics",
+    "reason": "np(1−p)=8×1/4×3/4=1.5.",
+    "optionRationales": [
+      "This is np, the mean.",
+      "This is n(1−p).",
+      "This is 1−p.",
+      "Correct variance."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Binomial variance",
+      "sourcePages": {
+        "engineering": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-014",
+    "expectedStem": "How many translational degrees of freedom does a monatomic ideal gas molecule have?",
+    "expectedOptions": [
+      "5",
+      "3",
+      "1",
+      "2"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Motion along three spatial axes contributes three translational degrees.",
+    "expectedChapterId": "ap26-physics-kinetic-theory",
+    "expectedConceptId": "ap26-physics-kinetic-theory-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "Three independent velocity components in three-dimensional space give three translational degrees.",
+    "optionRationales": [
+      "Includes extra rotational degrees for other gases.",
+      "Correct three directions.",
+      "Only one axis.",
+      "Only two axes."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Translational degrees of freedom",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-015",
+    "expectedStem": "Two tuning forks vibrate at 256 Hz and 260 Hz. Find beat frequency.",
+    "expectedOptions": [
+      "516 Hz",
+      "2 Hz",
+      "4 Hz",
+      "258 Hz"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Beat frequency is the absolute difference, 260−256.",
+    "expectedChapterId": "ap26-physics-waves",
+    "expectedConceptId": "ap26-physics-waves-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "Beat frequency=absolute difference=260−256=4 Hz.",
+    "optionRationales": [
+      "Sum of frequencies.",
+      "Half the difference.",
+      "Correct difference.",
+      "Mean frequency."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Beat frequency",
+      "sourcePages": {
+        "engineering": [
+          5
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-016",
+    "expectedStem": "An object is placed 30 cm in front of a converging lens of focal length 10 cm. Find real image distance.",
+    "expectedOptions": [
+      "20 cm",
+      "30 cm",
+      "5 cm",
+      "15 cm"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "1/v−1/u=1/f with u=−30 gives 1/v=1/10−1/30=1/15.",
+    "expectedChapterId": "ap26-physics-ray-optics",
+    "expectedConceptId": "ap26-physics-ray-optics-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "With u=−30 cm and f=+10 cm, 1/v=1/f+1/u=1/10−1/30=1/15.",
+    "optionRationales": [
+      "Not the reciprocal of 1/15.",
+      "Object distance, not image distance.",
+      "Would correspond to a different object position.",
+      "Correct real image distance."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Thin converging lens equation",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          10
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-017",
+    "expectedStem": "In Young's experiment, λ=600 nm, screen distance 1 m and slit separation 0.5 mm. Find fringe width.",
+    "expectedOptions": [
+      "1.2 mm",
+      "0.12 mm",
+      "12 mm",
+      "0.3 mm"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "β=λD/d=6×10⁻⁷/(5×10⁻⁴)=1.2×10⁻³ m.",
+    "expectedChapterId": "ap26-physics-wave-optics",
+    "expectedConceptId": "ap26-physics-wave-optics-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "β=λD/d=600×10⁻⁹/(.5×10⁻³)=.0012 m=1.2 mm.",
+    "optionRationales": [
+      "Correct conversion.",
+      "Tenfold too small.",
+      "Tenfold too large.",
+      "Uses incorrect slit separation factor."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Young interference fringe width",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-018",
+    "expectedStem": "Two charges repel with force F at separation r. What is force at 3r in same medium?",
+    "expectedOptions": [
+      "9F",
+      "F/9",
+      "F/3",
+      "3F"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Coulomb force scales inversely with squared separation.",
+    "expectedChapterId": "ap26-physics-charges",
+    "expectedConceptId": "ap26-physics-charges-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "F at 3r equals kq₁q₂/(3r)²=F/9.",
+    "optionRationales": [
+      "Inverts distance dependence.",
+      "Correct inverse-square result.",
+      "Assumes inverse-linear law.",
+      "Assumes direct-linear law."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Coulomb inverse-square relation",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-019",
+    "expectedStem": "A 10 μF capacitor is charged to 20 V. Find stored energy.",
+    "expectedOptions": [
+      "0.2 mJ",
+      "20 mJ",
+      "2 mJ",
+      "4 mJ"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "U=CV²/2=10×10⁻⁶×400/2=.002 J.",
+    "expectedChapterId": "ap26-physics-capacitors",
+    "expectedConceptId": "ap26-physics-capacitors-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "U=.5CV²=.5×10×10⁻⁶×400=.002 J=2 mJ.",
+    "optionRationales": [
+      "Tenfold too small.",
+      "Tenfold too large.",
+      "Correct stored energy.",
+      "Omits factor one half."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Energy stored in capacitor",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-020",
+    "expectedStem": "A 12 V ideal battery drives 3 Ω and 9 Ω resistors connected in series. Find circuit current.",
+    "expectedOptions": [
+      "4 A",
+      "3 A",
+      "12 A",
+      "1 A"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Total resistance is 12 Ω, so I=12/12=1 A.",
+    "expectedChapterId": "ap26-physics-current",
+    "expectedConceptId": "ap26-physics-current-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "R=3+9=12 Ω; I=12/12=1 A.",
+    "optionRationales": [
+      "Uses 3 Ω alone.",
+      "Does not use series total.",
+      "Assumes resistance 1 Ω.",
+      "Correct current."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Series resistor current",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-021",
+    "expectedStem": "A charge of magnitude 2 μC moves at 3×10⁴ m/s perpendicular to a 0.5 T field. Find magnetic force magnitude.",
+    "expectedOptions": [
+      "0.03 N",
+      "0.3 N",
+      "3 N",
+      "0.003 N"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "F=qvB=2×10⁻⁶×3×10⁴×.5=.03 N.",
+    "expectedChapterId": "ap26-physics-moving-charges",
+    "expectedConceptId": "ap26-physics-moving-charges-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "F=qvB sin90°=2×10⁻⁶×3×10⁴×.5=.03 N.",
+    "optionRationales": [
+      "Correct magnitude.",
+      "Tenfold too large.",
+      "Hundredfold too large.",
+      "Tenfold too small."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Magnetic force on a moving charge",
+      "sourcePages": {
+        "engineering": [
+          6
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-022",
+    "expectedStem": "Which material class is weakly repelled by a nonuniform magnetic field?",
+    "expectedOptions": [
+      "All magnetic materials",
+      "Diamagnetic",
+      "Paramagnetic",
+      "Ferromagnetic"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Diamagnetism produces an induced response opposing applied field.",
+    "expectedChapterId": "ap26-physics-magnetism",
+    "expectedConceptId": "ap26-physics-magnetism-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "A diamagnet develops induced magnetization opposing the applied field and is weakly repelled in a field gradient.",
+    "optionRationales": [
+      "Not all magnetic classes are repelled.",
+      "Correct class.",
+      "Paramagnets are weakly attracted.",
+      "Ferromagnets are strongly attracted in ordinary conditions."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Diamagnetic response",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-023",
+    "expectedStem": "Flux per turn through a 50-turn coil decreases uniformly from .04 Wb to .01 Wb in .1 s. Find induced emf magnitude.",
+    "expectedOptions": [
+      "150 V",
+      "0.15 V",
+      "15 V",
+      "1.5 V"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Faraday magnitude NΔΦ/Δt=50×.03/.1=15 V.",
+    "expectedChapterId": "ap26-physics-induction",
+    "expectedConceptId": "ap26-physics-induction-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "N times absolute flux change divided by time=50×.03/.1=15 V.",
+    "optionRationales": [
+      "Tenfold too large.",
+      "Hundredfold too small.",
+      "Correct emf.",
+      "Tenfold too small."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Faraday induction magnitude",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          11
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-024",
+    "expectedStem": "An ideal 100 Ω resistor is connected to a 200 V RMS AC supply. Find average power.",
+    "expectedOptions": [
+      "200 W",
+      "800 W",
+      "2 W",
+      "400 W"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "For pure resistance P=Vrms²/R=40000/100=400 W.",
+    "expectedChapterId": "ap26-physics-ac",
+    "expectedConceptId": "ap26-physics-ac-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "physics",
+    "reason": "P=V_rms²/R=200²/100=400 W.",
+    "optionRationales": [
+      "Not the square-law result.",
+      "Double counts RMS conversion.",
+      "This is RMS current numerically, not power.",
+      "Correct average power."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Average AC resistive power",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-phys-025",
+    "expectedStem": "Which has higher frequency than ultraviolet radiation?",
+    "expectedOptions": [
+      "X-rays",
+      "Visible red",
+      "Microwaves",
+      "Infrared"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "X-rays lie above ultraviolet in the electromagnetic frequency spectrum.",
+    "expectedChapterId": "ap26-physics-em-waves",
+    "expectedConceptId": "ap26-physics-em-waves-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "physics",
+    "reason": "X-rays have greater frequency than UV in the standard spectrum.",
+    "optionRationales": [
+      "Correct.",
+      "Red visible light has lower frequency.",
+      "Microwaves have lower frequency.",
+      "Infrared has lower frequency."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Electromagnetic frequency order",
+      "sourcePages": {
+        "engineering": [
+          7
+        ],
+        "agriculture-pharmacy": [
+          12
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-013",
+    "expectedStem": "What is the IUPAC name of CH₃CH(CH₃)CH₂CH₃?",
+    "expectedOptions": [
+      "2-Methylbutane",
+      "3-Methylbutane",
+      "2-Ethylpropane",
+      "Pent-1-ene"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "The longest chain has four carbons, numbered from the nearer branch to give methyl at C2.",
+    "expectedChapterId": "ap26-chemistry-organic",
+    "expectedConceptId": "ap26-chemistry-organic-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Longest chain has four carbons; number from nearer branch so methyl at 2.",
+    "optionRationales": [
+      "Correct longest chain and lowest locant.",
+      "Violates lowest locant rule.",
+      "Fails to choose longest chain.",
+      "Contains a double bond absent from formula."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Branched alkane nomenclature",
+      "sourcePages": {
+        "engineering": [
+          10
+        ],
+        "agriculture-pharmacy": [
+          15
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-014",
+    "expectedStem": "What fraction of the volume of an ideal FCC unit cell is occupied by identical touching spheres, approximately?",
+    "expectedOptions": [
+      "100%",
+      "74%",
+      "68%",
+      "52%"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "In FCC, four spheres occupy 4×(4πr³/3), and a=2√2r. Dividing by a³ gives π/(3√2)≈0.7405.",
+    "expectedChapterId": "ap26-chemistry-solid-state",
+    "expectedConceptId": "ap26-chemistry-solid-state-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Four spheres per cell, a=2√2r; fraction=4(4πr³/3)/(2√2r)³=π/(3√2)≈.7405.",
+    "optionRationales": [
+      "Interstices remain.",
+      "Correct FCC fraction.",
+      "Approximate BCC packing fraction.",
+      "Approximate simple cubic fraction."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "FCC packing efficiency",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-015",
+    "expectedStem": "Find molarity when 0.20 mol solute is dissolved to make 500 mL solution.",
+    "expectedOptions": [
+      "2.5 M",
+      "0.20 M",
+      "0.40 M",
+      "0.10 M"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "M=0.20/0.500=0.40 mol/L.",
+    "expectedChapterId": "ap26-chemistry-solutions",
+    "expectedConceptId": "ap26-chemistry-solutions-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "M=.20/.500=.40 mol/L.",
+    "optionRationales": [
+      "Inverts concentration ratio.",
+      "Assumes one litre.",
+      "Correct molarity.",
+      "Multiplies by .5 instead of dividing."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Molar concentration",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-016",
+    "expectedStem": "A first-order reaction has rate constant 0.10 s⁻¹. Find its half-life approximately.",
+    "expectedOptions": [
+      "10 s",
+      "0.0693 s",
+      "13.86 s",
+      "6.93 s"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "For first order, t½=ln2/k=0.693/0.10=6.93 s.",
+    "expectedChapterId": "ap26-chemistry-electro-kinetics",
+    "expectedConceptId": "ap26-chemistry-electro-kinetics-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "t½=ln2/k=.693/.10=6.93 s.",
+    "optionRationales": [
+      "Uses 1/k rather than ln2/k.",
+      "Multiplies by k.",
+      "Double the half-life.",
+      "Correct first-order result."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "First-order half-life",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-017",
+    "expectedStem": "The scattering of light by colloidal particles is called what?",
+    "expectedOptions": [
+      "Tyndall effect",
+      "Brownian motion",
+      "Osmosis",
+      "Electrolysis"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Colloidal particles scatter a beam of light, producing the Tyndall effect.",
+    "expectedChapterId": "ap26-chemistry-surface",
+    "expectedConceptId": "ap26-chemistry-surface-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Colloidal particles scatter incident light, making its path visible: Tyndall effect.",
+    "optionRationales": [
+      "Correct phenomenon.",
+      "Random particle motion.",
+      "Solvent transfer across a semipermeable membrane.",
+      "Electrical decomposition."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Colloidal light scattering",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          16
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-018",
+    "expectedStem": "Which concentration method is commonly used for sulfide ores?",
+    "expectedOptions": [
+      "Crystallisation of metal vapour",
+      "Froth flotation",
+      "Simple distillation",
+      "Sublimation"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Collectors make sulfide particles preferentially attach to air bubbles and separate in froth.",
+    "expectedChapterId": "ap26-chemistry-metallurgy",
+    "expectedConceptId": "ap26-chemistry-metallurgy-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Froth flotation preferentially wets sulfide ore particles with collector and carries them in froth.",
+    "optionRationales": [
+      "Not conventional concentration method.",
+      "Correct separation.",
+      "Separates by volatility, not ore flotation.",
+      "Not conventional sulfide concentration."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Concentration of sulfide ores",
+      "sourcePages": {
+        "engineering": [
+          11
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-019",
+    "expectedStem": "Which phosphorus allotrope consists of discrete P₄ molecules?",
+    "expectedOptions": [
+      "Red phosphorus polymer only",
+      "Metallic phosphorus ions",
+      "White phosphorus",
+      "Black phosphorus"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "White phosphorus contains tetrahedral P₄ molecules.",
+    "expectedChapterId": "ap26-chemistry-p-block",
+    "expectedConceptId": "ap26-chemistry-p-block-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "White phosphorus contains tetrahedral P₄ molecules.",
+    "optionRationales": [
+      "Red phosphorus is polymeric.",
+      "Not a discrete molecular allotrope.",
+      "Correct molecular allotrope.",
+      "Black phosphorus has extended layered structure."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Phosphorus allotropes",
+      "sourcePages": {
+        "engineering": [
+          12
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-020",
+    "expectedStem": "What is the oxidation state of Co in [Co(NH₃)₆]Cl₃?",
+    "expectedOptions": [
+      "+2",
+      "0",
+      "+6",
+      "+3"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Three Cl⁻ ions balance the complex's +3 charge; ammonia is neutral.",
+    "expectedChapterId": "ap26-chemistry-transition",
+    "expectedConceptId": "ap26-chemistry-transition-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "Three chloride counterions imply complex charge +3; six NH₃ ligands neutral, so Co is +3.",
+    "optionRationales": [
+      "Would require two counterions.",
+      "Does not balance three Cl⁻.",
+      "Confuses coordination number with oxidation state.",
+      "Correct oxidation number."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Coordination complex oxidation state",
+      "sourcePages": {
+        "engineering": [
+          12
+        ],
+        "agriculture-pharmacy": [
+          17
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-021",
+    "expectedStem": "Which monomer forms polyethene by addition polymerisation?",
+    "expectedOptions": [
+      "Ethene",
+      "Ethanol",
+      "Ethanoic acid",
+      "Ethanal"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Ethene double bonds open to form repeating –CH₂–CH₂– units.",
+    "expectedChapterId": "ap26-chemistry-polymers",
+    "expectedConceptId": "ap26-chemistry-polymers-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Addition across ethene C=C yields repeating −CH₂−CH₂−.",
+    "optionRationales": [
+      "Correct alkene monomer.",
+      "Alcohol is not the specified alkene.",
+      "Carboxylic acid is not ethene.",
+      "Aldehyde is not ethene."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Polyethene monomer",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-022",
+    "expectedStem": "Which bond links two amino acid residues in a protein chain?",
+    "expectedOptions": [
+      "Disulfide bond in every linkage",
+      "Peptide bond",
+      "Glycosidic bond",
+      "Phosphodiester bond"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The carboxyl group and amino group form an amide linkage, called a peptide bond.",
+    "expectedChapterId": "ap26-chemistry-biomolecules",
+    "expectedConceptId": "ap26-chemistry-biomolecules-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Carboxyl carbon of one residue joins amino nitrogen of next by amide linkage.",
+    "optionRationales": [
+      "Disulfides may crosslink cysteines, not every backbone bond.",
+      "Correct peptide linkage.",
+      "Links sugars.",
+      "Links nucleotide backbone."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Protein backbone bond",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-023",
+    "expectedStem": "Why do ordinary soaps form scum in hard water?",
+    "expectedOptions": [
+      "Water becomes a nonpolar solvent",
+      "Soap decomposes to carbon dioxide",
+      "Calcium and magnesium ions form insoluble salts of fatty acids",
+      "Sodium ions precipitate chloride"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Divalent metal ions form poorly soluble carboxylates, decreasing available soap.",
+    "expectedChapterId": "ap26-chemistry-everyday",
+    "expectedConceptId": "ap26-chemistry-everyday-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "chemistry",
+    "reason": "Divalent Ca²⁺ and Mg²⁺ form poorly soluble fatty-acid carboxylates.",
+    "optionRationales": [
+      "Water remains polar.",
+      "No carbon dioxide decomposition required.",
+      "Correct precipitation mechanism.",
+      "Sodium chloride is ordinarily soluble."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Hard-water soap precipitation",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-chem-024",
+    "expectedStem": "Which substrate generally undergoes SN2 substitution fastest with the same nucleophile in a suitable solvent?",
+    "expectedOptions": [
+      "(CH₃)₃CBr",
+      "(CH₃)₂CHBr",
+      "CH₃CH₂CHBrCH₃",
+      "CH₃Br"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "SN2 requires backside attack; methyl bromide has the least steric hindrance.",
+    "expectedChapterId": "ap26-chemistry-halo",
+    "expectedConceptId": "ap26-chemistry-halo-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "chemistry",
+    "reason": "For same bromide leaving group and comparable conditions, methyl bromide is least hindered to backside attack.",
+    "optionRationales": [
+      "Tertiary carbon strongly obstructs SN2.",
+      "Secondary carbon is more hindered.",
+      "Secondary carbon is more hindered.",
+      "Correct least-hindered substrate."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "SN2 steric effects",
+      "sourcePages": {
+        "engineering": [
+          13
+        ],
+        "agriculture-pharmacy": [
+          18
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-013",
+    "expectedStem": "Which organelle is the principal site of ATP synthesis during aerobic respiration in a eukaryotic cell?",
+    "expectedOptions": [
+      "Mitochondrion",
+      "Golgi apparatus",
+      "Lysosome",
+      "Ribosome"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Oxidative phosphorylation occurs across the inner mitochondrial membrane.",
+    "expectedChapterId": "ap26-botany-cell",
+    "expectedConceptId": "ap26-botany-cell-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Aerobic oxidative phosphorylation occurs on the mitochondrial inner membrane in typical eukaryotic cells.",
+    "optionRationales": [
+      "Correct organelle.",
+      "Modifies and sorts cellular cargo.",
+      "Intracellular degradation.",
+      "Protein synthesis."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Mitochondrial ATP generation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-014",
+    "expectedStem": "Which carbohydrate is the primary structural polymer of most plant cell walls?",
+    "expectedOptions": [
+      "Chitin",
+      "Cellulose",
+      "Glycogen",
+      "Starch"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Cellulose consists of β-linked glucose units forming strong microfibrils.",
+    "expectedChapterId": "ap26-botany-cell",
+    "expectedConceptId": "ap26-botany-cell-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Cellulose is a β-1,4-linked glucose polymer forming structural microfibrils.",
+    "optionRationales": [
+      "Characteristic of fungal walls and arthropod cuticle.",
+      "Correct structural polymer.",
+      "Animal and fungal glucose storage.",
+      "Plant glucose storage."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Plant cell-wall polysaccharide",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-015",
+    "expectedStem": "A diploid cell has 2n=16 chromosomes. How many chromosomes normally occur in each product of meiosis II?",
+    "expectedOptions": [
+      "32",
+      "4",
+      "8",
+      "16"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Meiosis reduces the chromosome number from diploid to haploid, n=8.",
+    "expectedChapterId": "ap26-botany-cell",
+    "expectedConceptId": "ap26-botany-cell-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "Meiosis I halves the chromosome number; meiosis II separates sister chromatids, so products have n=8.",
+    "optionRationales": [
+      "Doubles diploid number.",
+      "Halves haploid number again.",
+      "Correct haploid count.",
+      "Diploid count before meiosis."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Chromosome number after meiosis",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-016",
+    "expectedStem": "Which mature xylem cell type retains living protoplasm and commonly stores food?",
+    "expectedOptions": [
+      "Vessel element",
+      "Tracheid",
+      "Xylem fibre",
+      "Xylem parenchyma"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Xylem parenchyma is living; the other listed conducting or support cells are typically dead at maturity.",
+    "expectedChapterId": "ap26-botany-anatomy",
+    "expectedConceptId": "ap26-botany-anatomy-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Xylem parenchyma retains living protoplasm and participates in storage and lateral transport.",
+    "optionRationales": [
+      "Typically dead at functional maturity.",
+      "Typically dead at functional maturity.",
+      "Usually dead at maturity.",
+      "Correct living component."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Living xylem tissue",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-017",
+    "expectedStem": "In a typical dicot root, xylem and phloem are arranged in what pattern?",
+    "expectedOptions": [
+      "Radial",
+      "Conjoint collateral in one ring",
+      "Bicollateral only",
+      "Scattered conjoint bundles"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Xylem and phloem occupy alternating radii in a typical root.",
+    "expectedChapterId": "ap26-botany-anatomy",
+    "expectedConceptId": "ap26-botany-anatomy-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Primary root xylem and phloem alternate on different radii.",
+    "optionRationales": [
+      "Correct radial pattern.",
+      "Typical of many dicot stems.",
+      "Not the usual root arrangement.",
+      "Typical of many monocot stems."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Dicot root vascular arrangement",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-018",
+    "expectedStem": "Which meristem gives rise to secondary xylem in a woody dicot stem?",
+    "expectedOptions": [
+      "Intercalary meristem",
+      "Vascular cambium",
+      "Root apical meristem",
+      "Phellogen"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Vascular cambium produces secondary xylem inward and secondary phloem outward.",
+    "expectedChapterId": "ap26-botany-anatomy",
+    "expectedConceptId": "ap26-botany-anatomy-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Vascular cambium produces secondary xylem inward and phloem outward.",
+    "optionRationales": [
+      "Promotes elongation in certain organs.",
+      "Correct lateral meristem.",
+      "Produces primary root tissues.",
+      "Produces cork tissues."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Secondary xylem formation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-019",
+    "expectedStem": "Which structural feature commonly reduces transpiration in xerophytic leaves?",
+    "expectedOptions": [
+      "Continuously open stomata",
+      "Complete absence of epidermis",
+      "Thick waxy cuticle",
+      "Extremely thin cuticle"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "A thick waxy cuticle reduces water loss through the epidermal surface.",
+    "expectedChapterId": "ap26-botany-ecology",
+    "expectedConceptId": "ap26-botany-ecology-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "A thick waxy cuticle reduces non-stomatal water loss.",
+    "optionRationales": [
+      "Promotes water loss.",
+      "Removes protective covering.",
+      "Correct adaptation.",
+      "Less effective at reducing evaporation."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Xerophytic leaf adaptation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-020",
+    "expectedStem": "Which organisms often pioneer succession on bare rock?",
+    "expectedOptions": [
+      "Large forest trees",
+      "Aquatic fish",
+      "Mammalian herbivores",
+      "Lichens"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Lichens tolerate exposed rock and contribute to weathering and early soil formation.",
+    "expectedChapterId": "ap26-botany-ecology",
+    "expectedConceptId": "ap26-botany-ecology-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Lichens tolerate exposed rock and help weather substrate, facilitating later colonists.",
+    "optionRationales": [
+      "Usually later succession.",
+      "Aquatic, not rock pioneer.",
+      "Consumers rather than primary pioneer producers.",
+      "Correct typical pioneer."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Primary succession on rock",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-022",
+    "expectedStem": "In the pressure-flow model, which tissue transports sucrose from source to sink?",
+    "expectedOptions": [
+      "Epidermis",
+      "Phloem",
+      "Xylem",
+      "Cork"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Sucrose loading into phloem creates osmotic and pressure gradients for bulk flow.",
+    "expectedChapterId": "ap26-botany-physiology",
+    "expectedConceptId": "ap26-botany-physiology-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "Sucrose moves in phloem sieve tubes down a source-to-sink hydrostatic pressure gradient.",
+    "optionRationales": [
+      "Protective outer layer.",
+      "Correct conducting tissue.",
+      "Mainly water and mineral transport.",
+      "Protective secondary tissue."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Pressure-flow translocation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-023",
+    "expectedStem": "Which mineral is the central atom in the chlorophyll molecule?",
+    "expectedOptions": [
+      "Calcium",
+      "Sodium",
+      "Magnesium",
+      "Iron"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Chlorophyll has a Mg ion coordinated within a tetrapyrrole ring.",
+    "expectedChapterId": "ap26-botany-physiology",
+    "expectedConceptId": "ap26-botany-physiology-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "A magnesium ion is coordinated by the chlorophyll tetrapyrrole-derived ring.",
+    "optionRationales": [
+      "Not central ion.",
+      "Not central ion.",
+      "Correct metal.",
+      "Iron is essential for chlorophyll synthesis but not the central ion."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Mineral constituent of chlorophyll",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2,
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-024",
+    "expectedStem": "Which initial CO₂-fixing enzyme operates in the mesophyll of typical C₄ plants?",
+    "expectedOptions": [
+      "Rubisco only",
+      "Nitrogenase",
+      "Catalase",
+      "PEP carboxylase"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "PEP carboxylase fixes bicarbonate into oxaloacetate before CO₂ is concentrated in bundle sheath cells.",
+    "expectedChapterId": "ap26-botany-physiology",
+    "expectedConceptId": "ap26-botany-physiology-topic-3",
+    "expectedDifficulty": "application",
+    "expectedSubject": "botany",
+    "reason": "Mesophyll PEP carboxylase fixes bicarbonate to PEP to form oxaloacetate.",
+    "optionRationales": [
+      "Rubisco fixes CO₂ in bundle sheath in typical C4 plants.",
+      "Nitrogen fixation.",
+      "Peroxide breakdown.",
+      "Correct initial enzyme."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Initial C4 carbon fixation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-bot-025",
+    "expectedStem": "Which plant hormone commonly promotes stomatal closure during water stress?",
+    "expectedOptions": [
+      "Abscisic acid",
+      "Gibberellin",
+      "Cytokinin",
+      "Auxin only"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Abscisic acid signalling changes guard cell ion transport, promoting stomatal closure.",
+    "expectedChapterId": "ap26-botany-physiology",
+    "expectedConceptId": "ap26-botany-physiology-topic-4",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "botany",
+    "reason": "ABA signalling causes guard-cell solute loss and reduces turgor, closing stomata.",
+    "optionRationales": [
+      "Correct stress-associated hormone.",
+      "Generally promotes elongation.",
+      "Primarily associated with cell division and other responses.",
+      "Auxin is not the principal water-stress closure signal."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Water-stress stomatal regulation",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          2,
+          3
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-013",
+    "expectedStem": "Which mosquito transmits human malaria parasites during a blood meal?",
+    "expectedOptions": [
+      "Infected female Anopheles",
+      "Male Anopheles",
+      "Female housefly",
+      "Male Aedes"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Female Anopheles mosquitoes can transmit Plasmodium sporozoites while feeding.",
+    "expectedChapterId": "ap26-zoology-health",
+    "expectedConceptId": "ap26-zoology-health-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "An infected female Anopheles mosquito can transmit Plasmodium during blood feeding.",
+    "optionRationales": [
+      "Correct vector and sex.",
+      "Males do not take blood meals.",
+      "Houseflies do not transmit malaria by blood feeding.",
+      "Male mosquitoes do not blood feed; Aedes is not the usual malaria vector."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Malaria transmission",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-014",
+    "expectedStem": "Which simple measure interrupts the fecal–oral transmission of many enteric infections?",
+    "expectedOptions": [
+      "Avoiding all sunlight",
+      "Handwashing with soap after toilet use",
+      "Sharing unwashed utensils",
+      "Drinking untreated sewage water"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Handwashing reduces transfer of infectious material from hands to food or the mouth.",
+    "expectedChapterId": "ap26-zoology-health",
+    "expectedConceptId": "ap26-zoology-health-topic-2",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Soap handwashing after toilet use reduces transfer of faecal pathogens to food and mouth.",
+    "optionRationales": [
+      "Not a faecal–oral prevention measure.",
+      "Correct hygiene measure.",
+      "Promotes cross-contamination.",
+      "Increases pathogen exposure."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Enteric infection prevention",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-015",
+    "expectedStem": "Nicotine primarily activates which receptor family?",
+    "expectedOptions": [
+      "Thyroid hormone receptors",
+      "Glucocorticoid receptors",
+      "Nicotinic acetylcholine receptors",
+      "Insulin receptors"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Nicotine acts as an agonist at nicotinic acetylcholine receptors.",
+    "expectedChapterId": "ap26-zoology-health",
+    "expectedConceptId": "ap26-zoology-health-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Nicotine is an agonist at nicotinic acetylcholine receptors, ligand-gated ion channels.",
+    "optionRationales": [
+      "Thyroid hormone receptors bind thyroid hormones.",
+      "Glucocorticoid receptors bind steroid hormones.",
+      "Correct receptor family.",
+      "Insulin receptor is a receptor tyrosine kinase."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Nicotine receptor pharmacology",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-016",
+    "expectedStem": "How many pairs of walking legs are present in an adult cockroach?",
+    "expectedOptions": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The insect thorax has three segments, each bearing one pair of legs.",
+    "expectedChapterId": "ap26-zoology-cockroach",
+    "expectedConceptId": "ap26-zoology-cockroach-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Three thoracic segments each bear one pair of walking legs.",
+    "optionRationales": [
+      "Would omit a segment.",
+      "Not insect leg count.",
+      "Not insect leg count.",
+      "Correct three pairs."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cockroach thoracic legs",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-017",
+    "expectedStem": "The compound eye of a cockroach consists of many visual units called what?",
+    "expectedOptions": [
+      "Ommatidia",
+      "Alveoli",
+      "Nephrons",
+      "Sarcomeres"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Each ommatidium is a structural and optical unit of a compound eye.",
+    "expectedChapterId": "ap26-zoology-cockroach",
+    "expectedConceptId": "ap26-zoology-cockroach-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Each ommatidium is an optical unit of the compound eye.",
+    "optionRationales": [
+      "Correct visual units.",
+      "Lung gas-exchange structures.",
+      "Renal functional units.",
+      "Muscle contractile units."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Cockroach compound eye",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-018",
+    "expectedStem": "A tapeworm obtains nutrients from a human host while harming the host. What type of interaction is this?",
+    "expectedOptions": [
+      "Neutralism",
+      "Parasitism",
+      "Mutualism",
+      "Commensalism"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "The parasite benefits while its host experiences harm.",
+    "expectedChapterId": "ap26-zoology-ecology",
+    "expectedConceptId": "ap26-zoology-ecology-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Tapeworm benefits through nutrients while host is harmed, the +/− relationship of parasitism.",
+    "optionRationales": [
+      "Neither benefits nor harms.",
+      "Correct +/− interaction.",
+      "Both benefit.",
+      "One benefits and other is unaffected."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Parasitic ecological interaction",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-019",
+    "expectedStem": "If producers store 1000 kJ and transfer efficiency to primary consumers is 10%, how much energy is transferred?",
+    "expectedOptions": [
+      "900 kJ",
+      "10000 kJ",
+      "100 kJ",
+      "10 kJ"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Multiply producer energy by the given efficiency: 1000×0.10=100 kJ.",
+    "expectedChapterId": "ap26-zoology-ecology",
+    "expectedConceptId": "ap26-zoology-ecology-topic-2",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "1000×.10=100 kJ.",
+    "optionRationales": [
+      "Energy remaining or not transferred, not transfer amount.",
+      "Tenfold original energy.",
+      "Correct transferred energy.",
+      "One percent, not ten percent."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Trophic energy transfer",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-020",
+    "expectedStem": "Why can persistent pollutants such as certain organochlorines reach high concentrations in top predators?",
+    "expectedOptions": [
+      "Photosynthesis by predators",
+      "Dilution in each trophic level",
+      "Complete biodegradation after ingestion",
+      "Biomagnification through food chains"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "Persistent substances can accumulate in tissues and become more concentrated at higher trophic levels.",
+    "expectedChapterId": "ap26-zoology-ecology",
+    "expectedConceptId": "ap26-zoology-ecology-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Persistent substances can accumulate and become concentrated at successively higher trophic levels.",
+    "optionRationales": [
+      "Predators do not obtain pollutants through photosynthesis.",
+      "Opposite trend.",
+      "Persistence excludes complete degradation.",
+      "Correct mechanism."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Persistent pollutant biomagnification",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-021",
+    "expectedStem": "Which substance emulsifies dietary fats in the small intestine?",
+    "expectedOptions": [
+      "Bile salts",
+      "Pepsin",
+      "Salivary amylase",
+      "Hydrochloric acid"
+    ],
+    "expectedAnswer": 0,
+    "expectedSolution": "Bile salts disperse large fat droplets into smaller droplets, increasing lipase-accessible surface.",
+    "expectedChapterId": "ap26-zoology-physiology-1",
+    "expectedConceptId": "ap26-zoology-physiology-1-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Bile salts reduce interfacial tension and disperse large fat droplets, increasing enzyme-accessible area.",
+    "optionRationales": [
+      "Correct emulsifier.",
+      "Gastric protein digestion.",
+      "Starch digestion.",
+      "Acidifies stomach contents rather than emulsifying intestinal fat."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Bile salt emulsification",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-022",
+    "expectedStem": "Which structures primarily increase the absorptive surface of the human small intestine?",
+    "expectedOptions": [
+      "Bronchioles",
+      "Villi and microvilli",
+      "Alveoli",
+      "Glomeruli"
+    ],
+    "expectedAnswer": 1,
+    "expectedSolution": "Villi and epithelial microvilli greatly enlarge the surface available for nutrient absorption.",
+    "expectedChapterId": "ap26-zoology-physiology-1",
+    "expectedConceptId": "ap26-zoology-physiology-1-topic-1",
+    "expectedDifficulty": "application",
+    "expectedSubject": "zoology",
+    "reason": "Villi and epithelial microvilli increase the area available for nutrient transport.",
+    "optionRationales": [
+      "Respiratory airways.",
+      "Correct intestinal structures.",
+      "Lung gas-exchange sacs.",
+      "Kidney filtration structures."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Intestinal absorption surface",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-023",
+    "expectedStem": "Which molecule carries most oxygen in human blood?",
+    "expectedOptions": [
+      "Fibrinogen",
+      "Insulin",
+      "Haemoglobin",
+      "Albumin"
+    ],
+    "expectedAnswer": 2,
+    "expectedSolution": "Haemoglobin in red blood cells binds oxygen reversibly; only a small fraction is dissolved in plasma.",
+    "expectedChapterId": "ap26-zoology-physiology-1",
+    "expectedConceptId": "ap26-zoology-physiology-1-topic-3",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "Most oxygen is reversibly bound to haemoglobin in red cells.",
+    "optionRationales": [
+      "Clotting protein.",
+      "Hormone controlling glucose.",
+      "Correct oxygen carrier.",
+      "Plasma protein for transport and oncotic pressure, not main oxygen carrier."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Blood oxygen transport",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  },
+  {
+    "id": "ap26-bank-zoo-024",
+    "expectedStem": "Which valve separates the left atrium from the left ventricle?",
+    "expectedOptions": [
+      "Tricuspid valve",
+      "Pulmonary semilunar valve",
+      "Aortic semilunar valve",
+      "Mitral valve"
+    ],
+    "expectedAnswer": 3,
+    "expectedSolution": "The bicuspid or mitral valve prevents backflow from left ventricle into left atrium.",
+    "expectedChapterId": "ap26-zoology-physiology-2",
+    "expectedConceptId": "ap26-zoology-physiology-2-topic-1",
+    "expectedDifficulty": "foundation",
+    "expectedSubject": "zoology",
+    "reason": "The left atrioventricular opening has the mitral/bicuspid valve.",
+    "optionRationales": [
+      "Right atrioventricular valve.",
+      "Right ventricle to pulmonary trunk.",
+      "Left ventricle to aorta.",
+      "Correct left atrioventricular valve."
+    ],
+    "proposedConceptId": null,
+    "historicalClause": {
+      "clause": "Left atrioventricular valve",
+      "sourcePages": {
+        "agriculture-pharmacy": [
+          6
+        ]
+      }
+    },
+    "reviewMethod": "assistant-rederivation-not-independent-faculty",
+    "reviewedOn": "2026-11-29"
+  }
+]
