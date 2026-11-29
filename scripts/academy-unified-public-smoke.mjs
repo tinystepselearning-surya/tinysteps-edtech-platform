@@ -116,11 +116,24 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
    assert.equal(await tile.getAttribute('href'),p.path);await tile.click();await page.waitForURL(origin+p.path);
    await page.getByRole('heading',{level:1}).first().waitFor();await page.waitForLoadState('networkidle');
    assert.doesNotMatch(await page.locator('body').innerText(),/Unable to load interactive features|Master data management|Inspect structural capacity|Faculty authoring · simulation|Not for public release|Not a public student release/);
-   await verifyNav(p.id);await verifyRenderedIndex();await overflow(p.name);await page.setViewportSize({width:390,height:844});
+   if(p.id!=='jee-advanced')await verifyNav(p.id);await verifyRenderedIndex();await overflow(p.name);await page.setViewportSize({width:390,height:844});
    if(p.id==='jee-main'){await page.getByRole('heading',{name:'JEE Main learning and practice',exact:true}).waitFor();await page.getByRole('heading',{name:'Learn, apply and revise',exact:true}).waitFor();}
    if(p.id==='jee-advanced'){
     await page.getByRole('heading',{name:'JEE Advanced learning and practice',exact:true}).waitFor();
     assert.equal(await page.locator('h1').count(),1);
+    const header=page.locator('.ja-premium-header'),mainNav=header.getByRole('navigation',{name:'Programme navigation'});
+    assert.equal(await header.count(),1);assert.equal(await page.locator('body > .academy-release-nav').count(),0);
+    assert.equal(await mainNav.getByRole('link',{name:'JEE Advanced',exact:true}).getAttribute('aria-current'),'page');
+    assert.equal(await header.getByRole('link',{name:'Tiny Steps Academy home'}).getAttribute('href'),'/');
+    assert.equal(await header.getByRole('link',{name:'Start learning'}).getAttribute('href'),'/jee-advanced/#subjects');
+    const menu=header.locator('.ja-programme-switch');await menu.locator('summary').click();
+    assert.equal(await menu.getByRole('link',{name:'NEET UG'}).getAttribute('href'),'/neet/');
+    assert.equal(await menu.getByRole('link',{name:'AP EAPCET'}).getAttribute('href'),'/ap-eapcet/');
+    assert.ok(await menu.getByRole('link',{name:'School STEM'}).isVisible());
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Expanded mobile programme menu overflow');
+    await menu.locator('summary').click();
+    assert.equal(await menu.getByRole('navigation',{name:'All Academy programmes'}).isVisible(),false);
+
     assert.equal(await page.locator('.ja-subject-deck article').count(),3);
     assert.equal(await page.locator('.ja-workspace-grid article').count(),4);
     const curve=page.locator('[data-model-curve]'),before=await curve.getAttribute('d');
@@ -131,20 +144,31 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
     assert.ok(await page.locator('.ja-premium-hero').evaluate(el=>{const a=el.querySelector('.premium-hero-copy').getBoundingClientRect(),b=el.querySelector('.ja-hero-model').getBoundingClientRect();return a.right<=b.left+1;}),'Desktop hero columns overlap');
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.locator('.ja-premium-hero').evaluate(el=>{const a=el.querySelector('.premium-hero-copy').getBoundingClientRect(),b=el.querySelector('.ja-hero-model').getBoundingClientRect();return a.bottom<=b.top+1;}),'Mobile hero order');
-    await page.getByRole('link',{name:/^Explore physics/}).click();await page.getByRole('heading',{level:1}).first().waitFor();assert.match(await page.locator('h1').innerText(),/Physics/i);}
+    await page.getByRole('link',{name:/^Explore physics/}).click();await page.getByRole('heading',{level:1}).first().waitFor();assert.match(await page.locator('h1').innerText(),/Physics/i);assert.equal(await page.locator('.ja-header-nav').getByRole('link',{name:'Physics',exact:true}).getAttribute('aria-current'),'page');}
    if(p.id==='neet'){await page.getByRole('heading',{name:'NEET Test Centre'}).waitFor();await page.locator('button[data-subject="physics"]').click();await page.getByRole('heading',{name:'Physics practice',exact:true}).waitFor();await page.locator('#shared-unit').waitFor();}
    if(p.id==='tg-eapcet'){await page.getByRole('button',{name:'Open Physics',exact:true}).click();await page.getByRole('heading',{name:'Understand every chapter'}).waitFor();assert.equal(await page.getByRole('combobox',{name:'Subject',exact:true}).inputValue(),'physics');await page.getByRole('navigation',{name:'Academy navigation'}).getByRole('button',{name:'Visual lab',exact:true}).click();await page.locator('.plot-legend-swatch').first().waitFor();assert.ok(await page.locator('.plot-legend-swatch rect').first().getAttribute('fill'));}
    if(p.id==='ap-eapcet'){await page.getByRole('link',{name:'Open free practice workspace'}).click();await page.getByRole('button',{name:/Question bank/}).click();await page.getByRole('button',{name:'Start practice',exact:true}).click();await page.locator('.options button').first().click();await page.locator('.feedback').waitFor();await page.getByRole('button',{name:/Mock examinations/}).click();await page.getByRole('button',{name:'Start practice mock'}).first().click();await page.locator('.options button').first().click();page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Submit examination'}).click();await page.getByRole('heading',{name:'My performance',exact:true}).waitFor();await page.locator('.distribution svg').waitFor({state:'visible'});await page.locator('.distribution svg rect').first().waitFor({state:'attached'});assert.ok(await page.locator('.distribution svg rect').evaluateAll(nodes=>nodes.every(e=>e.hasAttribute('width')&&Number.isFinite(Number(e.getAttribute('width')))&&Number(e.getAttribute('width'))>=0)));assert.equal(await page.locator('.distribution svg rect').count(),3);assert.equal(await page.locator('.distribution svg rect').evaluateAll(nodes=>nodes.reduce((n,e)=>n+Number(e.getAttribute('width')),0)),160);}
    if(p.id==='school-stem'){await page.getByRole('heading',{name:'School STEM foundations'}).waitFor();await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('7');await page.getByRole('button',{name:'Practise',exact:true}).click();await page.getByRole('button',{name:'Learn concepts',exact:true}).click();await page.getByRole('heading',{name:'Concept learning',exact:true}).waitFor();const choice=page.locator('.stem-question-choice:visible').first();await choice.waitFor();assert.equal(await choice.evaluate(e=>getComputedStyle(e).display),'block');assert.equal(await choice.evaluate(e=>e.hasAttribute('style')),false);await choice.locator('input[type=radio]').check();}
    await verifyRenderedIndex();
    // The shared home link must be keyboard-accessible and return to the umbrella page.
-   const homeLink=globalNav().getByRole('link',{name:'Academy home',exact:true});
+   const homeLink=p.id==='jee-advanced'?page.getByRole('link',{name:'Tiny Steps Academy home',exact:true}):globalNav().getByRole('link',{name:'Academy home',exact:true});
    await homeLink.focus();await homeLink.press('Enter');await page.waitForURL(origin+'/');await page.locator('#academy-programmes').waitFor();await verifyNav(null);
    journeys.push({engine,id:p.id,path:p.path,globalNavigation:true});
   }
   await page.goto(origin+'/tg-eapcet/test-centre/');await page.getByRole('heading',{name:'Free test centre',exact:true}).waitFor();await page.getByRole('spinbutton',{name:'Question count'}).fill('2');await page.getByRole('spinbutton',{name:'Time limit (minutes)'}).fill('5');await page.getByRole('button',{name:'Start test',exact:true}).click();await page.getByRole('radio').first().check();await page.getByRole('button',{name:'Submit test',exact:true}).click();await page.getByRole('button',{name:'Confirm submission',exact:true}).click();await page.getByRole('heading',{name:'Your practice results',exact:true}).waitFor();await page.locator('.track svg:visible').first().waitFor({state:'visible'});const scoreRects=page.locator('.track svg:visible rect');await scoreRects.first().waitFor({state:'attached'});assert.ok(await scoreRects.evaluateAll(nodes=>nodes.length>0&&nodes.every(e=>e.hasAttribute('width')&&Number.isFinite(Number(e.getAttribute('width')))&&Number(e.getAttribute('width'))>=0&&Number(e.getAttribute('width'))<=100)),engine+' invalid score geometry');
   await verifyRenderedIndex();
   await page.goto(origin+'/tg-eapcet/study-guides/');await page.getByRole('heading',{level:1}).waitFor();await verifyRenderedIndex();
+  // Verify fixed-precision conic path bytes agree across SSR and browser rendering, and the controls still work.
+  await page.goto(origin+'/jee-main/mathematics/coordinate-geometry/');
+  const conic=page.locator('figure').filter({has:page.getByRole('heading',{name:'Explore standard conic sections',exact:true})});
+  await conic.waitFor();await settle(page);
+  const curve=conic.locator('path[stroke="#10283f"]').first(),initialCurve=await curve.getAttribute('d');
+  assert.match(initialCurve,/^M-?\d+\.\d{6} -?\d+\.\d{6}(?: L-?\d+\.\d{6} -?\d+\.\d{6}){160}$/);
+  const staticHTML=readFileSync(join(dir,'site/jee-main/mathematics/coordinate-geometry/index.html'),'utf8');
+  assert.ok(staticHTML.includes('d="'+initialCurve+'"'),'Conic SSR and browser path differ');
+  await conic.getByRole('combobox',{name:'Conic type'}).selectOption('circle');assert.notEqual(await curve.getAttribute('d'),initialCurve);
+  await conic.getByRole('combobox',{name:'Conic type'}).selectOption('ellipse');assert.equal(await curve.getAttribute('d'),initialCurve);
+  await verifyRenderedIndex();
   // Previously held interactive JEE pages plus a representative Advanced chapter and objective.
   for(const path of [...manifest.staticFallbacks.filter(p=>!p.startsWith('/jee-advanced/')&&!manifest.programmes.some(r=>r.path===p)&&p!=='/tg-eapcet/test-centre/'&&p!=='/ap-eapcet/practice/'),...manifest.staticFallbacks.filter(p=>p.startsWith('/jee-advanced/')&&p.split('/').filter(Boolean).length===3).slice(0,1),...manifest.staticFallbacks.filter(p=>p.includes('/concepts/')&&p.startsWith('/jee-advanced/')).slice(0,1)]){await page.goto(origin+path);await page.locator('h1:visible').first().waitFor();await page.locator('.academy-static-fallback').waitFor({state:'detached'});await verifyRenderedIndex();}
   await settle(page);

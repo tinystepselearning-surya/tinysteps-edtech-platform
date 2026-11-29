@@ -14,6 +14,7 @@ import {candidateRoutes,routeById,children} from '../packages/academy/advanced/p
 import {publishStudentPage,verifyIndexablePage} from './academy-public-indexing.mjs';
 import {writeAcademicEvidence} from './academy-r05-academic-evidence.mjs';
 import {writeIndexNowKey} from './indexnow-key.mjs';
+import {sitemapUrls as validateSitemapUrls} from './search-release.mjs';
 const root=process.cwd(),out=resolve(process.argv[2]??'release-evidence/academy-unified-public'),site=join(out,'site');
 assert.ok(out!==root&&!existsSync(out),'Use a new output directory');
 const scratch=mkdtempSync(join(tmpdir(),'academy-unified-'));
@@ -82,7 +83,7 @@ try{
   }else{
    assert.ok(h.includes('name="robots" content="'+(apSet.has(origin+path)?'index,follow':'noindex,follow')+'"'),path);
   }
-  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+navFor(path));
+  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+(path.startsWith('/jee-advanced/')?'<noscript>'+navFor(path)+'</noscript>':navFor(path)));
   if(path.startsWith('/tg-eapcet/'))h=h.replace('</nav>','</nav><nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/">TG EAPCET workspace</a><a href="/tg-eapcet/study-guides/">Study guides</a><a href="/tg-eapcet/test-centre/">Test centre</a></nav>');
   writeFileSync(p,h);
  }
@@ -108,7 +109,7 @@ try{
  const routeSet=new Set(routes);assert.equal(routes.length,786);assert.equal(routeSet.size,routes.length);
  for(const p of programmeRegistry)assert.ok(routeSet.has(p.entry),p.id+' missing programme');
  for(const u of indexable)assert.ok(routeSet.has(new URL(u).pathname),u);
- assert.deepEqual(sitemapUrls(read(join(site,'sitemap.xml'))),indexable);
+ assert.deepEqual(validateSitemapUrls(read(join(site,'sitemap.xml')),origin),indexable);
  const blocked=/(?:^|\/)(?:faculty|owner-review|review|content-studio|release-evidence|bitsat)(?:\/|$)|\.map$|\.json$/i;
  assert.ok(files.every(f=>!blocked.test(f.path)),'Unexpected private/review files');
  const home=read(join(site,'index.html'));

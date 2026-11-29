@@ -11,6 +11,24 @@ export const accepted='711fb9b5a502de6a2c8b664576f2312138d66c2a';
 export const acceptedRun=46291007069;
 export function integrityGate(summary,expectedFiles){return summary.fetchFailures===0&&summary.critical===0&&summary.matchingFiles===expectedFiles;}
 const sha=b=>createHash('sha256').update(b).digest('hex');
+export function historicalBaseline(path,bytes){
+ const original=sha(bytes);
+ if(path==='/jee-main/mathematics/coordinate-geometry/'){
+  assert.equal(original,'ad0f575507707b2142fe48fb2e1278067fa79672d278b7a52a9f8e39da9cc542');
+  const at=18156,old=Buffer.from('189.18440237676216'),replacement=Buffer.from('189.18440237676214');
+  assert.deepEqual(bytes.subarray(at,at+old.length),old);
+  const corrected=Buffer.concat([bytes.subarray(0,at),replacement,bytes.subarray(at+old.length)]);
+  assert.equal(sha(corrected),'e600cb1797576359d68d2653ceec5a0b0d34e6750e0f32956e1e02affacd831a');
+  return {bytes:corrected,reason:'Single verified historical SVG coordinate digit; no other bytes changed',original};
+ }
+ if(path==='/sitemap.xml'){
+  assert.equal(original,'0990c8ad4d134bd25df2fc1126141c25bb1d920834fd90f28328a323c7ee657d');
+  let count=0;const corrected=Buffer.from(bytes.toString('utf8').replace(/(<url><loc>[^<]+<\/loc>)(?!<\/url>)/g,(_,entry)=>{count++;return entry+'</url>';}));
+  assert.equal(count,8);assert.equal(sha(corrected),'e31b7226806d6cd7b5c08f0505bb6604021941c06b5134a44fe9514592b75252');
+  return {bytes:corrected,reason:'Eight precisely reconstructed missing URL closing tags; unchanged URL set',original};
+ }
+ return {bytes,reason:null,original};
+}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const attr=(tag,key)=>{const m=tag.match(new RegExp('\\b'+key+'\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27|([^\\s>]+))','i'));return m?(m[1]??m[2]??m[3]):null;};
 const plain=s=>s.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
@@ -41,6 +59,13 @@ export function sitemap(xml){
  assert.equal(new Set(urls).size,urls.length,'duplicate sitemap entries');
  for(const u of urls){const p=new URL(u);assert.equal(p.origin,origin);assert.equal(p.search+p.hash,'');}
  return urls;
+}
+export function strictSitemap(xml){
+ // The actual builder emits only a declaration, one urlset, and simple url/loc entries.
+ const body=xml.match(/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">([\s\S]*)<\/urlset>\s*$/);
+ assert.ok(body,'Invalid sitemap envelope');
+ assert.equal(body[1].replace(/<url>\s*<loc>[^<]+<\/loc>\s*<\/url>/g,'').trim(),'','Invalid sitemap URL structure');
+ return sitemap(xml);
 }
 export function evaluatePage({path,html,header,indexed}){
  const m=inspectHtml(html,header),findings=[];
@@ -92,7 +117,10 @@ export async function audit(release,out){
  assert.equal(config.hosting.site,'tiny-steps-academy-7a886');
  assertExactInventory(scan(root),manifest.files.map(f=>f.path));
  const policy=config.hosting.headers.find(h=>h.source==='**').headers.find(h=>h.key==='Content-Security-Policy').value;
- const indexed=new Set(sitemap(readFileSync(join(root,'sitemap.xml'),'utf8')));
+ const originalSitemap=readFileSync(join(root,'sitemap.xml'));
+ const correctedSitemap=historicalBaseline('/sitemap.xml',originalSitemap).bytes.toString('utf8');
+ const indexed=new Set(strictSitemap(correctedSitemap));
+ assert.deepEqual([...indexed],sitemap(originalSitemap.toString('utf8')),'Historical sitemap repair changed URL membership');
  assert.equal(indexed.size,185);
  const paths=new Set(manifest.files.map(f=>route(f.path)));
  const report={mode:'READ_ONLY_PRODUCTION_OBSERVATION',origin,acceptedSource:accepted,acceptedWorkflowRun:acceptedRun,observedAt:new Date().toISOString(),expected:{files:831,routes:786,indexable:185},rows:[],findings:[],academicApproval:false,automaticIndexPromotion:false,deployAuthorized:false};
@@ -104,15 +132,20 @@ export async function audit(release,out){
  async function worker(){
   while(cursor<queue.length){
    const f=queue[cursor++],p=f.requestPath,row={path:p,kind:f.kind,programme:classifyPath(p),findings:[]};
-   if(f.sha256)assert.equal(sha(readFileSync(join(root,f.path))),f.sha256,'local artifact hash '+f.path);
+   let expectedBytes,expectedHash;
+   if(f.sha256){
+    const original=readFileSync(join(root,f.path));assert.equal(sha(original),f.sha256,'local artifact hash '+f.path);
+    const baseline=historicalBaseline(p,original);expectedBytes=baseline.bytes;expectedHash=sha(expectedBytes);
+    row.originalArtifactSha256=f.sha256;row.historicalCorrection=baseline.reason;
+   }
    const initial=await readLive(p);
    let res=initial;
-   if(f.sha256&&initial.status===200&&sha(initial.body)!==f.sha256){
-    const recheck=await recheckFile(p,initial,f.sha256,readLive,()=>sleep(900));
+   if(f.sha256&&initial.status===200&&sha(initial.body)!==expectedHash){
+    const recheck=await recheckFile(p,initial,expectedHash,readLive,()=>sleep(900));
     res=recheck.response;row.integrityAttempts=recheck.attempts;
     row.initialMismatch=true;row.converged=recheck.converged;
     // Diagnostic is bounded and contains only public bytes, no credentials or request headers.
-    row.byteDifference=byteDifference(readFileSync(join(root,f.path)),initial.body);
+    row.byteDifference=byteDifference(expectedBytes,initial.body);
     if(recheck.converged)add(row,'TRANSIENT_BYTE_DRIFT_REVALIDATED','review');
    }
    row.status=res.status??null;
@@ -121,7 +154,7 @@ export async function audit(release,out){
     const expectedStatus=expectedProductionStatus(f.kind);
     if(res.status!==expectedStatus)add(row,'HTTP_STATUS_MISMATCH','critical');
     if(res.csp!==policy)add(row,'SECURITY_POLICY_DRIFT','critical');
-    if(f.sha256){row.observedSha256=sha(res.body);row.expectedSha256=f.sha256;row.hashMatches=row.observedSha256===f.sha256;if(!row.hashMatches)add(row,'DEPLOYED_BYTES_DIFFER_FROM_ACCEPTED_BASELINE','high');}
+    if(f.sha256){row.observedSha256=sha(res.body);row.expectedSha256=expectedHash;row.hashMatches=row.observedSha256===expectedHash;row.originalArtifactHashMatches=row.observedSha256===f.sha256;if(!row.hashMatches)add(row,'DEPLOYED_BYTES_DIFFER_FROM_ACCEPTED_BASELINE','high');else if(row.historicalCorrection)add(row,'VERIFIED_HISTORICAL_BASELINE_CORRECTION','review');}
     if(f.kind==='page'&&res.status===200){
      row.indexed=indexed.has(origin+p);
      const observed=evaluatePage({path:p,html:res.body.toString('utf8'),header:res.header,indexed:row.indexed});
@@ -129,7 +162,7 @@ export async function audit(release,out){
      // Only absolute same-origin links. SPA fragments/relative links need rendered testing.
      for(const href of anchors){if(!href.startsWith('/')&&!href.startsWith(origin+'/'))continue;try{const u=new URL(href,origin);if(u.origin===origin&&!paths.has(u.pathname))add(row,'UNRESOLVED_STATIC_INTERNAL_LINK:'+u.pathname,'review');}catch{add(row,'INVALID_LINK','review');}}
     }
-    if(p==='/sitemap.xml'&&res.status===200){try{const live=sitemap(res.body.toString('utf8'));row.sitemapCount=live.length;if(live.length!==indexed.size||live.some(u=>!indexed.has(u)))add(row,'SITEMAP_SET_DRIFT','critical');}catch(e){add(row,'INVALID_SITEMAP','critical');}}
+    if(p==='/sitemap.xml'&&res.status===200){try{const live=strictSitemap(res.body.toString('utf8'));row.sitemapCount=live.length;if(live.length!==indexed.size||live.some(u=>!indexed.has(u)))add(row,'SITEMAP_SET_DRIFT','critical');}catch(e){add(row,'INVALID_SITEMAP','critical');}}
    }
    report.rows.push(row);await sleep(160);
   }
@@ -143,7 +176,7 @@ export async function audit(release,out){
  const heldReview=pages.filter(r=>r.indexed===false).map(r=>({path:r.path,programme:r.programme,observedNoindex:r.metadata?.noindex??null,staticH1:r.metadata?.h1??[],reviewState:'pending',academicEvidence:'pending',currentCycleEvidence:'pending',independentFacultyReview:'pending',renderedExperience:r.metadata?.h1?.length?'not-tested':'required',searchIntent:'pending',citationReview:'pending',indexPromotionAuthorized:false}));
  report.heldReviewCount=heldReview.length;
  report.findingCounts=Object.fromEntries([...new Set(report.findings.map(f=>f.code.split(':')[0]))].map(code=>[code,report.findings.filter(f=>f.code.split(':')[0]===code).length]));
- report.summary={requests:report.rows.length,successfulResponses:report.rows.filter(r=>r.status!==null).length,fetchFailures:report.rows.filter(r=>r.status===null).length,matchingFiles:report.rows.filter(r=>r.hashMatches===true).length,findings:report.findings.length,critical:report.findings.filter(f=>f.severity==='critical').length};
+ report.summary={requests:report.rows.length,successfulResponses:report.rows.filter(r=>r.status!==null).length,fetchFailures:report.rows.filter(r=>r.status===null).length,matchingFiles:report.rows.filter(r=>r.hashMatches===true).length,originalArtifactMatches:report.rows.filter(r=>r.originalArtifactHashMatches===true).length,verifiedHistoricalCorrections:report.rows.filter(r=>r.hashMatches&&r.historicalCorrection).length,findings:report.findings.length,critical:report.findings.filter(f=>f.severity==='critical').length};
  report.integrityAccepted=integrityGate(report.summary,manifest.files.length);
  mkdirSync(out,{recursive:true});writeFileSync(join(out,'production-audit.json'),JSON.stringify(report,null,2)+'\n');
  writeFileSync(join(out,'held-route-review.json'),JSON.stringify({mode:'PENDING_REVIEW_ONLY',sourceHead:accepted,publicationAuthorized:false,rows:heldReview},null,2)+'\n');

@@ -1,8 +1,8 @@
 {
   "scope": "ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT",
   "priorAcceptedSource": "702f5ef48c56b237a36ab40b3550f7f9fee26536",
-  "baselineMain": "686f6f084d1fc04b1e953148d43d9cb45fb0d30f",
-  "baselineTree": "d102444a24f21c2cb3a512eafc817ce101dc695c",
+  "baselineMain": "50bc86177e0a0d38a28d8cfb380e9ee46da5be6c",
+  "baselineTree": "8256a25e6071f718338e200e9e4f4142a0c62988",
   "priorAcceptedChanges": [
     ".github/pull_request_template.md",
     ".github/workflows/academy-responsive.yml",
@@ -32,6 +32,7 @@
     "apps/tg-eapcet-test-centre/src/style.css",
     "content/admissions/academic-approved-results.v1.json",
     "content/admissions/academic-brochure-facts.v1.json",
+    "docs/architecture/ACADEMY_ADVANCED_PREMIUM_HEADER.md",
     "docs/architecture/ACADEMY_JEE_ADVANCED_PREMIUM_LANDING.md",
     "docs/architecture/ADMISSIONS_AR02_AR04_ACADEMIC_KNOWLEDGE.md",
     "docs/architecture/ADMISSIONS_AR05_AR07_ACADEMIC_DISTRIBUTION.md",
@@ -90,6 +91,7 @@
     "apps/academy-public/src/AcademyHome.tsx",
     "apps/academy-public/src/AdvancedProgramme.tsx",
     "apps/academy-public/src/PublicAcademy.tsx",
+    "apps/master-data-lab/src/ScienceModels.tsx",
     "docs/architecture/EDX_ACADEMY_R05_PRODUCTION_ACCEPTANCE.md",
     "docs/architecture/evidence/EDX_ACADEMY_R04_SOURCE_SUCCESSOR.json",
     "packages/academy/site/public-routes.ts",
