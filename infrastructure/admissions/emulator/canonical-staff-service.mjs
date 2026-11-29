@@ -576,7 +576,13 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    let q=db.collection('campuses').where('organisationId','==',org.organisationId).orderBy('__name__');
    if(input.after){const previous=await get(tx,'campuses',input.after);need(previous?.campusId===input.after&&previous.tenantId===a.tenantId&&previous.organisationId===org.organisationId);q=q.startAfter(ref('campuses',input.after));}
    const rows=await tx.get(q.limit(input.limit+1));
-   const campuses=rows.docs.slice(0,input.limit).map(row=>{const v=row.data();need(v.campusId===row.id&&v.tenantId===a.tenantId&&v.organisationId===org.organisationId&&typeof v.name==='string'&&v.timeZone==='Asia/Kolkata'&&['active','inactive'].includes(v.status));return {campusId:v.campusId,name:v.name,timeZone:v.timeZone,status:v.status};});
+   const campuses=[];
+   for(const row of rows.docs.slice(0,input.limit)){
+    const v=row.data();need(v.campusId===row.id&&v.tenantId===a.tenantId&&v.organisationId===org.organisationId&&typeof v.name==='string'&&v.timeZone==='Asia/Kolkata'&&['active','inactive'].includes(v.status));
+    const m=await get(tx,campusMasters,v.campusId);
+    need(!m||m.campusId===v.campusId&&sameScope(m,v)&&revision(m.revision)&&['draft','activation-held','archived'].includes(m.state)&&v.status==='inactive');
+    campuses.push({campusId:v.campusId,name:v.name,timeZone:v.timeZone,status:v.status,reviewState:m?.state??'unmanaged',revision:m?.revision??null});
+   }
    return {organisationId:org.organisationId,name:org.name,grantRevision:grant.revision,campuses,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,partnershipDelegation:false,productionAuthorized:false};
   },{readOnly:true});
  }
@@ -639,6 +645,21 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    audit(tx,a,organisationId,'institution-review-onboarded-paused',auditId);
    return {organisationId,status:'paused',revision:1,productionAuthorized:false};
   });
+ }
+ async function onboardingOverview(token,input){
+  const t=await tokenClaims(token);need(exact(input,['limit','after'])&&Number.isInteger(input.limit)&&input.limit>=1&&input.limit<=10&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a,g}=await domainGrant(tx,t,'institution-onboarding-review');
+   let q=db.collection(institutionMasters).where('tenantId','==',a.tenantId).orderBy('__name__');
+   if(input.after){const previous=await get(tx,institutionMasters,input.after);need(previous?.organisationId===input.after&&previous.tenantId===a.tenantId);q=q.startAfter(ref(institutionMasters,input.after));}
+   const rows=await tx.get(q.limit(input.limit+1)),institutions=[];
+   for(const row of rows.docs.slice(0,input.limit)){
+    const m=row.data(),org=await get(tx,'organisations',row.id);
+    need(m.organisationId===row.id&&m.tenantId===a.tenantId&&revision(m.revision)&&m.legalIdentityVerified===false&&['draft','activation-held','archived'].includes(m.state)&&org?.organisationId===row.id&&org.tenantId===a.tenantId&&org.type==='school'&&org.status===(m.state==='archived'?'archived':'paused'));
+    institutions.push({organisationId:row.id,name:org.name,status:org.status,reviewState:m.state,revision:m.revision,legalIdentityVerified:false});
+   }
+   return {institutions,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
+  },{readOnly:true});
  }
  async function reviewInstitutionLifecycle(token,input){
   const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','expectedGrantRevision','expectedRevision','action'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&revision(input.expectedGrantRevision)&&revision(input.expectedRevision)&&['review-readiness','archive'].includes(input.action));
@@ -717,5 +738,5 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    audit(tx,a,proposalId,'institution-review-partnership-proposed',auditId);return {proposalId,status:'held',delegationApproved:false,productionAuthorized:false};
   });
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,reviewInstitutionLifecycle,campusLifecycle,proposePartnership});
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership});
 }
