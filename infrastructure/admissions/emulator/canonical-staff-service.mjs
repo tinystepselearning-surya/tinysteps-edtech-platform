@@ -1419,6 +1419,9 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   return {a,g,scopeKey};
  }
  const guidanceResult=w=>({...workflowResult(w),recommendationId:w.recommendationId??null,openVisitId:w.openVisitId??null,latestVisitId:w.latestVisitId??null,readinessId:w.readinessId??null,applicationSubmitted:false,seatsReserved:false});
+ // Firestore map key ordering is not a semantic change.
+ const stableGuidance=x=>Array.isArray(x)?x.map(stableGuidance):x!==null&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stableGuidance(x[k])])):x;
+ const sameGuidance=(a,b)=>JSON.stringify(stableGuidance(a))===JSON.stringify(stableGuidance(b));
  const guidanceScope=(a,input,scopeKey)=>({tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey});
  async function guidanceRecords(tx,a,input,w,d){
   const o=await planningRecord(tx,a,input,d.offeringDraftId,'offering'),i=await planningRecord(tx,a,input,d.intakeDraftId,'intake'),f=await commercialRecord(tx,a,input,d.feeDraftId,'offer');
@@ -1461,7 +1464,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const w=await pipelineWorkflow(tx,a,input,input.admissionCaseId),key=crmKey(a,scopeKey,'visit-review',input.requestId),f=hash(JSON.stringify([input.expectedGrantRevision,input.admissionCaseId,input.expectedRevision,input.recommendationId,input.dueAt])),old=await get(tx,crmReceipts,key);
    if(old){need(crmReceipt(old,a,scopeKey,f)&&old.result?.admissionCaseId===w.admissionCaseId);return old.result;}
    need(w.revision===input.expectedRevision&&w.stage==='recommendation-review'&&!w.openVisitId&&!w.readinessId&&w.recommendationId===input.recommendationId);
-   await currentAssignment(tx,a,input,w);const rec=await currentRecommendation(tx,a,input,w);await guidanceRecords(tx,a,input,w,rec.snapshot);
+   await currentAssignment(tx,a,input,w);const rec=await currentRecommendation(tx,a,input,w);need(sameGuidance(await guidanceRecords(tx,a,input,w,rec.snapshot),rec.snapshot));
    const now=new Date(),due=new Date(input.dueAt);need(due>=now&&due.getTime()-now.getTime()<=366*86400000);
    const next={...w,revision:w.revision+1,openVisitId:visitId,latestVisitId:visitId},result={...guidanceResult(next),visitId,visitRevision:1,visitState:'requested-review'};
    tx.create(ref(crmVisits,visitId),{...guidanceScope(a,input,scopeKey),visitId,admissionCaseId:w.admissionCaseId,recommendationId:rec.recommendationId,assignmentId:w.assignmentId,campusId:w.campusId,dueAt:due,state:'requested-review',revision:1,outcome:null,bookingConfirmed:false,actorPersonId:a.personId,recordedAt:now});
@@ -1492,7 +1495,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    if(old){need(crmReceipt(old,a,scopeKey,f)&&old.result?.admissionCaseId===w.admissionCaseId);return old.result;}
    need(w.revision===input.expectedRevision&&w.stage==='recommendation-review'&&w.counsellingCompleted&&w.openTaskCount===0&&!w.openVisitId&&!w.readinessId&&w.recommendationId===input.recommendationId);
    await currentAssignment(tx,a,input,w);const rec=await currentRecommendation(tx,a,input,w),fresh=await guidanceRecords(tx,a,input,w,rec.snapshot);
-   need(hash(JSON.stringify(fresh))===hash(JSON.stringify(rec.snapshot)));
+   need(sameGuidance(fresh,rec.snapshot));
    if(input.channel==='online')need(input.visitDisposition==='online-not-applicable'&&!w.latestVisitId);
    else if(input.visitDisposition==='sample-visit-completed'){
     need(uuid(w.latestVisitId));const v=await get(tx,crmVisits,w.latestVisitId);need(v?.visitId===w.latestVisitId&&crmScope(v,a,input)&&v.admissionCaseId===w.admissionCaseId&&v.recommendationId===rec.recommendationId&&v.assignmentId===w.assignmentId&&v.campusId===w.campusId&&v.state==='resolved-review'&&v.outcome==='sample-completed'&&v.bookingConfirmed===false);
