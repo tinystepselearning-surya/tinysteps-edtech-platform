@@ -1,0 +1,5835 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/01/202601081066816297.pdf",
+  "method": "Analyst-decomposed original topic clusters, not an official numbered clause list. Search terms generate leads only; every cluster needs manual content and assessment acceptance. Named ion and experimental activities separately tracked.",
+  "publicationReady": false,
+  "clauses": [
+    {
+      "id": "neet26-physics-01-clause-01",
+      "unitId": "neet26-physics-01",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Measurement systems and base/derived quantities",
+      "searchTerms": [
+        "si units",
+        "base unit",
+        "derived unit"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-01-clause-02",
+      "unitId": "neet26-physics-01",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Instrument resolution",
+      "searchTerms": [
+        "least count",
+        "resolution"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-01-clause-03",
+      "unitId": "neet26-physics-01",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Reported precision",
+      "searchTerms": [
+        "significant figures"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-01-clause-04",
+      "unitId": "neet26-physics-01",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Error propagation",
+      "searchTerms": [
+        "zero error",
+        "fractional error",
+        "uncertainty"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-01-clause-05",
+      "unitId": "neet26-physics-01",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Dimensional formula and consistency",
+      "searchTerms": [
+        "dimension",
+        "dimensional"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-02-clause-01",
+      "unitId": "neet26-physics-02",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Reference frames and straight-line motion",
+      "searchTerms": [
+        "reference frame",
+        "straight line"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-02-clause-02",
+      "unitId": "neet26-physics-02",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Average and instantaneous motion",
+      "searchTerms": [
+        "average speed",
+        "instantaneous velocity"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-02-clause-03",
+      "unitId": "neet26-physics-02",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Position and velocity graphs",
+      "searchTerms": [
+        "position-time",
+        "velocity-time",
+        "v–t"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-02-clause-04",
+      "unitId": "neet26-physics-02",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Constant acceleration",
+      "searchTerms": [
+        "constant acceleration",
+        "uniform acceleration"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-02-clause-05",
+      "unitId": "neet26-physics-02",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Scalar/vector operations and unit vectors",
+      "searchTerms": [
+        "unit vector",
+        "vector addition",
+        "scalar product",
+        "cross product"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-02-clause-06",
+      "unitId": "neet26-physics-02",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Component resolution and relative velocity",
+      "searchTerms": [
+        "component",
+        "relative velocity"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-02-clause-07",
+      "unitId": "neet26-physics-02",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Oblique projectile",
+      "searchTerms": [
+        "projectile"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-02-clause-08",
+      "unitId": "neet26-physics-02",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Uniform circular kinematics",
+      "searchTerms": [
+        "circular motion",
+        "angular speed"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-03-clause-01",
+      "unitId": "neet26-physics-03",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Force, inertia and Newton laws",
+      "searchTerms": [
+        "inertia",
+        "newton"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-03-clause-02",
+      "unitId": "neet26-physics-03",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Impulse and momentum conservation",
+      "searchTerms": [
+        "impulse",
+        "momentum"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-03-clause-03",
+      "unitId": "neet26-physics-03",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Concurrent force balance",
+      "searchTerms": [
+        "equilibrium",
+        "balanced forces"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-03-clause-04",
+      "unitId": "neet26-physics-03",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Static, sliding and rolling friction",
+      "searchTerms": [
+        "static friction",
+        "kinetic friction",
+        "rolling friction"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-03-clause-05",
+      "unitId": "neet26-physics-03",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Centripetal road applications",
+      "searchTerms": [
+        "centripetal",
+        "banked",
+        "level road"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-04-clause-01",
+      "unitId": "neet26-physics-04",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Constant and variable force work",
+      "searchTerms": [
+        "work done",
+        "variable force"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-04-clause-02",
+      "unitId": "neet26-physics-04",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Power and work-energy",
+      "searchTerms": [
+        "power",
+        "work-energy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-04-clause-03",
+      "unitId": "neet26-physics-04",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Spring and mechanical energy",
+      "searchTerms": [
+        "spring",
+        "mechanical energy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-04-clause-04",
+      "unitId": "neet26-physics-04",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Conservative and dissipative forces",
+      "searchTerms": [
+        "conservative",
+        "nonconservative"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-04-clause-05",
+      "unitId": "neet26-physics-04",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Vertical circular motion",
+      "searchTerms": [
+        "vertical circle",
+        "vertical loop"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-04-clause-06",
+      "unitId": "neet26-physics-04",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Elastic and inelastic collisions in 1D/2D",
+      "searchTerms": [
+        "elastic collision",
+        "inelastic",
+        "two-dimensional"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-05-clause-01",
+      "unitId": "neet26-physics-05",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Mass centre of particles and bodies",
+      "searchTerms": [
+        "centre of mass",
+        "center of mass"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-05-clause-02",
+      "unitId": "neet26-physics-05",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Torque and angular momentum conservation",
+      "searchTerms": [
+        "torque",
+        "angular momentum"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-05-clause-03",
+      "unitId": "neet26-physics-05",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Inertias and gyration",
+      "searchTerms": [
+        "moment of inertia",
+        "radius of gyration"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-05-clause-04",
+      "unitId": "neet26-physics-05",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Axis theorems",
+      "searchTerms": [
+        "parallel axis",
+        "perpendicular axis"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-05-clause-05",
+      "unitId": "neet26-physics-05",
+      "pdfPages": [
+        3,
+        3
+      ],
+      "topic": "Rigid-body equilibrium and rotational equations",
+      "searchTerms": [
+        "rotational equilibrium",
+        "angular acceleration"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-06-clause-01",
+      "unitId": "neet26-physics-06",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Universal attraction and g variation",
+      "searchTerms": [
+        "gravitation",
+        "surface gravity",
+        "altitude",
+        "depth"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-06-clause-02",
+      "unitId": "neet26-physics-06",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Planetary orbital laws",
+      "searchTerms": [
+        "kepler"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-06-clause-03",
+      "unitId": "neet26-physics-06",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Gravity energy and potential",
+      "searchTerms": [
+        "gravitational potential"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-06-clause-04",
+      "unitId": "neet26-physics-06",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Escape and satellite speed, period, energy",
+      "searchTerms": [
+        "escape speed",
+        "orbital speed",
+        "orbital period"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-07-clause-01",
+      "unitId": "neet26-physics-07",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Elastic response and all three moduli",
+      "searchTerms": [
+        "hooke",
+        "young",
+        "bulk modulus",
+        "shear modulus"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-07-clause-02",
+      "unitId": "neet26-physics-07",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Fluid static pressure and Pascal applications",
+      "searchTerms": [
+        "hydrostatic",
+        "pascal"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-07-clause-03",
+      "unitId": "neet26-physics-07",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Viscous and turbulent flow, Stokes and threshold speed",
+      "searchTerms": [
+        "viscosity",
+        "stokes",
+        "terminal speed",
+        "critical velocity",
+        "turbulent"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-07-clause-04",
+      "unitId": "neet26-physics-07",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Bernoulli applications",
+      "searchTerms": [
+        "bernoulli"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-07-clause-05",
+      "unitId": "neet26-physics-07",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Surface energy, contact angle, droplets/bubbles, capillarity",
+      "searchTerms": [
+        "surface tension",
+        "surface energy",
+        "contact angle",
+        "capillary"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-07-clause-06",
+      "unitId": "neet26-physics-07",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Thermal expansion and heat capacities",
+      "searchTerms": [
+        "thermal expansion",
+        "specific heat"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-07-clause-07",
+      "unitId": "neet26-physics-07",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Phase change and mixtures",
+      "searchTerms": [
+        "latent heat",
+        "calorimetry"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-07-clause-08",
+      "unitId": "neet26-physics-07",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Three heat-transfer mechanisms",
+      "searchTerms": [
+        "conduction",
+        "convection",
+        "radiation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-08-clause-01",
+      "unitId": "neet26-physics-08",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Thermal equilibrium and temperature",
+      "searchTerms": [
+        "zeroth law",
+        "thermal equilibrium"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-08-clause-02",
+      "unitId": "neet26-physics-08",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Heat, work and internal energy",
+      "searchTerms": [
+        "first law",
+        "internal energy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-08-clause-03",
+      "unitId": "neet26-physics-08",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Isothermal and adiabatic processes",
+      "searchTerms": [
+        "isothermal",
+        "adiabatic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-08-clause-04",
+      "unitId": "neet26-physics-08",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Second law and reversibility",
+      "searchTerms": [
+        "second law",
+        "irreversible",
+        "reversible"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-09-clause-01",
+      "unitId": "neet26-physics-09",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Gas equation and compression work",
+      "searchTerms": [
+        "ideal gas",
+        "compression"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-09-clause-02",
+      "unitId": "neet26-physics-09",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Molecular model and pressure",
+      "searchTerms": [
+        "kinetic theory",
+        "molecular motion"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-09-clause-03",
+      "unitId": "neet26-physics-09",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Temperature and rms speed",
+      "searchTerms": [
+        "rms speed",
+        "translational kinetic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-09-clause-04",
+      "unitId": "neet26-physics-09",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Degrees of freedom and heat capacity",
+      "searchTerms": [
+        "equipartition",
+        "degrees of freedom"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-09-clause-05",
+      "unitId": "neet26-physics-09",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Mean free path and Avogadro constant",
+      "searchTerms": [
+        "mean free path",
+        "avogadro"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-10-clause-01",
+      "unitId": "neet26-physics-10",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Periodic functions and SHM equation/phase",
+      "searchTerms": [
+        "simple harmonic",
+        "shm",
+        "phase"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-10-clause-02",
+      "unitId": "neet26-physics-10",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Spring restoration and energy",
+      "searchTerms": [
+        "spring constant",
+        "restoring force",
+        "oscillator energy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-10-clause-03",
+      "unitId": "neet26-physics-10",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Pendulum period derivation",
+      "searchTerms": [
+        "simple pendulum",
+        "pendulum period"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-10-clause-04",
+      "unitId": "neet26-physics-10",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Travel waves and transverse/longitudinal forms",
+      "searchTerms": [
+        "travelling wave",
+        "traveling wave",
+        "longitudinal",
+        "transverse"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-10-clause-05",
+      "unitId": "neet26-physics-10",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Superposition and reflection",
+      "searchTerms": [
+        "superposition",
+        "wave reflection"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-10-clause-06",
+      "unitId": "neet26-physics-10",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Standing waves, string and pipe harmonics",
+      "searchTerms": [
+        "standing wave",
+        "harmonic",
+        "organ pipe"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-10-clause-07",
+      "unitId": "neet26-physics-10",
+      "pdfPages": [
+        4,
+        4
+      ],
+      "topic": "Beats",
+      "searchTerms": [
+        "beat frequency",
+        "beats"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-11-clause-01",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        4,
+        5
+      ],
+      "topic": "Conserved charge and Coulomb superposition",
+      "searchTerms": [
+        "coulomb",
+        "superposition",
+        "charge conservation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-11-clause-02",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        4,
+        5
+      ],
+      "topic": "Electric field lines and point fields",
+      "searchTerms": [
+        "electric field",
+        "field lines"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-11-clause-03",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        4,
+        5
+      ],
+      "topic": "Dipole field and torque",
+      "searchTerms": [
+        "dipole",
+        "torque"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-11-clause-04",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        4,
+        5
+      ],
+      "topic": "Flux and Gauss law",
+      "searchTerms": [
+        "electric flux",
+        "gauss"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-11-clause-05",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        4,
+        5
+      ],
+      "topic": "Gauss law line, sheet and shell applications",
+      "searchTerms": [
+        "infinite line",
+        "infinite sheet",
+        "infinite plane",
+        "spherical shell"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-11-clause-06",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        4,
+        5
+      ],
+      "topic": "Potential and equipotential surfaces",
+      "searchTerms": [
+        "equipotential",
+        "electric potential"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-11-clause-07",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        4,
+        5
+      ],
+      "topic": "Charge-system and dipole energy",
+      "searchTerms": [
+        "potential energy",
+        "dipole energy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-11-clause-08",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        4,
+        5
+      ],
+      "topic": "Dielectrics and series/parallel capacitance",
+      "searchTerms": [
+        "dielectric",
+        "capacitor"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-11-clause-09",
+      "unitId": "neet26-physics-11",
+      "pdfPages": [
+        4,
+        5
+      ],
+      "topic": "Capacitor energy",
+      "searchTerms": [
+        "stored energy",
+        "capacitor energy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-12-clause-01",
+      "unitId": "neet26-physics-12",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Charge drift and mobility",
+      "searchTerms": [
+        "drift velocity",
+        "mobility"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-12-clause-02",
+      "unitId": "neet26-physics-12",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Ohmic and non-ohmic conduction",
+      "searchTerms": [
+        "ohm",
+        "non-ohmic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-12-clause-03",
+      "unitId": "neet26-physics-12",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Resistivity and temperature dependence",
+      "searchTerms": [
+        "resistivity",
+        "temperature dependence"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-12-clause-04",
+      "unitId": "neet26-physics-12",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Series/parallel resistance and power",
+      "searchTerms": [
+        "resistors",
+        "resistance",
+        "electrical power"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-12-clause-05",
+      "unitId": "neet26-physics-12",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Internal resistance and cell combinations",
+      "searchTerms": [
+        "internal resistance",
+        "cells in series",
+        "cells in parallel"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-12-clause-06",
+      "unitId": "neet26-physics-12",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Kirchhoff circuits and bridges",
+      "searchTerms": [
+        "kirchhoff",
+        "wheatstone",
+        "metre bridge",
+        "meter bridge"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-13-clause-01",
+      "unitId": "neet26-physics-13",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Biot–Savart and current loop",
+      "searchTerms": [
+        "biot",
+        "circular coil",
+        "circular loop"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-13-clause-02",
+      "unitId": "neet26-physics-13",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Ampere applications to wire and solenoid",
+      "searchTerms": [
+        "ampere",
+        "solenoid"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-13-clause-03",
+      "unitId": "neet26-physics-13",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Forces on charges and current-carrying wires",
+      "searchTerms": [
+        "magnetic force",
+        "current-carrying"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-13-clause-04",
+      "unitId": "neet26-physics-13",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Parallel current interaction",
+      "searchTerms": [
+        "parallel currents"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-13-clause-05",
+      "unitId": "neet26-physics-13",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Loop torque and instrument conversion",
+      "searchTerms": [
+        "galvanometer",
+        "ammeter",
+        "voltmeter"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-13-clause-06",
+      "unitId": "neet26-physics-13",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Magnetic dipole axis/equator and bar magnet",
+      "searchTerms": [
+        "magnetic dipole",
+        "equatorial",
+        "bar magnet"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-13-clause-07",
+      "unitId": "neet26-physics-13",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Magnetic classes and thermal effects",
+      "searchTerms": [
+        "diamagnetic",
+        "paramagnetic",
+        "ferromagnetic",
+        "curie"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-14-clause-01",
+      "unitId": "neet26-physics-14",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Faraday and Lenz",
+      "searchTerms": [
+        "faraday",
+        "lenz"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-14-clause-02",
+      "unitId": "neet26-physics-14",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Circulating induced currents",
+      "searchTerms": [
+        "eddy current"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-14-clause-03",
+      "unitId": "neet26-physics-14",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Self and mutual inductance",
+      "searchTerms": [
+        "self-inductance",
+        "mutual inductance"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-14-clause-04",
+      "unitId": "neet26-physics-14",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "AC peak, rms and reactance",
+      "searchTerms": [
+        "rms",
+        "reactance"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-14-clause-05",
+      "unitId": "neet26-physics-14",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Series resonance and average power",
+      "searchTerms": [
+        "resonance",
+        "power factor",
+        "wattless"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-14-clause-06",
+      "unitId": "neet26-physics-14",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Generator and transformer",
+      "searchTerms": [
+        "generator",
+        "transformer"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-15-clause-01",
+      "unitId": "neet26-physics-15",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Displacement current",
+      "searchTerms": [
+        "displacement current"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-15-clause-02",
+      "unitId": "neet26-physics-15",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Transverse electromagnetic propagation",
+      "searchTerms": [
+        "electromagnetic wave",
+        "transverse"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-15-clause-03",
+      "unitId": "neet26-physics-15",
+      "pdfPages": [
+        5,
+        5
+      ],
+      "topic": "Spectrum and applications",
+      "searchTerms": [
+        "radio wave",
+        "microwave",
+        "infrared",
+        "ultraviolet",
+        "gamma ray",
+        "x-ray"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-01",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Mirror and reflection calculations",
+      "searchTerms": [
+        "mirror formula",
+        "reflection"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-02",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Plane/spherical refraction and thin lenses",
+      "searchTerms": [
+        "refraction",
+        "lens formula",
+        "lens maker"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-03",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Critical angle and applications",
+      "searchTerms": [
+        "total internal reflection",
+        "critical angle"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-04",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Magnification, lens power and combinations",
+      "searchTerms": [
+        "magnification",
+        "lens power",
+        "lenses in contact"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-05",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Prism refraction",
+      "searchTerms": [
+        "prism"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-06",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Microscopes and reflecting/refracting telescopes",
+      "searchTerms": [
+        "microscope",
+        "telescope"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-07",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Wavefront construction and laws",
+      "searchTerms": [
+        "huygens",
+        "wavefront"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-08",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Coherence and double-slit interference",
+      "searchTerms": [
+        "coherent",
+        "double-slit",
+        "fringe"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-09",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Single-slit diffraction",
+      "searchTerms": [
+        "diffraction",
+        "central maximum"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-16-clause-10",
+      "unitId": "neet26-physics-16",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "topic": "Polarisation, Brewster and polaroid",
+      "searchTerms": [
+        "polarisation",
+        "polarization",
+        "brewster",
+        "polaroid"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-17-clause-01",
+      "unitId": "neet26-physics-17",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Historical photoelectric observations",
+      "searchTerms": [
+        "hertz",
+        "lenard",
+        "photoelectric"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-17-clause-02",
+      "unitId": "neet26-physics-17",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Einstein relation and photons",
+      "searchTerms": [
+        "photoelectron",
+        "stopping potential",
+        "work function"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-17-clause-03",
+      "unitId": "neet26-physics-17",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "de Broglie matter waves",
+      "searchTerms": [
+        "de broglie",
+        "matter wave"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-18-clause-01",
+      "unitId": "neet26-physics-18",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Scattering and Rutherford structure",
+      "searchTerms": [
+        "rutherford",
+        "alpha scattering"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-18-clause-02",
+      "unitId": "neet26-physics-18",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Bohr spectrum and energy levels",
+      "searchTerms": [
+        "bohr",
+        "hydrogen spectrum"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-18-clause-03",
+      "unitId": "neet26-physics-18",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Nuclear makeup and size",
+      "searchTerms": [
+        "nuclear radius",
+        "mass number"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-18-clause-04",
+      "unitId": "neet26-physics-18",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Mass defect and binding trend",
+      "searchTerms": [
+        "binding energy",
+        "mass defect"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-18-clause-05",
+      "unitId": "neet26-physics-18",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Fission and fusion",
+      "searchTerms": [
+        "fission",
+        "fusion"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-19-clause-01",
+      "unitId": "neet26-physics-19",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Semiconductor charge carriers and diode curves",
+      "searchTerms": [
+        "semiconductor",
+        "junction",
+        "reverse bias"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-19-clause-02",
+      "unitId": "neet26-physics-19",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Rectification",
+      "searchTerms": [
+        "rectifier",
+        "rectification"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-19-clause-03",
+      "unitId": "neet26-physics-19",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "LED, photodiode and solar cell response",
+      "searchTerms": [
+        "led",
+        "photodiode",
+        "solar cell"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-19-clause-04",
+      "unitId": "neet26-physics-19",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Zener regulation",
+      "searchTerms": [
+        "zener"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-19-clause-05",
+      "unitId": "neet26-physics-19",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Five named logic gates",
+      "searchTerms": [
+        "nand",
+        "nor",
+        "logic gate",
+        "boolean"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-01-clause-01",
+      "unitId": "neet26-chemistry-01",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Matter, atom model and substances",
+      "searchTerms": [
+        "dalton",
+        "element",
+        "compound"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-01-clause-02",
+      "unitId": "neet26-chemistry-01",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Composition laws",
+      "searchTerms": [
+        "definite proportions",
+        "multiple proportions",
+        "combination law"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-01-clause-03",
+      "unitId": "neet26-chemistry-01",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Atomic/molecular masses and amount",
+      "searchTerms": [
+        "mole",
+        "molar mass",
+        "atomic mass"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-01-clause-04",
+      "unitId": "neet26-chemistry-01",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Mass percentage and formulae",
+      "searchTerms": [
+        "percentage composition",
+        "empirical formula",
+        "molecular formula"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-01-clause-05",
+      "unitId": "neet26-chemistry-01",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Reaction stoichiometry",
+      "searchTerms": [
+        "stoichiometry",
+        "balanced equation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-02-clause-01",
+      "unitId": "neet26-chemistry-02",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Radiation and photoelectric evidence",
+      "searchTerms": [
+        "photoelectric",
+        "electromagnetic radiation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-02-clause-02",
+      "unitId": "neet26-chemistry-02",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Hydrogen spectrum and Bohr postulates/radius/energy",
+      "searchTerms": [
+        "hydrogen spectrum",
+        "bohr",
+        "orbit radius"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-02-clause-03",
+      "unitId": "neet26-chemistry-02",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Wave-particle duality and uncertainty",
+      "searchTerms": [
+        "de broglie",
+        "uncertainty"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-02-clause-04",
+      "unitId": "neet26-chemistry-02",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Quantum model and 1s/2s wavefunctions",
+      "searchTerms": [
+        "wavefunction",
+        "probability density",
+        "radial node"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-02-clause-05",
+      "unitId": "neet26-chemistry-02",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Quantum numbers and s/p/d shapes",
+      "searchTerms": [
+        "quantum number",
+        "orbital shape"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-02-clause-06",
+      "unitId": "neet26-chemistry-02",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Aufbau, Pauli and Hund and stability",
+      "searchTerms": [
+        "aufbau",
+        "pauli",
+        "hund",
+        "half-filled"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-03-clause-01",
+      "unitId": "neet26-chemistry-03",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Ionic and Lewis formation",
+      "searchTerms": [
+        "lewis",
+        "ionic bond"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-03-clause-02",
+      "unitId": "neet26-chemistry-03",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Lattice enthalpy calculation",
+      "searchTerms": [
+        "lattice enthalpy",
+        "lattice energy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-03-clause-03",
+      "unitId": "neet26-chemistry-03",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Covalent polarity and Fajans",
+      "searchTerms": [
+        "fajan",
+        "dipole moment",
+        "electronegativity"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-03-clause-04",
+      "unitId": "neet26-chemistry-03",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "VSEPR shapes",
+      "searchTerms": [
+        "vsepr",
+        "molecular geometry"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-03-clause-05",
+      "unitId": "neet26-chemistry-03",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Valence-bond hybridisation and resonance",
+      "searchTerms": [
+        "hybridisation",
+        "hybridization",
+        "resonance"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-03-clause-06",
+      "unitId": "neet26-chemistry-03",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "MO LCAO, occupancy, order and properties",
+      "searchTerms": [
+        "molecular orbital",
+        "bond order",
+        "antibonding"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-03-clause-07",
+      "unitId": "neet26-chemistry-03",
+      "pdfPages": [
+        8,
+        8
+      ],
+      "topic": "Metallic and hydrogen bonding",
+      "searchTerms": [
+        "metallic bonding",
+        "hydrogen bonding"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-04-clause-01",
+      "unitId": "neet26-chemistry-04",
+      "pdfPages": [
+        8,
+        9
+      ],
+      "topic": "Systems, state functions and process types",
+      "searchTerms": [
+        "state function",
+        "extensive",
+        "intensive"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-04-clause-02",
+      "unitId": "neet26-chemistry-04",
+      "pdfPages": [
+        8,
+        9
+      ],
+      "topic": "First law, work and capacities",
+      "searchTerms": [
+        "internal energy",
+        "heat capacity",
+        "first law"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-04-clause-03",
+      "unitId": "neet26-chemistry-04",
+      "pdfPages": [
+        8,
+        9
+      ],
+      "topic": "Hess cycles",
+      "searchTerms": [
+        "hess"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-04-clause-04",
+      "unitId": "neet26-chemistry-04",
+      "pdfPages": [
+        8,
+        9
+      ],
+      "topic": "Named reaction enthalpy types",
+      "searchTerms": [
+        "bond dissociation",
+        "atomisation",
+        "atomization",
+        "hydration",
+        "sublimation",
+        "combustion"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-04-clause-05",
+      "unitId": "neet26-chemistry-04",
+      "pdfPages": [
+        8,
+        9
+      ],
+      "topic": "Entropy, Gibbs and equilibrium criterion",
+      "searchTerms": [
+        "entropy",
+        "gibbs",
+        "spontaneity"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-05-clause-01",
+      "unitId": "neet26-chemistry-05",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Concentration measures including mass/volume percent",
+      "searchTerms": [
+        "molality",
+        "molarity",
+        "mole fraction",
+        "mass percent"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-05-clause-02",
+      "unitId": "neet26-chemistry-05",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Ideal and nonideal vapour-pressure plots",
+      "searchTerms": [
+        "raoult",
+        "vapour pressure",
+        "positive deviation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-05-clause-03",
+      "unitId": "neet26-chemistry-05",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Four dilute colligative effects",
+      "searchTerms": [
+        "colligative",
+        "freezing point",
+        "boiling point",
+        "osmotic pressure"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-05-clause-04",
+      "unitId": "neet26-chemistry-05",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Molar mass and van’t Hoff correction",
+      "searchTerms": [
+        "van't hoff",
+        "van’t hoff",
+        "abnormal molar mass"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-06-clause-01",
+      "unitId": "neet26-chemistry-06",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Physical equilibria and Henry relation",
+      "searchTerms": [
+        "henry",
+        "phase equilibrium"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-06-clause-02",
+      "unitId": "neet26-chemistry-06",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Dynamic chemical equilibrium and Kp/Kc",
+      "searchTerms": [
+        "equilibrium constant",
+        "dynamic equilibrium"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-06-clause-03",
+      "unitId": "neet26-chemistry-06",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Reaction quotient, Gibbs and disturbances",
+      "searchTerms": [
+        "le chatelier",
+        "reaction quotient"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-06-clause-04",
+      "unitId": "neet26-chemistry-06",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Electrolytes and acid/base models",
+      "searchTerms": [
+        "arrhenius",
+        "brønsted",
+        "lewis acid"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-06-clause-05",
+      "unitId": "neet26-chemistry-06",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Ionisation, pH and multistage acids",
+      "searchTerms": [
+        "ionization constant",
+        "ionisation constant",
+        "ph",
+        "polyprotic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-06-clause-06",
+      "unitId": "neet26-chemistry-06",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Hydrolysis and buffer action",
+      "searchTerms": [
+        "hydrolysis",
+        "buffer"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-06-clause-07",
+      "unitId": "neet26-chemistry-06",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Solubility product",
+      "searchTerms": [
+        "solubility product",
+        "ksp"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-07-clause-01",
+      "unitId": "neet26-chemistry-07",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Oxidation states and balancing",
+      "searchTerms": [
+        "oxidation state",
+        "redox"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-07-clause-02",
+      "unitId": "neet26-chemistry-07",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Conductivity, molar conductivity and Kohlrausch",
+      "searchTerms": [
+        "conductivity",
+        "kohlrausch"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-07-clause-03",
+      "unitId": "neet26-chemistry-07",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Galvanic/electrolytic cells, electrodes and emf",
+      "searchTerms": [
+        "galvanic",
+        "electrolytic",
+        "electrode potential"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-07-clause-04",
+      "unitId": "neet26-chemistry-07",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Nernst and Gibbs-energy relation",
+      "searchTerms": [
+        "nernst",
+        "gibbs"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-07-clause-05",
+      "unitId": "neet26-chemistry-07",
+      "pdfPages": [
+        9,
+        9
+      ],
+      "topic": "Dry cell, lead accumulator and fuel cell",
+      "searchTerms": [
+        "dry cell",
+        "lead accumulator",
+        "fuel cell"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-08-clause-01",
+      "unitId": "neet26-chemistry-08",
+      "pdfPages": [
+        9,
+        10
+      ],
+      "topic": "Rate factors, elementary/complex and molecularity",
+      "searchTerms": [
+        "reaction rate",
+        "molecularity"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-08-clause-02",
+      "unitId": "neet26-chemistry-08",
+      "pdfPages": [
+        9,
+        10
+      ],
+      "topic": "Rate law, order and units",
+      "searchTerms": [
+        "rate law",
+        "reaction order"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-08-clause-03",
+      "unitId": "neet26-chemistry-08",
+      "pdfPages": [
+        9,
+        10
+      ],
+      "topic": "Zero- and first-order integrated forms and half-life",
+      "searchTerms": [
+        "zero-order",
+        "first-order",
+        "half-life"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-08-clause-04",
+      "unitId": "neet26-chemistry-08",
+      "pdfPages": [
+        9,
+        10
+      ],
+      "topic": "Arrhenius activation and collision picture",
+      "searchTerms": [
+        "arrhenius",
+        "activation energy",
+        "collision theory"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-09-clause-01",
+      "unitId": "neet26-chemistry-09",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Modern law and s/p/d/f blocks",
+      "searchTerms": [
+        "periodic table",
+        "atomic number",
+        "block"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-09-clause-02",
+      "unitId": "neet26-chemistry-09",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Atomic and ionic radii",
+      "searchTerms": [
+        "atomic radius",
+        "ionic radius",
+        "isoelectronic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-09-clause-03",
+      "unitId": "neet26-chemistry-09",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Ionisation and electron gain",
+      "searchTerms": [
+        "ionization",
+        "ionisation",
+        "electron gain"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-09-clause-04",
+      "unitId": "neet26-chemistry-09",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Valency, oxidation and reactivity trends",
+      "searchTerms": [
+        "valency",
+        "oxidation state",
+        "reactivity"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-10-clause-01",
+      "unitId": "neet26-chemistry-10",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Groups 13–18 configurations and trends",
+      "searchTerms": [
+        "group 13",
+        "group 14",
+        "group 15",
+        "group 16",
+        "group 17",
+        "group 18"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-10-clause-02",
+      "unitId": "neet26-chemistry-10",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "First-member distinctive properties",
+      "searchTerms": [
+        "first member",
+        "first element",
+        "compact 2p"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-11-clause-01",
+      "unitId": "neet26-chemistry-11",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Transition configurations and trends",
+      "searchTerms": [
+        "transition",
+        "oxidation state"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-11-clause-02",
+      "unitId": "neet26-chemistry-11",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Colour, catalysis, magnetism and complexes",
+      "searchTerms": [
+        "catalyst",
+        "magnetic moment",
+        "colour",
+        "complex"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-11-clause-03",
+      "unitId": "neet26-chemistry-11",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Interstitial compounds and alloys",
+      "searchTerms": [
+        "interstitial",
+        "alloy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-11-clause-04",
+      "unitId": "neet26-chemistry-11",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Dichromate and permanganate preparation, properties and uses",
+      "searchTerms": [
+        "dichromate",
+        "permanganate"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-11-clause-05",
+      "unitId": "neet26-chemistry-11",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Lanthanoid configuration and contraction",
+      "searchTerms": [
+        "lanthanoid",
+        "lanthanide"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-11-clause-06",
+      "unitId": "neet26-chemistry-11",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Actinoid configurations/states",
+      "searchTerms": [
+        "actinoid",
+        "actinide"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-12-clause-01",
+      "unitId": "neet26-chemistry-12",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Werner concepts, ligand denticity and naming",
+      "searchTerms": [
+        "werner",
+        "denticity",
+        "coordination number"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-12-clause-02",
+      "unitId": "neet26-chemistry-12",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Coordination isomerism",
+      "searchTerms": [
+        "linkage",
+        "geometrical",
+        "optical isomer"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-12-clause-03",
+      "unitId": "neet26-chemistry-12",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Valence-bond and crystal field approaches",
+      "searchTerms": [
+        "crystal field",
+        "valence bond"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-12-clause-04",
+      "unitId": "neet26-chemistry-12",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Colour and magnetic behaviour",
+      "searchTerms": [
+        "high-spin",
+        "low-spin",
+        "magnetic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-12-clause-05",
+      "unitId": "neet26-chemistry-12",
+      "pdfPages": [
+        10,
+        10
+      ],
+      "topic": "Applications to analysis, extraction and biology",
+      "searchTerms": [
+        "qualitative analysis",
+        "metal extraction",
+        "haemoglobin"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-13-clause-01",
+      "unitId": "neet26-chemistry-13",
+      "pdfPages": [
+        10,
+        11
+      ],
+      "topic": "Crystallisation, sublimation and distillation",
+      "searchTerms": [
+        "crystallisation",
+        "crystallization",
+        "sublimation",
+        "distillation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-13-clause-02",
+      "unitId": "neet26-chemistry-13",
+      "pdfPages": [
+        10,
+        11
+      ],
+      "topic": "Extraction and chromatographic separation",
+      "searchTerms": [
+        "extraction",
+        "chromatography"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-13-clause-03",
+      "unitId": "neet26-chemistry-13",
+      "pdfPages": [
+        10,
+        11
+      ],
+      "topic": "Qualitative N/S/P/halogen detection",
+      "searchTerms": [
+        "qualitative",
+        "elemental detection",
+        "phosphorus"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-13-clause-04",
+      "unitId": "neet26-chemistry-13",
+      "pdfPages": [
+        10,
+        11
+      ],
+      "topic": "Quantitative elemental estimates and formula",
+      "searchTerms": [
+        "combustion",
+        "empirical formula",
+        "quantitative analysis"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-14-clause-01",
+      "unitId": "neet26-chemistry-14",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Carbon hybridisation and functional groups",
+      "searchTerms": [
+        "hybridisation",
+        "hybridization",
+        "functional group"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-14-clause-02",
+      "unitId": "neet26-chemistry-14",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Homologues and naming",
+      "searchTerms": [
+        "homologous",
+        "iupac"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-14-clause-03",
+      "unitId": "neet26-chemistry-14",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Structural and stereoisomerism",
+      "searchTerms": [
+        "isomer",
+        "stereogenic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-14-clause-04",
+      "unitId": "neet26-chemistry-14",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Bond fission and reactive intermediates",
+      "searchTerms": [
+        "homolytic",
+        "heterolytic",
+        "carbocation",
+        "carbanion"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-14-clause-05",
+      "unitId": "neet26-chemistry-14",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Electrophiles and nucleophiles",
+      "searchTerms": [
+        "electrophile",
+        "nucleophile"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-14-clause-06",
+      "unitId": "neet26-chemistry-14",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Induction, electromeric, resonance and hyperconjugation",
+      "searchTerms": [
+        "inductive",
+        "electromeric",
+        "hyperconjugation",
+        "resonance"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-14-clause-07",
+      "unitId": "neet26-chemistry-14",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Four reaction classes",
+      "searchTerms": [
+        "substitution",
+        "addition",
+        "elimination",
+        "rearrangement"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-15-clause-01",
+      "unitId": "neet26-chemistry-15",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Hydrocarbon preparation, classes and nomenclature",
+      "searchTerms": [
+        "alkane",
+        "alkene",
+        "alkyne"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-15-clause-02",
+      "unitId": "neet26-chemistry-15",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Ethane Newman/sawhorse and radical halogenation",
+      "searchTerms": [
+        "newman",
+        "sawhorse",
+        "halogenation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-15-clause-03",
+      "unitId": "neet26-chemistry-15",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Alkene geometry and electrophilic mechanism",
+      "searchTerms": [
+        "geometrical",
+        "electrophilic addition"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-15-clause-04",
+      "unitId": "neet26-chemistry-15",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Hydrogen/halogen/water/HX additions and peroxide effect",
+      "searchTerms": [
+        "markovnikov",
+        "peroxide",
+        "hydrogenation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-15-clause-05",
+      "unitId": "neet26-chemistry-15",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Ozonolysis and polymerisation",
+      "searchTerms": [
+        "ozonolysis",
+        "polymerisation",
+        "polymerization"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-15-clause-06",
+      "unitId": "neet26-chemistry-15",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Alkyne acidity and reactions",
+      "searchTerms": [
+        "terminal alkyne",
+        "alkyne"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-15-clause-07",
+      "unitId": "neet26-chemistry-15",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Benzene aromaticity and substitution mechanism",
+      "searchTerms": [
+        "aromaticity",
+        "electrophilic aromatic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-15-clause-08",
+      "unitId": "neet26-chemistry-15",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Friedel–Crafts and directing groups",
+      "searchTerms": [
+        "friedel",
+        "ortho",
+        "para",
+        "meta"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-16-clause-01",
+      "unitId": "neet26-chemistry-16",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Preparation, properties and C–X bond",
+      "searchTerms": [
+        "haloalkane",
+        "aryl halide",
+        "carbon-halogen"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-16-clause-02",
+      "unitId": "neet26-chemistry-16",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "SN1 and SN2 mechanisms",
+      "searchTerms": [
+        "sn1",
+        "sn2"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-16-clause-03",
+      "unitId": "neet26-chemistry-16",
+      "pdfPages": [
+        11,
+        11
+      ],
+      "topic": "Named halo-compounds and environmental fate",
+      "searchTerms": [
+        "chloroform",
+        "iodoform",
+        "freon",
+        "ddt"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-17-clause-01",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "topic": "Alcohol preparation, type recognition and dehydration",
+      "searchTerms": [
+        "secondary alcohol",
+        "dehydration"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-17-clause-02",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "topic": "Phenol acidity and named substitutions",
+      "searchTerms": [
+        "phenol",
+        "reimer",
+        "sulphonation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-17-clause-03",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "topic": "Ether structure",
+      "searchTerms": [
+        "ether"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-17-clause-04",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "topic": "Carbonyl structure and comparative addition",
+      "searchTerms": [
+        "carbonyl",
+        "nucleophilic addition"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-17-clause-05",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "topic": "HCN, ammonia derivatives and Grignard additions",
+      "searchTerms": [
+        "hcn",
+        "grignard",
+        "oxime"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-17-clause-06",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "topic": "Oxidation and reductions",
+      "searchTerms": [
+        "clemmensen",
+        "wolff",
+        "oxidation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-17-clause-07",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "topic": "Alpha hydrogen, aldol, Cannizzaro and haloform",
+      "searchTerms": [
+        "aldol",
+        "cannizzaro",
+        "haloform",
+        "alpha hydrogen"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-17-clause-08",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "topic": "Aldehyde/ketone identification",
+      "searchTerms": [
+        "tollens",
+        "fehling"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-17-clause-09",
+      "unitId": "neet26-chemistry-17",
+      "pdfPages": [
+        11,
+        12
+      ],
+      "topic": "Carboxylic acid strength",
+      "searchTerms": [
+        "carboxylic acid",
+        "acidity"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-18-clause-01",
+      "unitId": "neet26-chemistry-18",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "Amine preparation and primary/secondary/tertiary types",
+      "searchTerms": [
+        "amine",
+        "amine classification"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-18-clause-02",
+      "unitId": "neet26-chemistry-18",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "Basic character and identification",
+      "searchTerms": [
+        "basicity",
+        "hinsberg"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-18-clause-03",
+      "unitId": "neet26-chemistry-18",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "Diazonium synthesis applications",
+      "searchTerms": [
+        "diazonium",
+        "azo"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-19-clause-01",
+      "unitId": "neet26-chemistry-19",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "Glucose/fructose and aldose/ketose distinction",
+      "searchTerms": [
+        "glucose",
+        "fructose",
+        "aldose",
+        "ketose"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-19-clause-02",
+      "unitId": "neet26-chemistry-19",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "Sucrose/lactose/maltose components",
+      "searchTerms": [
+        "sucrose",
+        "lactose",
+        "maltose"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-19-clause-03",
+      "unitId": "neet26-chemistry-19",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "Amino acids, peptide link and protein folding",
+      "searchTerms": [
+        "amino acid",
+        "peptide",
+        "quaternary"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-19-clause-04",
+      "unitId": "neet26-chemistry-19",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "Denaturation and enzymes",
+      "searchTerms": [
+        "denaturation",
+        "enzyme"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-19-clause-05",
+      "unitId": "neet26-chemistry-19",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "Vitamin types and functions",
+      "searchTerms": [
+        "vitamin"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-19-clause-06",
+      "unitId": "neet26-chemistry-19",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "DNA/RNA makeup and functions",
+      "searchTerms": [
+        "nucleic acid",
+        "rna",
+        "dna"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-19-clause-07",
+      "unitId": "neet26-chemistry-19",
+      "pdfPages": [
+        12,
+        12
+      ],
+      "topic": "Hormone introduction",
+      "searchTerms": [
+        "hormone"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-01",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Organic extra-element tests",
+      "searchTerms": [
+        "nitrogen detection",
+        "sulphur detection",
+        "halogen detection"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-02",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Alcohol/phenol functional tests",
+      "searchTerms": [
+        "hydroxyl",
+        "phenol test"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-03",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Aldehyde/ketone tests",
+      "searchTerms": [
+        "carbonyl",
+        "tollens"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-04",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Carboxyl and amino tests",
+      "searchTerms": [
+        "carbonate",
+        "amino group"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-05",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Inorganic preparation: Mohr salt",
+      "searchTerms": [
+        "mohr"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-06",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Inorganic preparation: potash alum",
+      "searchTerms": [
+        "potash alum"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-07",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Organic preparation: acetanilide",
+      "searchTerms": [
+        "acetanilide"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-08",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Organic preparation: para-nitroacetanilide",
+      "searchTerms": [
+        "nitroacetanilide",
+        "nitro acetanilide"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-09",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Organic preparation: aniline yellow",
+      "searchTerms": [
+        "aniline yellow"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-10",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Organic preparation: iodoform",
+      "searchTerms": [
+        "iodoform"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-11",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Acid/base indicator titration",
+      "searchTerms": [
+        "indicator",
+        "neutralisation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-12",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Oxalate and permanganate titration",
+      "searchTerms": [
+        "oxalate",
+        "oxalic acid"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-13",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Ferrous salt and permanganate titration",
+      "searchTerms": [
+        "ferrous",
+        "mohr"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-14",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Copper sulfate solution enthalpy",
+      "searchTerms": [
+        "cuso4",
+        "copper sulfate",
+        "copper sulphate"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-15",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Strong acid/base neutralisation enthalpy",
+      "searchTerms": [
+        "enthalpy of neutralisation",
+        "enthalpy of neutralization"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-16",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Hydrophilic and hydrophobic sols",
+      "searchTerms": [
+        "lyophilic",
+        "lyophobic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-clause-17",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        12,
+        13
+      ],
+      "topic": "Iodide/peroxide rate study",
+      "searchTerms": [
+        "iodide",
+        "hydrogen peroxide"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-01",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Life, diversity and systematic ordering",
+      "searchTerms": [
+        "living",
+        "biodiversity",
+        "systematics"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-02",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Species ranks and scientific names",
+      "searchTerms": [
+        "taxonomy",
+        "binomial"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-03",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Five-kingdom criteria",
+      "searchTerms": [
+        "five-kingdom",
+        "whittaker"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-04",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Major Monera and Protista groups",
+      "searchTerms": [
+        "monera",
+        "protista"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-05",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Major fungal groups and lichens",
+      "searchTerms": [
+        "fungi",
+        "lichen"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-06",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Viruses and viroids",
+      "searchTerms": [
+        "virus",
+        "viroid"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-07",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Algal types with required distinguishing examples",
+      "searchTerms": [
+        "algae",
+        "chlamydomonas",
+        "sargassum"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-08",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Bryophytes with required distinguishing examples",
+      "searchTerms": [
+        "bryophyte",
+        "marchantia",
+        "funaria"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-09",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Pteridophytes with required distinguishing examples",
+      "searchTerms": [
+        "pteridophyte",
+        "selaginella",
+        "pteris"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-10",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Gymnosperms with required distinguishing examples",
+      "searchTerms": [
+        "gymnosperm",
+        "pinus",
+        "cycas"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-11",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Nonchordate phylum features and two examples each",
+      "searchTerms": [
+        "porifera",
+        "cnidaria",
+        "ctenophora",
+        "annelida",
+        "arthropoda",
+        "mollusca",
+        "hemichordata"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-01-clause-12",
+      "unitId": "neet26-biology-01",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Chordate classes and two examples each",
+      "searchTerms": [
+        "cyclostomata",
+        "chondrichthyes",
+        "osteichthyes",
+        "amphibia",
+        "reptilia",
+        "aves",
+        "mammalia"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-01",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Root/stem/leaf form, modifications and functions",
+      "searchTerms": [
+        "root",
+        "stem",
+        "leaf"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-02",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Plant tissues and internal structure",
+      "searchTerms": [
+        "meristem",
+        "xylem",
+        "endodermis"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-03",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Inflorescence and reproductive organs",
+      "searchTerms": [
+        "racemose",
+        "cymose",
+        "flower",
+        "fruit",
+        "seed"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-04",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Mallow family",
+      "searchTerms": [
+        "malvaceae",
+        "hibiscus"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-05",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Mustard family",
+      "searchTerms": [
+        "brassicaceae",
+        "cruciferae"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-06",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Pea family",
+      "searchTerms": [
+        "fabaceae",
+        "leguminosae"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-07",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Aster family",
+      "searchTerms": [
+        "asteraceae",
+        "compositae"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-08",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Grass family",
+      "searchTerms": [
+        "poaceae",
+        "gramineae"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-09",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Plant practical identification",
+      "searchTerms": [
+        "practical identification",
+        "specimen"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-10",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Animal tissue types",
+      "searchTerms": [
+        "epithelial",
+        "connective",
+        "muscle",
+        "nervous"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-11",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Frog exterior and digestive/circulatory/respiratory systems",
+      "searchTerms": [
+        "frog",
+        "cloaca",
+        "cutaneous"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-02-clause-12",
+      "unitId": "neet26-biology-02",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Frog nervous and reproductive systems (source ambiguity)",
+      "searchTerms": [
+        "frog nervous",
+        "frog reproductive"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-03-clause-01",
+      "unitId": "neet26-biology-03",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Cell theory and prokaryote/eukaryote comparison",
+      "searchTerms": [
+        "cell theory",
+        "prokaryote"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-03-clause-02",
+      "unitId": "neet26-biology-03",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Plant versus animal and cell boundaries",
+      "searchTerms": [
+        "cell wall",
+        "plasma membrane"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-03-clause-03",
+      "unitId": "neet26-biology-03",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "ER/Golgi/lysosome/vacuole",
+      "searchTerms": [
+        "endoplasmic",
+        "golgi",
+        "lysosome",
+        "vacuole"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-03-clause-04",
+      "unitId": "neet26-biology-03",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Mitochondria, ribosomes, plastids and microbodies",
+      "searchTerms": [
+        "mitochondria",
+        "ribosome",
+        "plastid",
+        "peroxisome"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-03-clause-05",
+      "unitId": "neet26-biology-03",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Cytoskeleton, cilia, flagella and centrioles",
+      "searchTerms": [
+        "cytoskeleton",
+        "cilia",
+        "flagella",
+        "centriole"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-03-clause-06",
+      "unitId": "neet26-biology-03",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Nucleus and chromatin",
+      "searchTerms": [
+        "nucleolus",
+        "chromatin",
+        "nuclear envelope"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-03-clause-07",
+      "unitId": "neet26-biology-03",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Biomolecule makeup and roles",
+      "searchTerms": [
+        "protein",
+        "carbohydrate",
+        "lipid",
+        "nucleic acid"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-03-clause-08",
+      "unitId": "neet26-biology-03",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Enzyme classes, properties and naming",
+      "searchTerms": [
+        "hydrolase",
+        "enzyme",
+        "transferase"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-03-clause-09",
+      "unitId": "neet26-biology-03",
+      "pdfPages": [
+        14,
+        14
+      ],
+      "topic": "Cell cycle and mitosis/meiosis significance",
+      "searchTerms": [
+        "cell cycle",
+        "mitosis",
+        "meiosis"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-01",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Photosynthetic site, pigments and nutrition",
+      "searchTerms": [
+        "chloroplast",
+        "chlorophyll",
+        "autotrophic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-02",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Light and carbon-assimilation phases",
+      "searchTerms": [
+        "photosystem",
+        "calvin"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-03",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Cyclic/noncyclic ATP and chemiosmosis",
+      "searchTerms": [
+        "cyclic",
+        "chemiosmosis",
+        "proton gradient"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-04",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Photorespiration and C3/C4",
+      "searchTerms": [
+        "photorespiration",
+        "c4"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-05",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Environmental limiting factors",
+      "searchTerms": [
+        "limiting factor",
+        "carbon dioxide"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-06",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Gas exchange and glycolysis",
+      "searchTerms": [
+        "lenticel",
+        "glycolysis"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-07",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Fermentation, TCA and electron transport",
+      "searchTerms": [
+        "fermentation",
+        "citric acid cycle",
+        "electron transport"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-08",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "ATP yield, amphibolic pathways and RQ",
+      "searchTerms": [
+        "atp yield",
+        "amphibolic",
+        "respiratory quotient"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-09",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Germination and growth phases/rates/conditions",
+      "searchTerms": [
+        "germination",
+        "growth rate"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-10",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Differentiation/reversal and development sequence",
+      "searchTerms": [
+        "dedifferentiation",
+        "redifferentiation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-04-clause-11",
+      "unitId": "neet26-biology-04",
+      "pdfPages": [
+        14,
+        15
+      ],
+      "topic": "Five plant regulators",
+      "searchTerms": [
+        "auxin",
+        "gibberellin",
+        "cytokinin",
+        "ethylene",
+        "abscisic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-01",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Animal respiratory organs and human anatomy",
+      "searchTerms": [
+        "tracheal",
+        "alveoli",
+        "gills"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-02",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Ventilation, volumes and gas exchange/transport",
+      "searchTerms": [
+        "inspiration",
+        "vital capacity",
+        "bicarbonate"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-03",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Respiratory neural regulation",
+      "searchTerms": [
+        "medulla",
+        "respiratory regulation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-04",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Asthma, emphysema and occupational disorders",
+      "searchTerms": [
+        "asthma",
+        "emphysema",
+        "occupational"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-05",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Blood groups, clotting and lymph",
+      "searchTerms": [
+        "blood group",
+        "fibrin",
+        "lymph"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-06",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Heart structure, circulation and ECG/output",
+      "searchTerms": [
+        "cardiac",
+        "ecg",
+        "double circulation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-07",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Cardiac control and named disorders",
+      "searchTerms": [
+        "hypertension",
+        "coronary",
+        "angina",
+        "heart failure"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-08",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Nitrogen waste and kidney/nephron formation",
+      "searchTerms": [
+        "urea",
+        "glomerular",
+        "nephron"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-09",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Water balance, RAAS, ANF and ADH",
+      "searchTerms": [
+        "renin",
+        "angiotensin",
+        "adh",
+        "natriuretic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-10",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Other excretory organs and renal disorders",
+      "searchTerms": [
+        "renal calculi",
+        "nephritis",
+        "uraemia",
+        "dialysis"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-11",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Ciliary, flagellar and muscular motion",
+      "searchTerms": [
+        "ciliary",
+        "flagell",
+        "sarcomere"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-12",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Skeleton practical and joints",
+      "searchTerms": [
+        "axial skeleton",
+        "joint"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-13",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Six named movement disorders",
+      "searchTerms": [
+        "myasthenia",
+        "tetany",
+        "muscular dystroph",
+        "arthritis",
+        "osteoporosis",
+        "gout"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-14",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Neural systems and impulses",
+      "searchTerms": [
+        "neuron",
+        "central nervous",
+        "depolarisation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-15",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Endocrine glands and hormone mechanisms",
+      "searchTerms": [
+        "hypothalamus",
+        "pituitary",
+        "parathyroid",
+        "intracellular receptor"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-05-clause-16",
+      "unitId": "neet26-biology-05",
+      "pdfPages": [
+        15,
+        15
+      ],
+      "topic": "Named endocrine disorders",
+      "searchTerms": [
+        "acromegaly",
+        "goitre",
+        "addison",
+        "hypothyroidism",
+        "diabetes"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-01",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Flower and gametophyte development",
+      "searchTerms": [
+        "microspore",
+        "megaspore",
+        "embryo sac"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-02",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Pollination types, agents, examples and outbreeding",
+      "searchTerms": [
+        "pollination",
+        "self-incompatibility"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-03",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Pollen-pistil recognition",
+      "searchTerms": [
+        "pollen tube",
+        "pollen-pistil"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-04",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Double fertilisation and embryo/endosperm",
+      "searchTerms": [
+        "double fertilisation",
+        "endosperm"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-05",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Seed and fruit significance and special modes",
+      "searchTerms": [
+        "apomixis",
+        "parthenocarpy",
+        "polyembryony"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-06",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Human organs and gonadal histology",
+      "searchTerms": [
+        "seminiferous",
+        "follicle"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-07",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Gametogenesis and menstrual cycle",
+      "searchTerms": [
+        "spermatogenesis",
+        "oogenesis",
+        "menstrual"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-08",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Fertilisation, blastocyst and implantation",
+      "searchTerms": [
+        "blastocyst",
+        "implantation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-09",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Placenta, birth and lactation",
+      "searchTerms": [
+        "placenta",
+        "parturition",
+        "lactation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-10",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Reproductive health and STI prevention",
+      "searchTerms": [
+        "sti",
+        "reproductive health"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-11",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Birth control, MTP and amniocentesis",
+      "searchTerms": [
+        "contraception",
+        "termination of pregnancy",
+        "amniocentesis"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-06-clause-12",
+      "unitId": "neet26-biology-06",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Infertility and explicitly named assisted reproduction",
+      "searchTerms": [
+        "ivf",
+        "zift",
+        "gift"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-01",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Mendelian crosses and deviations",
+      "searchTerms": [
+        "mendel",
+        "codominance",
+        "incomplete dominance"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-02",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "ABO, pleiotropy and polygenic inheritance",
+      "searchTerms": [
+        "abo",
+        "pleiotropy",
+        "polygenic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-03",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Chromosomal inheritance, genes and sex determination",
+      "searchTerms": [
+        "chromosome theory",
+        "sex determination",
+        "haplodiploid"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-04",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Linkage, crossing over and sex-linked examples",
+      "searchTerms": [
+        "linkage",
+        "haemophilia",
+        "colour blindness"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-05",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Thalassaemia and named chromosomal disorders",
+      "searchTerms": [
+        "thalassaemia",
+        "thalassemia",
+        "turner",
+        "klinefelter",
+        "down syndrome"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-06",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Genetic-material evidence",
+      "searchTerms": [
+        "transforming principle",
+        "bacteriophage"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-07",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "DNA/RNA and packaging",
+      "searchTerms": [
+        "nucleosome",
+        "dna structure"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-08",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Replication and information flow",
+      "searchTerms": [
+        "replication",
+        "central dogma"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-09",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Transcription, code and translation",
+      "searchTerms": [
+        "transcription",
+        "codon",
+        "translation"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-10",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Lac regulation",
+      "searchTerms": [
+        "lac operon",
+        "allolactose"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-11",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Genome projects and DNA profiling",
+      "searchTerms": [
+        "genome project",
+        "dna profiling"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-12",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Origin and evolution evidence",
+      "searchTerms": [
+        "origin of life",
+        "fossil",
+        "homologous"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-13",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Darwin, synthesis, mutation and selection types",
+      "searchTerms": [
+        "darwin",
+        "stabilising",
+        "disruptive",
+        "directional"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-14",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Migration, drift and equilibrium",
+      "searchTerms": [
+        "genetic drift",
+        "hardy-weinberg",
+        "hardy–weinberg"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-07-clause-15",
+      "unitId": "neet26-biology-07",
+      "pdfPages": [
+        16,
+        16
+      ],
+      "topic": "Radiation and human evolution",
+      "searchTerms": [
+        "adaptive radiation",
+        "human evolution"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-08-clause-01",
+      "unitId": "neet26-biology-08",
+      "pdfPages": [
+        16,
+        17
+      ],
+      "topic": "Named parasitic illnesses",
+      "searchTerms": [
+        "malaria",
+        "filariasis",
+        "ascariasis",
+        "amoebiasis"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-08-clause-02",
+      "unitId": "neet26-biology-08",
+      "pdfPages": [
+        16,
+        17
+      ],
+      "topic": "Named bacterial, fungal and viral illnesses",
+      "searchTerms": [
+        "typhoid",
+        "pneumonia",
+        "ringworm",
+        "common cold",
+        "dengue",
+        "chikungunya"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-08-clause-03",
+      "unitId": "neet26-biology-08",
+      "pdfPages": [
+        16,
+        17
+      ],
+      "topic": "Immune basics and vaccines",
+      "searchTerms": [
+        "immunity",
+        "vaccination"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-08-clause-04",
+      "unitId": "neet26-biology-08",
+      "pdfPages": [
+        16,
+        17
+      ],
+      "topic": "Cancer and HIV/AIDS",
+      "searchTerms": [
+        "cancer",
+        "hiv"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-08-clause-05",
+      "unitId": "neet26-biology-08",
+      "pdfPages": [
+        16,
+        17
+      ],
+      "topic": "Adolescence and substance harms",
+      "searchTerms": [
+        "adolescence",
+        "tobacco",
+        "alcohol"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-08-clause-06",
+      "unitId": "neet26-biology-08",
+      "pdfPages": [
+        16,
+        17
+      ],
+      "topic": "Food and industrial microbes",
+      "searchTerms": [
+        "curd",
+        "fermentation",
+        "industrial"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-08-clause-07",
+      "unitId": "neet26-biology-08",
+      "pdfPages": [
+        16,
+        17
+      ],
+      "topic": "Wastewater and biogas",
+      "searchTerms": [
+        "sewage",
+        "biogas"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-08-clause-08",
+      "unitId": "neet26-biology-08",
+      "pdfPages": [
+        16,
+        17
+      ],
+      "topic": "Biocontrol and fertilisers",
+      "searchTerms": [
+        "biocontrol",
+        "biofertiliser"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-09-clause-01",
+      "unitId": "neet26-biology-09",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Recombinant DNA process",
+      "searchTerms": [
+        "recombinant dna",
+        "restriction",
+        "vector"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-09-clause-02",
+      "unitId": "neet26-biology-09",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Insulin and vaccine biotechnology",
+      "searchTerms": [
+        "recombinant insulin",
+        "vaccine antigen"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-09-clause-03",
+      "unitId": "neet26-biology-09",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Gene therapy",
+      "searchTerms": [
+        "gene therapy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-09-clause-04",
+      "unitId": "neet26-biology-09",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Bt and transgenic animals",
+      "searchTerms": [
+        "bt crop",
+        "transgenic"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-09-clause-05",
+      "unitId": "neet26-biology-09",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Biosafety, patents and biopiracy",
+      "searchTerms": [
+        "biosafety",
+        "patent",
+        "biopiracy"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-10-clause-01",
+      "unitId": "neet26-biology-10",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Four prescribed ecological interactions",
+      "searchTerms": [
+        "mutualism",
+        "competition",
+        "predation",
+        "parasitism"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-10-clause-02",
+      "unitId": "neet26-biology-10",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Population rates, growth and age profile",
+      "searchTerms": [
+        "population growth",
+        "birth rate",
+        "age distribution"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-10-clause-03",
+      "unitId": "neet26-biology-10",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Ecosystem patterns and components",
+      "searchTerms": [
+        "ecosystem",
+        "producer"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-10-clause-04",
+      "unitId": "neet26-biology-10",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Productivity and decomposition",
+      "searchTerms": [
+        "productivity",
+        "decomposition"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-10-clause-05",
+      "unitId": "neet26-biology-10",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Energy and three pyramid types",
+      "searchTerms": [
+        "energy flow",
+        "pyramid"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-10-clause-06",
+      "unitId": "neet26-biology-10",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Biodiversity patterns, importance and loss",
+      "searchTerms": [
+        "biodiversity",
+        "extinction"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-10-clause-07",
+      "unitId": "neet26-biology-10",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Hotspots, endangered taxa and Red Data Book",
+      "searchTerms": [
+        "hotspot",
+        "endangered",
+        "red data",
+        "red list"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-biology-10-clause-08",
+      "unitId": "neet26-biology-10",
+      "pdfPages": [
+        17,
+        17
+      ],
+      "topic": "Biosphere reserves, parks, sanctuaries and sacred groves",
+      "searchTerms": [
+        "biosphere reserve",
+        "national park",
+        "sanctuary",
+        "sacred grove"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-01",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Instrument: vernier caliper",
+      "searchTerms": [
+        "vernier",
+        "caliper"
+      ],
+      "supplementId": "physics-exp-01",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-02",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Instrument: screw gauge",
+      "searchTerms": [
+        "screw gauge"
+      ],
+      "supplementId": "physics-exp-02",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-03",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Damped pendulum",
+      "searchTerms": [
+        "amplitude",
+        "pendulum"
+      ],
+      "supplementId": "physics-exp-03",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-04",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Metre rule and moments",
+      "searchTerms": [
+        "metre scale",
+        "principle of moments",
+        "metre rule"
+      ],
+      "supplementId": "physics-exp-04",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-05",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Young modulus of a wire",
+      "searchTerms": [
+        "young",
+        "modulus"
+      ],
+      "supplementId": "physics-exp-05",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-06",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Capillarity and detergents",
+      "searchTerms": [
+        "capillary",
+        "detergent"
+      ],
+      "supplementId": "physics-exp-06",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-07",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Viscosity from a falling sphere",
+      "searchTerms": [
+        "terminal velocity",
+        "viscosity",
+        "stokes"
+      ],
+      "supplementId": "physics-exp-07",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-08",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Air-column resonance",
+      "searchTerms": [
+        "resonance tube",
+        "resonance length"
+      ],
+      "supplementId": "physics-exp-08",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-09",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Mixture calorimetry",
+      "searchTerms": [
+        "method of mixtures",
+        "calorimetry"
+      ],
+      "supplementId": "physics-exp-09",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-10",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Wire resistivity by bridge",
+      "searchTerms": [
+        "metre bridge",
+        "meter bridge",
+        "resistivity"
+      ],
+      "supplementId": "physics-exp-10",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-11",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Resistance by Ohm plot",
+      "searchTerms": [
+        "ohm",
+        "voltage-current",
+        "current-voltage"
+      ],
+      "supplementId": "physics-exp-11",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-12",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Galvanometer half-deflection",
+      "searchTerms": [
+        "half deflection",
+        "half-deflection",
+        "figure of merit"
+      ],
+      "supplementId": "physics-exp-12",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-13",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Focal lengths by parallax",
+      "searchTerms": [
+        "parallax",
+        "focal length"
+      ],
+      "supplementId": "physics-exp-13",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-14",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        6,
+        6
+      ],
+      "topic": "Prism deviation curve",
+      "searchTerms": [
+        "prism",
+        "minimum deviation"
+      ],
+      "supplementId": "physics-exp-14",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-15",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        7,
+        7
+      ],
+      "topic": "Glass slab apparent depth",
+      "searchTerms": [
+        "travelling microscope",
+        "traveling microscope",
+        "apparent depth"
+      ],
+      "supplementId": "physics-exp-15",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-16",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        7,
+        7
+      ],
+      "topic": "p–n junction characteristics",
+      "searchTerms": [
+        "diode",
+        "reverse bias"
+      ],
+      "supplementId": "physics-exp-16",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-17",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        7,
+        7
+      ],
+      "topic": "Zener reverse characteristic",
+      "searchTerms": [
+        "zener",
+        "breakdown"
+      ],
+      "supplementId": "physics-exp-17",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-physics-20-clause-18",
+      "unitId": "neet26-physics-20",
+      "pdfPages": [
+        7,
+        7
+      ],
+      "topic": "Component recognition",
+      "searchTerms": [
+        "component identification",
+        "capacitor",
+        "led"
+      ],
+      "supplementId": "physics-exp-18",
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-01",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Pb²⁺",
+      "searchTerms": [
+        "lead",
+        "pb2+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-02",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Cu²⁺",
+      "searchTerms": [
+        "copper",
+        "cu2+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-03",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Al³⁺",
+      "searchTerms": [
+        "aluminium",
+        "aluminum",
+        "al3+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-04",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Fe³⁺",
+      "searchTerms": [
+        "ferric",
+        "iron(iii)",
+        "fe3+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-05",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Zn²⁺",
+      "searchTerms": [
+        "zinc",
+        "zn2+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-06",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Ni²⁺",
+      "searchTerms": [
+        "nickel",
+        "ni2+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-07",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Ca²⁺",
+      "searchTerms": [
+        "calcium",
+        "ca2+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-08",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Ba²⁺",
+      "searchTerms": [
+        "barium",
+        "ba2+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-09",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Mg²⁺",
+      "searchTerms": [
+        "magnesium",
+        "mg2+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-10",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: NH₄⁺",
+      "searchTerms": [
+        "ammonium",
+        "nh4+"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-11",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: CO₃²⁻",
+      "searchTerms": [
+        "carbonate"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-12",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: S²⁻",
+      "searchTerms": [
+        "sulfide",
+        "sulphide"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-13",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: SO₄²⁻",
+      "searchTerms": [
+        "sulfate",
+        "sulphate"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-14",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: NO₃⁻",
+      "searchTerms": [
+        "nitrate"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-15",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: NO₂⁻",
+      "searchTerms": [
+        "nitrite"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-16",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Cl⁻",
+      "searchTerms": [
+        "chloride"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-17",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: Br⁻",
+      "searchTerms": [
+        "bromide"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    },
+    {
+      "id": "neet26-chemistry-20-ion-18",
+      "unitId": "neet26-chemistry-20",
+      "pdfPages": [
+        13,
+        13
+      ],
+      "topic": "Qualitative identification principle: I⁻",
+      "searchTerms": [
+        "iodide"
+      ],
+      "reviewStatus": "candidate-evidence-required",
+      "publicationReady": false
+    }
+  ]
+}
