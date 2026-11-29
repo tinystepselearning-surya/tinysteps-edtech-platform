@@ -16,7 +16,10 @@ const candidates=[...firstCandidates,...secondCandidates,...thirdCandidates,...f
 import fifthA from '../content/ap-eapcet-quality-review-batch-05a.json' with {type:'json'};
 import fifthB from '../content/ap-eapcet-quality-review-batch-05b.json' with {type:'json'};
 import mappingBatch from '../knowledge/ap-eapcet-quality-mapping-batch-05.json' with {type:'json'};
-const samples=[...firstSamples,...secondSamples,...thirdSamples,...fourthMath,...fourthScience,...fifthA,...fifthB];
+import sixthMath from '../content/ap-eapcet-quality-review-batch-06-mathematics.json' with {type:'json'};
+import sixthBotany from '../content/ap-eapcet-quality-review-batch-06-botany.json' with {type:'json'};
+import sixthZoology from '../content/ap-eapcet-quality-review-batch-06-zoology.json' with {type:'json'};
+const samples=[...firstSamples,...secondSamples,...thirdSamples,...fourthMath,...fourthScience,...fifthA,...fifthB,...sixthMath,...sixthBotany,...sixthZoology];
 import {inventory} from '../../../apps/ap-eapcet-review/src/data.mjs';
 const need=(ok,msg)=>{if(!ok)throw Error(msg);};
 const norm=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase();
@@ -32,7 +35,7 @@ const exactAnchors={
  'ap26-bank-phys-003':{clause:'one-dimensional displacement and average velocity',sourcePages:{engineering:[4],'agriculture-pharmacy':[9]}},
  'ap26-revision-q-081':{clause:'number-average polymer molar mass',sourcePages:{engineering:[13],'agriculture-pharmacy':[18]}}
 };
-const revisedIds=['ap26-bank-math-019','ap26-mock-math-014','ap26-bank-bot-021','ap26-revision-q-065','ap26-bank-phys-003','ap26-bank-zoo-014','ap26-bank-chem-018','ap26-bank-math-052','ap26-bank-math-058','ap26-bank-zoo-040','ap26-revision-q-044','ap26-revision-q-092','ap26-revision-q-094','ap26-revision-q-106'];
+const revisedIds=['ap26-bank-math-019','ap26-mock-math-014','ap26-bank-bot-021','ap26-revision-q-065','ap26-bank-phys-003','ap26-bank-zoo-014','ap26-bank-chem-018','ap26-bank-math-052','ap26-bank-math-058','ap26-bank-zoo-040','ap26-revision-q-044','ap26-revision-q-092','ap26-revision-q-094','ap26-revision-q-106','ap26-mock-math-003','ap26-mock-zoo-007'];
 export function questionFingerprint(q){return hash([q.id,q.chapterId,q.conceptId??null,q.subject??null,q.difficulty??null,q.type,q.stem,q.options,q.answer,q.solution,q.distractorRationales??null,q.clause??null,q.sourcePages??null,...(q.clauseTargetId?[q.clauseTargetId]:[])]);}
 function checkAnchor(q,a,u){
  need(typeof a.clause==='string'&&a.clause.trim()&&Object.keys(a.sourcePages).sort().join()===Object.keys(u.sourceSections).sort().join(),'Invalid clause anchor '+q.id);
