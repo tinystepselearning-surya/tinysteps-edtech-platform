@@ -114,6 +114,10 @@ try{
   await page.getByRole('button',{name:'Open full review catalogue',exact:true}).click();
   assert.equal(await page.locator('.stem-lesson').count(),70);
   assert.equal(await page.locator('#stem-evidence').isVisible(),true);
+  assert.equal(await page.locator('.stem-visual-example').count(),6);
+  await page.getByRole('img',{name:/Factor tree: sixty splits/}).waitFor();
+  await page.getByRole('img',{name:/Number line from zero to three in quarter steps/}).waitFor();
+  await page.getByRole('img',{name:/Temperature scale from twenty to thirty/}).waitFor();
   const lab=page.getByRole('region',{name:'Interactive fraction model'});
   await lab.getByRole('slider',{name:'Equal parts',exact:true}).fill('8');
   await lab.getByRole('slider',{name:'Selected parts',exact:true}).fill('4');
@@ -135,6 +139,10 @@ try{
   await angle.getByRole('slider',{name:'Turn in degrees',exact:true}).fill('0');
   await angle.getByRole('img',{name:'0 degree zero angle',exact:true}).waitFor();
   await page.getByRole('combobox',{name:'Class',exact:true}).selectOption('7');
+  assert.equal(await page.locator('.stem-visual-example').count(),6);
+  await page.getByRole('img',{name:/Forward number machine/}).waitFor();
+  await page.getByRole('img',{name:/Two timelines from zero to forty-eight/}).waitFor();
+  await page.getByRole('img',{name:/Schematic lung air sac above a blood vessel/}).waitFor();
   await page.getByRole('heading',{name:'Decimals as parts of a unit',exact:true}).waitFor();
   assert.match(await inventory.innerText(),/27 of 27 chapters/);
   await inventory.getByText('Ganita Prakash Part II · 7 chapter slots',{exact:true}).click();
