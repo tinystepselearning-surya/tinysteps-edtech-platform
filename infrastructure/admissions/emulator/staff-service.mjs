@@ -1,12 +1,12 @@
 // W06d.4: actual Firebase SDK, emulator-only. No production route, bootstrap, deployed schema or authority.
-import {randomUUID,createHash} from 'node:crypto';
+import {randomUUID,createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {initializeApp,deleteApp} from 'firebase-admin/app';
 import {getAuth} from 'firebase-admin/auth';
 import {getFirestore,FieldPath} from 'firebase-admin/firestore';
 import {isBranchRole,validRoleFunnel} from '../../../scripts/admissions-review/staff-role-policy.mjs';
 
 export const projectId='demo-tiny-steps-admissions';
-export const collections=Object.freeze({admins:'reviewStaffAdminGrants',bootstrap:'reviewStaffBootstrap',people:'reviewStaffPeople',identities:'reviewStaffAuthIdentities',members:'reviewStaffMemberships',assignments:'reviewStaffRoleAssignments',campuses:'reviewStaffCampuses',intents:'reviewStaffProvisioningIntents',receipts:'reviewStaffReceipts',audit:'reviewStaffAudit'});
+export const collections=Object.freeze({admins:'reviewStaffAdminGrants',bootstrap:'reviewStaffBootstrap',people:'reviewStaffPeople',identities:'reviewStaffAuthIdentities',members:'reviewStaffMemberships',assignments:'reviewStaffRoleAssignments',campuses:'reviewStaffCampuses',intents:'reviewStaffProvisioningIntents',receipts:'reviewStaffReceipts',audit:'reviewStaffAudit',invitations:'reviewStaffInvitations'});
 const fail=(condition,message)=>{if(!condition)throw Error(message);};
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const ref=(x,k)=>typeof x==='string'&&new RegExp('^'+k+'-[a-z0-9-]{1,80}$').test(x);
@@ -41,11 +41,12 @@ export function openStaffEmulator(){
  const auth=getAuth(app),db=getFirestore(app);
  return {auth,db,close:()=>deleteApp(app)};
 }
-export function createStaffService({auth,db,afterProviderCreated=async()=>{},afterLifecycleProvider=async()=>{},bootstrapPolicy=null}){
+export function createStaffService({auth,db,afterProviderCreated=async()=>{},afterLifecycleProvider=async()=>{},bootstrapPolicy=null,deliverInvitation=null,afterInvitationProvider=async()=>{}}){
  assertEmulatorEnvironment();
  fail(auth.app.options.projectId===projectId&&db.projectId===projectId,'Non-demo SDK binding denied');
  const bootstrap=bootstrapPolicy===null?null:structuredClone(bootstrapPolicy);
  fail(bootstrap===null||exact(bootstrap,['uid','tenant','organisation'])&&typeof bootstrap.uid==='string'&&bootstrap.uid.length>0&&bootstrap.uid.length<=128&&ref(bootstrap.tenant,'tenant')&&ref(bootstrap.organisation,'org'),'Invalid trusted bootstrap policy');
+ fail(deliverInvitation===null||typeof deliverInvitation==='function','Invalid invitation delivery adapter');
  const col=k=>db.collection(collections[k]);
  const doc=(k,id)=>col(k).doc(id);
  async function verified(token){
@@ -125,7 +126,7 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
    const a=await grant(tx,uid,authTime),previous=data(await tx.get(doc('receipts',receiptId)));
    if(previous){fail(same(a,previous)&&previous.actor===uid&&previous.fingerprint===fingerprint,'Conflicting replay');return null;}
    const p=data(await tx.get(doc('people',c.personId))),i=data(await tx.get(doc('identities',c.personId)));
-   fail(p&&same(p,a)&&p.status==='active'&&p.revision===c.expectedRevision&&i&&same(i,a)&&i.status==='disabled','Activation unavailable');
+   fail(p&&same(p,a)&&p.status==='active'&&p.revision===c.expectedRevision&&i&&same(i,a)&&i.status==='disabled'&&(!i.invitationState||i.invitationState==='completed'),'Activation unavailable');
    return i;
   });
   if(identity){const u=await auth.getUser(identity.providerSubject);fail(u.uid===identity.providerSubject&&u.emailVerified===true&&u.disabled===true,'Verified disabled provider login required');}
@@ -205,7 +206,7 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
     revision=person.revision+1;
     const patch={revision,updatedAt:at};
     if(c.action==='activate'){
-     fail(person.status==='active'&&identity.status==='disabled'&&active.length>0,'Active profile and mapping required');
+     fail(person.status==='active'&&identity.status==='disabled'&&(!identity.invitationState||identity.invitationState==='completed')&&active.length>0,'Active profile and mapping required');
      for(const m of active){const x=m.data();fail(validRoleFunnel(x.role,x.funnel),'Invalid existing role');if(isBranchRole(x.role)){const campus=data(await tx.get(doc('campuses',x.campus)));fail(campus&&same(campus,a)&&campus.active===true,'Campus unavailable');}else fail(x.campus===null,'Invalid existing campus scope');}
      provisioning='activation-pending';tx.update(doc('identities',personId),{status:provisioning,lifecycleReceipt:receiptId,minAuthTime:null});
     }
@@ -362,5 +363,74 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
    return {events:page.map(d=>{const x=d.data();return {action:x.action,occurredAt:x.occurredAt,revision:x.revision??null};}),nextCursor:rows.length>options.limit?page.at(-1).id:null,productionAuthorized:false};
   });
  }
- return {execute,list,detail,myAccess,bootstrapOwner,delegate,delegationState,auditHistory};
+ // P05.2 isolated invitation experiment. A trusted synthetic delivery adapter is mandatory.
+ // No public endpoint, real mail, password storage, or automatic account activation.
+ const invitationTtlMs=15*60*1000;
+ const tokenMatches=(secret,digest)=>typeof secret==='string'&&/^[a-f0-9]{64}$/.test(secret)&&typeof digest==='string'&&/^[a-f0-9]{64}$/.test(digest)&&timingSafeEqual(Buffer.from(sha(secret),'hex'),Buffer.from(digest,'hex'));
+ async function issueInvitation(token,input){return serial(async()=>{
+  fail(typeof deliverInvitation==='function','Invitation delivery unavailable');
+  const t=await verified(token);
+  fail(exact(input,['personId','expectedRevision'])&&ref(input.personId,'person')&&rev(input.expectedRevision),'Invalid invitation request');
+  const target=async tx=>{
+   const a=await grant(tx,t.uid,t.auth_time);fail(a.kind==='owner','Owner authority required');
+   const p=data(await tx.get(doc('people',input.personId))),i=data(await tx.get(doc('identities',input.personId))),m=data(await tx.get(doc('members',input.personId))),old=data(await tx.get(doc('invitations',input.personId)));
+   fail(p&&i&&m&&same(p,a)&&same(i,a)&&same(m,a)&&p.status==='active'&&m.status==='active'&&p.revision===input.expectedRevision&&i.provider==='firebase'&&i.status==='disabled'&&i.providerSubject!==t.uid,'Invitation target unavailable');
+   fail(!old||same(old,a)&&old.personId===input.personId&&old.state==='issued','Invitation cannot be replaced');
+   fail(!i.invitationState||i.invitationState==='issued','Invitation state unavailable');
+   const protectedGrant=data(await tx.get(doc('admins',i.providerSubject)));fail(!protectedGrant,'Privileged account cannot be invited');
+   return {a,i};
+  };
+  const {i}=await db.runTransaction(target,{readOnly:true});
+  const u=await auth.getUser(i.providerSubject);
+  fail(u.uid===i.providerSubject&&u.disabled===true&&u.emailVerified===false&&typeof u.email==='string'&&/^sample-[a-z0-9-]{1,48}@example\.invalid$/.test(u.email),'Unverified fictional disabled account required');
+  const secret=randomBytes(32).toString('hex'),inviteId='invite-'+randomUUID(),at=new Date(),expiresAt=at.getTime()+invitationTtlMs;
+  await db.runTransaction(async tx=>{
+   const {a,i:current}=await target(tx);fail(current.providerSubject===u.uid,'Identity changed');
+   tx.set(doc('invitations',input.personId),{inviteId,personId:input.personId,providerSubject:u.uid,issuer:t.uid,secretDigest:sha(secret),emailDigest:sha(u.email),expiresAt,state:'issued',...scopeOf(a)});
+   tx.update(doc('identities',input.personId),{invitationState:'issued'});
+   tx.create(doc('audit',sha(inviteId)),{actor:t.uid,...scopeOf(a),action:'invitation-issued',entityReference:input.personId,occurredAt:at.toISOString()});
+  });
+  // Only the trusted adapter receives the secret; never include it in an admin receipt.
+  // An uncertain delivery may be replaced explicitly; replacement invalidates the previous secret.
+  await deliverInvitation({email:u.email,personId:input.personId,secret,expiresAt});
+  return {personId:input.personId,state:'issued',expiresAt,productionAuthorized:false};
+ });}
+ async function redeemInvitation(input){return serial(async()=>{
+  assertEmulatorEnvironment();fail(typeof deliverInvitation==='function','Invitation delivery unavailable');
+  fail(exact(input,['personId','secret','password'])&&ref(input.personId,'person')&&typeof input.password==='string'&&input.password.length>=12&&input.password.length<=128,'Invitation unavailable');
+  const validate=async tx=>{
+   const v=data(await tx.get(doc('invitations',input.personId)));
+   fail(v&&v.personId===input.personId&&['issued','redeeming'].includes(v.state)&&Number.isSafeInteger(v.expiresAt)&&Date.now()<v.expiresAt&&tokenMatches(input.secret,v.secretDigest),'Invitation unavailable');
+   const a=await grant(tx,v.issuer,null);fail(a.kind==='owner'&&same(a,v),'Invitation unavailable');
+   const p=data(await tx.get(doc('people',input.personId))),i=data(await tx.get(doc('identities',input.personId))),m=data(await tx.get(doc('members',input.personId)));
+   fail(p&&i&&m&&same(p,v)&&same(i,v)&&same(m,v)&&p.status==='active'&&m.status==='active'&&i.status==='disabled'&&i.provider==='firebase'&&i.providerSubject===v.providerSubject&&i.invitationState===v.state,'Invitation unavailable');
+   const g=data(await tx.get(doc('admins',i.providerSubject)));fail(!g,'Invitation unavailable');
+   return v;
+  };
+  const v=await db.runTransaction(async tx=>{
+   const x=await validate(tx);
+   if(x.state==='issued'){
+    tx.update(doc('invitations',input.personId),{state:'redeeming'});
+    tx.update(doc('identities',input.personId),{invitationState:'redeeming'});
+   }
+   return x;
+  });
+  const u=await auth.getUser(v.providerSubject);
+  fail(u.uid===v.providerSubject&&u.disabled===true&&typeof u.email==='string'&&sha(u.email)===v.emailDigest,'Invitation unavailable');
+  // Replaying an interrupted redemption can set a replacement password while disabled.
+  // No password or password-derived fingerprint is persisted. Completed secrets cannot be reused.
+  await auth.updateUser(u.uid,{password:input.password,emailVerified:true});
+  await afterInvitationProvider();
+  const observed=await auth.getUser(u.uid);
+  fail(observed.disabled===true&&observed.emailVerified===true&&sha(observed.email)===v.emailDigest,'Invitation unavailable');
+  return db.runTransaction(async tx=>{
+   const x=await validate(tx);fail(x.inviteId===v.inviteId&&x.state==='redeeming','Invitation unavailable');
+   const at=new Date().toISOString();
+   tx.set(doc('invitations',input.personId),{inviteId:x.inviteId,personId:input.personId,state:'completed',...scopeOf(x),completedAt:at});
+   tx.update(doc('identities',input.personId),{invitationState:'completed'});
+   tx.create(doc('audit',sha(x.inviteId+'-completed')),{actor:x.issuer,...scopeOf(x),action:'invitation-completed',entityReference:input.personId,occurredAt:at});
+   return {personId:input.personId,state:'completed',loginStatus:'disabled',productionAuthorized:false};
+  });
+ });}
+ return {execute,list,detail,myAccess,bootstrapOwner,delegate,delegationState,auditHistory,issueInvitation,redeemInvitation};
 }
