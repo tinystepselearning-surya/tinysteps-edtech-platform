@@ -851,7 +851,7 @@
   },
   {
     "id": "p183-fajans-charge-density",
-    "title": "Comparing ionic charge and size proxy",
+    "title": "Cation polarising power",
     "conceptIds": [
       "chem-lewis-bonding"
     ],
@@ -862,11 +862,33 @@
     "body": {
       "kind": "question",
       "difficulty": "application",
-      "stem": "A simplified comparison uses the proxy |z|/r² for cation polarising power, with r in the same arbitrary length units. Cation A has |z|=1 and r=2; cation B has |z|=3 and r=1. Find the ratio of B's proxy to A's proxy.",
-      "solution": "Using the specified proxy only, A gives 1/2²=0.25 and B gives 3/1²=3. The ratio is 3/0.25=12. This is an illustrative calculation, not a quantitative formula for covalent character under Fajans' rule.",
+      "stem": "For chlorides of Na⁺ and Mg²⁺, which qualitative prediction follows from Fajans' rule, considering cation charge and ionic size?",
+      "solution": "Mg²⁺ has greater charge and a smaller ionic radius than Na⁺ under comparable coordination, so it has greater polarising power. With chloride fixed, MgCl₂ is predicted to exhibit greater covalent character than NaCl. The rule is qualitative.",
       "answer": {
-        "type": "numeric",
-        "value": "12"
+        "type": "single-choice",
+        "correctId": "choice-c",
+        "choices": [
+          {
+            "id": "choice-a",
+            "text": "NaCl has greater covalent character because Na⁺ is singly charged.",
+            "rationale": "A lower cation charge generally reduces polarising power when the anion is fixed."
+          },
+          {
+            "id": "choice-b",
+            "text": "Both must have exactly equal covalent character.",
+            "rationale": "The cation charge and size differ, so identical polarisation is not implied."
+          },
+          {
+            "id": "choice-c",
+            "text": "MgCl₂ has greater covalent character because Mg²⁺ is more polarising.",
+            "rationale": "Higher charge and smaller radius favour stronger distortion of the chloride electron cloud."
+          },
+          {
+            "id": "choice-d",
+            "text": "No comparison is possible unless the chloride ion changes.",
+            "rationale": "Holding the anion fixed allows the effect of cation polarising power to be compared."
+          }
+        ]
       }
     }
   }
