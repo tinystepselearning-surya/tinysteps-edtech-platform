@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {brochureFacts,validateBrochure,approvedPacket,readApprovedCatalogue,publicBrochureDataset} from '../scripts/admissions-academic-catalogue.mjs';
+import {plan} from '../scripts/admissions-academic-knowledge.mjs';
+import {resultPanels,panelNote} from '../scripts/admissions-result-panels.mjs';
+import {ipeResults,displayedScores,destinationExamples} from '../scripts/admissions-brochure-content.mjs';
+test('existing public content consumes exact same versioned brochure facts',()=>{assert.equal(resultPanels,brochureFacts.resultPanels);assert.equal(panelNote,brochureFacts.panelNote);assert.equal(ipeResults,brochureFacts.ipeResults);assert.equal(displayedScores,brochureFacts.displayedScores);assert.equal(destinationExamples,brochureFacts.destinationExamples);assert.deepEqual(resultPanels.map(x=>[x.edition,x.engineering,x.medicalRelated,x.ipe]),[[2023,50,36,10],[2025,54,42,43]]);assert.equal(ipeResults[1].rows.find(x=>x[0]==='Senior MPC')[1],990);});
+test('public machine readable dataset carries provenance and caveat without student records',()=>{const d=publicBrochureDataset();assert.equal(d.canonicalPage,'https://admissions.tinystepslearning.com/sri-rama/achievements/');assert.equal(d.sources.length,2);assert.match(d.panelNote,/not counts of independently confirmed/);assert.doesNotMatch(JSON.stringify(d),/student_name|hall_ticket|consent_verified/);});
+test('invalid aggregate scores are rejected',()=>{const d=structuredClone(brochureFacts);d.ipeResults[1].rows[0][1]=471;assert.throws(()=>validateBrochure(d));});
+test('committed named catalogue currently empty and needs no Firestore',()=>{assert.equal(plan(readApprovedCatalogue()).approvedCount,0);});
+const row={record_id:'SR-0001',student_name:'Fictional Example',category_key:'intermediate',exam_year:2025,stream:'Senior MPC',score:990,maximum_marks:1000,reported_rank:null,rank_type:null,institution:null,course_attended:'Fictional course',course_duration:'One year',course_paid_or_free:'paid',source:'Synthetic fixture'};
+const snapshot=records=>({schemaVersion:1,organization:'Sri Raama Educational Institutions',release:{reviewReference:'SYNTHETIC-TEST',recordsSha256:createHash('sha256').update(JSON.stringify(records)).digest('hex')},records});
+test('reviewed synthetic catalogue is usable without database',()=>{assert.equal(plan(approvedPacket(snapshot([row]))).approvedCount,1);});
+test('reject missing or stale release digest',()=>{const s=snapshot([row]);s.release=null;assert.throws(()=>approvedPacket(s));const t=snapshot([row]);t.records=[{...row,score:989}];assert.throws(()=>approvedPacket(t));});
+test('reject private fields and academically invalid rows even with digest',()=>{assert.throws(()=>approvedPacket(snapshot([{...row,hall_ticket:'PRIVATE'}])));assert.throws(()=>approvedPacket(snapshot([{...row,score:1001}])));});
