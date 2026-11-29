@@ -1,0 +1,2316 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-biology-c150",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-01",
+      "stem": "Where do pollen mother cells undergo meiosis in a typical angiosperm flower?",
+      "choices": [
+        {
+          "text": "Stigma papillae",
+          "rationale": "These receive pollen."
+        },
+        {
+          "text": "Microsporangia of the anther",
+          "rationale": "Microspore mother cells are located in anther pollen sacs."
+        },
+        {
+          "text": "Ovary pericarp",
+          "rationale": "The ovary wall is maternal tissue."
+        },
+        {
+          "text": "Mature seed coat",
+          "rationale": "This derives from ovule integuments."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c151",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-01",
+      "stem": "Which anther wall layer contributes nutrition to developing pollen grains?",
+      "choices": [
+        {
+          "text": "Epidermis alone",
+          "rationale": "The outer epidermis provides protection."
+        },
+        {
+          "text": "Endothecium exclusively",
+          "rationale": "It assists anther dehiscence."
+        },
+        {
+          "text": "Tapetum",
+          "rationale": "The innermost anther wall layer supports developing microspores."
+        },
+        {
+          "text": "Filament",
+          "rationale": "The filament supports the anther."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c152",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-02",
+      "stem": "What type of pollination is xenogamy?",
+      "choices": [
+        {
+          "text": "Transfer within one flower",
+          "rationale": "This is autogamy."
+        },
+        {
+          "text": "Transfer between flowers on one plant",
+          "rationale": "This is geitonogamy."
+        },
+        {
+          "text": "Fusion of two sperm cells",
+          "rationale": "Pollination is pollen transfer, not gamete fusion."
+        },
+        {
+          "text": "Transfer between flowers on different individuals of the same species",
+          "rationale": "It promotes genetic exchange between different plants."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c153",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-04",
+      "stem": "In a typical angiosperm embryo sac, which nuclei participate in triple fusion?",
+      "choices": [
+        {
+          "text": "One male gamete and two polar nuclei",
+          "rationale": "Their fusion commonly produces the triploid primary endosperm nucleus."
+        },
+        {
+          "text": "Two male gametes and one egg",
+          "rationale": "One sperm fuses separately with the egg."
+        },
+        {
+          "text": "Three synergid nuclei",
+          "rationale": "Synergids guide pollen-tube entry."
+        },
+        {
+          "text": "Two antipodal cells and the egg",
+          "rationale": "These are not the ordinary triple-fusion partners."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c154",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-05",
+      "stem": "Which part of a typical dicot embryo contains the embryonic root tip?",
+      "choices": [
+        {
+          "text": "Plumule",
+          "rationale": "This develops toward the shoot."
+        },
+        {
+          "text": "Radicle",
+          "rationale": "The radicle develops toward the primary root."
+        },
+        {
+          "text": "Cotyledon alone",
+          "rationale": "Cotyledons are embryonic seed leaves."
+        },
+        {
+          "text": "Seed coat",
+          "rationale": "This is protective maternal tissue."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c155",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-07",
+      "stem": "What is parthenocarpy in a flowering plant?",
+      "choices": [
+        {
+          "text": "Seed formation by sexual fertilisation exclusively",
+          "rationale": "Parthenocarpy concerns fruit formation without fertilisation."
+        },
+        {
+          "text": "Pollen transfer between different plants",
+          "rationale": "This is xenogamy."
+        },
+        {
+          "text": "Fruit development without fertilisation",
+          "rationale": "It can yield seedless fruits."
+        },
+        {
+          "text": "Formation of multiple embryos in one seed",
+          "rationale": "This is polyembryony."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c156",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-01",
+      "stem": "Where does fertilisation usually occur in the human female reproductive tract?",
+      "choices": [
+        {
+          "text": "Vaginal opening",
+          "rationale": "This is not the usual site of gamete fusion."
+        },
+        {
+          "text": "Uterine cervix",
+          "rationale": "Fertilisation generally occurs farther upstream."
+        },
+        {
+          "text": "Ovarian cortex",
+          "rationale": "Ovulation releases the oocyte from the ovary."
+        },
+        {
+          "text": "Ampullary–isthmic region of the fallopian tube",
+          "rationale": "This is the usual textbook fertilisation site."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c157",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-02",
+      "stem": "What does spermiogenesis describe?",
+      "choices": [
+        {
+          "text": "Differentiation of spermatids into spermatozoa",
+          "rationale": "It converts haploid spermatids into specialised sperm cells."
+        },
+        {
+          "text": "Meiotic production of secondary spermatocytes alone",
+          "rationale": "That occurs during spermatogenesis before spermiogenesis."
+        },
+        {
+          "text": "Release of a secondary oocyte",
+          "rationale": "That is ovulation."
+        },
+        {
+          "text": "Fusion of sperm and egg",
+          "rationale": "That is fertilisation."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c158",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-03",
+      "stem": "Which ovarian hormone generally rises during the follicular phase as the dominant follicle develops?",
+      "choices": [
+        {
+          "text": "Insulin as the ovarian follicular signal",
+          "rationale": "Insulin is secreted principally by pancreatic beta cells."
+        },
+        {
+          "text": "Oestradiol",
+          "rationale": "Growing follicles secrete increasing oestrogen."
+        },
+        {
+          "text": "Melatonin as the sole follicular hormone",
+          "rationale": "Melatonin is associated with circadian regulation."
+        },
+        {
+          "text": "Calcitonin as the main follicular hormone",
+          "rationale": "Calcitonin participates in calcium physiology."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c159",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-04",
+      "stem": "What is cleavage during early embryonic development?",
+      "choices": [
+        {
+          "text": "Meiosis of every embryonic cell",
+          "rationale": "Cleavage uses mitosis."
+        },
+        {
+          "text": "Implantation of an unfertilised oocyte",
+          "rationale": "Cleavage follows fertilisation."
+        },
+        {
+          "text": "Successive mitotic divisions of the zygote without comparable overall growth",
+          "rationale": "Early blastomeres become more numerous and smaller."
+        },
+        {
+          "text": "Complete disappearance of the embryonic genome",
+          "rationale": "DNA is replicated and distributed."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c160",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-05",
+      "stem": "What is an essential role of the placenta during normal human pregnancy?",
+      "choices": [
+        {
+          "text": "Replace the fetal heart permanently",
+          "rationale": "The fetus develops its own heart."
+        },
+        {
+          "text": "Produce all fetal red cells throughout pregnancy exclusively",
+          "rationale": "Blood formation changes sites during development."
+        },
+        {
+          "text": "Prevent every possible substance from crossing",
+          "rationale": "Placental transport is selective, not absolute."
+        },
+        {
+          "text": "Facilitate exchange of gases, nutrients and wastes between maternal and fetal systems",
+          "rationale": "Placental exchange occurs across an interface, not necessarily direct mixing of both blood supplies."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c161",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-06",
+      "stem": "What is colostrum?",
+      "choices": [
+        {
+          "text": "Early mammary secretion rich in protective factors including antibodies",
+          "rationale": "It supports early infant nutrition and passive immunity."
+        },
+        {
+          "text": "The amniotic fluid surrounding the fetus",
+          "rationale": "This is a different pregnancy-associated fluid."
+        },
+        {
+          "text": "A placental hormone exclusively",
+          "rationale": "Colostrum is a secretion rather than a single hormone."
+        },
+        {
+          "text": "A mature ovarian follicle",
+          "rationale": "This is reproductive ovarian tissue."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c162",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-reproductive-health",
+      "conceptId": "neet-bio-reproductive-health-01",
+      "stem": "Why is a condom classified as a barrier contraceptive?",
+      "choices": [
+        {
+          "text": "It permanently blocks the vas deferens surgically",
+          "rationale": "That describes vasectomy."
+        },
+        {
+          "text": "It physically limits sperm entry into the female reproductive tract",
+          "rationale": "The barrier can also reduce risk of some sexually transmitted infections when used correctly."
+        },
+        {
+          "text": "It acts solely by altering every ovarian hormone",
+          "rationale": "Barrier action is mechanical."
+        },
+        {
+          "text": "It removes the uterus",
+          "rationale": "A condom is a non-surgical device."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c163",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-reproductive-health",
+      "conceptId": "neet-bio-reproductive-health-02",
+      "stem": "What distinguishes vasectomy from tubectomy at the anatomical level?",
+      "choices": [
+        {
+          "text": "Both remove the entire gonads",
+          "rationale": "Neither ordinarily removes gonads."
+        },
+        {
+          "text": "Vasectomy removes the uterus",
+          "rationale": "The vas deferens belongs to the male reproductive tract."
+        },
+        {
+          "text": "Vasectomy interrupts the vas deferens; tubectomy interrupts the fallopian tubes",
+          "rationale": "These procedures block gamete transport in different reproductive systems."
+        },
+        {
+          "text": "Tubectomy blocks the trachea",
+          "rationale": "Fallopian tubes are reproductive structures."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c164",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-reproductive-health",
+      "conceptId": "neet-bio-reproductive-health-04",
+      "stem": "What is artificial insemination in its general reproductive-health meaning?",
+      "choices": [
+        {
+          "text": "Transfer of an already implanted fetus",
+          "rationale": "This is not insemination."
+        },
+        {
+          "text": "Replacement of every ovarian chromosome",
+          "rationale": "It does not alter the maternal genome."
+        },
+        {
+          "text": "Direct diagnosis of chromosomal disorders",
+          "rationale": "That is a separate medical purpose."
+        },
+        {
+          "text": "Introduction of prepared semen into the female reproductive tract by a medical technique",
+          "rationale": "It facilitates sperm delivery without necessarily fertilising eggs outside the body."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c165",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-01",
+      "stem": "In Aa × Aa with complete dominance, what fraction of offspring is expected to be homozygous dominant?",
+      "choices": [
+        {
+          "text": "1/4",
+          "rationale": "The four equally probable gamete combinations include one AA."
+        },
+        {
+          "text": "1/2",
+          "rationale": "This is the heterozygous fraction."
+        },
+        {
+          "text": "3/4",
+          "rationale": "This is the dominant phenotype fraction."
+        },
+        {
+          "text": "1",
+          "rationale": "Not all offspring inherit two dominant alleles."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c166",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-01",
+      "stem": "In a monohybrid testcross, why is the tester normally homozygous recessive?",
+      "choices": [
+        {
+          "text": "It always supplies both alleles in one gamete",
+          "rationale": "Ordinary haploid gametes carry one allele per locus."
+        },
+        {
+          "text": "Its allele does not mask the tested parent's dominant versus recessive gamete contributions",
+          "rationale": "Offspring phenotypes can reveal the tested parent's segregation under complete dominance."
+        },
+        {
+          "text": "It prevents all recombination in the tested parent",
+          "rationale": "The testcross itself does not stop recombination."
+        },
+        {
+          "text": "It guarantees every offspring is heterozygous",
+          "rationale": "This depends on the tested genotype."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c167",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-02",
+      "stem": "What is the distinction between codominance and incomplete dominance?",
+      "choices": [
+        {
+          "text": "Both always yield complete masking of one allele",
+          "rationale": "This is complete dominance, not the stated patterns."
+        },
+        {
+          "text": "Both require genes on different chromosomes",
+          "rationale": "Both can occur at a single locus."
+        },
+        {
+          "text": "Codominance expresses both allele products distinctly; incomplete dominance gives an intermediate phenotype in the stated model",
+          "rationale": "The heterozygous phenotype distinguishes these patterns."
+        },
+        {
+          "text": "Codominance prevents allele segregation",
+          "rationale": "Alleles can segregate normally."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c168",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-03",
+      "stem": "Under ordinary ABO inheritance, what is the genotype of a person with blood group O?",
+      "choices": [
+        {
+          "text": "IAIB",
+          "rationale": "This produces the AB phenotype."
+        },
+        {
+          "text": "IAi",
+          "rationale": "This produces the A phenotype."
+        },
+        {
+          "text": "IBi",
+          "rationale": "This produces the B phenotype."
+        },
+        {
+          "text": "ii",
+          "rationale": "Neither functional A nor B allele is present in the standard model."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c169",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-04",
+      "stem": "Which term describes a single gene influencing several distinct phenotypic traits?",
+      "choices": [
+        {
+          "text": "Pleiotropy",
+          "rationale": "One locus can affect multiple biological characteristics."
+        },
+        {
+          "text": "Polygenic inheritance",
+          "rationale": "Multiple genes contribute to one trait."
+        },
+        {
+          "text": "Independent assortment",
+          "rationale": "This describes segregation of loci under particular conditions."
+        },
+        {
+          "text": "Codominance exclusively",
+          "rationale": "This concerns expression of alleles in a heterozygote."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c170",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-05",
+      "stem": "Why can genes on different chromosomes assort independently in the usual Mendelian model?",
+      "choices": [
+        {
+          "text": "All chromosomes move to one gamete",
+          "rationale": "Ordinary meiosis distributes homologues."
+        },
+        {
+          "text": "Different homologous pairs orient independently at metaphase I",
+          "rationale": "Random orientation generates different combinations of maternal and paternal chromosomes."
+        },
+        {
+          "text": "The genes must be physically linked on one chromosome",
+          "rationale": "Linkage tends to constrain independent assortment."
+        },
+        {
+          "text": "Fertilisation abolishes chromosome segregation",
+          "rationale": "Segregation occurs during gamete formation."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c171",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-06",
+      "stem": "In the typical XX–XY human chromosomal model, which parent produces gametes carrying either X or Y?",
+      "choices": [
+        {
+          "text": "Mother",
+          "rationale": "Ova normally carry X in this model."
+        },
+        {
+          "text": "Both parents only produce Y gametes",
+          "rationale": "The usual parental chromosome complements differ."
+        },
+        {
+          "text": "Father",
+          "rationale": "Sperm may carry X or Y while ova typically carry X."
+        },
+        {
+          "text": "Neither parent contributes sex chromosomes",
+          "rationale": "Gametes each contribute a sex chromosome."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c172",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-08",
+      "stem": "Which classic chromosomal condition is associated with an additional chromosome 21?",
+      "choices": [
+        {
+          "text": "Turner syndrome",
+          "rationale": "This commonly involves monosomy X."
+        },
+        {
+          "text": "Klinefelter syndrome",
+          "rationale": "This commonly involves XXY."
+        },
+        {
+          "text": "Sickle cell disease",
+          "rationale": "This usually involves variants in the beta-globin gene."
+        },
+        {
+          "text": "Down syndrome",
+          "rationale": "Trisomy 21 is the most common chromosomal basis."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c173",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-01",
+      "stem": "In Griffith's classic transformation experiment, what did live nonvirulent bacteria acquire from heat-killed virulent bacteria?",
+      "choices": [
+        {
+          "text": "A heritable capacity for virulence",
+          "rationale": "Transformation transferred heritable information associated with the virulent phenotype."
+        },
+        {
+          "text": "A nucleus surrounded by a membrane",
+          "rationale": "Both bacterial strains are prokaryotes."
+        },
+        {
+          "text": "The ability to photosynthesise by chloroplasts",
+          "rationale": "This was not the experimental trait."
+        },
+        {
+          "text": "Complete absence of hereditary material",
+          "rationale": "Transformation involves inherited information."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c174",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-02",
+      "stem": "Which chemical difference distinguishes ribose in RNA from deoxyribose in DNA?",
+      "choices": [
+        {
+          "text": "Ribose has no oxygen atoms",
+          "rationale": "Ribose contains oxygen."
+        },
+        {
+          "text": "Ribose has an additional hydroxyl group at the 2′ carbon",
+          "rationale": "Deoxyribose has H instead of 2′-OH."
+        },
+        {
+          "text": "Deoxyribose has six carbons while ribose has five",
+          "rationale": "Both are five-carbon sugars."
+        },
+        {
+          "text": "Ribose contains a peptide bond",
+          "rationale": "A sugar does not have a peptide linkage as its defining feature."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c175",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-03",
+      "stem": "Why is DNA negatively charged at ordinary physiological pH?",
+      "choices": [
+        {
+          "text": "Every nitrogenous base has identical positive charge",
+          "rationale": "Base identities and protonation differ."
+        },
+        {
+          "text": "Histones always remove every phosphate",
+          "rationale": "Histones bind DNA but do not remove its backbone."
+        },
+        {
+          "text": "Phosphate groups in its backbone carry negative charges",
+          "rationale": "The phosphodiester backbone contributes negative charge."
+        },
+        {
+          "text": "DNA contains no charged chemical groups",
+          "rationale": "Phosphates are charged."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c176",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-04",
+      "stem": "Which enzyme joins Okazaki fragments during DNA replication?",
+      "choices": [
+        {
+          "text": "DNA helicase",
+          "rationale": "Helicase separates strands."
+        },
+        {
+          "text": "RNA polymerase as the ordinary fragment-sealing enzyme",
+          "rationale": "RNA synthesis and DNA nick sealing are distinct."
+        },
+        {
+          "text": "Ribosomal peptidyl transferase",
+          "rationale": "This forms peptide bonds."
+        },
+        {
+          "text": "DNA ligase",
+          "rationale": "Ligase seals remaining nicks in the sugar-phosphate backbone."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c177",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-05",
+      "stem": "What is meant by degeneracy of the genetic code?",
+      "choices": [
+        {
+          "text": "Several codons can specify the same amino acid",
+          "rationale": "The mapping from codons to amino acids is many-to-one for most amino acids."
+        },
+        {
+          "text": "Every codon specifies several unrelated amino acids in ordinary translation",
+          "rationale": "The standard code is generally unambiguous at a given codon."
+        },
+        {
+          "text": "The code contains no stop signals",
+          "rationale": "Stop codons terminate translation."
+        },
+        {
+          "text": "All amino acids have exactly one codon",
+          "rationale": "Most have multiple codons."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c178",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-06",
+      "stem": "What role does transfer RNA play in translation?",
+      "choices": [
+        {
+          "text": "It synthesises DNA as its principal function",
+          "rationale": "DNA replication uses DNA polymerases."
+        },
+        {
+          "text": "It carries amino acids and pairs its anticodon with mRNA codons",
+          "rationale": "Aminoacyl-tRNA links nucleotide information to polypeptide synthesis."
+        },
+        {
+          "text": "It acts as the lipid bilayer of a ribosome",
+          "rationale": "tRNA is a nucleic acid, not a membrane."
+        },
+        {
+          "text": "It permanently destroys every mRNA before decoding",
+          "rationale": "tRNA participates in decoding."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c179",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-07",
+      "stem": "What is the natural inducer that can bind the lac repressor in the conventional bacterial lac-operon model?",
+      "choices": [
+        {
+          "text": "Glucose as the direct lac-repressor ligand in this model",
+          "rationale": "Glucose chiefly affects catabolite regulation."
+        },
+        {
+          "text": "Insulin",
+          "rationale": "This is a vertebrate peptide hormone."
+        },
+        {
+          "text": "Allolactose",
+          "rationale": "This lactose-derived molecule reduces repressor binding to the operator."
+        },
+        {
+          "text": "DNA ligase",
+          "rationale": "This is an enzyme, not the small-molecule inducer."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c180",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-08",
+      "stem": "What was a central objective of the Human Genome Project?",
+      "choices": [
+        {
+          "text": "Replace every human gene with an artificial gene",
+          "rationale": "The project was primarily analytical."
+        },
+        {
+          "text": "Sequence only the ribosomal RNA of one bacterium",
+          "rationale": "Its target was the human genome."
+        },
+        {
+          "text": "Eliminate all genetic variation among people",
+          "rationale": "Sequencing does not erase variation."
+        },
+        {
+          "text": "Determine the sequence and organisation of the human genome",
+          "rationale": "Genome sequencing and mapping support identification and study of genomic regions."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c181",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-02",
+      "stem": "Which example best illustrates analogous structures arising through convergent evolution?",
+      "choices": [
+        {
+          "text": "Wings of a bird and wings of an insect as flight structures",
+          "rationale": "Flight evolved independently with different structural origins."
+        },
+        {
+          "text": "Human arm and whale flipper at the forelimb skeletal level",
+          "rationale": "These are homologous vertebrate forelimbs."
+        },
+        {
+          "text": "Forelimbs of cat and horse",
+          "rationale": "These share underlying vertebrate limb ancestry."
+        },
+        {
+          "text": "A parent and offspring sharing inherited DNA",
+          "rationale": "This illustrates inheritance, not analogous structures."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c182",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-03",
+      "stem": "In Darwinian natural selection, which condition is required for differential reproductive success to produce inherited evolutionary change?",
+      "choices": [
+        {
+          "text": "Every individual must have identical traits",
+          "rationale": "Variation is necessary for selection among traits."
+        },
+        {
+          "text": "At least some relevant phenotypic variation must be heritable",
+          "rationale": "Without heritability, differential reproduction need not change genetic composition predictably."
+        },
+        {
+          "text": "Individuals must decide which mutations to acquire",
+          "rationale": "Selection acts on variation rather than deliberate mutation."
+        },
+        {
+          "text": "All offspring must be genetically identical to unrelated parents",
+          "rationale": "Inheritance does not work that way."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c183",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-04",
+      "stem": "A pesticide exposure leaves survivors whose heritable resistance is more common in their offspring. What evolutionary process is supported?",
+      "choices": [
+        {
+          "text": "Mutation directed by each individual's need exclusively",
+          "rationale": "The scenario supports selection, not purposeful mutation."
+        },
+        {
+          "text": "No change in population composition",
+          "rationale": "Resistance becomes more common."
+        },
+        {
+          "text": "Natural selection favouring resistant variants",
+          "rationale": "Differential survival and reproduction can increase resistance alleles."
+        },
+        {
+          "text": "Disappearance of inheritance",
+          "rationale": "Heritable variation is central."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c184",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-05",
+      "stem": "How can migration between breeding populations alter allele frequencies?",
+      "choices": [
+        {
+          "text": "Every migrant necessarily becomes genetically identical to residents",
+          "rationale": "Gene flow does not erase individual genotype differences instantly."
+        },
+        {
+          "text": "Migration prevents all reproduction",
+          "rationale": "Migration and reproduction can coexist."
+        },
+        {
+          "text": "Gene flow only changes body temperature",
+          "rationale": "It concerns transfer of genetic variation."
+        },
+        {
+          "text": "Migrants may introduce or remove alleles through gene flow",
+          "rationale": "Reproductive exchange changes population gene pools."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c185",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-06",
+      "stem": "At an ideal biallelic Hardy–Weinberg equilibrium with p=0.6, what is expected heterozygote frequency?",
+      "choices": [
+        {
+          "text": "0.48",
+          "rationale": "q=0.4, so 2pq=2×0.6×0.4."
+        },
+        {
+          "text": "0.24",
+          "rationale": "This is pq without factor two."
+        },
+        {
+          "text": "0.36",
+          "rationale": "This is p²."
+        },
+        {
+          "text": "0.16",
+          "rationale": "This is q²."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c186",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-07",
+      "stem": "Why are Darwin's finches a classic example of diversification associated with ecological niches?",
+      "choices": [
+        {
+          "text": "Every species has exactly the same diet and beak",
+          "rationale": "Differences in feeding adaptations are central."
+        },
+        {
+          "text": "Related lineages evolved different beak and feeding adaptations",
+          "rationale": "Diversification from ancestral populations can reflect adaptive radiation."
+        },
+        {
+          "text": "They prove all mutations are environmentally directed",
+          "rationale": "Adaptive evolution does not require directed mutation."
+        },
+        {
+          "text": "They evolved without common ancestry",
+          "rationale": "The example concerns related lineages."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c187",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-08",
+      "stem": "What type of evidence is especially useful for establishing the temporal order of many extinct hominin forms?",
+      "choices": [
+        {
+          "text": "Only present-day shoe sizes",
+          "rationale": "Modern measurements do not establish ancient chronology."
+        },
+        {
+          "text": "Alphabetical ordering of species names",
+          "rationale": "Naming order is not evolutionary time."
+        },
+        {
+          "text": "Fossils interpreted with geological context and dating evidence",
+          "rationale": "Fossil occurrence and stratigraphy inform chronology."
+        },
+        {
+          "text": "Assuming modern apes are direct unchanged ancestors",
+          "rationale": "Modern species are not fossil time markers."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c188",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-01",
+      "stem": "Which causative agent is associated with amoebiasis in humans?",
+      "choices": [
+        {
+          "text": "Salmonella Typhi",
+          "rationale": "This causes typhoid."
+        },
+        {
+          "text": "Ascaris lumbricoides",
+          "rationale": "This roundworm causes ascariasis."
+        },
+        {
+          "text": "Dengue virus",
+          "rationale": "This causes dengue."
+        },
+        {
+          "text": "Entamoeba histolytica",
+          "rationale": "This protozoan parasite causes intestinal and sometimes extraintestinal disease."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c189",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-01",
+      "stem": "Which pathogen is associated with ascariasis?",
+      "choices": [
+        {
+          "text": "Ascaris lumbricoides",
+          "rationale": "This parasitic roundworm infects humans."
+        },
+        {
+          "text": "Plasmodium vivax",
+          "rationale": "This causes malaria."
+        },
+        {
+          "text": "HIV",
+          "rationale": "This is a retrovirus associated with AIDS."
+        },
+        {
+          "text": "Dermatophyte fungus",
+          "rationale": "This causes conditions such as ringworm."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c190",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-01",
+      "stem": "Which statement distinguishes dengue and typhoid by pathogen type?",
+      "choices": [
+        {
+          "text": "Both are fungal infections",
+          "rationale": "Neither is fungal."
+        },
+        {
+          "text": "Dengue is viral; typhoid is bacterial",
+          "rationale": "Dengue virus and Salmonella Typhi differ in biological classification."
+        },
+        {
+          "text": "Both are inherited chromosomal disorders",
+          "rationale": "Both are infectious diseases."
+        },
+        {
+          "text": "Dengue is bacterial and typhoid is viral",
+          "rationale": "This reverses the pathogen types."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c191",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-02",
+      "stem": "What is the role of antibodies in humoral adaptive immunity?",
+      "choices": [
+        {
+          "text": "They are oxygen carriers inside all red cells",
+          "rationale": "Haemoglobin carries oxygen."
+        },
+        {
+          "text": "They are the only components of innate immunity",
+          "rationale": "Antibodies are central to humoral adaptive responses."
+        },
+        {
+          "text": "They bind specific antigens and can support neutralisation or clearance",
+          "rationale": "B-cell-derived immunoglobulins participate in antigen-specific defence."
+        },
+        {
+          "text": "They act as universal antibiotics against every pathogen",
+          "rationale": "Antibody recognition is antigen-specific."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c192",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-03",
+      "stem": "How does passive immunity differ from active immunity in the usual textbook distinction?",
+      "choices": [
+        {
+          "text": "Passive immunity always requires the recipient to generate long-lived memory first",
+          "rationale": "That is characteristic of active immune responses."
+        },
+        {
+          "text": "Active immunity only consists of transferred antibodies",
+          "rationale": "Active immunity involves the recipient's response."
+        },
+        {
+          "text": "Both guarantee lifelong protection",
+          "rationale": "Duration depends on context."
+        },
+        {
+          "text": "Passive immunity transfers existing protective antibodies; active immunity develops the recipient's own adaptive response",
+          "rationale": "Passive protection can be rapid but often temporary."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c193",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-04",
+      "stem": "Which immune-system cells are especially depleted during progressive untreated HIV infection?",
+      "choices": [
+        {
+          "text": "CD4 helper T lymphocytes",
+          "rationale": "HIV targets CD4-expressing cells and can undermine adaptive immunity."
+        },
+        {
+          "text": "Mature erythrocytes exclusively",
+          "rationale": "Red cells lack the relevant target system."
+        },
+        {
+          "text": "Bone osteocytes exclusively",
+          "rationale": "These are not the principal target cells."
+        },
+        {
+          "text": "Platelets as the sole viral replication site",
+          "rationale": "Platelets are not the main target."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c194",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-05",
+      "stem": "Why is dependence on addictive substances a concern during adolescence?",
+      "choices": [
+        {
+          "text": "Dependence improves every aspect of cognition",
+          "rationale": "Substance misuse can impair functioning."
+        },
+        {
+          "text": "Repeated exposure can affect behaviour, brain reward pathways and health",
+          "rationale": "Developing individuals may experience substantial health and social consequences."
+        },
+        {
+          "text": "Addictive substances cannot influence neural pathways",
+          "rationale": "Many act on neural signalling."
+        },
+        {
+          "text": "Education and professional support can never help",
+          "rationale": "Prevention and appropriate support can be useful."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c195",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-microbes",
+      "conceptId": "neet-bio-microbes-01",
+      "stem": "What type of microorganism is commonly used to convert milk into curd by lactic fermentation?",
+      "choices": [
+        {
+          "text": "Methanogenic archaea as the standard curd starter",
+          "rationale": "Methanogens are associated with anaerobic methane production."
+        },
+        {
+          "text": "Plasmodium",
+          "rationale": "This is a parasite."
+        },
+        {
+          "text": "Lactic acid bacteria",
+          "rationale": "Acid production changes milk protein organisation."
+        },
+        {
+          "text": "Ascaris",
+          "rationale": "This is a worm."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c196",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-microbes",
+      "conceptId": "neet-bio-microbes-01",
+      "stem": "Which fungal genus is classically associated with production of penicillin?",
+      "choices": [
+        {
+          "text": "Rhizobium",
+          "rationale": "This bacterium participates in nitrogen fixation."
+        },
+        {
+          "text": "Saccharomyces as the classic penicillin producer",
+          "rationale": "Yeast is widely used for fermentation."
+        },
+        {
+          "text": "Plasmodium",
+          "rationale": "This is a protozoan parasite."
+        },
+        {
+          "text": "Penicillium",
+          "rationale": "Penicillin was discovered from Penicillium fungi and is produced using appropriate strains."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c197",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-microbes",
+      "conceptId": "neet-bio-microbes-02",
+      "stem": "What are microbial flocs in the context of activated-sludge sewage treatment?",
+      "choices": [
+        {
+          "text": "Aggregates of microorganisms associated with organic material",
+          "rationale": "Flocs contribute to biological breakdown and settling."
+        },
+        {
+          "text": "Pure crystals of table salt",
+          "rationale": "Flocs are biological aggregates."
+        },
+        {
+          "text": "Only large floating plastic pieces",
+          "rationale": "These are removed by physical treatment."
+        },
+        {
+          "text": "Sterile bubbles with no microbial content",
+          "rationale": "Flocs contain microorganisms."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c198",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-microbes",
+      "conceptId": "neet-bio-microbes-03",
+      "stem": "Why is anaerobic digestion used in biogas systems?",
+      "choices": [
+        {
+          "text": "Oxygen is required in large amounts for methanogenesis",
+          "rationale": "Methanogenesis occurs under anaerobic conditions."
+        },
+        {
+          "text": "Microbial communities break down organic material without oxygen and can generate methane",
+          "rationale": "Anaerobic metabolism and methanogenesis support gas production."
+        },
+        {
+          "text": "All organic matter becomes pure oxygen",
+          "rationale": "Biogas contains methane and other gases."
+        },
+        {
+          "text": "Only sunlight directly creates methane in every system",
+          "rationale": "Microbial metabolism is the relevant process."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c199",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-microbes",
+      "conceptId": "neet-bio-microbes-04",
+      "stem": "Which microorganism group is commonly used as a nitrogen-fixing biofertiliser in association with some rice-growing systems?",
+      "choices": [
+        {
+          "text": "Dermatophyte fungi exclusively",
+          "rationale": "These are associated with skin infections."
+        },
+        {
+          "text": "HIV",
+          "rationale": "This is a human retrovirus."
+        },
+        {
+          "text": "Cyanobacteria",
+          "rationale": "Some cyanobacteria fix atmospheric nitrogen and can enrich soil nitrogen."
+        },
+        {
+          "text": "Ascaris",
+          "rationale": "This is an animal parasite."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c200",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-principles",
+      "conceptId": "neet-bio-biotech-principles-01",
+      "stem": "What property of many restriction enzyme recognition sites is described as a DNA palindrome?",
+      "choices": [
+        {
+          "text": "The sequence has exactly one nucleotide in every case",
+          "rationale": "Recognition sites commonly span several bases."
+        },
+        {
+          "text": "The sequence consists solely of RNA",
+          "rationale": "Restriction recognition sites are in DNA."
+        },
+        {
+          "text": "The sequence is always translated into one protein",
+          "rationale": "Recognition does not depend on translation."
+        },
+        {
+          "text": "The sequence read 5′ to 3′ is the same on complementary strands over the site",
+          "rationale": "Complementary strand orientation is essential to this definition."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c201",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-principles",
+      "conceptId": "neet-bio-biotech-principles-02",
+      "stem": "Why does a selectable marker in a conceptual cloning vector not by itself prove the intended insert is correct?",
+      "choices": [
+        {
+          "text": "Selection may identify vector-bearing cells without confirming exact insert identity",
+          "rationale": "Additional verification is needed to establish the construct."
+        },
+        {
+          "text": "Markers always sequence the entire genome automatically",
+          "rationale": "A marker is not a sequencing method."
+        },
+        {
+          "text": "Every selected cell is necessarily free of any vector",
+          "rationale": "Selection can enrich vector-bearing cells."
+        },
+        {
+          "text": "An insert cannot have any sequence variation",
+          "rationale": "Insert identity must be checked."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c202",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-principles",
+      "conceptId": "neet-bio-biotech-principles-03",
+      "stem": "Why does DNA migrate toward the positive electrode in ordinary electrophoresis?",
+      "choices": [
+        {
+          "text": "DNA has a uniformly positive backbone",
+          "rationale": "Its net charge is negative under typical conditions."
+        },
+        {
+          "text": "Its phosphate backbone is negatively charged",
+          "rationale": "The electric field drives DNA toward the anode."
+        },
+        {
+          "text": "All fragments are electrically neutral",
+          "rationale": "Phosphates contribute charge."
+        },
+        {
+          "text": "DNA moves only because of gravity",
+          "rationale": "The applied field drives migration."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c203",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-applications",
+      "conceptId": "neet-bio-biotech-applications-01",
+      "stem": "Why are recombinant production systems useful for producing human insulin at scale?",
+      "choices": [
+        {
+          "text": "They necessarily generate every hormone in one step",
+          "rationale": "Expression is target specific."
+        },
+        {
+          "text": "They remove the need for product purification",
+          "rationale": "Purification remains necessary."
+        },
+        {
+          "text": "They can express defined insulin-related protein sequences in suitable hosts",
+          "rationale": "Subsequent processing and quality control produce a medical product."
+        },
+        {
+          "text": "They convert insulin into a mineral salt",
+          "rationale": "Insulin remains a protein."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c204",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-applications",
+      "conceptId": "neet-bio-biotech-applications-02",
+      "stem": "Which statement correctly distinguishes somatic gene therapy from heritable germline alteration?",
+      "choices": [
+        {
+          "text": "Somatic therapy always changes all future offspring",
+          "rationale": "Somatic interventions are not intended to be inherited."
+        },
+        {
+          "text": "Somatic therapy cannot affect gene expression",
+          "rationale": "Altering gene function or expression can be its goal."
+        },
+        {
+          "text": "Both terms always mean vaccination",
+          "rationale": "Gene therapy and vaccination are distinct interventions."
+        },
+        {
+          "text": "Somatic therapy targets non-reproductive cells and generally does not aim to transmit changes to descendants",
+          "rationale": "Its intended scope is the treated individual's somatic tissues."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c205",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-applications",
+      "conceptId": "neet-bio-biotech-applications-03",
+      "stem": "What is the conceptual reason some Bt crop proteins affect particular insects but not all organisms equally?",
+      "choices": [
+        {
+          "text": "Toxin activation and interaction with susceptible insect gut biology are specific",
+          "rationale": "Activity depends on the protein and target's physiological characteristics."
+        },
+        {
+          "text": "Every organism has identical relevant gut receptors",
+          "rationale": "Receptors and physiology differ."
+        },
+        {
+          "text": "Bt proteins always alter plant chromosomes in the eater",
+          "rationale": "Their usual insecticidal action does not require genome editing of the eater."
+        },
+        {
+          "text": "They function only by reducing crop water uptake",
+          "rationale": "This is unrelated to their intended insecticidal activity."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c206",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-applications",
+      "conceptId": "neet-bio-biotech-applications-04",
+      "stem": "Why are transgenic animals sometimes used in studies of disease mechanisms?",
+      "choices": [
+        {
+          "text": "They eliminate all differences between animals and humans",
+          "rationale": "Species differences remain."
+        },
+        {
+          "text": "They can provide controlled models of specific gene-related phenotypes",
+          "rationale": "Researchers can study effects of genetic changes while recognising model limitations."
+        },
+        {
+          "text": "They prove every therapy is effective without testing",
+          "rationale": "Model evidence does not guarantee human outcomes."
+        },
+        {
+          "text": "They always lack inherited DNA",
+          "rationale": "Transgenic animals carry genetic material."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c207",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-applications",
+      "conceptId": "neet-bio-biotech-applications-05",
+      "stem": "Which distinction is most accurate between biosafety assessment and intellectual property rights?",
+      "choices": [
+        {
+          "text": "Both exclusively measure the same blood test",
+          "rationale": "Neither is defined as a blood test."
+        },
+        {
+          "text": "Biosafety is only a brand name",
+          "rationale": "Biosafety concerns health and environmental risks."
+        },
+        {
+          "text": "Biosafety concerns biological risks; intellectual property concerns legal rights over qualifying inventions",
+          "rationale": "These address different aspects of biotechnology governance."
+        },
+        {
+          "text": "Patent rights automatically prove ecological safety",
+          "rationale": "Legal protection does not replace safety assessment."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c208",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-populations",
+      "conceptId": "neet-bio-populations-01",
+      "stem": "Two plant species draw on the same limited soil nutrient, reducing each other's access. What interaction is illustrated?",
+      "choices": [
+        {
+          "text": "Mutualism",
+          "rationale": "The described interaction does not imply reciprocal benefit."
+        },
+        {
+          "text": "Commensalism",
+          "rationale": "Both experience resource limitation."
+        },
+        {
+          "text": "Predation necessarily",
+          "rationale": "No consumption of one by the other is specified."
+        },
+        {
+          "text": "Competition",
+          "rationale": "Both populations can be affected by shared resource limitation."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c209",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-populations",
+      "conceptId": "neet-bio-populations-02",
+      "stem": "Under the ideal exponential population-growth model dN/dt=rN, what occurs if r is positive and constant?",
+      "choices": [
+        {
+          "text": "Absolute growth rate rises as population size increases",
+          "rationale": "The growth rate is proportional to N."
+        },
+        {
+          "text": "Absolute growth rate remains exactly constant",
+          "rationale": "That would be linear growth."
+        },
+        {
+          "text": "Growth stops at a fixed K despite unlimited resources in the model",
+          "rationale": "K belongs to the logistic model."
+        },
+        {
+          "text": "Population necessarily declines",
+          "rationale": "Positive r produces increasing N."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c210",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-populations",
+      "conceptId": "neet-bio-populations-03",
+      "stem": "A population begins with 500 individuals; 20 are born, 10 die, 15 immigrate and 5 emigrate. What is its final size?",
+      "choices": [
+        {
+          "text": "510",
+          "rationale": "This omits net migration."
+        },
+        {
+          "text": "520",
+          "rationale": "500+20−10+15−5=520."
+        },
+        {
+          "text": "540",
+          "rationale": "This adds both deaths and emigration incorrectly."
+        },
+        {
+          "text": "490",
+          "rationale": "The net change is positive."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c211",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-populations",
+      "conceptId": "neet-bio-populations-04",
+      "stem": "Why does an age pyramid not by itself give an exact future population size?",
+      "choices": [
+        {
+          "text": "It contains no information on age groups",
+          "rationale": "Age classes are its defining information."
+        },
+        {
+          "text": "Future population never depends on reproduction",
+          "rationale": "Fertility affects future size."
+        },
+        {
+          "text": "Future survival, fertility and migration rates may change",
+          "rationale": "Age structure informs projections but does not determine every future rate."
+        },
+        {
+          "text": "Every age pyramid represents a stable population",
+          "rationale": "Different age structures can occur."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c212",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-01",
+      "stem": "Which group forms the first trophic level in a conventional grazing food chain?",
+      "choices": [
+        {
+          "text": "Primary carnivores",
+          "rationale": "These consume other organisms at higher levels."
+        },
+        {
+          "text": "Secondary consumers",
+          "rationale": "These feed at later trophic levels."
+        },
+        {
+          "text": "Only parasites",
+          "rationale": "Parasitism can occur at many levels."
+        },
+        {
+          "text": "Primary producers",
+          "rationale": "Autotrophs capture energy into organic biomass."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c213",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-02",
+      "stem": "In an ecosystem, GPP is 1200 g organic matter per square metre per year and producer respiration is 500 in the same units. What is NPP?",
+      "choices": [
+        {
+          "text": "700 g m⁻² yr⁻¹",
+          "rationale": "NPP=1200−500."
+        },
+        {
+          "text": "1700 g m⁻² yr⁻¹",
+          "rationale": "Respiration is subtracted."
+        },
+        {
+          "text": "500 g m⁻² yr⁻¹",
+          "rationale": "This is producer respiratory loss."
+        },
+        {
+          "text": "1200 g m⁻² yr⁻¹",
+          "rationale": "This is GPP."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c214",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-03",
+      "stem": "Which decomposition process transfers soluble substances from litter into soil water?",
+      "choices": [
+        {
+          "text": "Fragmentation exclusively",
+          "rationale": "This physically breaks litter into smaller pieces."
+        },
+        {
+          "text": "Leaching",
+          "rationale": "Water dissolves and carries soluble material downward or away."
+        },
+        {
+          "text": "Pollination",
+          "rationale": "This involves pollen transfer."
+        },
+        {
+          "text": "Carbon fixation",
+          "rationale": "This builds organic molecules from inorganic carbon."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c215",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-04",
+      "stem": "Why does energy available to successive trophic levels generally decrease?",
+      "choices": [
+        {
+          "text": "Energy is multiplied automatically at each transfer",
+          "rationale": "Energy transfer does not create energy."
+        },
+        {
+          "text": "Every organism transfers all absorbed energy without loss",
+          "rationale": "Respiration and other losses occur."
+        },
+        {
+          "text": "Organisms expend energy in metabolism and not all biomass is consumed or assimilated",
+          "rationale": "Only part of energy input becomes biomass available to the next level."
+        },
+        {
+          "text": "Trophic levels have identical productivity by definition",
+          "rationale": "Productivity differs across levels."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c216",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-05",
+      "stem": "Why must an ecological energy pyramid use consistent area and time units?",
+      "choices": [
+        {
+          "text": "Energy has no physical units",
+          "rationale": "Energy is measured in units such as joules."
+        },
+        {
+          "text": "Different units automatically produce valid comparisons",
+          "rationale": "Unit consistency is necessary."
+        },
+        {
+          "text": "It represents only organism count",
+          "rationale": "That is a pyramid of numbers."
+        },
+        {
+          "text": "Energy flow compares transfer rates across trophic levels",
+          "rationale": "A meaningful pyramid uses compatible spatial and temporal accounting."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c217",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-biodiversity",
+      "conceptId": "neet-bio-biodiversity-01",
+      "stem": "Which level of biodiversity is illustrated by different alleles among individuals of one rice species?",
+      "choices": [
+        {
+          "text": "Genetic diversity",
+          "rationale": "Allele variation occurs within a species."
+        },
+        {
+          "text": "Species diversity exclusively",
+          "rationale": "That concerns variety of species."
+        },
+        {
+          "text": "Ecosystem diversity exclusively",
+          "rationale": "That concerns diversity of ecological systems."
+        },
+        {
+          "text": "Trophic diversity only",
+          "rationale": "Allele differences are genetic."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c218",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-biodiversity",
+      "conceptId": "neet-bio-biodiversity-02",
+      "stem": "Why can habitat fragmentation threaten species even when some habitat area remains?",
+      "choices": [
+        {
+          "text": "All fragmented habitats necessarily become larger",
+          "rationale": "Fragmentation divides habitat."
+        },
+        {
+          "text": "It can isolate populations and reduce movement, gene flow and access to resources",
+          "rationale": "Fragment size and connectivity affect persistence."
+        },
+        {
+          "text": "It always increases every species' population",
+          "rationale": "Responses differ and some species decline."
+        },
+        {
+          "text": "It removes the need for conservation",
+          "rationale": "Fragmentation can increase conservation needs."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c219",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-biodiversity",
+      "conceptId": "neet-bio-biodiversity-03",
+      "stem": "What does species endemism mean in conservation biology?",
+      "choices": [
+        {
+          "text": "It is present naturally on every continent",
+          "rationale": "That describes broad distribution."
+        },
+        {
+          "text": "It has necessarily become extinct globally",
+          "rationale": "Endemism does not imply extinction."
+        },
+        {
+          "text": "A species is native to and naturally restricted to a particular geographic region",
+          "rationale": "Restricted distribution distinguishes endemism."
+        },
+        {
+          "text": "It is always an introduced invasive species",
+          "rationale": "Endemic species are native to their restricted region."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c220",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-biodiversity",
+      "conceptId": "neet-bio-biodiversity-04",
+      "stem": "Why can seed banks complement conservation of species in natural habitats?",
+      "choices": [
+        {
+          "text": "They replace every ecological interaction in a forest",
+          "rationale": "Seed storage does not reproduce ecosystems."
+        },
+        {
+          "text": "They guarantee all stored seeds remain viable indefinitely",
+          "rationale": "Viability and storage conditions vary."
+        },
+        {
+          "text": "They always conserve every genotype of a species",
+          "rationale": "Sampling limitations remain."
+        },
+        {
+          "text": "They preserve selected genetic material outside the habitat as a backup",
+          "rationale": "Ex situ storage can complement in situ ecosystem protection."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c221",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-biodiversity",
+      "conceptId": "neet-bio-biodiversity-02",
+      "stem": "Which threat is illustrated when an introduced predatory species eliminates native prey populations that lack effective defences?",
+      "choices": [
+        {
+          "text": "Invasive alien species",
+          "rationale": "Introduced organisms can disrupt native ecological relationships."
+        },
+        {
+          "text": "Ex situ conservation",
+          "rationale": "The scenario describes a threat, not preservation."
+        },
+        {
+          "text": "Natural pollination only",
+          "rationale": "Predation is specified."
+        },
+        {
+          "text": "Genetic engineering necessarily",
+          "rationale": "Introduction need not involve genetic modification."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c222",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-biodiversity",
+      "conceptId": "neet-bio-biodiversity-04",
+      "stem": "What is the core purpose of establishing a protected area that includes a species' natural habitat?",
+      "choices": [
+        {
+          "text": "Remove every wild organism for laboratory storage",
+          "rationale": "That is not the purpose of in situ protection."
+        },
+        {
+          "text": "Maintain habitat processes and reduce pressures on wild populations",
+          "rationale": "In situ conservation protects species within ecological context."
+        },
+        {
+          "text": "Guarantee every species is protected without management",
+          "rationale": "Protection often requires effective management."
+        },
+        {
+          "text": "Convert all native vegetation into a monoculture",
+          "rationale": "This can reduce biodiversity."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c223",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-06",
+      "stem": "Which maternal structures normally develop into the seed coat?",
+      "choices": [
+        {
+          "text": "Pollen tube nuclei",
+          "rationale": "These participate in fertilisation."
+        },
+        {
+          "text": "Embryonic cotyledons",
+          "rationale": "Cotyledons are embryo organs."
+        },
+        {
+          "text": "Ovule integuments",
+          "rationale": "Integuments differentiate into protective seed coverings."
+        },
+        {
+          "text": "Anther epidermis",
+          "rationale": "This protects the anther."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c224",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-08",
+      "stem": "What molecular change is classically associated with sickle-cell disease in the standard beta-globin example?",
+      "choices": [
+        {
+          "text": "An extra copy of chromosome 21",
+          "rationale": "This is associated with Down syndrome."
+        },
+        {
+          "text": "Complete absence of every red blood cell gene",
+          "rationale": "The disorder involves a specific globin variant."
+        },
+        {
+          "text": "A change of every amino acid in haemoglobin",
+          "rationale": "A specific amino-acid substitution is involved."
+        },
+        {
+          "text": "A glutamate-to-valine substitution at the sixth position of mature beta-globin",
+          "rationale": "The HBB variant alters haemoglobin properties."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c225",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-06",
+      "stem": "Which cellular structure catalyses peptide bond formation during translation?",
+      "choices": [
+        {
+          "text": "Ribosome",
+          "rationale": "Ribosomal RNA in the large subunit has catalytic activity."
+        },
+        {
+          "text": "DNA helicase",
+          "rationale": "This unwinds DNA."
+        },
+        {
+          "text": "Restriction enzyme",
+          "rationale": "This cleaves DNA at recognition sites."
+        },
+        {
+          "text": "Lysosome",
+          "rationale": "This is mainly degradative."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c226",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-01",
+      "stem": "Which vector transmits chikungunya virus in many outbreaks?",
+      "choices": [
+        {
+          "text": "Houseflies as the principal biological vector",
+          "rationale": "Houseflies are not the characteristic vector."
+        },
+        {
+          "text": "Aedes mosquitoes",
+          "rationale": "Aedes species are important vectors of chikungunya."
+        },
+        {
+          "text": "Freshwater snails exclusively",
+          "rationale": "Snails are hosts for some parasites, not this virus."
+        },
+        {
+          "text": "Human red blood cells as the external vector",
+          "rationale": "Red cells are not transmitting arthropods."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}
