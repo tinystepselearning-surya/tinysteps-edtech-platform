@@ -35,7 +35,6 @@ test('lexical similarity hints remain non-authoritative and include a new item',
 });
 test('selected numerical answer keys agree with separate arithmetic checks',()=>{
  const cases=[
- ['physics-c001',null],
  ['physics-c003',6/4+' s'],
  ['physics-c004',Math.hypot(12,5)+' m/s'],
  ['physics-c005',10/(2+3)*3+' N'],
@@ -53,10 +52,10 @@ test('selected numerical answer keys agree with separate arithmetic checks',()=>
  ['chemistry-c007',436+243-2*431+' kJ/mol'],
  ['chemistry-c011',(1/100).toFixed(2)],
  ['chemistry-c013',.5*2+' mol'],
- ['chemistry-c015',.693/.0693+' min'],
+ ['chemistry-c015',(.693/.0693).toFixed(0)+' min'],
  ['chemistry-c025',3/6+''],
  ['chemistry-c026',.2/.1+''],
- ['biology-c025',6000/75+' mL/beat'],
+ ['biology-c026',6000/75+' mL/beat'],
  ['biology-c047',(0.2**2).toFixed(2)],
  ['biology-c057',(18-6)/240+'']
  ].filter(([,v])=>v!==null);
