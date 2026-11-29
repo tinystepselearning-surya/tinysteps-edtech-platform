@@ -42,7 +42,7 @@
   {
     "id": "ap26-mock-math-003",
     "chapterId": "ap26-mathematics-induction",
-    "conceptId": "ap26-mathematics-induction-topic-2",
+    "conceptId": "ap26-mathematics-induction-topic-1",
     "subject": "mathematics",
     "difficulty": "application",
     "stem": "In an induction proof of 1+2+…+n=n(n+1)/2, which expression results from adding the next term to the induction hypothesis?",
