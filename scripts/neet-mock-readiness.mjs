@@ -1,11 +1,11 @@
 import {readFileSync} from 'node:fs';
-import {gapReadinessAudit,allocateGapBlueprints} from '../packages/academy/neet/gap-closure.mjs';
+import {capacityAudit,allocateCapacityBlueprints,lexicalReviewHints} from '../packages/academy/neet/capacity-19-7c.mjs';
 const source=readFileSync(new URL('../packages/academy/content/draft-inventory.ts',import.meta.url),'utf8');
 const files=[...source.matchAll(/import\s+\w+\s+from\s+'\.\/(.+?\.json)'/g)].map(m=>m[1]);
 if(!files.length||new Set(files).size!==files.length)throw Error('Cannot resolve shared inventory');
 const records=files.flatMap(f=>JSON.parse(readFileSync(new URL('../packages/academy/content/'+f,import.meta.url),'utf8')));
-const audit=gapReadinessAudit(records);
+const audit=capacityAudit(records);
 const {rows,...summary}=audit;
 const requested=process.argv[2];
-const result=requested===undefined?{summary}:{summary,offlineBlueprints:allocateGapBlueprints(records,Number(requested))};
+const result=requested==='--lexical-review'?{summary,lexicalHints:lexicalReviewHints()}:requested===undefined?{summary}:{summary,offlineBlueprints:allocateCapacityBlueprints(records,Number(requested))};
 console.log(JSON.stringify(result,null,2));
