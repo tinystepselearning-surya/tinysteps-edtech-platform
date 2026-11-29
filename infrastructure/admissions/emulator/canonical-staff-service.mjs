@@ -450,7 +450,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
   need(again.x.l.revision===x.l.revision&&again.state===state&&again.x.i.providerSubject===x.i.providerSubject&&again.x.provision.emailKey===x.provision.emailKey);
   const active=state==='active-no-role',archived=state==='archived',suspended=['revoked','revoke-pending'].includes(state);
   const pending=['enable-pending','revoke-pending'].includes(state);
-  const canonicalMatch=x.p.status===(archived?'archived':suspended?'suspended':'active')&&x.i.status===(active?'active':archived?'archived':'disabled')&&x.m.status===(active?'active':'inactive')&&x.t.status===(active?'active':'inactive');
+  const canonicalMatch=again.x.p.status===(archived?'archived':suspended?'suspended':'active')&&again.x.i.status===(active?'active':archived?'archived':'disabled')&&again.x.m.status===(active?'active':'inactive')&&again.x.t.status===(active?'active':'inactive');
   return {personId:input.personId,state,revision:x.l.revision,provider,canonicalMatch,disposition:pending?'operation-pending':canonicalMatch&&provider===(active?'enabled-verified':'disabled')?'consistent-observation':'review-required',businessAccess:false,productionAuthorized:false};
  }
  async function retainStaff(token,input){
