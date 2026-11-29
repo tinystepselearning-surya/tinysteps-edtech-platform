@@ -34,3 +34,13 @@ test('P08C pipeline preserves held commands and does not confer business access 
  assert.equal(m.tasks.dueDateRevisionHistory,true);assert.equal(m.tasks.communicationSent,false);assert.equal(m.tasks.automaticReminders,false);
  assert.equal(m.pipeline.caseRecordRemainsHeld,true);assert.equal(m.pipeline.recommendationRequiresCounsellingAndNoPendingTasks,true);assert.equal(m.pipeline.closureRequiresNoPendingTasks,true);assert.equal(m.pipeline.actualAdmission,false);assert.equal(m.pipeline.applicationReady,false);assert.equal(m.canonicalCrmWrites,false);assert.equal(m.financialWrites,false);
 });
+
+test('P08D retains original held recommendation, visit and application contracts',()=>{
+ const m=read('../infrastructure/admissions/production/crm-guidance-review.proposed.json'),b=read('../infrastructure/admissions/production/crm-foundation-review.proposed.json'),v=read('../docs/architecture/EDX_ADMISSIONS_A05_G1C_CONTRACT_MANIFEST.json');
+ assert.equal(m.source.osCommit,b.source.osCommit);assert.equal(m.status,'review-only');assert.equal(m.productionAuthorized,false);assert.equal(m.productionEndpoint,null);assert.equal(m.extensionAllocation,null);
+ assert.deepEqual(m.commandReferences,v.commands.filter(x=>['recordRecommendation','requestVisit','submitApplication'].includes(x.name)).map(x=>({name:x.name,roleIds:x.roleIds,gapRefs:x.gapRefs,availability:'held'})));assert.ok(m.heldGaps.every(x=>b.heldGaps.includes(x)));
+ assert.notEqual(m.authority.physical,m.authority.online);assert.equal(m.authority.requiresCurrentPipelineAndCommercialGrants,true);assert.equal(m.authority.grantIssuerEnabled,false);assert.equal(m.authority.actualDelegation,false);
+ assert.equal(m.recommendation.exactOfferingIntakeFeeRevision,true);assert.equal(m.recommendation.immutableSnapshot,true);assert.equal(m.recommendation.approved,false);assert.equal(m.recommendation.availableSeats,null);assert.equal(m.recommendation.actualEligibilityVerified,false);
+ assert.equal(m.visit.physicalOnly,true);assert.equal(m.visit.bookingConfirmed,false);assert.equal(m.visit.closureBlockedWhilePending,true);assert.equal(m.visit.outboundMessages,false);
+ assert.equal(m.readiness.requiresCurrentRecommendationSnapshot,true);assert.equal(m.readiness.state,'review-held');for(const k of ['actualApplication','actualAdmission','readinessCurrentVerified','seatReservation','financialObligation'])assert.equal(m.readiness[k],false);assert.equal(m.canonicalCrmWrites,false);assert.equal(m.financialWrites,false);
+});
