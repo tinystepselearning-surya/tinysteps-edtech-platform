@@ -252,12 +252,12 @@
       "id": "neet-bio-19-4-living-world-q-04",
       "chapter": "neet-bio-living-world",
       "concept": "neet-bio-living-world-04",
-      "stem": "Which is the correct capitalisation of the scientific name of humans?",
+      "stem": "Which name follows the standard genus–species format for humans?",
       "choices": [
-        "homo Sapiens",
-        "Homo Sapiens",
+        "sapiens Homo",
+        "Homo",
         "Homo sapiens",
-        "homo sapiens"
+        "Homo-sapiens"
       ],
       "correct": 2,
       "solution": "Homo sapiens. Binomial nomenclature combines a genus name with a specific epithet. The genus begins with a capital letter and the epithet is lowercase; both are italicised in print.",
