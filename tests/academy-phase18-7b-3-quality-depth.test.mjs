@@ -6,6 +6,7 @@ import {ContentLibrary} from '../packages/academy/content/library.ts';
 import {validateReference} from '../packages/academy/knowledge/registry.ts';
 import {inventoryCoverage} from '../packages/academy/assessment/inventory.ts';
 import {auditAcademic} from '../scripts/academy-academic-inventory.mjs';
+import {buildChapterPathways} from '../packages/academy/resources/chapter-pathways.ts';
 const fact=n=>n<2?1:n*fact(n-1);
 const choose=(n,k)=>fact(n)/(fact(k)*fact(n-k));
 // Independent expected values from question premises, not extracted from answer keys.
@@ -87,7 +88,7 @@ const numeric={
  'p187b3-screw-resolution':.5/100*1000,
  'p187b3-measurement-error':100*(.2/20+.2/10),
  'p187b3-amount-mass':.75*(12+2*16),
- 'p187b3-empirical-composition':2*(24/16)/(56/56),
+ 'p187b3-empirical-composition':(6.4/16)/.1,
  'p187b3-molecular-mass':180/(12+2+16),
  'p187b3-activation-ratio':-48000/8
 };
@@ -229,6 +230,8 @@ test('targeted depth expansion resolves exactly 12 prior single-question concept
  for(const d of newItems){const id=d.conceptIds[0];assert.equal(before.concepts.find(c=>c.id===id).total,1,id);assert.equal(after.concepts.find(c=>c.id===id).total,2,id);}
  for(const subject of ['mathematics','physics','chemistry'])assert.equal(newItems.filter(d=>academicReference.concepts.find(c=>c.id===d.conceptIds[0]).subject===subject).length,4);
  assert.equal(after.concepts.filter(c=>c.subject==='mathematics'&&c.total===1).length,0);
+ const pathways=buildChapterPathways(academicReference,allDrafts);
+ for(const d of newItems)assert.ok(pathways.some(p=>p.practice.some(g=>g.questionIds.includes(d.id))),d.id);
 });
 test('catalogue-wide length screens clear without academic certification or new lesson counts',()=>{
  const a=auditAcademic();assert.equal(a.summary.questions,471);assert.equal(a.summary.lessons,180);
