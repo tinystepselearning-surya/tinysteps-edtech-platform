@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "cards": [
+    {
+      "unitId": "neet26-physics-01",
+      "title": "Dimensional analysis",
+      "rule": "Check dimensions before inserting numerical values. A product or quotient has maximum relative uncertainty approximately equal to the sum of individual maximum relative uncertainties.",
+      "example": "For L=20±0.2 cm and W=10±0.1 cm, area uncertainty is approximately 2%.",
+      "trap": "A dimensionally valid equation need not be physically correct.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-02",
+      "title": "Motion and graphs",
+      "rule": "Slope of x–t is velocity; slope of v–t is acceleration; signed area under v–t is displacement.",
+      "example": "A linear rise from 0 to 6 m/s in 4 s gives 12 m displacement.",
+      "trap": "Distance is the integral of speed, not signed velocity.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-03",
+      "title": "Forces",
+      "rule": "Draw a free-body diagram and choose a positive direction before applying ΣF=ma.",
+      "example": "15 N right and 6 N left on 3 kg gives 3 m/s² right.",
+      "trap": "Static friction adjusts up to its limit; it is not always μsN.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-04",
+      "title": "Work and energy",
+      "rule": "Net work equals kinetic-energy change. For variable force, use the integral of the component along displacement.",
+      "example": "A force rising linearly from 2 N to 8 N over 3 m does 15 J work.",
+      "trap": "Momentum conservation does not imply kinetic-energy conservation in an inelastic collision.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-05",
+      "title": "Rotation",
+      "rule": "Use τ=Iα for fixed-axis dynamics and conserve angular momentum only when external torque is negligible.",
+      "example": "Halving I at fixed angular momentum doubles ω.",
+      "trap": "Moment of inertia depends on the chosen axis and mass distribution.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-06",
+      "title": "Gravitation",
+      "rule": "For circular orbit around mass M, v=√(GM/r), T=2π√(r³/GM), and total specific energy is −GM/(2r).",
+      "example": "Four times orbital radius gives half speed and eight times period.",
+      "trap": "Distance r is measured from the centre, not the surface.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-07",
+      "title": "Matter and fluids",
+      "rule": "Stress/strain gives elastic modulus; continuity gives Av=constant for steady incompressible flow; steady conduction rate is kAΔT/L.",
+      "example": "Doubling a slab's thickness halves its conduction rate with all other quantities fixed.",
+      "trap": "Bernoulli's ideal relation assumes appropriate steady, inviscid flow conditions.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-08",
+      "title": "Thermodynamics",
+      "rule": "With work by the gas taken positive, ΔU=Q−W. In a complete cycle ΔU=0.",
+      "example": "A gas absorbs 500 J and does 180 J work: ΔU=320 J.",
+      "trap": "Adiabatic means no heat exchange; it does not mean constant temperature.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-09",
+      "title": "Kinetic theory",
+      "rule": "For ideal gas, PV=nRT; rms speed is √(3RT/M) using molar mass M in kg/mol.",
+      "example": "At fixed T, molecules of mass 4m have half the rms speed of mass m.",
+      "trap": "Mean translational energy at fixed temperature is independent of molecular mass.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-10",
+      "title": "Oscillations and waves",
+      "rule": "SHM spring period is 2π√(m/k); wave speed v=fλ; at displacement x, spring potential energy is kx²/2.",
+      "example": "At x=A/2, one quarter of oscillator energy is potential.",
+      "trap": "A standing wave has stationary nodes; it is not a travelling wave with a single moving crest.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-11",
+      "title": "Electrostatics",
+      "rule": "Use vector superposition for electric field and scalar superposition for potential. For capacitors, U=Q²/(2C)=CV²/2.",
+      "example": "Doubling plate separation at fixed Q halves C and doubles U.",
+      "trap": "Check whether charge or voltage is held fixed.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-12",
+      "title": "Circuits",
+      "rule": "Apply Kirchhoff rules and P=VI; in a loaded cell Vterminal=E−Ir.",
+      "example": "A 12 V cell with 1 Ω internal and 5 Ω external resistance supplies 2 A at 10 V terminal voltage.",
+      "trap": "Parallel branches share voltage, not necessarily current.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-13",
+      "title": "Magnetism",
+      "rule": "Magnetic force magnitude is ",
+      "example": "q",
+      "trap": "vB sinθ; direction depends on charge sign. A low parallel shunt extends an ammeter range.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-14",
+      "title": "Induction and AC",
+      "rule": "Induced emf magnitude follows rate of flux change. In series RLC resonance XL=XC and impedance is R.",
+      "example": "For sinusoidal AC, peak current 10√2 A gives rms 10 A.",
+      "trap": "Lenz law opposes change of flux, not necessarily the existing field.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-15",
+      "title": "EM waves",
+      "rule": "In vacuum c=fλ and E/B=c for a plane travelling wave.",
+      "example": "E=300 V/m corresponds to B=1 μT.",
+      "trap": "All vacuum EM waves share speed, not frequency or photon energy.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-16",
+      "title": "Optics",
+      "rule": "State the sign convention explicitly. For interference fringe spacing β=λD/d; ideal crossed polarisers extinguish light.",
+      "example": "At fixed wavelength and screen distance, doubling slit separation halves fringe spacing.",
+      "trap": "Distinguish real images from virtual images and signed distances from magnitudes.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-17",
+      "title": "Quantum physics",
+      "rule": "Photoelectric Kmax=hν−φ; de Broglie wavelength is h/p.",
+      "example": "Photons of 5 eV incident on work function 2 eV yield 3 eV maximum kinetic energy.",
+      "trap": "Intensity changes photon flux, not individual photon energy at fixed frequency.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-18",
+      "title": "Atoms and nuclei",
+      "rule": "Hydrogen Bohr levels vary as −13.6/n² eV; nuclear binding energy is mass defect times c².",
+      "example": "160 MeV total binding for A=20 gives 8 MeV per nucleon.",
+      "trap": "Total binding energy and binding energy per nucleon answer different comparisons.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-19",
+      "title": "Semiconductors",
+      "rule": "Diodes conduct asymmetrically; a Zener regulator uses controlled reverse breakdown. Evaluate logic gates input by input.",
+      "example": "A NAND with inputs 1 and 0 gives 1.",
+      "trap": "An idealised rectifier output is pulsating unless smoothed by additional circuitry.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-physics-20",
+      "title": "Experimental skills",
+      "rule": "Read instrument scale, least count and zero error; identify independent and dependent variables and interpret slope units.",
+      "example": "A simple pendulum T²–L slope is 4π²/g under small-angle assumptions.",
+      "trap": "A schematic readout is not a substitute for a calibrated instrument.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-01",
+      "title": "Quantities",
+      "rule": "Convert mass to moles, use balanced coefficients, identify the limiting reagent, then convert to requested units.",
+      "example": "3 mol H2 with excess O2 yields at most 3 mol H2O.",
+      "trap": "Empirical formula is the simplest ratio; molecular formula is an integer multiple.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-02",
+      "title": "Atomic structure",
+      "rule": "Allowed quantum numbers obey 0≤l<n and −l≤ml≤l. Orbital count is 2l+1.",
+      "example": "A 4f subshell contains seven orbitals and holds up to fourteen electrons.",
+      "trap": "For transition-metal cations, ns electrons are usually removed before (n−1)d.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-03",
+      "title": "Bonding",
+      "rule": "Lewis structures count valence electrons; VSEPR separates electron-domain geometry from molecular shape.",
+      "example": "XeF2 has five domains and a linear molecular shape.",
+      "trap": "A triple bond has one sigma and two pi bonds.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-04",
+      "title": "Thermodynamics",
+      "rule": "ΔG=ΔH−TΔS at consistent units; at equilibrium ΔG=0 for the actual conditions.",
+      "example": "−20 kJ/mol and −50 J/(mol K) at 300 K give −5 kJ/mol.",
+      "trap": "Heat and work depend on path; internal energy and enthalpy are state functions.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-05",
+      "title": "Solutions",
+      "rule": "Molarity uses litres of solution; molality uses kilograms of solvent. For dilute ideal colligative relations include i where relevant.",
+      "example": "0.30 mol in 0.60 kg solvent gives 0.50 mol/kg.",
+      "trap": "Real electrolyte behaviour can differ from ideal complete dissociation.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-06",
+      "title": "Equilibrium",
+      "rule": "Write stoichiometric powers in equilibrium expressions; for a simple 1:1 sparingly soluble salt in pure water, Ksp=s² under ideal assumptions.",
+      "example": "Ksp=10⁻¹⁰ gives s=10⁻⁵ M in that simplified model.",
+      "trap": "At equilibrium rates match, not necessarily concentrations.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-07",
+      "title": "Electrochemistry",
+      "rule": "Oxidation occurs at anode, reduction at cathode; ΔG°=−nFE°.",
+      "example": "E°=1.10 V and n=2 give ΔG°≈−212.3 kJ/mol.",
+      "trap": "Electrode signs depend on galvanic versus electrolytic operation; reaction names do not.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-08",
+      "title": "Kinetics",
+      "rule": "Rate-law exponents come from kinetic evidence. For first order ln[A]=ln[A]₀−kt.",
+      "example": "Slope −0.20 min⁻¹ on ln[A] versus time gives k=0.20 min⁻¹.",
+      "trap": "Stoichiometric coefficients are not generally rate-law orders.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-09",
+      "title": "Periodicity",
+      "rule": "Compare effective nuclear charge, shielding and occupied shells, then account for subshell exceptions.",
+      "example": "First ionisation enthalpy of O is below N because paired 2p electrons experience repulsion.",
+      "trap": "Do not assume every periodic trend is perfectly monotonic.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-10",
+      "title": "p-block",
+      "rule": "Main-group valence configuration helps classify groups; first members may differ due to size, electronegativity and bonding.",
+      "example": "Group 17 typically has ns²np⁵.",
+      "trap": "Group trends do not erase first-element anomalies.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-11",
+      "title": "d/f-block",
+      "rule": "Transition oxidation states reflect available ns and d electrons; poor 4f shielding contributes to lanthanoid contraction.",
+      "example": "Sc³⁺ is d⁰; ordinary d–d transitions are absent.",
+      "trap": "Not every coloured transition compound owes colour exclusively to d–d transitions.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-12",
+      "title": "Coordination",
+      "rule": "Find metal oxidation state by charge balance, coordination number by donor sites, and geometry separately.",
+      "example": "[Co(NH3)5Cl]²⁺ has Co(+3) and coordination number 6.",
+      "trap": "Oxidation state is not coordination number.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-13",
+      "title": "Organic analysis",
+      "rule": "Select separation based on physical differences; derive empirical formulas from elemental mole ratios.",
+      "example": "Close-boiling miscible liquids commonly require fractional distillation.",
+      "trap": "One purification technique does not fit every mixture.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-14",
+      "title": "Organic foundations",
+      "rule": "Choose longest appropriate parent and lowest valid locants; compare inductive, resonance and hyperconjugative effects.",
+      "example": "CH3CH(CH3)CH2CH3 is 2-methylbutane.",
+      "trap": "Resonance forms are not separate molecules in rapid equilibrium.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-15",
+      "title": "Hydrocarbons",
+      "rule": "Check substrate and reaction conditions before predicting addition or substitution. Aromaticity requires cyclic conjugation, planarity and 4n+2 π electrons.",
+      "example": "Cyclopentadienyl anion has six π electrons.",
+      "trap": "Ordinary HBr addition and radical HBr addition can yield different regiochemistry.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-16",
+      "title": "Halogen compounds",
+      "rule": "SN2 is concerted and commonly favours less hindered substrates; aryl halides resist ordinary SN2.",
+      "example": "Methyl bromide is less hindered than tert-butyl bromide.",
+      "trap": "A single SN2 event inverts geometry; label changes depend on priority rules.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-17",
+      "title": "Oxygen compounds",
+      "rule": "Compare conjugate-base stability for acidity and carbonyl electrophilicity for addition.",
+      "example": "Phenoxide resonance stabilisation explains phenol's greater acidity than cyclohexanol.",
+      "trap": "Do not infer every alcohol or ketone gives a positive aldehyde test.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-18",
+      "title": "Nitrogen compounds",
+      "rule": "Compare availability of the nitrogen lone pair in the actual solvent. Aromatic diazonium chemistry uses distinct reaction conditions.",
+      "example": "Aniline's lone pair is delocalised, reducing basicity relative to methylamine in ordinary aqueous comparison.",
+      "trap": "Basicity orders can depend on solvent and steric effects.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-19",
+      "title": "Biomolecules",
+      "rule": "Distinguish glycosidic, peptide and phosphodiester linkages; vitamins are classified by solubility.",
+      "example": "Sucrose lacks a free anomeric carbon and is non-reducing.",
+      "trap": "Do not confuse protein denaturation with complete peptide-bond hydrolysis.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-chemistry-20",
+      "title": "Practical chemistry",
+      "rule": "Use balanced equations for titration, measured masses and temperature changes for calorimetry, and interpret qualitative tests with their limitations.",
+      "example": "100 g water warming by 5 K absorbs 2100 J at c=4.2 J g⁻¹ K⁻¹.",
+      "trap": "A single qualitative observation may not uniquely identify an unknown.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-01",
+      "title": "Diversity",
+      "rule": "Classify using multiple diagnostic characters; distinguish homologous traits and historical classification schemes.",
+      "example": "Diatom silica frustules and fungal asci identify different groups.",
+      "trap": "A common name or single superficial character is insufficient for reliable identification.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-02",
+      "title": "Structural organisation",
+      "rule": "Compare tissues, organ modifications, family characters and frog organ systems.",
+      "example": "Potato eyes indicate stem nodes; grass florets occur in spikelets.",
+      "trap": "The official historical frog/insect wording remains unresolved; no insect coverage claim.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-03",
+      "title": "Cell structure",
+      "rule": "Separate compartment functions, covalent biomolecule bonds and chromosome versus DNA molecule count.",
+      "example": "After meiosis I, a 2n=14 cell yields products with 7 chromosomes and 14 DNA molecules each.",
+      "trap": "S phase doubles DNA content, not centromere-counted chromosome number.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-04",
+      "title": "Plant physiology",
+      "rule": "Track carbon and electron flow; separate growth, differentiation and hormone effects.",
+      "example": "Three fixed CO2 require 9 ATP and 6 NADPH for one net triose phosphate under ordinary Calvin accounting.",
+      "trap": "C4 plants still use the Calvin cycle.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-05",
+      "title": "Human physiology",
+      "rule": "Follow pressure gradients, electrical events and feedback rather than memorising disconnected organ facts.",
+      "example": "Heart rate × stroke volume gives cardiac output; ADH increases collecting-duct water permeability.",
+      "trap": "ECG records electrical activity, not mechanical pressure directly.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-06",
+      "title": "Reproduction",
+      "rule": "Distinguish gamete production, fertilisation, development and implantation. Keep ploidy changes explicit.",
+      "example": "Typical double fertilisation forms a 2n zygote and 3n primary endosperm nucleus.",
+      "trap": "Pollination is not fertilisation; IVF is not the same as GIFT.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-07",
+      "title": "Genetics and evolution",
+      "rule": "State cross assumptions; use complementary DNA pairing and correct strand directions; distinguish evolutionary mechanisms.",
+      "example": "For q²=0.09 at Hardy–Weinberg equilibrium, 2pq=0.42.",
+      "trap": "Dominant alleles are not necessarily common, and equilibrium assumptions matter.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-08",
+      "title": "Human welfare",
+      "rule": "Match named pathogens, transmission routes and immune responses; distinguish useful microbes from pathogens.",
+      "example": "Malaria is caused by Plasmodium and transmitted by infected female Anopheles mosquitoes.",
+      "trap": "Antibiotics are not a general treatment for viral infections.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-09",
+      "title": "Biotechnology",
+      "rule": "Understand roles of vectors, restriction enzymes, ligase, selection and product quality at a conceptual level.",
+      "example": "Smaller DNA fragments usually migrate farther in ordinary agarose size separation.",
+      "trap": "Vector uptake alone does not establish the identity of an intended insert.",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "unitId": "neet26-biology-10",
+      "title": "Ecology",
+      "rule": "Track population balance and energy separately from matter cycling. In logistic growth, rN(1−N/K) peaks at K/2.",
+      "example": "At exactly 10% transfer twice, 20,000 kJ yields 200 kJ at secondary consumers.",
+      "trap": "Ten-percent transfer is illustrative, not universal.",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}
