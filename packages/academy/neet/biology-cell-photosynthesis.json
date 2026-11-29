@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "status": "draft",
+  "publicationReady": false,
+  "lessons": [
+    {
+      "id": "neet-bio-19-3-cell-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-cell",
+      "concepts": [
+        "neet-bio-cell-01",
+        "neet-bio-cell-02",
+        "neet-bio-cell-03",
+        "neet-bio-cell-04",
+        "neet-bio-cell-05",
+        "neet-bio-cell-06",
+        "neet-bio-cell-07",
+        "neet-bio-cell-08",
+        "neet-bio-cell-09"
+      ],
+      "title": "Cell organisation and transport",
+      "explanation": "Cells arise from pre-existing cells and form the basic units of living organisms.\n\nProkaryotes possess DNA in a nucleoid and ribosomes; eukaryotes have a membrane-enclosed nucleus and specialised compartments.\n\nTypical photosynthetic plant cells contain chloroplasts, a cell wall and a large vacuole; animal cells lack these plant-specific features.\n\nActive transport consumes energy to move substances against electrochemical gradients; the membrane selectively controls exchange.\n\nRough ER synthesises many exported proteins, smooth ER participates in lipid synthesis, Golgi sorts cargo and lysosomes contain hydrolytic enzymes.\n\nMitochondria contain cristae and matrix; chloroplasts contain thylakoids and stroma. Both contain DNA and ribosomes.\n\nRibosomes synthesise proteins; microbodies contain specialised enzymes. Peroxisomes participate in peroxide degradation.\n\nTypical motile eukaryotic cilia have nine outer microtubule doublets and two central microtubules; centrioles have nine peripheral triplets.\n\nThe nuclear envelope has pores, chromatin contains DNA and proteins, and the nucleolus participates in ribosomal subunit assembly.",
+      "workedExample": "A secretory cell synthesises protein on rough ER; vesicles carry cargo to Golgi for sorting and secretion.",
+      "practice": "Why do root cells require mitochondria?",
+      "practiceAnswer": "They need respiratory ATP even though they generally lack chloroplasts.",
+      "misconception": "Prokaryotes are cells despite lacking a membrane-enclosed nucleus.",
+      "retrieval": [
+        "Which observation supports cell continuity?",
+        "Which structure occurs in typical bacteria and animal cells?"
+      ],
+      "revision": [
+        "Cells arise from pre-existing cells and form the basic units of living organisms.",
+        "Prokaryotes possess DNA in a nucleoid and ribosomes; eukaryotes have a membrane-enclosed nucleus and specialised compartments.",
+        "Typical photosynthetic plant cells contain chloroplasts, a cell wall and a large vacuole; animal cells lack these plant-specific features.",
+        "Active transport consumes energy to move substances against electrochemical gradients; the membrane selectively controls exchange.",
+        "Rough ER synthesises many exported proteins, smooth ER participates in lipid synthesis, Golgi sorts cargo and lysosomes contain hydrolytic enzymes.",
+        "Mitochondria contain cristae and matrix; chloroplasts contain thylakoids and stroma. Both contain DNA and ribosomes.",
+        "Ribosomes synthesise proteins; microbodies contain specialised enzymes. Peroxisomes participate in peroxide degradation.",
+        "Typical motile eukaryotic cilia have nine outer microtubule doublets and two central microtubules; centrioles have nine peripheral triplets.",
+        "The nuclear envelope has pores, chromatin contains DNA and proteins, and the nucleolus participates in ribosomal subunit assembly."
+      ]
+    },
+    {
+      "id": "neet-bio-19-3-biomolecules-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-biomolecules",
+      "concepts": [
+        "neet-bio-biomolecules-01",
+        "neet-bio-biomolecules-02",
+        "neet-bio-biomolecules-03",
+        "neet-bio-biomolecules-04",
+        "neet-bio-biomolecules-05"
+      ],
+      "title": "Biomolecules and enzymes",
+      "explanation": "Triglycerides contain glycerol esterified to three fatty acids; polysaccharides join sugar residues through glycosidic bonds.\n\nPrimary protein structure is sequence, secondary is local folding, tertiary is overall folding and quaternary involves multiple polypeptides.\n\nNucleotides contain base, pentose and phosphate; nucleosides lack phosphate. Phosphodiester bonds connect nucleotides.\n\nHydrolases cleave bonds using water; transferases transfer groups; oxidoreductases catalyse redox; ligases join molecules using energy.\n\nEnzymes lower activation energy. In ideal reversible competitive inhibition, increasing substrate can overcome competition.",
+      "workedExample": "Heating an enzyme may disrupt its folded structure and alter its active site without breaking the peptide backbone.",
+      "practice": "Why do starch and cellulose behave differently although both are glucose polymers?",
+      "practiceAnswer": "Their linkage geometry differs: starch mainly has alpha bonds and cellulose has beta-1,4 bonds.",
+      "misconception": "Enzymes accelerate reactions but do not change the equilibrium constant.",
+      "retrieval": [
+        "Which bond links glycerol and fatty acids?",
+        "Which level changes when subunits dissociate without unfolding?"
+      ],
+      "revision": [
+        "Triglycerides contain glycerol esterified to three fatty acids; polysaccharides join sugar residues through glycosidic bonds.",
+        "Primary protein structure is sequence, secondary is local folding, tertiary is overall folding and quaternary involves multiple polypeptides.",
+        "Nucleotides contain base, pentose and phosphate; nucleosides lack phosphate. Phosphodiester bonds connect nucleotides.",
+        "Hydrolases cleave bonds using water; transferases transfer groups; oxidoreductases catalyse redox; ligases join molecules using energy.",
+        "Enzymes lower activation energy. In ideal reversible competitive inhibition, increasing substrate can overcome competition."
+      ]
+    },
+    {
+      "id": "neet-bio-19-3-cell-division-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-cell-division",
+      "concepts": [
+        "neet-bio-cell-division-01",
+        "neet-bio-cell-division-02",
+        "neet-bio-cell-division-03",
+        "neet-bio-cell-division-04"
+      ],
+      "title": "Cell cycle and chromosome inheritance",
+      "explanation": "Interphase includes G1, S and G2. Nuclear DNA replication occurs in S phase; checkpoints coordinate division.\n\nMitosis distributes duplicated chromosomes; sisters separate in anaphase and nuclei reform in telophase.\n\nMeiosis I separates homologues after pairing and recombination; meiosis II separates sisters. Crossing over typically occurs during pachytene.\n\nMeiosis reduces ploidy and produces genetic variation through recombination and independent assortment; mitosis generally maintains ploidy.",
+      "workedExample": "A cell with 2n = 6 still has six chromosomes after S phase, each with two sister chromatids. Mitosis distributes six chromosomes to each daughter.",
+      "practice": "A cell has 2n = 8. How many chromosomes are in each product of meiosis I?",
+      "practiceAnswer": "Four chromosomes, each consisting of two sister chromatids.",
+      "misconception": "Replication doubles DNA content, not chromosome number counted by centromeres.",
+      "retrieval": [
+        "When is nuclear DNA replicated?",
+        "What characterises mitotic anaphase?"
+      ],
+      "revision": [
+        "Interphase includes G1, S and G2. Nuclear DNA replication occurs in S phase; checkpoints coordinate division.",
+        "Mitosis distributes duplicated chromosomes; sisters separate in anaphase and nuclei reform in telophase.",
+        "Meiosis I separates homologues after pairing and recombination; meiosis II separates sisters. Crossing over typically occurs during pachytene.",
+        "Meiosis reduces ploidy and produces genetic variation through recombination and independent assortment; mitosis generally maintains ploidy."
+      ]
+    },
+    {
+      "id": "neet-bio-19-3-photosynthesis-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-photosynthesis",
+      "concepts": [
+        "neet-bio-photosynthesis-01",
+        "neet-bio-photosynthesis-02",
+        "neet-bio-photosynthesis-03",
+        "neet-bio-photosynthesis-04",
+        "neet-bio-photosynthesis-05",
+        "neet-bio-photosynthesis-06",
+        "neet-bio-photosynthesis-07",
+        "neet-bio-photosynthesis-08"
+      ],
+      "title": "Light capture and carbon fixation",
+      "explanation": "Chlorophyll a participates directly in reaction centres; accessory pigments broaden light absorption and transfer excitation energy.\n\nPhotosystem II oxidises water and releases oxygen; electron transport links PSII and PSI in linear flow.\n\nCyclic electron flow around PSI contributes ATP without net NADPH or oxygen formation.\n\nProtons move through chloroplast ATP synthase from thylakoid lumen to stroma, driving ATP synthesis.\n\nRubisco adds CO2 to RuBP, yielding two 3-phosphoglycerate molecules per CO2; ATP and NADPH support reduction and regeneration.\n\nPEP carboxylase initially fixes bicarbonate in C4 mesophyll cells; decarboxylation releases CO2 near bundle-sheath Rubisco.\n\nPhotorespiration begins with RuBP oxygenation by Rubisco; carbon recovery involves chloroplasts, peroxisomes and mitochondria.\n\nPhotosynthesis depends on light, CO2, temperature and water; stomatal closure can restrict CO2 entry.",
+      "workedExample": "In hot conditions with low internal CO2, C4 plants concentrate CO2 near Rubisco, reducing photorespiration at an extra ATP cost.",
+      "practice": "Why can increasing light fail to increase carbon fixation?",
+      "practiceAnswer": "Another factor such as CO2 availability or temperature may limit the rate.",
+      "misconception": "C4 plants still use the Calvin cycle.",
+      "retrieval": [
+        "Which is the primary reaction-centre pigment?",
+        "What replenishes electrons lost from PSII?"
+      ],
+      "revision": [
+        "Chlorophyll a participates directly in reaction centres; accessory pigments broaden light absorption and transfer excitation energy.",
+        "Photosystem II oxidises water and releases oxygen; electron transport links PSII and PSI in linear flow.",
+        "Cyclic electron flow around PSI contributes ATP without net NADPH or oxygen formation.",
+        "Protons move through chloroplast ATP synthase from thylakoid lumen to stroma, driving ATP synthesis.",
+        "Rubisco adds CO2 to RuBP, yielding two 3-phosphoglycerate molecules per CO2; ATP and NADPH support reduction and regeneration.",
+        "PEP carboxylase initially fixes bicarbonate in C4 mesophyll cells; decarboxylation releases CO2 near bundle-sheath Rubisco.",
+        "Photorespiration begins with RuBP oxygenation by Rubisco; carbon recovery involves chloroplasts, peroxisomes and mitochondria.",
+        "Photosynthesis depends on light, CO2, temperature and water; stomatal closure can restrict CO2 entry."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "neet-bio-19-3-cell-q-01",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-01",
+      "stem": "Which observation supports cell continuity?",
+      "choices": [
+        "A bacterium divides",
+        "A crystal grows",
+        "Water evaporates",
+        "A protein folds"
+      ],
+      "correct": 0,
+      "solution": "A bacterium divides. Cells arise from pre-existing cells and form the basic units of living organisms.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-q-02",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-02",
+      "stem": "Which structure occurs in typical bacteria and animal cells?",
+      "choices": [
+        "Nuclear envelope",
+        "Ribosomes",
+        "Golgi apparatus",
+        "Mitochondria"
+      ],
+      "correct": 1,
+      "solution": "Ribosomes. Prokaryotes possess DNA in a nucleoid and ribosomes; eukaryotes have a membrane-enclosed nucleus and specialised compartments.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-q-03",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-03",
+      "stem": "Which structure distinguishes a typical leaf cell from an animal epithelial cell?",
+      "choices": [
+        "Plasma membrane",
+        "Mitochondrion",
+        "Chloroplast",
+        "Nuclear pore"
+      ],
+      "correct": 2,
+      "solution": "Chloroplast. Typical photosynthetic plant cells contain chloroplasts, a cell wall and a large vacuole; animal cells lack these plant-specific features.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-q-04",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-04",
+      "stem": "Which process can move solute against its electrochemical gradient?",
+      "choices": [
+        "Simple diffusion",
+        "Facilitated diffusion down a gradient",
+        "Osmosis",
+        "Active transport"
+      ],
+      "correct": 3,
+      "solution": "Active transport. Active transport consumes energy to move substances against electrochemical gradients; the membrane selectively controls exchange.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-q-05",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-05",
+      "stem": "Which organelle sorts proteins received from ER?",
+      "choices": [
+        "Golgi apparatus",
+        "Nucleolus",
+        "Centrosome",
+        "Mitochondrial matrix"
+      ],
+      "correct": 0,
+      "solution": "Golgi apparatus. Rough ER synthesises many exported proteins, smooth ER participates in lipid synthesis, Golgi sorts cargo and lysosomes contain hydrolytic enzymes.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-q-06",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-06",
+      "stem": "Where does the Calvin cycle occur?",
+      "choices": [
+        "Thylakoid lumen",
+        "Chloroplast stroma",
+        "Mitochondrial intermembrane space",
+        "Golgi lumen"
+      ],
+      "correct": 1,
+      "solution": "Chloroplast stroma. Mitochondria contain cristae and matrix; chloroplasts contain thylakoids and stroma. Both contain DNA and ribosomes.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-q-07",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-07",
+      "stem": "Which organelle contains catalase for peroxide handling?",
+      "choices": [
+        "Ribosome",
+        "Nucleolus",
+        "Peroxisome",
+        "Centriole"
+      ],
+      "correct": 2,
+      "solution": "Peroxisome. Ribosomes synthesise proteins; microbodies contain specialised enzymes. Peroxisomes participate in peroxide degradation.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-q-08",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-08",
+      "stem": "What is the usual motile cilium axoneme arrangement?",
+      "choices": [
+        "Nine peripheral triplets only",
+        "Two outer triplets and nine central doublets",
+        "Actin ring only",
+        "Nine outer doublets and two central microtubules"
+      ],
+      "correct": 3,
+      "solution": "Nine outer doublets and two central microtubules. Typical motile eukaryotic cilia have nine outer microtubule doublets and two central microtubules; centrioles have nine peripheral triplets.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-q-09",
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-09",
+      "stem": "Which nuclear region assembles ribosomal subunits?",
+      "choices": [
+        "Nucleolus",
+        "Centromere",
+        "Nuclear lamina",
+        "Nuclear pore"
+      ],
+      "correct": 0,
+      "solution": "Nucleolus. The nuclear envelope has pores, chromatin contains DNA and proteins, and the nucleolus participates in ribosomal subunit assembly.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-biomolecules-q-01",
+      "chapter": "neet-bio-biomolecules",
+      "concept": "neet-bio-biomolecules-01",
+      "stem": "Which bond links glycerol and fatty acids?",
+      "choices": [
+        "Peptide",
+        "Ester",
+        "Phosphodiester",
+        "Glycosidic"
+      ],
+      "correct": 1,
+      "solution": "Ester. Triglycerides contain glycerol esterified to three fatty acids; polysaccharides join sugar residues through glycosidic bonds.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-biomolecules-q-02",
+      "chapter": "neet-bio-biomolecules",
+      "concept": "neet-bio-biomolecules-02",
+      "stem": "Which level changes when subunits dissociate without unfolding?",
+      "choices": [
+        "Primary",
+        "Secondary",
+        "Quaternary",
+        "Amino acid composition"
+      ],
+      "correct": 2,
+      "solution": "Quaternary. Primary protein structure is sequence, secondary is local folding, tertiary is overall folding and quaternary involves multiple polypeptides.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-biomolecules-q-03",
+      "chapter": "neet-bio-biomolecules",
+      "concept": "neet-bio-biomolecules-03",
+      "stem": "Which group distinguishes a nucleotide from a nucleoside?",
+      "choices": [
+        "Base",
+        "Pentose",
+        "Hydrogen",
+        "Phosphate"
+      ],
+      "correct": 3,
+      "solution": "Phosphate. Nucleotides contain base, pentose and phosphate; nucleosides lack phosphate. Phosphodiester bonds connect nucleotides.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-biomolecules-q-04",
+      "chapter": "neet-bio-biomolecules",
+      "concept": "neet-bio-biomolecules-04",
+      "stem": "An enzyme cleaves a peptide bond using water. Which class fits?",
+      "choices": [
+        "Hydrolase",
+        "Ligase",
+        "Isomerase",
+        "Oxidoreductase"
+      ],
+      "correct": 0,
+      "solution": "Hydrolase. Hydrolases cleave bonds using water; transferases transfer groups; oxidoreductases catalyse redox; ligases join molecules using energy.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-biomolecules-q-05",
+      "chapter": "neet-bio-biomolecules",
+      "concept": "neet-bio-biomolecules-05",
+      "stem": "What happens to maximum rate in ideal competitive inhibition?",
+      "choices": [
+        "Zero",
+        "Unchanged",
+        "Doubled",
+        "Always halved"
+      ],
+      "correct": 1,
+      "solution": "Unchanged. Enzymes lower activation energy. In ideal reversible competitive inhibition, increasing substrate can overcome competition.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-division-q-01",
+      "chapter": "neet-bio-cell-division",
+      "concept": "neet-bio-cell-division-01",
+      "stem": "When is nuclear DNA replicated?",
+      "choices": [
+        "G1",
+        "Metaphase",
+        "S phase",
+        "Telophase"
+      ],
+      "correct": 2,
+      "solution": "S phase. Interphase includes G1, S and G2. Nuclear DNA replication occurs in S phase; checkpoints coordinate division.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-division-q-02",
+      "chapter": "neet-bio-cell-division",
+      "concept": "neet-bio-cell-division-02",
+      "stem": "What characterises mitotic anaphase?",
+      "choices": [
+        "Homologues form bivalents",
+        "DNA replicates",
+        "Crossing over",
+        "Sister chromatids separate"
+      ],
+      "correct": 3,
+      "solution": "Sister chromatids separate. Mitosis distributes duplicated chromosomes; sisters separate in anaphase and nuclei reform in telophase.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-division-q-03",
+      "chapter": "neet-bio-cell-division",
+      "concept": "neet-bio-cell-division-03",
+      "stem": "When do homologues separate?",
+      "choices": [
+        "Anaphase I",
+        "Anaphase II",
+        "Pachytene",
+        "Metaphase II"
+      ],
+      "correct": 0,
+      "solution": "Anaphase I. Meiosis I separates homologues after pairing and recombination; meiosis II separates sisters. Crossing over typically occurs during pachytene.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-cell-division-q-04",
+      "chapter": "neet-bio-cell-division",
+      "concept": "neet-bio-cell-division-04",
+      "stem": "What creates new allele combinations on homologues?",
+      "choices": [
+        "DNA replication alone",
+        "Crossing over",
+        "Cytokinesis alone",
+        "Condensation alone"
+      ],
+      "correct": 1,
+      "solution": "Crossing over. Meiosis reduces ploidy and produces genetic variation through recombination and independent assortment; mitosis generally maintains ploidy.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-photosynthesis-q-01",
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-01",
+      "stem": "Which is the primary reaction-centre pigment?",
+      "choices": [
+        "Chlorophyll b",
+        "Xanthophyll",
+        "Chlorophyll a",
+        "Carotene"
+      ],
+      "correct": 2,
+      "solution": "Chlorophyll a. Chlorophyll a participates directly in reaction centres; accessory pigments broaden light absorption and transfer excitation energy.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-photosynthesis-q-02",
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-02",
+      "stem": "What replenishes electrons lost from PSII?",
+      "choices": [
+        "NADP+ reduction",
+        "RuBP carboxylation",
+        "Starch hydrolysis",
+        "Water oxidation"
+      ],
+      "correct": 3,
+      "solution": "Water oxidation. Photosystem II oxidises water and releases oxygen; electron transport links PSII and PSI in linear flow.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-photosynthesis-q-03",
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-03",
+      "stem": "Which photosystem participates directly in standard cyclic electron flow?",
+      "choices": [
+        "Photosystem I",
+        "Photosystem II only",
+        "Both obligatorily",
+        "Neither"
+      ],
+      "correct": 0,
+      "solution": "Photosystem I. Cyclic electron flow around PSI contributes ATP without net NADPH or oxygen formation.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-photosynthesis-q-04",
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-04",
+      "stem": "Which direction do protons flow through ATP synthase?",
+      "choices": [
+        "Stroma to lumen",
+        "Lumen to stroma",
+        "Stroma to cytosol",
+        "Nucleus to lumen"
+      ],
+      "correct": 1,
+      "solution": "Lumen to stroma. Protons move through chloroplast ATP synthase from thylakoid lumen to stroma, driving ATP synthesis.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-photosynthesis-q-05",
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-05",
+      "stem": "What is the first stable C3 fixation product?",
+      "choices": [
+        "Oxaloacetate",
+        "Pyruvate",
+        "3-phosphoglycerate",
+        "RuBP"
+      ],
+      "correct": 2,
+      "solution": "3-phosphoglycerate. Rubisco adds CO2 to RuBP, yielding two 3-phosphoglycerate molecules per CO2; ATP and NADPH support reduction and regeneration.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-photosynthesis-q-06",
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-06",
+      "stem": "Which enzyme initially fixes inorganic carbon in C4 plants?",
+      "choices": [
+        "ATP synthase",
+        "Nitrate reductase",
+        "Rubisco oxygenase alone",
+        "PEP carboxylase"
+      ],
+      "correct": 3,
+      "solution": "PEP carboxylase. PEP carboxylase initially fixes bicarbonate in C4 mesophyll cells; decarboxylation releases CO2 near bundle-sheath Rubisco.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-photosynthesis-q-07",
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-07",
+      "stem": "Which condition favours photorespiration in C3 leaves?",
+      "choices": [
+        "Low CO2 relative to O2 near Rubisco",
+        "High CO2 relative to O2",
+        "Absence of oxygen",
+        "CO2 concentration in bundle sheath"
+      ],
+      "correct": 0,
+      "solution": "Low CO2 relative to O2 near Rubisco. Photorespiration begins with RuBP oxygenation by Rubisco; carbon recovery involves chloroplasts, peroxisomes and mitochondria.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-photosynthesis-q-08",
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-08",
+      "stem": "At high light, photosynthesis rises after CO2 enrichment. What was limiting?",
+      "choices": [
+        "Absence of chlorophyll",
+        "CO2 availability",
+        "Darkness",
+        "Absence of all leaf water"
+      ],
+      "correct": 1,
+      "solution": "CO2 availability. Photosynthesis depends on light, CO2, temperature and water; stomatal closure can restrict CO2 entry.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    }
+  ]
+}

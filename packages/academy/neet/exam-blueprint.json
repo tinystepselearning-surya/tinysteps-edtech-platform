@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "currentCycleVerified": false,
+  "publicationReady": false,
+  "source": {
+    "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf",
+    "checkedOn": "2026-11-29",
+    "printedPages": [
+      21,
+      22
+    ],
+    "viewerPages": [
+      25,
+      26
+    ]
+  },
+  "mode": "pen-and-paper",
+  "questionType": "single-choice",
+  "options": 4,
+  "questions": 180,
+  "minutes": 180,
+  "maximumMarks": 720,
+  "subjects": {
+    "physics": 45,
+    "chemistry": 45,
+    "biology": 90
+  },
+  "marking": {
+    "correct": 4,
+    "incorrect": -1,
+    "unanswered": 0
+  },
+  "eligibleCompensatoryMinutes": 60,
+  "exceptionPolicy": "Official corrected-key or dropped-question awards require separately reviewed evidence; draft practice supports ordinary single-correct scoring only.",
+  "academy": {
+    "biologyPracticeMinutes": 90,
+    "trackPolicy": "Chapter registry tags: Botany/Zoology includes shared chapters; neither is an official separate quota.",
+    "fee": 0,
+    "fullMockEnabled": false
+  }
+}

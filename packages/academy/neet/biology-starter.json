@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "status": "draft",
+  "publicationReady": false,
+  "lessons": [
+    {
+      "chapter": "neet-bio-cell",
+      "concepts": [
+        "neet-bio-cell-02",
+        "neet-bio-cell-03",
+        "neet-bio-cell-06"
+      ],
+      "title": "Cell organisation and energy-converting organelles",
+      "explanation": "Prokaryotic cells lack a membrane-enclosed nucleus; their genetic material occupies a nucleoid. Eukaryotic cells enclose most DNA in a nucleus and contain membrane-bound organelles. Typical plant and animal cells both contain mitochondria; photosynthetic plant cells also contain chloroplasts. The inner mitochondrial membrane carries the respiratory electron-transport machinery, while chloroplast thylakoid membranes carry photosynthetic electron transport. The mitochondrial matrix and chloroplast stroma host different enzyme systems.",
+      "workedExample": "A cell contains a nucleus, a cellulose wall and chloroplasts. The nucleus indicates eukaryotic organisation; cellulose and chloroplasts support its identification as a photosynthetic plant cell. A nucleus alone would not distinguish plants from animals.",
+      "practice": "Compare a leaf mesophyll cell with a root hair cell. Predict which features both share and which feature is typically absent from the root hair cell.",
+      "practiceAnswer": "Both normally have a nucleus, plasma membrane, cellulose wall, ribosomes and mitochondria. Root hair cells normally lack chloroplasts because they develop in nonphotosynthetic tissue.",
+      "retrieval": [
+        "What distinguishes a nucleoid from a nucleus?",
+        "Where are the mitochondrial respiratory chain and chloroplast light-reaction complexes located?"
+      ],
+      "revision": [
+        "Nucleoid: DNA region without a nuclear envelope.",
+        "Both typical plant and animal cells use mitochondria.",
+        "Cristae increase inner mitochondrial membrane area; thylakoids provide photosynthetic membrane area."
+      ],
+      "misconception": "A plant cell does not obtain all its ATP directly from chloroplasts. Mitochondrial respiration remains important in plants, including nonphotosynthetic tissues.",
+      "id": "neet-bio-lesson-001",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-photosynthesis",
+      "concepts": [
+        "neet-bio-photosynthesis-02",
+        "neet-bio-photosynthesis-03",
+        "neet-bio-photosynthesis-05"
+      ],
+      "title": "Light reactions and carbon fixation",
+      "explanation": "Photosynthetic electron transport in thylakoids uses light energy. In linear electron flow, photosystem II obtains electrons from water; oxygen is released, and electrons eventually reduce NADP+ via photosystem I. A proton gradient drives ATP synthase. Cyclic flow around photosystem I contributes ATP without net NADPH or oxygen production. In the Calvin cycle, Rubisco fixes CO2 to RuBP; ATP and NADPH support reduction and regeneration of RuBP in the stroma.",
+      "workedExample": "For net production of one three-carbon triose phosphate by the Calvin cycle, fixation of three CO2 molecules consumes nine ATP and six NADPH under standard stoichiometric accounting. Of the six triose phosphate molecules formed during reduction, five are used in regeneration and one is available as net product.",
+      "practice": "If cyclic electron flow increases while linear flow remains unchanged, predict the direct effect of the extra cyclic flow on ATP, NADPH and oxygen production.",
+      "practiceAnswer": "Extra cyclic flow can contribute ATP; it does not itself generate net NADPH or oxygen.",
+      "retrieval": [
+        "Which photosystem is associated with water oxidation?",
+        "Which enzyme fixes CO2 in the Calvin cycle?"
+      ],
+      "revision": [
+        "Linear flow: ATP, NADPH and oxygen.",
+        "Cyclic flow: ATP contribution, no net NADPH or oxygen.",
+        "Calvin cycle: stroma; net triose phosphate requires 3 CO2, 9 ATP, 6 NADPH."
+      ],
+      "misconception": "The oxygen released during oxygenic photosynthesis originates from water, not directly from carbon dioxide.",
+      "id": "neet-bio-lesson-002",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-circulation",
+      "concepts": [
+        "neet-bio-circulation-03",
+        "neet-bio-circulation-04",
+        "neet-bio-circulation-06"
+      ],
+      "title": "The heart and double circulation",
+      "explanation": "The right heart receives systemic venous blood and sends it to the lungs. The left heart receives pulmonary venous blood and sends it to the systemic circulation. Atrioventricular valves prevent ventricular backflow into atria; semilunar valves prevent arterial backflow into ventricles. Pulmonary and systemic circulation together form double circulation. Cardiac output equals heart rate multiplied by stroke volume.",
+      "workedExample": "At a heart rate of 75 beats per minute and a stroke volume of 70 mL per beat, cardiac output is 75 × 70 = 5250 mL per minute, or 5.25 L per minute. This is a simplified steady-state calculation for either ventricle.",
+      "practice": "At 80 beats/minute and a stroke volume of 65 mL, calculate cardiac output and identify the vessel leaving the right ventricle.",
+      "practiceAnswer": "80 × 65 = 5200 mL/min = 5.2 L/min; the pulmonary trunk leaves the right ventricle.",
+      "retrieval": [
+        "Which valves separate the atria from the ventricles?",
+        "Why is human circulation called double circulation?"
+      ],
+      "revision": [
+        "Right ventricle → pulmonary trunk → lungs.",
+        "Left ventricle → aorta → systemic tissues.",
+        "Cardiac output = heart rate × stroke volume."
+      ],
+      "misconception": "Arteries are defined by carrying blood away from the heart, not by oxygen content. Pulmonary arteries normally carry oxygen-poor blood.",
+      "id": "neet-bio-lesson-003",
+      "status": "draft"
+    }
+  ],
+  "questions": [
+    {
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-02",
+      "stem": "Which feature directly distinguishes a typical bacterial cell from a typical animal cell?",
+      "choices": [
+        "Presence of a plasma membrane",
+        "Absence of a membrane-bound nucleus",
+        "Presence of ribosomes",
+        "Use of DNA as genetic material"
+      ],
+      "correct": 1,
+      "solution": "Both cell types possess a plasma membrane, ribosomes and DNA. The bacterial DNA occupies a nucleoid rather than an envelope-enclosed nucleus.",
+      "difficulty": "foundation",
+      "id": "neet-bio-q-001",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-03",
+      "stem": "A typical root hair cell lacks chloroplasts. Which organelle nevertheless supports aerobic ATP production?",
+      "choices": [
+        "Golgi apparatus",
+        "Central vacuole",
+        "Mitochondrion",
+        "Nucleolus"
+      ],
+      "correct": 2,
+      "solution": "Mitochondrial oxidative phosphorylation supports aerobic ATP production in nonphotosynthetic plant cells. The vacuole stores solutes, Golgi processes cargo and nucleolus contributes to ribosome assembly.",
+      "difficulty": "application",
+      "id": "neet-bio-q-002",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-06",
+      "stem": "Which pair correctly matches an organelle membrane to its electron transport role?",
+      "choices": [
+        "Chloroplast thylakoid — photosynthetic electron transport",
+        "Nuclear envelope — respiratory electron transport",
+        "Mitochondrial outer membrane — Calvin cycle",
+        "Golgi membrane — water oxidation by photosystem II"
+      ],
+      "correct": 0,
+      "solution": "Thylakoids carry the photosynthetic electron-transport complexes. Respiratory electron transport occurs in the inner mitochondrial membrane, and Calvin-cycle reactions occur in chloroplast stroma.",
+      "difficulty": "application",
+      "id": "neet-bio-q-003",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-cell",
+      "concept": "neet-bio-cell-06",
+      "stem": "A mutation reduces the surface area of mitochondrial cristae without directly altering matrix enzymes. Which process is most directly affected?",
+      "choices": [
+        "DNA replication in the nucleus",
+        "Translation on free cytosolic ribosomes",
+        "Cellulose synthesis at the plasma membrane",
+        "Oxidative phosphorylation capacity"
+      ],
+      "correct": 3,
+      "solution": "Cristae are folds of the inner mitochondrial membrane, where the respiratory chain and ATP synthase operate. Reduced membrane area can constrain oxidative phosphorylation capacity.",
+      "difficulty": "challenge",
+      "id": "neet-bio-q-004",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-02",
+      "stem": "The oxygen atoms released as O2 in oxygenic photosynthesis come directly from which reactant?",
+      "choices": [
+        "Carbon dioxide",
+        "Glucose",
+        "Water",
+        "RuBP"
+      ],
+      "correct": 2,
+      "solution": "Water oxidation at photosystem II supplies electrons and releases oxygen. Carbon dioxide is assimilated into organic carbon rather than being the direct source of evolved oxygen.",
+      "difficulty": "foundation",
+      "id": "neet-bio-q-005",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-03",
+      "stem": "Which net outcome is associated specifically with cyclic electron flow around photosystem I?",
+      "choices": [
+        "ATP formation without net NADPH or O2 formation",
+        "O2 formation with no ATP contribution",
+        "Net NADPH production without ATP contribution",
+        "Direct fixation of CO2 into triose phosphate"
+      ],
+      "correct": 0,
+      "solution": "Cyclic electron flow returns electrons to the transport chain and can build a proton gradient for ATP synthesis. It does not directly split water, reduce NADP+ net or fix carbon.",
+      "difficulty": "application",
+      "id": "neet-bio-q-006",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-05",
+      "stem": "How many ATP molecules are required for net formation of one triose phosphate from three CO2 in the Calvin cycle?",
+      "choices": [
+        "3",
+        "6",
+        "12",
+        "9"
+      ],
+      "correct": 3,
+      "solution": "Standard Calvin-cycle accounting uses three ATP and two NADPH per CO2 fixed. Three CO2 therefore require nine ATP and six NADPH for one net triose phosphate.",
+      "difficulty": "application",
+      "id": "neet-bio-q-007",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-photosynthesis",
+      "concept": "neet-bio-photosynthesis-05",
+      "stem": "When three CO2 enter the Calvin cycle, how many of the six triose phosphate molecules formed in the reduction stage are retained for RuBP regeneration?",
+      "choices": [
+        "One",
+        "Five",
+        "Three",
+        "Six"
+      ],
+      "correct": 1,
+      "solution": "Six triose phosphates contain 18 carbon atoms. Five supply 15 carbons to regenerate three five-carbon RuBP molecules; one three-carbon molecule is the net product.",
+      "difficulty": "challenge",
+      "id": "neet-bio-q-008",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-03",
+      "stem": "Which vessel carries blood from the left ventricle into systemic circulation?",
+      "choices": [
+        "Pulmonary vein",
+        "Pulmonary trunk",
+        "Superior vena cava",
+        "Aorta"
+      ],
+      "correct": 3,
+      "solution": "The left ventricle ejects into the aorta. The pulmonary trunk leaves the right ventricle; pulmonary veins and the venae cavae return blood to atria.",
+      "difficulty": "foundation",
+      "id": "neet-bio-q-009",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-04",
+      "stem": "A resting heart has a rate of 72 beats/min and stroke volume of 75 mL. What is its cardiac output?",
+      "choices": [
+        "5.4 L/min",
+        "0.54 L/min",
+        "54 L/min",
+        "0.96 L/min"
+      ],
+      "correct": 0,
+      "solution": "Multiply 72 beats/min by 75 mL/beat to obtain 5400 mL/min, then divide by 1000 mL/L to obtain 5.4 L/min.",
+      "difficulty": "application",
+      "id": "neet-bio-q-010",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-06",
+      "stem": "Which vessel normally carries oxygen-rich blood towards the heart?",
+      "choices": [
+        "Pulmonary artery",
+        "Inferior vena cava",
+        "Pulmonary vein",
+        "Aorta"
+      ],
+      "correct": 2,
+      "solution": "Pulmonary veins return oxygen-rich blood from the lungs to the left atrium. The aorta carries oxygen-rich blood away; pulmonary arteries and the vena cava normally carry oxygen-poor blood.",
+      "difficulty": "application",
+      "id": "neet-bio-q-011",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-04",
+      "stem": "If heart rate changes from 60 to 80 beats/min while stroke volume falls from 80 to 60 mL, what happens to calculated cardiac output?",
+      "choices": [
+        "It increases by 20%",
+        "It remains unchanged",
+        "It falls by 25%",
+        "It doubles"
+      ],
+      "correct": 1,
+      "solution": "The initial output is 60 × 80 = 4800 mL/min and the final output is 80 × 60 = 4800 mL/min. The products are equal despite changes in both factors.",
+      "difficulty": "challenge",
+      "id": "neet-bio-q-012",
+      "type": "single-choice",
+      "status": "draft"
+    }
+  ]
+}

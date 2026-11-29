@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "publicationReady": false,
+  "checkedOn": "2026-11-29",
+  "sources": {
+    "11": {
+      "url": "https://www.ncert.nic.in/textbook/pdf/kebo1ps.pdf",
+      "edition": "revised 2022; extracted contents reprint 2025-26",
+      "evidence": "contents pages visually inspected"
+    },
+    "12": {
+      "url": "https://ncert.nic.in/textbook/pdf/lebo1ps.pdf",
+      "edition": "revised 2022; visual contents reprint 2026-27",
+      "evidence": "contents pages visually inspected; extracted version labelled 2025-26"
+    }
+  },
+  "chapters": [
+    {
+      "chapterId": "neet-bio-living-world",
+      "grade": 11,
+      "number": 1,
+      "printedStartPage": 3,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-living-world-01",
+        "neet-bio-living-world-02",
+        "neet-bio-living-world-03",
+        "neet-bio-living-world-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-biological-classification",
+      "grade": 11,
+      "number": 2,
+      "printedStartPage": 10,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-biological-classification-01",
+        "neet-bio-biological-classification-02",
+        "neet-bio-biological-classification-03",
+        "neet-bio-biological-classification-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-plant-kingdom",
+      "grade": 11,
+      "number": 3,
+      "printedStartPage": 23,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-plant-kingdom-01",
+        "neet-bio-plant-kingdom-02",
+        "neet-bio-plant-kingdom-03",
+        "neet-bio-plant-kingdom-04",
+        "neet-bio-plant-kingdom-05"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-animal-kingdom",
+      "grade": 11,
+      "number": 4,
+      "printedStartPage": 37,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-animal-kingdom-01",
+        "neet-bio-animal-kingdom-02",
+        "neet-bio-animal-kingdom-03",
+        "neet-bio-animal-kingdom-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-flowering-plant-morphology",
+      "grade": 11,
+      "number": 5,
+      "printedStartPage": 57,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-flowering-plant-morphology-01",
+        "neet-bio-flowering-plant-morphology-02",
+        "neet-bio-flowering-plant-morphology-03",
+        "neet-bio-flowering-plant-morphology-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-flowering-plant-anatomy",
+      "grade": 11,
+      "number": 6,
+      "printedStartPage": 71,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-flowering-plant-anatomy-01",
+        "neet-bio-flowering-plant-anatomy-02",
+        "neet-bio-flowering-plant-anatomy-03",
+        "neet-bio-flowering-plant-anatomy-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-animal-structure",
+      "grade": 11,
+      "number": 7,
+      "printedStartPage": 79,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-animal-structure-01",
+        "neet-bio-animal-structure-02",
+        "neet-bio-animal-structure-03",
+        "neet-bio-animal-structure-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-cell",
+      "grade": 11,
+      "number": 8,
+      "printedStartPage": 87,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-cell-01",
+        "neet-bio-cell-02",
+        "neet-bio-cell-03",
+        "neet-bio-cell-04",
+        "neet-bio-cell-05",
+        "neet-bio-cell-06",
+        "neet-bio-cell-07",
+        "neet-bio-cell-08",
+        "neet-bio-cell-09"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-biomolecules",
+      "grade": 11,
+      "number": 9,
+      "printedStartPage": 104,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-biomolecules-01",
+        "neet-bio-biomolecules-02",
+        "neet-bio-biomolecules-03",
+        "neet-bio-biomolecules-04",
+        "neet-bio-biomolecules-05"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-cell-division",
+      "grade": 11,
+      "number": 10,
+      "printedStartPage": 120,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-cell-division-01",
+        "neet-bio-cell-division-02",
+        "neet-bio-cell-division-03",
+        "neet-bio-cell-division-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-photosynthesis",
+      "grade": 11,
+      "number": 11,
+      "printedStartPage": 133,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-photosynthesis-01",
+        "neet-bio-photosynthesis-02",
+        "neet-bio-photosynthesis-03",
+        "neet-bio-photosynthesis-04",
+        "neet-bio-photosynthesis-05",
+        "neet-bio-photosynthesis-06",
+        "neet-bio-photosynthesis-07",
+        "neet-bio-photosynthesis-08"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-plant-respiration",
+      "grade": 11,
+      "number": 12,
+      "printedStartPage": 153,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-plant-respiration-01",
+        "neet-bio-plant-respiration-02",
+        "neet-bio-plant-respiration-03",
+        "neet-bio-plant-respiration-04",
+        "neet-bio-plant-respiration-05",
+        "neet-bio-plant-respiration-06",
+        "neet-bio-plant-respiration-07"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-plant-development",
+      "grade": 11,
+      "number": 13,
+      "printedStartPage": 166,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-plant-development-01",
+        "neet-bio-plant-development-02",
+        "neet-bio-plant-development-03",
+        "neet-bio-plant-development-04",
+        "neet-bio-plant-development-05"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-breathing",
+      "grade": 11,
+      "number": 14,
+      "printedStartPage": 183,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-breathing-01",
+        "neet-bio-breathing-02",
+        "neet-bio-breathing-03",
+        "neet-bio-breathing-04",
+        "neet-bio-breathing-05",
+        "neet-bio-breathing-06"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-circulation",
+      "grade": 11,
+      "number": 15,
+      "printedStartPage": 193,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-circulation-01",
+        "neet-bio-circulation-02",
+        "neet-bio-circulation-03",
+        "neet-bio-circulation-04",
+        "neet-bio-circulation-05",
+        "neet-bio-circulation-06",
+        "neet-bio-circulation-07"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-excretion",
+      "grade": 11,
+      "number": 16,
+      "printedStartPage": 205,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-excretion-01",
+        "neet-bio-excretion-02",
+        "neet-bio-excretion-03",
+        "neet-bio-excretion-04",
+        "neet-bio-excretion-05",
+        "neet-bio-excretion-06",
+        "neet-bio-excretion-07"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-movement",
+      "grade": 11,
+      "number": 17,
+      "printedStartPage": 217,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-movement-01",
+        "neet-bio-movement-02",
+        "neet-bio-movement-03",
+        "neet-bio-movement-04",
+        "neet-bio-movement-05"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-neural-control",
+      "grade": 11,
+      "number": 18,
+      "printedStartPage": 230,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-neural-control-01",
+        "neet-bio-neural-control-02",
+        "neet-bio-neural-control-03"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-endocrine-control",
+      "grade": 11,
+      "number": 19,
+      "printedStartPage": 239,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-endocrine-control-01",
+        "neet-bio-endocrine-control-02",
+        "neet-bio-endocrine-control-03",
+        "neet-bio-endocrine-control-04",
+        "neet-bio-endocrine-control-05"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-plant-reproduction",
+      "grade": 12,
+      "number": 1,
+      "printedStartPage": 3,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-plant-reproduction-01",
+        "neet-bio-plant-reproduction-02",
+        "neet-bio-plant-reproduction-03",
+        "neet-bio-plant-reproduction-04",
+        "neet-bio-plant-reproduction-05",
+        "neet-bio-plant-reproduction-06",
+        "neet-bio-plant-reproduction-07"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-human-reproduction",
+      "grade": 12,
+      "number": 2,
+      "printedStartPage": 26,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-human-reproduction-01",
+        "neet-bio-human-reproduction-02",
+        "neet-bio-human-reproduction-03",
+        "neet-bio-human-reproduction-04",
+        "neet-bio-human-reproduction-05",
+        "neet-bio-human-reproduction-06"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-reproductive-health",
+      "grade": 12,
+      "number": 3,
+      "printedStartPage": 41,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-reproductive-health-01",
+        "neet-bio-reproductive-health-02",
+        "neet-bio-reproductive-health-03",
+        "neet-bio-reproductive-health-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-inheritance",
+      "grade": 12,
+      "number": 4,
+      "printedStartPage": 53,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-inheritance-01",
+        "neet-bio-inheritance-02",
+        "neet-bio-inheritance-03",
+        "neet-bio-inheritance-04",
+        "neet-bio-inheritance-05",
+        "neet-bio-inheritance-06",
+        "neet-bio-inheritance-07",
+        "neet-bio-inheritance-08"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-molecular-inheritance",
+      "grade": 12,
+      "number": 5,
+      "printedStartPage": 79,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-molecular-inheritance-01",
+        "neet-bio-molecular-inheritance-02",
+        "neet-bio-molecular-inheritance-03",
+        "neet-bio-molecular-inheritance-04",
+        "neet-bio-molecular-inheritance-05",
+        "neet-bio-molecular-inheritance-06",
+        "neet-bio-molecular-inheritance-07",
+        "neet-bio-molecular-inheritance-08"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-evolution",
+      "grade": 12,
+      "number": 6,
+      "printedStartPage": 110,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-evolution-01",
+        "neet-bio-evolution-02",
+        "neet-bio-evolution-03",
+        "neet-bio-evolution-04",
+        "neet-bio-evolution-05",
+        "neet-bio-evolution-06",
+        "neet-bio-evolution-07",
+        "neet-bio-evolution-08"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-health-disease",
+      "grade": 12,
+      "number": 7,
+      "printedStartPage": 129,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-health-disease-01",
+        "neet-bio-health-disease-02",
+        "neet-bio-health-disease-03",
+        "neet-bio-health-disease-04",
+        "neet-bio-health-disease-05"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-microbes",
+      "grade": 12,
+      "number": 8,
+      "printedStartPage": 149,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-microbes-01",
+        "neet-bio-microbes-02",
+        "neet-bio-microbes-03",
+        "neet-bio-microbes-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-biotech-principles",
+      "grade": 12,
+      "number": 9,
+      "printedStartPage": 163,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-biotech-principles-01",
+        "neet-bio-biotech-principles-02",
+        "neet-bio-biotech-principles-03"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-biotech-applications",
+      "grade": 12,
+      "number": 10,
+      "printedStartPage": 177,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-biotech-applications-01",
+        "neet-bio-biotech-applications-02",
+        "neet-bio-biotech-applications-03",
+        "neet-bio-biotech-applications-04",
+        "neet-bio-biotech-applications-05"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-populations",
+      "grade": 12,
+      "number": 11,
+      "printedStartPage": 190,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-populations-01",
+        "neet-bio-populations-02",
+        "neet-bio-populations-03",
+        "neet-bio-populations-04"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-ecosystems",
+      "grade": 12,
+      "number": 12,
+      "printedStartPage": 205,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-ecosystems-01",
+        "neet-bio-ecosystems-02",
+        "neet-bio-ecosystems-03",
+        "neet-bio-ecosystems-04",
+        "neet-bio-ecosystems-05"
+      ]
+    },
+    {
+      "chapterId": "neet-bio-biodiversity",
+      "grade": 12,
+      "number": 13,
+      "printedStartPage": 216,
+      "status": "chapter-anchor-only",
+      "conceptIds": [
+        "neet-bio-biodiversity-01",
+        "neet-bio-biodiversity-02",
+        "neet-bio-biodiversity-03",
+        "neet-bio-biodiversity-04"
+      ]
+    }
+  ],
+  "sectionEvidence": [
+    {
+      "chapterId": "neet-bio-photosynthesis",
+      "url": "https://www.ncert.nic.in/textbook/pdf/kebo111.pdf",
+      "sections": [
+        {
+          "conceptId": "neet-bio-photosynthesis-01",
+          "anchors": [
+            "11.3",
+            "11.4"
+          ]
+        },
+        {
+          "conceptId": "neet-bio-photosynthesis-02",
+          "anchors": [
+            "11.5",
+            "11.6"
+          ]
+        },
+        {
+          "conceptId": "neet-bio-photosynthesis-03",
+          "anchors": [
+            "11.6"
+          ]
+        },
+        {
+          "conceptId": "neet-bio-photosynthesis-04",
+          "anchors": [
+            "11.6"
+          ]
+        },
+        {
+          "conceptId": "neet-bio-photosynthesis-05",
+          "anchors": [
+            "11.7"
+          ]
+        },
+        {
+          "conceptId": "neet-bio-photosynthesis-06",
+          "anchors": [
+            "11.7",
+            "11.8"
+          ]
+        },
+        {
+          "conceptId": "neet-bio-photosynthesis-07",
+          "anchors": [
+            "11.9"
+          ]
+        },
+        {
+          "conceptId": "neet-bio-photosynthesis-08",
+          "anchors": [
+            "11.10"
+          ]
+        }
+      ],
+      "status": "section-heading-screen-only"
+    }
+  ],
+  "pcmScreens": [
+    {
+      "unitId": "neet26-physics-01",
+      "sourcePageLabel": "P3",
+      "status": "objective-screened",
+      "groups": [
+        "units and SI",
+        "resolution and precision",
+        "measurement errors",
+        "dimensions and applications"
+      ],
+      "note": "Eight existing objectives align at group level; individual resource and question review pending."
+    },
+    {
+      "unitId": "neet26-physics-20",
+      "sourcePageLabel": "P6–P7",
+      "status": "gap-review",
+      "groups": [
+        "measurement tools",
+        "mechanics and fluid experiments",
+        "heat and sound",
+        "electrical measurements",
+        "optics and components"
+      ],
+      "note": "Seven grouped objectives are too broad to certify all 18 experiments; create experiment-specific evidence."
+    },
+    {
+      "unitId": "neet26-chemistry-01",
+      "sourcePageLabel": "P8",
+      "status": "objective-screened",
+      "groups": [
+        "matter and atomic theory",
+        "combination laws",
+        "masses and moles",
+        "composition and formulae",
+        "stoichiometry"
+      ],
+      "note": "Existing objectives cover groups broadly; Dalton postulates and individual combination laws require explicit review."
+    },
+    {
+      "unitId": "neet26-chemistry-19",
+      "sourcePageLabel": "P12",
+      "status": "gap-review",
+      "groups": [
+        "carbohydrates",
+        "proteins and enzymes",
+        "vitamins",
+        "nucleic acids",
+        "hormones"
+      ],
+      "note": "Existing vitamins-hormones objective exists; enzymes, exact examples and depth require resource-level review."
+    }
+  ],
+  "notes": [
+    "Chapter links are references, not certification of complete NCERT or NMC coverage. No source text or artwork copied.",
+    "Remaining 36 Physics/Chemistry units retain candidate-only status.",
+    "NCERT files can change at identical URLs; reprint metadata differs between text and visual cache. Reconcile source editions before release."
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "remediations": [
+    {
+      "id": "neet19-7-physics-c048",
+      "reason": "Remove mixed statement/quantity options and ask specifically about velocity components.",
+      "before": {
+        "stem": "At the highest point of ideal oblique projectile motion, which quantity remains nonzero for a nonvertical launch?",
+        "choices": [
+          {
+            "text": "Vertical velocity",
+            "rationale": "It vanishes momentarily at the top."
+          },
+          {
+            "text": "Vertical acceleration is zero",
+            "rationale": "Gravity still acts downward."
+          },
+          {
+            "text": "Total velocity necessarily zero",
+            "rationale": "Horizontal motion persists."
+          },
+          {
+            "text": "Horizontal velocity",
+            "rationale": "Horizontal velocity stays constant in the absence of air resistance."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-projectile"
+        ]
+      },
+      "after": {
+        "stem": "At the highest point of ideal projectile motion after an upward oblique launch, which statement about the velocity components is correct?",
+        "choices": [
+          {
+            "text": "Both components are zero",
+            "rationale": "The horizontal component remains nonzero for an oblique launch."
+          },
+          {
+            "text": "Horizontal component is zero; vertical component is nonzero",
+            "rationale": "The vertical component vanishes at the apex, not the horizontal component."
+          },
+          {
+            "text": "Both components are nonzero",
+            "rationale": "The vertical component is momentarily zero at the apex."
+          },
+          {
+            "text": "Horizontal component is nonzero; vertical component is zero",
+            "rationale": "Without air resistance, horizontal velocity is constant while vertical velocity reaches zero at the highest point."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-projectile"
+        ]
+      },
+      "independentAnswer": 3,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-c090",
+      "reason": "Remove answer embedded in stem and strengthen alternative substituent arrangements.",
+      "before": {
+        "stem": "Which molecular feature is necessary for a carbon atom to be an ordinary tetrahedral stereogenic centre with four different substituents?",
+        "choices": [
+          {
+            "text": "Four identical groups",
+            "rationale": "Identical substituents prevent this stereogenic arrangement."
+          },
+          {
+            "text": "Four distinguishable groups attached to the tetrahedral carbon",
+            "rationale": "This allows two non-superimposable configurations when the overall structure supports chirality."
+          },
+          {
+            "text": "A carbon-carbon triple bond at that carbon",
+            "rationale": "An sp carbon is linear, not tetrahedral."
+          },
+          {
+            "text": "A planar carbon with three identical groups",
+            "rationale": "This is not a tetrahedral stereocentre."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-organic-isomerism"
+        ]
+      },
+      "after": {
+        "stem": "Which arrangement of substituents at a tetrahedral sp³ carbon is sufficient to identify an ordinary stereogenic centre in the standard four-substituent model?",
+        "choices": [
+          {
+            "text": "Two identical groups and two different groups",
+            "rationale": "A pair of identical substituents prevents this ordinary stereogenic-centre arrangement."
+          },
+          {
+            "text": "Four distinguishable groups attached to the tetrahedral carbon",
+            "rationale": "Four distinguishable substituents on a tetrahedral carbon define an ordinary stereogenic centre; whole-molecule chirality is a separate question."
+          },
+          {
+            "text": "Three identical groups and one different group",
+            "rationale": "Three identical substituents cannot produce four distinguishable groups."
+          },
+          {
+            "text": "Two pairs of identical groups",
+            "rationale": "Repeated groups prevent the four-distinct-substituent arrangement."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-organic-isomerism"
+        ]
+      },
+      "independentAnswer": 1,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-c096",
+      "reason": "Specify reductive workup to avoid treating oxidative aldehyde conversion as unchanged carbonyl products.",
+      "before": {
+        "stem": "Under suitable oxidative cleavage conditions, ozonolysis of a carbon-carbon double bond is useful for what structural purpose?",
+        "choices": [
+          {
+            "text": "Identifying only the atomic mass of hydrogen",
+            "rationale": "The cleavage products reveal connectivity."
+          },
+          {
+            "text": "Converting every carbon into identical fragments",
+            "rationale": "Product structure depends on substituents."
+          },
+          {
+            "text": "Demonstrating that alkenes have no π bond",
+            "rationale": "The reaction occurs at unsaturation."
+          },
+          {
+            "text": "Identifying the original double-bond location through carbonyl fragments",
+            "rationale": "Cleaving the alkene gives products reflecting the original substitution pattern."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-alkene-alkyne"
+        ]
+      },
+      "after": {
+        "stem": "In alkene ozonolysis followed by reductive workup, what structural information can the resulting aldehydes and ketones reveal?",
+        "choices": [
+          {
+            "text": "Only the number of hydrogen atoms in the original alkene",
+            "rationale": "Fragment connectivity reveals more than hydrogen count."
+          },
+          {
+            "text": "Only the original alkene's E/Z configuration",
+            "rationale": "Cleavage products alone generally do not distinguish E/Z configurations."
+          },
+          {
+            "text": "Only the total number of carbon atoms, not the position of unsaturation",
+            "rationale": "The fragment structures can identify where the double bond was located."
+          },
+          {
+            "text": "Identifying the original double-bond location through carbonyl fragments",
+            "rationale": "Reductive workup preserves aldehyde and ketone cleavage products, whose carbon skeletons identify the original C=C location."
+          }
+        ],
+        "correct": 3,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-alkene-alkyne"
+        ]
+      },
+      "independentAnswer": 3,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-c101",
+      "reason": "Ask for one compound rather than a pair.",
+      "before": {
+        "stem": "Which pair is the constitutional isomer of ethanol with ether connectivity?",
+        "choices": [
+          {
+            "text": "Dimethyl ether",
+            "rationale": "Both have C2H6O but different O connectivity."
+          },
+          {
+            "text": "Ethene",
+            "rationale": "It has formula C2H4."
+          },
+          {
+            "text": "Acetaldehyde",
+            "rationale": "It has formula C2H4O."
+          },
+          {
+            "text": "Methanol",
+            "rationale": "It has formula CH4O."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-ether-structure"
+        ]
+      },
+      "after": {
+        "stem": "Which compound is a constitutional isomer of ethanol and contains an ether linkage?",
+        "choices": [
+          {
+            "text": "Dimethyl ether",
+            "rationale": "Both have C2H6O but different O connectivity."
+          },
+          {
+            "text": "Ethene",
+            "rationale": "It has formula C2H4."
+          },
+          {
+            "text": "Acetaldehyde",
+            "rationale": "It has formula C2H4O."
+          },
+          {
+            "text": "Methanol",
+            "rationale": "It has formula CH4O."
+          }
+        ],
+        "correct": 0,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-ether-structure"
+        ]
+      },
+      "independentAnswer": 0,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c227",
+      "reason": "Align stem with both anatomical features and improve plausible contrast distractors.",
+      "before": {
+        "stem": "In a typical monocot root, how does the number of xylem poles compare with the usual dicot root pattern?",
+        "choices": [
+          {
+            "text": "Monocot roots always lack vascular tissue",
+            "rationale": "They contain xylem and phloem."
+          },
+          {
+            "text": "Dicot roots always possess hundreds of xylem poles",
+            "rationale": "Typical dicot roots have fewer poles."
+          },
+          {
+            "text": "Monocot roots commonly have many xylem poles and a prominent pith",
+            "rationale": "A polyarch arrangement is a typical monocot-root feature."
+          },
+          {
+            "text": "Monocot roots lack a cortex",
+            "rationale": "A cortex is generally present."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-flowering-plant-anatomy-02"
+        ]
+      },
+      "after": {
+        "stem": "Which combination of xylem arrangement and pith development is typical of a monocot root compared with a typical dicot root?",
+        "choices": [
+          {
+            "text": "Few xylem poles and a small or absent pith",
+            "rationale": "This combination is more typical of a dicot root."
+          },
+          {
+            "text": "Many xylem poles and a small or absent pith",
+            "rationale": "Typical monocot roots have a well-developed central pith."
+          },
+          {
+            "text": "Monocot roots commonly have many xylem poles and a prominent pith",
+            "rationale": "A polyarch arrangement is a typical monocot-root feature."
+          },
+          {
+            "text": "Few xylem poles and a prominent pith",
+            "rationale": "Typical monocot roots are polyarch rather than having few xylem poles."
+          }
+        ],
+        "correct": 2,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-flowering-plant-anatomy-02"
+        ]
+      },
+      "independentAnswer": 2,
+      "facultyApproved": false,
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c230",
+      "reason": "Distinguish clinical uraemia from biochemical azotaemia and use meaningful clinical distractors.",
+      "before": {
+        "stem": "What term refers to abnormally high accumulation of urea and other nitrogenous wastes in blood associated with renal dysfunction?",
+        "choices": [
+          {
+            "text": "Hypoglycaemia",
+            "rationale": "This means low blood glucose."
+          },
+          {
+            "text": "Uraemia",
+            "rationale": "Impaired renal clearance can cause retention of nitrogenous wastes."
+          },
+          {
+            "text": "Bradycardia",
+            "rationale": "This means abnormally slow heart rate."
+          },
+          {
+            "text": "Hyperventilation",
+            "rationale": "This refers to increased ventilation relative to metabolic need."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-07"
+        ]
+      },
+      "after": {
+        "stem": "Which term describes the clinical syndrome caused by retention of uraemic toxins in advanced kidney dysfunction, rather than merely elevated blood nitrogenous waste concentrations?",
+        "choices": [
+          {
+            "text": "Azotaemia",
+            "rationale": "Azotaemia describes elevated nitrogenous waste concentrations in blood and need not cause the clinical syndrome."
+          },
+          {
+            "text": "Uraemia",
+            "rationale": "Uraemia is the clinical syndrome arising from retained toxins and associated metabolic disturbances in severe kidney dysfunction."
+          },
+          {
+            "text": "Haematuria",
+            "rationale": "Haematuria denotes blood in urine."
+          },
+          {
+            "text": "Proteinuria",
+            "rationale": "Proteinuria denotes excess protein in urine."
+          }
+        ],
+        "correct": 1,
+        "solution": null,
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-excretion-07"
+        ]
+      },
+      "independentAnswer": 1,
+      "facultyApproved": false,
+      "publicationReady": false
+    }
+  ]
+}

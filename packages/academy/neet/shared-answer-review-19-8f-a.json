@@ -1,0 +1,893 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "question-dimensions",
+      "sourceFile": "sample-drafts.json",
+      "sourceSnapshot": {
+        "stem": "The position x is given by x = A + Bt², where t is time and x is length. What are the dimensions of B?",
+        "choices": [
+          {
+            "text": "L T⁻¹",
+            "rationale": "These are velocity dimensions."
+          },
+          {
+            "text": "L T²",
+            "rationale": "Multiplying by T² instead of dividing yields incorrect dimensions."
+          },
+          {
+            "text": "L T⁻²",
+            "rationale": "Correct: multiplying by T² gives length."
+          },
+          {
+            "text": "T⁻²",
+            "rationale": "The length dimension is missing."
+          }
+        ],
+        "correct": 2,
+        "solution": "Every term added to position x must have dimension L. Thus A has dimension L and the product Bt² also has dimension L. Since t² has dimension T², dividing gives [B] = L T⁻², the dimension of acceleration.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dimensional-check"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Bt² must have dimension L, hence B has LT⁻².",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-power-dimensions",
+      "sourceFile": "jee-opening-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which is the dimension of power?",
+        "choices": [
+          {
+            "text": "M L T⁻²",
+            "rationale": "Force dimensions."
+          },
+          {
+            "text": "M L² T⁻²",
+            "rationale": "Energy dimensions."
+          },
+          {
+            "text": "M L² T⁻³",
+            "rationale": "Correct: energy divided by time."
+          },
+          {
+            "text": "M L⁻¹ T⁻²",
+            "rationale": "Pressure dimensions."
+          }
+        ],
+        "correct": 2,
+        "solution": "Mechanical work is force multiplied by displacement, giving dimensions (M L T⁻²)L = M L² T⁻². Power is work per unit time, so divide by T to obtain M L² T⁻³. The extra inverse time distinguishes power from energy.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dimensional-formula"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Power is energy/time, ML²T⁻³.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-sigfig-product",
+      "sourceFile": "jee-opening-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A measured length is 3.16 cm and width is 2.4 cm. Which reported product has appropriate significant figures?",
+        "choices": [
+          {
+            "text": "7.584 cm²",
+            "rationale": "Too many significant figures."
+          },
+          {
+            "text": "7.58 cm²",
+            "rationale": "Three rather than two significant figures."
+          },
+          {
+            "text": "8 cm²",
+            "rationale": "Only one significant figure."
+          },
+          {
+            "text": "7.6 cm²",
+            "rationale": "Correct: rounded to two significant figures."
+          }
+        ],
+        "correct": 3,
+        "solution": "First multiply without intermediate rounding: 3.16×2.4=7.584 cm². The length has three significant figures and the width has two. For multiplication, use the smaller number of significant figures, giving 7.6 cm² after rounding.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-significant-figures"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "3.16×2.4=7.584; the least precise factor has two significant figures, giving 7.6 cm².",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-drag-scaling",
+      "sourceFile": "jee-opening-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A model assumes drag force F = kρAv², where ρ is mass density, A is area, and v is speed. Which statement follows from dimensional analysis?",
+        "choices": [
+          {
+            "text": "k has dimensions of length",
+            "rationale": "All dimensions already match force."
+          },
+          {
+            "text": "k must equal 1",
+            "rationale": "Matching dimensions cannot determine a pure number."
+          },
+          {
+            "text": "k is dimensionless but its value is not fixed",
+            "rationale": "Correct: the dimensionless coefficient needs other evidence."
+          },
+          {
+            "text": "The model is proved correct",
+            "rationale": "Dimensional consistency does not prove the model."
+          }
+        ],
+        "correct": 2,
+        "solution": "Density has dimensions M L⁻³, area L² and squared speed L² T⁻². Their product is M L T⁻², matching force. Therefore k is dimensionless. Dimensional consistency is a necessary check, but does not determine the numerical value of k or prove that the physical model is correct.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-dimensional-scaling",
+          "physics-dimensional-check"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "ρAv² has force dimensions, so k is dimensionless; dimensional analysis cannot determine its value or prove the model.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-fixed-composition",
+      "sourceFile": "jee-opening-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Samples of a pure compound contain X and Y in mass ratio 2:3. A sample has 14 g X. What mass of Y is present?",
+        "choices": [
+          {
+            "text": "9.33 g",
+            "rationale": "This reverses the ratio."
+          },
+          {
+            "text": "14 g",
+            "rationale": "The ratio is not 1:1."
+          },
+          {
+            "text": "21 g",
+            "rationale": "Correct: scale by 3/2."
+          },
+          {
+            "text": "35 g",
+            "rationale": "This is total sample mass."
+          }
+        ],
+        "correct": 2,
+        "solution": "The law of definite proportions fixes the mass ratio of X to Y at 2:3 in the pure compound. Set 14/mY=2/3. Multiplying 14 g by 3/2 gives 21 g of Y. The total sample mass is 35 g, not the requested Y mass.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-combination-laws"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Mass ratio Y/X=3/2, so Y=14×3/2=21 g.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-empirical-ratio",
+      "sourceFile": "jee-opening-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A compound has 27 g aluminium and 24 g oxygen. Use Al=27, O=16. What is its empirical formula?",
+        "choices": [
+          {
+            "text": "AlO",
+            "rationale": "Not the 1:1.5 ratio."
+          },
+          {
+            "text": "AlO₂",
+            "rationale": "Rounding 1.5 to 2 loses the ratio."
+          },
+          {
+            "text": "Al₃O₂",
+            "rationale": "This reverses the ratio."
+          },
+          {
+            "text": "Al₂O₃",
+            "rationale": "Correct: multiply the ratio by 2."
+          }
+        ],
+        "correct": 3,
+        "solution": "Convert each elemental mass to moles: aluminium = 27/27=1 mol; oxygen = 24/16=1.5 mol. Convert 1:1.5 to the smallest whole-number ratio by multiplying both terms by two, giving 2:3. Therefore the empirical formula is Al₂O₃.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-empirical-formula"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Al amount=27/27=1 mol, O=24/16=1.5 mol; ratio 2:3.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-molecular-multiple",
+      "sourceFile": "jee-opening-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "The empirical formula is CH and the molar mass of the molecular substance is 78 g mol⁻¹. Use C=12, H=1. Which molecular formula follows?",
+        "choices": [
+          {
+            "text": "CH",
+            "rationale": "Empirical mass is 13, not 78."
+          },
+          {
+            "text": "C₂H₂",
+            "rationale": "Molar mass would be 26."
+          },
+          {
+            "text": "C₆H₆",
+            "rationale": "Correct: multiplier 6."
+          },
+          {
+            "text": "C₆H₁₂",
+            "rationale": "The atom ratio is not 1:1."
+          }
+        ],
+        "correct": 2,
+        "solution": "The empirical formula CH has formula mass 12+1=13. The molecular molar mass is 78 g mol⁻¹, which is six times 13. Multiply both subscripts of CH by six to obtain C₆H₆. Scaling only one subscript would change the elemental ratio.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-molecular-formula"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Empirical mass CH=13; multiplier 78/13=6, hence C₆H₆.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-circle-accel-direction",
+      "sourceFile": "jee-second-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A particle moves with constant nonzero speed on a circle. What is true?",
+        "choices": [
+          {
+            "text": "Acceleration is zero",
+            "rationale": "Direction of velocity changes."
+          },
+          {
+            "text": "Acceleration points inward",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Acceleration is tangent",
+            "rationale": "Tangential acceleration is zero at constant speed."
+          },
+          {
+            "text": "Acceleration points outward",
+            "rationale": "Centripetal acceleration points inward."
+          }
+        ],
+        "correct": 1,
+        "solution": "Although speed is constant, the velocity vector changes direction continuously. For uniform circular motion the acceleration has magnitude v²/r and points toward the centre of the circle. Tangential acceleration is zero, but the centripetal acceleration is nonzero.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-relative-circular-motion"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Constant speed circular motion has acceleration v²/r toward the centre.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-photon-transition",
+      "sourceFile": "jee-second-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which hydrogen transition emits the highest energy photon?",
+        "choices": [
+          {
+            "text": "1→4",
+            "rationale": "Absorption."
+          },
+          {
+            "text": "3→2",
+            "rationale": "Small energy difference."
+          },
+          {
+            "text": "4→1",
+            "rationale": "Correct: largest emission gap."
+          },
+          {
+            "text": "2→1",
+            "rationale": "Emission but smaller gap than 4→1."
+          }
+        ],
+        "correct": 2,
+        "solution": "Emission requires a transition to lower energy, so 1→4 is absorption. Hydrogen photon energies for the remaining choices are 13.6(1/2²−1/3²), 13.6(1−1/4²) and 13.6(1−1/2²) eV. The second expression is largest, so 4→1 emits the highest-energy photon.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-atomic-spectra"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Hydrogen emission energy is 13.6(1/nf²−1/ni²); 4→1 has the largest positive gap.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-matter-wave-ratio",
+      "sourceFile": "jee-second-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A particle's momentum magnitude triples. What happens to its de Broglie wavelength?",
+        "choices": [
+          {
+            "text": "Triples",
+            "rationale": "Inverse relationship."
+          },
+          {
+            "text": "Becomes one-third",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Momentum changed."
+          },
+          {
+            "text": "Becomes nine times",
+            "rationale": "No squared dependence."
+          }
+        ],
+        "correct": 1,
+        "solution": "The de Broglie wavelength is λ=h/p, where p is the momentum magnitude and h is constant. Replacing p with 3p gives λ′=h/(3p)=λ/3. Wavelength is inversely proportional to momentum, rather than proportional to its square.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-atomic-wave-model"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "λ=h/p, so tripling momentum divides wavelength by three.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-quantum-valid",
+      "sourceFile": "jee-second-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which tuple (n,l,mₗ,mₛ) is permitted?",
+        "choices": [
+          {
+            "text": "(2,2,0,+1/2)",
+            "rationale": "l cannot equal n."
+          },
+          {
+            "text": "(3,1,2,−1/2)",
+            "rationale": "|mₗ| exceeds l."
+          },
+          {
+            "text": "(1,0,0,0)",
+            "rationale": "Spin cannot be zero."
+          },
+          {
+            "text": "(3,2,−2,+1/2)",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "The rules are n a positive integer, l from 0 through n−1, mₗ from −l through +l, and mₛ=±1/2. For (3,2,−2,+1/2), every rule is satisfied. The other options violate the l, mₗ or spin restriction.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-quantum-orbitals"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "n=3 allows l=2, ml=−2 and spin +1/2; the other tuples violate at least one quantum-number restriction.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-ammonia-shape",
+      "sourceFile": "jee-third-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "What is the molecular geometry of NH₃ in VSEPR?",
+        "choices": [
+          {
+            "text": "Trigonal planar",
+            "rationale": "Ignores the lone pair."
+          },
+          {
+            "text": "Tetrahedral",
+            "rationale": "Electron-domain geometry, not atom-only geometry."
+          },
+          {
+            "text": "Trigonal pyramidal",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Linear",
+            "rationale": "Three bonds are not collinear."
+          }
+        ],
+        "correct": 2,
+        "solution": "Nitrogen has three N−H bonding pairs and one lone pair, giving four electron domains. VSEPR predicts tetrahedral electron-domain geometry, but molecular geometry describes only the bonded atoms. With one vertex occupied by a lone pair, NH₃ is trigonal pyramidal.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-molecular-shape"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "NH₃ has three N–H bonds and one lone pair, yielding trigonal pyramidal molecular geometry.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-carbon-dioxide-polarity",
+      "sourceFile": "jee-third-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Why is ideal linear CO₂ nonpolar?",
+        "choices": [
+          {
+            "text": "C=O bonds are nonpolar",
+            "rationale": "Individual bonds are polar."
+          },
+          {
+            "text": "Bond dipoles cancel by symmetry",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Oxygen has no lone pairs",
+            "rationale": "Each terminal oxygen has lone pairs."
+          },
+          {
+            "text": "Carbon has an ionic bond",
+            "rationale": "CO₂ is covalent."
+          }
+        ],
+        "correct": 1,
+        "solution": "The individual C=O bonds are polar. However, CO₂ has a symmetric linear O=C=O arrangement, so the two equal bond dipoles point in opposite directions and cancel as vectors. The net molecular dipole is zero despite polar bonds.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-molecular-shape"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Two equal C=O bond dipoles point oppositely in a linear molecule.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-oxygen-magnetism",
+      "sourceFile": "jee-third-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which electronic feature in molecular-orbital theory accounts for the paramagnetism of ground-state O₂?",
+        "choices": [
+          {
+            "text": "All electrons are paired",
+            "rationale": "Inconsistent with ground-state paramagnetism."
+          },
+          {
+            "text": "Two unpaired electrons",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Bond order zero",
+            "rationale": "O₂ has bond order 2."
+          },
+          {
+            "text": "No antibonding occupancy",
+            "rationale": "Antibonding orbitals are occupied."
+          }
+        ],
+        "correct": 1,
+        "solution": "Ground-state O₂ has two singly occupied degenerate π* antibonding molecular orbitals. Hund's rule accounts for their unpaired occupancy, and these unpaired electron magnetic moments explain the molecule's paramagnetism.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-bond-orbitals"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Two electrons singly occupy the degenerate π* orbitals of ground-state O₂.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-hydrogen-bond-water",
+      "sourceFile": "jee-third-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which interaction helps explain why water has a higher boiling point than hydrogen sulfide?",
+        "choices": [
+          {
+            "text": "Metallic bonding",
+            "rationale": "Neither liquid is metallic."
+          },
+          {
+            "text": "Identical dispersion only",
+            "rationale": "Hydrogen bonding distinguishes water."
+          },
+          {
+            "text": "Hydrogen bonding between water molecules",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Breaking O−H covalent bonds during boiling",
+            "rationale": "Boiling does not normally break covalent bonds."
+          }
+        ],
+        "correct": 2,
+        "solution": "Water molecules form strong intermolecular hydrogen bonds because their polar O−H groups interact with lone pairs on neighbouring oxygen atoms. More energy is required to separate the molecules during boiling than in H₂S. Boiling does not normally break the covalent O−H bonds.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-intermolecular-bonding"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Strong intermolecular hydrogen bonds in water increase the energy needed for vaporisation.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-rotation-axis",
+      "sourceFile": "jee-fifth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A body has central-axis inertia I and mass M. A parallel axis is distance d away. What is its inertia?",
+        "choices": [
+          {
+            "text": "I−Md²",
+            "rationale": "Wrong sign."
+          },
+          {
+            "text": "I+Md",
+            "rationale": "Wrong dimensions."
+          },
+          {
+            "text": "I+Md²",
+            "rationale": "Correct."
+          },
+          {
+            "text": "I/M",
+            "rationale": "Wrong dimensions."
+          }
+        ],
+        "correct": 2,
+        "solution": "The added term is Md².",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-rotational-inertia"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Parallel-axis theorem: I'=I+Md².",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-rotation-roll",
+      "sourceFile": "jee-fifth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For a uniform solid disc rolling without slipping, what is rotational kinetic energy divided by translational kinetic energy?",
+        "choices": [
+          {
+            "text": "1",
+            "rationale": "This is the ring ratio."
+          },
+          {
+            "text": "1/2",
+            "rationale": "Correct."
+          },
+          {
+            "text": "2",
+            "rationale": "Inverts ratio."
+          },
+          {
+            "text": "0",
+            "rationale": "Disc rotates."
+          }
+        ],
+        "correct": 1,
+        "solution": "I=MR²/2 and ω=v/R; ratio I/(MR²)=1/2.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-angular-motion",
+          "physics-rotational-inertia"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "I=MR²/2 and ω=v/R; rotational/translational energy ratio I/(MR²)=1/2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-solution-temperature",
+      "sourceFile": "jee-fifth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which concentration measure uses solvent mass rather than solution volume?",
+        "choices": [
+          {
+            "text": "Molarity",
+            "rationale": "Uses solution volume."
+          },
+          {
+            "text": "Molality",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Mass concentration in g/L",
+            "rationale": "Uses solution volume."
+          },
+          {
+            "text": "Volume fraction",
+            "rationale": "Uses volumes."
+          }
+        ],
+        "correct": 1,
+        "solution": "Molality is moles solute per kg solvent.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-concentration"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Molality is solute moles per kilogram of solvent.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-solution-factor",
+      "sourceFile": "jee-fifth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "In the ideal complete-dissociation limit, what is i for CaCl₂?",
+        "choices": [
+          {
+            "text": "1",
+            "rationale": "No dissociation."
+          },
+          {
+            "text": "2",
+            "rationale": "Misses one ion."
+          },
+          {
+            "text": "3",
+            "rationale": "Correct."
+          },
+          {
+            "text": "4",
+            "rationale": "Overcounts particles."
+          }
+        ],
+        "correct": 2,
+        "solution": "One formula unit gives one calcium ion and two chloride ions, so i=3.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-colligative-properties"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "CaCl₂ yields Ca²⁺ and two Cl⁻ in the ideal complete-dissociation limit, i=3.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-gravity-interior",
+      "sourceFile": "jee-sixth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For a uniform spherical body, field magnitude at half the radius is what fraction of surface gravity?",
+        "choices": [
+          {
+            "text": "1/4",
+            "rationale": "Exterior inverse-square relation does not apply."
+          },
+          {
+            "text": "1/2",
+            "rationale": "Correct."
+          },
+          {
+            "text": "2",
+            "rationale": "Wrong dependence."
+          },
+          {
+            "text": "4",
+            "rationale": "Wrong dependence."
+          }
+        ],
+        "correct": 1,
+        "solution": "Interior field proportional to centre distance.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-gravity-field"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "For uniform density, enclosed mass scales as r³, so g∝r inside; g(R/2)=g(R)/2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-orbit-energy",
+      "sourceFile": "jee-sixth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For a circular orbit with kinetic energy K, total mechanical energy is what?",
+        "choices": [
+          {
+            "text": "K",
+            "rationale": "Omits gravitational potential."
+          },
+          {
+            "text": "0",
+            "rationale": "Bound circular orbit has negative energy."
+          },
+          {
+            "text": "−K",
+            "rationale": "Correct."
+          },
+          {
+            "text": "−2K",
+            "rationale": "This is potential energy."
+          }
+        ],
+        "correct": 2,
+        "solution": "U=−2K, hence E=−K.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-orbits"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "For a circular gravitational orbit U=−2K, hence E=−K.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-equilibrium-direction",
+      "sourceFile": "jee-sixth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "At fixed temperature Q is 2 and K is 8. Which direction is favoured?",
+        "choices": [
+          {
+            "text": "Forward",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Reverse",
+            "rationale": "Would require Q above K."
+          },
+          {
+            "text": "Already at equilibrium",
+            "rationale": "Q differs from K."
+          },
+          {
+            "text": "No reaction possible",
+            "rationale": "No such inference."
+          }
+        ],
+        "correct": 0,
+        "solution": "Q below K favours forward reaction.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-equilibrium-constant"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Q<K implies ΔrG=RT ln(Q/K)<0 for forward reaction.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-equilibrium-catalyst",
+      "sourceFile": "jee-sixth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "At fixed temperature, what does an ideal catalyst change?",
+        "choices": [
+          {
+            "text": "Equilibrium constant",
+            "rationale": "Thermodynamic K is unchanged."
+          },
+          {
+            "text": "Equilibrium yield at fixed conditions",
+            "rationale": "Not changed solely by catalyst."
+          },
+          {
+            "text": "Time to approach equilibrium",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Stoichiometric coefficients",
+            "rationale": "Balanced reaction remains same."
+          }
+        ],
+        "correct": 2,
+        "solution": "It changes rates, not the equilibrium constant.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-dynamic-equilibrium"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "A catalyst accelerates approach to equilibrium without changing K or equilibrium composition.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-bernoulli-assumptions",
+      "sourceFile": "jee-seventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For steady horizontal inviscid incompressible flow along a streamline, what happens to static pressure when speed increases?",
+        "choices": [
+          {
+            "text": "Increases",
+            "rationale": "Kinetic energy term increases."
+          },
+          {
+            "text": "Decreases",
+            "rationale": "Correct under stated conditions."
+          },
+          {
+            "text": "Always unchanged",
+            "rationale": "Would require equal speeds."
+          },
+          {
+            "text": "Must become zero",
+            "rationale": "No such requirement."
+          }
+        ],
+        "correct": 1,
+        "solution": "Bernoulli at equal elevation gives p+½ρv² constant.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-fluid-flow"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Bernoulli p+ρv²/2 is constant along the stated horizontal streamline, so p decreases.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-redox-agent",
+      "sourceFile": "jee-seventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "In Zn+Cu²⁺→Zn²⁺+Cu, which species is the reducing agent?",
+        "choices": [
+          {
+            "text": "Cu²⁺",
+            "rationale": "This species is reduced."
+          },
+          {
+            "text": "Zn",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Zn²⁺",
+            "rationale": "This is the oxidized product."
+          },
+          {
+            "text": "Cu",
+            "rationale": "This is the reduced product."
+          }
+        ],
+        "correct": 1,
+        "solution": "Zn loses electrons and reduces copper ions.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-redox"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Zn loses electrons to form Zn²⁺, reducing Cu²⁺.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-cell-nernst-direction",
+      "sourceFile": "jee-seventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "At fixed temperature and n, what happens to E when Q increases?",
+        "choices": [
+          {
+            "text": "Increases",
+            "rationale": "Sign of logarithmic term is negative."
+          },
+          {
+            "text": "Decreases",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Depends on Q."
+          },
+          {
+            "text": "Always becomes zero",
+            "rationale": "Only at equilibrium."
+          }
+        ],
+        "correct": 1,
+        "solution": "E=E°−RT ln Q/(nF), so E decreases.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-electrochemical-cell"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Nernst equation E=E°−(RT/nF)ln Q; increasing Q lowers E at fixed T and n.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    }
+  ]
+}

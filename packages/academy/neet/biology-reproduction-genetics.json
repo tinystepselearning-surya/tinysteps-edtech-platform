@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "status": "draft",
+  "publicationReady": false,
+  "lessons": [
+    {
+      "id": "neet-bio-19-4-plant-reproduction-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-plant-reproduction",
+      "concepts": [
+        "neet-bio-plant-reproduction-01",
+        "neet-bio-plant-reproduction-02",
+        "neet-bio-plant-reproduction-03",
+        "neet-bio-plant-reproduction-04",
+        "neet-bio-plant-reproduction-05",
+        "neet-bio-plant-reproduction-06",
+        "neet-bio-plant-reproduction-07"
+      ],
+      "title": "Reproduction in flowering plants",
+      "explanation": "Anthers contain microsporangia where meiosis produces microspores that develop into pollen; the ovule contains the megasporangium and developing female gametophyte.\n\nPollination transfers pollen to the stigma. Self and cross pollination differ in pollen source; temporal separation, spatial separation and self-incompatibility can promote outbreeding.\n\nCompatible pollen hydrates and germinates on the stigma; the tube grows through the style toward an ovule. Pollen-pistil interactions regulate compatibility.\n\nDouble fertilisation involves fusion of one male gamete with the egg and another with the central cell containing two polar nuclei.\n\nThe zygote develops into the embryo; endosperm supports embryo nutrition. Dicot embryos typically have two cotyledons, monocots one.\n\nAfter fertilisation the ovule usually becomes a seed, its integuments seed coats, and the ovary becomes a fruit. Dispersal and dormancy support survival.\n\nApomixis forms seeds without fertilisation; parthenocarpy produces fruit without fertilisation; polyembryony means more than one embryo in a seed.",
+      "workedExample": "One male gamete fuses with the egg to form a diploid zygote; the other joins the two polar nuclei to form the usually triploid primary endosperm nucleus.",
+      "practice": "Why is double fertilisation so named?",
+      "practiceAnswer": "It includes syngamy and triple fusion within the embryo sac.",
+      "misconception": "Pollination is pollen transfer, not fertilisation.",
+      "retrieval": [
+        "Which structure is the male gametophyte of flowering plants?",
+        "Which mechanism rejects self pollen and promotes outbreeding?"
+      ],
+      "revision": [
+        "Anthers contain microsporangia where meiosis produces microspores that develop into pollen; the ovule contains the megasporangium and developing female gametophyte.",
+        "Pollination transfers pollen to the stigma. Self and cross pollination differ in pollen source; temporal separation, spatial separation and self-incompatibility can promote outbreeding.",
+        "Compatible pollen hydrates and germinates on the stigma; the tube grows through the style toward an ovule. Pollen-pistil interactions regulate compatibility.",
+        "Double fertilisation involves fusion of one male gamete with the egg and another with the central cell containing two polar nuclei.",
+        "The zygote develops into the embryo; endosperm supports embryo nutrition. Dicot embryos typically have two cotyledons, monocots one.",
+        "After fertilisation the ovule usually becomes a seed, its integuments seed coats, and the ovary becomes a fruit. Dispersal and dormancy support survival.",
+        "Apomixis forms seeds without fertilisation; parthenocarpy produces fruit without fertilisation; polyembryony means more than one embryo in a seed."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-human-reproduction-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-human-reproduction",
+      "concepts": [
+        "neet-bio-human-reproduction-01",
+        "neet-bio-human-reproduction-02",
+        "neet-bio-human-reproduction-03",
+        "neet-bio-human-reproduction-04",
+        "neet-bio-human-reproduction-05",
+        "neet-bio-human-reproduction-06"
+      ],
+      "title": "Human reproductive physiology",
+      "explanation": "Testes contain seminiferous tubules where sperm develop; Leydig cells secrete androgens. Ovaries contain follicles; oviducts convey the oocyte and uterus supports implantation.\n\nSpermatogenesis begins with spermatogonia and yields haploid sperm through meiosis and differentiation. Oogenesis includes meiotic arrests and unequal cytokinesis producing polar bodies.\n\nFollicular growth, ovulation and luteal phase are regulated by FSH, LH, oestradiol and progesterone. The LH surge triggers ovulation in a typical cycle.\n\nFertilisation generally occurs in the ampullary region of the uterine tube. Cleavage produces a morula and then a blastocyst containing inner cell mass and trophoblast.\n\nThe blastocyst embeds in endometrium. Placental tissues allow exchange between maternal and fetal circulations and secrete hormones including hCG.\n\nParturition involves coordinated uterine contractions with positive feedback involving oxytocin. Prolactin supports milk production and oxytocin milk ejection.",
+      "workedExample": "During a typical ovulatory cycle, rising oestradiol from the dominant follicle can trigger an LH surge; ovulation follows and the corpus luteum produces progesterone.",
+      "practice": "Why is the placenta important after implantation?",
+      "practiceAnswer": "It supports exchange of gases, nutrients and wastes and secretes hormones supporting pregnancy.",
+      "misconception": "Fertilisation and implantation occur at different sites and times.",
+      "retrieval": [
+        "Which testicular cells secrete testosterone?",
+        "Which process reduces the chromosome number during gamete formation?"
+      ],
+      "revision": [
+        "Testes contain seminiferous tubules where sperm develop; Leydig cells secrete androgens. Ovaries contain follicles; oviducts convey the oocyte and uterus supports implantation.",
+        "Spermatogenesis begins with spermatogonia and yields haploid sperm through meiosis and differentiation. Oogenesis includes meiotic arrests and unequal cytokinesis producing polar bodies.",
+        "Follicular growth, ovulation and luteal phase are regulated by FSH, LH, oestradiol and progesterone. The LH surge triggers ovulation in a typical cycle.",
+        "Fertilisation generally occurs in the ampullary region of the uterine tube. Cleavage produces a morula and then a blastocyst containing inner cell mass and trophoblast.",
+        "The blastocyst embeds in endometrium. Placental tissues allow exchange between maternal and fetal circulations and secrete hormones including hCG.",
+        "Parturition involves coordinated uterine contractions with positive feedback involving oxytocin. Prolactin supports milk production and oxytocin milk ejection."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-reproductive-health-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-reproductive-health",
+      "concepts": [
+        "neet-bio-reproductive-health-01",
+        "neet-bio-reproductive-health-02",
+        "neet-bio-reproductive-health-03",
+        "neet-bio-reproductive-health-04"
+      ],
+      "title": "Reproductive health and assisted reproduction",
+      "explanation": "STIs can be transmitted through sexual contact; prevention includes barrier protection, testing, vaccination where available and timely professional care. Some infections have no obvious symptoms.\n\nContraceptive methods include barriers, hormonal methods, intrauterine devices and surgical sterilisation. Medical termination of pregnancy is a distinct clinical procedure governed by applicable law.\n\nAmniocentesis samples amniotic fluid for selected prenatal diagnostic purposes. It is an invasive procedure and must not be confused with routine screening or used for prohibited sex selection.\n\nAssisted reproductive technologies include IVF, ZIFT (transfer of a zygote or early embryo to a fallopian tube) and GIFT (transfer of gametes to a tube). Choice depends on clinical evaluation.",
+      "workedExample": "Condoms are barrier methods that can reduce both pregnancy risk and transmission of many sexually transmitted infections, unlike methods that act solely on ovulation.",
+      "practice": "Distinguish IVF from GIFT at an elementary level.",
+      "practiceAnswer": "IVF fertilises eggs outside the body; GIFT transfers gametes to a fallopian tube.",
+      "misconception": "Contraception is not the same as treatment of an existing infection.",
+      "retrieval": [
+        "Which contraceptive method also reduces transmission risk of many STIs?",
+        "Which method acts as a physical barrier to sperm entry?"
+      ],
+      "revision": [
+        "STIs can be transmitted through sexual contact; prevention includes barrier protection, testing, vaccination where available and timely professional care. Some infections have no obvious symptoms.",
+        "Contraceptive methods include barriers, hormonal methods, intrauterine devices and surgical sterilisation. Medical termination of pregnancy is a distinct clinical procedure governed by applicable law.",
+        "Amniocentesis samples amniotic fluid for selected prenatal diagnostic purposes. It is an invasive procedure and must not be confused with routine screening or used for prohibited sex selection.",
+        "Assisted reproductive technologies include IVF, ZIFT (transfer of a zygote or early embryo to a fallopian tube) and GIFT (transfer of gametes to a tube). Choice depends on clinical evaluation."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-inheritance-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-inheritance",
+      "concepts": [
+        "neet-bio-inheritance-01",
+        "neet-bio-inheritance-02",
+        "neet-bio-inheritance-03",
+        "neet-bio-inheritance-04",
+        "neet-bio-inheritance-05",
+        "neet-bio-inheritance-06",
+        "neet-bio-inheritance-07",
+        "neet-bio-inheritance-08"
+      ],
+      "title": "Patterns of inheritance",
+      "explanation": "Mendel’s segregation principle separates allele pairs during gamete formation. Independent assortment applies to unlinked loci; a test cross uses a homozygous recessive partner.\n\nIncomplete dominance produces an intermediate heterozygote phenotype, whereas codominance expresses both allele products distinctly.\n\nABO inheritance includes IA, IB and i; IA and IB are codominant and both dominate i. A person has two alleles despite three common alleles in the population.\n\nPleiotropy describes one gene affecting multiple traits; polygenic inheritance involves multiple loci contributing to a trait such as height or skin pigmentation.\n\nChromosomal theory connects Mendelian factors with chromosomes: homologous chromosomes segregate during meiosis and genes occupy loci.\n\nHumans typically use XX/XY sex chromosomes; birds use ZZ/ZW; honey bees exhibit haplodiploidy, with haploid males and diploid females in the usual system.\n\nLinked genes occur on the same chromosome; crossing over can produce recombinant alleles. Recombination frequency depends on distance and approaches a maximum of 50 percent.\n\nHaemophilia and red-green colour blindness are commonly X-linked; thalassaemia affects globin synthesis. Down syndrome usually involves trisomy 21, Turner syndrome monosomy X, and Klinefelter syndrome typically XXY.",
+      "workedExample": "In an Aa × Aa monohybrid cross with complete dominance, the genotype ratio is 1 AA : 2 Aa : 1 aa and the phenotype ratio 3 dominant : 1 recessive.",
+      "practice": "An IAi parent and IBi parent have a child. What blood groups are possible?",
+      "practiceAnswer": "A, B, AB and O are possible, each with probability one quarter under standard ABO inheritance.",
+      "misconception": "A dominant allele need not be the more common allele in a population.",
+      "retrieval": [
+        "What is the expected recessive phenotype fraction in Aa × Aa under complete dominance?",
+        "In a red × white cross producing pink heterozygotes, which pattern is illustrated?"
+      ],
+      "revision": [
+        "Mendel’s segregation principle separates allele pairs during gamete formation. Independent assortment applies to unlinked loci; a test cross uses a homozygous recessive partner.",
+        "Incomplete dominance produces an intermediate heterozygote phenotype, whereas codominance expresses both allele products distinctly.",
+        "ABO inheritance includes IA, IB and i; IA and IB are codominant and both dominate i. A person has two alleles despite three common alleles in the population.",
+        "Pleiotropy describes one gene affecting multiple traits; polygenic inheritance involves multiple loci contributing to a trait such as height or skin pigmentation.",
+        "Chromosomal theory connects Mendelian factors with chromosomes: homologous chromosomes segregate during meiosis and genes occupy loci.",
+        "Humans typically use XX/XY sex chromosomes; birds use ZZ/ZW; honey bees exhibit haplodiploidy, with haploid males and diploid females in the usual system.",
+        "Linked genes occur on the same chromosome; crossing over can produce recombinant alleles. Recombination frequency depends on distance and approaches a maximum of 50 percent.",
+        "Haemophilia and red-green colour blindness are commonly X-linked; thalassaemia affects globin synthesis. Down syndrome usually involves trisomy 21, Turner syndrome monosomy X, and Klinefelter syndrome typically XXY."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-molecular-inheritance-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concepts": [
+        "neet-bio-molecular-inheritance-01",
+        "neet-bio-molecular-inheritance-02",
+        "neet-bio-molecular-inheritance-03",
+        "neet-bio-molecular-inheritance-04",
+        "neet-bio-molecular-inheritance-05",
+        "neet-bio-molecular-inheritance-06",
+        "neet-bio-molecular-inheritance-07",
+        "neet-bio-molecular-inheritance-08"
+      ],
+      "title": "DNA, gene expression and regulation",
+      "explanation": "Transformation experiments and bacteriophage studies established DNA as genetic material in the examined systems. Some viruses use RNA genomes.\n\nDNA usually has antiparallel complementary strands with A-T and G-C pairing; RNA generally contains ribose and uracil instead of deoxyribose and thymine.\n\nEukaryotic DNA wraps around histone octamers to form nucleosomes, which fold into chromatin. Packaging regulates accessibility as well as compaction.\n\nDNA polymerases synthesise DNA 5′ to 3′ using a template. The leading strand is continuous and lagging strand discontinuous; ligase joins fragments.\n\nTranscription produces RNA from a DNA template. The genetic code uses triplets; several codons can encode the same amino acid, while stop codons signal termination.\n\nRibosomes read mRNA codons; tRNAs carry amino acids and match codons with anticodons. Peptide bonds extend the polypeptide.\n\nIn the lac operon, an inducer derived from lactose reduces repressor binding. Maximal expression also depends on low glucose through positive regulation.\n\nGenome projects analyse DNA sequence across genomes. DNA profiling compares variable markers, often short tandem repeats, for identification with statistical interpretation.",
+      "workedExample": "In semiconservative replication, each daughter DNA duplex contains one parental strand and one newly synthesised strand.",
+      "practice": "A coding DNA strand reads 5′-ATG GAA TAA-3′. Write the corresponding mRNA segment.",
+      "practiceAnswer": "5′-AUG GAA UAA-3′, assuming no intervening processing changes.",
+      "misconception": "The coding DNA strand is not the strand read by RNA polymerase as template.",
+      "retrieval": [
+        "Which molecule was identified as the transforming principle in the classic bacterial experiments?",
+        "Which base normally replaces thymine in RNA?"
+      ],
+      "revision": [
+        "Transformation experiments and bacteriophage studies established DNA as genetic material in the examined systems. Some viruses use RNA genomes.",
+        "DNA usually has antiparallel complementary strands with A-T and G-C pairing; RNA generally contains ribose and uracil instead of deoxyribose and thymine.",
+        "Eukaryotic DNA wraps around histone octamers to form nucleosomes, which fold into chromatin. Packaging regulates accessibility as well as compaction.",
+        "DNA polymerases synthesise DNA 5′ to 3′ using a template. The leading strand is continuous and lagging strand discontinuous; ligase joins fragments.",
+        "Transcription produces RNA from a DNA template. The genetic code uses triplets; several codons can encode the same amino acid, while stop codons signal termination.",
+        "Ribosomes read mRNA codons; tRNAs carry amino acids and match codons with anticodons. Peptide bonds extend the polypeptide.",
+        "In the lac operon, an inducer derived from lactose reduces repressor binding. Maximal expression also depends on low glucose through positive regulation.",
+        "Genome projects analyse DNA sequence across genomes. DNA profiling compares variable markers, often short tandem repeats, for identification with statistical interpretation."
+      ]
+    },
+    {
+      "id": "neet-bio-19-4-evolution-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-evolution",
+      "concepts": [
+        "neet-bio-evolution-01",
+        "neet-bio-evolution-02",
+        "neet-bio-evolution-03",
+        "neet-bio-evolution-04",
+        "neet-bio-evolution-05",
+        "neet-bio-evolution-06",
+        "neet-bio-evolution-07",
+        "neet-bio-evolution-08"
+      ],
+      "title": "Evolutionary evidence and population genetics",
+      "explanation": "Origin-of-life hypotheses explore chemical evolution, including formation of organic molecules and emergence of self-replicating systems. Classic experiments modelled some plausible prebiotic reactions.\n\nFossils record past organisms; homologous structures indicate shared ancestry; comparative development and molecular sequences provide additional evidence.\n\nDarwin proposed natural selection acting on heritable variation. Modern synthesis integrates selection with genetics and population processes.\n\nMutation introduces new sequence variation; recombination reshuffles alleles. Directional, stabilising and disruptive selection favour different regions of a trait distribution.\n\nGene flow moves alleles between populations; genetic drift changes frequencies through random sampling. Founder effects and bottlenecks can reduce genetic diversity.\n\nHardy-Weinberg equilibrium predicts p², 2pq and q² genotype frequencies for a two-allele locus under ideal assumptions including random mating and no evolutionary forces.\n\nAdaptive radiation is diversification of related lineages into different ecological niches, such as Darwin’s finches with varied feeding adaptations.\n\nHuman evolution is branching, with multiple extinct hominin lineages and evidence from fossils, anatomy and genetics. Humans and living chimpanzees share ancestors.",
+      "workedExample": "For a two-allele locus at Hardy-Weinberg equilibrium with q = 0.2, p = 0.8 and expected heterozygote frequency is 2pq = 0.32.",
+      "practice": "Why does genetic drift have a greater effect in small populations?",
+      "practiceAnswer": "Random sampling causes proportionally larger allele-frequency fluctuations.",
+      "misconception": "Individuals do not evolve genetically during their lifetime; populations change across generations.",
+      "retrieval": [
+        "What did classic spark-discharge experiments demonstrate under model conditions?",
+        "Which structures are homologous in the evolutionary sense?"
+      ],
+      "revision": [
+        "Origin-of-life hypotheses explore chemical evolution, including formation of organic molecules and emergence of self-replicating systems. Classic experiments modelled some plausible prebiotic reactions.",
+        "Fossils record past organisms; homologous structures indicate shared ancestry; comparative development and molecular sequences provide additional evidence.",
+        "Darwin proposed natural selection acting on heritable variation. Modern synthesis integrates selection with genetics and population processes.",
+        "Mutation introduces new sequence variation; recombination reshuffles alleles. Directional, stabilising and disruptive selection favour different regions of a trait distribution.",
+        "Gene flow moves alleles between populations; genetic drift changes frequencies through random sampling. Founder effects and bottlenecks can reduce genetic diversity.",
+        "Hardy-Weinberg equilibrium predicts p², 2pq and q² genotype frequencies for a two-allele locus under ideal assumptions including random mating and no evolutionary forces.",
+        "Adaptive radiation is diversification of related lineages into different ecological niches, such as Darwin’s finches with varied feeding adaptations.",
+        "Human evolution is branching, with multiple extinct hominin lineages and evidence from fossils, anatomy and genetics. Humans and living chimpanzees share ancestors."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "neet-bio-19-4-plant-reproduction-q-01",
+      "chapter": "neet-bio-plant-reproduction",
+      "concept": "neet-bio-plant-reproduction-01",
+      "stem": "Which structure is the male gametophyte of flowering plants?",
+      "choices": [
+        "Pollen grain",
+        "Ovule",
+        "Anther wall",
+        "Embryo sac"
+      ],
+      "correct": 0,
+      "solution": "Pollen grain. Anthers contain microsporangia where meiosis produces microspores that develop into pollen; the ovule contains the megasporangium and developing female gametophyte.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-reproduction-q-02",
+      "chapter": "neet-bio-plant-reproduction",
+      "concept": "neet-bio-plant-reproduction-02",
+      "stem": "Which mechanism rejects self pollen and promotes outbreeding?",
+      "choices": [
+        "Cleistogamy",
+        "Self-incompatibility",
+        "Autogamy",
+        "Vegetative propagation"
+      ],
+      "correct": 1,
+      "solution": "Self-incompatibility. Pollination transfers pollen to the stigma. Self and cross pollination differ in pollen source; temporal separation, spatial separation and self-incompatibility can promote outbreeding.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-reproduction-q-03",
+      "chapter": "neet-bio-plant-reproduction",
+      "concept": "neet-bio-plant-reproduction-03",
+      "stem": "Which structure normally guides male gametes toward the embryo sac?",
+      "choices": [
+        "Anther filament",
+        "Sepal",
+        "Pollen tube",
+        "Petal"
+      ],
+      "correct": 2,
+      "solution": "Pollen tube. Compatible pollen hydrates and germinates on the stigma; the tube grows through the style toward an ovule. Pollen-pistil interactions regulate compatibility.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-reproduction-q-04",
+      "chapter": "neet-bio-plant-reproduction",
+      "concept": "neet-bio-plant-reproduction-04",
+      "stem": "What is the usual ploidy of the primary endosperm nucleus in an angiosperm?",
+      "choices": [
+        "n",
+        "2n",
+        "4n",
+        "3n"
+      ],
+      "correct": 3,
+      "solution": "3n. Double fertilisation involves fusion of one male gamete with the egg and another with the central cell containing two polar nuclei.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-reproduction-q-05",
+      "chapter": "neet-bio-plant-reproduction",
+      "concept": "neet-bio-plant-reproduction-05",
+      "stem": "Which structure typically nourishes the developing angiosperm embryo?",
+      "choices": [
+        "Endosperm",
+        "Stigma",
+        "Anther",
+        "Sepal"
+      ],
+      "correct": 0,
+      "solution": "Endosperm. The zygote develops into the embryo; endosperm supports embryo nutrition. Dicot embryos typically have two cotyledons, monocots one.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-reproduction-q-06",
+      "chapter": "neet-bio-plant-reproduction",
+      "concept": "neet-bio-plant-reproduction-06",
+      "stem": "Which structures typically form seed coats?",
+      "choices": [
+        "Anther lobes",
+        "Ovule integuments",
+        "Stigma papillae",
+        "Petals"
+      ],
+      "correct": 1,
+      "solution": "Ovule integuments. After fertilisation the ovule usually becomes a seed, its integuments seed coats, and the ovary becomes a fruit. Dispersal and dormancy support survival.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-plant-reproduction-q-07",
+      "chapter": "neet-bio-plant-reproduction",
+      "concept": "neet-bio-plant-reproduction-07",
+      "stem": "Which term describes fruit formation without fertilisation?",
+      "choices": [
+        "Polyembryony",
+        "Syngamy",
+        "Parthenocarpy",
+        "Triple fusion"
+      ],
+      "correct": 2,
+      "solution": "Parthenocarpy. Apomixis forms seeds without fertilisation; parthenocarpy produces fruit without fertilisation; polyembryony means more than one embryo in a seed.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-human-reproduction-q-01",
+      "chapter": "neet-bio-human-reproduction",
+      "concept": "neet-bio-human-reproduction-01",
+      "stem": "Which testicular cells secrete testosterone?",
+      "choices": [
+        "Sertoli cells",
+        "Spermatids",
+        "Epididymal cells",
+        "Leydig cells"
+      ],
+      "correct": 3,
+      "solution": "Leydig cells. Testes contain seminiferous tubules where sperm develop; Leydig cells secrete androgens. Ovaries contain follicles; oviducts convey the oocyte and uterus supports implantation.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-human-reproduction-q-02",
+      "chapter": "neet-bio-human-reproduction",
+      "concept": "neet-bio-human-reproduction-02",
+      "stem": "Which process reduces the chromosome number during gamete formation?",
+      "choices": [
+        "Meiosis",
+        "Mitosis alone",
+        "DNA replication",
+        "Fertilisation"
+      ],
+      "correct": 0,
+      "solution": "Meiosis. Spermatogenesis begins with spermatogonia and yields haploid sperm through meiosis and differentiation. Oogenesis includes meiotic arrests and unequal cytokinesis producing polar bodies.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-human-reproduction-q-03",
+      "chapter": "neet-bio-human-reproduction",
+      "concept": "neet-bio-human-reproduction-03",
+      "stem": "Which hormonal event directly precedes typical ovulation?",
+      "choices": [
+        "Fall of all gonadotropins to zero",
+        "LH surge",
+        "Insulin surge",
+        "Melatonin peak"
+      ],
+      "correct": 1,
+      "solution": "LH surge. Follicular growth, ovulation and luteal phase are regulated by FSH, LH, oestradiol and progesterone. The LH surge triggers ovulation in a typical cycle.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-human-reproduction-q-04",
+      "chapter": "neet-bio-human-reproduction",
+      "concept": "neet-bio-human-reproduction-04",
+      "stem": "Which embryonic stage normally implants in the uterus?",
+      "choices": [
+        "Unfertilised oocyte",
+        "Spermatid",
+        "Blastocyst",
+        "Primary spermatocyte"
+      ],
+      "correct": 2,
+      "solution": "Blastocyst. Fertilisation generally occurs in the ampullary region of the uterine tube. Cleavage produces a morula and then a blastocyst containing inner cell mass and trophoblast.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-human-reproduction-q-05",
+      "chapter": "neet-bio-human-reproduction",
+      "concept": "neet-bio-human-reproduction-05",
+      "stem": "Which hormone is produced by trophoblastic tissue early in pregnancy?",
+      "choices": [
+        "Thyroxine exclusively",
+        "Melatonin",
+        "Calcitonin",
+        "hCG"
+      ],
+      "correct": 3,
+      "solution": "hCG. The blastocyst embeds in endometrium. Placental tissues allow exchange between maternal and fetal circulations and secrete hormones including hCG.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-human-reproduction-q-06",
+      "chapter": "neet-bio-human-reproduction",
+      "concept": "neet-bio-human-reproduction-06",
+      "stem": "Which hormone primarily mediates milk ejection?",
+      "choices": [
+        "Oxytocin",
+        "Prolactin",
+        "FSH",
+        "TSH"
+      ],
+      "correct": 0,
+      "solution": "Oxytocin. Parturition involves coordinated uterine contractions with positive feedback involving oxytocin. Prolactin supports milk production and oxytocin milk ejection.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-reproductive-health-q-01",
+      "chapter": "neet-bio-reproductive-health",
+      "concept": "neet-bio-reproductive-health-01",
+      "stem": "Which contraceptive method also reduces transmission risk of many STIs?",
+      "choices": [
+        "Copper IUD",
+        "Condom",
+        "Oral contraceptive pill",
+        "Tubal ligation"
+      ],
+      "correct": 1,
+      "solution": "Condom. STIs can be transmitted through sexual contact; prevention includes barrier protection, testing, vaccination where available and timely professional care. Some infections have no obvious symptoms.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-reproductive-health-q-02",
+      "chapter": "neet-bio-reproductive-health",
+      "concept": "neet-bio-reproductive-health-02",
+      "stem": "Which method acts as a physical barrier to sperm entry?",
+      "choices": [
+        "Hormonal pill",
+        "Copper IUD",
+        "Condom",
+        "Vasectomy"
+      ],
+      "correct": 2,
+      "solution": "Condom. Contraceptive methods include barriers, hormonal methods, intrauterine devices and surgical sterilisation. Medical termination of pregnancy is a distinct clinical procedure governed by applicable law.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-reproductive-health-q-03",
+      "chapter": "neet-bio-reproductive-health",
+      "concept": "neet-bio-reproductive-health-03",
+      "stem": "What is sampled during amniocentesis?",
+      "choices": [
+        "Maternal saliva",
+        "Placental milk",
+        "Ovarian follicular fluid",
+        "Amniotic fluid"
+      ],
+      "correct": 3,
+      "solution": "Amniotic fluid. Amniocentesis samples amniotic fluid for selected prenatal diagnostic purposes. It is an invasive procedure and must not be confused with routine screening or used for prohibited sex selection.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-reproductive-health-q-04",
+      "chapter": "neet-bio-reproductive-health",
+      "concept": "neet-bio-reproductive-health-04",
+      "stem": "Which technique involves fertilisation outside the body?",
+      "choices": [
+        "IVF",
+        "GIFT alone",
+        "Natural insemination",
+        "Ovulation alone"
+      ],
+      "correct": 0,
+      "solution": "IVF. Assisted reproductive technologies include IVF, ZIFT (transfer of a zygote or early embryo to a fallopian tube) and GIFT (transfer of gametes to a tube). Choice depends on clinical evaluation.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-inheritance-q-01",
+      "chapter": "neet-bio-inheritance",
+      "concept": "neet-bio-inheritance-01",
+      "stem": "What is the expected recessive phenotype fraction in Aa × Aa under complete dominance?",
+      "choices": [
+        "1/2",
+        "1/4",
+        "3/4",
+        "1"
+      ],
+      "correct": 1,
+      "solution": "1/4. Mendel’s segregation principle separates allele pairs during gamete formation. Independent assortment applies to unlinked loci; a test cross uses a homozygous recessive partner.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-inheritance-q-02",
+      "chapter": "neet-bio-inheritance",
+      "concept": "neet-bio-inheritance-02",
+      "stem": "In a red × white cross producing pink heterozygotes, which pattern is illustrated?",
+      "choices": [
+        "Codominance",
+        "Complete dominance",
+        "Incomplete dominance",
+        "Sex linkage"
+      ],
+      "correct": 2,
+      "solution": "Incomplete dominance. Incomplete dominance produces an intermediate heterozygote phenotype, whereas codominance expresses both allele products distinctly.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-inheritance-q-03",
+      "chapter": "neet-bio-inheritance",
+      "concept": "neet-bio-inheritance-03",
+      "stem": "Which ABO genotype expresses both A and B antigens?",
+      "choices": [
+        "IAi",
+        "IBi",
+        "ii",
+        "IAIB"
+      ],
+      "correct": 3,
+      "solution": "IAIB. ABO inheritance includes IA, IB and i; IA and IB are codominant and both dominate i. A person has two alleles despite three common alleles in the population.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-inheritance-q-04",
+      "chapter": "neet-bio-inheritance",
+      "concept": "neet-bio-inheritance-04",
+      "stem": "Which term describes one gene influencing several phenotypic traits?",
+      "choices": [
+        "Pleiotropy",
+        "Polygenic inheritance",
+        "Independent assortment",
+        "Codominance"
+      ],
+      "correct": 0,
+      "solution": "Pleiotropy. Pleiotropy describes one gene affecting multiple traits; polygenic inheritance involves multiple loci contributing to a trait such as height or skin pigmentation.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-inheritance-q-05",
+      "chapter": "neet-bio-inheritance",
+      "concept": "neet-bio-inheritance-05",
+      "stem": "Which meiotic event provides a physical basis for allele segregation?",
+      "choices": [
+        "DNA replication in S phase",
+        "Separation of homologues in meiosis I",
+        "Nuclear envelope formation only",
+        "Cytokinesis of somatic cells"
+      ],
+      "correct": 1,
+      "solution": "Separation of homologues in meiosis I. Chromosomal theory connects Mendelian factors with chromosomes: homologous chromosomes segregate during meiosis and genes occupy loci.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-inheritance-q-06",
+      "chapter": "neet-bio-inheritance",
+      "concept": "neet-bio-inheritance-06",
+      "stem": "Which organism illustrates haplodiploid sex determination?",
+      "choices": [
+        "Human",
+        "Domestic chicken",
+        "Honey bee",
+        "Fruit fly"
+      ],
+      "correct": 2,
+      "solution": "Honey bee. Humans typically use XX/XY sex chromosomes; birds use ZZ/ZW; honey bees exhibit haplodiploidy, with haploid males and diploid females in the usual system.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-inheritance-q-07",
+      "chapter": "neet-bio-inheritance",
+      "concept": "neet-bio-inheritance-07",
+      "stem": "Two linked loci show 10 percent recombination. What fraction of gametes is recombinant?",
+      "choices": [
+        "20 percent",
+        "50 percent",
+        "90 percent",
+        "10 percent"
+      ],
+      "correct": 3,
+      "solution": "10 percent. Linked genes occur on the same chromosome; crossing over can produce recombinant alleles. Recombination frequency depends on distance and approaches a maximum of 50 percent.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-inheritance-q-08",
+      "chapter": "neet-bio-inheritance",
+      "concept": "neet-bio-inheritance-08",
+      "stem": "Which chromosomal change commonly causes Down syndrome?",
+      "choices": [
+        "Trisomy 21",
+        "Monosomy X",
+        "XXY",
+        "Trisomy of every chromosome"
+      ],
+      "correct": 0,
+      "solution": "Trisomy 21. Haemophilia and red-green colour blindness are commonly X-linked; thalassaemia affects globin synthesis. Down syndrome usually involves trisomy 21, Turner syndrome monosomy X, and Klinefelter syndrome typically XXY.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-molecular-inheritance-q-01",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concept": "neet-bio-molecular-inheritance-01",
+      "stem": "Which molecule was identified as the transforming principle in the classic bacterial experiments?",
+      "choices": [
+        "Lipid",
+        "DNA",
+        "Starch",
+        "Cellulose"
+      ],
+      "correct": 1,
+      "solution": "DNA. Transformation experiments and bacteriophage studies established DNA as genetic material in the examined systems. Some viruses use RNA genomes.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-molecular-inheritance-q-02",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concept": "neet-bio-molecular-inheritance-02",
+      "stem": "Which base normally replaces thymine in RNA?",
+      "choices": [
+        "Guanine",
+        "Cytosine",
+        "Uracil",
+        "Adenine"
+      ],
+      "correct": 2,
+      "solution": "Uracil. DNA usually has antiparallel complementary strands with A-T and G-C pairing; RNA generally contains ribose and uracil instead of deoxyribose and thymine.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-molecular-inheritance-q-03",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concept": "neet-bio-molecular-inheritance-03",
+      "stem": "What protein complex forms the core of a typical nucleosome?",
+      "choices": [
+        "Ribosomal large subunit",
+        "DNA polymerase dimer",
+        "Actin filament",
+        "Histone octamer"
+      ],
+      "correct": 3,
+      "solution": "Histone octamer. Eukaryotic DNA wraps around histone octamers to form nucleosomes, which fold into chromatin. Packaging regulates accessibility as well as compaction.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-molecular-inheritance-q-04",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concept": "neet-bio-molecular-inheritance-04",
+      "stem": "Which enzyme seals nicks between Okazaki fragments?",
+      "choices": [
+        "DNA ligase",
+        "RNA polymerase",
+        "Peptidyl transferase",
+        "Restriction endonuclease"
+      ],
+      "correct": 0,
+      "solution": "DNA ligase. DNA polymerases synthesise DNA 5′ to 3′ using a template. The leading strand is continuous and lagging strand discontinuous; ligase joins fragments.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-molecular-inheritance-q-05",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concept": "neet-bio-molecular-inheritance-05",
+      "stem": "Which codon is a standard translation stop signal?",
+      "choices": [
+        "AUG",
+        "UAA",
+        "UGG",
+        "UUC"
+      ],
+      "correct": 1,
+      "solution": "UAA. Transcription produces RNA from a DNA template. The genetic code uses triplets; several codons can encode the same amino acid, while stop codons signal termination.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-molecular-inheritance-q-06",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concept": "neet-bio-molecular-inheritance-06",
+      "stem": "Which RNA directly delivers amino acids to a ribosome?",
+      "choices": [
+        "mRNA",
+        "rRNA alone",
+        "tRNA",
+        "snRNA"
+      ],
+      "correct": 2,
+      "solution": "tRNA. Ribosomes read mRNA codons; tRNAs carry amino acids and match codons with anticodons. Peptide bonds extend the polypeptide.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-molecular-inheritance-q-07",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concept": "neet-bio-molecular-inheritance-07",
+      "stem": "What directly prevents the lac repressor from binding the operator efficiently when inducer is present?",
+      "choices": [
+        "DNA ligase cleaving the promoter",
+        "Ribosome binding to the operator",
+        "Glucose binding to the operator",
+        "Allolactose binding to the repressor"
+      ],
+      "correct": 3,
+      "solution": "Allolactose binding to the repressor. In the lac operon, an inducer derived from lactose reduces repressor binding. Maximal expression also depends on low glucose through positive regulation.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-molecular-inheritance-q-08",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concept": "neet-bio-molecular-inheritance-08",
+      "stem": "Which genetic feature is commonly compared in modern DNA profiling?",
+      "choices": [
+        "Short tandem repeat variation",
+        "Identical ribosomal genes only",
+        "Blood glucose concentration",
+        "Total protein mass"
+      ],
+      "correct": 0,
+      "solution": "Short tandem repeat variation. Genome projects analyse DNA sequence across genomes. DNA profiling compares variable markers, often short tandem repeats, for identification with statistical interpretation.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-evolution-q-01",
+      "chapter": "neet-bio-evolution",
+      "concept": "neet-bio-evolution-01",
+      "stem": "What did classic spark-discharge experiments demonstrate under model conditions?",
+      "choices": [
+        "Creation of modern cells",
+        "Formation of some organic molecules from simple precursors",
+        "Evolution of mammals in a flask",
+        "Proof of a unique origin pathway"
+      ],
+      "correct": 1,
+      "solution": "Formation of some organic molecules from simple precursors. Origin-of-life hypotheses explore chemical evolution, including formation of organic molecules and emergence of self-replicating systems. Classic experiments modelled some plausible prebiotic reactions.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-evolution-q-02",
+      "chapter": "neet-bio-evolution",
+      "concept": "neet-bio-evolution-02",
+      "stem": "Which structures are homologous in the evolutionary sense?",
+      "choices": [
+        "Insect wing and bird wing as flight surfaces",
+        "Octopus eye and camera lens",
+        "Human arm and whale flipper",
+        "Fish fin and boat rudder"
+      ],
+      "correct": 2,
+      "solution": "Human arm and whale flipper. Fossils record past organisms; homologous structures indicate shared ancestry; comparative development and molecular sequences provide additional evidence.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-evolution-q-03",
+      "chapter": "neet-bio-evolution",
+      "concept": "neet-bio-evolution-03",
+      "stem": "What is a necessary condition for natural selection to change a trait across generations?",
+      "choices": [
+        "Identical reproductive success for all variants",
+        "Absence of genetic variation",
+        "Inheritance of every acquired characteristic",
+        "Heritable variation associated with differential reproduction"
+      ],
+      "correct": 3,
+      "solution": "Heritable variation associated with differential reproduction. Darwin proposed natural selection acting on heritable variation. Modern synthesis integrates selection with genetics and population processes.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-evolution-q-04",
+      "chapter": "neet-bio-evolution",
+      "concept": "neet-bio-evolution-04",
+      "stem": "Which selection type favours intermediate phenotypes over extremes?",
+      "choices": [
+        "Stabilising",
+        "Directional",
+        "Disruptive",
+        "Random genetic drift"
+      ],
+      "correct": 0,
+      "solution": "Stabilising. Mutation introduces new sequence variation; recombination reshuffles alleles. Directional, stabilising and disruptive selection favour different regions of a trait distribution.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-evolution-q-05",
+      "chapter": "neet-bio-evolution",
+      "concept": "neet-bio-evolution-05",
+      "stem": "A small isolated population changes allele frequencies by chance. Which process is illustrated?",
+      "choices": [
+        "Gene flow",
+        "Genetic drift",
+        "Directed mutation",
+        "Artificial selection necessarily"
+      ],
+      "correct": 1,
+      "solution": "Genetic drift. Gene flow moves alleles between populations; genetic drift changes frequencies through random sampling. Founder effects and bottlenecks can reduce genetic diversity.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-evolution-q-06",
+      "chapter": "neet-bio-evolution",
+      "concept": "neet-bio-evolution-06",
+      "stem": "If p = 0.7 and q = 0.3, what is expected heterozygote frequency?",
+      "choices": [
+        "0.21",
+        "0.49",
+        "0.42",
+        "0.09"
+      ],
+      "correct": 2,
+      "solution": "0.42. Hardy-Weinberg equilibrium predicts p², 2pq and q² genotype frequencies for a two-allele locus under ideal assumptions including random mating and no evolutionary forces.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-evolution-q-07",
+      "chapter": "neet-bio-evolution",
+      "concept": "neet-bio-evolution-07",
+      "stem": "Which situation best illustrates adaptive radiation?",
+      "choices": [
+        "Unrelated animals independently acquire similar shapes",
+        "A single animal learns a new behaviour",
+        "Alleles move between two unchanged populations",
+        "One ancestral lineage diversifies into species occupying different niches"
+      ],
+      "correct": 3,
+      "solution": "One ancestral lineage diversifies into species occupying different niches. Adaptive radiation is diversification of related lineages into different ecological niches, such as Darwin’s finches with varied feeding adaptations.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-evolution-q-08",
+      "chapter": "neet-bio-evolution",
+      "concept": "neet-bio-evolution-08",
+      "stem": "Which statement describes human evolutionary relationships correctly?",
+      "choices": [
+        "Humans and living chimpanzees share common ancestors",
+        "Humans descended directly from living chimpanzees",
+        "All hominin species lived in a single linear sequence",
+        "Evolution ceased with modern humans"
+      ],
+      "correct": 0,
+      "solution": "Humans and living chimpanzees share common ancestors. Human evolution is branching, with multiple extinct hominin lineages and evidence from fossils, anatomy and genetics. Humans and living chimpanzees share ancestors.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    }
+  ]
+}

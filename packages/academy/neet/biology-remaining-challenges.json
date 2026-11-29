@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "status": "draft",
+  "publicationReady": false,
+  "lessons": [],
+  "questions": [
+    {
+      "id": "neet-bio-19-4-challenge-01",
+      "chapter": "neet-bio-living-world",
+      "concept": "neet-bio-living-world-03",
+      "stem": "Two organisms share a family but belong to different genera. Which conclusion is justified by the taxonomic hierarchy alone?",
+      "choices": [
+        "They must belong to the same species",
+        "They must belong to different orders",
+        "They have identical genomes",
+        "They share the family rank but not the genus rank"
+      ],
+      "correct": 3,
+      "solution": "Genera are nested within families; members of one family need not share a genus or species. The hierarchy alone cannot establish genome identity.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-02",
+      "chapter": "neet-bio-biological-classification",
+      "concept": "neet-bio-biological-classification-02",
+      "stem": "A single-celled photosynthetic organism has ribosomes, a cell membrane and circular DNA in a nucleoid. Which historical kingdom is the best fit?",
+      "choices": [
+        "Monera",
+        "Protista",
+        "Fungi",
+        "Plantae"
+      ],
+      "correct": 0,
+      "solution": "The nucleoid and absence of a membrane-enclosed nucleus identify prokaryotic organisation. In Whittaker’s historical scheme prokaryotes are placed in Monera, including photosynthetic cyanobacteria.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-03",
+      "chapter": "neet-bio-plant-kingdom",
+      "concept": "neet-bio-plant-kingdom-03",
+      "stem": "Two spore-producing land plants differ: X has a dependent sporophyte attached to a leafy gametophyte; Y has vascular tissue and an independent dominant sporophyte. Identify X and Y.",
+      "choices": [
+        "Pteridophyte and bryophyte",
+        "Bryophyte and pteridophyte",
+        "Gymnosperm and alga",
+        "Both gymnosperms"
+      ],
+      "correct": 1,
+      "solution": "Bryophytes have a dominant gametophyte and a dependent sporophyte. Pteridophytes have a dominant vascular sporophyte and reproduce by spores rather than seeds.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-04",
+      "chapter": "neet-bio-animal-kingdom",
+      "concept": "neet-bio-animal-kingdom-02",
+      "stem": "An animal has bilateral symmetry, segmented body, jointed appendages and a chitinous exoskeleton. Which group best fits this combination?",
+      "choices": [
+        "Annelida",
+        "Echinodermata",
+        "Arthropoda",
+        "Porifera"
+      ],
+      "correct": 2,
+      "solution": "Segmentation alone is not diagnostic, but jointed appendages together with a chitinous exoskeleton identify typical arthropods; annelids lack jointed appendages.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-05",
+      "chapter": "neet-bio-flowering-plant-morphology",
+      "concept": "neet-bio-flowering-plant-morphology-04",
+      "stem": "A flower specimen has six stamens, four longer and two shorter, and a cruciform corolla. Which family is most consistent?",
+      "choices": [
+        "Asteraceae",
+        "Poaceae",
+        "Malvaceae",
+        "Brassicaceae"
+      ],
+      "correct": 3,
+      "solution": "Tetradynamous stamens and four cross-arranged petals are characteristic of many Brassicaceae. Full specimen identification also considers fruit and other characters.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-06",
+      "chapter": "neet-bio-flowering-plant-anatomy",
+      "concept": "neet-bio-flowering-plant-anatomy-02",
+      "stem": "In a root cross-section a water-soluble dye moves through cell walls but is blocked at a ring of suberised endodermal bands. Which pathway is directly restricted?",
+      "choices": [
+        "Apoplastic transport into the stele",
+        "Symplastic movement through plasmodesmata exclusively",
+        "All xylem transport throughout the plant",
+        "Phloem translocation everywhere"
+      ],
+      "correct": 0,
+      "solution": "Casparian strips block the apoplast at the endodermis, forcing water and solutes across a membrane before entry into the stele.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-07",
+      "chapter": "neet-bio-animal-structure",
+      "concept": "neet-bio-animal-structure-03",
+      "stem": "A frog remains submerged in well-oxygenated water for a period without pulmonary ventilation. Which adaptation supports ongoing gas exchange?",
+      "choices": [
+        "Jointed tracheal spiracles",
+        "Moist vascularised skin",
+        "Feathered external gills in all adults",
+        "A four-chambered heart"
+      ],
+      "correct": 1,
+      "solution": "Frog skin is moist and richly vascularised, permitting cutaneous diffusion of oxygen and carbon dioxide. Its importance varies with temperature, activity and environmental oxygen.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-08",
+      "chapter": "neet-bio-plant-reproduction",
+      "concept": "neet-bio-plant-reproduction-04",
+      "stem": "An angiosperm with diploid somatic number 2n = 18 undergoes ordinary double fertilisation. What chromosome numbers are expected in the zygote and primary endosperm nucleus?",
+      "choices": [
+        "9 and 18",
+        "18 and 18",
+        "18 and 27",
+        "27 and 36"
+      ],
+      "correct": 2,
+      "solution": "Gametes contain nine chromosomes. Syngamy joins two haploid nuclei to yield 18; triple fusion joins a male gamete and two haploid polar nuclei to yield 27.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-09",
+      "chapter": "neet-bio-human-reproduction",
+      "concept": "neet-bio-human-reproduction-03",
+      "stem": "In a simplified ovulatory cycle an LH surge is followed by ovulation. Which structure then becomes the main ovarian source of progesterone during the luteal phase?",
+      "choices": [
+        "Primary spermatocyte",
+        "Endometrial gland",
+        "Zona pellucida",
+        "Corpus luteum"
+      ],
+      "correct": 3,
+      "solution": "The ruptured dominant follicle differentiates into the corpus luteum under hormonal regulation. Its progesterone supports the secretory endometrium during the luteal phase.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-10",
+      "chapter": "neet-bio-reproductive-health",
+      "concept": "neet-bio-reproductive-health-04",
+      "stem": "A textbook contrasts assisted reproduction methods by whether fertilisation occurs outside the body. Which combination is accurate?",
+      "choices": [
+        "IVF involves external fertilisation; GIFT transfers gametes into a tube",
+        "Both IVF and GIFT require external fertilisation",
+        "GIFT transfers a fertilised zygote by definition",
+        "IVF never involves embryos"
+      ],
+      "correct": 0,
+      "solution": "IVF fertilises eggs outside the body. GIFT transfers gametes into the fallopian tube, where fertilisation can occur; a zygote transfer is a different category.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-11",
+      "chapter": "neet-bio-inheritance",
+      "concept": "neet-bio-inheritance-01",
+      "stem": "In a test cross of AaBb with aabb, assuming independent assortment, complete dominance and equal gamete viability, what fraction of offspring is aabb?",
+      "choices": [
+        "1/16",
+        "1/4",
+        "1/2",
+        "3/4"
+      ],
+      "correct": 1,
+      "solution": "AaBb produces AB, Ab, aB and ab gametes equally. The tester produces ab only. One of the four equally probable combinations is aabb.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-12",
+      "chapter": "neet-bio-molecular-inheritance",
+      "concept": "neet-bio-molecular-inheritance-05",
+      "stem": "A DNA template segment is 3′-TAC CGA ATT-5′. Which corresponding mRNA sequence is produced, ignoring processing?",
+      "choices": [
+        "5′-UAC CGA AUU-3′",
+        "5′-ATG GCT TAA-3′",
+        "5′-AUG GCU UAA-3′",
+        "3′-AUG GCU UAA-5′"
+      ],
+      "correct": 2,
+      "solution": "RNA polymerase reads the template 3′ to 5′ and synthesises RNA 5′ to 3′. Complementary pairing uses uracil opposite adenine, producing AUG GCU UAA.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-13",
+      "chapter": "neet-bio-evolution",
+      "concept": "neet-bio-evolution-06",
+      "stem": "In an ideal Hardy-Weinberg population, a recessive genotype occurs at frequency 0.09. What is the expected heterozygote frequency?",
+      "choices": [
+        "0.09",
+        "0.18",
+        "0.49",
+        "0.42"
+      ],
+      "correct": 3,
+      "solution": "The recessive genotype frequency q² is 0.09, so q = 0.3 and p = 0.7. Heterozygote frequency is 2pq = 2 × 0.7 × 0.3 = 0.42.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-14",
+      "chapter": "neet-bio-health-disease",
+      "concept": "neet-bio-health-disease-02",
+      "stem": "A person has antibodies and memory cells against one viral antigen. A different virus with unrelated antigens enters the body. Which conclusion is most justified?",
+      "choices": [
+        "Existing specific memory need not protect against the unrelated antigen",
+        "All viral infections are permanently prevented",
+        "Innate immunity stops functioning",
+        "All antibodies bind every virus equally"
+      ],
+      "correct": 0,
+      "solution": "Adaptive memory is antigen-specific, although cross-reactivity can occur. Memory against one antigen does not guarantee protection against unrelated antigens.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-15",
+      "chapter": "neet-bio-microbes",
+      "concept": "neet-bio-microbes-02",
+      "stem": "Two sewage samples are compared under the same BOD test conditions. Sample A consumes 40 mg oxygen per litre; sample B consumes 8 mg per litre. Which inference is supported?",
+      "choices": [
+        "Sample B necessarily contains more biodegradable organic matter",
+        "Sample A has higher measured biochemical oxygen demand",
+        "Both samples have identical BOD",
+        "Sample A contains no microbes"
+      ],
+      "correct": 1,
+      "solution": "BOD measures oxygen consumption associated with biological oxidation under specified test conditions. The measured demand of A is higher; this test alone does not identify every pollutant.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-16",
+      "chapter": "neet-bio-biotech-principles",
+      "concept": "neet-bio-biotech-principles-03",
+      "stem": "A DNA gel has two negatively charged fragments of 200 and 800 base pairs. Under ordinary size-separating agarose conditions, which is expected to migrate farther in the same run?",
+      "choices": [
+        "800-base-pair fragment",
+        "Both always migrate exactly equally",
+        "200-base-pair fragment",
+        "Neither can move toward the positive electrode"
+      ],
+      "correct": 2,
+      "solution": "DNA has a negatively charged phosphate backbone. In a size-separating agarose gel the shorter fragment usually moves more readily through the matrix toward the positive electrode.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-17",
+      "chapter": "neet-bio-biotech-applications",
+      "concept": "neet-bio-biotech-applications-03",
+      "stem": "A Bt crop controls a susceptible pest but another insect feeding on it is unaffected. What best explains the difference?",
+      "choices": [
+        "Every insect must be affected equally by Bt proteins",
+        "The crop necessarily contains no Bt protein",
+        "All insects have identical gut receptors",
+        "Susceptibility depends on the specific protein and insect biology"
+      ],
+      "correct": 3,
+      "solution": "Bt proteins have specific activity spectra and effects depend on target physiology, including relevant gut interactions. One pest’s response cannot establish universal efficacy.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-18",
+      "chapter": "neet-bio-populations",
+      "concept": "neet-bio-populations-03",
+      "stem": "A population starts at 200. During an interval there are 30 births, 20 deaths, 8 immigrants and 3 emigrants. What is its final size?",
+      "choices": [
+        "215",
+        "210",
+        "225",
+        "195"
+      ],
+      "correct": 0,
+      "solution": "Population balance adds births and immigration and subtracts deaths and emigration: 200 + 30 + 8 − 20 − 3 = 215.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-19",
+      "chapter": "neet-bio-ecosystems",
+      "concept": "neet-bio-ecosystems-02",
+      "stem": "Gross primary productivity is 1600 kJ per square metre per year and producer respiration is 600 in the same units. If consumers receive 10 percent of NPP in an illustrative transfer, how much is received?",
+      "choices": [
+        "160 kJ per square metre per year",
+        "100 kJ per square metre per year",
+        "60 kJ per square metre per year",
+        "1000 kJ per square metre per year"
+      ],
+      "correct": 1,
+      "solution": "NPP equals GPP minus producer respiration, or 1000 kJ per square metre per year. At the specified 10 percent transfer, consumers receive 100 in the same units.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-4-challenge-20",
+      "chapter": "neet-bio-biodiversity",
+      "concept": "neet-bio-biodiversity-04",
+      "stem": "A threatened endemic plant survives in two forest fragments. Which combined strategy directly supports both natural habitat conservation and backup preservation of genetic material?",
+      "choices": [
+        "Remove all wild plants and retain only photographs",
+        "Protect an unrelated habitat and discard seeds",
+        "Protect and reconnect suitable habitats and conserve representative seeds in a seed bank",
+        "Replace native plants with a single introduced species"
+      ],
+      "correct": 2,
+      "solution": "Habitat protection and suitable connectivity are in situ approaches; a representative seed bank is ex situ conservation. Together they can reduce different risks, subject to the species’ biology.",
+      "difficulty": "challenge",
+      "type": "single-choice",
+      "status": "draft"
+    }
+  ]
+}

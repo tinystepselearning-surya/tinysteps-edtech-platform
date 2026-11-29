@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "neet-bio-q-001",
+      "snapshot": {
+        "stem": "Which feature directly distinguishes a typical bacterial cell from a typical animal cell?",
+        "choices": [
+          {
+            "text": "Presence of a plasma membrane",
+            "rationale": null
+          },
+          {
+            "text": "Absence of a membrane-bound nucleus",
+            "rationale": null
+          },
+          {
+            "text": "Presence of ribosomes",
+            "rationale": null
+          },
+          {
+            "text": "Use of DNA as genetic material",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Both cell types possess a plasma membrane, ribosomes and DNA. The bacterial DNA occupies a nucleoid rather than an envelope-enclosed nucleus.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-cell-02"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Bacterial DNA occupies a nucleoid without a nuclear envelope",
+      "optionRationales": [
+        "Both bacteria and animals possess a plasma membrane",
+        "Bacterial DNA occupies a nucleoid without a nuclear envelope",
+        "Both contain ribosomes for protein synthesis",
+        "Both generally use DNA as their genome"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-002",
+      "snapshot": {
+        "stem": "A typical root hair cell lacks chloroplasts. Which organelle nevertheless supports aerobic ATP production?",
+        "choices": [
+          {
+            "text": "Golgi apparatus",
+            "rationale": null
+          },
+          {
+            "text": "Central vacuole",
+            "rationale": null
+          },
+          {
+            "text": "Mitochondrion",
+            "rationale": null
+          },
+          {
+            "text": "Nucleolus",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Mitochondrial oxidative phosphorylation supports aerobic ATP production in nonphotosynthetic plant cells. The vacuole stores solutes, Golgi processes cargo and nucleolus contributes to ribosome assembly.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-03"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Mitochondria perform aerobic oxidative phosphorylation",
+      "optionRationales": [
+        "Golgi sorts secretory material",
+        "Vacuoles support storage and turgor",
+        "Mitochondria perform aerobic oxidative phosphorylation",
+        "Nucleolus assembles ribosomal subunits"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-003",
+      "snapshot": {
+        "stem": "Which pair correctly matches an organelle membrane to its electron transport role?",
+        "choices": [
+          {
+            "text": "Chloroplast thylakoid — photosynthetic electron transport",
+            "rationale": null
+          },
+          {
+            "text": "Nuclear envelope — respiratory electron transport",
+            "rationale": null
+          },
+          {
+            "text": "Mitochondrial outer membrane — Calvin cycle",
+            "rationale": null
+          },
+          {
+            "text": "Golgi membrane — water oxidation by photosystem II",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Thylakoids carry the photosynthetic electron-transport complexes. Respiratory electron transport occurs in the inner mitochondrial membrane, and Calvin-cycle reactions occur in chloroplast stroma.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-cell-06"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Thylakoids contain photosystems and photosynthetic electron carriers",
+      "optionRationales": [
+        "Thylakoids contain photosystems and photosynthetic electron carriers",
+        "Nuclear envelope encloses nuclear contents rather than respiratory complexes",
+        "Calvin cycle occurs in chloroplast stroma",
+        "PSII water oxidation occurs on thylakoids"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-004",
+      "snapshot": {
+        "stem": "A mutation reduces the surface area of mitochondrial cristae without directly altering matrix enzymes. Which process is most directly affected?",
+        "choices": [
+          {
+            "text": "DNA replication in the nucleus",
+            "rationale": null
+          },
+          {
+            "text": "Translation on free cytosolic ribosomes",
+            "rationale": null
+          },
+          {
+            "text": "Cellulose synthesis at the plasma membrane",
+            "rationale": null
+          },
+          {
+            "text": "Oxidative phosphorylation capacity",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Cristae are folds of the inner mitochondrial membrane, where the respiratory chain and ATP synthase operate. Reduced membrane area can constrain oxidative phosphorylation capacity.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-cell-06"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Cristae provide inner-membrane area for respiratory complexes and ATP synthase",
+      "optionRationales": [
+        "Nuclear replication is not located on cristae",
+        "Free ribosomes are cytosolic",
+        "Cellulose synthesis is at the plasma membrane",
+        "Cristae provide inner-membrane area for respiratory complexes and ATP synthase"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-005",
+      "snapshot": {
+        "stem": "The oxygen atoms released as O2 in oxygenic photosynthesis come directly from which reactant?",
+        "choices": [
+          {
+            "text": "Carbon dioxide",
+            "rationale": null
+          },
+          {
+            "text": "Glucose",
+            "rationale": null
+          },
+          {
+            "text": "Water",
+            "rationale": null
+          },
+          {
+            "text": "RuBP",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Water oxidation at photosystem II supplies electrons and releases oxygen. Carbon dioxide is assimilated into organic carbon rather than being the direct source of evolved oxygen.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-photosynthesis-02"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "PSII oxidises water and releases O2",
+      "optionRationales": [
+        "CO2 supplies carbon fixed into organic molecules",
+        "Glucose is a product of carbon fixation",
+        "PSII oxidises water and releases O2",
+        "RuBP accepts CO2 in the Calvin cycle"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-006",
+      "snapshot": {
+        "stem": "Which net outcome is associated specifically with cyclic electron flow around photosystem I?",
+        "choices": [
+          {
+            "text": "ATP formation without net NADPH or O2 formation",
+            "rationale": null
+          },
+          {
+            "text": "O2 formation with no ATP contribution",
+            "rationale": null
+          },
+          {
+            "text": "Net NADPH production without ATP contribution",
+            "rationale": null
+          },
+          {
+            "text": "Direct fixation of CO2 into triose phosphate",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Cyclic electron flow returns electrons to the transport chain and can build a proton gradient for ATP synthesis. It does not directly split water, reduce NADP+ net or fix carbon.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-photosynthesis-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Cyclic PSI electron flow builds a proton gradient without net NADPH or oxygen production",
+      "optionRationales": [
+        "Cyclic PSI electron flow builds a proton gradient without net NADPH or oxygen production",
+        "Water oxidation is associated with linear flow",
+        "Cyclic flow does not deliver electrons to NADP+ overall",
+        "Carbon fixation is a separate Calvin-cycle process"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-007",
+      "snapshot": {
+        "stem": "How many ATP molecules are required for net formation of one triose phosphate from three CO2 in the Calvin cycle?",
+        "choices": [
+          {
+            "text": "3",
+            "rationale": null
+          },
+          {
+            "text": "6",
+            "rationale": null
+          },
+          {
+            "text": "12",
+            "rationale": null
+          },
+          {
+            "text": "9",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Standard Calvin-cycle accounting uses three ATP and two NADPH per CO2 fixed. Three CO2 therefore require nine ATP and six NADPH for one net triose phosphate.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-photosynthesis-05"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Six ATP in reduction plus three in regeneration equals nine",
+      "optionRationales": [
+        "Three ATP are used specifically for RuBP regeneration",
+        "Six ATP are used during reduction",
+        "Twelve ATP exceeds the standard requirement",
+        "Six ATP in reduction plus three in regeneration equals nine"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-008",
+      "snapshot": {
+        "stem": "When three CO2 enter the Calvin cycle, how many of the six triose phosphate molecules formed in the reduction stage are retained for RuBP regeneration?",
+        "choices": [
+          {
+            "text": "One",
+            "rationale": null
+          },
+          {
+            "text": "Five",
+            "rationale": null
+          },
+          {
+            "text": "Three",
+            "rationale": null
+          },
+          {
+            "text": "Six",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Six triose phosphates contain 18 carbon atoms. Five supply 15 carbons to regenerate three five-carbon RuBP molecules; one three-carbon molecule is the net product.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-photosynthesis-05"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Five of six triose phosphates regenerate three RuBP molecules",
+      "optionRationales": [
+        "One triose phosphate is the net output",
+        "Five of six triose phosphates regenerate three RuBP molecules",
+        "Three triose phosphates would supply only nine carbons",
+        "Retaining all six would leave no net triose phosphate"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-009",
+      "snapshot": {
+        "stem": "Which vessel carries blood from the left ventricle into systemic circulation?",
+        "choices": [
+          {
+            "text": "Pulmonary vein",
+            "rationale": null
+          },
+          {
+            "text": "Pulmonary trunk",
+            "rationale": null
+          },
+          {
+            "text": "Superior vena cava",
+            "rationale": null
+          },
+          {
+            "text": "Aorta",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "The left ventricle ejects into the aorta. The pulmonary trunk leaves the right ventricle; pulmonary veins and the venae cavae return blood to atria.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-circulation-03"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Aorta carries left ventricular output to systemic tissues",
+      "optionRationales": [
+        "Pulmonary veins enter the left atrium",
+        "Pulmonary trunk leaves right ventricle",
+        "Superior vena cava enters right atrium",
+        "Aorta carries left ventricular output to systemic tissues"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-010",
+      "snapshot": {
+        "stem": "A resting heart has a rate of 72 beats/min and stroke volume of 75 mL. What is its cardiac output?",
+        "choices": [
+          {
+            "text": "5.4 L/min",
+            "rationale": null
+          },
+          {
+            "text": "0.54 L/min",
+            "rationale": null
+          },
+          {
+            "text": "54 L/min",
+            "rationale": null
+          },
+          {
+            "text": "0.96 L/min",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Multiply 72 beats/min by 75 mL/beat to obtain 5400 mL/min, then divide by 1000 mL/L to obtain 5.4 L/min.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-04"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "72×75=5400 mL/min=5.4 L/min",
+      "optionRationales": [
+        "72×75=5400 mL/min=5.4 L/min",
+        "0.54 L/min is tenfold too low",
+        "54 L/min is tenfold too high",
+        "Dividing rate by stroke volume does not give cardiac output"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-011",
+      "snapshot": {
+        "stem": "Which vessel normally carries oxygen-rich blood towards the heart?",
+        "choices": [
+          {
+            "text": "Pulmonary artery",
+            "rationale": null
+          },
+          {
+            "text": "Inferior vena cava",
+            "rationale": null
+          },
+          {
+            "text": "Pulmonary vein",
+            "rationale": null
+          },
+          {
+            "text": "Aorta",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Pulmonary veins return oxygen-rich blood from the lungs to the left atrium. The aorta carries oxygen-rich blood away; pulmonary arteries and the vena cava normally carry oxygen-poor blood.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-06"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Pulmonary veins return oxygen-rich blood from lungs",
+      "optionRationales": [
+        "Pulmonary artery carries blood from heart to lungs",
+        "Inferior vena cava returns usually oxygen-poor systemic blood",
+        "Pulmonary veins return oxygen-rich blood from lungs",
+        "Aorta carries blood away from the heart"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-q-012",
+      "snapshot": {
+        "stem": "If heart rate changes from 60 to 80 beats/min while stroke volume falls from 80 to 60 mL, what happens to calculated cardiac output?",
+        "choices": [
+          {
+            "text": "It increases by 20%",
+            "rationale": null
+          },
+          {
+            "text": "It remains unchanged",
+            "rationale": null
+          },
+          {
+            "text": "It falls by 25%",
+            "rationale": null
+          },
+          {
+            "text": "It doubles",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "The initial output is 60 × 80 = 4800 mL/min and the final output is 80 × 60 = 4800 mL/min. The products are equal despite changes in both factors.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "neet-bio-circulation-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "60×80=80×60=4800 mL/min",
+      "optionRationales": [
+        "Both products equal 4800 mL/min, not a 20% increase",
+        "60×80=80×60=4800 mL/min",
+        "The lower stroke volume is offset by higher rate",
+        "Neither product doubles"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    }
+  ]
+}

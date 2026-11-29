@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-biology-c034",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-03",
+      "stem": "Pollen from a genetically incompatible individual of the same flowering plant species lands on a receptive stigma, but pollen-tube growth is inhibited by the pistil. Which mechanism best explains this?",
+      "choices": [
+        {
+          "text": "Double fertilisation",
+          "rationale": "Double fertilisation occurs after successful pollen-tube delivery of male gametes, not during rejection on the stigma or style."
+        },
+        {
+          "text": "Pollen–pistil recognition and self-incompatibility",
+          "rationale": "Biochemical recognition can prevent incompatible fertilisation."
+        },
+        {
+          "text": "Apomixis",
+          "rationale": "Apomixis forms seeds without fertilisation and does not explain selective rejection of pollen."
+        },
+        {
+          "text": "Geitonogamy",
+          "rationale": "Geitonogamy describes pollen transfer between flowers of the same plant, not the biochemical recognition mechanism."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c035",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-05",
+      "stem": "What is the principal nutritional role of endosperm in many developing angiosperm seeds?",
+      "choices": [
+        {
+          "text": "Producing pollen grains in the mature anther",
+          "rationale": "Pollen is produced by the male reproductive structure."
+        },
+        {
+          "text": "Forming the entire maternal fruit wall",
+          "rationale": "The ovary wall forms pericarp."
+        },
+        {
+          "text": "Supplying nutrients to the developing embryo",
+          "rationale": "Endosperm commonly accumulates or transfers reserves to the embryo."
+        },
+        {
+          "text": "Replacing the seed coat in all angiosperms",
+          "rationale": "Seed coats derive from integuments."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c036",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-06",
+      "stem": "After fertilisation, which structures typically become the seed and fruit respectively?",
+      "choices": [
+        {
+          "text": "Anther and stigma",
+          "rationale": "These are floral structures involved in pollen production and reception."
+        },
+        {
+          "text": "Ovary and ovule",
+          "rationale": "This reverses the usual developmental relationship."
+        },
+        {
+          "text": "Sepal and petal",
+          "rationale": "These generally do not become the seed and fruit respectively."
+        },
+        {
+          "text": "Ovule and ovary",
+          "rationale": "The ovule matures into a seed and the ovary commonly becomes the fruit."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c037",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-03",
+      "stem": "Which ovarian structure typically secretes substantial progesterone during the luteal phase?",
+      "choices": [
+        {
+          "text": "Corpus luteum",
+          "rationale": "It forms from the post-ovulatory follicle and produces progesterone."
+        },
+        {
+          "text": "Primary oocyte alone",
+          "rationale": "The corpus luteum is the major luteal endocrine structure."
+        },
+        {
+          "text": "Cervical canal",
+          "rationale": "The cervix is not the principal source of luteal progesterone."
+        },
+        {
+          "text": "Endometrial epithelium alone",
+          "rationale": "The endometrium responds to ovarian hormones."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c038",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-04",
+      "stem": "In a human blastocyst, which structure primarily gives rise to the embryo proper?",
+      "choices": [
+        {
+          "text": "Zona pellucida",
+          "rationale": "This extracellular coat surrounds earlier stages and is shed before implantation."
+        },
+        {
+          "text": "Inner cell mass",
+          "rationale": "The inner cell mass contributes to embryonic tissues."
+        },
+        {
+          "text": "Blastocoel fluid",
+          "rationale": "The cavity itself is not the embryonic cell lineage."
+        },
+        {
+          "text": "Entire trophoblast exclusively",
+          "rationale": "Trophoblast contributes importantly to extraembryonic and placental tissues."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c039",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-reproductive-health",
+      "conceptId": "neet-bio-reproductive-health-03",
+      "stem": "What is an appropriate medical purpose of amniocentesis when clinically indicated and lawfully performed?",
+      "choices": [
+        {
+          "text": "Routine treatment of every maternal infection",
+          "rationale": "It is a diagnostic sampling procedure, not a universal treatment."
+        },
+        {
+          "text": "Guaranteeing an infant has no health condition",
+          "rationale": "No single prenatal test guarantees all health outcomes."
+        },
+        {
+          "text": "Assessment of selected fetal genetic or chromosomal conditions",
+          "rationale": "Amniotic fluid contains fetal cells and other material useful in diagnostic testing."
+        },
+        {
+          "text": "Determining fetal sex for nonmedical selection",
+          "rationale": "Sex selection is unethical and unlawful in India."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c040",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-01",
+      "stem": "Under a single-gene complete-dominance model (T = tall, t = dwarf), a tall pea plant is crossed with a dwarf (tt). The expected offspring ratio is 1 tall : 1 dwarf. What is the tall parent's genotype?",
+      "choices": [
+        {
+          "text": "Homozygous dominant (TT)",
+          "rationale": "All offspring would be tall in this cross."
+        },
+        {
+          "text": "Homozygous recessive (tt)",
+          "rationale": "The parent is described as tall."
+        },
+        {
+          "text": "Either TT or Tt",
+          "rationale": "TT × tt produces only tall Tt offspring; it cannot give the expected 1:1 ratio."
+        },
+        {
+          "text": "Heterozygous (Tt)",
+          "rationale": "A 1:1 tall-to-dwarf testcross ratio follows Tt × tt."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c041",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-05",
+      "stem": "Which chromosome behaviour provides a physical basis for Mendel's law of segregation?",
+      "choices": [
+        {
+          "text": "Separation of homologous chromosomes during meiosis I",
+          "rationale": "The alleles on homologues are partitioned into different meiotic products."
+        },
+        {
+          "text": "Replication of the genome before every mitotic division alone",
+          "rationale": "Replication copies alleles rather than separating homologues."
+        },
+        {
+          "text": "Fusion of all gametes into one nucleus",
+          "rationale": "Ordinary fertilisation involves two gametes."
+        },
+        {
+          "text": "Translation of mRNA on ribosomes",
+          "rationale": "Translation does not distribute chromosomal alleles."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c042",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-07",
+      "stem": "Two genes are very close together on the same chromosome. What is generally expected in a large informative testcross?",
+      "choices": [
+        {
+          "text": "Exactly half the progeny must always be recombinant",
+          "rationale": "This approximates independent assortment or unlinked loci."
+        },
+        {
+          "text": "Parental allele combinations exceed recombinant combinations",
+          "rationale": "Crossing over between closely linked loci is relatively infrequent."
+        },
+        {
+          "text": "Recombinants must always exceed parental types",
+          "rationale": "Close linkage generally gives the opposite."
+        },
+        {
+          "text": "No alleles are inherited from either parent",
+          "rationale": "Chromosomal alleles are transmitted."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c043",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-05",
+      "stem": "If a DNA coding strand segment is 5′-ATG CCT TAA-3′, which mRNA sequence corresponds to it before processing?",
+      "choices": [
+        {
+          "text": "5′-UAC GGA AUU-3′",
+          "rationale": "This complements the coding strand rather than matching it."
+        },
+        {
+          "text": "3′-AUG CCU UAA-5′",
+          "rationale": "The coding and corresponding RNA sequences run in the same direction."
+        },
+        {
+          "text": "5′-AUG CCU UAA-3′",
+          "rationale": "The transcript matches coding strand sequence except U replaces T."
+        },
+        {
+          "text": "5′-ATG CCT TAA-3′",
+          "rationale": "RNA normally uses uracil rather than thymine."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c044",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-08",
+      "stem": "Why can highly variable inherited DNA markers help distinguish individuals in DNA profiling?",
+      "choices": [
+        {
+          "text": "Every person has identical alleles at all loci",
+          "rationale": "Genetic variation is the basis of profiling."
+        },
+        {
+          "text": "DNA profiling reads only blood pressure",
+          "rationale": "It examines DNA variation, not physiological pressure."
+        },
+        {
+          "text": "One marker always proves identity with absolute certainty",
+          "rationale": "Interpretation depends on marker information, sample quality and statistics."
+        },
+        {
+          "text": "Marker patterns can differ among individuals and be compared statistically",
+          "rationale": "Polymorphic loci provide discriminatory information when analysed together."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c045",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-01",
+      "stem": "What did classic laboratory simulations of prebiotic chemistry demonstrate at a conceptual level?",
+      "choices": [
+        {
+          "text": "Organic molecules can form from simpler starting materials under selected conditions",
+          "rationale": "Such experiments support chemical plausibility, not a complete origin-of-life reconstruction."
+        },
+        {
+          "text": "Living multicellular animals were directly produced in every experiment",
+          "rationale": "The experiments produced organic molecules, not complex organisms."
+        },
+        {
+          "text": "Evolution began only after modern humans appeared",
+          "rationale": "Life and evolutionary processes predate humans."
+        },
+        {
+          "text": "Organic molecules cannot arise without living cells",
+          "rationale": "Abiotic synthesis is possible under suitable conditions."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c046",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-03",
+      "stem": "Why does natural selection act directly on phenotypic differences while evolution is often measured by allele-frequency change?",
+      "choices": [
+        {
+          "text": "All acquired traits are always inherited unchanged",
+          "rationale": "Acquired modifications need not be inherited."
+        },
+        {
+          "text": "Differential survival or reproduction of heritable phenotypes can alter allele frequencies",
+          "rationale": "Selection changes genetic composition when phenotype differences have heritable components."
+        },
+        {
+          "text": "Selection creates needed mutations deliberately",
+          "rationale": "Mutation does not arise with predetermined adaptive purpose."
+        },
+        {
+          "text": "Every phenotype is determined by one allele only",
+          "rationale": "Many traits involve multiple genes and environmental effects."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c047",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-06",
+      "stem": "In an ideal Hardy–Weinberg population, p=0.8 and q=0.2. What fraction is expected to be homozygous for the less frequent allele?",
+      "choices": [
+        {
+          "text": "0.16",
+          "rationale": "This is pq without the factor of two."
+        },
+        {
+          "text": "0.32",
+          "rationale": "This is heterozygote frequency 2pq."
+        },
+        {
+          "text": "0.04",
+          "rationale": "The relevant genotype frequency is q²=0.2²."
+        },
+        {
+          "text": "0.64",
+          "rationale": "This is p² for the more frequent allele."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c048",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-08",
+      "stem": "Which statement best reflects current scientific understanding of human evolution?",
+      "choices": [
+        {
+          "text": "Modern humans descended directly from living chimpanzees",
+          "rationale": "Both lineages share ancestors and have evolved independently."
+        },
+        {
+          "text": "All extinct hominins belonged to modern Homo sapiens",
+          "rationale": "Multiple extinct hominin taxa are recognised."
+        },
+        {
+          "text": "Human evolution ended before any variation appeared",
+          "rationale": "Evolutionary history involves variation and branching."
+        },
+        {
+          "text": "Humans and other living apes share common ancestors",
+          "rationale": "Modern species are branching descendants rather than a simple linear ladder."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c049",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-02",
+      "stem": "Which feature of innate immune defences distinguishes them from the classic antigen-specific adaptive response?",
+      "choices": [
+        {
+          "text": "Rapid recognition of broad pathogen-associated patterns",
+          "rationale": "Innate recognition uses receptors for common molecular patterns."
+        },
+        {
+          "text": "Production of a unique antibody for every initial barrier response",
+          "rationale": "Specific antibody generation is an adaptive function."
+        },
+        {
+          "text": "Requirement for previous exposure in every innate response",
+          "rationale": "Innate defences can act without prior exposure to the particular pathogen."
+        },
+        {
+          "text": "Absence of cellular components",
+          "rationale": "Innate immunity includes cells such as phagocytes."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c050",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-03",
+      "stem": "What is the main immunological purpose of a booster dose for an appropriate vaccine?",
+      "choices": [
+        {
+          "text": "Replace every red blood cell with a lymphocyte",
+          "rationale": "Vaccination does not transform blood cell lineages."
+        },
+        {
+          "text": "Reinforce or recall protective adaptive immune responses",
+          "rationale": "A booster can increase or prolong antigen-specific immunity."
+        },
+        {
+          "text": "Cause permanent protection against unrelated pathogens",
+          "rationale": "Protection is antigen- and vaccine-dependent."
+        },
+        {
+          "text": "Guarantee no recipient can ever become infected",
+          "rationale": "Vaccine effects vary and are not universally sterilising."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c051",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-05",
+      "stem": "Which statement correctly describes tobacco-related health risk?",
+      "choices": [
+        {
+          "text": "Nicotine prevents addiction",
+          "rationale": "Nicotine is a major addictive constituent."
+        },
+        {
+          "text": "Every tobacco exposure improves respiratory function",
+          "rationale": "Smoke exposure can impair respiratory health."
+        },
+        {
+          "text": "Nicotine can promote dependence, and tobacco smoke contains substances that damage tissues",
+          "rationale": "Tobacco exposure carries multiple health hazards."
+        },
+        {
+          "text": "Tobacco smoke contains only oxygen and water",
+          "rationale": "Smoke contains many harmful chemicals."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c052",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-microbes",
+      "conceptId": "neet-bio-microbes-02",
+      "stem": "During secondary sewage treatment, microbial flocs consume biodegradable material. What typically happens to biochemical oxygen demand if treatment is effective?",
+      "choices": [
+        {
+          "text": "It must increase indefinitely",
+          "rationale": "Effective treatment reduces much of the organic load."
+        },
+        {
+          "text": "It becomes a measure of sodium concentration",
+          "rationale": "BOD measures biologically associated oxygen consumption."
+        },
+        {
+          "text": "It proves every chemical pollutant is absent",
+          "rationale": "BOD alone does not establish complete contaminant removal."
+        },
+        {
+          "text": "It decreases relative to the untreated wastewater",
+          "rationale": "Removal of biodegradable load lowers measured oxygen demand."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c053",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-principles",
+      "conceptId": "neet-bio-biotech-principles-02",
+      "stem": "At a conceptual level, why is a vector useful when cloning a DNA sequence?",
+      "choices": [
+        {
+          "text": "It provides a carrier with features allowing maintenance or replication in a suitable host",
+          "rationale": "Vectors support propagation of introduced DNA."
+        },
+        {
+          "text": "It converts every protein into DNA",
+          "rationale": "Vectors are nucleic-acid carriers, not universal reverse translators."
+        },
+        {
+          "text": "It removes the need to verify insert identity",
+          "rationale": "Verification is still necessary."
+        },
+        {
+          "text": "It guarantees identical gene expression in every host",
+          "rationale": "Expression depends on host and regulatory context."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c054",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-applications",
+      "conceptId": "neet-bio-biotech-applications-02",
+      "stem": "Which description best distinguishes gene therapy from administration of a conventional protein drug?",
+      "choices": [
+        {
+          "text": "Every protein drug permanently changes the genome",
+          "rationale": "Ordinary protein therapies need not modify DNA."
+        },
+        {
+          "text": "Gene therapy aims to alter genetic material or its expression to address disease",
+          "rationale": "Its intervention targets genetic function rather than only supplying a drug molecule."
+        },
+        {
+          "text": "Gene therapy always modifies all germ cells",
+          "rationale": "Many approaches target somatic cells."
+        },
+        {
+          "text": "Gene therapy has no biological risks",
+          "rationale": "Risks vary by delivery and target."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c055",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-applications",
+      "conceptId": "neet-bio-biotech-applications-03",
+      "stem": "Why is management of resistance important when using crops expressing insecticidal Bt proteins?",
+      "choices": [
+        {
+          "text": "Bt exposure causes every exposed insect to acquire resistance during its lifetime",
+          "rationale": "Population-level evolution depends on heritable differences in survival and reproduction, not universal individual acquisition."
+        },
+        {
+          "text": "Bt exposure changes resistance allele frequencies only through random genetic drift",
+          "rationale": "Differential survival of susceptible and resistant insects can drive natural selection, not just random drift."
+        },
+        {
+          "text": "Selection can increase the frequency of heritable resistance in exposed pest populations",
+          "rationale": "Repeated differential survival can change resistance allele frequencies."
+        },
+        {
+          "text": "Bt exposure preferentially increases reproduction of susceptible insects",
+          "rationale": "When the toxin is effective, susceptible insects generally have lower survival than resistant insects under exposure."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c056",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-applications",
+      "conceptId": "neet-bio-biotech-applications-04",
+      "stem": "What is a legitimate research use of a transgenic animal model?",
+      "choices": [
+        {
+          "text": "Establish that every human disease is identical in all species",
+          "rationale": "Animal models have biological limitations."
+        },
+        {
+          "text": "Eliminate the need for ethical oversight",
+          "rationale": "Animal research requires appropriate oversight."
+        },
+        {
+          "text": "Guarantee a drug is safe in humans without further evidence",
+          "rationale": "Model results do not replace human safety evaluation."
+        },
+        {
+          "text": "Investigate how a specified introduced or modified gene affects a phenotype",
+          "rationale": "Such models can help study gene function, subject to controls and ethics."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c057",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-populations",
+      "conceptId": "neet-bio-populations-03",
+      "stem": "A closed population of 240 individuals has 18 births and 6 deaths over an interval. What is its net per-capita numerical change relative to starting size?",
+      "choices": [
+        {
+          "text": "0.05",
+          "rationale": "Net change is 12; 12/240=0.05."
+        },
+        {
+          "text": "0.075",
+          "rationale": "This counts births without deaths."
+        },
+        {
+          "text": "0.025",
+          "rationale": "This counts deaths only."
+        },
+        {
+          "text": "0.10",
+          "rationale": "This adds births and deaths instead of subtracting."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c058",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-populations",
+      "conceptId": "neet-bio-populations-04",
+      "stem": "Which age-structure pattern often suggests a declining population if current age-specific rates persist?",
+      "choices": [
+        {
+          "text": "A very broad pre-reproductive base always indicates immediate decline",
+          "rationale": "A broad base often suggests growth potential, not automatic decline."
+        },
+        {
+          "text": "A narrow pre-reproductive base relative to reproductive and older groups",
+          "rationale": "Relatively few young individuals can indicate lower replacement potential."
+        },
+        {
+          "text": "All age classes always imply zero growth",
+          "rationale": "Growth depends on age-specific rates and structure."
+        },
+        {
+          "text": "The age distribution has no connection with reproduction",
+          "rationale": "Age structure affects reproductive potential."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c059",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-01",
+      "stem": "Which component transfers energy from dead organic matter into a detrital food web?",
+      "choices": [
+        {
+          "text": "Only sunlight directly",
+          "rationale": "Sunlight drives primary production but not direct detrital feeding."
+        },
+        {
+          "text": "Only inorganic bedrock",
+          "rationale": "Bedrock does not consume organic matter."
+        },
+        {
+          "text": "Detritivores and decomposers",
+          "rationale": "They consume or break down dead material, transferring and recycling resources."
+        },
+        {
+          "text": "All energy is recycled without loss",
+          "rationale": "Energy is dissipated as heat."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c060",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-02",
+      "stem": "Why does net primary productivity differ from gross primary productivity?",
+      "choices": [
+        {
+          "text": "Herbivore respiration must be subtracted first in the definition of NPP",
+          "rationale": "NPP concerns producer respiration, not consumer respiration."
+        },
+        {
+          "text": "GPP is always numerically zero",
+          "rationale": "Gross productivity measures total producer fixation."
+        },
+        {
+          "text": "Net productivity includes every consumer's entire biomass",
+          "rationale": "NPP is the producer net production rate."
+        },
+        {
+          "text": "Autotrophic respiration consumes part of the fixed energy or organic matter",
+          "rationale": "NPP=GPP−autotrophic respiration."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c061",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-05",
+      "stem": "Why can a standing-biomass pyramid be inverted in an aquatic ecosystem despite an upright energy pyramid?",
+      "choices": [
+        {
+          "text": "Phytoplankton can have low standing biomass but rapid turnover supporting consumers",
+          "rationale": "Standing stock and production rate are different measurements."
+        },
+        {
+          "text": "Energy is created by consumers",
+          "rationale": "Energy is transferred and dissipated, not created."
+        },
+        {
+          "text": "Aquatic ecosystems have no producers",
+          "rationale": "Phytoplankton and other producers occur in aquatic systems."
+        },
+        {
+          "text": "Biomass and energy flow have identical units",
+          "rationale": "Standing biomass is a stock; energy flow is a rate."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c062",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-biodiversity",
+      "conceptId": "neet-bio-biodiversity-04",
+      "stem": "What is the conservation significance of a sacred grove containing native plant communities?",
+      "choices": [
+        {
+          "text": "It is always an ex situ seed-storage facility",
+          "rationale": "A grove is an existing habitat rather than off-site storage."
+        },
+        {
+          "text": "It can conserve habitat and species in situ through community protection",
+          "rationale": "Locally protected habitats can preserve biodiversity in its natural setting."
+        },
+        {
+          "text": "It necessarily contains no living plants",
+          "rationale": "Groves contain living communities."
+        },
+        {
+          "text": "It guarantees every threatened species in the country is protected",
+          "rationale": "Protection is local and varies in effectiveness."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}

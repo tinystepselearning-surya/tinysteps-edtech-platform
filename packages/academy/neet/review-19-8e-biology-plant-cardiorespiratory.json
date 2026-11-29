@@ -1,0 +1,982 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-01",
+      "snapshot": {
+        "stem": "Which structure permits gas exchange through woody stems?",
+        "choices": [
+          {
+            "text": "Root cap",
+            "rationale": null
+          },
+          {
+            "text": "Sieve plate",
+            "rationale": null
+          },
+          {
+            "text": "Lenticel",
+            "rationale": null
+          },
+          {
+            "text": "Casparian strip",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Lenticel. Gas diffusion through stomata, lenticels and intercellular spaces supplies oxygen to respiring plant cells; plants lack specialised respiratory organs like lungs.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-plant-respiration-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Lenticels enable gas exchange through periderm",
+      "optionRationales": [
+        "Root cap protects root apex",
+        "Sieve plates allow phloem transport",
+        "Lenticels enable gas exchange through periderm",
+        "Casparian strip controls root apoplastic transport"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-02",
+      "snapshot": {
+        "stem": "What is net ATP yield of glycolysis per glucose?",
+        "choices": [
+          {
+            "text": "4",
+            "rationale": null
+          },
+          {
+            "text": "6",
+            "rationale": null
+          },
+          {
+            "text": "8",
+            "rationale": null
+          },
+          {
+            "text": "2",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "2. Glycolysis in cytosol converts glucose to two pyruvates, yielding net two ATP and two NADH per glucose.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-respiration-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Four produced minus two invested equals two ATP",
+      "optionRationales": [
+        "Four ATP are gross production, not net",
+        "Six is not direct glycolytic net ATP",
+        "Eight overcounts direct production",
+        "Four produced minus two invested equals two ATP"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-03",
+      "snapshot": {
+        "stem": "Which molecule must be regenerated to sustain glycolysis in fermentation?",
+        "choices": [
+          {
+            "text": "NAD+",
+            "rationale": null
+          },
+          {
+            "text": "Oxygen",
+            "rationale": null
+          },
+          {
+            "text": "FADH2",
+            "rationale": null
+          },
+          {
+            "text": "Acetyl-CoA",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "NAD+. Alcoholic fermentation converts pyruvate to ethanol and CO2, regenerating NAD+; lactate fermentation regenerates NAD+ without releasing CO2 in that step.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-respiration-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "NAD+ is required for glyceraldehyde-3-phosphate oxidation",
+      "optionRationales": [
+        "NAD+ is required for glyceraldehyde-3-phosphate oxidation",
+        "Fermentation can occur without oxygen",
+        "FADH2 is not the required glycolytic electron acceptor",
+        "Acetyl-CoA is not the required glycolytic oxidant"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-04",
+      "snapshot": {
+        "stem": "Which molecule combines with acetyl-CoA to initiate the citric acid cycle?",
+        "choices": [
+          {
+            "text": "Lactate",
+            "rationale": null
+          },
+          {
+            "text": "Oxaloacetate",
+            "rationale": null
+          },
+          {
+            "text": "Glucose",
+            "rationale": null
+          },
+          {
+            "text": "Ribulose bisphosphate",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Oxaloacetate. Acetyl-CoA enters the citric acid cycle by combining with oxaloacetate; oxidation releases CO2 and produces reduced coenzymes.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-plant-respiration-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Oxaloacetate condenses with acetyl-CoA to form citrate",
+      "optionRationales": [
+        "Lactate is a fermentation product",
+        "Oxaloacetate condenses with acetyl-CoA to form citrate",
+        "Glucose is processed upstream",
+        "RuBP is a photosynthetic CO2 acceptor"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-05",
+      "snapshot": {
+        "stem": "What is the terminal electron acceptor in aerobic respiratory electron transport?",
+        "choices": [
+          {
+            "text": "Carbon dioxide",
+            "rationale": null
+          },
+          {
+            "text": "Pyruvate",
+            "rationale": null
+          },
+          {
+            "text": "Oxygen",
+            "rationale": null
+          },
+          {
+            "text": "ATP",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Oxygen. Respiratory electron transport in the inner mitochondrial membrane transfers electrons ultimately to oxygen, building a proton gradient for ATP synthase.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-respiration-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "O2 accepts electrons at complex IV and forms water",
+      "optionRationales": [
+        "CO2 is released in decarboxylation",
+        "Pyruvate is a metabolic intermediate",
+        "O2 accepts electrons at complex IV and forms water",
+        "ATP is an energy-transfer product"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-06",
+      "snapshot": {
+        "stem": "Why can actual ATP yield per glucose differ from theoretical values?",
+        "choices": [
+          {
+            "text": "Glycolysis always consumes all ATP made",
+            "rationale": null
+          },
+          {
+            "text": "Oxygen never accepts electrons",
+            "rationale": null
+          },
+          {
+            "text": "Carbon dioxide is an ATP molecule",
+            "rationale": null
+          },
+          {
+            "text": "Proton leak and transport costs vary",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Proton leak and transport costs vary. ATP yield depends on shuttles, coupling and transport costs; textbook theoretical accounting assumes idealised conditions.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-respiration-06"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Proton leak, shuttle and transport costs alter actual ATP yield",
+      "optionRationales": [
+        "Glycolysis produces net ATP",
+        "Oxygen accepts electrons in aerobic respiration",
+        "CO2 is a respiratory waste product",
+        "Proton leak, shuttle and transport costs alter actual ATP yield"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-07",
+      "snapshot": {
+        "stem": "A substrate consumes 10 O2 and releases 7 CO2 molecules. What is its RQ?",
+        "choices": [
+          {
+            "text": "0.7",
+            "rationale": null
+          },
+          {
+            "text": "1.43",
+            "rationale": null
+          },
+          {
+            "text": "7",
+            "rationale": null
+          },
+          {
+            "text": "10",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "0.7. Respiration supplies both energy and intermediates for biosynthesis. Respiratory quotient is CO2 released divided by O2 consumed.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-plant-respiration-07"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "RQ=CO2 released/O2 consumed=7/10=0.7",
+      "optionRationales": [
+        "RQ=CO2 released/O2 consumed=7/10=0.7",
+        "1.43 reverses numerator and denominator",
+        "Seven is the CO2 count alone",
+        "Ten is the oxygen count alone"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-01",
+      "snapshot": {
+        "stem": "What initiates water uptake by a dry seed?",
+        "choices": [
+          {
+            "text": "Transpiration",
+            "rationale": null
+          },
+          {
+            "text": "Imbibition",
+            "rationale": null
+          },
+          {
+            "text": "Photolysis",
+            "rationale": null
+          },
+          {
+            "text": "Plasmolysis",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Imbibition. Germination requires a viable seed and suitable water, oxygen and temperature; dormancy can prevent germination even under favourable external conditions.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-plant-development-01"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Imbibition is uptake of water by dry hydrophilic seed materials",
+      "optionRationales": [
+        "Transpiration is water loss from aerial surfaces",
+        "Imbibition is uptake of water by dry hydrophilic seed materials",
+        "Photolysis is light-driven splitting of water in photosynthesis",
+        "Plasmolysis involves water loss in hypertonic medium"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-02",
+      "snapshot": {
+        "stem": "Which phase of a typical sigmoid growth curve has the fastest sustained increase?",
+        "choices": [
+          {
+            "text": "Lag phase",
+            "rationale": null
+          },
+          {
+            "text": "Stationary phase",
+            "rationale": null
+          },
+          {
+            "text": "Exponential phase",
+            "rationale": null
+          },
+          {
+            "text": "Dormancy",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Exponential phase. Growth includes cell division and enlargement. A typical whole-organ growth curve has lag, exponential and stationary phases.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-development-02"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "The exponential-like phase exhibits rapid growth",
+      "optionRationales": [
+        "Lag phase has relatively slow increase",
+        "Stationary phase has little net increase",
+        "The exponential-like phase exhibits rapid growth",
+        "Dormancy suppresses active growth"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-03",
+      "snapshot": {
+        "stem": "Formation of interfascicular cambium from mature parenchyma illustrates what?",
+        "choices": [
+          {
+            "text": "Fertilisation",
+            "rationale": null
+          },
+          {
+            "text": "Senescence only",
+            "rationale": null
+          },
+          {
+            "text": "Meiosis",
+            "rationale": null
+          },
+          {
+            "text": "Dedifferentiation",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Dedifferentiation. Differentiation establishes specialised structure and function; dedifferentiation restores division capacity in some mature cells; redifferentiation produces specialised descendants.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-development-03"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Differentiated parenchyma regains division ability to form cambium",
+      "optionRationales": [
+        "Fertilisation fuses gametes",
+        "Senescence is developmental ageing",
+        "Meiosis produces haploid cells",
+        "Differentiated parenchyma regains division ability to form cambium"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-04",
+      "snapshot": {
+        "stem": "Which process changes a meristematic cell into a specialised xylem element?",
+        "choices": [
+          {
+            "text": "Differentiation",
+            "rationale": null
+          },
+          {
+            "text": "Imbibition",
+            "rationale": null
+          },
+          {
+            "text": "Pollination",
+            "rationale": null
+          },
+          {
+            "text": "Fermentation",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Differentiation. Development combines growth and differentiation throughout the life cycle and responds to internal and environmental signals.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-plant-development-04"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Differentiation gives cells specialized structure and function",
+      "optionRationales": [
+        "Differentiation gives cells specialized structure and function",
+        "Imbibition concerns water uptake",
+        "Pollination transfers pollen",
+        "Fermentation regenerates NAD+ through organic products"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-05",
+      "snapshot": {
+        "stem": "Which hormone promotes stomatal closure during water deficit?",
+        "choices": [
+          {
+            "text": "Ethylene",
+            "rationale": null
+          },
+          {
+            "text": "Abscisic acid",
+            "rationale": null
+          },
+          {
+            "text": "Cytokinin",
+            "rationale": null
+          },
+          {
+            "text": "Gibberellin",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Abscisic acid. Auxin regulates elongation and apical dominance; gibberellins promote elongation and germination; cytokinins support division; ethylene promotes ripening; ABA participates in stress responses and dormancy.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-plant-development-05"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "ABA signals water stress and promotes stomatal closure",
+      "optionRationales": [
+        "Ethylene is associated with ripening and stress responses",
+        "ABA signals water stress and promotes stomatal closure",
+        "Cytokinins promote division and can delay senescence",
+        "Gibberellins promote elongation and germination"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-01",
+      "snapshot": {
+        "stem": "Which respiratory system delivers air through branching tubes directly toward tissues?",
+        "choices": [
+          {
+            "text": "Fish gills",
+            "rationale": null
+          },
+          {
+            "text": "Mammalian alveoli",
+            "rationale": null
+          },
+          {
+            "text": "Insect tracheal system",
+            "rationale": null
+          },
+          {
+            "text": "Earthworm skin",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Insect tracheal system. Animals exchange gases through surfaces adapted to their habitat: earthworms use moist skin, insects tracheae, fishes gills and mammals lungs.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-breathing-01"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Tracheae and tracheoles deliver air toward insect tissues",
+      "optionRationales": [
+        "Gills exchange gases with water",
+        "Alveoli exchange gases with blood",
+        "Tracheae and tracheoles deliver air toward insect tissues",
+        "Earthworms exchange gases through moist skin"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-02",
+      "snapshot": {
+        "stem": "Where does most pulmonary gas exchange occur?",
+        "choices": [
+          {
+            "text": "Trachea",
+            "rationale": null
+          },
+          {
+            "text": "Larynx",
+            "rationale": null
+          },
+          {
+            "text": "Nasal cavity",
+            "rationale": null
+          },
+          {
+            "text": "Alveoli",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Alveoli. Air passes through nasal passages, pharynx, larynx, trachea, bronchi and bronchioles to alveoli; alveoli provide a large thin exchange surface.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-breathing-02"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Alveolar-capillary surfaces are the main pulmonary exchange sites",
+      "optionRationales": [
+        "Trachea conducts air",
+        "Larynx supports voice and air passage",
+        "Nasal cavity conditions air",
+        "Alveolar-capillary surfaces are the main pulmonary exchange sites"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-03",
+      "snapshot": {
+        "stem": "What happens to alveolar pressure during inward airflow?",
+        "choices": [
+          {
+            "text": "It becomes lower than atmospheric pressure",
+            "rationale": null
+          },
+          {
+            "text": "It exceeds atmospheric pressure",
+            "rationale": null
+          },
+          {
+            "text": "It remains zero absolute",
+            "rationale": null
+          },
+          {
+            "text": "It equals venous pressure",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "It becomes lower than atmospheric pressure. During quiet inspiration the diaphragm contracts and external intercostals elevate ribs, increasing thoracic volume and reducing alveolar pressure.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-breathing-03"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Air flows inward when alveolar pressure is below atmospheric pressure",
+      "optionRationales": [
+        "Air flows inward when alveolar pressure is below atmospheric pressure",
+        "Higher alveolar pressure favours outward airflow",
+        "Alveolar absolute pressure is not zero",
+        "Venous pressure is not the driving reference for ventilation"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-04",
+      "snapshot": {
+        "stem": "TV 500 mL, IRV 2500 mL and ERV 1000 mL: what is vital capacity?",
+        "choices": [
+          {
+            "text": "3000 mL",
+            "rationale": null
+          },
+          {
+            "text": "4000 mL",
+            "rationale": null
+          },
+          {
+            "text": "3500 mL",
+            "rationale": null
+          },
+          {
+            "text": "4500 mL",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "4000 mL. Vital capacity equals inspiratory reserve volume plus tidal volume plus expiratory reserve volume. Total lung capacity also includes residual volume.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-breathing-04"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "VC=TV+IRV+ERV=500+2500+1000=4000 mL",
+      "optionRationales": [
+        "3000 mL omits ERV",
+        "VC=TV+IRV+ERV=500+2500+1000=4000 mL",
+        "3500 mL omits TV",
+        "4500 mL overcounts stated volumes"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-05",
+      "snapshot": {
+        "stem": "Most carbon dioxide in human blood is transported as what?",
+        "choices": [
+          {
+            "text": "Dissolved oxygen",
+            "rationale": null
+          },
+          {
+            "text": "Oxyhaemoglobin",
+            "rationale": null
+          },
+          {
+            "text": "Bicarbonate",
+            "rationale": null
+          },
+          {
+            "text": "Carbon monoxide",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Bicarbonate. Gases diffuse along partial-pressure gradients. Most oxygen is carried by haemoglobin; much carbon dioxide travels as bicarbonate.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-breathing-05"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Most CO2 travels as bicarbonate after hydration and dissociation",
+      "optionRationales": [
+        "Oxygen is a different transported gas",
+        "Oxyhaemoglobin carries oxygen",
+        "Most CO2 travels as bicarbonate after hydration and dissociation",
+        "Carbon monoxide is not the normal transported CO2 form"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-06",
+      "snapshot": {
+        "stem": "Which disorder is characterised by destruction of alveolar walls?",
+        "choices": [
+          {
+            "text": "Anaemia",
+            "rationale": null
+          },
+          {
+            "text": "Arthritis",
+            "rationale": null
+          },
+          {
+            "text": "Diabetes mellitus",
+            "rationale": null
+          },
+          {
+            "text": "Emphysema",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "Emphysema. Medullary respiratory centres regulate breathing; chemical signals including CO2 and H+ influence ventilation. Emphysema damages alveolar walls and reduces exchange area.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-breathing-06"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Emphysema destroys alveolar walls and reduces exchange area",
+      "optionRationales": [
+        "Anaemia lowers effective oxygen-carrying capacity",
+        "Arthritis affects joints",
+        "Diabetes affects glucose regulation",
+        "Emphysema destroys alveolar walls and reduces exchange area"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-01",
+      "snapshot": {
+        "stem": "Which blood component primarily transports oxygen?",
+        "choices": [
+          {
+            "text": "Erythrocytes",
+            "rationale": null
+          },
+          {
+            "text": "Platelets",
+            "rationale": null
+          },
+          {
+            "text": "Neutrophils",
+            "rationale": null
+          },
+          {
+            "text": "Plasma fibrinogen",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Erythrocytes. Blood includes plasma, erythrocytes, leukocytes and platelets. ABO groups depend on A/B antigens and corresponding antibodies; compatibility also depends on other blood-group factors.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-circulation-01"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Erythrocyte haemoglobin binds oxygen",
+      "optionRationales": [
+        "Erythrocyte haemoglobin binds oxygen",
+        "Platelets support haemostasis",
+        "Neutrophils are immune cells",
+        "Fibrinogen is a clotting precursor"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-02",
+      "snapshot": {
+        "stem": "Which insoluble protein forms a mesh in blood clotting?",
+        "choices": [
+          {
+            "text": "Albumin",
+            "rationale": null
+          },
+          {
+            "text": "Fibrin",
+            "rationale": null
+          },
+          {
+            "text": "Haemoglobin",
+            "rationale": null
+          },
+          {
+            "text": "Insulin",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Fibrin. Platelets and coagulation factors help form a fibrin clot. Lymph returns excess interstitial fluid and transports absorbed intestinal lipids.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-02"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Thrombin converts fibrinogen to insoluble fibrin strands",
+      "optionRationales": [
+        "Albumin maintains plasma oncotic pressure",
+        "Thrombin converts fibrinogen to insoluble fibrin strands",
+        "Haemoglobin transports oxygen",
+        "Insulin regulates metabolism"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-03",
+      "snapshot": {
+        "stem": "Which valve separates left atrium and ventricle?",
+        "choices": [
+          {
+            "text": "Tricuspid valve",
+            "rationale": null
+          },
+          {
+            "text": "Pulmonary valve",
+            "rationale": null
+          },
+          {
+            "text": "Mitral valve",
+            "rationale": null
+          },
+          {
+            "text": "Aortic valve",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Mitral valve. The four-chambered heart has atrioventricular and semilunar valves that prevent backflow. Arteries carry blood away from the heart.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-03"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Mitral valve separates left atrium and ventricle",
+      "optionRationales": [
+        "Tricuspid separates right atrium and ventricle",
+        "Pulmonary valve separates right ventricle and pulmonary trunk",
+        "Mitral valve separates left atrium and ventricle",
+        "Aortic valve separates left ventricle and aorta"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-04",
+      "snapshot": {
+        "stem": "At 70 beats/min and 80 mL/beat, what is cardiac output?",
+        "choices": [
+          {
+            "text": "0.56 L/min",
+            "rationale": null
+          },
+          {
+            "text": "56 L/min",
+            "rationale": null
+          },
+          {
+            "text": "1.14 L/min",
+            "rationale": null
+          },
+          {
+            "text": "5.6 L/min",
+            "rationale": null
+          }
+        ],
+        "correct": 3,
+        "solution": "5.6 L/min. Cardiac cycle includes filling, atrial contraction and ventricular contraction. Cardiac output is heart rate multiplied by stroke volume.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-circulation-04"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "70×80=5600 mL/min=5.6 L/min",
+      "optionRationales": [
+        "0.56 L/min is tenfold too low",
+        "56 L/min is tenfold too high",
+        "Dividing stroke volume by heart rate does not give output",
+        "70×80=5600 mL/min=5.6 L/min"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-05",
+      "snapshot": {
+        "stem": "What electrical event produces the T wave?",
+        "choices": [
+          {
+            "text": "Ventricular repolarisation",
+            "rationale": null
+          },
+          {
+            "text": "Atrial depolarisation",
+            "rationale": null
+          },
+          {
+            "text": "Ventricular depolarisation",
+            "rationale": null
+          },
+          {
+            "text": "Valve closure",
+            "rationale": null
+          }
+        ],
+        "correct": 0,
+        "solution": "Ventricular repolarisation. The ECG P wave reflects atrial depolarisation, QRS ventricular depolarisation and T wave ventricular repolarisation.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-05"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "T wave represents ventricular repolarisation",
+      "optionRationales": [
+        "T wave represents ventricular repolarisation",
+        "P wave represents atrial depolarisation",
+        "QRS represents ventricular depolarisation",
+        "Valve closure is mechanical, not the ECG T wave"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-06",
+      "snapshot": {
+        "stem": "Blood leaving the pulmonary veins enters which chamber?",
+        "choices": [
+          {
+            "text": "Right atrium",
+            "rationale": null
+          },
+          {
+            "text": "Left atrium",
+            "rationale": null
+          },
+          {
+            "text": "Right ventricle",
+            "rationale": null
+          },
+          {
+            "text": "Left ventricle",
+            "rationale": null
+          }
+        ],
+        "correct": 1,
+        "solution": "Left atrium. Pulmonary circulation links heart and lungs; systemic circulation links heart and other tissues. The two circuits are arranged in series.",
+        "difficulty": "application",
+        "conceptIds": [
+          "neet-bio-circulation-06"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Pulmonary veins return blood to left atrium",
+      "optionRationales": [
+        "Right atrium receives systemic venous return",
+        "Pulmonary veins return blood to left atrium",
+        "Right ventricle receives blood from right atrium",
+        "Left ventricle receives blood through the mitral valve"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-07",
+      "snapshot": {
+        "stem": "Which structure normally initiates the heartbeat?",
+        "choices": [
+          {
+            "text": "Aortic valve",
+            "rationale": null
+          },
+          {
+            "text": "Chordae tendineae",
+            "rationale": null
+          },
+          {
+            "text": "Sinoatrial node",
+            "rationale": null
+          },
+          {
+            "text": "Pulmonary vein valve",
+            "rationale": null
+          }
+        ],
+        "correct": 2,
+        "solution": "Sinoatrial node. The sinoatrial node initiates normal cardiac impulses; autonomic signals modify rate. Coronary artery disease can reduce blood supply to myocardium.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "neet-bio-circulation-07"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "SA node is the normal pacemaker",
+      "optionRationales": [
+        "Aortic valve controls ventricular outflow",
+        "Chordae restrain atrioventricular valve leaflets",
+        "SA node is the normal pacemaker",
+        "Pulmonary venous valves do not initiate normal rhythm"
+      ],
+      "reviewer": "AI-assisted reasoned Biology review; not faculty validation"
+    }
+  ]
+}

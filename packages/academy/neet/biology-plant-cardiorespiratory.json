@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "status": "draft",
+  "publicationReady": false,
+  "lessons": [
+    {
+      "id": "neet-bio-19-3-plant-respiration-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-plant-respiration",
+      "concepts": [
+        "neet-bio-plant-respiration-01",
+        "neet-bio-plant-respiration-02",
+        "neet-bio-plant-respiration-03",
+        "neet-bio-plant-respiration-04",
+        "neet-bio-plant-respiration-05",
+        "neet-bio-plant-respiration-06",
+        "neet-bio-plant-respiration-07"
+      ],
+      "title": "Cellular respiration in plants",
+      "explanation": "Gas diffusion through stomata, lenticels and intercellular spaces supplies oxygen to respiring plant cells; plants lack specialised respiratory organs like lungs.\n\nGlycolysis in cytosol converts glucose to two pyruvates, yielding net two ATP and two NADH per glucose.\n\nAlcoholic fermentation converts pyruvate to ethanol and CO2, regenerating NAD+; lactate fermentation regenerates NAD+ without releasing CO2 in that step.\n\nAcetyl-CoA enters the citric acid cycle by combining with oxaloacetate; oxidation releases CO2 and produces reduced coenzymes.\n\nRespiratory electron transport in the inner mitochondrial membrane transfers electrons ultimately to oxygen, building a proton gradient for ATP synthase.\n\nATP yield depends on shuttles, coupling and transport costs; textbook theoretical accounting assumes idealised conditions.\n\nRespiration supplies both energy and intermediates for biosynthesis. Respiratory quotient is CO2 released divided by O2 consumed.",
+      "workedExample": "Complete oxidation of glucose uses six oxygen molecules and releases six carbon dioxide molecules, giving respiratory quotient 1.",
+      "practice": "Why does fermentation yield less ATP than aerobic respiration?",
+      "practiceAnswer": "Only glycolytic substrate-level phosphorylation contributes ATP; much chemical energy remains in fermentation products.",
+      "misconception": "Plants respire day and night; photosynthesis is not a replacement for respiration.",
+      "retrieval": [
+        "Which structure permits gas exchange through woody stems?",
+        "What is net ATP yield of glycolysis per glucose?"
+      ],
+      "revision": [
+        "Gas diffusion through stomata, lenticels and intercellular spaces supplies oxygen to respiring plant cells; plants lack specialised respiratory organs like lungs.",
+        "Glycolysis in cytosol converts glucose to two pyruvates, yielding net two ATP and two NADH per glucose.",
+        "Alcoholic fermentation converts pyruvate to ethanol and CO2, regenerating NAD+; lactate fermentation regenerates NAD+ without releasing CO2 in that step.",
+        "Acetyl-CoA enters the citric acid cycle by combining with oxaloacetate; oxidation releases CO2 and produces reduced coenzymes.",
+        "Respiratory electron transport in the inner mitochondrial membrane transfers electrons ultimately to oxygen, building a proton gradient for ATP synthase.",
+        "ATP yield depends on shuttles, coupling and transport costs; textbook theoretical accounting assumes idealised conditions.",
+        "Respiration supplies both energy and intermediates for biosynthesis. Respiratory quotient is CO2 released divided by O2 consumed."
+      ]
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-plant-development",
+      "concepts": [
+        "neet-bio-plant-development-01",
+        "neet-bio-plant-development-02",
+        "neet-bio-plant-development-03",
+        "neet-bio-plant-development-04",
+        "neet-bio-plant-development-05"
+      ],
+      "title": "Plant growth and regulation",
+      "explanation": "Germination requires a viable seed and suitable water, oxygen and temperature; dormancy can prevent germination even under favourable external conditions.\n\nGrowth includes cell division and enlargement. A typical whole-organ growth curve has lag, exponential and stationary phases.\n\nDifferentiation establishes specialised structure and function; dedifferentiation restores division capacity in some mature cells; redifferentiation produces specialised descendants.\n\nDevelopment combines growth and differentiation throughout the life cycle and responds to internal and environmental signals.\n\nAuxin regulates elongation and apical dominance; gibberellins promote elongation and germination; cytokinins support division; ethylene promotes ripening; ABA participates in stress responses and dormancy.",
+      "workedExample": "A germinating seed first imbibes water; metabolism resumes and the radicle generally emerges before the shoot.",
+      "practice": "Why does a shoot bend towards unilateral light?",
+      "practiceAnswer": "Auxin redistribution can promote greater elongation on the shaded side of a shoot.",
+      "misconception": "Growth and differentiation are related but not interchangeable.",
+      "retrieval": [
+        "What initiates water uptake by a dry seed?",
+        "Which phase of a typical sigmoid growth curve has the fastest sustained increase?"
+      ],
+      "revision": [
+        "Germination requires a viable seed and suitable water, oxygen and temperature; dormancy can prevent germination even under favourable external conditions.",
+        "Growth includes cell division and enlargement. A typical whole-organ growth curve has lag, exponential and stationary phases.",
+        "Differentiation establishes specialised structure and function; dedifferentiation restores division capacity in some mature cells; redifferentiation produces specialised descendants.",
+        "Development combines growth and differentiation throughout the life cycle and responds to internal and environmental signals.",
+        "Auxin regulates elongation and apical dominance; gibberellins promote elongation and germination; cytokinins support division; ethylene promotes ripening; ABA participates in stress responses and dormancy."
+      ]
+    },
+    {
+      "id": "neet-bio-19-3-breathing-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-breathing",
+      "concepts": [
+        "neet-bio-breathing-01",
+        "neet-bio-breathing-02",
+        "neet-bio-breathing-03",
+        "neet-bio-breathing-04",
+        "neet-bio-breathing-05",
+        "neet-bio-breathing-06"
+      ],
+      "title": "Ventilation and respiratory gas transport",
+      "explanation": "Animals exchange gases through surfaces adapted to their habitat: earthworms use moist skin, insects tracheae, fishes gills and mammals lungs.\n\nAir passes through nasal passages, pharynx, larynx, trachea, bronchi and bronchioles to alveoli; alveoli provide a large thin exchange surface.\n\nDuring quiet inspiration the diaphragm contracts and external intercostals elevate ribs, increasing thoracic volume and reducing alveolar pressure.\n\nVital capacity equals inspiratory reserve volume plus tidal volume plus expiratory reserve volume. Total lung capacity also includes residual volume.\n\nGases diffuse along partial-pressure gradients. Most oxygen is carried by haemoglobin; much carbon dioxide travels as bicarbonate.\n\nMedullary respiratory centres regulate breathing; chemical signals including CO2 and H+ influence ventilation. Emphysema damages alveolar walls and reduces exchange area.",
+      "workedExample": "Tidal volume 500 mL plus inspiratory reserve 3000 mL and expiratory reserve 1000 mL gives vital capacity 4500 mL.",
+      "practice": "Why does air enter lungs when the diaphragm contracts?",
+      "practiceAnswer": "Thoracic volume increases, intrapulmonary pressure falls below atmospheric pressure and air flows inward.",
+      "misconception": "Residual volume is not included in vital capacity.",
+      "retrieval": [
+        "Which respiratory system delivers air through branching tubes directly toward tissues?",
+        "Where does most pulmonary gas exchange occur?"
+      ],
+      "revision": [
+        "Animals exchange gases through surfaces adapted to their habitat: earthworms use moist skin, insects tracheae, fishes gills and mammals lungs.",
+        "Air passes through nasal passages, pharynx, larynx, trachea, bronchi and bronchioles to alveoli; alveoli provide a large thin exchange surface.",
+        "During quiet inspiration the diaphragm contracts and external intercostals elevate ribs, increasing thoracic volume and reducing alveolar pressure.",
+        "Vital capacity equals inspiratory reserve volume plus tidal volume plus expiratory reserve volume. Total lung capacity also includes residual volume.",
+        "Gases diffuse along partial-pressure gradients. Most oxygen is carried by haemoglobin; much carbon dioxide travels as bicarbonate.",
+        "Medullary respiratory centres regulate breathing; chemical signals including CO2 and H+ influence ventilation. Emphysema damages alveolar walls and reduces exchange area."
+      ]
+    },
+    {
+      "id": "neet-bio-19-3-circulation-lesson",
+      "status": "draft",
+      "chapter": "neet-bio-circulation",
+      "concepts": [
+        "neet-bio-circulation-01",
+        "neet-bio-circulation-02",
+        "neet-bio-circulation-03",
+        "neet-bio-circulation-04",
+        "neet-bio-circulation-05",
+        "neet-bio-circulation-06",
+        "neet-bio-circulation-07"
+      ],
+      "title": "Blood, cardiac cycle and cardiovascular control",
+      "explanation": "Blood includes plasma, erythrocytes, leukocytes and platelets. ABO groups depend on A/B antigens and corresponding antibodies; compatibility also depends on other blood-group factors.\n\nPlatelets and coagulation factors help form a fibrin clot. Lymph returns excess interstitial fluid and transports absorbed intestinal lipids.\n\nThe four-chambered heart has atrioventricular and semilunar valves that prevent backflow. Arteries carry blood away from the heart.\n\nCardiac cycle includes filling, atrial contraction and ventricular contraction. Cardiac output is heart rate multiplied by stroke volume.\n\nThe ECG P wave reflects atrial depolarisation, QRS ventricular depolarisation and T wave ventricular repolarisation.\n\nPulmonary circulation links heart and lungs; systemic circulation links heart and other tissues. The two circuits are arranged in series.\n\nThe sinoatrial node initiates normal cardiac impulses; autonomic signals modify rate. Coronary artery disease can reduce blood supply to myocardium.",
+      "workedExample": "During ventricular systole, pressure closes atrioventricular valves and then opens semilunar valves when ventricular pressure exceeds arterial pressure.",
+      "practice": "Why does an ECG QRS complex precede ventricular contraction?",
+      "practiceAnswer": "It represents ventricular depolarisation, which triggers mechanical contraction shortly afterwards.",
+      "misconception": "ECG records electrical activity, not blood pressure.",
+      "retrieval": [
+        "Which blood component primarily transports oxygen?",
+        "Which insoluble protein forms a mesh in blood clotting?"
+      ],
+      "revision": [
+        "Blood includes plasma, erythrocytes, leukocytes and platelets. ABO groups depend on A/B antigens and corresponding antibodies; compatibility also depends on other blood-group factors.",
+        "Platelets and coagulation factors help form a fibrin clot. Lymph returns excess interstitial fluid and transports absorbed intestinal lipids.",
+        "The four-chambered heart has atrioventricular and semilunar valves that prevent backflow. Arteries carry blood away from the heart.",
+        "Cardiac cycle includes filling, atrial contraction and ventricular contraction. Cardiac output is heart rate multiplied by stroke volume.",
+        "The ECG P wave reflects atrial depolarisation, QRS ventricular depolarisation and T wave ventricular repolarisation.",
+        "Pulmonary circulation links heart and lungs; systemic circulation links heart and other tissues. The two circuits are arranged in series.",
+        "The sinoatrial node initiates normal cardiac impulses; autonomic signals modify rate. Coronary artery disease can reduce blood supply to myocardium."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-01",
+      "chapter": "neet-bio-plant-respiration",
+      "concept": "neet-bio-plant-respiration-01",
+      "stem": "Which structure permits gas exchange through woody stems?",
+      "choices": [
+        "Root cap",
+        "Sieve plate",
+        "Lenticel",
+        "Casparian strip"
+      ],
+      "correct": 2,
+      "solution": "Lenticel. Gas diffusion through stomata, lenticels and intercellular spaces supplies oxygen to respiring plant cells; plants lack specialised respiratory organs like lungs.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-02",
+      "chapter": "neet-bio-plant-respiration",
+      "concept": "neet-bio-plant-respiration-02",
+      "stem": "What is net ATP yield of glycolysis per glucose?",
+      "choices": [
+        "4",
+        "6",
+        "8",
+        "2"
+      ],
+      "correct": 3,
+      "solution": "2. Glycolysis in cytosol converts glucose to two pyruvates, yielding net two ATP and two NADH per glucose.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-03",
+      "chapter": "neet-bio-plant-respiration",
+      "concept": "neet-bio-plant-respiration-03",
+      "stem": "Which molecule must be regenerated to sustain glycolysis in fermentation?",
+      "choices": [
+        "NAD+",
+        "Oxygen",
+        "FADH2",
+        "Acetyl-CoA"
+      ],
+      "correct": 0,
+      "solution": "NAD+. Alcoholic fermentation converts pyruvate to ethanol and CO2, regenerating NAD+; lactate fermentation regenerates NAD+ without releasing CO2 in that step.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-04",
+      "chapter": "neet-bio-plant-respiration",
+      "concept": "neet-bio-plant-respiration-04",
+      "stem": "Which molecule combines with acetyl-CoA to initiate the citric acid cycle?",
+      "choices": [
+        "Lactate",
+        "Oxaloacetate",
+        "Glucose",
+        "Ribulose bisphosphate"
+      ],
+      "correct": 1,
+      "solution": "Oxaloacetate. Acetyl-CoA enters the citric acid cycle by combining with oxaloacetate; oxidation releases CO2 and produces reduced coenzymes.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-05",
+      "chapter": "neet-bio-plant-respiration",
+      "concept": "neet-bio-plant-respiration-05",
+      "stem": "What is the terminal electron acceptor in aerobic respiratory electron transport?",
+      "choices": [
+        "Carbon dioxide",
+        "Pyruvate",
+        "Oxygen",
+        "ATP"
+      ],
+      "correct": 2,
+      "solution": "Oxygen. Respiratory electron transport in the inner mitochondrial membrane transfers electrons ultimately to oxygen, building a proton gradient for ATP synthase.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-06",
+      "chapter": "neet-bio-plant-respiration",
+      "concept": "neet-bio-plant-respiration-06",
+      "stem": "Why can actual ATP yield per glucose differ from theoretical values?",
+      "choices": [
+        "Glycolysis always consumes all ATP made",
+        "Oxygen never accepts electrons",
+        "Carbon dioxide is an ATP molecule",
+        "Proton leak and transport costs vary"
+      ],
+      "correct": 3,
+      "solution": "Proton leak and transport costs vary. ATP yield depends on shuttles, coupling and transport costs; textbook theoretical accounting assumes idealised conditions.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-respiration-q-07",
+      "chapter": "neet-bio-plant-respiration",
+      "concept": "neet-bio-plant-respiration-07",
+      "stem": "A substrate consumes 10 O2 and releases 7 CO2 molecules. What is its RQ?",
+      "choices": [
+        "0.7",
+        "1.43",
+        "7",
+        "10"
+      ],
+      "correct": 0,
+      "solution": "0.7. Respiration supplies both energy and intermediates for biosynthesis. Respiratory quotient is CO2 released divided by O2 consumed.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-01",
+      "chapter": "neet-bio-plant-development",
+      "concept": "neet-bio-plant-development-01",
+      "stem": "What initiates water uptake by a dry seed?",
+      "choices": [
+        "Transpiration",
+        "Imbibition",
+        "Photolysis",
+        "Plasmolysis"
+      ],
+      "correct": 1,
+      "solution": "Imbibition. Germination requires a viable seed and suitable water, oxygen and temperature; dormancy can prevent germination even under favourable external conditions.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-02",
+      "chapter": "neet-bio-plant-development",
+      "concept": "neet-bio-plant-development-02",
+      "stem": "Which phase of a typical sigmoid growth curve has the fastest sustained increase?",
+      "choices": [
+        "Lag phase",
+        "Stationary phase",
+        "Exponential phase",
+        "Dormancy"
+      ],
+      "correct": 2,
+      "solution": "Exponential phase. Growth includes cell division and enlargement. A typical whole-organ growth curve has lag, exponential and stationary phases.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-03",
+      "chapter": "neet-bio-plant-development",
+      "concept": "neet-bio-plant-development-03",
+      "stem": "Formation of interfascicular cambium from mature parenchyma illustrates what?",
+      "choices": [
+        "Fertilisation",
+        "Senescence only",
+        "Meiosis",
+        "Dedifferentiation"
+      ],
+      "correct": 3,
+      "solution": "Dedifferentiation. Differentiation establishes specialised structure and function; dedifferentiation restores division capacity in some mature cells; redifferentiation produces specialised descendants.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-04",
+      "chapter": "neet-bio-plant-development",
+      "concept": "neet-bio-plant-development-04",
+      "stem": "Which process changes a meristematic cell into a specialised xylem element?",
+      "choices": [
+        "Differentiation",
+        "Imbibition",
+        "Pollination",
+        "Fermentation"
+      ],
+      "correct": 0,
+      "solution": "Differentiation. Development combines growth and differentiation throughout the life cycle and responds to internal and environmental signals.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-plant-development-q-05",
+      "chapter": "neet-bio-plant-development",
+      "concept": "neet-bio-plant-development-05",
+      "stem": "Which hormone promotes stomatal closure during water deficit?",
+      "choices": [
+        "Ethylene",
+        "Abscisic acid",
+        "Cytokinin",
+        "Gibberellin"
+      ],
+      "correct": 1,
+      "solution": "Abscisic acid. Auxin regulates elongation and apical dominance; gibberellins promote elongation and germination; cytokinins support division; ethylene promotes ripening; ABA participates in stress responses and dormancy.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-01",
+      "chapter": "neet-bio-breathing",
+      "concept": "neet-bio-breathing-01",
+      "stem": "Which respiratory system delivers air through branching tubes directly toward tissues?",
+      "choices": [
+        "Fish gills",
+        "Mammalian alveoli",
+        "Insect tracheal system",
+        "Earthworm skin"
+      ],
+      "correct": 2,
+      "solution": "Insect tracheal system. Animals exchange gases through surfaces adapted to their habitat: earthworms use moist skin, insects tracheae, fishes gills and mammals lungs.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-02",
+      "chapter": "neet-bio-breathing",
+      "concept": "neet-bio-breathing-02",
+      "stem": "Where does most pulmonary gas exchange occur?",
+      "choices": [
+        "Trachea",
+        "Larynx",
+        "Nasal cavity",
+        "Alveoli"
+      ],
+      "correct": 3,
+      "solution": "Alveoli. Air passes through nasal passages, pharynx, larynx, trachea, bronchi and bronchioles to alveoli; alveoli provide a large thin exchange surface.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-03",
+      "chapter": "neet-bio-breathing",
+      "concept": "neet-bio-breathing-03",
+      "stem": "What happens to alveolar pressure during inward airflow?",
+      "choices": [
+        "It becomes lower than atmospheric pressure",
+        "It exceeds atmospheric pressure",
+        "It remains zero absolute",
+        "It equals venous pressure"
+      ],
+      "correct": 0,
+      "solution": "It becomes lower than atmospheric pressure. During quiet inspiration the diaphragm contracts and external intercostals elevate ribs, increasing thoracic volume and reducing alveolar pressure.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-04",
+      "chapter": "neet-bio-breathing",
+      "concept": "neet-bio-breathing-04",
+      "stem": "TV 500 mL, IRV 2500 mL and ERV 1000 mL: what is vital capacity?",
+      "choices": [
+        "3000 mL",
+        "4000 mL",
+        "3500 mL",
+        "4500 mL"
+      ],
+      "correct": 1,
+      "solution": "4000 mL. Vital capacity equals inspiratory reserve volume plus tidal volume plus expiratory reserve volume. Total lung capacity also includes residual volume.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-05",
+      "chapter": "neet-bio-breathing",
+      "concept": "neet-bio-breathing-05",
+      "stem": "Most carbon dioxide in human blood is transported as what?",
+      "choices": [
+        "Dissolved oxygen",
+        "Oxyhaemoglobin",
+        "Bicarbonate",
+        "Carbon monoxide"
+      ],
+      "correct": 2,
+      "solution": "Bicarbonate. Gases diffuse along partial-pressure gradients. Most oxygen is carried by haemoglobin; much carbon dioxide travels as bicarbonate.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-breathing-q-06",
+      "chapter": "neet-bio-breathing",
+      "concept": "neet-bio-breathing-06",
+      "stem": "Which disorder is characterised by destruction of alveolar walls?",
+      "choices": [
+        "Anaemia",
+        "Arthritis",
+        "Diabetes mellitus",
+        "Emphysema"
+      ],
+      "correct": 3,
+      "solution": "Emphysema. Medullary respiratory centres regulate breathing; chemical signals including CO2 and H+ influence ventilation. Emphysema damages alveolar walls and reduces exchange area.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-01",
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-01",
+      "stem": "Which blood component primarily transports oxygen?",
+      "choices": [
+        "Erythrocytes",
+        "Platelets",
+        "Neutrophils",
+        "Plasma fibrinogen"
+      ],
+      "correct": 0,
+      "solution": "Erythrocytes. Blood includes plasma, erythrocytes, leukocytes and platelets. ABO groups depend on A/B antigens and corresponding antibodies; compatibility also depends on other blood-group factors.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-02",
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-02",
+      "stem": "Which insoluble protein forms a mesh in blood clotting?",
+      "choices": [
+        "Albumin",
+        "Fibrin",
+        "Haemoglobin",
+        "Insulin"
+      ],
+      "correct": 1,
+      "solution": "Fibrin. Platelets and coagulation factors help form a fibrin clot. Lymph returns excess interstitial fluid and transports absorbed intestinal lipids.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-03",
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-03",
+      "stem": "Which valve separates left atrium and ventricle?",
+      "choices": [
+        "Tricuspid valve",
+        "Pulmonary valve",
+        "Mitral valve",
+        "Aortic valve"
+      ],
+      "correct": 2,
+      "solution": "Mitral valve. The four-chambered heart has atrioventricular and semilunar valves that prevent backflow. Arteries carry blood away from the heart.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-04",
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-04",
+      "stem": "At 70 beats/min and 80 mL/beat, what is cardiac output?",
+      "choices": [
+        "0.56 L/min",
+        "56 L/min",
+        "1.14 L/min",
+        "5.6 L/min"
+      ],
+      "correct": 3,
+      "solution": "5.6 L/min. Cardiac cycle includes filling, atrial contraction and ventricular contraction. Cardiac output is heart rate multiplied by stroke volume.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-05",
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-05",
+      "stem": "What electrical event produces the T wave?",
+      "choices": [
+        "Ventricular repolarisation",
+        "Atrial depolarisation",
+        "Ventricular depolarisation",
+        "Valve closure"
+      ],
+      "correct": 0,
+      "solution": "Ventricular repolarisation. The ECG P wave reflects atrial depolarisation, QRS ventricular depolarisation and T wave ventricular repolarisation.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-06",
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-06",
+      "stem": "Blood leaving the pulmonary veins enters which chamber?",
+      "choices": [
+        "Right atrium",
+        "Left atrium",
+        "Right ventricle",
+        "Left ventricle"
+      ],
+      "correct": 1,
+      "solution": "Left atrium. Pulmonary circulation links heart and lungs; systemic circulation links heart and other tissues. The two circuits are arranged in series.",
+      "difficulty": "application",
+      "type": "single-choice",
+      "status": "draft"
+    },
+    {
+      "id": "neet-bio-19-3-circulation-q-07",
+      "chapter": "neet-bio-circulation",
+      "concept": "neet-bio-circulation-07",
+      "stem": "Which structure normally initiates the heartbeat?",
+      "choices": [
+        "Aortic valve",
+        "Chordae tendineae",
+        "Sinoatrial node",
+        "Pulmonary vein valve"
+      ],
+      "correct": 2,
+      "solution": "Sinoatrial node. The sinoatrial node initiates normal cardiac impulses; autonomic signals modify rate. Coronary artery disease can reduce blood supply to myocardium.",
+      "difficulty": "foundation",
+      "type": "single-choice",
+      "status": "draft"
+    }
+  ]
+}

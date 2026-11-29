@@ -1,0 +1,2016 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-biology-c083",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-living-world",
+      "conceptId": "neet-bio-living-world-03",
+      "stem": "Which rank immediately contains one or more related genera in the standard taxonomic hierarchy?",
+      "choices": [
+        {
+          "text": "Order",
+          "rationale": "An order groups families."
+        },
+        {
+          "text": "Species",
+          "rationale": "A species is below genus."
+        },
+        {
+          "text": "Family",
+          "rationale": "A family groups related genera."
+        },
+        {
+          "text": "Class",
+          "rationale": "A class groups orders."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c084",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-living-world",
+      "conceptId": "neet-bio-living-world-04",
+      "stem": "When handwriting a binomial scientific name, how are the two words conventionally distinguished from surrounding text?",
+      "choices": [
+        {
+          "text": "Write both words entirely in capitals",
+          "rationale": "Genus begins with a capital and specific epithet normally lowercase."
+        },
+        {
+          "text": "Join them into one unspaced word",
+          "rationale": "A binomial comprises two words."
+        },
+        {
+          "text": "Place both words in quotation marks only",
+          "rationale": "Quotation marks are not the standard typographic convention."
+        },
+        {
+          "text": "Underline each word separately",
+          "rationale": "Handwriting substitutes separate underlining for printed italics."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c085",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-biological-classification",
+      "conceptId": "neet-bio-biological-classification-02",
+      "stem": "What distinguishes mycoplasmas from most typical bacterial cells in a textbook comparison?",
+      "choices": [
+        {
+          "text": "They lack a rigid cell wall",
+          "rationale": "Mycoplasmas are small cellular organisms without peptidoglycan walls."
+        },
+        {
+          "text": "They possess a membrane-bound nucleus",
+          "rationale": "They are prokaryotic."
+        },
+        {
+          "text": "They all possess chloroplasts",
+          "rationale": "Prokaryotes lack chloroplasts."
+        },
+        {
+          "text": "They are acellular protein particles",
+          "rationale": "Mycoplasmas are cellular organisms."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c086",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-biological-classification",
+      "conceptId": "neet-bio-biological-classification-02",
+      "stem": "Which group includes photosynthetic prokaryotes capable of oxygenic photosynthesis?",
+      "choices": [
+        {
+          "text": "Euglenoids exclusively",
+          "rationale": "Euglenoids are eukaryotic protists."
+        },
+        {
+          "text": "Cyanobacteria",
+          "rationale": "They have photosynthetic machinery but lack chloroplasts."
+        },
+        {
+          "text": "Ascomycetes",
+          "rationale": "These are fungi."
+        },
+        {
+          "text": "Ciliates exclusively",
+          "rationale": "Ciliates are eukaryotic protists."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c087",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-biological-classification",
+      "conceptId": "neet-bio-biological-classification-03",
+      "stem": "What is the principal structural material of the cell wall in many true fungi?",
+      "choices": [
+        {
+          "text": "Peptidoglycan exclusively",
+          "rationale": "This is typical of bacterial walls."
+        },
+        {
+          "text": "Lignin exclusively",
+          "rationale": "Lignin is associated with many plant secondary walls."
+        },
+        {
+          "text": "Chitin",
+          "rationale": "Fungal walls commonly contain chitin and glucans."
+        },
+        {
+          "text": "Keratin exclusively",
+          "rationale": "Keratin is an animal structural protein."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c088",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-biological-classification",
+      "conceptId": "neet-bio-biological-classification-04",
+      "stem": "What is a prion in the context of infectious agents?",
+      "choices": [
+        {
+          "text": "A bacterium with two nuclei",
+          "rationale": "Prions are not cells."
+        },
+        {
+          "text": "A naked circular plant RNA pathogen",
+          "rationale": "This describes a viroid."
+        },
+        {
+          "text": "A fungus producing motile spores",
+          "rationale": "Prions are proteins, not fungi."
+        },
+        {
+          "text": "An infectious misfolded protein",
+          "rationale": "Prions propagate abnormal protein conformation without a nucleic-acid genome."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c089",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-plant-kingdom",
+      "conceptId": "neet-bio-plant-kingdom-01",
+      "stem": "Which photosynthetic pigment contributes importantly to the characteristic colour of many brown algae?",
+      "choices": [
+        {
+          "text": "Fucoxanthin",
+          "rationale": "Fucoxanthin is a carotenoid accessory pigment associated with brown algae."
+        },
+        {
+          "text": "Haemoglobin",
+          "rationale": "This is an oxygen-binding protein."
+        },
+        {
+          "text": "Melanin as sole photosynthetic pigment",
+          "rationale": "Melanin is not the defining photosynthetic pigment."
+        },
+        {
+          "text": "Anthocyanin as the only pigment",
+          "rationale": "Brown algae have chlorophylls and accessory pigments."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c090",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-plant-kingdom",
+      "conceptId": "neet-bio-plant-kingdom-03",
+      "stem": "What evolutionary advance distinguishes pteridophytes from bryophytes in ordinary land-plant comparisons?",
+      "choices": [
+        {
+          "text": "Enclosed seeds",
+          "rationale": "Pteridophytes are seedless."
+        },
+        {
+          "text": "True vascular tissues",
+          "rationale": "Pteridophytes possess xylem and phloem."
+        },
+        {
+          "text": "Flowers",
+          "rationale": "Pteridophytes do not form flowers."
+        },
+        {
+          "text": "Loss of all photosynthetic tissues",
+          "rationale": "Many pteridophytes are green autotrophs."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c091",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-plant-kingdom",
+      "conceptId": "neet-bio-plant-kingdom-04",
+      "stem": "Which plant has coralloid roots associated with nitrogen-fixing cyanobacteria in a standard gymnosperm example?",
+      "choices": [
+        {
+          "text": "Funaria",
+          "rationale": "This moss lacks true roots."
+        },
+        {
+          "text": "Spirogyra",
+          "rationale": "This alga lacks roots."
+        },
+        {
+          "text": "Cycas",
+          "rationale": "Coralloid roots of cycads can host cyanobacterial symbionts."
+        },
+        {
+          "text": "Pteris",
+          "rationale": "This fern is not the standard coralloid-root example."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c092",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-animal-kingdom",
+      "conceptId": "neet-bio-animal-kingdom-01",
+      "stem": "Which symmetry allows a typical bilaterally symmetrical animal to be divided into approximately mirror-image left and right halves?",
+      "choices": [
+        {
+          "text": "Every plane passing through the body axis",
+          "rationale": "That is characteristic of radial symmetry."
+        },
+        {
+          "text": "No plane",
+          "rationale": "This describes asymmetry."
+        },
+        {
+          "text": "Only a transverse plane giving front and rear",
+          "rationale": "A median plane gives left and right halves."
+        },
+        {
+          "text": "One median plane",
+          "rationale": "Bilateral symmetry has one principal plane of symmetry."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c093",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-animal-kingdom",
+      "conceptId": "neet-bio-animal-kingdom-02",
+      "stem": "Which structure creates water currents and captures food in many sponge canals and chambers?",
+      "choices": [
+        {
+          "text": "Choanocytes",
+          "rationale": "Flagellated collar cells support water movement and particle capture."
+        },
+        {
+          "text": "Nephridia",
+          "rationale": "These are excretory organs in certain animals."
+        },
+        {
+          "text": "Radula",
+          "rationale": "A radula is a feeding structure in many molluscs."
+        },
+        {
+          "text": "Malpighian tubules",
+          "rationale": "These contribute to excretion in many arthropods."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c094",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-animal-kingdom",
+      "conceptId": "neet-bio-animal-kingdom-02",
+      "stem": "Which excretory structure is typically associated with planarian flatworms?",
+      "choices": [
+        {
+          "text": "Nephrons of a vertebrate kidney",
+          "rationale": "Flatworms lack vertebrate kidneys."
+        },
+        {
+          "text": "Flame cells within protonephridia",
+          "rationale": "These structures help regulate fluid balance and remove wastes."
+        },
+        {
+          "text": "Malpighian tubules",
+          "rationale": "These are typical of insects and some other arthropods."
+        },
+        {
+          "text": "Water vascular tube feet",
+          "rationale": "These are echinoderm structures."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c095",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-animal-kingdom",
+      "conceptId": "neet-bio-animal-kingdom-03",
+      "stem": "Which feature is characteristic of mammals in the standard vertebrate classification?",
+      "choices": [
+        {
+          "text": "Feathers",
+          "rationale": "These characterise birds."
+        },
+        {
+          "text": "Gill slits throughout adult life in every species",
+          "rationale": "Adult mammals generally use lungs."
+        },
+        {
+          "text": "Mammary glands",
+          "rationale": "Mammary glands produce milk for young."
+        },
+        {
+          "text": "A cartilaginous skeleton as the defining feature",
+          "rationale": "This characterises cartilaginous fishes."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c096",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-flowering-plant-morphology",
+      "conceptId": "neet-bio-flowering-plant-morphology-01",
+      "stem": "Which modification helps an onion store food in its bulb?",
+      "choices": [
+        {
+          "text": "A single swollen primary root exclusively",
+          "rationale": "The onion bulb is primarily a modified shoot."
+        },
+        {
+          "text": "An enlarged pollen grain",
+          "rationale": "Pollen is unrelated to bulb storage."
+        },
+        {
+          "text": "A woody aerial branch only",
+          "rationale": "The bulb is a compact underground shoot."
+        },
+        {
+          "text": "Fleshy scale leaves",
+          "rationale": "The swollen leaf bases store reserves around a short stem."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c097",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-flowering-plant-morphology",
+      "conceptId": "neet-bio-flowering-plant-morphology-03",
+      "stem": "What is placentation in flowering plants?",
+      "choices": [
+        {
+          "text": "Arrangement of ovules within an ovary",
+          "rationale": "It describes the attachment of ovules to placental tissue."
+        },
+        {
+          "text": "Pattern of root branching",
+          "rationale": "That describes root morphology."
+        },
+        {
+          "text": "Distribution of stomata on leaves",
+          "rationale": "That concerns epidermal anatomy."
+        },
+        {
+          "text": "Orientation of anthers during pollen release only",
+          "rationale": "Placentation concerns ovules."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c098",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-flowering-plant-morphology",
+      "conceptId": "neet-bio-flowering-plant-morphology-04",
+      "stem": "Which fruit type is characteristic of many members of Brassicaceae, such as mustard?",
+      "choices": [
+        {
+          "text": "Caryopsis",
+          "rationale": "This is characteristic of grasses."
+        },
+        {
+          "text": "Siliqua or silicula",
+          "rationale": "These dehiscent fruits have a characteristic internal partition."
+        },
+        {
+          "text": "Cypsela",
+          "rationale": "This is typical of Asteraceae."
+        },
+        {
+          "text": "Legume",
+          "rationale": "This is typical of Fabaceae."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c099",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-flowering-plant-anatomy",
+      "conceptId": "neet-bio-flowering-plant-anatomy-01",
+      "stem": "Which meristem primarily increases length at the tip of a shoot?",
+      "choices": [
+        {
+          "text": "Vascular cambium",
+          "rationale": "This contributes to secondary growth in thickness."
+        },
+        {
+          "text": "Cork cambium",
+          "rationale": "This produces components of periderm."
+        },
+        {
+          "text": "Apical meristem",
+          "rationale": "Divisions at shoot tips drive primary growth."
+        },
+        {
+          "text": "Mature sclereids",
+          "rationale": "These are differentiated supporting cells."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c100",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-flowering-plant-anatomy",
+      "conceptId": "neet-bio-flowering-plant-anatomy-02",
+      "stem": "Why do many root epidermal cells develop root hairs?",
+      "choices": [
+        {
+          "text": "To perform seed dispersal",
+          "rationale": "Root hairs remain associated with roots."
+        },
+        {
+          "text": "To replace all xylem vessels",
+          "rationale": "They absorb from soil but do not replace vascular transport."
+        },
+        {
+          "text": "To produce pollen",
+          "rationale": "Pollen is produced in anthers."
+        },
+        {
+          "text": "To increase contact surface for water and mineral uptake",
+          "rationale": "Thin extensions increase absorptive area."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c101",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-flowering-plant-anatomy",
+      "conceptId": "neet-bio-flowering-plant-anatomy-04",
+      "stem": "In a typical dorsiventral dicot leaf, which tissue beneath the upper epidermis has densely packed elongated photosynthetic cells?",
+      "choices": [
+        {
+          "text": "Palisade mesophyll",
+          "rationale": "Its chloroplast-rich cells capture light efficiently."
+        },
+        {
+          "text": "Root cortex",
+          "rationale": "This occurs in roots."
+        },
+        {
+          "text": "Vascular cambium",
+          "rationale": "Cambium is a meristematic vascular tissue."
+        },
+        {
+          "text": "Cork",
+          "rationale": "Cork is protective secondary tissue."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c102",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-animal-structure",
+      "conceptId": "neet-bio-animal-structure-01",
+      "stem": "Which epithelial type lines much of the kidney tubule system and supports absorption and secretion?",
+      "choices": [
+        {
+          "text": "Stratified keratinised squamous epithelium",
+          "rationale": "This protects surfaces such as skin."
+        },
+        {
+          "text": "Simple cuboidal epithelium",
+          "rationale": "Cuboidal cells commonly line renal tubular regions."
+        },
+        {
+          "text": "Dense regular connective tissue",
+          "rationale": "This is not an epithelial lining."
+        },
+        {
+          "text": "Skeletal muscle",
+          "rationale": "Muscle contracts rather than forming ordinary tubular epithelium."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c103",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-animal-structure",
+      "conceptId": "neet-bio-animal-structure-03",
+      "stem": "How many chambers are present in the typical adult frog heart?",
+      "choices": [
+        {
+          "text": "Two",
+          "rationale": "This corresponds to the common fish heart model."
+        },
+        {
+          "text": "Four",
+          "rationale": "This is the typical bird and mammal arrangement."
+        },
+        {
+          "text": "Three",
+          "rationale": "Two atria and one ventricle form the principal chambers."
+        },
+        {
+          "text": "One",
+          "rationale": "The frog heart has differentiated atrial and ventricular chambers."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c104",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell",
+      "conceptId": "neet-bio-cell-02",
+      "stem": "Why is the bacterial nucleoid not a true membrane-bound nucleus?",
+      "choices": [
+        {
+          "text": "It contains no genetic material",
+          "rationale": "The nucleoid contains bacterial DNA."
+        },
+        {
+          "text": "It is surrounded by two nuclear membranes",
+          "rationale": "That would describe a eukaryotic nucleus."
+        },
+        {
+          "text": "It consists solely of ribosomal RNA",
+          "rationale": "The nucleoid is primarily a DNA-containing region."
+        },
+        {
+          "text": "The chromosome region is not enclosed by a nuclear envelope",
+          "rationale": "Bacteria organise DNA without a membrane-bounded nucleus."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c105",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell",
+      "conceptId": "neet-bio-cell-05",
+      "stem": "What function is characteristic of lysosomes in animal cells?",
+      "choices": [
+        {
+          "text": "Intracellular breakdown of material using acidic hydrolases",
+          "rationale": "Lysosomes digest cargo and recycled cellular components."
+        },
+        {
+          "text": "Photosynthetic carbon fixation",
+          "rationale": "This occurs in chloroplasts."
+        },
+        {
+          "text": "Direct chromosome segregation",
+          "rationale": "Spindles mediate segregation."
+        },
+        {
+          "text": "Assembly of nuclear pores exclusively",
+          "rationale": "Lysosomes are degradative organelles."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c106",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell",
+      "conceptId": "neet-bio-cell-06",
+      "stem": "Which feature of mitochondria supports efficient oxidative phosphorylation?",
+      "choices": [
+        {
+          "text": "Loss of all membranes",
+          "rationale": "Membrane gradients are essential."
+        },
+        {
+          "text": "Cristae increase inner-membrane surface area",
+          "rationale": "Respiratory chain complexes and ATP synthase occupy the inner membrane."
+        },
+        {
+          "text": "A cell wall made of cellulose",
+          "rationale": "Mitochondria do not have such a wall."
+        },
+        {
+          "text": "A nucleus containing the entire nuclear genome",
+          "rationale": "Mitochondrial genomes are distinct and limited."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c107",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell",
+      "conceptId": "neet-bio-cell-07",
+      "stem": "Which ribosomal particle is characteristic of the cytosolic ribosomes of typical eukaryotic cells?",
+      "choices": [
+        {
+          "text": "70S exclusively",
+          "rationale": "This is typical of bacteria and some organellar ribosomes."
+        },
+        {
+          "text": "30S alone",
+          "rationale": "This is a bacterial small subunit designation."
+        },
+        {
+          "text": "80S",
+          "rationale": "Eukaryotic cytosolic ribosomes comprise 60S and 40S subunits."
+        },
+        {
+          "text": "100S as the standard translating cytosolic ribosome",
+          "rationale": "80S is the conventional designation."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c108",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell",
+      "conceptId": "neet-bio-cell-09",
+      "stem": "What is the principal function of the nucleolus?",
+      "choices": [
+        {
+          "text": "Formation of every membrane lipid",
+          "rationale": "Lipid synthesis is associated with other cellular compartments."
+        },
+        {
+          "text": "Conversion of glucose to pyruvate",
+          "rationale": "Glycolysis occurs in the cytosol."
+        },
+        {
+          "text": "Storage of all cellular ATP exclusively",
+          "rationale": "ATP is distributed and metabolically used throughout the cell."
+        },
+        {
+          "text": "Ribosomal RNA synthesis and ribosomal subunit assembly",
+          "rationale": "The nucleolus participates in ribosome biogenesis."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c109",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-biomolecules",
+      "conceptId": "neet-bio-biomolecules-01",
+      "stem": "Which polysaccharide forms much of the structural framework of plant cell walls?",
+      "choices": [
+        {
+          "text": "Cellulose",
+          "rationale": "It consists of β-linked glucose chains forming structural fibres."
+        },
+        {
+          "text": "Glycogen",
+          "rationale": "This is a storage polysaccharide in animals and fungi."
+        },
+        {
+          "text": "Starch exclusively",
+          "rationale": "Starch is principally a plant storage polysaccharide."
+        },
+        {
+          "text": "Chitin exclusively",
+          "rationale": "Chitin is common in fungal walls and arthropod exoskeletons."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c110",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-biomolecules",
+      "conceptId": "neet-bio-biomolecules-02",
+      "stem": "What level of protein structure describes association of multiple polypeptide subunits?",
+      "choices": [
+        {
+          "text": "Primary structure",
+          "rationale": "This is the amino-acid sequence."
+        },
+        {
+          "text": "Quaternary structure",
+          "rationale": "It concerns organisation of multiple polypeptide chains."
+        },
+        {
+          "text": "Secondary structure",
+          "rationale": "This concerns local motifs such as helices and sheets."
+        },
+        {
+          "text": "Tertiary structure alone",
+          "rationale": "This principally describes three-dimensional folding of one chain."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c111",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-biomolecules",
+      "conceptId": "neet-bio-biomolecules-04",
+      "stem": "Which enzyme class catalyses bond cleavage using water?",
+      "choices": [
+        {
+          "text": "Ligases",
+          "rationale": "These join molecules using energy coupling."
+        },
+        {
+          "text": "Transferases",
+          "rationale": "These transfer functional groups."
+        },
+        {
+          "text": "Hydrolases",
+          "rationale": "Hydrolysis uses water to break chemical bonds."
+        },
+        {
+          "text": "Isomerases",
+          "rationale": "These catalyse intramolecular rearrangements."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c112",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-biomolecules",
+      "conceptId": "neet-bio-biomolecules-05",
+      "stem": "Why can an enzyme have an optimum pH for activity?",
+      "choices": [
+        {
+          "text": "pH directly changes every atomic number",
+          "rationale": "Nuclear identity does not change with pH."
+        },
+        {
+          "text": "All enzymes function identically at every pH",
+          "rationale": "Different enzymes have different activity profiles."
+        },
+        {
+          "text": "The substrate is always destroyed at optimum pH",
+          "rationale": "Optimal pH supports reaction activity, not universal substrate destruction."
+        },
+        {
+          "text": "Ionisation of catalytic residues and protein conformation depend on pH",
+          "rationale": "Suitable protonation states support substrate binding and catalysis."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c113",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell-division",
+      "conceptId": "neet-bio-cell-division-01",
+      "stem": "A diploid cell contains 4 pg DNA in G1. How much nuclear DNA does it contain after normal completion of S phase before division?",
+      "choices": [
+        {
+          "text": "8 pg",
+          "rationale": "Genome replication doubles DNA content."
+        },
+        {
+          "text": "2 pg",
+          "rationale": "DNA is not halved during S phase."
+        },
+        {
+          "text": "4 pg",
+          "rationale": "This ignores DNA synthesis."
+        },
+        {
+          "text": "16 pg",
+          "rationale": "One replication doubles rather than quadruples DNA."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c114",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell-division",
+      "conceptId": "neet-bio-cell-division-02",
+      "stem": "What event marks the onset of ordinary mitotic anaphase?",
+      "choices": [
+        {
+          "text": "Homologues pair as bivalents",
+          "rationale": "This is characteristic of meiosis I."
+        },
+        {
+          "text": "Sister chromatids separate and move toward opposite poles",
+          "rationale": "Cohesion is released and daughter chromosomes segregate."
+        },
+        {
+          "text": "The genome first replicates",
+          "rationale": "Replication occurs in S phase."
+        },
+        {
+          "text": "The nucleolus forms before spindle assembly",
+          "rationale": "Nucleolar reorganisation is not the defining anaphase event."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c115",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell-division",
+      "conceptId": "neet-bio-cell-division-03",
+      "stem": "During which meiotic prophase I substage does crossing over conventionally occur between paired homologues?",
+      "choices": [
+        {
+          "text": "Leptotene only",
+          "rationale": "Chromosomes begin condensing during leptotene."
+        },
+        {
+          "text": "Diakinesis only",
+          "rationale": "Chiasmata are evident and terminalisation progresses later."
+        },
+        {
+          "text": "Pachytene",
+          "rationale": "Synapsed homologues undergo recombination during pachytene in textbook staging."
+        },
+        {
+          "text": "Anaphase II",
+          "rationale": "Sister chromatids separate at this stage."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c116",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptId": "neet-bio-photosynthesis-01",
+      "stem": "Which chlorophyll is conventionally regarded as the primary reaction-centre pigment of oxygenic photosynthesis?",
+      "choices": [
+        {
+          "text": "Chlorophyll b exclusively",
+          "rationale": "It is an accessory pigment in green plants."
+        },
+        {
+          "text": "Xanthophyll exclusively",
+          "rationale": "These carotenoids assist light harvesting and protection."
+        },
+        {
+          "text": "Anthocyanin",
+          "rationale": "This is not the primary reaction-centre pigment."
+        },
+        {
+          "text": "Chlorophyll a",
+          "rationale": "It participates directly in reaction centres of photosystems I and II."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c117",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptId": "neet-bio-photosynthesis-02",
+      "stem": "Which photosystem directly receives electrons derived from the oxygen-evolving complex?",
+      "choices": [
+        {
+          "text": "Photosystem II",
+          "rationale": "Water oxidation supplies electrons to the PSII reaction-centre system."
+        },
+        {
+          "text": "Photosystem I exclusively",
+          "rationale": "PSI receives electrons through the electron transport chain in linear flow."
+        },
+        {
+          "text": "Calvin cycle",
+          "rationale": "This consumes ATP and NADPH rather than accepting water-derived electrons directly."
+        },
+        {
+          "text": "Mitochondrial complex IV",
+          "rationale": "This participates in respiration."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c118",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptId": "neet-bio-photosynthesis-05",
+      "stem": "Which stable three-carbon product is formed immediately following Rubisco carboxylation and cleavage of the unstable six-carbon intermediate in C3 plants?",
+      "choices": [
+        {
+          "text": "Oxaloacetate",
+          "rationale": "This is the initial product of PEP carboxylase in C4 fixation."
+        },
+        {
+          "text": "3-phosphoglycerate",
+          "rationale": "The intermediate yields two molecules of 3-PGA."
+        },
+        {
+          "text": "Glucose directly",
+          "rationale": "Sugar synthesis follows several downstream steps."
+        },
+        {
+          "text": "Acetyl-CoA",
+          "rationale": "This is central to respiratory metabolism."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c119",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptId": "neet-bio-photosynthesis-07",
+      "stem": "Why does high internal CO2 concentration around Rubisco in typical C4 bundle-sheath cells reduce photorespiration?",
+      "choices": [
+        {
+          "text": "It stops all light reactions",
+          "rationale": "C4 photosynthesis still requires light-driven energy."
+        },
+        {
+          "text": "It eliminates Rubisco from the Calvin cycle",
+          "rationale": "Rubisco remains necessary for the Calvin cycle."
+        },
+        {
+          "text": "It favours Rubisco carboxylation relative to oxygenation",
+          "rationale": "The CO2 concentrating mechanism improves the substrate competition."
+        },
+        {
+          "text": "It converts oxygen into nitrogen",
+          "rationale": "The mechanism alters gas concentration, not element identity."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c120",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-plant-respiration",
+      "conceptId": "neet-bio-plant-respiration-02",
+      "stem": "What is the conventional net product count of glycolysis from one glucose before pyruvate oxidation?",
+      "choices": [
+        {
+          "text": "One pyruvate and six ATP",
+          "rationale": "Glucose splits into two three-carbon products."
+        },
+        {
+          "text": "Two acetyl-CoA and no ATP",
+          "rationale": "Acetyl-CoA formation follows glycolysis."
+        },
+        {
+          "text": "Six CO2 and no reducing equivalents",
+          "rationale": "Complete oxidation requires later pathways."
+        },
+        {
+          "text": "Two pyruvate, two net ATP and two NADH",
+          "rationale": "This is the standard glycolytic stoichiometry."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c121",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-plant-respiration",
+      "conceptId": "neet-bio-plant-respiration-03",
+      "stem": "What is a major purpose of regenerating NAD⁺ during fermentation?",
+      "choices": [
+        {
+          "text": "Allow glycolysis to continue when respiratory reoxidation of NADH is limited",
+          "rationale": "Glycolysis requires oxidised NAD⁺ at a key oxidation step."
+        },
+        {
+          "text": "Produce molecular oxygen from pyruvate",
+          "rationale": "Fermentation does not release oxygen this way."
+        },
+        {
+          "text": "Replace glucose with DNA",
+          "rationale": "These are unrelated processes."
+        },
+        {
+          "text": "Directly supply all ATP through the NADH reduction step",
+          "rationale": "ATP is generated in glycolysis, not directly by NAD⁺ regeneration."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c122",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-plant-respiration",
+      "conceptId": "neet-bio-plant-respiration-05",
+      "stem": "What directly drives ATP synthase during oxidative phosphorylation?",
+      "choices": [
+        {
+          "text": "A gradient of nuclear DNA across the outer membrane",
+          "rationale": "DNA is not the coupling ion."
+        },
+        {
+          "text": "An electrochemical proton gradient across the inner mitochondrial membrane",
+          "rationale": "Proton flow through ATP synthase powers ATP formation."
+        },
+        {
+          "text": "Direct cleavage of every glucose molecule within ATP synthase",
+          "rationale": "ATP synthase is powered by a gradient, not glucose cleavage."
+        },
+        {
+          "text": "Oxygen bubbling into cytoplasm",
+          "rationale": "Oxygen acts as electron acceptor, not mechanical turbine fluid."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c123",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-plant-respiration",
+      "conceptId": "neet-bio-plant-respiration-07",
+      "stem": "Why is respiration described as an amphibolic pathway?",
+      "choices": [
+        {
+          "text": "It occurs only in amphibians",
+          "rationale": "The term refers to metabolic roles."
+        },
+        {
+          "text": "It produces no energy",
+          "rationale": "Respiration supports cellular energy metabolism."
+        },
+        {
+          "text": "Its intermediates participate in both degradation and biosynthesis",
+          "rationale": "Respiratory metabolites feed anabolic and catabolic routes."
+        },
+        {
+          "text": "It always destroys all biosynthetic intermediates",
+          "rationale": "Intermediates can be diverted toward biosynthesis."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c124",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-plant-development",
+      "conceptId": "neet-bio-plant-development-01",
+      "stem": "Why may a viable dormant seed fail to germinate even when water is supplied?",
+      "choices": [
+        {
+          "text": "Every viable seed germinates instantly upon water contact",
+          "rationale": "Dormancy can prevent immediate germination."
+        },
+        {
+          "text": "Seed viability means the embryo is dead",
+          "rationale": "Viability implies capacity for living development."
+        },
+        {
+          "text": "All seeds require complete absence of oxygen",
+          "rationale": "Many germinating seeds need oxygen for respiration."
+        },
+        {
+          "text": "Other dormancy-breaking cues or suitable temperature and oxygen may be required",
+          "rationale": "Water alone may not remove physiological or physical dormancy."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c125",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-plant-development",
+      "conceptId": "neet-bio-plant-development-02",
+      "stem": "What is typically the most rapid phase of growth in the middle of a sigmoid growth curve?",
+      "choices": [
+        {
+          "text": "Log or exponential-like growth phase",
+          "rationale": "The steep middle portion reflects rapid growth under favourable conditions."
+        },
+        {
+          "text": "Initial lag phase",
+          "rationale": "Growth is relatively slow initially."
+        },
+        {
+          "text": "Final stationary phase",
+          "rationale": "Growth slows as limits are reached."
+        },
+        {
+          "text": "A phase with zero growth at every point",
+          "rationale": "The curve contains an increasing region."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c126",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-plant-development",
+      "conceptId": "neet-bio-plant-development-05",
+      "stem": "Which growth regulator is often associated with apical dominance and promotion of cell elongation in shoots?",
+      "choices": [
+        {
+          "text": "Ethylene exclusively",
+          "rationale": "Ethylene is prominently associated with ripening and stress responses."
+        },
+        {
+          "text": "Auxin",
+          "rationale": "Auxin signalling from the shoot apex contributes to elongation and lateral bud regulation."
+        },
+        {
+          "text": "Abscisic acid exclusively",
+          "rationale": "ABA is associated with stress and dormancy."
+        },
+        {
+          "text": "Cytokinin exclusively",
+          "rationale": "Cytokinins can promote lateral bud growth."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c127",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-breathing",
+      "conceptId": "neet-bio-breathing-02",
+      "stem": "Why is the trachea supported by cartilaginous rings in humans?",
+      "choices": [
+        {
+          "text": "They perform all alveolar gas exchange",
+          "rationale": "The alveoli are the main gas-exchange surfaces."
+        },
+        {
+          "text": "They secrete all circulating haemoglobin",
+          "rationale": "Haemoglobin is produced by erythroid cells."
+        },
+        {
+          "text": "They help prevent airway collapse while permitting airflow",
+          "rationale": "Cartilage provides mechanical support to conducting airways."
+        },
+        {
+          "text": "They connect pulmonary arteries directly to veins",
+          "rationale": "Airways and blood vessels are distinct systems."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c128",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-breathing",
+      "conceptId": "neet-bio-breathing-04",
+      "stem": "A person's tidal volume is 0.50 L and respiratory rate is 12 breaths/min. What is total minute ventilation, ignoring dead-space correction?",
+      "choices": [
+        {
+          "text": "0.042 L/min",
+          "rationale": "This divides instead of multiplying."
+        },
+        {
+          "text": "12 L/min",
+          "rationale": "This treats each breath as one litre."
+        },
+        {
+          "text": "24 L/min",
+          "rationale": "The supplied tidal volume is half a litre."
+        },
+        {
+          "text": "6 L/min",
+          "rationale": "Minute ventilation=tidal volume×frequency."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c129",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-breathing",
+      "conceptId": "neet-bio-breathing-05",
+      "stem": "What promotes oxygen loading onto haemoglobin in the pulmonary capillaries under ordinary conditions?",
+      "choices": [
+        {
+          "text": "Higher oxygen partial pressure in alveolar air than entering venous blood",
+          "rationale": "The gradient supports diffusion into blood and haemoglobin binding."
+        },
+        {
+          "text": "A lower alveolar oxygen partial pressure than blood",
+          "rationale": "This would oppose the usual oxygen uptake gradient."
+        },
+        {
+          "text": "Complete absence of haemoglobin",
+          "rationale": "Haemoglobin is a major oxygen carrier."
+        },
+        {
+          "text": "Elimination of every capillary",
+          "rationale": "Perfusion is needed for transport."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c130",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-breathing",
+      "conceptId": "neet-bio-breathing-06",
+      "stem": "Which respiratory regulatory centre is principally associated with automatic breathing rhythm in the textbook human model?",
+      "choices": [
+        {
+          "text": "Cerebral occipital cortex alone",
+          "rationale": "This is primarily associated with visual processing."
+        },
+        {
+          "text": "Medulla oblongata",
+          "rationale": "Brainstem respiratory networks generate and regulate breathing rhythms."
+        },
+        {
+          "text": "Pancreatic islets",
+          "rationale": "They regulate blood glucose."
+        },
+        {
+          "text": "Adrenal medulla alone",
+          "rationale": "It releases catecholamines but is not the primary rhythm generator."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c131",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-circulation",
+      "conceptId": "neet-bio-circulation-01",
+      "stem": "Which plasma protein plays a major role in maintaining plasma colloid osmotic pressure?",
+      "choices": [
+        {
+          "text": "Haemoglobin in healthy plasma as the principal protein",
+          "rationale": "Haemoglobin is mainly inside red cells."
+        },
+        {
+          "text": "Insulin as the most abundant plasma protein",
+          "rationale": "Insulin occurs at much lower concentrations."
+        },
+        {
+          "text": "Albumin",
+          "rationale": "Its abundance contributes substantially to oncotic pressure."
+        },
+        {
+          "text": "Fibrin as the dominant soluble protein",
+          "rationale": "Fibrin forms clots; fibrinogen is soluble."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c132",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-circulation",
+      "conceptId": "neet-bio-circulation-03",
+      "stem": "Which blood vessels usually contain valves that help limit backflow in the limbs?",
+      "choices": [
+        {
+          "text": "Arteries throughout their length",
+          "rationale": "Arteries generally lack such valves along their length."
+        },
+        {
+          "text": "Capillaries",
+          "rationale": "These exchange substances through thin walls."
+        },
+        {
+          "text": "Pulmonary alveoli",
+          "rationale": "These are air spaces, not veins."
+        },
+        {
+          "text": "Veins",
+          "rationale": "Many limb veins use valves to assist return against gravity."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c133",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-circulation",
+      "conceptId": "neet-bio-circulation-04",
+      "stem": "What initiates the normal heartbeat in the human cardiac conduction system?",
+      "choices": [
+        {
+          "text": "Sinoatrial node",
+          "rationale": "The SA node normally generates pacemaker impulses."
+        },
+        {
+          "text": "Aortic valve",
+          "rationale": "This is a mechanical valve."
+        },
+        {
+          "text": "Left ventricular wall exclusively without conduction system",
+          "rationale": "The normal impulse originates in the SA node."
+        },
+        {
+          "text": "Pulmonary vein as the only pacemaker",
+          "rationale": "Pulmonary veins return blood; normal rhythm originates elsewhere."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c134",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-circulation",
+      "conceptId": "neet-bio-circulation-05",
+      "stem": "Which ECG component conventionally corresponds to ventricular repolarisation?",
+      "choices": [
+        {
+          "text": "P wave",
+          "rationale": "This mainly represents atrial depolarisation."
+        },
+        {
+          "text": "T wave",
+          "rationale": "It represents the main ventricular repolarisation event."
+        },
+        {
+          "text": "QRS complex",
+          "rationale": "This mainly represents ventricular depolarisation."
+        },
+        {
+          "text": "PR interval alone",
+          "rationale": "This includes atrial activation and conduction delay."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c135",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-circulation",
+      "conceptId": "neet-bio-circulation-06",
+      "stem": "Why is mammalian circulation called double circulation?",
+      "choices": [
+        {
+          "text": "All blood remains within one ventricle",
+          "rationale": "The mammalian heart has two ventricles."
+        },
+        {
+          "text": "Two separate blood types never connect",
+          "rationale": "Circulation is continuous."
+        },
+        {
+          "text": "Blood passes through the heart twice during a complete pulmonary-systemic circuit",
+          "rationale": "Pulmonary and systemic circuits are arranged in series through the heart."
+        },
+        {
+          "text": "Blood passes through exactly two capillaries in a lifetime",
+          "rationale": "The term concerns circuit organisation."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c136",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-excretion",
+      "conceptId": "neet-bio-excretion-01",
+      "stem": "Which principal nitrogenous waste is characteristic of adult humans?",
+      "choices": [
+        {
+          "text": "Uric acid as the only major nitrogenous waste",
+          "rationale": "Uric acid is excreted but is not the principal nitrogen waste."
+        },
+        {
+          "text": "Ammonia exclusively",
+          "rationale": "Ammonia is toxic and much is converted to urea."
+        },
+        {
+          "text": "Carbon dioxide as the nitrogenous product",
+          "rationale": "CO2 contains no nitrogen."
+        },
+        {
+          "text": "Urea",
+          "rationale": "Humans convert much nitrogenous waste into urea for excretion."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c137",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-excretion",
+      "conceptId": "neet-bio-excretion-02",
+      "stem": "Which nephron segment begins directly after Bowman's capsule?",
+      "choices": [
+        {
+          "text": "Proximal convoluted tubule",
+          "rationale": "Glomerular filtrate flows into the PCT."
+        },
+        {
+          "text": "Distal convoluted tubule",
+          "rationale": "This lies later in the nephron."
+        },
+        {
+          "text": "Collecting duct",
+          "rationale": "This receives fluid after distal segments."
+        },
+        {
+          "text": "Ureter",
+          "rationale": "This carries urine from the kidney."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c138",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-excretion",
+      "conceptId": "neet-bio-excretion-04",
+      "stem": "Why is the descending thin limb of Henle important in concentrating tubular fluid?",
+      "choices": [
+        {
+          "text": "It actively pumps out all proteins from blood",
+          "rationale": "That is not its function."
+        },
+        {
+          "text": "It is relatively permeable to water, allowing water movement into hyperosmotic interstitium",
+          "rationale": "Water exit concentrates tubular fluid under the usual gradient."
+        },
+        {
+          "text": "It is completely impermeable to water",
+          "rationale": "The descending thin limb is typically water permeable."
+        },
+        {
+          "text": "It receives blood directly from the aorta as urine",
+          "rationale": "Tubular fluid originates from glomerular filtration."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c139",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-excretion",
+      "conceptId": "neet-bio-excretion-05",
+      "stem": "Which enzyme initiates the renin–angiotensin cascade by cleaving angiotensinogen?",
+      "choices": [
+        {
+          "text": "Pepsin",
+          "rationale": "This is a digestive protease."
+        },
+        {
+          "text": "Amylase",
+          "rationale": "This hydrolyses starch."
+        },
+        {
+          "text": "Renin",
+          "rationale": "Renin released by juxtaglomerular cells forms angiotensin I from angiotensinogen."
+        },
+        {
+          "text": "Insulin",
+          "rationale": "This is a glucose-regulating hormone."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c140",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-movement",
+      "conceptId": "neet-bio-movement-01",
+      "stem": "Which human cell commonly uses amoeboid movement for migration?",
+      "choices": [
+        {
+          "text": "Mature erythrocyte as the typical crawling immune cell",
+          "rationale": "Red cells transport gases and do not normally crawl this way."
+        },
+        {
+          "text": "Osteocyte trapped in bone matrix",
+          "rationale": "Osteocytes reside in lacunae."
+        },
+        {
+          "text": "Lens fibre cell exclusively",
+          "rationale": "Lens fibres are not the typical amoeboid cells."
+        },
+        {
+          "text": "Leukocyte",
+          "rationale": "Many white cells move by actin-based changes in shape."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c141",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-movement",
+      "conceptId": "neet-bio-movement-02",
+      "stem": "What exposes myosin-binding sites on actin during skeletal muscle activation?",
+      "choices": [
+        {
+          "text": "Calcium binding to troponin causes tropomyosin displacement",
+          "rationale": "This regulatory shift permits cross-bridge formation."
+        },
+        {
+          "text": "Calcium removes every myosin filament",
+          "rationale": "Filaments remain in the sarcomere."
+        },
+        {
+          "text": "ATP destroys all actin",
+          "rationale": "ATP supports the cross-bridge cycle."
+        },
+        {
+          "text": "Sodium converts troponin into DNA",
+          "rationale": "No such conversion occurs."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c142",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-movement",
+      "conceptId": "neet-bio-movement-04",
+      "stem": "Which type of synovial joint is represented by the elbow's main flexion-extension articulation?",
+      "choices": [
+        {
+          "text": "Ball-and-socket joint",
+          "rationale": "This permits multiaxial motion at hip or shoulder."
+        },
+        {
+          "text": "Hinge joint",
+          "rationale": "It primarily permits movement about one main axis."
+        },
+        {
+          "text": "Pivot joint exclusively",
+          "rationale": "Pivot joints chiefly permit rotation around an axis."
+        },
+        {
+          "text": "Fibrous suture",
+          "rationale": "Sutures are relatively immovable."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c143",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-neural-control",
+      "conceptId": "neet-bio-neural-control-01",
+      "stem": "Which neuronal structure generally receives many synaptic inputs from other neurons?",
+      "choices": [
+        {
+          "text": "Myelin as the sole input structure",
+          "rationale": "Myelin insulates axons."
+        },
+        {
+          "text": "Axon terminal as the sole input region",
+          "rationale": "Axon terminals principally transmit signals onward."
+        },
+        {
+          "text": "Dendrites",
+          "rationale": "Dendrites provide branched receptive surfaces."
+        },
+        {
+          "text": "Nuclear envelope as the main synapse",
+          "rationale": "Synaptic receptors usually occur on cell membranes."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c144",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-neural-control",
+      "conceptId": "neet-bio-neural-control-02",
+      "stem": "Which brain region is important for coordinating voluntary movement and balance?",
+      "choices": [
+        {
+          "text": "Pituitary gland exclusively",
+          "rationale": "Pituitary regulates endocrine axes."
+        },
+        {
+          "text": "Thyroid gland",
+          "rationale": "Thyroid produces hormones."
+        },
+        {
+          "text": "Adrenal cortex",
+          "rationale": "This is an endocrine structure."
+        },
+        {
+          "text": "Cerebellum",
+          "rationale": "It contributes to coordination, timing and postural control."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c145",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-neural-control",
+      "conceptId": "neet-bio-neural-control-03",
+      "stem": "What contributes directly to repolarisation after the rising phase of a typical neuronal action potential?",
+      "choices": [
+        {
+          "text": "Increased potassium permeability and potassium efflux",
+          "rationale": "Outward K⁺ current helps restore negative membrane potential."
+        },
+        {
+          "text": "Sustained inward sodium current as sole mechanism",
+          "rationale": "That would maintain depolarisation."
+        },
+        {
+          "text": "Immediate loss of every ion from the cell",
+          "rationale": "Membrane currents involve small ion movements."
+        },
+        {
+          "text": "DNA replication in axonal membrane",
+          "rationale": "Action potentials arise from ion conductance changes."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c146",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-endocrine-control",
+      "conceptId": "neet-bio-endocrine-control-01",
+      "stem": "Which anterior pituitary hormone stimulates thyroid follicular hormone production?",
+      "choices": [
+        {
+          "text": "ACTH",
+          "rationale": "This primarily stimulates adrenal cortex."
+        },
+        {
+          "text": "TSH",
+          "rationale": "Thyroid-stimulating hormone regulates thyroid activity."
+        },
+        {
+          "text": "FSH",
+          "rationale": "This acts in reproductive physiology."
+        },
+        {
+          "text": "Oxytocin",
+          "rationale": "This is released by posterior pituitary and has other functions."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c147",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-endocrine-control",
+      "conceptId": "neet-bio-endocrine-control-02",
+      "stem": "What role does iodine play in thyroid hormone synthesis?",
+      "choices": [
+        {
+          "text": "It replaces every calcium ion in bone",
+          "rationale": "Iodine is not a substitute for skeletal calcium."
+        },
+        {
+          "text": "It is the principal monomer of all proteins",
+          "rationale": "Proteins are built from amino acids."
+        },
+        {
+          "text": "It is incorporated into thyroid hormones T3 and T4",
+          "rationale": "Iodinated tyrosine derivatives form these hormones."
+        },
+        {
+          "text": "It is used exclusively to produce insulin",
+          "rationale": "Insulin is a peptide hormone."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c148",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-endocrine-control",
+      "conceptId": "neet-bio-endocrine-control-03",
+      "stem": "Which pancreatic cells are the principal source of insulin?",
+      "choices": [
+        {
+          "text": "Alpha cells",
+          "rationale": "These principally secrete glucagon."
+        },
+        {
+          "text": "Delta cells",
+          "rationale": "These produce somatostatin."
+        },
+        {
+          "text": "Acinar cells",
+          "rationale": "These primarily secrete digestive enzymes."
+        },
+        {
+          "text": "Beta cells",
+          "rationale": "Islet beta cells produce and secrete insulin."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c149",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-endocrine-control",
+      "conceptId": "neet-bio-endocrine-control-05",
+      "stem": "Which condition is associated with insufficient insulin action causing persistent elevated blood glucose?",
+      "choices": [
+        {
+          "text": "Diabetes mellitus",
+          "rationale": "Insulin deficiency or resistance can impair blood glucose regulation."
+        },
+        {
+          "text": "Diabetes insipidus",
+          "rationale": "This concerns water regulation and ADH pathways."
+        },
+        {
+          "text": "Myasthenia gravis",
+          "rationale": "This affects neuromuscular transmission."
+        },
+        {
+          "text": "Osteomalacia exclusively",
+          "rationale": "This concerns bone mineralisation."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}

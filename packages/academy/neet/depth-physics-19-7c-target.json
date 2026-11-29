@@ -1,0 +1,2181 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-physics-c043",
+      "subject": "physics",
+      "unitId": "neet26-physics-01",
+      "conceptId": "physics-significant-figures",
+      "stem": "A length is recorded as 2.50 m and multiplied by a width of 1.2 m. To the appropriate significant figures, what area should be reported?",
+      "choices": [
+        {
+          "text": "3.000 m²",
+          "rationale": "This overstates the precision."
+        },
+        {
+          "text": "3 m²",
+          "rationale": "This retains only one significant figure."
+        },
+        {
+          "text": "3.0 m²",
+          "rationale": "The product is 3.00, rounded to two significant figures."
+        },
+        {
+          "text": "30 m²",
+          "rationale": "The decimal place is incorrect."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c044",
+      "subject": "physics",
+      "unitId": "neet26-physics-01",
+      "conceptId": "physics-dimensional-formula",
+      "stem": "What are the dimensions of Planck's constant h?",
+      "choices": [
+        {
+          "text": "ML²T⁻²",
+          "rationale": "These are energy dimensions."
+        },
+        {
+          "text": "MLT⁻¹",
+          "rationale": "These are momentum dimensions."
+        },
+        {
+          "text": "MT⁻²",
+          "rationale": "These are surface tension dimensions."
+        },
+        {
+          "text": "ML²T⁻¹",
+          "rationale": "h has units of energy multiplied by time."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c045",
+      "subject": "physics",
+      "unitId": "neet26-physics-01",
+      "conceptId": "physics-measurement-error",
+      "stem": "A scale reading is 6.4 cm with a positive zero error of 0.2 cm. What corrected length is obtained?",
+      "choices": [
+        {
+          "text": "6.2 cm",
+          "rationale": "Subtract the positive zero error from the observation."
+        },
+        {
+          "text": "6.6 cm",
+          "rationale": "This adds rather than subtracts the error."
+        },
+        {
+          "text": "6.4 cm",
+          "rationale": "The reading needs correction."
+        },
+        {
+          "text": "0.2 cm",
+          "rationale": "This is the error, not the length."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c046",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-constant-acceleration",
+      "stem": "A car moving at 20 m/s brakes uniformly to rest over 50 m. What is the magnitude of deceleration?",
+      "choices": [
+        {
+          "text": "2 m/s²",
+          "rationale": "This would require 100 m to stop."
+        },
+        {
+          "text": "4 m/s²",
+          "rationale": "Use 0=20²−2a×50."
+        },
+        {
+          "text": "8 m/s²",
+          "rationale": "This would stop the car in 25 m."
+        },
+        {
+          "text": "10 m/s²",
+          "rationale": "The given motion does not specify free fall."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c047",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-motion-graphs",
+      "stem": "A particle's acceleration-time graph is constant at −2 m/s² for 3 s. If initial velocity is 9 m/s, what is final velocity?",
+      "choices": [
+        {
+          "text": "15 m/s",
+          "rationale": "This reverses the sign of acceleration."
+        },
+        {
+          "text": "−6 m/s",
+          "rationale": "This is change in velocity alone."
+        },
+        {
+          "text": "3 m/s",
+          "rationale": "Velocity change is signed area −6 m/s."
+        },
+        {
+          "text": "−3 m/s",
+          "rationale": "The particle still moves in the initial direction."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c048",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-projectile",
+      "stem": "At the highest point of ideal projectile motion after an upward oblique launch, which statement about the velocity components is correct?",
+      "choices": [
+        {
+          "text": "Both components are zero",
+          "rationale": "The horizontal component remains nonzero for an oblique launch."
+        },
+        {
+          "text": "Horizontal component is zero; vertical component is nonzero",
+          "rationale": "The vertical component vanishes at the apex, not the horizontal component."
+        },
+        {
+          "text": "Both components are nonzero",
+          "rationale": "The vertical component is momentarily zero at the apex."
+        },
+        {
+          "text": "Horizontal component is nonzero; vertical component is zero",
+          "rationale": "Without air resistance, horizontal velocity is constant while vertical velocity reaches zero at the highest point."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c049",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-relative-circular-motion",
+      "stem": "A point on a wheel of radius 0.4 m rotates with angular speed 5 rad/s. What is its tangential speed?",
+      "choices": [
+        {
+          "text": "2 m/s",
+          "rationale": "v=rω=0.4×5."
+        },
+        {
+          "text": "12.5 m/s",
+          "rationale": "This divides angular speed by radius."
+        },
+        {
+          "text": "0.08 m/s",
+          "rationale": "This divides radius by angular speed."
+        },
+        {
+          "text": "5 m/s",
+          "rationale": "Angular and linear speed have distinct units."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c050",
+      "subject": "physics",
+      "unitId": "neet26-physics-03",
+      "conceptId": "physics-friction",
+      "stem": "A stationary block is on a rough incline at the angle of repose θ. Which relation holds for limiting static friction?",
+      "choices": [
+        {
+          "text": "μs=sinθ",
+          "rationale": "This omits the normal-force cosine term."
+        },
+        {
+          "text": "μs=tanθ",
+          "rationale": "At impending slip mg sinθ=μs mg cosθ."
+        },
+        {
+          "text": "μs=cosθ",
+          "rationale": "This reverses the component relationship."
+        },
+        {
+          "text": "μs=1/tanθ",
+          "rationale": "This inverts the correct ratio."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c051",
+      "subject": "physics",
+      "unitId": "neet26-physics-03",
+      "conceptId": "physics-momentum-impulse",
+      "stem": "A 0.10 kg ball initially at rest experiences a constant 5 N force for 0.20 s. What final speed results?",
+      "choices": [
+        {
+          "text": "1 m/s",
+          "rationale": "One is the impulse numerically, not speed."
+        },
+        {
+          "text": "0.1 m/s",
+          "rationale": "The mass must be divided into impulse."
+        },
+        {
+          "text": "10 m/s",
+          "rationale": "Impulse=1 N s; v=1/0.10."
+        },
+        {
+          "text": "25 m/s",
+          "rationale": "This divides force by duration."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c052",
+      "subject": "physics",
+      "unitId": "neet26-physics-03",
+      "conceptId": "physics-newton-dynamics",
+      "stem": "Two masses 3 kg and 2 kg hang over a frictionless light pulley on a light string. With g=10 m/s², what common acceleration magnitude results?",
+      "choices": [
+        {
+          "text": "10 m/s²",
+          "rationale": "Both masses constrain each other's motion."
+        },
+        {
+          "text": "5 m/s²",
+          "rationale": "This uses an incorrect effective mass."
+        },
+        {
+          "text": "1 m/s²",
+          "rationale": "The net force is 10 N rather than 5 N."
+        },
+        {
+          "text": "2 m/s²",
+          "rationale": "Driving force 10 N divided by total mass 5 kg."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c053",
+      "subject": "physics",
+      "unitId": "neet26-physics-03",
+      "conceptId": "physics-centripetal-dynamics",
+      "stem": "A stone moves in a horizontal circle at constant speed. What is the angle between its instantaneous velocity and centripetal acceleration?",
+      "choices": [
+        {
+          "text": "90°",
+          "rationale": "Velocity is tangent and acceleration points radially inward."
+        },
+        {
+          "text": "0°",
+          "rationale": "That would mean acceleration along motion."
+        },
+        {
+          "text": "180°",
+          "rationale": "That would mean acceleration directly opposite motion."
+        },
+        {
+          "text": "45°",
+          "rationale": "Circular geometry gives perpendicular vectors."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c054",
+      "subject": "physics",
+      "unitId": "neet26-physics-04",
+      "conceptId": "physics-work-power",
+      "stem": "A force of 10 N acts at 60° to a straight displacement of 5 m. What work is done by the force?",
+      "choices": [
+        {
+          "text": "50 J",
+          "rationale": "This assumes parallel force and displacement."
+        },
+        {
+          "text": "25 J",
+          "rationale": "W=Fs cos60°."
+        },
+        {
+          "text": "43.3 J",
+          "rationale": "This uses sin60° instead of cos60°."
+        },
+        {
+          "text": "0 J",
+          "rationale": "The force has a nonzero displacement component."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c055",
+      "subject": "physics",
+      "unitId": "neet26-physics-04",
+      "conceptId": "physics-spring-vertical-energy",
+      "stem": "A vertical ideal spring extends 0.05 m under a stationary 1 kg mass. With g=10 m/s², what is the spring constant?",
+      "choices": [
+        {
+          "text": "0.5 N/m",
+          "rationale": "This multiplies force by extension."
+        },
+        {
+          "text": "20 N/m",
+          "rationale": "A factor of ten is missing."
+        },
+        {
+          "text": "200 N/m",
+          "rationale": "Static balance gives k=mg/x=10/0.05."
+        },
+        {
+          "text": "100 N/m",
+          "rationale": "The stated extension is 5 cm, not 10 cm."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c056",
+      "subject": "physics",
+      "unitId": "neet26-physics-04",
+      "conceptId": "physics-collisions",
+      "stem": "A moving cart of mass 2m collides elastically head-on with a stationary cart of mass m. If initial speed is u, what is the lighter cart's final velocity?",
+      "choices": [
+        {
+          "text": "2u/3",
+          "rationale": "This is not the lighter cart's velocity."
+        },
+        {
+          "text": "u/3",
+          "rationale": "This is the heavier cart's final velocity."
+        },
+        {
+          "text": "2u",
+          "rationale": "That is approached for a much heavier incident mass."
+        },
+        {
+          "text": "4u/3",
+          "rationale": "The one-dimensional elastic formula gives 2(2m)u/(3m)."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c057",
+      "subject": "physics",
+      "unitId": "neet26-physics-04",
+      "conceptId": "physics-energy-balance",
+      "stem": "An object is moved around a closed path in a uniform gravitational field. What is the net work by gravity?",
+      "choices": [
+        {
+          "text": "Zero",
+          "rationale": "Gravity is conservative; initial and final heights coincide."
+        },
+        {
+          "text": "Positive for every closed path",
+          "rationale": "Work depends on height difference, not path length."
+        },
+        {
+          "text": "Negative for every closed path",
+          "rationale": "The net potential change is zero."
+        },
+        {
+          "text": "Equal to weight times total path length",
+          "rationale": "That ignores the direction of gravity."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c058",
+      "subject": "physics",
+      "unitId": "neet26-physics-05",
+      "conceptId": "physics-centre-mass",
+      "stem": "Two identical point masses are at coordinates (0,0) and (6,8) m. What is the distance of their centre of mass from the origin?",
+      "choices": [
+        {
+          "text": "7 m",
+          "rationale": "Coordinates cannot be added to obtain distance."
+        },
+        {
+          "text": "5 m",
+          "rationale": "Centre coordinates are (3,4); distance is √(9+16)."
+        },
+        {
+          "text": "10 m",
+          "rationale": "This is the separation between masses."
+        },
+        {
+          "text": "2 m",
+          "rationale": "The centre is halfway along the 10 m line."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c059",
+      "subject": "physics",
+      "unitId": "neet26-physics-05",
+      "conceptId": "physics-torque",
+      "stem": "A couple consists of opposite 12 N parallel forces whose lines of action are 0.5 m apart. What is its torque magnitude?",
+      "choices": [
+        {
+          "text": "0 N m",
+          "rationale": "Net force is zero but torque is nonzero."
+        },
+        {
+          "text": "12 N m",
+          "rationale": "Separation must be included."
+        },
+        {
+          "text": "6 N m",
+          "rationale": "Couple moment equals force times perpendicular separation."
+        },
+        {
+          "text": "24 N m",
+          "rationale": "Adding force magnitudes is not the couple moment."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c060",
+      "subject": "physics",
+      "unitId": "neet26-physics-05",
+      "conceptId": "physics-angular-motion",
+      "stem": "A solid body rotates at 4 rad/s and angular acceleration is 2 rad/s² for 3 s. What angular displacement occurs during this interval?",
+      "choices": [
+        {
+          "text": "30 rad",
+          "rationale": "This treats final angular speed as constant."
+        },
+        {
+          "text": "12 rad",
+          "rationale": "This ignores angular acceleration."
+        },
+        {
+          "text": "9 rad",
+          "rationale": "This counts only acceleration contribution."
+        },
+        {
+          "text": "21 rad",
+          "rationale": "θ=ω₀t+½αt²=12+9."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c061",
+      "subject": "physics",
+      "unitId": "neet26-physics-05",
+      "conceptId": "physics-rotational-inertia",
+      "stem": "A rigid body has moment of inertia 3 kg m² and angular speed 2 rad/s. What is rotational kinetic energy?",
+      "choices": [
+        {
+          "text": "6 J",
+          "rationale": "K=½Iω²=½×3×4."
+        },
+        {
+          "text": "12 J",
+          "rationale": "This omits the factor of one-half."
+        },
+        {
+          "text": "3 J",
+          "rationale": "This does not square angular speed."
+        },
+        {
+          "text": "9 J",
+          "rationale": "Moment of inertia is not squared."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c062",
+      "subject": "physics",
+      "unitId": "neet26-physics-06",
+      "conceptId": "physics-gravity-field",
+      "stem": "At altitude equal to Earth's radius above its surface, what is g relative to surface value g₀ in a spherical Earth model?",
+      "choices": [
+        {
+          "text": "g₀/2",
+          "rationale": "This uses linear inverse dependence."
+        },
+        {
+          "text": "g₀/4",
+          "rationale": "Distance from centre is 2R and field scales as 1/r²."
+        },
+        {
+          "text": "2g₀",
+          "rationale": "Gravity weakens with distance."
+        },
+        {
+          "text": "g₀",
+          "rationale": "Altitude changes the field."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c063",
+      "subject": "physics",
+      "unitId": "neet26-physics-06",
+      "conceptId": "physics-orbits",
+      "stem": "What is the sign of the total mechanical energy of a bound circular satellite orbit if potential energy is zero at infinity?",
+      "choices": [
+        {
+          "text": "Positive",
+          "rationale": "Positive total energy is not a bound Kepler orbit."
+        },
+        {
+          "text": "Zero",
+          "rationale": "Zero energy corresponds to escape threshold."
+        },
+        {
+          "text": "Negative",
+          "rationale": "For a circular orbit K=GMm/(2r) and U=−GMm/r."
+        },
+        {
+          "text": "It must equal positive kinetic energy",
+          "rationale": "Potential energy must be included."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c064",
+      "subject": "physics",
+      "unitId": "neet26-physics-06",
+      "conceptId": "physics-gravity-potential",
+      "stem": "A mass m moves slowly from radius R to 3R from a central mass M. What external work is required against gravity?",
+      "choices": [
+        {
+          "text": "GMm/(3R)",
+          "rationale": "This is magnitude of final potential energy alone."
+        },
+        {
+          "text": "−2GMm/(3R)",
+          "rationale": "External work increases potential energy."
+        },
+        {
+          "text": "3GMm/R",
+          "rationale": "The potential depends on reciprocal radius."
+        },
+        {
+          "text": "2GMm/(3R)",
+          "rationale": "ΔU=−GMm/(3R)+GMm/R."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c065",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-elasticity",
+      "stem": "Two wires of same material and length have radii r and 2r. Under identical tensile force, what is the extension ratio thin:thick?",
+      "choices": [
+        {
+          "text": "4:1",
+          "rationale": "Extension FL/(AY) is inversely proportional to cross-sectional area."
+        },
+        {
+          "text": "2:1",
+          "rationale": "Area scales as radius squared."
+        },
+        {
+          "text": "1:4",
+          "rationale": "The thinner wire extends more."
+        },
+        {
+          "text": "1:1",
+          "rationale": "The cross-sectional areas differ."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c066",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-fluid-pressure",
+      "stem": "A solid floats with 75% of its volume submerged in water. What is its mean density relative to water?",
+      "choices": [
+        {
+          "text": "1.33",
+          "rationale": "This inverts the fraction."
+        },
+        {
+          "text": "0.75",
+          "rationale": "Buoyancy balance gives ρsolid/ρwater=Vsub/Vtotal."
+        },
+        {
+          "text": "1.0",
+          "rationale": "Equal density would require complete submergence for neutral buoyancy."
+        },
+        {
+          "text": "0.25",
+          "rationale": "This is the above-water fraction."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c067",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-surface-tension",
+      "stem": "For a spherical liquid drop of radius r with surface tension γ, what is the excess internal pressure?",
+      "choices": [
+        {
+          "text": "4γ/r",
+          "rationale": "This is the usual thin soap-bubble result with two surfaces."
+        },
+        {
+          "text": "γ/r²",
+          "rationale": "This has incorrect pressure dimensions."
+        },
+        {
+          "text": "2γ/r",
+          "rationale": "A liquid drop has one liquid-gas interface."
+        },
+        {
+          "text": "γr",
+          "rationale": "The pressure decreases with increasing radius."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c068",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-thermal-transfer",
+      "stem": "A body receives 600 J heat while its temperature stays at the melting point during melting. Where does this energy mainly go?",
+      "choices": [
+        {
+          "text": "Increasing average temperature by 600 K",
+          "rationale": "The stated temperature does not rise."
+        },
+        {
+          "text": "Disappearing without energy conservation",
+          "rationale": "Energy is stored in the new phase."
+        },
+        {
+          "text": "Increasing mass by 600 kg",
+          "rationale": "No such mass addition is specified."
+        },
+        {
+          "text": "Changing phase through latent heat",
+          "rationale": "Energy changes intermolecular arrangement while temperature remains constant."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c069",
+      "subject": "physics",
+      "unitId": "neet26-physics-08",
+      "conceptId": "physics-thermo-processes",
+      "stem": "An ideal gas expands reversibly isothermally from V to 2V. Which statement holds?",
+      "choices": [
+        {
+          "text": "Heat absorbed equals work done by the gas",
+          "rationale": "ΔU=0 at constant T, so Q=W."
+        },
+        {
+          "text": "Heat absorbed is zero",
+          "rationale": "Isothermal expansion requires heat input to balance work."
+        },
+        {
+          "text": "Internal energy doubles",
+          "rationale": "Ideal-gas internal energy depends on T only for fixed composition."
+        },
+        {
+          "text": "Work done is negative",
+          "rationale": "Expansion work by the gas is positive."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c070",
+      "subject": "physics",
+      "unitId": "neet26-physics-08",
+      "conceptId": "physics-first-law",
+      "stem": "A gas is heated in a rigid sealed container. Which term in the simple pressure-volume first-law balance is zero?",
+      "choices": [
+        {
+          "text": "Heat transfer",
+          "rationale": "Heating implies energy transfer as heat."
+        },
+        {
+          "text": "Pressure-volume work",
+          "rationale": "The volume does not change."
+        },
+        {
+          "text": "Internal energy change",
+          "rationale": "It may increase as temperature rises."
+        },
+        {
+          "text": "Gas pressure",
+          "rationale": "A gas in the container has pressure."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c071",
+      "subject": "physics",
+      "unitId": "neet26-physics-08",
+      "conceptId": "physics-thermal-equilibrium",
+      "stem": "Two objects at the same temperature but different masses are placed in thermal contact in isolation. What is the initial net heat flow between them?",
+      "choices": [
+        {
+          "text": "From the larger mass to the smaller",
+          "rationale": "Mass alone does not determine heat-flow direction."
+        },
+        {
+          "text": "From the smaller mass to the larger",
+          "rationale": "Equal temperatures provide no net thermal driving force."
+        },
+        {
+          "text": "Zero",
+          "rationale": "Temperature equality gives thermal equilibrium."
+        },
+        {
+          "text": "Always from the denser object",
+          "rationale": "Density is not the thermal criterion."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c072",
+      "subject": "physics",
+      "unitId": "neet26-physics-09",
+      "conceptId": "physics-ideal-gas",
+      "stem": "For a fixed quantity of ideal gas at constant volume, pressure changes from P to 3P. What happens to Kelvin temperature?",
+      "choices": [
+        {
+          "text": "It becomes one-third",
+          "rationale": "This inverts the proportionality."
+        },
+        {
+          "text": "It stays unchanged",
+          "rationale": "Temperature must change if pressure changes."
+        },
+        {
+          "text": "It increases by exactly 3 K",
+          "rationale": "The relationship is multiplicative, not a fixed increment."
+        },
+        {
+          "text": "It triples",
+          "rationale": "P/T is constant at fixed volume and amount."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c073",
+      "subject": "physics",
+      "unitId": "neet26-physics-09",
+      "conceptId": "physics-molecular-motion",
+      "stem": "For ideal gas of number density n and mean squared speed ⟨v²⟩, which expression gives pressure for molecular mass m?",
+      "choices": [
+        {
+          "text": "nm⟨v²⟩/3",
+          "rationale": "Kinetic theory averages three translational components."
+        },
+        {
+          "text": "3nm⟨v²⟩",
+          "rationale": "This inverts the one-third factor."
+        },
+        {
+          "text": "nm⟨v⟩",
+          "rationale": "Pressure has speed-squared dependence and dimensions."
+        },
+        {
+          "text": "n⟨v²⟩/m",
+          "rationale": "This puts mass in the wrong position."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c074",
+      "subject": "physics",
+      "unitId": "neet26-physics-09",
+      "conceptId": "physics-equipartition",
+      "stem": "At ordinary temperatures with vibrational modes neglected, how many rotational degrees of freedom contribute for a rigid linear diatomic molecule?",
+      "choices": [
+        {
+          "text": "Three",
+          "rationale": "Rotation about the internuclear axis is neglected in this model."
+        },
+        {
+          "text": "Two",
+          "rationale": "Two independent rotations perpendicular to the molecular axis contribute."
+        },
+        {
+          "text": "One",
+          "rationale": "A linear molecule has two relevant rotational modes."
+        },
+        {
+          "text": "Zero",
+          "rationale": "Rotational modes are active in the stated model."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c075",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-shm-energy",
+      "stem": "An ideal SHM oscillator passes through equilibrium. Which energy description is correct?",
+      "choices": [
+        {
+          "text": "Kinetic energy is zero",
+          "rationale": "It is zero at the turning points."
+        },
+        {
+          "text": "Potential energy is maximum",
+          "rationale": "Spring potential is kx²/2 and is minimum at equilibrium."
+        },
+        {
+          "text": "Kinetic energy is maximum and spring potential energy minimum",
+          "rationale": "Speed is maximal at x=0."
+        },
+        {
+          "text": "Total mechanical energy is zero",
+          "rationale": "Total energy is constant and nonzero for nonzero amplitude."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c076",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-traveling-waves",
+      "stem": "A travelling wave is represented by y=A sin(kx−ωt). In which direction does constant phase propagate?",
+      "choices": [
+        {
+          "text": "Negative x",
+          "rationale": "That corresponds to kx+ωt for positive k,ω."
+        },
+        {
+          "text": "Only positive y",
+          "rationale": "Displacement direction is not propagation direction."
+        },
+        {
+          "text": "No direction",
+          "rationale": "The phase advances along x."
+        },
+        {
+          "text": "Positive x",
+          "rationale": "Setting kx−ωt constant gives x increasing with t."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c077",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-standing-waves",
+      "stem": "An open pipe of length 1 m supports its fundamental. Taking sound speed 340 m/s and neglecting end correction, what is its frequency?",
+      "choices": [
+        {
+          "text": "170 Hz",
+          "rationale": "For two open ends λ=2L=2 m."
+        },
+        {
+          "text": "85 Hz",
+          "rationale": "This is the closed-end fundamental for the same length."
+        },
+        {
+          "text": "340 Hz",
+          "rationale": "This uses λ=L."
+        },
+        {
+          "text": "680 Hz",
+          "rationale": "This uses λ=L/2."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c078",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-shm",
+      "stem": "For small oscillations of a simple pendulum, what happens to period if g becomes one-quarter while length stays fixed?",
+      "choices": [
+        {
+          "text": "It halves",
+          "rationale": "Lower g gives slower oscillation."
+        },
+        {
+          "text": "It doubles",
+          "rationale": "T∝1/√g."
+        },
+        {
+          "text": "It quadruples",
+          "rationale": "Square-root dependence matters."
+        },
+        {
+          "text": "It stays unchanged",
+          "rationale": "Gravity supplies the restoring torque."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c079",
+      "subject": "physics",
+      "unitId": "neet26-physics-11",
+      "conceptId": "physics-electric-force",
+      "stem": "Two charges +q and −q attract in vacuum. If a uniform dielectric of relative permittivity 4 fills the space, what is the new force magnitude under the simple infinite-medium model?",
+      "choices": [
+        {
+          "text": "Four times the vacuum value",
+          "rationale": "Permittivity reduces the force."
+        },
+        {
+          "text": "Half the vacuum value",
+          "rationale": "The specified εr is 4, not 2."
+        },
+        {
+          "text": "One-quarter of the vacuum value",
+          "rationale": "Coulomb force is divided by εr."
+        },
+        {
+          "text": "Unchanged",
+          "rationale": "The medium affects electrostatic interaction."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c080",
+      "subject": "physics",
+      "unitId": "neet26-physics-11",
+      "conceptId": "physics-electric-field",
+      "stem": "An electric dipole of moment p is placed in a uniform field E at 90° to the field. What torque magnitude acts?",
+      "choices": [
+        {
+          "text": "Zero",
+          "rationale": "Zero torque occurs when parallel or antiparallel."
+        },
+        {
+          "text": "p/E",
+          "rationale": "This has incorrect torque dimensions."
+        },
+        {
+          "text": "2pE",
+          "rationale": "There is no factor of two."
+        },
+        {
+          "text": "pE",
+          "rationale": "τ=pE sinθ, maximum at 90°."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c081",
+      "subject": "physics",
+      "unitId": "neet26-physics-11",
+      "conceptId": "physics-capacitance",
+      "stem": "Two identical capacitors of capacitance C are connected in series across voltage V. What energy is stored in the combination?",
+      "choices": [
+        {
+          "text": "CV²/4",
+          "rationale": "Equivalent capacitance C/2 gives U=½(C/2)V²."
+        },
+        {
+          "text": "CV²",
+          "rationale": "This is the parallel pair's stored energy."
+        },
+        {
+          "text": "CV²/2",
+          "rationale": "This is one capacitor at full V."
+        },
+        {
+          "text": "CV²/8",
+          "rationale": "This undercounts the energy of both capacitors."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c082",
+      "subject": "physics",
+      "unitId": "neet26-physics-11",
+      "conceptId": "physics-electric-potential",
+      "stem": "An electron moves through an increase of electric potential by 20 V. What is its electric potential energy change?",
+      "choices": [
+        {
+          "text": "+20 eV",
+          "rationale": "This uses positive elementary charge sign."
+        },
+        {
+          "text": "−20 eV",
+          "rationale": "ΔU=qΔV with q=−e."
+        },
+        {
+          "text": "0 eV",
+          "rationale": "A nonzero potential difference changes energy."
+        },
+        {
+          "text": "−20 J",
+          "rationale": "Electronvolt and joule are not interchangeable."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c083",
+      "subject": "physics",
+      "unitId": "neet26-physics-12",
+      "conceptId": "physics-current-resistance",
+      "stem": "For a metallic conductor at modest temperature changes, why does resistance generally increase with temperature?",
+      "choices": [
+        {
+          "text": "All conduction electrons disappear",
+          "rationale": "Carrier scattering, not total electron loss, is the main model."
+        },
+        {
+          "text": "The wire becomes a perfect superconductor upon heating",
+          "rationale": "Superconductivity is not the ordinary heating response."
+        },
+        {
+          "text": "Increased lattice vibrations scatter conduction electrons more strongly",
+          "rationale": "Greater scattering usually lowers carrier mobility."
+        },
+        {
+          "text": "Positive and negative charges stop interacting",
+          "rationale": "Interactions remain present."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c084",
+      "subject": "physics",
+      "unitId": "neet26-physics-12",
+      "conceptId": "physics-dc-networks",
+      "stem": "A balanced Wheatstone bridge has arms P=2 Ω, Q=4 Ω, R=3 Ω and S. What is S if P/Q=R/S?",
+      "choices": [
+        {
+          "text": "1.5 Ω",
+          "rationale": "This inverts the ratio."
+        },
+        {
+          "text": "8 Ω",
+          "rationale": "This does not satisfy bridge balance."
+        },
+        {
+          "text": "12 Ω",
+          "rationale": "The required ratio is one-half."
+        },
+        {
+          "text": "6 Ω",
+          "rationale": "2/4=3/S gives S=6."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c085",
+      "subject": "physics",
+      "unitId": "neet26-physics-12",
+      "conceptId": "physics-electrical-power",
+      "stem": "A heater rated 500 W runs for 30 minutes. What electrical energy is consumed in kWh?",
+      "choices": [
+        {
+          "text": "0.25 kWh",
+          "rationale": "0.5 kW×0.5 h."
+        },
+        {
+          "text": "15 kWh",
+          "rationale": "This treats minutes as hours."
+        },
+        {
+          "text": "250 kWh",
+          "rationale": "Watts must be converted to kilowatts."
+        },
+        {
+          "text": "1 kWh",
+          "rationale": "This exceeds the stated power-time product."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c086",
+      "subject": "physics",
+      "unitId": "neet26-physics-13",
+      "conceptId": "physics-magnetic-force",
+      "stem": "A particle of charge magnitude q and mass m moves perpendicular to uniform B with speed v. What is circular orbit radius?",
+      "choices": [
+        {
+          "text": "qB/(mv)",
+          "rationale": "This is reciprocal radius."
+        },
+        {
+          "text": "mv/(qB)",
+          "rationale": "Magnetic force supplies centripetal force."
+        },
+        {
+          "text": "mv²/(qB)",
+          "rationale": "A factor of v cancels in force balance."
+        },
+        {
+          "text": "qvB/m",
+          "rationale": "This is centripetal acceleration magnitude."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c087",
+      "subject": "physics",
+      "unitId": "neet26-physics-13",
+      "conceptId": "physics-magnetic-fields",
+      "stem": "Two long parallel wires carry currents in the same direction. What magnetic interaction occurs?",
+      "choices": [
+        {
+          "text": "They repel",
+          "rationale": "Opposite current directions produce repulsion."
+        },
+        {
+          "text": "They exert no force",
+          "rationale": "Current-carrying wires generate magnetic fields."
+        },
+        {
+          "text": "They attract",
+          "rationale": "The field of one wire exerts a force on the other toward it."
+        },
+        {
+          "text": "They always rotate perpendicular to each other",
+          "rationale": "The usual parallel-wire force is transverse."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c088",
+      "subject": "physics",
+      "unitId": "neet26-physics-13",
+      "conceptId": "physics-magnetic-materials",
+      "stem": "What occurs to ferromagnetic ordering when a material is heated above its Curie temperature?",
+      "choices": [
+        {
+          "text": "It becomes permanently more strongly ferromagnetic",
+          "rationale": "The ordered phase is lost above Curie temperature."
+        },
+        {
+          "text": "All atoms become electric monopoles",
+          "rationale": "Magnetic ordering does not change atomic charge this way."
+        },
+        {
+          "text": "It necessarily becomes a perfect diamagnet",
+          "rationale": "Above Curie temperature it is typically paramagnetic."
+        },
+        {
+          "text": "It loses spontaneous long-range ferromagnetic ordering",
+          "rationale": "Thermal agitation destroys the ordered phase."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c089",
+      "subject": "physics",
+      "unitId": "neet26-physics-14",
+      "conceptId": "physics-induction",
+      "stem": "A coil of 50 turns has flux per turn change by 0.02 Wb in 0.10 s. What average induced emf magnitude results?",
+      "choices": [
+        {
+          "text": "10 V",
+          "rationale": "NΔΦ/Δt=50×0.02/0.10."
+        },
+        {
+          "text": "0.2 V",
+          "rationale": "This is emf for one turn."
+        },
+        {
+          "text": "1 V",
+          "rationale": "This counts flux change times turns without dividing by time."
+        },
+        {
+          "text": "100 V",
+          "rationale": "The time conversion is incorrect."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c090",
+      "subject": "physics",
+      "unitId": "neet26-physics-14",
+      "conceptId": "physics-ac-circuit",
+      "stem": "At fixed capacitance, if AC frequency doubles, what happens to capacitive reactance?",
+      "choices": [
+        {
+          "text": "It doubles",
+          "rationale": "Inductive reactance, not capacitive, grows with frequency."
+        },
+        {
+          "text": "It halves",
+          "rationale": "XC=1/(2πfC)."
+        },
+        {
+          "text": "It quadruples",
+          "rationale": "The dependence is inverse linear."
+        },
+        {
+          "text": "It stays constant",
+          "rationale": "Reactance depends on frequency."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c091",
+      "subject": "physics",
+      "unitId": "neet26-physics-14",
+      "conceptId": "physics-transformer",
+      "stem": "Why does an ideal transformer not provide sustained secondary voltage from a steady DC primary current?",
+      "choices": [
+        {
+          "text": "DC creates a continuously changing flux",
+          "rationale": "After transients, steady DC gives constant flux."
+        },
+        {
+          "text": "DC always produces infinite secondary current",
+          "rationale": "This is not the induction principle."
+        },
+        {
+          "text": "Steady current produces no changing magnetic flux",
+          "rationale": "Faraday induction requires changing linked flux."
+        },
+        {
+          "text": "The secondary has no magnetic coupling",
+          "rationale": "Coupling exists but constant flux gives no sustained emf."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c092",
+      "subject": "physics",
+      "unitId": "neet26-physics-15",
+      "conceptId": "physics-em-spectrum",
+      "stem": "Arrange radio, visible and ultraviolet radiation in increasing frequency.",
+      "choices": [
+        {
+          "text": "Ultraviolet, visible, radio",
+          "rationale": "This is decreasing frequency."
+        },
+        {
+          "text": "Visible, radio, ultraviolet",
+          "rationale": "Radio has lower frequency than visible."
+        },
+        {
+          "text": "Radio, ultraviolet, visible",
+          "rationale": "Ultraviolet has higher frequency than visible."
+        },
+        {
+          "text": "Radio, visible, ultraviolet",
+          "rationale": "Frequency rises through this ordering of the electromagnetic spectrum."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c093",
+      "subject": "physics",
+      "unitId": "neet26-physics-15",
+      "conceptId": "physics-em-propagation",
+      "stem": "Which electromagnetic field quantity is transverse in an ideal plane wave in vacuum?",
+      "choices": [
+        {
+          "text": "Both electric and magnetic fields",
+          "rationale": "Both are perpendicular to propagation and to each other."
+        },
+        {
+          "text": "Only electric field, magnetic field longitudinal",
+          "rationale": "Both are transverse."
+        },
+        {
+          "text": "Only magnetic field, electric field longitudinal",
+          "rationale": "Both are transverse."
+        },
+        {
+          "text": "Neither field",
+          "rationale": "A vacuum plane EM wave is transverse."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c094",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-optical-instruments",
+      "stem": "In a refracting astronomical telescope adjusted for normal viewing, which relation gives angular magnification magnitude?",
+      "choices": [
+        {
+          "text": "fe/fo",
+          "rationale": "This inverts the ratio."
+        },
+        {
+          "text": "fo/fe",
+          "rationale": "Objective focal length divided by eyepiece focal length."
+        },
+        {
+          "text": "fo+fe",
+          "rationale": "This is related to tube length, not magnification."
+        },
+        {
+          "text": "fo×fe",
+          "rationale": "Product has length-squared units."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c095",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-polarization",
+      "stem": "Which wave phenomenon provides evidence that light is transverse?",
+      "choices": [
+        {
+          "text": "Refraction alone",
+          "rationale": "Both transverse and longitudinal waves can refract."
+        },
+        {
+          "text": "Reflection alone",
+          "rationale": "Both wave types can reflect."
+        },
+        {
+          "text": "Polarisation",
+          "rationale": "Selection of transverse vibration directions is possible for light."
+        },
+        {
+          "text": "Speed change alone",
+          "rationale": "Speed change does not identify transverse character."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c096",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-wave-optics",
+      "stem": "If both coherent slits in Young's experiment contribute intensity I at a point with zero path difference, what is resultant ideal intensity?",
+      "choices": [
+        {
+          "text": "2I",
+          "rationale": "This adds intensities without interference."
+        },
+        {
+          "text": "I",
+          "rationale": "This ignores the second slit."
+        },
+        {
+          "text": "0",
+          "rationale": "Zero path difference gives constructive interference."
+        },
+        {
+          "text": "4I",
+          "rationale": "Equal in-phase amplitudes add to twice amplitude; intensity scales as amplitude squared."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c097",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-ray-optics",
+      "stem": "What is the power of a thin diverging lens of focal length −0.25 m?",
+      "choices": [
+        {
+          "text": "−4 D",
+          "rationale": "Optical power is reciprocal focal length in metres."
+        },
+        {
+          "text": "+4 D",
+          "rationale": "A diverging lens has negative power."
+        },
+        {
+          "text": "−0.25 D",
+          "rationale": "Focal length is not power."
+        },
+        {
+          "text": "−25 D",
+          "rationale": "This treats centimetres incorrectly."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c098",
+      "subject": "physics",
+      "unitId": "neet26-physics-17",
+      "conceptId": "physics-photoelectric",
+      "stem": "Stopping potential for a metal is 1.5 V under suitable light. What is maximum photoelectron kinetic energy?",
+      "choices": [
+        {
+          "text": "1.5 J",
+          "rationale": "The electronvolt conversion is essential."
+        },
+        {
+          "text": "1.5 eV",
+          "rationale": "Kmax=eVs, expressed directly in electronvolts."
+        },
+        {
+          "text": "0.67 eV",
+          "rationale": "This takes a reciprocal without basis."
+        },
+        {
+          "text": "3 eV",
+          "rationale": "There is no factor of two."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c099",
+      "subject": "physics",
+      "unitId": "neet26-physics-17",
+      "conceptId": "physics-matter-waves",
+      "stem": "A neutron and an electron have equal nonrelativistic kinetic energies. Which has the shorter de Broglie wavelength?",
+      "choices": [
+        {
+          "text": "Electron",
+          "rationale": "Its lower mass gives smaller momentum and larger wavelength."
+        },
+        {
+          "text": "They have exactly equal wavelength",
+          "rationale": "Equal kinetic energy does not imply equal momentum."
+        },
+        {
+          "text": "Neutron",
+          "rationale": "At equal K, p=√(2mK); the heavier particle has larger momentum."
+        },
+        {
+          "text": "Neither has a wavelength",
+          "rationale": "Matter waves apply to both."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c100",
+      "subject": "physics",
+      "unitId": "neet26-physics-18",
+      "conceptId": "physics-atomic-model",
+      "stem": "What is the ionisation energy of hydrogen from n=2 in the Bohr model?",
+      "choices": [
+        {
+          "text": "13.6 eV",
+          "rationale": "This applies to ionisation from n=1."
+        },
+        {
+          "text": "10.2 eV",
+          "rationale": "This is the n=1 to n=2 excitation energy."
+        },
+        {
+          "text": "6.8 eV",
+          "rationale": "Energy scales with 1/n², not 1/n."
+        },
+        {
+          "text": "3.4 eV",
+          "rationale": "Level energy is −13.6/4 eV; continuum is zero."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c101",
+      "subject": "physics",
+      "unitId": "neet26-physics-18",
+      "conceptId": "physics-nuclear-binding",
+      "stem": "Why is mass of a bound nucleus less than the sum of its free constituent nucleon masses?",
+      "choices": [
+        {
+          "text": "Binding releases energy, corresponding to a mass defect",
+          "rationale": "The energy difference equals Δmc²."
+        },
+        {
+          "text": "Nucleons cease to have rest mass",
+          "rationale": "Nucleons still have rest mass contributions."
+        },
+        {
+          "text": "The nucleus always loses half its nucleons",
+          "rationale": "Nucleon count is not the origin of mass defect."
+        },
+        {
+          "text": "Mass-energy equivalence fails in nuclei",
+          "rationale": "It explains the relationship."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c102",
+      "subject": "physics",
+      "unitId": "neet26-physics-19",
+      "conceptId": "physics-semiconductor-diode",
+      "stem": "In an ideal reverse-biased p-n junction below breakdown, what current is predicted by the ideal diode model?",
+      "choices": [
+        {
+          "text": "Large forward current",
+          "rationale": "The junction is reverse biased."
+        },
+        {
+          "text": "Zero",
+          "rationale": "The ideal model blocks reverse current before breakdown."
+        },
+        {
+          "text": "Exactly equal to forward current at every voltage",
+          "rationale": "Real and ideal junction characteristics are asymmetric."
+        },
+        {
+          "text": "Infinite current",
+          "rationale": "Breakdown is excluded."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c103",
+      "subject": "physics",
+      "unitId": "neet26-physics-19",
+      "conceptId": "physics-semiconductor-devices",
+      "stem": "In an n-type semiconductor, which are the majority mobile carriers under ordinary extrinsic conditions?",
+      "choices": [
+        {
+          "text": "Holes",
+          "rationale": "Holes are majority carriers in p-type material."
+        },
+        {
+          "text": "Protons",
+          "rationale": "Protons are bound in nuclei, not ordinary semiconductor current carriers."
+        },
+        {
+          "text": "Electrons",
+          "rationale": "Donor impurities contribute excess conduction electrons."
+        },
+        {
+          "text": "Neutrons",
+          "rationale": "Neutrons do not carry electric current."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c104",
+      "subject": "physics",
+      "unitId": "neet26-physics-19",
+      "conceptId": "physics-logic-gates",
+      "stem": "Which input combination makes an ideal NAND output zero?",
+      "choices": [
+        {
+          "text": "0,0",
+          "rationale": "AND is zero, so NAND is one."
+        },
+        {
+          "text": "0,1",
+          "rationale": "AND is zero, so NAND is one."
+        },
+        {
+          "text": "1,0",
+          "rationale": "AND is zero, so NAND is one."
+        },
+        {
+          "text": "1,1",
+          "rationale": "NAND is the inverse of AND."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c105",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-dimensions",
+      "stem": "A micrometer has least count 0.01 mm and main-scale reading 5.5 mm, with circular reading 24 divisions and zero error absent. What is diameter?",
+      "choices": [
+        {
+          "text": "5.74 mm",
+          "rationale": "Add 24×0.01 mm to 5.5 mm."
+        },
+        {
+          "text": "5.24 mm",
+          "rationale": "This omits half a millimetre in the main reading."
+        },
+        {
+          "text": "5.52 mm",
+          "rationale": "The circular reading is 0.24 mm."
+        },
+        {
+          "text": "7.9 mm",
+          "rationale": "The circular contribution is not 2.4 mm."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c106",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-fluids",
+      "stem": "In a surface-tension capillary experiment, which measurement must be made in addition to liquid rise and tube radius to use h=2γcosθ/(ρgr)?",
+      "choices": [
+        {
+          "text": "Only the colour of the liquid",
+          "rationale": "Colour does not occur in the relation."
+        },
+        {
+          "text": "Liquid density and wetting angle, with g known",
+          "rationale": "These are required to solve for γ."
+        },
+        {
+          "text": "Only the tube length above the meniscus",
+          "rationale": "It is not the relevant radius or liquid property."
+        },
+        {
+          "text": "Only atmospheric pressure",
+          "rationale": "It cancels in this capillary-pressure balance."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c107",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-optics",
+      "stem": "In a focal-length experiment using an optical bench, why should object, lens and screen centres lie at approximately the same height?",
+      "choices": [
+        {
+          "text": "To eliminate refraction entirely",
+          "rationale": "The lens must refract light."
+        },
+        {
+          "text": "To force every image to be virtual",
+          "rationale": "A real image on screen is required in this method."
+        },
+        {
+          "text": "To approximate alignment with the principal axis",
+          "rationale": "Misalignment can distort or displace the image and reduce measurement reliability."
+        },
+        {
+          "text": "To make focal length equal object height",
+          "rationale": "These are independent geometrical quantities."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c108",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-electronics",
+      "stem": "When plotting a forward diode characteristic, why is a series current-limiting resistor used in a typical educational circuit?",
+      "choices": [
+        {
+          "text": "To remove every measurable current",
+          "rationale": "A measurable current is needed."
+        },
+        {
+          "text": "To make the diode behave exactly as a fixed resistor",
+          "rationale": "The nonlinear characteristic remains."
+        },
+        {
+          "text": "To reverse the supply polarity automatically",
+          "rationale": "A resistor does not reverse supply polarity."
+        },
+        {
+          "text": "To limit current as diode conduction rises",
+          "rationale": "The forward diode current can rise steeply with applied voltage."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c109",
+      "subject": "physics",
+      "unitId": "neet26-physics-01",
+      "conceptId": "physics-dimensional-scaling",
+      "stem": "A drag force is modelled as F=CρAv² where ρ is fluid density and A is area. What dimensions must C have?",
+      "choices": [
+        {
+          "text": "Dimensionless",
+          "rationale": "ρAv² already has force dimensions."
+        },
+        {
+          "text": "Length",
+          "rationale": "An extra length would give energy dimensions."
+        },
+        {
+          "text": "Time",
+          "rationale": "An extra time would give momentum dimensions."
+        },
+        {
+          "text": "Mass",
+          "rationale": "The force expression already contains one mass dimension."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c110",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-motion-reference",
+      "stem": "A boat points directly across a river at 4 m/s relative to water. The current is 3 m/s along the bank. What is its ground speed?",
+      "choices": [
+        {
+          "text": "1 m/s",
+          "rationale": "They are perpendicular, not opposing collinear vectors."
+        },
+        {
+          "text": "5 m/s",
+          "rationale": "The orthogonal components give √(4²+3²)."
+        },
+        {
+          "text": "7 m/s",
+          "rationale": "This adds magnitudes directly."
+        },
+        {
+          "text": "4 m/s",
+          "rationale": "This ignores the current."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c111",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-fluid-flow",
+      "stem": "A large tank has a small hole 1.25 m below its water surface. With g=10 m/s² and ideal efflux, what is outflow speed?",
+      "choices": [
+        {
+          "text": "12.5 m/s",
+          "rationale": "This is gh numerically, not speed."
+        },
+        {
+          "text": "25 m/s",
+          "rationale": "This is v², not v."
+        },
+        {
+          "text": "5 m/s",
+          "rationale": "Torricelli's result gives √(2gh)."
+        },
+        {
+          "text": "2.5 m/s",
+          "rationale": "This underestimates the square-root result."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c112",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-standing-waves",
+      "stem": "Two adjacent antinodes of an ideal standing wave are separated by 0.40 m. What wavelength does this imply?",
+      "choices": [
+        {
+          "text": "0.20 m",
+          "rationale": "This incorrectly halves the separation."
+        },
+        {
+          "text": "0.40 m",
+          "rationale": "This is half a wavelength."
+        },
+        {
+          "text": "1.60 m",
+          "rationale": "The separation is not λ/4."
+        },
+        {
+          "text": "0.80 m",
+          "rationale": "Adjacent antinodes are separated by λ/2."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c113",
+      "subject": "physics",
+      "unitId": "neet26-physics-13",
+      "conceptId": "physics-meter-conversion",
+      "stem": "A galvanometer has resistance 20 Ω and full-scale current 5 mA. What shunt converts it to a 105 mA ammeter?",
+      "choices": [
+        {
+          "text": "1 Ω",
+          "rationale": "The shunt carries 100 mA at 0.005×20=0.10 V."
+        },
+        {
+          "text": "20 Ω",
+          "rationale": "Equal resistances would split current equally."
+        },
+        {
+          "text": "21 Ω",
+          "rationale": "This adds the coil and shunt rather than using equal voltage."
+        },
+        {
+          "text": "0.1 Ω",
+          "rationale": "This would carry 1 A at full-scale coil voltage."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c114",
+      "subject": "physics",
+      "unitId": "neet26-physics-14",
+      "conceptId": "physics-ac-circuit",
+      "stem": "A series circuit has R=3 Ω and net reactance magnitude 4 Ω. What is impedance magnitude?",
+      "choices": [
+        {
+          "text": "7 Ω",
+          "rationale": "Resistance and reactance add in quadrature."
+        },
+        {
+          "text": "5 Ω",
+          "rationale": "Z=√(R²+X²)."
+        },
+        {
+          "text": "1 Ω",
+          "rationale": "This subtracts magnitudes."
+        },
+        {
+          "text": "25 Ω",
+          "rationale": "This is Z² numerically."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c115",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-ray-optics",
+      "stem": "A ray strikes a plane mirror at 35° to its normal. What is the angle between the reflected ray and the mirror surface?",
+      "choices": [
+        {
+          "text": "35°",
+          "rationale": "This is measured from the normal."
+        },
+        {
+          "text": "70°",
+          "rationale": "This is not the reflected ray's angle to the surface."
+        },
+        {
+          "text": "55°",
+          "rationale": "Reflection angle to normal is 35°, complementary to surface angle."
+        },
+        {
+          "text": "90°",
+          "rationale": "That would require normal incidence."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c116",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-mechanics",
+      "stem": "In an ideal resonance-column or pendulum experiment, why repeat readings at several settings rather than rely on one measurement?",
+      "choices": [
+        {
+          "text": "To guarantee zero systematic error",
+          "rationale": "Repeated readings do not necessarily eliminate systematic error."
+        },
+        {
+          "text": "To change the physical constant being measured",
+          "rationale": "The aim is to estimate a consistent constant."
+        },
+        {
+          "text": "To make the instrument least count vanish",
+          "rationale": "Repetition does not change instrument resolution."
+        },
+        {
+          "text": "To test the expected relation and estimate random scatter",
+          "rationale": "Multiple settings support graphical analysis and consistency checking."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c117",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-electric",
+      "stem": "In an ideal metre bridge, balance length is 60 cm from the left and the right-gap resistance is 10 Ω. What is the left-gap resistance?",
+      "choices": [
+        {
+          "text": "15 Ω",
+          "rationale": "Rleft/Rright=60/40=1.5."
+        },
+        {
+          "text": "6.67 Ω",
+          "rationale": "This uses the inverse ratio."
+        },
+        {
+          "text": "10 Ω",
+          "rationale": "Equal resistances would balance at 50 cm."
+        },
+        {
+          "text": "60 Ω",
+          "rationale": "Length cannot be directly interpreted as resistance."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}
