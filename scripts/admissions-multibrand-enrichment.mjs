@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,existsSync,rmSync} from 'node:fs';
 import {leaders,authoritySources} from './admissions-leadership-content.mjs';
 import {refineInstitutionalPage,refineInnerPage} from './admissions-institutional-experience.mjs';
+import {enrichEnquiry,enquiryEvidence} from './admissions-enquiry-handoff.mjs';
 import {campusMaps} from './admissions-campus-map-evidence.mjs';
 import {pages,heldLocations,pathways,campusContacts,sources,admissionsEmail} from './admissions-public-content.mjs';
 const origin='https://admissions.tinystepslearning.com',base='/sri-rama/',fees=base+'fees/';
@@ -112,7 +113,7 @@ export function enrichMultibrand(out){
   }
   if(page.kind==='programme')html=addSection(html,section('programme-admission','Planning '+page.programme.name+' admissions',p('Confirm the campus, course structure, eligibility, academic year and total cost before enrolling.')+'<div class="w77-actions">'+a(base+'campuses/','Compare campus profiles','action')+a(fees,'Fee guidance')+a(base+'apply/','Admission guidance')+'</div>'));
   if(page.kind==='guidance')html=addSection(html,section('admission-checklist','A practical admission checklist','<ol class="learning-steps">'+['Choose a programme and academic year.','Confirm subject eligibility and available campuses.','Request a campus visit and discuss teaching and residential arrangements.','Request the written fee structure, due dates and refund conditions.','Confirm application documents and payment instructions directly with the institution.'].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+a(fees,'Understand fee components','action')));
-  html=refineInnerPage(refineInstitutionalPage(html,page),page);
+  html=enrichEnquiry(refineInnerPage(refineInstitutionalPage(html,page),page),page);
   writeFileSync(target,html);
  }
  // Fees guidance only: no invented prices, discount, seat count, or enrolment transaction.
@@ -124,7 +125,7 @@ export function enrichMultibrand(out){
  ]))+section('fee-contact','Get the current fee structure',p('Share your intended programme, academic year, preferred campus and study format directly with admissions.')+'<div class="w77-actions">'+a(base+'apply/','Admission guidance','action')+a('mailto:'+admissionsEmail,'Email admissions')+a(sources.contact,'Institution contact page')+'</div>')+'</div></main>';
  let feeHtml=guide.replace(/<head>[\s\S]*?<\/head>/,'<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(feeTitle)+'</title><meta name="description" content="'+esc(feeDescription)+'"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/assets/site.css"></head>').replace(/<main id="content">[\s\S]*?<\/main>/,()=>feeMain).replace(/<nav class="breadcrumbs"[\s\S]*?<\/nav>/,'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li>'+a('/','Tiny Steps')+'</li><li>'+a(base,'Sri Raama')+'</li><li><span aria-current="page">Fees</span></li></ol></nav>');
  assert.equal((feeHtml.match(/<h1(?:\s|>)/g)||[]).length,1);
- feeHtml=refineInnerPage(feeHtml,{path:fees,kind:'fees'});
+ feeHtml=enrichEnquiry(refineInnerPage(feeHtml,{path:fees,kind:'fees'}),{path:fees,kind:'fees'});
  const feeDir=new URL('sri-rama/fees/',out);mkdirSync(feeDir,{recursive:true});writeFileSync(new URL('index.html',feeDir),feeHtml);
  if(hasPortraits){
   for(const page of pages){const h=readFileSync(new URL(page.path.slice(1)+'index.html',out),'utf8');assert.ok(!h.includes('/assets/founder-vijay-vardhan.jpeg'),'Old portrait still referenced '+page.path);}
@@ -142,5 +143,5 @@ export function enrichMultibrand(out){
  }
  const combinations=pages.filter(x=>x.campus).flatMap(x=>pathways.map(y=>({campus:x.campus.slug,programme:y.slug,publication:'BLOCKED',reason:heldLocations.includes(x.campus.slug)?'Campus identity and programme availability require confirmation':'Campus-specific programme availability and differentiated content require confirmation'})));
  assert.equal(combinations.length,63);
- return {routes,combinations,campusMapEvidence:Object.values(campusMaps),feesPath:fees,leadershipPortraits:hasPortraits?'OWNER_WEBP_PAIR':'ORIGINAL_FALLBACK_AWAITING_UPLOAD',priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
+ return {routes,combinations,enquiry:enquiryEvidence(),campusMapEvidence:Object.values(campusMaps),feesPath:fees,leadershipPortraits:hasPortraits?'OWNER_WEBP_PAIR':'ORIGINAL_FALLBACK_AWAITING_UPLOAD',priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
 }
