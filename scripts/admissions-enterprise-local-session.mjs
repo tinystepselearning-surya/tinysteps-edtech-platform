@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash,randomBytes} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {enhanceCrmOperations} from './admissions-crm-operations-insights.mjs';
 const origin='http://127.0.0.1:4178',name='ts_review_session';
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const valid=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{43}$/.test(x);
@@ -24,7 +25,7 @@ export function createReviewSessions({now=Date.now,idleMs=15*60*1000,absoluteMs=
  });
 }
 const scripts={'/surya/crm.js':['crm-portal.js',"await refreshContext();await show('leads');",'CRM'],'/surya/canonical.js':['canonical-portal.js','await list();','canonical'],'/surya/institution.js':['institution-portal.js',"await loadContext();await show('institutions');",'institutional'],'/surya/academic.js':['academic-portal.js',"await context();await show('catalogue');",'academic']};
-// The approved admin checkout stays byte-identical. Only three known browser
+// The approved admin checkout stays byte-identical. Four known browser
 // scripts are adapted in memory, with exact replacement assertions.
 export function adaptWorkspace(source,load,label){
  const one=(re,value)=>{const matches=[...source.matchAll(new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g'))];assert.equal(matches.length,1,'Admin source drift '+label+' '+re);source=source.replace(re,()=>value);};
@@ -54,9 +55,9 @@ async function emptyBody(req){
  let n=0,parts=[];for await(const chunk of req){n+=chunk.length;if(n>64)return false;parts.push(chunk);}
  try{const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(parts)));return x!==null&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===0;}catch{return false;}
 }
-export function createReviewSessionGateway({canonical,server,service,admin,assertEmulatorEnvironment,sessions=createReviewSessions()}){
+export function createReviewSessionGateway({canonical,server,service,admin,assertEmulatorEnvironment,sessions=createReviewSessions(),enableOperationsInsights=false}){
  assertEmulatorEnvironment();
- const adapted=new Map(Object.entries(scripts).map(([url,[file,load,label]])=>[url,adaptWorkspace(readFileSync(resolve(admin,'infrastructure/admissions/emulator',file),'utf8'),load,label)]));
+ const adapted=new Map(Object.entries(scripts).map(([url,[file,load,label]])=>{const source=adaptWorkspace(readFileSync(resolve(admin,'infrastructure/admissions/emulator',file),'utf8'),load,label);return [url,label==='CRM'&&enableOperationsInsights?enhanceCrmOperations(source):source];}));
  let statusInFlight=0;
  async function handle(req,res){
   try{

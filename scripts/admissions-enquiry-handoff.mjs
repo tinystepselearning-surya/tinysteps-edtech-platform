@@ -32,7 +32,7 @@ export function contactEmail(context){
  return 'mailto:'+admissionsEmail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\r\n'));
 }
 const actions=(context)=>'<div class="sr-enquiry-actions">'+a('tel:'+context.phone,context.phoneScope==='central-admissions'?'Call admissions':'Call campus','sr-enquiry-primary')+a(contactEmail(context),'Prepare email enquiry','sr-enquiry-secondary')+'</div>';
-const note='<p class="sr-enquiry-note">The email opens your mail app with a draft; nothing is submitted by this website. Please have a parent, guardian or adult applicant contact admissions. Do not send identity documents, payment details or sensitive student information in an initial enquiry.</p>';
+const note='<p class="sr-enquiry-note">The email opens your mail app with a draft; nothing is submitted by this website. Please have a parent, guardian or adult applicant contact admissions. Do not send identity documents, payment details or sensitive student information in an initial enquiry. A request for counselling does not mean consent to marketing.</p>';
 const choose=(heading,description,links)=>'<details class="sr-enquiry-choice"><summary>'+esc(heading)+'</summary>'+p(description)+'<div class="sr-choice-grid">'+links.join('')+'</div></details>';
 const emailChoice=(context,label)=>a(contactEmail(context),label,'sr-choice-link');
 function preferencePanel(page,context){
