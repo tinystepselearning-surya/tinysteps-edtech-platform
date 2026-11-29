@@ -267,8 +267,8 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 .sr-hero .hero-actions .action{min-height:44px}
 .sr-hero .partnership{margin:12px 0 0}
 .sr-hero-graphic{padding:clamp(16px,2vw,26px);border-radius:20px}
-.sr-hero-orbits{width:100%;height:auto;aspect-ratio:292/234;max-height:310px;margin:0 0 8px}
-.sr-hero-orbits svg{width:100%;height:100%;display:block;overflow:visible}
+.sr-hero-orbits{position:relative;display:block;width:100%;height:auto;min-height:0;aspect-ratio:292/234;max-height:310px;margin:0 0 8px;overflow:hidden;pointer-events:none}
+.sr-hero-orbits svg{position:absolute;inset:0;width:100%;height:100%;max-width:100%;display:block;overflow:visible;pointer-events:none}
 .sr-hero-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .sr-hero-paths a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:48px;line-height:1.15;padding:6px 3px;font-size:clamp(.78rem,1.2vw,1rem)}
 .sr-hero-paths a span{display:block;margin-top:3px;font-size:.72rem;font-weight:600}
