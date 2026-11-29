@@ -32,3 +32,6 @@ For an initial explicit bootstrap use --bootstrap; for later releases replace it
 
 ## Integration gates
 Reconcile this PR with the latest main and any active AR12/W07/P08 or Phase 24 release successor. Verify exact-head CI and preserve every existing production/preview security control. No merge, deployment, live verification, or notifications are authorized by this document. Owner-local key creation, exact key-bearing candidate acceptance, production invocation and webmaster processing remain explicit acceptance steps. The R10 Academy XML correction closes the eight previously malformed AP EAPCET URL elements without changing the indexable catalogue. AR12 remains a parallel integration dependency; preserve its newer release scope and reconcile its workflow and manifest when it joins main.
+
+## R11 source reconciliation
+AR12 merged to main at `0548f8f1661d498587cc6c2953a1894cfc85c693`. R09/R10 head `3e789e1185c4652d58ba88ce2b84cf4925677580` is retained as first parent. Reconcile the two overlapping Admissions files from the AR12 version, preserving its aggregate dataset, eight enriched routes, 23 eligible pages, 24 static browser checks, exact hashes, and owner portal. CI must pass on the new merge head. No deployment or search submissions.

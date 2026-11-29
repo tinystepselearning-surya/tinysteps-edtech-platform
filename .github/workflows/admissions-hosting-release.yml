@@ -9,6 +9,9 @@ on:
       - 'scripts/admissions-multibrand-enrichment.css'
       - 'scripts/verify-admissions-multibrand.mjs'
       - 'scripts/build-admissions-hosting-release.mjs'
+      - 'scripts/admissions-academic-*.mjs'
+      - 'scripts/verify-admissions-academic-hosting.mjs'
+      - 'content/admissions/**'
       - 'firebase.admissions-multibrand-public.json'
       - '.github/workflows/admissions-hosting-release.yml'
 permissions:
@@ -34,11 +37,13 @@ jobs:
       - run: node --test tests/search-release.test.mjs
       - name: Validate final Admissions search artifact
         run: node scripts/search-release.mjs validate admissions release-evidence/admissions-hosting-release/site release-evidence/admissions-hosting-release/manifest.json firebase.admissions-multibrand-public.json release-evidence/admissions-hosting-release/search-report.json
+      - run: node scripts/verify-admissions-academic-hosting.mjs
       - name: Capture candidate manifest (not deployment approval)
         uses: actions/upload-artifact@v4
         with:
           name: admissions-hosting-release-candidate
           path: |
             release-evidence/admissions-hosting-release/manifest.json
+            release-evidence/admissions-hosting-release/academic-browser-acceptance.json
             release-evidence/admissions-hosting-release/search-report.json
           if-no-files-found: error
