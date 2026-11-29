@@ -380,7 +380,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Third and eighth terms of an AP are 9 and 29. Find common difference.",
-      "solution": "(29−9)/(8−3)=4.",
+      "solution": "An arithmetic progression has aₙ=a+(n−1)d. The eighth term minus the third term equals (8−3)d=5d. The supplied difference is 29−9=20, so d=20/5=4. There are five equal steps between these positions.",
       "answer": {
         "type": "numeric",
         "value": "4"
@@ -401,7 +401,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find sum of first 12 terms of 7,10,13,... .",
-      "solution": "6[14+11×3]=6×47=282.",
+      "solution": "The first term is 7 and the common difference is 3. The twelfth term is 7+11×3=40. Pair the first and last terms to use S₁₂=12(7+40)/2=282. This counts all twelve terms.",
       "answer": {
         "type": "numeric",
         "value": "282"
@@ -422,7 +422,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Find sum of first six terms of 2,4,8,... .",
-      "solution": "2(2⁶−1)=126.",
+      "solution": "The first six terms are 2,4,8,16,32,64. With a=2 and r=2, the finite sum is a(r⁶−1)/(r−1)=2(64−1)=126. The infinite-series formula cannot be used because the ratio exceeds one in magnitude.",
       "answer": {
         "type": "numeric",
         "value": "126"
@@ -443,7 +443,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Which ratio gives a convergent infinite geometric series with nonzero first term?",
-      "solution": "Only magnitude below one is allowed.",
+      "solution": "An infinite geometric series with nonzero first term converges exactly when |r| is less than 1. Then successive terms approach zero and the partial sums approach a/(1−r). Only −0.5 satisfies this condition.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -451,22 +451,22 @@
           {
             "id": "choice-a",
             "text": "−2",
-            "rationale": "Magnitude exceeds one."
+            "rationale": "The magnitude of −2 is 2, so terms grow rather than approach zero."
           },
           {
             "id": "choice-b",
             "text": "1",
-            "rationale": "Terms do not tend to zero."
+            "rationale": "With ratio 1 and nonzero first term, the partial sums grow without bound in magnitude."
           },
           {
             "id": "choice-c",
             "text": "−0.5",
-            "rationale": "Correct."
+            "rationale": "The magnitude of −0.5 is 0.5; alternating terms shrink and the series converges."
           },
           {
             "id": "choice-d",
             "text": "2",
-            "rationale": "Magnitude exceeds one."
+            "rationale": "A ratio of 2 makes successive terms grow in magnitude."
           }
         ]
       }
@@ -486,7 +486,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "A nonzero GP has first term 6 and infinite sum 24. Find its common ratio.",
-      "solution": "6/(1−r)=24, so r=0.75.",
+      "solution": "For a convergent infinite geometric series, S=a/(1−r). Substitution gives 24=6/(1−r), so 1−r=1/4 and r=3/4=0.75. This satisfies the required convergence condition |r| less than 1.",
       "answer": {
         "type": "numeric",
         "value": "0.75"
@@ -507,7 +507,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Insert three arithmetic means between 2 and 22. Find the second inserted mean.",
-      "solution": "Four intervals of 5; inserted terms 7,12,17.",
+      "solution": "Three inserted arithmetic means create five terms including 2 and 22. The four equal intervals have difference (22−2)/4=5. The sequence is 2,7,12,17,22; its second inserted mean is 12.",
       "answer": {
         "type": "numeric",
         "value": "12"
@@ -527,8 +527,8 @@
     "body": {
       "kind": "question",
       "difficulty": "foundation",
-      "stem": "Surface gravity is 16 m/s². Find gravity at height equal to planet radius.",
-      "solution": "Centre distance doubles; gravity=16/4=4.",
+      "stem": "The gravitational field magnitude at the surface of a spherical planet is 16 m/s². Find its field magnitude at altitude equal to the planet radius, in m/s².",
+      "solution": "Outside a spherical planet, gravitational field magnitude varies as 1/r². At altitude R, distance from the centre is 2R, not R. Thus g_h/g_surface=(R/2R)²=1/4 and g_h=16/4=4 m/s².",
       "answer": {
         "type": "numeric",
         "value": "4"
@@ -549,7 +549,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For a uniform spherical body, field magnitude at half the radius is what fraction of surface gravity?",
-      "solution": "Interior field proportional to centre distance.",
+      "solution": "Inside a uniform sphere, the enclosed mass at radius r is M(r/R)³; outer spherical shells contribute zero net field. Hence g(r)=GM r/R³ and g(r)/g(R)=r/R. At r=R/2 the ratio is 1/2.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-b",
@@ -557,22 +557,22 @@
           {
             "id": "choice-a",
             "text": "1/4",
-            "rationale": "Exterior inverse-square relation does not apply."
+            "rationale": "The exterior inverse-square formula cannot use the full mass inside the sphere."
           },
           {
             "id": "choice-b",
             "text": "1/2",
-            "rationale": "Correct."
+            "rationale": "Enclosed mass scales with r³, so the interior field scales linearly with r."
           },
           {
             "id": "choice-c",
             "text": "2",
-            "rationale": "Wrong dependence."
+            "rationale": "This reverses the linear ratio and incorrectly predicts stronger field toward the centre."
           },
           {
             "id": "choice-d",
             "text": "4",
-            "rationale": "Wrong dependence."
+            "rationale": "Using the full planet mass with half the radius gives an invalid exterior-field result."
           }
         ]
       }
@@ -592,7 +592,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "For a spherical planet GM/R=200 m²/s². Find ideal escape speed in m/s.",
-      "solution": "√(2×200)=20.",
+      "solution": "For minimum ideal escape, the final mechanical energy at infinity is zero. Setting mv²/2−GMm/R=0 gives v=√(2GM/R). Substitute GM/R=200 m²/s² to get √400=20 m/s. Neglect atmosphere and rotation.",
       "answer": {
         "type": "numeric",
         "value": "20"
@@ -612,8 +612,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "GM/R=90 m²/s². Find energy increase in J moving 2 kg from R to 3R.",
-      "solution": "90×2×(1−1/3)=120.",
+      "stem": "For a spherical planet, GM/R=90 m²/s². Find the increase in gravitational potential energy in J when a 2 kg mass moves from radius R to radius 3R.",
+      "solution": "With zero gravitational potential energy at infinity, U(r)=−GMm/r. Moving from R to 3R gives ΔU=GMm(1/R−1/3R)=90×2×(2/3)=120 J. It is positive because the final potential energy is less negative.",
       "answer": {
         "type": "numeric",
         "value": "120"
@@ -634,7 +634,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Two circular orbital radii are r and 4r around same dominant body. Find outer-to-inner period ratio.",
-      "solution": "T proportional to r raised to 3/2; ratio 8.",
+      "solution": "For a circular orbit around a fixed dominant central mass, GM/r²=v²/r and T=2πr/v. Therefore T=2π√(r³/GM), so T_outer/T_inner=4^(3/2)=8. The greater orbital radius also reduces orbital speed.",
       "answer": {
         "type": "numeric",
         "value": "8"
@@ -654,8 +654,8 @@
     "body": {
       "kind": "question",
       "difficulty": "challenge",
-      "stem": "For a circular orbit with kinetic energy K, total mechanical energy is what?",
-      "solution": "U=−2K, hence E=−K.",
+      "stem": "For a Newtonian circular gravitational orbit with kinetic energy K and gravitational potential energy zero at infinity, what is the total mechanical energy?",
+      "solution": "In a Newtonian circular gravitational orbit, mv²/r=GMm/r², so K=GMm/(2r). With U=−GMm/r and zero potential at infinity, U=−2K. Total mechanical energy is E=K+U=−K.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -663,22 +663,22 @@
           {
             "id": "choice-a",
             "text": "K",
-            "rationale": "Omits gravitational potential."
+            "rationale": "K alone omits the negative gravitational potential energy."
           },
           {
             "id": "choice-b",
             "text": "0",
-            "rationale": "Bound circular orbit has negative energy."
+            "rationale": "Zero total energy corresponds to the ideal escape threshold, not a bound circular orbit."
           },
           {
             "id": "choice-c",
             "text": "−K",
-            "rationale": "Correct."
+            "rationale": "Adding K and U=−2K gives −K, the negative bound-orbit energy."
           },
           {
             "id": "choice-d",
             "text": "−2K",
-            "rationale": "This is potential energy."
+            "rationale": "This is the potential energy alone, not the total mechanical energy."
           }
         ]
       }
@@ -698,7 +698,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "At fixed temperature Q is 2 and K is 8. Which direction is favoured?",
-      "solution": "Q below K favours forward reaction.",
+      "solution": "At fixed temperature the reaction quotient Q describes the current composition using the same activity expression as K. Here Q/K=2/8=1/4, so ΔrG=RT ln(Q/K) is negative and the forward reaction is thermodynamically favoured.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-a",
@@ -706,22 +706,22 @@
           {
             "id": "choice-a",
             "text": "Forward",
-            "rationale": "Correct."
+            "rationale": "Q is less than K, so the forward reaction has negative reaction Gibbs energy."
           },
           {
             "id": "choice-b",
             "text": "Reverse",
-            "rationale": "Would require Q above K."
+            "rationale": "Reverse reaction is favoured when Q exceeds K, which is not the case."
           },
           {
             "id": "choice-c",
             "text": "Already at equilibrium",
-            "rationale": "Q differs from K."
+            "rationale": "Equilibrium requires Q=K; here the ratio is one quarter."
           },
           {
             "id": "choice-d",
             "text": "No reaction possible",
-            "rationale": "No such inference."
+            "rationale": "A difference between Q and K indicates a thermodynamic driving force, not an impossibility of reaction."
           }
         ]
       }
@@ -741,7 +741,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "Equilibrium constant for A⇌B is 5. Find constant for B⇌A.",
-      "solution": "Reverse gives reciprocal 1/5=0.2.",
+      "solution": "The equilibrium constant is the product of activities raised to the signed stoichiometric powers. Reversing the reaction reverses those powers, so K_reverse=1/K_forward=1/5=0.2 at the same temperature.",
       "answer": {
         "type": "numeric",
         "value": "0.2"
@@ -762,7 +762,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "At fixed temperature, what does an ideal catalyst change?",
-      "solution": "It changes rates, not the equilibrium constant.",
+      "solution": "An ideal effective catalyst provides a faster reaction pathway in both directions without changing the thermodynamic equilibrium constant. For the same initial composition and fixed external conditions, it reduces the time needed to approach equilibrium.",
       "answer": {
         "type": "single-choice",
         "correctId": "choice-c",
@@ -770,22 +770,22 @@
           {
             "id": "choice-a",
             "text": "Equilibrium constant",
-            "rationale": "Thermodynamic K is unchanged."
+            "rationale": "K depends on the thermodynamic conditions, not the addition of an ideal catalyst."
           },
           {
             "id": "choice-b",
             "text": "Equilibrium yield at fixed conditions",
-            "rationale": "Not changed solely by catalyst."
+            "rationale": "At fixed conditions the equilibrium composition is determined by thermodynamics, not the catalyst."
           },
           {
             "id": "choice-c",
             "text": "Time to approach equilibrium",
-            "rationale": "Correct."
+            "rationale": "An effective catalyst accelerates approach to the same equilibrium by changing reaction kinetics."
           },
           {
             "id": "choice-d",
             "text": "Stoichiometric coefficients",
-            "rationale": "Balanced reaction remains same."
+            "rationale": "The balanced net reaction and its stoichiometric coefficients are unchanged by catalysis."
           }
         ]
       }
@@ -805,7 +805,7 @@
       "kind": "question",
       "difficulty": "foundation",
       "stem": "Find pH of ideal dilute 0.0001 M strong monoprotic acid, neglect water contribution.",
-      "solution": "−log₁₀(10⁻⁴)=4.",
+      "solution": "A fully dissociated strong monoprotic acid supplies one hydrogen ion per acid molecule. Under the stated ideal approximation [H⁺]=10⁻⁴ mol/L. Thus pH=−log₁₀(10⁻⁴)=4, neglecting water autoionisation.",
       "answer": {
         "type": "numeric",
         "value": "4"
@@ -826,7 +826,7 @@
       "kind": "question",
       "difficulty": "application",
       "stem": "A dilute ideal buffer has pKa=5 and conjugate base/acid ratio 10. Find approximate pH.",
-      "solution": "5+log₁₀(10)=6.",
+      "solution": "For the ideal dilute weak-acid buffer, Henderson–Hasselbalch gives pH=pKa+log₁₀([A⁻]/[HA]). Insert pKa=5 and ratio 10 to get pH=5+1=6. A larger conjugate-base proportion raises pH.",
       "answer": {
         "type": "numeric",
         "value": "6"
@@ -847,7 +847,7 @@
       "kind": "question",
       "difficulty": "challenge",
       "stem": "For ideal AB₂(s)⇌A²⁺+2B⁻ in pure water, Ksp=4×10⁻⁶. Find molar solubility in mol/L.",
-      "solution": "4s³=4×10⁻⁶; s=0.01.",
+      "solution": "Let the molar solubility be s mol/L. Dissolving AB₂ gives [A²⁺]=s and [B⁻]=2s. In the stated ideal model Ksp=s(2s)²=4s³. Therefore s³=10⁻⁶ and s=0.01 mol/L. Stoichiometric coefficients determine both concentrations and exponents.",
       "answer": {
         "type": "numeric",
         "value": "0.01"
