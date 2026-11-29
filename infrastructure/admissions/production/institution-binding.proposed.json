@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "689c7eef2acc2ef30c98a4f7a6acd21329e53219",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "catalogueBlob": "204e85c5fc857b70124cfe094f554fbf5a85cf67"
+  },
+  "canonicalFamilies": [
+    {
+      "code": "TEN",
+      "collectionCandidate": "tenants",
+      "itemRefs": [
+        "TEN-1001",
+        "TEN-1002",
+        "TEN-1003"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ORG",
+      "collectionCandidate": "organisations",
+      "itemRefs": [
+        "ORG-1001",
+        "ORG-1002",
+        "ORG-1003",
+        "ORG-1004",
+        "ORG-1005",
+        "ORG-1006",
+        "ORG-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CAM",
+      "collectionCandidate": "campuses",
+      "itemRefs": [
+        "CAM-1001",
+        "CAM-1002",
+        "CAM-1003",
+        "CAM-1004",
+        "CAM-1005",
+        "CAM-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "BPT",
+      "collectionCandidate": "schoolPartnerships",
+      "itemRefs": [
+        "BPT-1001",
+        "BPT-1002",
+        "BPT-1003",
+        "BPT-1004",
+        "BPT-1005",
+        "BPT-1006",
+        "BPT-1007"
+      ],
+      "approved": false
+    }
+  ],
+  "institution": {
+    "sourceKey": "partner-sri-rama",
+    "displayName": "Sri Raama Educational Institutions",
+    "canonicalOrganisationId": null,
+    "legalIdentityVerified": false,
+    "operatingModel": "institutional-physical-admissions",
+    "status": "draft"
+  },
+  "campusCandidates": [
+    {
+      "sourceKey": "campus-kukatpally",
+      "name": "Kukatpally Day Campus",
+      "mode": "Day campus",
+      "area": "Vivek Nagar, Kukatpally",
+      "canonicalCampusId": null,
+      "verified": false
+    },
+    {
+      "sourceKey": "campus-nizampet",
+      "name": "Nizampet Day & Semi Residential Campus",
+      "mode": "Day & semi residential",
+      "area": "Mitra Hills, Nizampet",
+      "canonicalCampusId": null,
+      "verified": false
+    },
+    {
+      "sourceKey": "campus-mehdipatnam",
+      "name": "Mehdipatnam Day Campus",
+      "mode": "Day campus",
+      "area": "Opposite Mehdipatnam Bus Depot",
+      "canonicalCampusId": null,
+      "verified": false
+    },
+    {
+      "sourceKey": "campus-miyapur-ac",
+      "name": "Miyapur A/C Residential Campus",
+      "mode": "A/C residential",
+      "area": "Mathrusree Nagar, Miyapur",
+      "canonicalCampusId": null,
+      "verified": false
+    },
+    {
+      "sourceKey": "campus-gokul-non-ac",
+      "name": "Gokul Boys Non-A/C Residential Campus",
+      "mode": "Boys · non-A/C",
+      "area": "Venkata Ramana Colony, Kukatpally",
+      "canonicalCampusId": null,
+      "verified": false
+    },
+    {
+      "sourceKey": "campus-gokul-ac",
+      "name": "Gokul Boys A/C Residential Campus",
+      "mode": "Boys · A/C",
+      "area": "Venkata Ramana Colony, Kukatpally",
+      "canonicalCampusId": null,
+      "verified": false
+    },
+    {
+      "sourceKey": "campus-gokul-semi-ac",
+      "name": "Gokul Boys Semi-A/C Residential Campus",
+      "mode": "Boys · semi-A/C",
+      "area": "Venkata Ramana Colony, Kukatpally",
+      "canonicalCampusId": null,
+      "verified": false
+    },
+    {
+      "sourceKey": "campus-miyapur-girls",
+      "name": "Miyapur Girls Semi-A/C & Non-A/C Residential Campus",
+      "mode": "Girls · semi-A/C & non-A/C",
+      "area": "Calvary Road, Miyapur",
+      "canonicalCampusId": null,
+      "verified": false
+    },
+    {
+      "sourceKey": "campus-gudimalkapur",
+      "name": "Gudimalkapur Day Campus",
+      "mode": "Day campus",
+      "area": "SBI Colony, Gudimalkapur",
+      "canonicalCampusId": null,
+      "verified": false
+    }
+  ],
+  "partnership": {
+    "platformParty": "Tiny Steps",
+    "academicParty": "Sri Raama Educational Institutions",
+    "providerOrganisationId": null,
+    "customerOrganisationId": null,
+    "effectiveStartAt": null,
+    "effectiveEndAt": null,
+    "delegationApproved": false,
+    "status": "held"
+  },
+  "funnels": [
+    {
+      "id": "physical",
+      "scope": "institution-campus",
+      "productionEnabled": false
+    },
+    {
+      "id": "online",
+      "scope": "separate academy operating boundary",
+      "productionEnabled": false
+    }
+  ],
+  "held": [
+    "legal organisation and site identity verification",
+    "Gokul accommodation/site grouping and Miyapur label ambiguity",
+    "BPT provider/customer direction and effective dates",
+    "delegated institution/campus permissions",
+    "publication and closure evidence",
+    "production storage bindings"
+  ],
+  "extensionAllocation": null,
+  "productionEndpoint": null
+}
