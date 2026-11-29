@@ -10,10 +10,10 @@ test('all five grades have six isolated proposed pathways',()=>{
  for(const g of grades)assert.deepEqual(pathways.filter(p=>p.grade===g).map(p=>p.subject),[...subjects]);
  for(const p of pathways){assert.ok(curriculumSources.some(s=>s.id===p.sourceId));assert.equal(p.mappingStatus,'proposed');}
 });
-test('fifty Grade 6–7 lessons have unique practice identifiers and progressive levels',()=>{
- assert.equal(lessonsFor(6).length,23);assert.equal(lessonsFor(7).length,27);for(const g of [8,9,10])assert.equal(lessonsFor(g).length,0);
- assert.equal(new Set(lessons.map(l=>l.id)).size,50);const questions=lessons.flatMap(l=>l.questions);
- assert.equal(questions.length,150);assert.equal(new Set(questions.map(q=>q.id)).size,150);
+test('fifty-eight Grade 6–7 lessons have unique practice identifiers and progressive levels',()=>{
+ assert.equal(lessonsFor(6).length,27);assert.equal(lessonsFor(7).length,31);for(const g of [8,9,10])assert.equal(lessonsFor(g).length,0);
+ assert.equal(new Set(lessons.map(l=>l.id)).size,58);const questions=lessons.flatMap(l=>l.questions);
+ assert.equal(questions.length,174);assert.equal(new Set(questions.map(q=>q.id)).size,174);
  for(const l of lessons){assert.ok(pathways.some(p=>p.id===l.pathwayId));assert.ok(l.explanation&&l.example&&l.investigate&&l.misconception);assert.deepEqual(l.questions.map(q=>q.level),['understand','apply','reason']);}
  for(const q of questions){assert.equal(q.choices.length,4);assert.equal(new Set(q.choices).size,4);assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&q.explanation);}
 });
@@ -45,7 +45,7 @@ test('all 49 chapter slots have unique book identities and explicit source confi
  assert.equal(chapters.filter(c=>c.bookId==='g7-math-2'&&c.sourceStatus==='catalogue-provisional').length,7);
  for(const l of links){const c=chapters.find(c=>c.id===l.chapterId);assert.ok(c);assert.ok(lessonsFor(c.grade).some(x=>x.id===l.lessonId));}
  assert.equal(new Set(links.map(l=>l.lessonId)).size,lessons.length);
- assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').lessonIds,['stem-decimals']);
+ assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').lessonIds,['stem-decimals','stem-depth-decimal-grid-addition']);
  assert.deepEqual(chapterInventory(7).find(c=>c.id==='g7-math-1-3').extensionIds,[]);
  assert.equal(chapterInventory(6).filter(c=>c.lessonIds.length).length,22);
  assert.equal(chapterInventory(7).filter(c=>c.lessonIds.length).length,27);
