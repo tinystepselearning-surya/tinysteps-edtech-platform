@@ -1,6 +1,10 @@
 import {academicReference} from './academic-pages.ts';
 type AnswerPair=readonly [string,string];
 const conceptAnswers:Record<string,AnswerPair>={
+  "physics-si-units": ["How are SI derived units expressed using base units?","Start from the defining equation and substitute the base units of each quantity. For pressure, force divided by area gives kg m⁻¹ s⁻². The kilogram is the base mass unit; newtons and pascals are named derived units."],
+  "chem-matter-classification": ["How do elements, compounds and mixtures differ?","An element contains atoms of one atomic number. A compound contains chemically combined elements in a definite proportion. A mixture has variable composition; its components can often be separated by physical methods."],
+  "chem-particle-model": ["How do coefficients and subscripts describe particles?","A coefficient multiplies the entire chemical formula, whereas a subscript specifies the number of atoms of an element within each entity. For example, 3CO₂ represents three carbon atoms and six oxygen atoms across three molecules."],
+  "chem-relative-mass": ["How is relative molecular mass calculated?","Multiply each relative atomic mass by the number of its atoms in the molecular formula and add the results. With hydrogen equal to 1 and oxygen equal to 16, H₂O has relative molecular mass 18, a dimensionless quantity."],
 
   "physics-experiment-dimensions": [
     "How is a zero-corrected instrument reading calculated?",
