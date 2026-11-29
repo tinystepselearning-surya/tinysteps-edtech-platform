@@ -1,0 +1,482 @@
+[
+  {
+    "id": "ap26-mock-zoo-001",
+    "chapterId": "ap26-zoology-diversity",
+    "conceptId": "ap26-zoology-diversity-topic-3",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "Which approach is an example of in situ animal conservation?",
+    "options": [
+      "Protecting a wild population in a national park",
+      "Maintaining a captive population in a zoo",
+      "Cryopreserving gametes outside the habitat",
+      "Keeping a museum specimen"
+    ],
+    "answer": 0,
+    "solution": "In situ conservation protects organisms in their natural habitats; captive breeding is ex situ.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-002",
+    "chapterId": "ap26-zoology-structure",
+    "conceptId": "ap26-zoology-structure-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which germ layer forms the lining of much of the digestive tract in a typical triploblastic animal?",
+    "options": [
+      "No germ layer",
+      "Endoderm",
+      "Ectoderm",
+      "Mesoderm only"
+    ],
+    "answer": 1,
+    "solution": "Endoderm gives rise to the epithelial lining of much of the gut and associated organs.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-003",
+    "chapterId": "ap26-zoology-structure",
+    "conceptId": "ap26-zoology-structure-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which animal tissue specializes in conducting electrical signals rapidly?",
+    "options": [
+      "Cartilage",
+      "Dense fibrous connective tissue",
+      "Nervous tissue",
+      "Adipose tissue"
+    ],
+    "answer": 2,
+    "solution": "Neurons are specialized for transmitting electrical and chemical signals.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-004",
+    "chapterId": "ap26-zoology-invertebrates",
+    "conceptId": "ap26-zoology-invertebrates-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which phylum contains animals with stinging cells called cnidocytes?",
+    "options": [
+      "Annelida",
+      "Mollusca",
+      "Arthropoda",
+      "Cnidaria"
+    ],
+    "answer": 3,
+    "solution": "Cnidocytes contain specialized organelles used in prey capture and defense.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-005",
+    "chapterId": "ap26-zoology-invertebrates",
+    "conceptId": "ap26-zoology-invertebrates-topic-2",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "In earthworms, how is blood normally distributed through the body?",
+    "options": [
+      "Through a closed system of vessels",
+      "Through an open haemocoel only",
+      "Through a water vascular system",
+      "By tracheae alone"
+    ],
+    "answer": 0,
+    "solution": "Earthworms possess a closed circulatory system in which blood is contained in vessels.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-006",
+    "chapterId": "ap26-zoology-chordates",
+    "conceptId": "ap26-zoology-chordates-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which vertebrate group is characterized by a cartilaginous endoskeleton, as in sharks?",
+    "options": [
+      "Aves",
+      "Chondrichthyes",
+      "Osteichthyes",
+      "Amphibia"
+    ],
+    "answer": 1,
+    "solution": "Sharks belong to Chondrichthyes, whose skeleton is primarily cartilage.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-007",
+    "chapterId": "ap26-zoology-protozoa",
+    "conceptId": "ap26-zoology-protozoa-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which structure helps a freshwater Amoeba eliminate excess water?",
+    "options": [
+      "Nucleolus",
+      "Cilium",
+      "Contractile vacuole",
+      "Food vacuole only"
+    ],
+    "answer": 2,
+    "solution": "A contractile vacuole collects excess water entering osmotically and periodically expels it.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-008",
+    "chapterId": "ap26-zoology-health",
+    "conceptId": "ap26-zoology-health-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which parasite is responsible for amoebiasis in humans?",
+    "options": [
+      "Plasmodium vivax",
+      "Ascaris lumbricoides",
+      "Wuchereria bancrofti",
+      "Entamoeba histolytica"
+    ],
+    "answer": 3,
+    "solution": "Entamoeba histolytica can infect the large intestine and cause amoebiasis.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-009",
+    "chapterId": "ap26-zoology-health",
+    "conceptId": "ap26-zoology-health-topic-2",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "Why do insecticide-treated bed nets help prevent malaria?",
+    "options": [
+      "They reduce contact with biting mosquito vectors",
+      "They kill all parasites already in human blood",
+      "They replace every vaccine",
+      "They remove all freshwater habitats"
+    ],
+    "answer": 0,
+    "solution": "Bed nets reduce exposure to mosquito bites and therefore transmission opportunities.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-010",
+    "chapterId": "ap26-zoology-cockroach",
+    "conceptId": "ap26-zoology-cockroach-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "In female cockroach, the egg-containing protective capsule is called what?",
+    "options": [
+      "Chorion of a single egg only",
+      "Ootheca",
+      "Cocoon of silk",
+      "Spermatophore"
+    ],
+    "answer": 1,
+    "solution": "An ootheca encloses a group of eggs and provides protection during development.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-011",
+    "chapterId": "ap26-zoology-ecology",
+    "conceptId": "ap26-zoology-ecology-topic-1",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "A population grows according to a logistic model. At what population size is absolute growth rate maximal?",
+    "options": [
+      "At zero population",
+      "Twice the carrying capacity",
+      "Half the carrying capacity",
+      "At carrying capacity"
+    ],
+    "answer": 2,
+    "solution": "For dN/dt=rN(1−N/K), the quadratic reaches its maximum at N=K/2.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-012",
+    "chapterId": "ap26-zoology-ecology",
+    "conceptId": "ap26-zoology-ecology-topic-2",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "If primary consumers store 200 kJ and secondary consumers retain 15%, how much energy is retained by secondary consumers?",
+    "options": [
+      "15 kJ",
+      "170 kJ",
+      "3000 kJ",
+      "30 kJ"
+    ],
+    "answer": 3,
+    "solution": "Multiply 200 kJ by the stated efficiency .15, giving 30 kJ.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-013",
+    "chapterId": "ap26-zoology-physiology-1",
+    "conceptId": "ap26-zoology-physiology-1-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which enzyme initiates substantial protein digestion in the acidic stomach?",
+    "options": [
+      "Pepsin",
+      "Salivary amylase",
+      "Maltase",
+      "Pancreatic lipase"
+    ],
+    "answer": 0,
+    "solution": "Pepsin hydrolyses proteins in the acidic gastric environment after activation from pepsinogen.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-014",
+    "chapterId": "ap26-zoology-physiology-1",
+    "conceptId": "ap26-zoology-physiology-1-topic-3",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "Why does oxygen normally diffuse from alveolar air into pulmonary capillary blood?",
+    "options": [
+      "Carbon dioxide pulls oxygen by gravity",
+      "Alveolar oxygen partial pressure is higher than that in incoming blood",
+      "Blood oxygen partial pressure is always higher",
+      "Oxygen requires active pumping by the alveoli"
+    ],
+    "answer": 1,
+    "solution": "Gases diffuse down partial-pressure gradients across the alveolar-capillary barrier.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-015",
+    "chapterId": "ap26-zoology-physiology-2",
+    "conceptId": "ap26-zoology-physiology-2-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which structure normally initiates the human heartbeat?",
+    "options": [
+      "Aorta",
+      "Purkinje fibers only",
+      "Sinoatrial node",
+      "Atrioventricular valve"
+    ],
+    "answer": 2,
+    "solution": "The sinoatrial node spontaneously generates impulses and serves as the normal pacemaker.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-016",
+    "chapterId": "ap26-zoology-physiology-2",
+    "conceptId": "ap26-zoology-physiology-2-topic-2",
+    "subject": "zoology",
+    "difficulty": "challenge",
+    "stem": "Heart rate rises from 60 to 90 beats/min while stroke volume falls from 80 to 60 mL. What is the change in cardiac output?",
+    "options": [
+      "Decrease of 0.6 L/min",
+      "Increase of 1.8 L/min",
+      "No change",
+      "Increase of 0.6 L/min"
+    ],
+    "answer": 3,
+    "solution": "Initial output=4.8 L/min; final output=5.4 L/min. The difference is +0.6 L/min.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-017",
+    "chapterId": "ap26-zoology-physiology-3",
+    "conceptId": "ap26-zoology-physiology-3-topic-1",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "During skeletal muscle contraction, what happens to the A band in the ideal sliding-filament model?",
+    "options": [
+      "Its length remains approximately constant",
+      "It disappears",
+      "It doubles in length",
+      "It becomes shorter than every thin filament"
+    ],
+    "answer": 0,
+    "solution": "The A band corresponds to thick filament length, which remains approximately constant while overlap changes.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-018",
+    "chapterId": "ap26-zoology-physiology-3",
+    "conceptId": "ap26-zoology-physiology-3-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which brain region is especially important for coordinating voluntary movements and balance?",
+    "options": [
+      "Pituitary gland",
+      "Cerebellum",
+      "Hypothalamus only",
+      "Medulla only"
+    ],
+    "answer": 1,
+    "solution": "The cerebellum integrates sensory and motor information to refine movement and posture.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-019",
+    "chapterId": "ap26-zoology-physiology-4",
+    "conceptId": "ap26-zoology-physiology-4-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which immune cells can directly kill infected host cells through antigen-specific recognition?",
+    "options": [
+      "Platelets",
+      "Antibody molecules alone",
+      "Cytotoxic T lymphocytes",
+      "Erythrocytes"
+    ],
+    "answer": 2,
+    "solution": "Cytotoxic T cells recognize appropriate antigen presented on MHC I and kill target cells.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-020",
+    "chapterId": "ap26-zoology-reproduction",
+    "conceptId": "ap26-zoology-reproduction-topic-1",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which hormone surge normally triggers ovulation in the menstrual cycle?",
+    "options": [
+      "Prolactin",
+      "Insulin",
+      "Melatonin",
+      "Luteinizing hormone"
+    ],
+    "answer": 3,
+    "solution": "The midcycle LH surge triggers rupture of the mature follicle and oocyte release.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-021",
+    "chapterId": "ap26-zoology-genetics",
+    "conceptId": "ap26-zoology-genetics-topic-1",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "A heterozygote for an autosomal recessive trait mates with an affected homozygote. What proportion of offspring are expected to be affected?",
+    "options": [
+      "1/2",
+      "1/4",
+      "3/4",
+      "0"
+    ],
+    "answer": 0,
+    "solution": "The cross Aa×aa produces Aa and aa in equal proportions; aa is affected.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-022",
+    "chapterId": "ap26-zoology-genetics",
+    "conceptId": "ap26-zoology-genetics-topic-3",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "Which karyotype is classically associated with Turner syndrome?",
+    "options": [
+      "47,+21",
+      "45,X",
+      "47,XXY",
+      "47,XXX"
+    ],
+    "answer": 1,
+    "solution": "Turner syndrome commonly involves monosomy of the X chromosome, represented as 45,X.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-023",
+    "chapterId": "ap26-zoology-evolution",
+    "conceptId": "ap26-zoology-evolution-topic-2",
+    "subject": "zoology",
+    "difficulty": "application",
+    "stem": "What is genetic drift?",
+    "options": [
+      "Inheritance of every acquired trait",
+      "Mutation that always benefits its carrier",
+      "Random change in allele frequencies due to sampling",
+      "Directed change in all organisms toward perfection"
+    ],
+    "answer": 2,
+    "solution": "Finite populations exhibit stochastic allele-frequency changes, especially when population size is small.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  },
+  {
+    "id": "ap26-mock-zoo-024",
+    "chapterId": "ap26-zoology-applied",
+    "conceptId": "ap26-zoology-applied-topic-2",
+    "subject": "zoology",
+    "difficulty": "foundation",
+    "stem": "What is ELISA commonly used to detect through specific binding reactions?",
+    "options": [
+      "Chromosome number directly",
+      "All DNA mutations simultaneously",
+      "Blood pressure",
+      "Antigens or antibodies"
+    ],
+    "answer": 3,
+    "solution": "ELISA uses enzyme-linked detection of specific antigen-antibody interactions.",
+    "type": "single-correct-mcq",
+    "origin": "original-academy-draft",
+    "review": "pending",
+    "sourceStatus": "historical-cluster-candidate"
+  }
+]
