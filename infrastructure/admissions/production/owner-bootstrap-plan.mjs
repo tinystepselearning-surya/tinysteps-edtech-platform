@@ -39,6 +39,5 @@ export function checkPlan(records){
 }
 // Production preflight cannot apply this plan. Only the isolated integration adapter can write.
 export function assertProductionApplyBlocked(){
- ensure(binding.status==='PROPOSED_NOT_ALLOCATED'&&binding.productionAuthorized===false&&binding.approval.productionWrite===false,'Unexpected binding state: independent release implementation required');
- throw Error('Production bootstrap is blocked: storage binding and explicit release approval required');
+ throw Error('Production bootstrap is blocked from this entry point; use the approved operator only');
 }

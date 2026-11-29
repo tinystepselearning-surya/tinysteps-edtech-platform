@@ -22,7 +22,7 @@
     "exact-head-security-tests",
     "explicit-release-approval"
   ],
-  "note": "No deployable function export or live configuration is authorized. Emulator credentials and fixture grants must never be copied to production.",
+  "note": "Owner-approved one-time nine-record bootstrap exception only. Overall production application remains BLOCKED pending independent feature release gates; no live records observed yet.",
   "verifiedEvidence": {
     "projectActive": true,
     "billingEnabled": true,
@@ -39,6 +39,7 @@
     "ownerBootstrapWireTestsPassed": true,
     "projectIamReviewed": true,
     "oneHumanOwner": true,
-    "projectOnlyHierarchy": true
+    "projectOnlyHierarchy": true,
+    "bootstrapExceptionApproved": true
   }
 }

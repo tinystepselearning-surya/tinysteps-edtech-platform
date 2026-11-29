@@ -13,7 +13,14 @@ function fixture({nonempty=false,missing=false,uncertain=false,verified=true}={}
  };
  return {docs,calls,input:{request,uid:'sample-owner',displayName:'Sample Owner',binding:approvedBinding,release:approvedRelease,preflight:async()=>({projectActive:true,billingEnabled:true,owner:{uidMatches:true,emailMatches:true,enabled:true,emailVerified:verified,signInObserved:true},rules:{matchesRepositoryDenyAll:true}})}};
 }
-test('committed manifests deny apply before any network call',async()=>{const f=fixture();await assert.rejects(()=>runBootstrap({...f.input,apply:true,binding,release}),/not approved/);assert.equal(f.calls.length,0);assert.throws(()=>requireApplyApproval(approvedBinding,release),/not approved/);});
+test('approved narrow exception is explicit; held, altered and one-sided release denied before network',async()=>{
+ assert.doesNotThrow(()=>requireApplyApproval(binding,release));
+ assert.equal(binding.approval.registryStorageBinding,false);assert.equal(release.approval.iamAndExclusiveWriter,false);
+ const f=fixture(),held={...release,status:'HOLD',productionAuthorized:false};
+ await assert.rejects(()=>runBootstrap({...f.input,apply:true,binding,release:held}),/not approved/);assert.equal(f.calls.length,0);
+ assert.throws(()=>requireApplyApproval({...binding,localBootstrapException:null},release),/not approved/);
+ assert.throws(()=>requireApplyApproval(binding,{...release,localBootstrapException:{...release.localBootstrapException,scope:'other'}}),/not approved/);
+});
 test('preview never writes and reports missing operator permissions',async()=>{const f=fixture({missing:true});const r=await runBootstrap(f.input);assert.equal(r.writeCount,0);assert.equal(r.proposedWriteCount,9);assert.deepEqual(r.missingPermissions,requiredPermissions);assert.equal(f.docs.size,0);});
 test('approved test fixture atomic create-only commit, linked readback and replay',async()=>{const f=fixture();assert.equal((await runBootstrap({...f.input,apply:true})).writeCount,9);assert.equal(f.docs.size,9);assert.equal((await runBootstrap({...f.input,apply:true})).writeCount,0);assert.equal(f.calls.filter(x=>x.endsWith(':commit')).length,1);await assert.rejects(()=>runBootstrap({...f.input,uid:'other',apply:true}),/authority unavailable/);});
 test('conflicts and current preflight failure never commit',async()=>{for(const opts of [{nonempty:true},{missing:true},{verified:false}]){const f=fixture(opts);await assert.rejects(()=>runBootstrap({...f.input,apply:true}));assert.equal(f.calls.filter(x=>x.endsWith(':commit')).length,0);}});

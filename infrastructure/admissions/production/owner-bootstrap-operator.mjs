@@ -5,9 +5,15 @@ const ensure=(v,m)=>{if(!v)throw Error(m);};
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const fieldsByFamily={TEN:'tenantId',ORG:'organisationId',PER:'personId',AUT:'authIdentityId',MEM:'organisationMembershipId',TMB:'tenantMembershipId',AUD:'auditEventId',ownerGrant:'grantId'};
 export const requiredPermissions=['datastore.entities.get','datastore.entities.list','datastore.entities.create'];
+const exceptionId='ADMISSIONS-OWNER-BOOTSTRAP-ONLY-2026-11-29';
+function exceptionApproved(binding,release){
+ const a=binding.localBootstrapException,b=release.localBootstrapException;
+ return a?.id===exceptionId&&b?.id===exceptionId&&a.ownerApproved===true&&b.ownerApproved===true&&a.independentReviewWaived===true&&b.independentReviewWaived===true&&a.scope===b.scope&&a.scope==='nine initial owner records, tiny-steps-admissions/(default), no shared registry allocation, no other data or applications';
+}
 export function requireApplyApproval(binding,release){
- ensure(binding.version===2&&binding.projectId===project&&binding.databaseId==='(default)'&&binding.status==='APPROVED_ADMISSIONS_BINDING'&&binding.productionAuthorized===true&&binding.approval?.ownerScope===true&&binding.approval?.registryStorageBinding===true&&binding.approval?.productionWrite===true,'Storage binding not approved');
- ensure(release.version===1&&release.status==='APPROVED_BOOTSTRAP_ONLY'&&release.productionAuthorized===true&&release.target?.projectId===project&&release.target?.projectNumber==='528333125571'&&release.target?.databaseId==='(default)'&&release.approval?.ownerScope===true&&release.approval?.registryStorageBinding===true&&release.approval?.iamAndExclusiveWriter===true&&release.approval?.releaseApproval===true,'Bootstrap release not approved');
+ const local=exceptionApproved(binding,release);
+ ensure(binding.version===2&&binding.projectId===project&&binding.databaseId==='(default)'&&binding.status==='APPROVED_ADMISSIONS_BINDING'&&binding.productionAuthorized===true&&binding.approval?.ownerScope===true&&(binding.approval?.registryStorageBinding===true||local)&&binding.approval?.productionWrite===true,'Storage binding not approved');
+ ensure(release.version===1&&release.status==='APPROVED_BOOTSTRAP_ONLY'&&release.productionAuthorized===true&&release.target?.projectId===project&&release.target?.projectNumber==='528333125571'&&release.target?.databaseId==='(default)'&&release.approval?.ownerScope===true&&((release.approval?.registryStorageBinding===true&&release.approval?.iamAndExclusiveWriter===true)||local)&&release.approval?.releaseApproval===true,'Bootstrap release not approved');
 }
 export function encode(v){
  if(v===null)return {nullValue:null};

@@ -12,7 +12,7 @@ async function main(){
  const release=JSON.parse(await readFile(new URL('./owner-bootstrap-release.json',import.meta.url),'utf8'));
  if(apply){
   requireApplyApproval(binding,release);
-  if(process.env.ADMISSIONS_BOOTSTRAP_CONFIRM!=='CREATE NINE OWNER RECORDS IN tiny-steps-admissions')throw Error('Explicit local apply confirmation required');
+  if(process.env.ADMISSIONS_BOOTSTRAP_CONFIRM!=='CREATE NINE OWNER RECORDS IN tiny-steps-admissions; NO COMPETING WRITES')throw Error('Explicit local apply and no-competing-writes confirmation required');
  }
  const uid=process.env.ADMISSIONS_OWNER_UID,email=process.env.ADMISSIONS_OWNER_EMAIL,displayName=process.env.ADMISSIONS_OWNER_DISPLAY_NAME;
  validateInput(uid,email);

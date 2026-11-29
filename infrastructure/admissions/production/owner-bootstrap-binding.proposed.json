@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "status": "PROPOSED_NOT_ALLOCATED",
-  "productionAuthorized": false,
+  "status": "APPROVED_ADMISSIONS_BINDING",
+  "productionAuthorized": true,
   "projectId": "tiny-steps-admissions",
   "databaseId": "(default)",
   "ownerScope": {
@@ -90,9 +90,9 @@
   "approval": {
     "ownerScope": true,
     "registryStorageBinding": false,
-    "productionWrite": false
+    "productionWrite": true
   },
-  "note": "Candidate only. Existing source-contract names reused; separate owner grant is an unallocated extension. No cross-project physical binding. No approved item codes created.",
+  "note": "Owner-approved project-local bootstrap binding only. Independent central registry acceptance remains false; no new central item IDs or shared runtime adoption. No CRUD or partner data authorization.",
   "businessApproval": {
     "date": "2026-11-29",
     "approved": true,
@@ -102,5 +102,13 @@
     "hostname": "admissions.tinystepslearning.com",
     "source": "explicit owner approval in project conversation",
     "notRegistryAllocation": true
+  },
+  "localBootstrapException": {
+    "id": "ADMISSIONS-OWNER-BOOTSTRAP-ONLY-2026-11-29",
+    "ownerApproved": true,
+    "date": "2026-11-29",
+    "scope": "nine initial owner records, tiny-steps-admissions/(default), no shared registry allocation, no other data or applications",
+    "independentReviewWaived": true,
+    "source": "explicit owner confirmation in project conversation"
   }
 }

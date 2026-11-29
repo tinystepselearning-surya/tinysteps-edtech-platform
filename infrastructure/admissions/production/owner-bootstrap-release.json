@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "status": "HOLD",
-  "productionAuthorized": false,
+  "status": "APPROVED_BOOTSTRAP_ONLY",
+  "productionAuthorized": true,
   "target": {
     "projectId": "tiny-steps-admissions",
     "projectNumber": "528333125571",
@@ -12,7 +12,7 @@
     "ownerScope": true,
     "registryStorageBinding": false,
     "iamAndExclusiveWriter": false,
-    "releaseApproval": false
+    "releaseApproval": true
   },
   "priorEvidence": {
     "commit": "2751bc7c22eb0c7d6da03c08953d304bf354db65",
@@ -37,13 +37,13 @@
       "productionAuthorized": false
     }
   },
-  "note": "The local apply entry point checks both this release and the approved storage binding; no environment variable alone can authorize a write. Independent architecture acceptance and operator approval required. Do not deploy portal or Functions from this package.",
+  "note": "Narrow one-time owner bootstrap approved under documented owner exception. Current preflight, create-only atomic commit, local no-competing-writes confirmation and exact-head verification remain mandatory. Not a Functions, Hosting or business CRUD release.",
   "businessApproval": {
     "date": "2026-11-29",
     "ownerScopeAndProposedBindingsApproved": true,
     "initialOwnerProvisioningApproved": true,
     "source": "explicit owner approval in project conversation",
-    "technicalReleaseStillHeld": true
+    "technicalReleaseStillHeld": false
   },
   "iamReview": {
     "date": "2026-11-29",
@@ -68,7 +68,8 @@
     "serviceAccountKeyUsageNotVerified": false,
     "exclusiveWriterNotEstablished": true,
     "assessment": "No unexpected project-level grants observed; preserve managed roles. Existing SDK privileges are broad and not approved as the future Functions runtime identity. Zero user-managed keys reported; managed credential use still not proven absent.",
-    "userManagedSdkKeyCount": 0
+    "userManagedSdkKeyCount": 0,
+    "operationalCondition": "Operator must ensure no competing database writes during bootstrap. IAM review and zero user-managed keys support narrow risk acceptance, not proof of exclusive credentials."
   },
   "registryReview": {
     "manifest": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
@@ -77,5 +78,13 @@
     "uniqueExistingCandidateMatches": 8,
     "unallocatedExtension": "admissionsAdministrationGrants",
     "independentAcceptance": false
+  },
+  "localBootstrapException": {
+    "id": "ADMISSIONS-OWNER-BOOTSTRAP-ONLY-2026-11-29",
+    "ownerApproved": true,
+    "date": "2026-11-29",
+    "scope": "nine initial owner records, tiny-steps-admissions/(default), no shared registry allocation, no other data or applications",
+    "independentReviewWaived": true,
+    "source": "explicit owner confirmation in project conversation"
   }
 }
