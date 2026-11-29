@@ -1022,26 +1022,26 @@
       "subject": "physics",
       "unitId": "neet26-physics-18",
       "conceptId": "physics-nuclear-binding",
-      "stem": "A sample has a half-life of 4 hours. What fraction of initially present undecayed nuclei is expected to remain after 12 hours?",
+      "stem": "Why can fusion of light nuclei release energy?",
       "choices": [
         {
-          "text": "1/3",
-          "rationale": "Decay is exponential rather than inverse time."
+          "text": "The products can have greater binding energy per nucleon",
+          "rationale": "A higher binding energy per nucleon can correspond to a lower total rest mass."
         },
         {
-          "text": "1/4",
-          "rationale": "This corresponds to two half-lives."
+          "text": "Nucleon number necessarily increases",
+          "rationale": "Nucleon number is conserved in the usual nuclear reaction accounting."
         },
         {
-          "text": "3/4",
-          "rationale": "This is not the exponential survival fraction."
+          "text": "Rest mass must increase in an energy-releasing reaction",
+          "rationale": "Energy release corresponds to a decrease in total rest mass."
         },
         {
-          "text": "1/8",
-          "rationale": "Three half-lives leave (1/2)³."
+          "text": "Every fusion reaction releases the same energy",
+          "rationale": "Energy changes depend on the particular reactants and products."
         }
       ],
-      "correct": 3,
+      "correct": 0,
       "difficulty": "application",
       "status": "draft",
       "publicationReady": false
@@ -1158,6 +1158,64 @@
         }
       ],
       "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c041",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-optics",
+      "stem": "A converging lens forms a sharp real image of a distant object on a screen 18 cm from its optical centre. What is the approximate focal length?",
+      "choices": [
+        {
+          "text": "18 cm",
+          "rationale": "Parallel incident rays converge near the focal plane."
+        },
+        {
+          "text": "36 cm",
+          "rationale": "This doubles the measured distance without justification."
+        },
+        {
+          "text": "9 cm",
+          "rationale": "This halves the image distance incorrectly."
+        },
+        {
+          "text": "0 cm",
+          "rationale": "The focal length is finite."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c042",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-thermal-transfer",
+      "stem": "A 0.20 kg metal sample of specific heat 500 J kg⁻¹ K⁻¹ cools by 30 K with no phase change. How much heat does it release?",
+      "choices": [
+        {
+          "text": "15000 J",
+          "rationale": "This omits the mass factor."
+        },
+        {
+          "text": "3000 J",
+          "rationale": "Magnitude mcΔT=0.20×500×30."
+        },
+        {
+          "text": "100 J",
+          "rationale": "This is heat capacity, not heat released."
+        },
+        {
+          "text": "300 J",
+          "rationale": "A factor of ten is missing."
+        }
+      ],
+      "correct": 1,
       "difficulty": "application",
       "status": "draft",
       "publicationReady": false
