@@ -1,0 +1,30 @@
+# R05 — production experience, academic and search acceptance
+
+## R05A — scope and observations (29 November 2026 IST)
+Owner terminal confirms R04.3 uploaded 831 files, all six permanent programme entries and home returned HTTP 200, BITSAT returned 404, sitemap 185. Accepted candidate 8319dfa3ed457b82fbbabf0b9233c9f10c58c5c8, PR 155, workflow 46283017871, artifact 15318927525. Engineering acceptance 786 routes, 185 sitemap members, 601 held routes, 84 viewport checks, 12 programme journeys, strict CSP. These are deployment and CI evidence, not independent live browser or search-index evidence. Direct public web fetch was unavailable in the authoring session; do not claim a fresh independent crawl.
+
+Current source inspected at 0548f8f1661d498587cc6c2953a1894cfc85c693. Main has advanced with AR12 Admissions changes and an Academy institutional achievements component; preserve all of them. Those source changes are not assumed deployed. Audit compares the exact deployed R04 artifact, not the newer source.
+
+## Source findings and priority
+| Priority | Finding | Remediation / acceptance |
+|---|---|---|
+| P0 | Legacy narrow build and full student build coexist; registry still labels five review-only for historical narrow scope | Keep scope separation. Add explicit verified full-release policy and test all six public entries. Never deploy narrow artifact. |
+| P1 | AcademyHome primary programme directory is good; hero secondary CTA, available-now section, subject deck and scope note still privilege JEE Main. PublicAcademy header and footer remain JEE-centric. | Separate global programme navigation from local learning navigation; make homepage neutral with programme-specific calls to action; retain direct JEE subject links and existing routes. Preserve InstitutionalAchievementsLink and its attribution. |
+| P1 | build-academy-unified-public adds a separate wrapping navigation to five namespaces; root/JEE has different navigation | Unified visual shell, active programme state, keyboard focus, predictable links, 320–1920 widths, no horizontal scrolling; preserve local assessment state and do not disrupt an active timed attempt. |
+| P1 | 601 routes held noindex; NEET, Advanced, TG and STEM canonical/schema intentionally removed; AP held pages remain gated | Inventory by template and programme. Do not bulk promote. Require unique student intent, substantive visible content, verified source and answer, canonical, breadcrumbs, metadata, internal discovery and academic acceptance for each batch. |
+| P1 | NEET registry target 2027 current cycle not located, faculty review pending; TG registry 2026 mirror PDFs, official portal timeout and clause review pending; AP search content explicitly historical 2026; STEM classes 6–7 developed, 8–10 planned | Reconcile authoritative current-cycle documents and exact clauses; independent faculty review of questions/solutions and coverage. Do not infer accuracy or completeness from build success. |
+| P1 | JEE Main/other student workspaces have local/session learning behavior and provisional assessment claims | Test start, answer, submit, feedback, reload/back, timer, empty/zero scores, reset, keyboard and device usability. Preserve scope; no promises of secure exams or persistent records. |
+| P2 | Crash-course enquiry path not implemented by R04; old source says no paid enrolment | Design separate programme-intent enquiry paths; disclose free vs paid only after owner accepts offer, price, duration, delivery, refund and staffing. Keep public self-study accessible. No fake forms, fees, ranks, guarantees or personal data collection. |
+
+## Read-only production observation
+R05A new script validates the exact accepted artifact, then performs bounded concurrent GET requests only to the fixed Academy origin, without authentication, redirects, mutations or deployment. Inspect all 831 baseline files including 786 HTML route entries, five exclusion probes, content hashes, HTTP, strict CSP, sitemap membership, noindex, static title/H1/description/canonical, JSON-LD validity, duplicate indexed metadata and internal absolute paths. Capture per-route results and aggregates. Treat byte drift as a finding, not proof of regression; static HTML cannot prove client-rendered content or accessibility. No automatic index promotion. Reports retain failures; an unavailable site is not a clean result. Workflow reads the accepted artifact (expires Dec 6 2026), runs fixture tests, uploads audit report; preserve approved baseline locally for repeat runs. No Firebase credentials or hosting writes.
+
+## R05 execution sequence
+R05B unified shell and programme intent: fix navigation, homepage positioning, design tokens and preserved local workspaces. Exact-head both-engine emulator checks; no Admissions regression.
+R05C academic evidence: programme and stream coverage ledger, official-source and cycle reconciliation, independent subject expert verification and issue queue; no content inventing or blanket approval.
+R05D search quality: group 601 held routes by intent and readiness; publish limited accepted cohorts only after per-route approvals and preserved 185 baseline sitemap URLs; validate SSR, canonical, robots, schema, internal links and current source citations. Measure Search Console/actual index coverage separately. AEO/GEO is extractability and source credibility, not promised rankings or AI mentions.
+R05E production journeys: live functional/browser, reduced motion, mobile, keyboard, device testing, performance field data when available, rollback checkpoints and regression checks.
+R05F commercial: separate crash course propositions (JEE, NEET, TG/AP EAPCET) and school STEM, course scope, price research, enquiry consent and funnel measurement. No public price/offer changes until approved. BITSAT excluded.
+
+## Acceptance
+R05A is observation only, not a completed site-wide academic or UX audit. R05B–F require their own reviewed evidence. Preserve permanent domains, all R04 routes, parallel Admissions developments, CSP and backend boundaries. Never deploy from this audit branch or infer publication authority.

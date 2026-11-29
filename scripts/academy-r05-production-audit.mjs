@@ -1,0 +1,115 @@
+// R05A: read-only release reconciliation and production search inventory. No Firebase credentials.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync} from 'node:fs';
+import {resolve,join,relative,sep} from 'node:path';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+
+export const origin='https://academy.tinystepslearning.com';
+export const accepted='8319dfa3ed457b82fbbabf0b9233c9f10c58c5c8';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const attr=(tag,key)=>{const m=tag.match(new RegExp('\\b'+key+'\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27|([^\\s>]+))','i'));return m?(m[1]??m[2]??m[3]):null;};
+const plain=s=>s.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const tags=(s,t)=>[...s.matchAll(new RegExp('<'+t+'\\b[^>]*>','gi'))].map(m=>m[0]);
+export const route=p=>p==='index.html'?'/':p.endsWith('/index.html')?'/'+p.slice(0,-10):'/'+p;
+export function inspectHtml(html,header=''){
+ const title=[...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map(m=>plain(m[1]));
+ const h1=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m=>plain(m[1]));
+ const meta=tags(html,'meta'),links=tags(html,'link');
+ const getMeta=name=>meta.filter(x=>(attr(x,'name')??'').toLowerCase()===name).map(x=>attr(x,'content')??'');
+ const robots=[...getMeta('robots'),...getMeta('googlebot'),header].join(',').toLowerCase();
+ const noindex=/(?:^|[\s,;:])(?:noindex|none)(?:$|[\s,;])/.test(robots);
+ const canonical=links.filter(x=>(attr(x,'rel')??'').toLowerCase().split(/\s+/).includes('canonical')).map(x=>attr(x,'href'));
+ const schema=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>attr(m[1],'type')==='application/ld+json').map(m=>{try{JSON.parse(m[2]);return true}catch{return false}});
+ return {title,h1,description:getMeta('description'),canonical,robots,noindex,schemaCount:schema.length,invalidSchema:schema.filter(x=>!x).length,anchors:tags(html,'a').map(x=>attr(x,'href')).filter(Boolean)};
+}
+export function classifyPath(path){
+ if(path==='/')return 'academy';
+ for(const [prefix,id] of [['/jee-advanced/','jee-advanced'],['/neet/','neet'],['/tg-eapcet/','tg-eapcet'],['/ap-eapcet/','ap-eapcet'],['/classes-6-10/','school-stem']])if(path.startsWith(prefix))return id;
+ return 'jee-main-and-shared';
+}
+export function sitemap(xml){
+ const urls=[...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(m=>m[1].replaceAll('&amp;','&'));
+ assert.equal(new Set(urls).size,urls.length,'duplicate sitemap entries');
+ for(const u of urls){const p=new URL(u);assert.equal(p.origin,origin);assert.equal(p.search+p.hash,'');}
+ return urls;
+}
+export function evaluatePage({path,html,header,indexed}){
+ const m=inspectHtml(html,header),findings=[];
+ const issue=(code,severity)=>findings.push({code,severity});
+ if(indexed&&m.noindex)issue('INDEXED_ROUTE_HAS_NOINDEX','critical');
+ if(!indexed&&!m.noindex)issue('HELD_ROUTE_MISSING_NOINDEX','critical');
+ if(m.title.length!==1||!m.title[0])issue('MISSING_OR_MULTIPLE_TITLE',indexed?'high':'review');
+ if(indexed){
+  if(m.h1.length!==1||!m.h1[0])issue('INDEXED_STATIC_H1_MISSING_OR_MULTIPLE','high');
+  if(m.description.length!==1||!m.description[0])issue('INDEXED_DESCRIPTION_MISSING_OR_MULTIPLE','high');
+  if(m.canonical.length!==1||m.canonical[0]!==origin+path)issue('INDEXED_CANONICAL_MISMATCH','high');
+ }else if(m.h1.length===0)issue('HELD_ROUTE_REQUIRES_RENDERED_CONTENT_REVIEW','review');
+ if(m.invalidSchema)issue('INVALID_JSON_LD','high');
+ return {...m,findings};
+}
+function scan(root){const names=[];function visit(d){for(const n of readdirSync(d).sort()){const p=join(d,n),s=lstatSync(p);assert.ok(!s.isSymbolicLink(),p);if(s.isDirectory())visit(p);else{assert.ok(s.isFile());names.push(relative(root,p).split(sep).join('/'));}}}visit(root);return names;}
+async function readLive(path){
+ // Never follow redirects or contact linked external sites.
+ try{
+  const res=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'user-agent':'TinySteps-R05-Owner-Acceptance/1.0','cache-control':'no-cache'}});
+  return {status:res.status,header:res.headers.get('x-robots-tag')??'',csp:res.headers.get('content-security-policy')??'',type:res.headers.get('content-type')??'',body:Buffer.from(await res.arrayBuffer())};
+ }catch(e){return {error:String(e)};}
+}
+export async function audit(release,out){
+ const manifest=JSON.parse(readFileSync(join(release,'manifest.json'),'utf8')),verification=JSON.parse(readFileSync(join(release,'hosting-verification.json'),'utf8')),config=JSON.parse(readFileSync(join(release,'firebase.unified-public.json'),'utf8'));
+ const root=join(release,'site');
+ assert.equal(manifest.sourceHead,accepted);assert.equal(manifest.routes,786);assert.equal(manifest.indexable,185);assert.equal(manifest.files.length,831);assert.equal(manifest.programmes.length,6);
+ assert.equal(verification.applicationCspViolations,0);assert.equal(verification.screenshotFreeApplicationAcceptance,true);assert.equal(verification.fileHashesVerified,831);
+ assert.equal(config.hosting.site,'tiny-steps-academy-7a886');
+ assert.deepEqual(scan(root),manifest.files.map(f=>f.path).sort());
+ const policy=config.hosting.headers.find(h=>h.source==='**').headers.find(h=>h.key==='Content-Security-Policy').value;
+ const indexed=new Set(sitemap(readFileSync(join(root,'sitemap.xml'),'utf8')));
+ assert.equal(indexed.size,185);
+ const paths=new Set(manifest.files.map(f=>route(f.path)));
+ const report={mode:'READ_ONLY_PRODUCTION_OBSERVATION',origin,acceptedSource:accepted,observedAt:new Date().toISOString(),expected:{files:831,routes:786,indexable:185},rows:[],findings:[],academicApproval:false,automaticIndexPromotion:false,deployAuthorized:false};
+ const add=(row,code,severity)=>row.findings.push({code,severity});
+ const queue=manifest.files.map(f=>({...f,requestPath:route(f.path),kind:f.path.endsWith('index.html')?'page':'file'}));
+ // Isolate known excluded namespaces and fail-closed behavior.
+ for(const requestPath of ['/bitsat/','/owner-review/','/review/academic/','/ap-eapcet/faculty/','/__r05_missing_route__/'])queue.push({requestPath,kind:'excluded'});
+ let cursor=0;
+ async function worker(){
+  while(cursor<queue.length){
+   const f=queue[cursor++],p=f.requestPath,row={path:p,kind:f.kind,programme:classifyPath(p),findings:[]};
+   if(f.sha256)assert.equal(sha(readFileSync(join(root,f.path))),f.sha256,'local artifact hash '+f.path);
+   const res=await readLive(p);row.status=res.status??null;
+   if(res.error){row.error=res.error;add(row,'FETCH_UNAVAILABLE','blocker');}
+   else{
+    const expectedStatus=f.kind==='excluded'||f.path==='404.html'?404:200;
+    if(res.status!==expectedStatus)add(row,'HTTP_STATUS_MISMATCH','critical');
+    if(res.csp!==policy)add(row,'SECURITY_POLICY_DRIFT','critical');
+    if(f.sha256){row.hashMatches=sha(res.body)===f.sha256;if(!row.hashMatches)add(row,'DEPLOYED_BYTES_DIFFER_FROM_ACCEPTED_BASELINE','high');}
+    if(f.kind==='page'&&res.status===200){
+     row.indexed=indexed.has(origin+p);
+     const observed=evaluatePage({path:p,html:res.body.toString('utf8'),header:res.header,indexed:row.indexed});
+     const {anchors,...meta}=observed;row.metadata=meta;row.findings.push(...observed.findings);
+     // Only absolute same-origin links. SPA fragments/relative links need rendered testing.
+     for(const href of anchors){if(!href.startsWith('/')&&!href.startsWith(origin+'/'))continue;try{const u=new URL(href,origin);if(u.origin===origin&&!paths.has(u.pathname))add(row,'UNRESOLVED_STATIC_INTERNAL_LINK:'+u.pathname,'review');}catch{add(row,'INVALID_LINK','review');}}
+    }
+    if(p==='/sitemap.xml'&&res.status===200){try{const live=sitemap(res.body.toString('utf8'));row.sitemapCount=live.length;if(live.length!==indexed.size||live.some(u=>!indexed.has(u)))add(row,'SITEMAP_SET_DRIFT','critical');}catch(e){add(row,'INVALID_SITEMAP','critical');}}
+   }
+   report.rows.push(row);await sleep(160);
+  }
+ }
+ await Promise.all(Array.from({length:4},worker));report.rows.sort((a,b)=>a.path.localeCompare(b.path));
+ const pages=report.rows.filter(r=>r.kind==='page'),groups={};
+ for(const r of pages){const g=groups[r.programme]??={routes:0,indexed:0,held:0,fetchFailed:0,hashMismatch:0};g.routes++;if(r.indexed===true)g.indexed++;else if(r.indexed===false)g.held++;else g.fetchFailed++;if(r.hashMatches===false)g.hashMismatch++;}
+ for(const key of ['title','description']){const map=new Map();for(const r of pages.filter(x=>x.indexed&&x.metadata)){const value=r.metadata[key][0]?.toLowerCase().trim();if(value){const a=map.get(value)??[];a.push(r.path);map.set(value,a);}}for(const [value,rs] of map)if(rs.length>1)report.findings.push({code:'DUPLICATE_INDEXED_'+key.toUpperCase(),severity:'review',value,paths:rs});}
+ report.programmes=groups;report.findings.push(...report.rows.flatMap(r=>r.findings.map(f=>({...f,path:r.path}))));
+ report.summary={requests:report.rows.length,successfulResponses:report.rows.filter(r=>r.status!==null).length,fetchFailures:report.rows.filter(r=>r.status===null).length,matchingFiles:report.rows.filter(r=>r.hashMatches===true).length,findings:report.findings.length,critical:report.findings.filter(f=>f.severity==='critical').length};
+ mkdirSync(out,{recursive:true});writeFileSync(join(out,'production-audit.json'),JSON.stringify(report,null,2)+'\n');
+ const md=['# R05A production observation','',JSON.stringify(report.summary),'','| Programme | Routes | Observed sitemap members | Observed held | Unavailable | Hash drift |','|---|---:|---:|---:|---:|---:|',...Object.entries(groups).map(([k,v])=>'| '+k+' | '+[v.routes,v.indexed,v.held,v.fetchFailed,v.hashMismatch].join(' | ')+' |'),'','Full findings: production-audit.json. Static HTML inspection is not rendered browser, accessibility, academic, search-index or conversion acceptance. No release or indexing changes.'];
+ writeFileSync(join(out,'summary.md'),md.join('\n')+'\n');console.log(md.join('\n'));
+ return report;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+ assert.ok(process.argv[2],'Usage: node scripts/academy-r05-production-audit.mjs <verified R04 package directory> [report directory]');
+ const r=await audit(resolve(process.argv[2]),resolve(process.argv[3]??'release-evidence/academy-r05-production-audit'));
+ if(r.summary.fetchFailures||r.summary.critical)process.exitCode=2;
+}
