@@ -1544,23 +1544,23 @@
       "subject": "chemistry",
       "unitId": "neet26-chemistry-20",
       "conceptId": "chem-practical-organic",
-      "stem": "Which observation is commonly associated with a positive test for an unsaturated compound using dilute bromine solution under suitable conditions?",
+      "stem": "A simple alkene is mixed with dilute bromine solution under ordinary addition-test conditions, without competing reactions. Which observation is expected?",
       "choices": [
         {
-          "text": "Formation of a universal blue precipitate",
-          "rationale": "This is not the ordinary bromine test observation."
+          "text": "An insoluble white silver halide precipitate forms",
+          "rationale": "Silver halide precipitation requires silver ions and suitable halide ions; this is a different qualitative test."
         },
         {
           "text": "Decolourisation of bromine solution",
           "rationale": "Addition across a double or triple bond consumes bromine, though other reactions can also decolourise it."
         },
         {
-          "text": "Release of pure nitrogen in every case",
-          "rationale": "Unsaturation does not imply nitrogen release."
+          "text": "Carbon dioxide bubbles form from an acid-carbonate reaction",
+          "rationale": "The alkene bromine addition reaction does not involve a carbonate."
         },
         {
-          "text": "The bromine colour always intensifies",
-          "rationale": "Consumption generally decreases the colour."
+          "text": "The orange-brown colour persists unchanged",
+          "rationale": "Addition across the carbon–carbon double bond consumes bromine, reducing its colour."
         }
       ],
       "correct": 1,
