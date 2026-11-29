@@ -43,18 +43,19 @@
     {
       "id": "ap-eapcet",
       "sha": "7fd0a212831b34b7ae9ba8420c37a157e007b14b",
-      "ciFailed": [
+      "acceptedPredecessor": "ee2e3172e75b76cc20c20d5edbbad04bf0a23a5a",
+      "ci": [
         46255009718,
         46255009970
-      ],
-      "acceptedPredecessor": "ee2e3172e75b76cc20c20d5edbbad04bf0a23a5a"
+      ]
     },
     {
       "id": "school-stem",
-      "sha": "ed709004fed2ef2c83603c240ee0cc3e8bcc00e4",
+      "sha": "8a5c189948e7dff081b5089c7189e40611aaaf43",
       "ci": [
-        46258352546
-      ]
+        46259546158
+      ],
+      "additionalCI": 46260119443
     }
   ],
   "explicitReconciliations": [
@@ -204,5 +205,31 @@
       "scripts/academy-owner-preview-smoke.mjs",
       "scripts/build-academy-owner-preview.mjs"
     ]
+  },
+  "verifiedPredecessor": {
+    "sha": "1efea5486e48eea1c79ceecf5009d49e1427e930",
+    "ci": [
+      46259951249,
+      46259951165,
+      46259951267,
+      46259951188,
+      46259951178,
+      46259951198
+    ],
+    "status": "all-passed"
+  },
+  "stemRefresh": {
+    "from": "ed709004fed2ef2c83603c240ee0cc3e8bcc00e4",
+    "to": "8a5c189948e7dff081b5089c7189e40611aaaf43",
+    "paths": [
+      "apps/master-data-lab/src/SchoolStemReview.tsx",
+      "apps/master-data-lab/src/StemConceptFigure.tsx",
+      "apps/master-data-lab/src/school-stem-workspace.css",
+      "packages/academy/content/school-stem-concept-figures.ts",
+      "tests/academy-school-stem-concept-figures.test.mjs",
+      "docs/architecture/EDX_23B_11B_3_STEM_VISUAL_REASONING.md",
+      "scripts/academy-lab-smoke.mjs"
+    ],
+    "browserTests": "replace exact prior STEM insertion; preserve JEE remainder"
   }
 }
