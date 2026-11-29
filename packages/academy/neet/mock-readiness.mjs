@@ -41,20 +41,22 @@ export function newDepthQuestions(subject,unitId,chapterId){
 export function newDepthFeedback(id,index){
  const q=authored.find(x=>x.id===id);need(q&&Number.isInteger(index)&&index>=0&&index<4,'Invalid response');return {correct:index===q.correct,correctIndex:q.correct,choices:structuredClone(q.choices),publicationReady:false}
 }
-export function mockReadinessAudit(sharedRecords){
+export function mockReadinessAudit(sharedRecords,additionalBatches=[]){
+ need(Array.isArray(additionalBatches),'Invalid additional batches');
+ const expanded=additionalBatches.length?validateNewDepth([physics,chemistry,biology,...additionalBatches]):authored;
  const audit=auditSharedCandidates(sharedRecords),raw=new Map();
  for(const r of sharedRecords)if(r?.body?.kind==='question'&&!raw.has(r.id))raw.set(r.id,r);
  const shared=audit.candidates.map(c=>({id:c.id,subject:c.subject,unitId:c.unitIds[0],conceptId:c.conceptIds[0],stem:raw.get(c.id).body.stem,source:'shared-structural-candidate'}));
- const inputs=[...priorBio,...priorDepth,...authored.map(q=>({...q,source:'new-original-draft'})),...shared];
+ const inputs=[...priorBio,...priorDepth,...expanded.map(q=>({...q,source:'new-original-draft'})),...shared];
  const usedIds=new Set(),usedStems=new Set(),rows=[],excluded=[];
  for(const q of inputs){const key=norm(q.stem);if(usedIds.has(q.id)||usedStems.has(key)){excluded.push({id:q.id,reason:'exact-normalized-id-or-stem-overlap'});continue}usedIds.add(q.id);usedStems.add(key);rows.push(q)}
- const detail=Object.fromEntries(subjects.map(s=>{const selected=rows.filter(q=>q.subject===s);return [s,{priorOriginal:[...priorBio,...priorDepth].filter(q=>q.subject===s).length,newOriginal:authored.filter(q=>q.subject===s).length,sharedCandidates:shared.filter(q=>q.subject===s).length,uniqueDraftCandidates:selected.length,approved:0,quota:quota[s],target:targets[s],targetGap:Math.max(0,targets[s]-selected.length),fivePaperGap:Math.max(0,5*quota[s]-selected.length),representedUnits:new Set(selected.map(q=>q.unitId)).size}]}));
+ const detail=Object.fromEntries(subjects.map(s=>{const selected=rows.filter(q=>q.subject===s);return [s,{priorOriginal:[...priorBio,...priorDepth].filter(q=>q.subject===s).length,newOriginal:expanded.filter(q=>q.subject===s).length,sharedCandidates:shared.filter(q=>q.subject===s).length,uniqueDraftCandidates:selected.length,approved:0,quota:quota[s],target:targets[s],targetGap:Math.max(0,targets[s]-selected.length),fivePaperGap:Math.max(0,5*quota[s]-selected.length),representedUnits:new Set(selected.map(q=>q.unitId)).size}]}));
  const structuralPaperCeiling=Math.min(...subjects.map(s=>Math.floor(detail[s].uniqueDraftCandidates/quota[s])));
  return {referenceCycle:2026,currentCycleVerified:false,publicationReady:false,fullMockEnabled:false,approvedPaperCapacity:0,structuralPaperCeiling,subjects:detail,excluded,sharedAudit:audit.counts,uniqueDraftCandidates:rows.length,rows:rows.map(({id,subject,unitId,chapterId,source})=>({id,subject,unitId,...(chapterId?{chapterId}:{}),source}))}
 }
 // ID-only offline allocation. No question payload, answer key, attempt, or student exam.
-export function allocateOfflineBlueprints(sharedRecords,count){
- const audit=mockReadinessAudit(sharedRecords);
+export function allocateOfflineBlueprints(sharedRecords,count,additionalBatches=[]){
+ const audit=mockReadinessAudit(sharedRecords,additionalBatches);
  need(Number.isInteger(count)&&count>=1&&count<=audit.structuralPaperCeiling,'Insufficient distinct structural candidates for requested paper count');
  const pools=new Map(subjects.map(s=>[s,new Map()]));
  for(const q of audit.rows){const group=pools.get(q.subject);const list=group.get(q.unitId)??[];list.push(q);group.set(q.unitId,list)}
