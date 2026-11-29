@@ -12,3 +12,11 @@
 
 /* W07.9B: keyboard focus and compact viewport resilience without visual redesign. */
 .ts-skip:focus{position:fixed;top:12px;z-index:100}.ts-ecosystem:focus-visible{outline:3px solid #1767a4;outline-offset:-3px}.ts-menu{min-height:44px}.ts-nav a:focus-visible{outline-color:#b4e7ff}@media(max-width:360px){.ts-header{padding-inline:12px;gap:8px}.ts-brand{font-size:17px;gap:6px}.ts-mark{flex-basis:26px;width:26px}.ts-menu{padding-inline:10px}.ts-nav a{padding-block:7px}}
+
+/* Homepage programme shortcuts: native links, accessible touch targets and responsive wrapping. */
+.ts-hero-programmes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;max-width:100%}
+.ts-hero-programmes a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border-radius:9px;border:1px solid #889bd08c;background:#101b3ce8;color:#f2f5ff;font-size:12px;font-weight:700;line-height:1.25;white-space:nowrap;text-decoration:none;transition:background .2s,border-color .2s}
+.ts-hero-programmes a:hover,.ts-hero-programmes a:focus-visible{background:#413783;border-color:#c0b8ff;color:#fff}
+.ts-hero-programmes a:focus-visible{outline:3px solid #b4e7ff;outline-offset:2px}
+@media(min-width:1200px){.ts-hero-programmes{flex-wrap:nowrap;width:max-content;max-width:none}}
+@media(max-width:900px){.ts-hero-programmes{gap:8px;margin-top:14px}.ts-hero-programmes a{font-size:13px;padding-inline:12px}}
