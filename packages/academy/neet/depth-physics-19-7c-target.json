@@ -1915,6 +1915,267 @@
       "difficulty": "application",
       "status": "draft",
       "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c109",
+      "subject": "physics",
+      "unitId": "neet26-physics-01",
+      "conceptId": "physics-dimensional-scaling",
+      "stem": "A drag force is modelled as F=CρAv² where ρ is fluid density and A is area. What dimensions must C have?",
+      "choices": [
+        {
+          "text": "Dimensionless",
+          "rationale": "ρAv² already has force dimensions."
+        },
+        {
+          "text": "Length",
+          "rationale": "An extra length would give energy dimensions."
+        },
+        {
+          "text": "Time",
+          "rationale": "An extra time would give momentum dimensions."
+        },
+        {
+          "text": "Mass",
+          "rationale": "The force expression already contains one mass dimension."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c110",
+      "subject": "physics",
+      "unitId": "neet26-physics-02",
+      "conceptId": "physics-motion-reference",
+      "stem": "A boat points directly across a river at 4 m/s relative to water. The current is 3 m/s along the bank. What is its ground speed?",
+      "choices": [
+        {
+          "text": "1 m/s",
+          "rationale": "They are perpendicular, not opposing collinear vectors."
+        },
+        {
+          "text": "5 m/s",
+          "rationale": "The orthogonal components give √(4²+3²)."
+        },
+        {
+          "text": "7 m/s",
+          "rationale": "This adds magnitudes directly."
+        },
+        {
+          "text": "4 m/s",
+          "rationale": "This ignores the current."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c111",
+      "subject": "physics",
+      "unitId": "neet26-physics-07",
+      "conceptId": "physics-fluid-flow",
+      "stem": "A large tank has a small hole 1.25 m below its water surface. With g=10 m/s² and ideal efflux, what is outflow speed?",
+      "choices": [
+        {
+          "text": "12.5 m/s",
+          "rationale": "This is gh numerically, not speed."
+        },
+        {
+          "text": "25 m/s",
+          "rationale": "This is v², not v."
+        },
+        {
+          "text": "5 m/s",
+          "rationale": "Torricelli's result gives √(2gh)."
+        },
+        {
+          "text": "2.5 m/s",
+          "rationale": "This underestimates the square-root result."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c112",
+      "subject": "physics",
+      "unitId": "neet26-physics-10",
+      "conceptId": "physics-standing-waves",
+      "stem": "Two adjacent antinodes of an ideal standing wave are separated by 0.40 m. What wavelength does this imply?",
+      "choices": [
+        {
+          "text": "0.20 m",
+          "rationale": "This incorrectly halves the separation."
+        },
+        {
+          "text": "0.40 m",
+          "rationale": "This is half a wavelength."
+        },
+        {
+          "text": "1.60 m",
+          "rationale": "The separation is not λ/4."
+        },
+        {
+          "text": "0.80 m",
+          "rationale": "Adjacent antinodes are separated by λ/2."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c113",
+      "subject": "physics",
+      "unitId": "neet26-physics-13",
+      "conceptId": "physics-meter-conversion",
+      "stem": "A galvanometer has resistance 20 Ω and full-scale current 5 mA. What shunt converts it to a 105 mA ammeter?",
+      "choices": [
+        {
+          "text": "1 Ω",
+          "rationale": "The shunt carries 100 mA at 0.005×20=0.10 V."
+        },
+        {
+          "text": "20 Ω",
+          "rationale": "Equal resistances would split current equally."
+        },
+        {
+          "text": "21 Ω",
+          "rationale": "This adds the coil and shunt rather than using equal voltage."
+        },
+        {
+          "text": "0.1 Ω",
+          "rationale": "This would carry 1 A at full-scale coil voltage."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c114",
+      "subject": "physics",
+      "unitId": "neet26-physics-14",
+      "conceptId": "physics-ac-circuit",
+      "stem": "A series circuit has R=3 Ω and net reactance magnitude 4 Ω. What is impedance magnitude?",
+      "choices": [
+        {
+          "text": "7 Ω",
+          "rationale": "Resistance and reactance add in quadrature."
+        },
+        {
+          "text": "5 Ω",
+          "rationale": "Z=√(R²+X²)."
+        },
+        {
+          "text": "1 Ω",
+          "rationale": "This subtracts magnitudes."
+        },
+        {
+          "text": "25 Ω",
+          "rationale": "This is Z² numerically."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c115",
+      "subject": "physics",
+      "unitId": "neet26-physics-16",
+      "conceptId": "physics-ray-optics",
+      "stem": "A ray strikes a plane mirror at 35° to its normal. What is the angle between the reflected ray and the mirror surface?",
+      "choices": [
+        {
+          "text": "35°",
+          "rationale": "This is measured from the normal."
+        },
+        {
+          "text": "70°",
+          "rationale": "This is not the reflected ray's angle to the surface."
+        },
+        {
+          "text": "55°",
+          "rationale": "Reflection angle to normal is 35°, complementary to surface angle."
+        },
+        {
+          "text": "90°",
+          "rationale": "That would require normal incidence."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c116",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-mechanics",
+      "stem": "In an ideal resonance-column or pendulum experiment, why repeat readings at several settings rather than rely on one measurement?",
+      "choices": [
+        {
+          "text": "To guarantee zero systematic error",
+          "rationale": "Repeated readings do not necessarily eliminate systematic error."
+        },
+        {
+          "text": "To change the physical constant being measured",
+          "rationale": "The aim is to estimate a consistent constant."
+        },
+        {
+          "text": "To make the instrument least count vanish",
+          "rationale": "Repetition does not change instrument resolution."
+        },
+        {
+          "text": "To test the expected relation and estimate random scatter",
+          "rationale": "Multiple settings support graphical analysis and consistency checking."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-physics-c117",
+      "subject": "physics",
+      "unitId": "neet26-physics-20",
+      "conceptId": "physics-experiment-electric",
+      "stem": "In an ideal metre bridge, balance length is 60 cm from the left and the right-gap resistance is 10 Ω. What is the left-gap resistance?",
+      "choices": [
+        {
+          "text": "15 Ω",
+          "rationale": "Rleft/Rright=60/40=1.5."
+        },
+        {
+          "text": "6.67 Ω",
+          "rationale": "This uses the inverse ratio."
+        },
+        {
+          "text": "10 Ω",
+          "rationale": "Equal resistances would balance at 50 cm."
+        },
+        {
+          "text": "60 Ω",
+          "rationale": "Length cannot be directly interpreted as resistance."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
     }
   ]
 }
