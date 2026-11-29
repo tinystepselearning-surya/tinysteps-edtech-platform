@@ -1,0 +1,7305 @@
+{
+  "schemaVersion": 1,
+  "exam": "tg-eapcet",
+  "referenceCycle": 2026,
+  "targetCycle": 2027,
+  "currentCycleVerified": false,
+  "publicationReady": false,
+  "checkedOn": "2026-11-29",
+  "sourceStatus": "2026 mirror PDFs; selected pages visually inspected; section-level anchors, clause review pending; official portal timeout; 2027 not located",
+  "sources": {
+    "engineering": "https://static.collegedekho.com/media/uploads/2026/02/19/syllabus-e.pdf",
+    "agriculture-pharmacy": "https://static.collegedekho.com/media/uploads/2026/02/19/syllabus-ap.pdf"
+  },
+  "chapters": [
+    {
+      "id": "tg-functions",
+      "subject": "mathematics",
+      "ordinal": 1,
+      "title": "Functions",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-functions-c1",
+          "title": "domain and range",
+          "review": "draft"
+        },
+        {
+          "id": "tg-functions-c2",
+          "title": "inverse functions",
+          "review": "draft"
+        },
+        {
+          "id": "tg-functions-c3",
+          "title": "function classification",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-functions",
+          "unitIds": [
+            "jm26-mathematics-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-function-types",
+          "unitIds": [
+            "jm26-mathematics-01"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-02",
+      "subject": "mathematics",
+      "ordinal": 2,
+      "title": "Mathematical induction",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-02-c1",
+          "title": "base case",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-02-c2",
+          "title": "inductive step",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-02-c3",
+          "title": "divisibility",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-03",
+      "subject": "mathematics",
+      "ordinal": 3,
+      "title": "Matrices",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-03-c1",
+          "title": "matrix operations",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-03-c2",
+          "title": "determinants",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-03-c3",
+          "title": "inverse and rank",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-03-c4",
+          "title": "linear equations",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-matrix-operations",
+          "unitIds": [
+            "jm26-mathematics-03"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-determinant",
+          "unitIds": [
+            "jm26-mathematics-03"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-linear-systems",
+          "unitIds": [
+            "jm26-mathematics-03"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-04",
+      "subject": "mathematics",
+      "ordinal": 4,
+      "title": "Complex numbers",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-04-c1",
+          "title": "Argand diagram",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-04-c2",
+          "title": "modulus and argument",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-04-c3",
+          "title": "arithmetic",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-complex-plane",
+          "unitIds": [
+            "jm26-mathematics-02"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-complex-arithmetic",
+          "unitIds": [
+            "jm26-mathematics-02"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-05",
+      "subject": "mathematics",
+      "ordinal": 5,
+      "title": "De Moivre theorem",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-05-c1",
+          "title": "polar powers",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-05-c2",
+          "title": "roots of unity",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-06",
+      "subject": "mathematics",
+      "ordinal": 6,
+      "title": "Quadratic expressions",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-06-c1",
+          "title": "roots",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-06-c2",
+          "title": "sign intervals",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-06-c3",
+          "title": "extrema",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-quadratic-roots",
+          "unitIds": [
+            "jm26-mathematics-02"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-07",
+      "subject": "mathematics",
+      "ordinal": 7,
+      "title": "Theory of equations",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-07-c1",
+          "title": "root-coefficient relations",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-07-c2",
+          "title": "conjugate roots",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-07-c3",
+          "title": "reciprocal equations",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-quadratic-roots",
+          "unitIds": [
+            "jm26-mathematics-02"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-08",
+      "subject": "mathematics",
+      "ordinal": 8,
+      "title": "Permutations and combinations",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-08-c1",
+          "title": "ordered and unordered selections",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-08-c2",
+          "title": "circular arrangements",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-08-c3",
+          "title": "repetition",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-counting-rule",
+          "unitIds": [
+            "jm26-mathematics-04"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-permutations",
+          "unitIds": [
+            "jm26-mathematics-04"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-combinations",
+          "unitIds": [
+            "jm26-mathematics-04"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-09",
+      "subject": "mathematics",
+      "ordinal": 9,
+      "title": "Binomial theorem",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-09-c1",
+          "title": "integral powers",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-09-c2",
+          "title": "rational powers",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-09-c3",
+          "title": "approximations",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-binomial-terms",
+          "unitIds": [
+            "jm26-mathematics-05"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-binomial-applications",
+          "unitIds": [
+            "jm26-mathematics-05"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-10",
+      "subject": "mathematics",
+      "ordinal": 10,
+      "title": "Partial fractions",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-10-c1",
+          "title": "linear factors",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-10-c2",
+          "title": "repeated factors",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-10-c3",
+          "title": "irreducible quadratic factors",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-11",
+      "subject": "mathematics",
+      "ordinal": 11,
+      "title": "Trigonometric ratios and transformations",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-11-c1",
+          "title": "compound angles",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-11-c2",
+          "title": "periodicity",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-11-c3",
+          "title": "sum-to-product",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-trig-functions",
+          "unitIds": [
+            "jm26-mathematics-14"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-trig-identities",
+          "unitIds": [
+            "jm26-mathematics-14"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-12",
+      "subject": "mathematics",
+      "ordinal": 12,
+      "title": "Trigonometric equations",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-12-c1",
+          "title": "general solutions",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-12-c2",
+          "title": "periodic solution sets",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-trig-identities",
+          "unitIds": [
+            "jm26-mathematics-14"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-13",
+      "subject": "mathematics",
+      "ordinal": 13,
+      "title": "Inverse trigonometry",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-13-c1",
+          "title": "restricted domains",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-13-c2",
+          "title": "principal values",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-13-c3",
+          "title": "graphs",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-inverse-trig",
+          "unitIds": [
+            "jm26-mathematics-14"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-14",
+      "subject": "mathematics",
+      "ordinal": 14,
+      "title": "Hyperbolic functions",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-14-c1",
+          "title": "sinh cosh tanh",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-14-c2",
+          "title": "inverse hyperbolic functions",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-14-c3",
+          "title": "identities",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-15",
+      "subject": "mathematics",
+      "ordinal": 15,
+      "title": "Triangle properties",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-15-c1",
+          "title": "sine and cosine rules",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-15-c2",
+          "title": "area",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-15-c3",
+          "title": "inradius and exradius",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-16",
+      "subject": "mathematics",
+      "ordinal": 16,
+      "title": "Vector addition",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-16-c1",
+          "title": "components",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-16-c2",
+          "title": "linear combinations",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-16-c3",
+          "title": "line and plane forms",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-vector-components",
+          "unitIds": [
+            "jm26-mathematics-12"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-space-lines",
+          "unitIds": [
+            "jm26-mathematics-11"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-17",
+      "subject": "mathematics",
+      "ordinal": 17,
+      "title": "Vector products",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-17-c1",
+          "title": "dot and cross products",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-17-c2",
+          "title": "triple products",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-17-c3",
+          "title": "coplanarity",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-17-c4",
+          "title": "skew distances",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-dot-product",
+          "unitIds": [
+            "jm26-mathematics-12"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-cross-product",
+          "unitIds": [
+            "jm26-mathematics-12"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-skew-distance",
+          "unitIds": [
+            "jm26-mathematics-11"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-18",
+      "subject": "mathematics",
+      "ordinal": 18,
+      "title": "Dispersion",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-18-c1",
+          "title": "variance",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-18-c2",
+          "title": "standard deviation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-18-c3",
+          "title": "coefficient of variation",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-data-dispersion",
+          "unitIds": [
+            "jm26-mathematics-13"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-19",
+      "subject": "mathematics",
+      "ordinal": 19,
+      "title": "Probability",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-19-c1",
+          "title": "conditional probability",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-19-c2",
+          "title": "independence",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-19-c3",
+          "title": "Bayes theorem",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-probability-events",
+          "unitIds": [
+            "jm26-mathematics-13"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-conditional-probability",
+          "unitIds": [
+            "jm26-mathematics-13"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-20",
+      "subject": "mathematics",
+      "ordinal": 20,
+      "title": "Random variables and distributions",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-20-c1",
+          "title": "discrete distributions",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-20-c2",
+          "title": "binomial law",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-20-c3",
+          "title": "Poisson law",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-random-variable",
+          "unitIds": [
+            "jm26-mathematics-13"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-21",
+      "subject": "mathematics",
+      "ordinal": 21,
+      "title": "Locus",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-21-c1",
+          "title": "coordinate conditions",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-21-c2",
+          "title": "locus equations",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-plane-distance",
+          "unitIds": [
+            "jm26-mathematics-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-22",
+      "subject": "mathematics",
+      "ordinal": 22,
+      "title": "Axis transformations",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-22-c1",
+          "title": "translation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-22-c2",
+          "title": "rotation of axes",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-23",
+      "subject": "mathematics",
+      "ordinal": 23,
+      "title": "Straight lines",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-23-c1",
+          "title": "line forms",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-23-c2",
+          "title": "angles",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-23-c3",
+          "title": "distance",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-23-c4",
+          "title": "concurrency",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-straight-lines",
+          "unitIds": [
+            "jm26-mathematics-10"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-triangle-centres",
+          "unitIds": [
+            "jm26-mathematics-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-24",
+      "subject": "mathematics",
+      "ordinal": 24,
+      "title": "Pairs of straight lines",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-24-c1",
+          "title": "homogeneous quadratic forms",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-24-c2",
+          "title": "bisectors",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-24-c3",
+          "title": "parallel pairs",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-25",
+      "subject": "mathematics",
+      "ordinal": 25,
+      "title": "Circle",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-25-c1",
+          "title": "centre and radius",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-25-c2",
+          "title": "tangents",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-25-c3",
+          "title": "polar and contact chord",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-circle-geometry",
+          "unitIds": [
+            "jm26-mathematics-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-26",
+      "subject": "mathematics",
+      "ordinal": 26,
+      "title": "Systems of circles",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-26-c1",
+          "title": "radical axis",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-26-c2",
+          "title": "intersection angle",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-circle-geometry",
+          "unitIds": [
+            "jm26-mathematics-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-27",
+      "subject": "mathematics",
+      "ordinal": 27,
+      "title": "Parabola",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-27-c1",
+          "title": "standard equation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-27-c2",
+          "title": "tangent and normal",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-conic-forms",
+          "unitIds": [
+            "jm26-mathematics-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-28",
+      "subject": "mathematics",
+      "ordinal": 28,
+      "title": "Ellipse",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-28-c1",
+          "title": "standard and parametric equations",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-28-c2",
+          "title": "tangent and normal",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-conic-forms",
+          "unitIds": [
+            "jm26-mathematics-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-29",
+      "subject": "mathematics",
+      "ordinal": 29,
+      "title": "Hyperbola",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-29-c1",
+          "title": "standard and parametric equations",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-29-c2",
+          "title": "tangent and normal",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-conic-forms",
+          "unitIds": [
+            "jm26-mathematics-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-30",
+      "subject": "mathematics",
+      "ordinal": 30,
+      "title": "Three-dimensional coordinates",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-30-c1",
+          "title": "section formula",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-30-c2",
+          "title": "coordinate distance",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-space-coordinates",
+          "unitIds": [
+            "jm26-mathematics-11"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-31",
+      "subject": "mathematics",
+      "ordinal": 31,
+      "title": "Direction cosines and ratios",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-31-c1",
+          "title": "direction normalization",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-31-c2",
+          "title": "angles",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-vector-components",
+          "unitIds": [
+            "jm26-mathematics-12"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-32",
+      "subject": "mathematics",
+      "ordinal": 32,
+      "title": "Plane",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-32-c1",
+          "title": "Cartesian plane",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-32-c2",
+          "title": "normal vector",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-33",
+      "subject": "mathematics",
+      "ordinal": 33,
+      "title": "Limits and continuity",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-33-c1",
+          "title": "standard limits",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-33-c2",
+          "title": "continuity",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-limits",
+          "unitIds": [
+            "jm26-mathematics-07"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-continuity",
+          "unitIds": [
+            "jm26-mathematics-07"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-34",
+      "subject": "mathematics",
+      "ordinal": 34,
+      "title": "Differentiation",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-34-c1",
+          "title": "rules",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-34-c2",
+          "title": "second derivatives",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-34-c3",
+          "title": "hyperbolic derivatives",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-derivative-rules",
+          "unitIds": [
+            "jm26-mathematics-07"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-35",
+      "subject": "mathematics",
+      "ordinal": 35,
+      "title": "Applications of derivatives",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-35-c1",
+          "title": "tangents and normals",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-35-c2",
+          "title": "rates",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-35-c3",
+          "title": "mean-value theorems",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-35-c4",
+          "title": "extrema",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-derivative-applications",
+          "unitIds": [
+            "jm26-mathematics-07"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-36",
+      "subject": "mathematics",
+      "ordinal": 36,
+      "title": "Integration",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-36-c1",
+          "title": "substitution",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-36-c2",
+          "title": "parts",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-36-c3",
+          "title": "partial fractions",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-36-c4",
+          "title": "reduction formulae",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-antiderivatives",
+          "unitIds": [
+            "jm26-mathematics-08"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-integration-methods",
+          "unitIds": [
+            "jm26-mathematics-08"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-37",
+      "subject": "mathematics",
+      "ordinal": 37,
+      "title": "Definite integrals",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-37-c1",
+          "title": "fundamental theorem",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-37-c2",
+          "title": "properties",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-37-c3",
+          "title": "area",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-definite-integrals",
+          "unitIds": [
+            "jm26-mathematics-08"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-curve-area",
+          "unitIds": [
+            "jm26-mathematics-08"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-mathematics-38",
+      "subject": "mathematics",
+      "ordinal": 38,
+      "title": "Differential equations",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "Mathematics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-mathematics-38-c1",
+          "title": "order and degree",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-38-c2",
+          "title": "separable",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-38-c3",
+          "title": "homogeneous",
+          "review": "draft"
+        },
+        {
+          "id": "tg-mathematics-38-c4",
+          "title": "linear",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-ode-classification",
+          "unitIds": [
+            "jm26-mathematics-09"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-separable-ode",
+          "unitIds": [
+            "jm26-mathematics-09"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "math-linear-ode",
+          "unitIds": [
+            "jm26-mathematics-09"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-01",
+      "subject": "physics",
+      "ordinal": 1,
+      "title": "Physical world",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-01-c1",
+          "title": "scope of physics",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-01-c2",
+          "title": "fundamental interactions",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-02",
+      "subject": "physics",
+      "ordinal": 2,
+      "title": "Units and measurement",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-02-c1",
+          "title": "SI",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-02-c2",
+          "title": "errors",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-02-c3",
+          "title": "significant figures",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-02-c4",
+          "title": "dimensions",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-si-units",
+          "unitIds": [
+            "jm26-physics-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-least-count",
+          "unitIds": [
+            "jm26-physics-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-significant-figures",
+          "unitIds": [
+            "jm26-physics-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-measurement-error",
+          "unitIds": [
+            "jm26-physics-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-dimensional-formula",
+          "unitIds": [
+            "jm26-physics-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-dimensional-check",
+          "unitIds": [
+            "jm26-physics-01"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-linear-motion",
+      "subject": "physics",
+      "ordinal": 3,
+      "title": "Straight-line motion",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-linear-motion-c1",
+          "title": "displacement",
+          "review": "draft"
+        },
+        {
+          "id": "tg-linear-motion-c2",
+          "title": "velocity",
+          "review": "draft"
+        },
+        {
+          "id": "tg-linear-motion-c3",
+          "title": "uniform acceleration",
+          "review": "draft"
+        },
+        {
+          "id": "tg-linear-motion-c4",
+          "title": "relative motion",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-motion-reference",
+          "unitIds": [
+            "jm26-physics-02"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-motion-graphs",
+          "unitIds": [
+            "jm26-physics-02"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-constant-acceleration",
+          "unitIds": [
+            "jm26-physics-02"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-04",
+      "subject": "physics",
+      "ordinal": 4,
+      "title": "Plane motion",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-04-c1",
+          "title": "vectors",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-04-c2",
+          "title": "projectiles",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-04-c3",
+          "title": "relative and circular motion",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-projectile",
+          "unitIds": [
+            "jm26-physics-02"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-relative-circular-motion",
+          "unitIds": [
+            "jm26-physics-02"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-05",
+      "subject": "physics",
+      "ordinal": 5,
+      "title": "Laws of motion",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-05-c1",
+          "title": "Newton laws",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-05-c2",
+          "title": "impulse",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-05-c3",
+          "title": "friction",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-05-c4",
+          "title": "banking",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-force-diagrams",
+          "unitIds": [
+            "jm26-physics-03"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-newton-dynamics",
+          "unitIds": [
+            "jm26-physics-03"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-momentum-impulse",
+          "unitIds": [
+            "jm26-physics-03"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-friction",
+          "unitIds": [
+            "jm26-physics-03"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-centripetal-dynamics",
+          "unitIds": [
+            "jm26-physics-03"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-06",
+      "subject": "physics",
+      "ordinal": 6,
+      "title": "Work energy and power",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-06-c1",
+          "title": "work-energy theorem",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-06-c2",
+          "title": "power",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-06-c3",
+          "title": "collisions",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-work-power",
+          "unitIds": [
+            "jm26-physics-04"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-energy-balance",
+          "unitIds": [
+            "jm26-physics-04"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-spring-vertical-energy",
+          "unitIds": [
+            "jm26-physics-04"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-collisions",
+          "unitIds": [
+            "jm26-physics-04"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-07",
+      "subject": "physics",
+      "ordinal": 7,
+      "title": "Particle systems and rotation",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-07-c1",
+          "title": "centre of mass",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-07-c2",
+          "title": "torque",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-07-c3",
+          "title": "angular momentum",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-07-c4",
+          "title": "rolling",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-centre-mass",
+          "unitIds": [
+            "jm26-physics-05"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-torque",
+          "unitIds": [
+            "jm26-physics-05"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-rotational-inertia",
+          "unitIds": [
+            "jm26-physics-05"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-angular-motion",
+          "unitIds": [
+            "jm26-physics-05"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-08",
+      "subject": "physics",
+      "ordinal": 8,
+      "title": "Oscillations",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-08-c1",
+          "title": "SHM",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-08-c2",
+          "title": "pendulum",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-08-c3",
+          "title": "damping and resonance",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-shm",
+          "unitIds": [
+            "jm26-physics-10"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-shm-energy",
+          "unitIds": [
+            "jm26-physics-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-09",
+      "subject": "physics",
+      "ordinal": 9,
+      "title": "Gravitation",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-09-c1",
+          "title": "Kepler laws",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-09-c2",
+          "title": "field and potential",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-09-c3",
+          "title": "satellites",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-gravity-field",
+          "unitIds": [
+            "jm26-physics-06"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-gravity-potential",
+          "unitIds": [
+            "jm26-physics-06"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-orbits",
+          "unitIds": [
+            "jm26-physics-06"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-10",
+      "subject": "physics",
+      "ordinal": 10,
+      "title": "Solid mechanics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-10-c1",
+          "title": "stress and strain",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-10-c2",
+          "title": "elastic moduli",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-elasticity",
+          "unitIds": [
+            "jm26-physics-07"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-11",
+      "subject": "physics",
+      "ordinal": 11,
+      "title": "Fluid mechanics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-11-c1",
+          "title": "pressure",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-11-c2",
+          "title": "Bernoulli law",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-11-c3",
+          "title": "viscosity",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-11-c4",
+          "title": "surface tension",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-fluid-pressure",
+          "unitIds": [
+            "jm26-physics-07"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-fluid-flow",
+          "unitIds": [
+            "jm26-physics-07"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-surface-tension",
+          "unitIds": [
+            "jm26-physics-07"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-12",
+      "subject": "physics",
+      "ordinal": 12,
+      "title": "Thermal properties",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-12-c1",
+          "title": "expansion",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-12-c2",
+          "title": "calorimetry",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-12-c3",
+          "title": "heat transfer",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-12-c4",
+          "title": "cooling",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-thermal-transfer",
+          "unitIds": [
+            "jm26-physics-07"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-13",
+      "subject": "physics",
+      "ordinal": 13,
+      "title": "Thermodynamics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-13-c1",
+          "title": "laws",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-13-c2",
+          "title": "processes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-13-c3",
+          "title": "heat engines",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-13-c4",
+          "title": "Carnot cycle",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-thermal-equilibrium",
+          "unitIds": [
+            "jm26-physics-08"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-first-law",
+          "unitIds": [
+            "jm26-physics-08"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-thermo-processes",
+          "unitIds": [
+            "jm26-physics-08"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-14",
+      "subject": "physics",
+      "ordinal": 14,
+      "title": "Kinetic theory",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-14-c1",
+          "title": "gas laws",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-14-c2",
+          "title": "equipartition",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-14-c3",
+          "title": "mean free path",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-ideal-gas",
+          "unitIds": [
+            "jm26-physics-09"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-molecular-motion",
+          "unitIds": [
+            "jm26-physics-09"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-equipartition",
+          "unitIds": [
+            "jm26-physics-09"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-15",
+      "subject": "physics",
+      "ordinal": 15,
+      "title": "Waves",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-15-c1",
+          "title": "propagation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-15-c2",
+          "title": "standing waves",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-15-c3",
+          "title": "beats",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-15-c4",
+          "title": "Doppler effect",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-traveling-waves",
+          "unitIds": [
+            "jm26-physics-10"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-standing-waves",
+          "unitIds": [
+            "jm26-physics-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-16",
+      "subject": "physics",
+      "ordinal": 16,
+      "title": "Ray optics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-16-c1",
+          "title": "mirrors",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-16-c2",
+          "title": "lenses",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-16-c3",
+          "title": "prisms",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-16-c4",
+          "title": "optical instruments",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-ray-optics",
+          "unitIds": [
+            "jm26-physics-16"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-optical-instruments",
+          "unitIds": [
+            "jm26-physics-16"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-17",
+      "subject": "physics",
+      "ordinal": 17,
+      "title": "Wave optics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-17-c1",
+          "title": "Huygens construction",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-17-c2",
+          "title": "interference",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-17-c3",
+          "title": "diffraction",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-17-c4",
+          "title": "polarisation",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-wave-optics",
+          "unitIds": [
+            "jm26-physics-16"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-polarization",
+          "unitIds": [
+            "jm26-physics-16"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-18",
+      "subject": "physics",
+      "ordinal": 18,
+      "title": "Electric charges and fields",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-18-c1",
+          "title": "Coulomb law",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-18-c2",
+          "title": "electric flux",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-18-c3",
+          "title": "Gauss law",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-electric-force",
+          "unitIds": [
+            "jm26-physics-11"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-electric-field",
+          "unitIds": [
+            "jm26-physics-11"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-19",
+      "subject": "physics",
+      "ordinal": 19,
+      "title": "Electrostatic potential and capacitance",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-19-c1",
+          "title": "potential",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-19-c2",
+          "title": "dielectrics",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-19-c3",
+          "title": "capacitor networks",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-electric-potential",
+          "unitIds": [
+            "jm26-physics-11"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-capacitance",
+          "unitIds": [
+            "jm26-physics-11"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-20",
+      "subject": "physics",
+      "ordinal": 20,
+      "title": "Current electricity",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-20-c1",
+          "title": "drift",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-20-c2",
+          "title": "resistance",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-20-c3",
+          "title": "Kirchhoff rules",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-20-c4",
+          "title": "power",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-current-resistance",
+          "unitIds": [
+            "jm26-physics-12"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-dc-networks",
+          "unitIds": [
+            "jm26-physics-12"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-electrical-power",
+          "unitIds": [
+            "jm26-physics-12"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-21",
+      "subject": "physics",
+      "ordinal": 21,
+      "title": "Moving charges and magnetism",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-21-c1",
+          "title": "Lorentz force",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-21-c2",
+          "title": "Biot-Savart",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-21-c3",
+          "title": "Ampere law",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-21-c4",
+          "title": "galvanometer",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-magnetic-fields",
+          "unitIds": [
+            "jm26-physics-13"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-magnetic-force",
+          "unitIds": [
+            "jm26-physics-13"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-meter-conversion",
+          "unitIds": [
+            "jm26-physics-13"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-22",
+      "subject": "physics",
+      "ordinal": 22,
+      "title": "Magnetism and matter",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-22-c1",
+          "title": "dipoles",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-22-c2",
+          "title": "Earth magnetism",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-22-c3",
+          "title": "magnetic materials",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-magnetic-materials",
+          "unitIds": [
+            "jm26-physics-13"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-23",
+      "subject": "physics",
+      "ordinal": 23,
+      "title": "Electromagnetic induction",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-23-c1",
+          "title": "flux",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-23-c2",
+          "title": "Faraday and Lenz laws",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-23-c3",
+          "title": "inductance",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-induction",
+          "unitIds": [
+            "jm26-physics-14"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-24",
+      "subject": "physics",
+      "ordinal": 24,
+      "title": "Alternating current",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-24-c1",
+          "title": "impedance",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-24-c2",
+          "title": "resonance",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-24-c3",
+          "title": "transformers",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-ac-circuit",
+          "unitIds": [
+            "jm26-physics-14"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-transformer",
+          "unitIds": [
+            "jm26-physics-14"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-25",
+      "subject": "physics",
+      "ordinal": 25,
+      "title": "Electromagnetic waves",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-25-c1",
+          "title": "displacement current",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-25-c2",
+          "title": "spectrum",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-25-c3",
+          "title": "propagation",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-em-spectrum",
+          "unitIds": [
+            "jm26-physics-15"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-em-propagation",
+          "unitIds": [
+            "jm26-physics-15"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-26",
+      "subject": "physics",
+      "ordinal": 26,
+      "title": "Dual nature",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-26-c1",
+          "title": "photoelectric effect",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-26-c2",
+          "title": "matter waves",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-photoelectric",
+          "unitIds": [
+            "jm26-physics-17"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-matter-waves",
+          "unitIds": [
+            "jm26-physics-17"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-27",
+      "subject": "physics",
+      "ordinal": 27,
+      "title": "Atoms",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-27-c1",
+          "title": "Rutherford and Bohr models",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-27-c2",
+          "title": "atomic spectra",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-atomic-model",
+          "unitIds": [
+            "jm26-physics-18"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-28",
+      "subject": "physics",
+      "ordinal": 28,
+      "title": "Nuclei",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-28-c1",
+          "title": "binding energy",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-28-c2",
+          "title": "decay",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-28-c3",
+          "title": "fission and fusion",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-nuclear-binding",
+          "unitIds": [
+            "jm26-physics-18"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-29",
+      "subject": "physics",
+      "ordinal": 29,
+      "title": "Semiconductor electronics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-29-c1",
+          "title": "junctions",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-29-c2",
+          "title": "diodes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-29-c3",
+          "title": "transistors",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-29-c4",
+          "title": "logic gates",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-semiconductor-diode",
+          "unitIds": [
+            "jm26-physics-19"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-semiconductor-devices",
+          "unitIds": [
+            "jm26-physics-19"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "physics-logic-gates",
+          "unitIds": [
+            "jm26-physics-19"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-physics-30",
+      "subject": "physics",
+      "ordinal": 30,
+      "title": "Communication systems",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            5,
+            10
+          ],
+          "heading": "Physics"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            9,
+            14
+          ],
+          "heading": "Physics"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-physics-30-c1",
+          "title": "signal transmission",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-30-c2",
+          "title": "propagation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-30-c3",
+          "title": "amplitude modulation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-physics-30-c4",
+          "title": "antenna fundamentals",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-atomic-structure",
+      "subject": "chemistry",
+      "ordinal": 1,
+      "title": "Atomic structure",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-atomic-structure-c1",
+          "title": "atomic models",
+          "review": "draft"
+        },
+        {
+          "id": "tg-atomic-structure-c2",
+          "title": "spectra",
+          "review": "draft"
+        },
+        {
+          "id": "tg-atomic-structure-c3",
+          "title": "quantum numbers",
+          "review": "draft"
+        },
+        {
+          "id": "tg-atomic-structure-c4",
+          "title": "electron configurations",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-atomic-spectra",
+          "unitIds": [
+            "jm26-chemistry-02"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-quantum-orbitals",
+          "unitIds": [
+            "jm26-chemistry-02"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-electron-configuration",
+          "unitIds": [
+            "jm26-chemistry-02"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-atomic-wave-model",
+          "unitIds": [
+            "jm26-chemistry-02"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-02",
+      "subject": "chemistry",
+      "ordinal": 2,
+      "title": "Periodic classification",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-02-c1",
+          "title": "periodic trends",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-02-c2",
+          "title": "effective nuclear charge",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-periodic-table",
+          "unitIds": [
+            "jm26-chemistry-09"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-periodic-trends",
+          "unitIds": [
+            "jm26-chemistry-09"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-03",
+      "subject": "chemistry",
+      "ordinal": 3,
+      "title": "Chemical bonding",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-03-c1",
+          "title": "Lewis structures",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-03-c2",
+          "title": "VSEPR",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-03-c3",
+          "title": "hybridisation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-03-c4",
+          "title": "molecular orbitals",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-lewis-bonding",
+          "unitIds": [
+            "jm26-chemistry-03"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-molecular-shape",
+          "unitIds": [
+            "jm26-chemistry-03"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-bond-orbitals",
+          "unitIds": [
+            "jm26-chemistry-03"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-intermolecular-bonding",
+          "unitIds": [
+            "jm26-chemistry-03"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-04",
+      "subject": "chemistry",
+      "ordinal": 4,
+      "title": "States of matter",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-04-c1",
+          "title": "gas laws",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-04-c2",
+          "title": "real gases",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-04-c3",
+          "title": "liquid properties",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-05",
+      "subject": "chemistry",
+      "ordinal": 5,
+      "title": "Stoichiometry",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-05-c1",
+          "title": "mole concept",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-05-c2",
+          "title": "empirical formula",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-05-c3",
+          "title": "reaction quantities",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-amount-substance",
+          "unitIds": [
+            "jm26-chemistry-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-stoichiometry",
+          "unitIds": [
+            "jm26-chemistry-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-empirical-formula",
+          "unitIds": [
+            "jm26-chemistry-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-molecular-formula",
+          "unitIds": [
+            "jm26-chemistry-01"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-balanced-equation",
+          "unitIds": [
+            "jm26-chemistry-01"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-06",
+      "subject": "chemistry",
+      "ordinal": 6,
+      "title": "Thermodynamics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-06-c1",
+          "title": "enthalpy",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-06-c2",
+          "title": "Hess law",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-06-c3",
+          "title": "entropy",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-06-c4",
+          "title": "Gibbs energy",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-thermo-state",
+          "unitIds": [
+            "jm26-chemistry-04"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-enthalpy",
+          "unitIds": [
+            "jm26-chemistry-04"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-gibbs-energy",
+          "unitIds": [
+            "jm26-chemistry-04"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-07",
+      "subject": "chemistry",
+      "ordinal": 7,
+      "title": "Equilibrium and acid-base chemistry",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-07-c1",
+          "title": "equilibrium constants",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-07-c2",
+          "title": "pH",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-07-c3",
+          "title": "buffers",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-07-c4",
+          "title": "solubility",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-dynamic-equilibrium",
+          "unitIds": [
+            "jm26-chemistry-06"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-equilibrium-constant",
+          "unitIds": [
+            "jm26-chemistry-06"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-acid-base",
+          "unitIds": [
+            "jm26-chemistry-06"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-buffers-solubility",
+          "unitIds": [
+            "jm26-chemistry-06"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-08",
+      "subject": "chemistry",
+      "ordinal": 8,
+      "title": "Hydrogen compounds",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-08-c1",
+          "title": "hydrides",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-08-c2",
+          "title": "water hardness",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-08-c3",
+          "title": "peroxide",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-09",
+      "subject": "chemistry",
+      "ordinal": 9,
+      "title": "s-block elements",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-09-c1",
+          "title": "alkali metals",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-09-c2",
+          "title": "alkaline earth metals",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-09-c3",
+          "title": "diagonal relationships",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-10",
+      "subject": "chemistry",
+      "ordinal": 10,
+      "title": "Boron family",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-10-c1",
+          "title": "group 13 trends",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-10-c2",
+          "title": "boranes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-10-c3",
+          "title": "borates",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-p-block",
+          "unitIds": [
+            "jm26-chemistry-10"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-p-block-anomalies",
+          "unitIds": [
+            "jm26-chemistry-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-11",
+      "subject": "chemistry",
+      "ordinal": 11,
+      "title": "Carbon family",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-11-c1",
+          "title": "group 14 trends",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-11-c2",
+          "title": "allotropes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-11-c3",
+          "title": "silicates",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-p-block",
+          "unitIds": [
+            "jm26-chemistry-10"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-p-block-anomalies",
+          "unitIds": [
+            "jm26-chemistry-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-12",
+      "subject": "chemistry",
+      "ordinal": 12,
+      "title": "Environmental chemistry",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-12-c1",
+          "title": "air water soil pollution",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-12-c2",
+          "title": "ozone",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-12-c3",
+          "title": "green chemistry",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-13",
+      "subject": "chemistry",
+      "ordinal": 13,
+      "title": "Organic foundations and hydrocarbons",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-13-c1",
+          "title": "naming",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-13-c2",
+          "title": "isomerism",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-13-c3",
+          "title": "electron effects",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-13-c4",
+          "title": "purification",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-13-c5",
+          "title": "hydrocarbon reactions",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-organic-names",
+          "unitIds": [
+            "jm26-chemistry-14"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-organic-isomerism",
+          "unitIds": [
+            "jm26-chemistry-14"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-organic-electron-effects",
+          "unitIds": [
+            "jm26-chemistry-14"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-organic-reaction-types",
+          "unitIds": [
+            "jm26-chemistry-14"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-organic-purification",
+          "unitIds": [
+            "jm26-chemistry-13"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-organic-analysis",
+          "unitIds": [
+            "jm26-chemistry-13"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-alkane-conformations",
+          "unitIds": [
+            "jm26-chemistry-15"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-alkene-alkyne",
+          "unitIds": [
+            "jm26-chemistry-15"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-aromaticity",
+          "unitIds": [
+            "jm26-chemistry-15"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-14",
+      "subject": "chemistry",
+      "ordinal": 14,
+      "title": "Solid state",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-14-c1",
+          "title": "unit cells",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-14-c2",
+          "title": "packing",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-14-c3",
+          "title": "density",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-14-c4",
+          "title": "crystal defects",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-15",
+      "subject": "chemistry",
+      "ordinal": 15,
+      "title": "Solutions",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-15-c1",
+          "title": "concentration",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-15-c2",
+          "title": "vapour pressure",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-15-c3",
+          "title": "colligative properties",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-concentration",
+          "unitIds": [
+            "jm26-chemistry-05"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-vapour-pressure",
+          "unitIds": [
+            "jm26-chemistry-05"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-colligative-properties",
+          "unitIds": [
+            "jm26-chemistry-05"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-16",
+      "subject": "chemistry",
+      "ordinal": 16,
+      "title": "Electrochemistry and kinetics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-16-c1",
+          "title": "cell potentials",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-16-c2",
+          "title": "conductance",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-16-c3",
+          "title": "rate laws",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-16-c4",
+          "title": "activation energy",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-redox",
+          "unitIds": [
+            "jm26-chemistry-07"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-electrochemical-cell",
+          "unitIds": [
+            "jm26-chemistry-07"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-electrolyte-conduction",
+          "unitIds": [
+            "jm26-chemistry-07"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-rate-law",
+          "unitIds": [
+            "jm26-chemistry-08"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-integrated-rate",
+          "unitIds": [
+            "jm26-chemistry-08"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-activation-energy",
+          "unitIds": [
+            "jm26-chemistry-08"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-17",
+      "subject": "chemistry",
+      "ordinal": 17,
+      "title": "Surface chemistry",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-17-c1",
+          "title": "adsorption",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-17-c2",
+          "title": "catalysis",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-17-c3",
+          "title": "colloids",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-17-c4",
+          "title": "emulsions",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-18",
+      "subject": "chemistry",
+      "ordinal": 18,
+      "title": "Metallurgy",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-18-c1",
+          "title": "ore concentration",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-18-c2",
+          "title": "extraction",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-18-c3",
+          "title": "Ellingham diagrams",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-18-c4",
+          "title": "refining",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-19",
+      "subject": "chemistry",
+      "ordinal": 19,
+      "title": "p-block groups 15 to 18",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-19-c1",
+          "title": "group trends",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-19-c2",
+          "title": "nitrogen phosphorus oxygen sulfur halogens noble gases",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-p-block",
+          "unitIds": [
+            "jm26-chemistry-10"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-p-block-anomalies",
+          "unitIds": [
+            "jm26-chemistry-10"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-20",
+      "subject": "chemistry",
+      "ordinal": 20,
+      "title": "d and f block and coordination chemistry",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-20-c1",
+          "title": "transition elements",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-20-c2",
+          "title": "coordination nomenclature",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-20-c3",
+          "title": "isomers",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-20-c4",
+          "title": "crystal field",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-transition-metals",
+          "unitIds": [
+            "jm26-chemistry-11"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-transition-oxidants",
+          "unitIds": [
+            "jm26-chemistry-11"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-inner-transition",
+          "unitIds": [
+            "jm26-chemistry-11"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-coordination-names",
+          "unitIds": [
+            "jm26-chemistry-12"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-coordination-isomers",
+          "unitIds": [
+            "jm26-chemistry-12"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-crystal-field",
+          "unitIds": [
+            "jm26-chemistry-12"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-21",
+      "subject": "chemistry",
+      "ordinal": 21,
+      "title": "Polymers",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-21-c1",
+          "title": "chain and step growth",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-21-c2",
+          "title": "monomers",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-21-c3",
+          "title": "rubber",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-21-c4",
+          "title": "biodegradability",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-22",
+      "subject": "chemistry",
+      "ordinal": 22,
+      "title": "Biomolecules",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-22-c1",
+          "title": "carbohydrates",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-22-c2",
+          "title": "proteins",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-22-c3",
+          "title": "DNA and RNA",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-22-c4",
+          "title": "vitamins",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-carbohydrates",
+          "unitIds": [
+            "jm26-chemistry-19"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-proteins",
+          "unitIds": [
+            "jm26-chemistry-19"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-nucleic-acids",
+          "unitIds": [
+            "jm26-chemistry-19"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-vitamins-hormones",
+          "unitIds": [
+            "jm26-chemistry-19"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-23",
+      "subject": "chemistry",
+      "ordinal": 23,
+      "title": "Everyday chemistry",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-23-c1",
+          "title": "drug classes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-23-c2",
+          "title": "food additives",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-23-c3",
+          "title": "soaps and detergents",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-24",
+      "subject": "chemistry",
+      "ordinal": 24,
+      "title": "Haloalkanes and haloarenes",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-24-c1",
+          "title": "carbon-halogen bonds",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-24-c2",
+          "title": "substitution",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-24-c3",
+          "title": "elimination",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-halogen-bond",
+          "unitIds": [
+            "jm26-chemistry-16"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-substitution-mechanisms",
+          "unitIds": [
+            "jm26-chemistry-16"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-25",
+      "subject": "chemistry",
+      "ordinal": 25,
+      "title": "Oxygen-containing organics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-25-c1",
+          "title": "alcohols phenols ethers",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-25-c2",
+          "title": "carbonyls",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-25-c3",
+          "title": "carboxylic acids",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-alcohol-phenol",
+          "unitIds": [
+            "jm26-chemistry-17"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-ether-structure",
+          "unitIds": [
+            "jm26-chemistry-17"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-carbonyl-reactivity",
+          "unitIds": [
+            "jm26-chemistry-17"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-carboxylic-acidity",
+          "unitIds": [
+            "jm26-chemistry-17"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-chemistry-26",
+      "subject": "chemistry",
+      "ordinal": 26,
+      "title": "Nitrogen-containing organics",
+      "sourceSections": [
+        {
+          "stream": "engineering",
+          "pages": [
+            11,
+            20
+          ],
+          "heading": "Chemistry"
+        },
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            15,
+            24
+          ],
+          "heading": "Chemistry"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-chemistry-26-c1",
+          "title": "amines",
+          "review": "draft"
+        },
+        {
+          "id": "tg-chemistry-26-c2",
+          "title": "diazonium salts",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-amine-basicity",
+          "unitIds": [
+            "jm26-chemistry-18"
+          ]
+        },
+        {
+          "programme": "jee-main",
+          "commit": "34eecaabff5d43dcf1118a879376aef837c1883d",
+          "conceptId": "chem-diazonium",
+          "unitIds": [
+            "jm26-chemistry-18"
+          ]
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-01",
+      "subject": "botany",
+      "ordinal": 1,
+      "title": "Living diversity",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-01-c1",
+          "title": "taxonomy",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-01-c2",
+          "title": "classification",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-01-c3",
+          "title": "plant groups",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-01-c4",
+          "title": "prions",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-living-world",
+          "conceptIds": [
+            "neet-bio-living-world-01",
+            "neet-bio-living-world-02",
+            "neet-bio-living-world-03",
+            "neet-bio-living-world-04"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-biological-classification",
+          "conceptIds": [
+            "neet-bio-biological-classification-01",
+            "neet-bio-biological-classification-02",
+            "neet-bio-biological-classification-03",
+            "neet-bio-biological-classification-04"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-plant-kingdom",
+          "conceptIds": [
+            "neet-bio-plant-kingdom-01",
+            "neet-bio-plant-kingdom-02",
+            "neet-bio-plant-kingdom-03",
+            "neet-bio-plant-kingdom-04",
+            "neet-bio-plant-kingdom-05"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-02",
+      "subject": "botany",
+      "ordinal": 2,
+      "title": "Plant morphology",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-02-c1",
+          "title": "roots stems leaves",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-02-c2",
+          "title": "inflorescence",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-02-c3",
+          "title": "flower and fruits",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-flowering-plant-morphology",
+          "conceptIds": [
+            "neet-bio-flowering-plant-morphology-01",
+            "neet-bio-flowering-plant-morphology-02",
+            "neet-bio-flowering-plant-morphology-03",
+            "neet-bio-flowering-plant-morphology-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-plant-reproduction",
+      "subject": "botany",
+      "ordinal": 3,
+      "title": "Plant reproduction",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-plant-reproduction-c1",
+          "title": "asexual propagation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-plant-reproduction-c2",
+          "title": "gametophytes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-plant-reproduction-c3",
+          "title": "pollination",
+          "review": "draft"
+        },
+        {
+          "id": "tg-plant-reproduction-c4",
+          "title": "double fertilisation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-plant-reproduction-c5",
+          "title": "seed development",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-plant-reproduction",
+          "conceptIds": [
+            "neet-bio-plant-reproduction-01",
+            "neet-bio-plant-reproduction-02",
+            "neet-bio-plant-reproduction-03",
+            "neet-bio-plant-reproduction-04",
+            "neet-bio-plant-reproduction-05",
+            "neet-bio-plant-reproduction-06",
+            "neet-bio-plant-reproduction-07"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-04",
+      "subject": "botany",
+      "ordinal": 4,
+      "title": "Plant systematics",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-04-c1",
+          "title": "classification systems",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-04-c2",
+          "title": "Fabaceae Solanaceae Liliaceae",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-flowering-plant-morphology",
+          "conceptIds": [
+            "neet-bio-flowering-plant-morphology-01",
+            "neet-bio-flowering-plant-morphology-02",
+            "neet-bio-flowering-plant-morphology-03",
+            "neet-bio-flowering-plant-morphology-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-05",
+      "subject": "botany",
+      "ordinal": 5,
+      "title": "Cell structure and function",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-05-c1",
+          "title": "organelles",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-05-c2",
+          "title": "chromosomes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-05-c3",
+          "title": "biomolecules",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-05-c4",
+          "title": "mitosis and meiosis",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-cell",
+          "conceptIds": [
+            "neet-bio-cell-01",
+            "neet-bio-cell-02",
+            "neet-bio-cell-03",
+            "neet-bio-cell-04",
+            "neet-bio-cell-05",
+            "neet-bio-cell-06",
+            "neet-bio-cell-07",
+            "neet-bio-cell-08",
+            "neet-bio-cell-09"
+          ],
+          "resourceIds": [
+            "neet-bio-lesson-001",
+            "neet-bio-q-001",
+            "neet-bio-q-002",
+            "neet-bio-q-003",
+            "neet-bio-q-004"
+          ]
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-biomolecules",
+          "conceptIds": [
+            "neet-bio-biomolecules-01",
+            "neet-bio-biomolecules-02",
+            "neet-bio-biomolecules-03",
+            "neet-bio-biomolecules-04",
+            "neet-bio-biomolecules-05"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-cell-division",
+          "conceptIds": [
+            "neet-bio-cell-division-01",
+            "neet-bio-cell-division-02",
+            "neet-bio-cell-division-03",
+            "neet-bio-cell-division-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-06",
+      "subject": "botany",
+      "ordinal": 6,
+      "title": "Plant internal organisation",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-06-c1",
+          "title": "tissues",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-06-c2",
+          "title": "root stem leaf anatomy",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-06-c3",
+          "title": "secondary growth",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-flowering-plant-anatomy",
+          "conceptIds": [
+            "neet-bio-flowering-plant-anatomy-01",
+            "neet-bio-flowering-plant-anatomy-02",
+            "neet-bio-flowering-plant-anatomy-03",
+            "neet-bio-flowering-plant-anatomy-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-07",
+      "subject": "botany",
+      "ordinal": 7,
+      "title": "Plant ecology",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-07-c1",
+          "title": "hydrophytes and xerophytes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-07-c2",
+          "title": "succession",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-07-c3",
+          "title": "ecological services",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-08",
+      "subject": "botany",
+      "ordinal": 8,
+      "title": "Plant physiology",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-08-c1",
+          "title": "transport and water potential",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-08-c2",
+          "title": "mineral nutrition",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-08-c3",
+          "title": "enzymes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-08-c4",
+          "title": "photosynthesis",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-08-c5",
+          "title": "respiration",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-08-c6",
+          "title": "growth and dormancy",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-biomolecules",
+          "conceptIds": [
+            "neet-bio-biomolecules-01",
+            "neet-bio-biomolecules-02",
+            "neet-bio-biomolecules-03",
+            "neet-bio-biomolecules-04",
+            "neet-bio-biomolecules-05"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-photosynthesis",
+          "conceptIds": [
+            "neet-bio-photosynthesis-01",
+            "neet-bio-photosynthesis-02",
+            "neet-bio-photosynthesis-03",
+            "neet-bio-photosynthesis-04",
+            "neet-bio-photosynthesis-05",
+            "neet-bio-photosynthesis-06",
+            "neet-bio-photosynthesis-07",
+            "neet-bio-photosynthesis-08"
+          ],
+          "resourceIds": [
+            "neet-bio-lesson-002",
+            "neet-bio-q-005",
+            "neet-bio-q-006",
+            "neet-bio-q-007",
+            "neet-bio-q-008"
+          ]
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-plant-respiration",
+          "conceptIds": [
+            "neet-bio-plant-respiration-01",
+            "neet-bio-plant-respiration-02",
+            "neet-bio-plant-respiration-03",
+            "neet-bio-plant-respiration-04",
+            "neet-bio-plant-respiration-05",
+            "neet-bio-plant-respiration-06",
+            "neet-bio-plant-respiration-07"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-plant-development",
+          "conceptIds": [
+            "neet-bio-plant-development-01",
+            "neet-bio-plant-development-02",
+            "neet-bio-plant-development-03",
+            "neet-bio-plant-development-04",
+            "neet-bio-plant-development-05"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-09",
+      "subject": "botany",
+      "ordinal": 9,
+      "title": "Microbiology",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-09-c1",
+          "title": "bacterial structure",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-09-c2",
+          "title": "gene transfer",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-09-c3",
+          "title": "bacteriophage cycles",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-biological-classification",
+          "conceptIds": [
+            "neet-bio-biological-classification-01",
+            "neet-bio-biological-classification-02",
+            "neet-bio-biological-classification-03",
+            "neet-bio-biological-classification-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-10",
+      "subject": "botany",
+      "ordinal": 10,
+      "title": "Genetics",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-10-c1",
+          "title": "Mendelian crosses",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-10-c2",
+          "title": "linkage",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-10-c3",
+          "title": "mutations",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-inheritance",
+          "conceptIds": [
+            "neet-bio-inheritance-01",
+            "neet-bio-inheritance-02",
+            "neet-bio-inheritance-03",
+            "neet-bio-inheritance-04",
+            "neet-bio-inheritance-05",
+            "neet-bio-inheritance-06",
+            "neet-bio-inheritance-07",
+            "neet-bio-inheritance-08"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-11",
+      "subject": "botany",
+      "ordinal": 11,
+      "title": "Molecular biology",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-11-c1",
+          "title": "DNA replication",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-11-c2",
+          "title": "transcription",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-11-c3",
+          "title": "translation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-11-c4",
+          "title": "lac operon",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-molecular-inheritance",
+          "conceptIds": [
+            "neet-bio-molecular-inheritance-01",
+            "neet-bio-molecular-inheritance-02",
+            "neet-bio-molecular-inheritance-03",
+            "neet-bio-molecular-inheritance-04",
+            "neet-bio-molecular-inheritance-05",
+            "neet-bio-molecular-inheritance-06",
+            "neet-bio-molecular-inheritance-07",
+            "neet-bio-molecular-inheritance-08"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-12",
+      "subject": "botany",
+      "ordinal": 12,
+      "title": "Biotechnology",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-12-c1",
+          "title": "recombinant DNA",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-12-c2",
+          "title": "PCR",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-12-c3",
+          "title": "Bt crops",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-12-c4",
+          "title": "biosafety",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-biotech-principles",
+          "conceptIds": [
+            "neet-bio-biotech-principles-01",
+            "neet-bio-biotech-principles-02",
+            "neet-bio-biotech-principles-03"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-biotech-applications",
+          "conceptIds": [
+            "neet-bio-biotech-applications-01",
+            "neet-bio-biotech-applications-02",
+            "neet-bio-biotech-applications-03",
+            "neet-bio-biotech-applications-04",
+            "neet-bio-biotech-applications-05"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-botany-13",
+      "subject": "botany",
+      "ordinal": 13,
+      "title": "Plants microbes and human welfare",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            1,
+            4
+          ],
+          "heading": "botany"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-botany-13-c1",
+          "title": "plant breeding",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-13-c2",
+          "title": "tissue culture",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-13-c3",
+          "title": "fermentation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-13-c4",
+          "title": "sewage",
+          "review": "draft"
+        },
+        {
+          "id": "tg-botany-13-c5",
+          "title": "biofertilisers",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-microbes",
+          "conceptIds": [
+            "neet-bio-microbes-01",
+            "neet-bio-microbes-02",
+            "neet-bio-microbes-03",
+            "neet-bio-microbes-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-01",
+      "subject": "zoology",
+      "ordinal": 1,
+      "title": "Animal diversity and taxonomy",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-01-c1",
+          "title": "scientific naming",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-01-c2",
+          "title": "phylogeny",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-01-c3",
+          "title": "biodiversity conservation",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-living-world",
+          "conceptIds": [
+            "neet-bio-living-world-01",
+            "neet-bio-living-world-02",
+            "neet-bio-living-world-03",
+            "neet-bio-living-world-04"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-biodiversity",
+          "conceptIds": [
+            "neet-bio-biodiversity-01",
+            "neet-bio-biodiversity-02",
+            "neet-bio-biodiversity-03",
+            "neet-bio-biodiversity-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-02",
+      "subject": "zoology",
+      "ordinal": 2,
+      "title": "Animal structural organisation",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-02-c1",
+          "title": "symmetry",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-02-c2",
+          "title": "coelom",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-02-c3",
+          "title": "animal tissues",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-animal-kingdom",
+          "conceptIds": [
+            "neet-bio-animal-kingdom-01",
+            "neet-bio-animal-kingdom-02",
+            "neet-bio-animal-kingdom-03",
+            "neet-bio-animal-kingdom-04"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-animal-structure",
+          "conceptIds": [
+            "neet-bio-animal-structure-01",
+            "neet-bio-animal-structure-02",
+            "neet-bio-animal-structure-03",
+            "neet-bio-animal-structure-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-03",
+      "subject": "zoology",
+      "ordinal": 3,
+      "title": "Invertebrate diversity",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-03-c1",
+          "title": "nonchordate groups",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-03-c2",
+          "title": "earthworm type study",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-animal-kingdom",
+          "conceptIds": [
+            "neet-bio-animal-kingdom-01",
+            "neet-bio-animal-kingdom-02",
+            "neet-bio-animal-kingdom-03",
+            "neet-bio-animal-kingdom-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-04",
+      "subject": "zoology",
+      "ordinal": 4,
+      "title": "Chordate diversity",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-04-c1",
+          "title": "chordate classes",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-04-c2",
+          "title": "frog type study",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-animal-kingdom",
+          "conceptIds": [
+            "neet-bio-animal-kingdom-01",
+            "neet-bio-animal-kingdom-02",
+            "neet-bio-animal-kingdom-03",
+            "neet-bio-animal-kingdom-04"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-animal-structure",
+          "conceptIds": [
+            "neet-bio-animal-structure-01",
+            "neet-bio-animal-structure-02",
+            "neet-bio-animal-structure-03",
+            "neet-bio-animal-structure-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-05",
+      "subject": "zoology",
+      "ordinal": 5,
+      "title": "Protozoan locomotion and reproduction",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-05-c1",
+          "title": "cilia and flagella",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-05-c2",
+          "title": "pseudopodia",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-05-c3",
+          "title": "fission and sexual reproduction",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-06",
+      "subject": "zoology",
+      "ordinal": 6,
+      "title": "Biology and human welfare",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-06-c1",
+          "title": "parasite life cycles",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-06-c2",
+          "title": "infectious disease",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-06-c3",
+          "title": "substance misuse",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-health-disease",
+          "conceptIds": [
+            "neet-bio-health-disease-01",
+            "neet-bio-health-disease-02",
+            "neet-bio-health-disease-03",
+            "neet-bio-health-disease-04",
+            "neet-bio-health-disease-05"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-07",
+      "subject": "zoology",
+      "ordinal": 7,
+      "title": "Cockroach type study",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-07-c1",
+          "title": "external anatomy",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-07-c2",
+          "title": "organ systems",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-07-c3",
+          "title": "ommatidia",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-08",
+      "subject": "zoology",
+      "ordinal": 8,
+      "title": "Ecology and environment",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-08-c1",
+          "title": "population dynamics",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-08-c2",
+          "title": "lake ecosystem",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-08-c3",
+          "title": "energy flow",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-08-c4",
+          "title": "nutrient cycles",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-populations",
+          "conceptIds": [
+            "neet-bio-populations-01",
+            "neet-bio-populations-02",
+            "neet-bio-populations-03",
+            "neet-bio-populations-04"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-ecosystems",
+          "conceptIds": [
+            "neet-bio-ecosystems-01",
+            "neet-bio-ecosystems-02",
+            "neet-bio-ecosystems-03",
+            "neet-bio-ecosystems-04",
+            "neet-bio-ecosystems-05"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-09",
+      "subject": "zoology",
+      "ordinal": 9,
+      "title": "Human physiology I",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-09-c1",
+          "title": "digestion and absorption",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-09-c2",
+          "title": "breathing",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-09-c3",
+          "title": "gas transport",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-breathing",
+          "conceptIds": [
+            "neet-bio-breathing-01",
+            "neet-bio-breathing-02",
+            "neet-bio-breathing-03",
+            "neet-bio-breathing-04",
+            "neet-bio-breathing-05",
+            "neet-bio-breathing-06"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-circulation",
+      "subject": "zoology",
+      "ordinal": 10,
+      "title": "Human physiology II",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-circulation-c1",
+          "title": "circulation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-circulation-c2",
+          "title": "cardiac output",
+          "review": "draft"
+        },
+        {
+          "id": "tg-circulation-c3",
+          "title": "excretion",
+          "review": "draft"
+        },
+        {
+          "id": "tg-circulation-c4",
+          "title": "osmoregulation",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-circulation",
+          "conceptIds": [
+            "neet-bio-circulation-01",
+            "neet-bio-circulation-02",
+            "neet-bio-circulation-03",
+            "neet-bio-circulation-04",
+            "neet-bio-circulation-05",
+            "neet-bio-circulation-06",
+            "neet-bio-circulation-07"
+          ],
+          "resourceIds": [
+            "neet-bio-lesson-003",
+            "neet-bio-q-009",
+            "neet-bio-q-010",
+            "neet-bio-q-011",
+            "neet-bio-q-012"
+          ]
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-excretion",
+          "conceptIds": [
+            "neet-bio-excretion-01",
+            "neet-bio-excretion-02",
+            "neet-bio-excretion-03",
+            "neet-bio-excretion-04",
+            "neet-bio-excretion-05",
+            "neet-bio-excretion-06",
+            "neet-bio-excretion-07"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-11",
+      "subject": "zoology",
+      "ordinal": 11,
+      "title": "Human physiology III",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-11-c1",
+          "title": "muscles and joints",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-11-c2",
+          "title": "neural conduction",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-11-c3",
+          "title": "eye and ear",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-movement",
+          "conceptIds": [
+            "neet-bio-movement-01",
+            "neet-bio-movement-02",
+            "neet-bio-movement-03",
+            "neet-bio-movement-04",
+            "neet-bio-movement-05"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-neural-control",
+          "conceptIds": [
+            "neet-bio-neural-control-01",
+            "neet-bio-neural-control-02",
+            "neet-bio-neural-control-03"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-12",
+      "subject": "zoology",
+      "ordinal": 12,
+      "title": "Human physiology IV",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-12-c1",
+          "title": "endocrine glands",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-12-c2",
+          "title": "hormone disorders",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-12-c3",
+          "title": "immunity",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-endocrine-control",
+          "conceptIds": [
+            "neet-bio-endocrine-control-01",
+            "neet-bio-endocrine-control-02",
+            "neet-bio-endocrine-control-03",
+            "neet-bio-endocrine-control-04",
+            "neet-bio-endocrine-control-05"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-health-disease",
+          "conceptIds": [
+            "neet-bio-health-disease-01",
+            "neet-bio-health-disease-02",
+            "neet-bio-health-disease-03",
+            "neet-bio-health-disease-04",
+            "neet-bio-health-disease-05"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-13",
+      "subject": "zoology",
+      "ordinal": 13,
+      "title": "Human reproduction",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-13-c1",
+          "title": "gametogenesis",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-13-c2",
+          "title": "fertilisation",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-13-c3",
+          "title": "pregnancy",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-13-c4",
+          "title": "reproductive health",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-human-reproduction",
+          "conceptIds": [
+            "neet-bio-human-reproduction-01",
+            "neet-bio-human-reproduction-02",
+            "neet-bio-human-reproduction-03",
+            "neet-bio-human-reproduction-04",
+            "neet-bio-human-reproduction-05",
+            "neet-bio-human-reproduction-06"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-reproductive-health",
+          "conceptIds": [
+            "neet-bio-reproductive-health-01",
+            "neet-bio-reproductive-health-02",
+            "neet-bio-reproductive-health-03",
+            "neet-bio-reproductive-health-04"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-14",
+      "subject": "zoology",
+      "ordinal": 14,
+      "title": "Genetics",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-14-c1",
+          "title": "Drosophila inheritance",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-14-c2",
+          "title": "blood groups",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-14-c3",
+          "title": "sex determination",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-14-c4",
+          "title": "genetic disorders",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-inheritance",
+          "conceptIds": [
+            "neet-bio-inheritance-01",
+            "neet-bio-inheritance-02",
+            "neet-bio-inheritance-03",
+            "neet-bio-inheritance-04",
+            "neet-bio-inheritance-05",
+            "neet-bio-inheritance-06",
+            "neet-bio-inheritance-07",
+            "neet-bio-inheritance-08"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-molecular-inheritance",
+          "conceptIds": [
+            "neet-bio-molecular-inheritance-01",
+            "neet-bio-molecular-inheritance-02",
+            "neet-bio-molecular-inheritance-03",
+            "neet-bio-molecular-inheritance-04",
+            "neet-bio-molecular-inheritance-05",
+            "neet-bio-molecular-inheritance-06",
+            "neet-bio-molecular-inheritance-07",
+            "neet-bio-molecular-inheritance-08"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-15",
+      "subject": "zoology",
+      "ordinal": 15,
+      "title": "Evolution",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-15-c1",
+          "title": "evidence",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-15-c2",
+          "title": "selection",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-15-c3",
+          "title": "Hardy-Weinberg",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-15-c4",
+          "title": "speciation",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-evolution",
+          "conceptIds": [
+            "neet-bio-evolution-01",
+            "neet-bio-evolution-02",
+            "neet-bio-evolution-03",
+            "neet-bio-evolution-04",
+            "neet-bio-evolution-05",
+            "neet-bio-evolution-06",
+            "neet-bio-evolution-07",
+            "neet-bio-evolution-08"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    },
+    {
+      "id": "tg-zoology-16",
+      "subject": "zoology",
+      "ordinal": 16,
+      "title": "Applied biology",
+      "sourceSections": [
+        {
+          "stream": "agriculture-pharmacy",
+          "pages": [
+            5,
+            8
+          ],
+          "heading": "zoology"
+        }
+      ],
+      "topics": [
+        {
+          "id": "tg-zoology-16-c1",
+          "title": "animal husbandry",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-16-c2",
+          "title": "diagnostic imaging",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-16-c3",
+          "title": "biotechnology",
+          "review": "draft"
+        },
+        {
+          "id": "tg-zoology-16-c4",
+          "title": "stem cells",
+          "review": "draft"
+        }
+      ],
+      "reuseCandidates": [
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-biotech-applications",
+          "conceptIds": [
+            "neet-bio-biotech-applications-01",
+            "neet-bio-biotech-applications-02",
+            "neet-bio-biotech-applications-03",
+            "neet-bio-biotech-applications-04",
+            "neet-bio-biotech-applications-05"
+          ],
+          "resourceIds": []
+        },
+        {
+          "programme": "neet-ug",
+          "commit": "ef13a482e197836dc2397a0455214cc42144d4c4",
+          "chapterId": "neet-bio-health-disease",
+          "conceptIds": [
+            "neet-bio-health-disease-01",
+            "neet-bio-health-disease-02",
+            "neet-bio-health-disease-03",
+            "neet-bio-health-disease-04",
+            "neet-bio-health-disease-05"
+          ],
+          "resourceIds": []
+        }
+      ],
+      "review": "pending-clause-comparison",
+      "currentCycle": "not-verified",
+      "publicationReady": false
+    }
+  ]
+}
