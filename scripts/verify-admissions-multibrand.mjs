@@ -1,0 +1,187 @@
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync,writeFileSync} from 'node:fs';
+import {pages,heldLocations} from './admissions-public-content.mjs';
+import {campusMaps} from './admissions-campus-map-evidence.mjs';
+import {resultPanels} from './admissions-result-panels.mjs';
+import {ipeResults,corporateOffice} from './admissions-brochure-content.mjs';
+import {contactContext,contactEmail} from './admissions-enquiry-handoff.mjs';
+import {startPreview} from './serve-admissions-multibrand.mjs';
+import {chromium} from 'playwright';
+const out=new URL('../release-evidence/admissions-multibrand/site/',import.meta.url);
+const manifest=JSON.parse(readFileSync(new URL('../release-evidence/admissions-multibrand/preview-manifest.json',import.meta.url),'utf8'));
+assert.equal(manifest.mode,'LOCAL_PREVIEW_ONLY');assert.equal(manifest.originalEligible,23);assert.equal(manifest.held.length,5);
+const search=JSON.parse(readFileSync(new URL('../release-evidence/admissions-multibrand/search-candidate.json',import.meta.url),'utf8'));
+assert.equal(search.routes.length,29);assert.equal(search.enquiry.routes.length,28);assert.equal(search.enquiry.mode,'CONTACT_HANDOFF_ONLY');assert.equal(search.enquiry.whatsapp.enabled,false);assert.equal(search.enquiry.crm.enabled,false);assert.equal(search.campusMapEvidence.length,9);assert.equal(new Set(search.campusMapEvidence.map(x=>x.sourceLink)).size,6);assert.equal(search.campusMapEvidence.filter(x=>x.held).length,5);assert.equal(search.priorEligible,23);assert.equal(search.combinations.length,63);assert.ok(search.combinations.every(x=>x.publication==='BLOCKED'));
+const previewPages=[...pages,{path:'/sri-rama/fees/',kind:'fees'}];
+const audit=JSON.parse(readFileSync(new URL('../seo-audit.json',out),'utf8'));
+assert.equal(audit.mode,'PREVIEW_ONLY');assert.equal(audit.routes.length,29);assert.equal(audit.reachableFromRoot,29);assert.equal(audit.priorEligible,23);assert.equal(audit.held,6);
+assert.ok(audit.routes.every(r=>r.inboundRoutes>0&&r.previewIndexable===false));
+const sitemap=readFileSync(new URL('../production-sitemap-candidate.xml',out),'utf8');
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),audit.routes.filter(r=>!r.hold).map(r=>r.canonicalCandidate));
+assert.ok(audit.routes.filter(r=>r.hold).every(r=>r.schemaNodes===0&&r.canonicalCandidate===null));
+const campusRoutes=pages.filter(p=>p.campus),programmeRoutes=pages.filter(p=>p.programme);
+for(const c of campusRoutes)for(const p of programmeRoutes){
+ const ctx=contactContext(c.path,{programme:p.programme.slug}),other=contactContext(p.path,{campus:c.campus.slug});
+ assert.equal(ctx.campusId,other.campusId);assert.equal(ctx.programmeSlug,other.programmeSlug);assert.equal(ctx.funnel,'campus');assert.equal(ctx.courseKind,null);
+ assert.equal(ctx.phoneScope,heldLocations.includes(c.campus.slug)?'central-admissions':'published-campus-contact');
+ const email=new URL(contactEmail(ctx));assert.equal(email.pathname,'admissions@sriraama.in');assert.match(email.searchParams.get('body'),/Please confirm current availability/);
+}
+assert.throws(()=>contactContext('/'));
+assert.throws(()=>contactContext(campusRoutes[0].path,{campus:'unknown'}));
+assert.throws(()=>contactContext(programmeRoutes[0].path,{programme:programmeRoutes[1].programme.slug}));
+assert.throws(()=>contactContext('/sri-rama/apply/',{intent:'campus-visit'}));
+assert.throws(()=>contactContext('/sri-rama/apply/',{funnel:'online'}));
+assert.throws(()=>contactContext('/sri-rama/apply/',{studentName:'sample'}));
+const newPortraits=search.leadershipPortraits==='OWNER_WEBP_PAIR';
+assert.ok(newPortraits||search.leadershipPortraits==='ORIGINAL_FALLBACK_AWAITING_UPLOAD');
+for(const name of ['founder-vijay-vardhan.webp','academic-director-hari-prasad.webp'])assert.equal(existsSync(new URL('assets/'+name,out)),newPortraits);
+assert.equal(existsSync(new URL('assets/founder-vijay-vardhan.jpeg',out)),!newPortraits);
+assert.equal(pages.length,28);assert.equal(pages.filter(p=>p.campus).length,9);assert.equal(pages.filter(p=>p.programme).length,7);
+assert.ok(!existsSync(new URL('sitemap.xml',out)));assert.match(readFileSync(new URL('robots.txt',out),'utf8'),/Disallow: \//);
+const server=await startPreview(0),origin='http://127.0.0.1:'+server.address().port;
+let browser;const labRows=[];
+try{
+ for(const p of previewPages){const response=await fetch(origin+p.path);assert.equal(response.status,200,p.path);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');const h=await response.text();assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1);assert.match(h,/noindex,nofollow/);if(p.path!=='/'){if(p.kind!=='institution')assert.match(h,/sr-inner-page/);else assert.doesNotMatch(h,/sr-inner-page/);assert.match(h,/sr-primary-brand/);assert.match(h,/Back to Tiny Steps/);assert.ok(!h.includes('ts-home'));if(heldLocations.includes(p.campus?.slug)||p.kind==='fees')assert.doesNotMatch(h,/rel="canonical"|type="application\/ld\+json"/);}else{assert.match(h,/Big ambitions/);assert.match(h,/href="\/sri-rama\/"/);assert.doesNotMatch(h,/CHOOSE YOUR PATHWAY/);}}
+ for(const p of previewPages.filter(x=>x.path!=='/')){const h=await (await fetch(origin+p.path)).text();assert.equal((h.match(/id="search-answer"/g)||[]).length,1);assert.equal((h.match(/id="admissions-enquiry"/g)||[]).length,1);assert.doesNotMatch(h,/<(?:form|input|textarea)\b|https:\/\/wa\.me\//i);}
+ for(const p of pages.filter(x=>x.campus)){
+  const h=await (await fetch(origin+p.path)).text(),m=campusMaps[p.campus.slug];
+  assert.match(h,/id="visit-campus"/);assert.match(h,/sr-campus-panel/);assert.doesNotMatch(h,/data-photo-slot="campus-/);
+  assert.ok(h.includes(m.publicMapLink.replaceAll('&','&amp;')),p.path+' missing map action');
+  if(m.held)assert.doesNotMatch(h,/rel="canonical"|type="application\/ld\+json"/);
+  else assert.ok(h.includes('"hasMap":"'+m.sourceLink+'"'));
+ }
+ for(const p of pages.filter(x=>x.programme)){
+  const h=await (await fetch(origin+p.path)).text();
+  assert.ok(h.includes('data-art="'+p.programme.slug+'"'),p.path+' artwork');
+  assert.equal((h.match(/class="sr-subject-card"/g)||[]).length,3);
+  assert.match(h,/class="sr-study-roadmap"/);
+ }
+ const editorialPages=pages.filter(p=>['achievements','methodology','digital-learning','campus-life','brochures','special-programmes','guidance'].includes(p.kind));
+ assert.equal(editorialPages.length,7);
+ for(const p of editorialPages){const h=await (await fetch(origin+p.path)).text();assert.ok(h.includes('data-editorial="'+p.kind+'"'));assert.match(h,/sr-editorial-page/);}
+ const feeHtml=await (await fetch(origin+'/sri-rama/fees/')).text();assert.match(feeHtml,/verified current fee schedule is not available/);assert.doesNotMatch(feeHtml,/₹\s*\d/);
+assert.equal((await fetch(origin+'/not-a-route/')).status,404);
+ browser=await chromium.launch({headless:true});
+ for(const width of [390,768,1440]){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
+  const errors=[],external=[];await context.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():(external.push(r.request().url()),r.abort()));
+  const tab=await context.newPage();tab.on('pageerror',e=>errors.push(e.message));tab.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  await tab.goto(origin+'/');assert.match(await tab.locator('h1').innerText(),/Big ambitions/);assert.ok(await tab.locator('.ts-scene img').evaluate(el=>el.complete&&el.naturalWidth>0));assert.equal(await tab.locator('.ts-brand .ts-mark').textContent(),'◈');assert.match(await tab.locator('.ts-brand').innerText(),/Tiny Steps Learning/);assert.equal(await tab.locator('.ts-brand img').count(),0);assert.equal(await tab.locator('.ts-orbit').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-core').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await tab.locator('.ts-mark-orbit').isVisible(),false);
+  await tab.getByRole('link',{name:'Explore Sri Raama',exact:false}).click();await tab.waitForURL(origin+'/sri-rama/');assert.equal(await tab.locator('.sr-primary-brand').count(),1);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.match(await tab.locator('main').innerText(),/In partnership with Tiny Steps Learning/i);
+  const heroTitle=tab.locator('h1.w77-institution-title');
+  assert.equal(await heroTitle.locator('.w77-title-main').innerText(),'Sri Raama');
+  assert.equal(await heroTitle.locator('.w77-title-sub').innerText(),'Educational Institutions');
+  assert.ok(await heroTitle.evaluate(el=>{const a=el.querySelector('.w77-title-main'),b=el.querySelector('.w77-title-sub');return b.getBoundingClientRect().top>=a.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(b).fontSize)<parseFloat(getComputedStyle(a).fontSize)&&b.scrollWidth<=b.clientWidth+1;}),'Two-line institutional heading '+width);
+  for(const p of previewPages){await tab.goto(origin+p.path);labRows.push(await tab.evaluate(({path,width})=>{const n=performance.getEntriesByType('navigation')[0],resources=performance.getEntriesByType('resource'),fcp=performance.getEntriesByName('first-contentful-paint')[0];return {path,width,loadMs:Math.round(n.loadEventEnd||performance.now()),domContentLoadedMs:Math.round(n.domContentLoadedEventEnd),fcpMs:fcp?Math.round(fcp.startTime):null,resourceCount:resources.length,transferBytes:n.transferSize+resources.reduce((sum,r)=>sum+r.transferSize,0)};},{path:p.path,width}));assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),p.path+' overflow at '+width+' '+JSON.stringify(await tab.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(el=>el.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(el).position!=='absolute').slice(0,10).map(el=>({tag:el.tagName,cls:el.className,right:Math.round(el.getBoundingClientRect().right)})))));if(p.path!=='/'){assert.equal(await tab.locator('.institution-logo').evaluate(el=>el.complete&&el.naturalWidth>0),true);assert.equal(await tab.locator('.sr-primary-brand').innerText(),'');assert.doesNotMatch(await tab.locator('header.top').innerText(),/In partnership with Tiny Steps/i);}}
+  for(const p of [...campusRoutes,...programmeRoutes,{path:'/sri-rama/apply/',kind:'guidance'},{path:'/sri-rama/fees/',kind:'fees'}]){
+   await tab.goto(origin+p.path);
+   const enquiry=tab.locator('#admissions-enquiry'),ctx=contactContext(p.path);
+   assert.equal(await enquiry.count(),1);
+   assert.equal(await enquiry.locator('.sr-enquiry-primary').getAttribute('href'),'tel:'+ctx.phone);
+   assert.equal(await enquiry.locator('.sr-enquiry-secondary').getAttribute('href'),contactEmail(ctx));
+   assert.match(await enquiry.innerText(),/nothing is submitted/);
+   const choices=enquiry.locator('.sr-enquiry-choice');await choices.first().locator('summary').click();
+   assert.ok(await choices.first().locator('.sr-choice-link').first().isVisible());
+   assert.equal(await choices.first().locator('.sr-choice-link').count(),p.campus?8:p.programme?10:7);
+   if(p.campus||p.programme)assert.match(await choices.first().locator('.sr-choice-link').first().getAttribute('href'),/^mailto:admissions@sriraama\.in\?/);
+   if(p.kind==='guidance')assert.equal(await enquiry.locator('.sr-enquiry-online a').getAttribute('href'),'https://academy.tinystepslearning.com/');
+  }
+  for(const p of pages.filter(x=>x.campus||x.programme)){
+   await tab.goto(origin+p.path);
+   assert.equal(await tab.locator('.sr-profile-panel').count(),1);
+   assert.ok(await tab.locator('.sr-profile-art').isVisible());
+   if(p.campus){
+    const m=campusMaps[p.campus.slug];
+    assert.equal(await tab.locator('.sr-profile-map').getAttribute('href'),m.publicMapLink);
+    assert.equal(await tab.locator('.sr-profile-call').count(),1);
+    assert.equal(await tab.locator('.photo-placeholder').count(),0);
+    const loc=await tab.locator('#visit-campus').boundingBox(),first=await tab.locator('#section-1').boundingBox();
+    assert.ok(loc&&first&&loc.y<first.y,'Campus directions should precede details');
+   }else{
+    assert.equal(await tab.locator('.sr-subject-card').count(),3);
+    assert.equal(await tab.locator('.sr-study-roadmap li').count(),3);
+    const q=tab.locator('.sr-question-list details').first();await q.locator('summary').click();assert.ok(await q.locator('p').isVisible());
+   }
+  }
+  for(const p of editorialPages){
+   await tab.goto(origin+p.path);assert.equal(await tab.locator('.sr-editorial-panel').count(),1);assert.ok(await tab.locator('.sr-editorial-art').isVisible());
+   for(const href of await tab.locator('.sr-editorial-panel a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))))assert.equal(await tab.locator(href).count(),1,p.path+' missing '+href);
+   if(p.kind==='achievements'){
+    assert.deepEqual(await tab.locator('.sr-chart-row strong').allTextContents(),resultPanels.flatMap(r=>[r.engineering,r.medicalRelated,r.ipe]).map(String));
+    assert.equal(await tab.locator('.sr-mark-list>div').count(),ipeResults.reduce((sum,r)=>sum+r.rows.length,0));
+    assert.ok(await tab.locator('table').count()>=5);
+   }
+   if(p.kind==='methodology')assert.equal(await tab.locator('.sr-editorial-journey li').count(),5);
+   if(p.kind==='digital-learning')assert.equal(await tab.locator('.sr-digital-library article').count(),7);
+   if(p.kind==='campus-life')assert.equal(await tab.locator('.sr-campus-tile').count(),9);
+   if(p.kind==='brochures')assert.equal(await tab.locator('.sr-brochure-edition').count(),2);
+   if(p.kind==='special-programmes')assert.equal(await tab.locator('.sr-integrated-grid article').count(),4);
+   if(p.kind==='guidance')assert.equal(await tab.locator('.sr-editorial-journey li').count(),5);
+  }
+  for(const path of ['/sri-rama/programmes/','/sri-rama/campuses/','/sri-rama/about-us/','/sri-rama/fees/']){
+   await tab.goto(origin+path);
+   assert.equal(await tab.locator('.sr-inner-panel').count(),1);
+   assert.equal(await tab.locator('.hero .hero-visual').count(),0);
+   for(const href of await tab.locator('.sr-inner-panel a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')))){
+    assert.equal(await tab.locator(href).count(),1,path+' missing section '+href);
+   }
+   if(path.endsWith('/programmes/')){assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-pathway').count(),3);assert.equal(await tab.locator('.sr-inner-programmes-grid .sr-stream-links a').count(),4);}
+  }
+  for(const path of ['/sri-rama/','/sri-rama/campuses/']){
+   await tab.goto(origin+path);assert.equal(await tab.locator('.sr-campus-tile').count(),9);
+   assert.equal(await tab.locator('.sr-campus-tile .sr-map-action').count(),9);
+   assert.equal(await tab.locator('.sr-campus-directory .photo-placeholder').count(),0);
+   assert.equal(await tab.locator('.sr-campus-tile .sr-map-action').filter({hasText:'Search published address'}).count(),5);
+  }
+  for(const path of ['/sri-rama/','/sri-rama/about-us/']){
+   await tab.goto(origin+path);
+   const founder=tab.locator('[data-leader="founder"]'),director=tab.locator('[data-leader="academic-director"]');
+   assert.equal(await founder.count(),1);assert.equal(await director.count(),1);
+   assert.equal(await founder.locator('h3').innerText(),'V. Vijay Vardhan');
+   assert.equal(await director.locator('h3').innerText(),'K. Hari Prasad');
+   assert.equal(await tab.locator('.w77-leader-profile figcaption').count(),0);
+   assert.equal(await founder.locator('.portrait-photo').evaluate(el=>getComputedStyle(el).animationName),'none');
+   const f=await founder.boundingBox(),d=await director.boundingBox();assert.ok(f&&d&&d.y>=f.y+f.height,'Leader profiles must stack at '+width);
+   assert.match(await founder.innerText(),/A vision that puts students first/);
+   assert.match(await director.innerText(),/academic mission is to cultivate/i);
+   if(newPortraits){
+    for(const [profile,name] of [[founder,'founder-vijay-vardhan.webp'],[director,'academic-director-hari-prasad.webp']]){
+     const image=profile.locator('img');assert.equal(await image.getAttribute('src'),'/assets/'+name);
+     const response=await fetch(origin+'/assets/'+name);
+     assert.equal(response.status,200,name);assert.match(response.headers.get('content-type'),/image\/webp/);
+     await image.scrollIntoViewIfNeeded();
+     // Lazy decode can run before Chromium starts loading the image. Wait for the
+     // actual decoded dimensions; still fail on missing or invalid image bytes.
+     await image.evaluate(img=>{img.loading='eager';});
+     await tab.waitForFunction(src=>{const img=document.querySelector('img[src="'+src+'"]');return img?.complete&&img.naturalWidth>0&&img.naturalHeight>0;},'/assets/'+name,{timeout:10000});
+     assert.ok(await image.evaluate(async img=>{await img.decode();return img.naturalWidth>0&&img.naturalHeight>0;}),name);
+    }
+    assert.equal(await tab.locator('img[src="/assets/founder-vijay-vardhan.jpeg"], [data-photo-slot="academic-director-hari-prasad"].photo-placeholder').count(),0);
+   }
+  }
+  await tab.goto(origin+'/sri-rama/fees/');const faq=tab.locator('.w77-faq details').first();await faq.locator('summary').click();assert.ok(await faq.locator('p').isVisible());
+  await tab.goto(origin+'/sri-rama/');await tab.locator('.ts-return').click();await tab.waitForURL(origin+'/');assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await context.close();
+ }
+ const motionContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference',serviceWorkers:'block'});
+ const motionTab=await motionContext.newPage();
+ await motionTab.goto(origin+'/');
+ const core=motionTab.locator('.ts-mark-core'),orbit=motionTab.locator('.ts-mark-orbit'),spark=motionTab.locator('.ts-mark-sparkle');
+ assert.equal(await core.evaluate(el=>getComputedStyle(el).animationName),'ts-mark-glow');
+ assert.equal(await orbit.evaluate(el=>getComputedStyle(el).animationDuration),'7s');
+ assert.equal(await spark.evaluate(el=>getComputedStyle(el).animationName),'ts-mark-twinkle');
+ assert.equal(await motionTab.locator('.ts-brand > span:last-child').evaluate(el=>getComputedStyle(el).animationName),'none');
+ const preference=motionTab.getByRole('button',{name:'Reduce motion',exact:true});
+ await preference.click();
+ assert.equal(await preference.getAttribute('aria-pressed'),'true');
+ assert.equal(await core.evaluate(el=>getComputedStyle(el).animationName),'none');
+ assert.equal(await orbit.isVisible(),false);
+ await preference.click();
+ assert.equal(await core.evaluate(el=>getComputedStyle(el).animationName),'ts-mark-glow');
+ await motionTab.goto(origin+'/sri-rama/');
+ assert.equal(await motionTab.locator('.ts-mark-orbit').count(),0);
+ assert.equal(await motionTab.locator('.institution-logo').evaluate(el=>getComputedStyle(el).animationName),'none');
+ await motionContext.close();
+ assert.equal(labRows.length,87);
+ writeFileSync(new URL('../browser-lab.json',out),JSON.stringify({mode:'LOCAL_CHROMIUM_LAB',limitations:['Loopback timings, unthrottled browser, repeated navigation; not field Core Web Vitals or production network speed','No LCP, INP or CLS acceptance claim'],rows:labRows},null,2)+'\n');
+ console.log('Multi-brand candidate: all 29 route responses and 87 viewport checks plus brand motion checks passed.');
+}finally{if(browser)await browser.close();await new Promise(ok=>server.close(ok));}

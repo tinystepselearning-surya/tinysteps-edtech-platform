@@ -1,0 +1,56 @@
+name: Admissions multi-brand preview verification
+on:
+  pull_request:
+    paths:
+      - 'docs/architecture/EDX_ADMISSIONS_W07_P08_P09_INTEGRATION_HANDOFF.md'
+      - 'apps/admissions-homepage/**'
+      - 'scripts/*admissions-multibrand*'
+      - 'scripts/admissions-search-readiness.mjs'
+      - 'scripts/*admissions-permanent-review*'
+      - 'firebase.admissions-permanent-review.json'
+      - 'scripts/verify-admissions-integration-local.mjs'
+      - 'scripts/audit-admissions-quality.mjs'
+      - 'infrastructure/admissions/owner-portal/web/**'
+      - 'firebase.admissions-owner-portal.json'
+      - '.github/workflows/admissions-multibrand.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm run typecheck
+      - run: node scripts/build-admissions-multibrand.mjs
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - run: node_modules/.bin/playwright install --with-deps chromium
+      - run: node scripts/verify-admissions-multibrand.mjs
+      - run: node scripts/prepare-admissions-permanent-review.mjs
+      - run: node scripts/verify-admissions-integration-local.mjs
+      - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2 axe-core@4.10.3 lighthouse@12.8.2 chrome-launcher@1.2.0
+      - run: node scripts/audit-admissions-quality.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admissions-w077-search-candidate
+          path: |
+            release-evidence/admissions-multibrand/preview-manifest.json
+            release-evidence/admissions-multibrand/search-candidate.json
+            release-evidence/admissions-multibrand/seo-audit.json
+            release-evidence/admissions-multibrand/production-sitemap-candidate.xml
+            release-evidence/admissions-multibrand/browser-lab.json
+            release-evidence/admissions-multibrand/permanent-review-manifest.json
+            release-evidence/admissions-multibrand/integration-local-evidence.json
+            release-evidence/admissions-multibrand/resource-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admissions-w079-quality-audit
+          path: release-evidence/admissions-multibrand/quality-audit/quality-audit.json
+          retention-days: 7

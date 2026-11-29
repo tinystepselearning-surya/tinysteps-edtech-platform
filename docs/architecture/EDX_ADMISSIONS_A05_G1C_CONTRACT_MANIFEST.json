@@ -1,0 +1,560 @@
+{
+  "status": "review-only-unallocated",
+  "registrySource": {
+    "repository": "tinystepselearning-surya/tinysteps-react-v1",
+    "commit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "manifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
+    "registryVersion": "0.6-draft",
+    "shards": [
+      {
+        "path": "domains/identity-institutional.json",
+        "blobSha": "f4f0efc8e54b749148f5b54e1b1d37ee807e5ee1"
+      },
+      {
+        "path": "domains/academic-delivery.json",
+        "blobSha": "3d661e8dd3bc09feed5b666a7ebf7fc0648f8601"
+      },
+      {
+        "path": "domains/learning-resources.json",
+        "blobSha": "c20fbafee877e47fea59a25f2033e19d9213900a"
+      },
+      {
+        "path": "domains/commerce-operations.json",
+        "blobSha": "d5a8f9bf9dae3c3f875a243522bb3c782784be32"
+      },
+      {
+        "path": "domains/platform.json",
+        "blobSha": "1f116526d1bbd9017dbcd26aaed0277766e5079d"
+      }
+    ]
+  },
+  "physicalProject": "tiny-steps-admissions",
+  "productionEnabled": false,
+  "roleSelectionGrantsAuthority": false,
+  "commandEnvelope": {
+    "clientFields": [
+      "idempotencyKey",
+      "expectedRevision",
+      "contractVersion",
+      "payload"
+    ],
+    "trustedContext": [
+      "actor",
+      "tenant",
+      "organisation",
+      "campus",
+      "membershipRevision",
+      "purpose",
+      "serverTime"
+    ],
+    "payloadPolicy": "closed-and-versioned",
+    "binding": "unapproved"
+  },
+  "gaps": [
+    {
+      "id": "assignment",
+      "owner": "admissions",
+      "reason": "Effective-dated case ownership and independent assignment history",
+      "hold": "Central registry extension and delegation review"
+    },
+    {
+      "id": "admissions-task",
+      "owner": "admissions",
+      "reason": "Independent due date and task lifecycle; not Student Success FUP",
+      "hold": "Central registry extension and task policy review"
+    },
+    {
+      "id": "visit",
+      "owner": "admissions",
+      "reason": "Physical campus visit request, slot and outcome; not DEM",
+      "hold": "Central registry extension and booking authority"
+    },
+    {
+      "id": "application",
+      "owner": "admissions",
+      "reason": "Application lifecycle and decision evidence, separate from enrollment",
+      "hold": "Central registry extension and institutional requirements"
+    },
+    {
+      "id": "prospect-contact",
+      "owner": "growth-crm",
+      "reason": "Restricted pre-enrollment contact evidence without fabricated Person or LearnerProfile",
+      "hold": "Identity/privacy owner review and retention policy"
+    },
+    {
+      "id": "prospect-consent",
+      "owner": "safeguarding-consent",
+      "reason": "Purpose-specific pre-enrollment consent and withdrawal; CNS currently learner-bound",
+      "hold": "Privacy/identity review and central registry decision"
+    },
+    {
+      "id": "referral",
+      "owner": "admissions",
+      "reason": "Source referral lifecycle, destination receipt and reconciliation",
+      "hold": "Cross-project authority and registry review"
+    },
+    {
+      "id": "publication-evidence",
+      "owner": "school-partnerships",
+      "reason": "Verified campus profile, evidence and publication version",
+      "hold": "Identity/partnership publication authority and registry review"
+    },
+    {
+      "id": "closure-evidence",
+      "owner": "admissions",
+      "reason": "Case transitions, outcome and closure evidence",
+      "hold": "Central registry and lifecycle review"
+    },
+    {
+      "id": "qualification-evidence",
+      "owner": "growth-crm",
+      "reason": "Explicit qualification and closure decision evidence",
+      "hold": "Central registry and lifecycle review"
+    }
+  ],
+  "roles": [
+    {
+      "id": "acquisition",
+      "scope": "tenant-organisation",
+      "funnel": "physical-or-online"
+    },
+    {
+      "id": "central-admissions",
+      "scope": "delegated-organisation",
+      "funnel": "explicit-delegation"
+    },
+    {
+      "id": "branch-manager",
+      "scope": "exact-campus",
+      "funnel": "physical"
+    },
+    {
+      "id": "branch-counsellor",
+      "scope": "assigned-case-and-campus",
+      "funnel": "physical"
+    },
+    {
+      "id": "institution-manager",
+      "scope": "delegated-organisation",
+      "funnel": "physical"
+    },
+    {
+      "id": "academy-counsellor",
+      "scope": "assigned-online-case-and-partner-delegation",
+      "funnel": "online"
+    }
+  ],
+  "commands": [
+    {
+      "name": "intakeInquiry",
+      "owner": "growth-crm",
+      "records": [
+        "INQ",
+        "LED"
+      ],
+      "gapRefs": [
+        "prospect-contact",
+        "prospect-consent"
+      ],
+      "roleIds": [
+        "acquisition"
+      ],
+      "inputs": [
+        "syntheticSubmissionReference",
+        "interestReference"
+      ],
+      "events": [
+        "inquiry-received"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "qualifyLead",
+      "owner": "growth-crm",
+      "records": [
+        "LED"
+      ],
+      "gapRefs": [
+        "qualification-evidence"
+      ],
+      "roleIds": [
+        "acquisition"
+      ],
+      "inputs": [
+        "leadReference",
+        "qualificationDecision"
+      ],
+      "events": [
+        "lead-qualified-or-closed"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "openCase",
+      "owner": "admissions",
+      "records": [
+        "ADC"
+      ],
+      "gapRefs": [],
+      "roleIds": [
+        "central-admissions"
+      ],
+      "inputs": [
+        "leadReference",
+        "intentReference"
+      ],
+      "events": [
+        "case-opened"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "assignCase",
+      "owner": "admissions",
+      "records": [],
+      "gapRefs": [
+        "assignment"
+      ],
+      "roleIds": [
+        "central-admissions",
+        "branch-manager",
+        "institution-manager"
+      ],
+      "inputs": [
+        "caseReference",
+        "targetMembershipReference"
+      ],
+      "events": [
+        "case-assignment-changed"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "recordRecommendation",
+      "owner": "admissions",
+      "records": [
+        "ARQ"
+      ],
+      "gapRefs": [],
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor",
+        "academy-counsellor"
+      ],
+      "inputs": [
+        "caseReference",
+        "offeringReference",
+        "recommendationReference"
+      ],
+      "events": [
+        "recommendation-recorded"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "transitionCase",
+      "owner": "admissions",
+      "records": [
+        "ADC"
+      ],
+      "gapRefs": [
+        "closure-evidence"
+      ],
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor",
+        "academy-counsellor"
+      ],
+      "inputs": [
+        "caseReference",
+        "destinationState",
+        "decisionEvidenceReference"
+      ],
+      "events": [
+        "case-state-changed"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "scheduleTask",
+      "owner": "admissions",
+      "records": [],
+      "gapRefs": [
+        "admissions-task"
+      ],
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor",
+        "academy-counsellor"
+      ],
+      "inputs": [
+        "caseReference",
+        "dueAt",
+        "taskType"
+      ],
+      "events": [
+        "task-scheduled"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "completeTask",
+      "owner": "admissions",
+      "records": [],
+      "gapRefs": [
+        "admissions-task"
+      ],
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor",
+        "academy-counsellor"
+      ],
+      "inputs": [
+        "taskReference",
+        "outcomeReference"
+      ],
+      "events": [
+        "task-completed"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "requestVisit",
+      "owner": "admissions",
+      "records": [],
+      "gapRefs": [
+        "visit"
+      ],
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor"
+      ],
+      "inputs": [
+        "caseReference",
+        "campusReference"
+      ],
+      "events": [
+        "visit-requested"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "submitApplication",
+      "owner": "admissions",
+      "records": [],
+      "gapRefs": [
+        "application"
+      ],
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor"
+      ],
+      "inputs": [
+        "caseReference",
+        "applicationEvidenceReference"
+      ],
+      "events": [
+        "application-submitted"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    },
+    {
+      "name": "requestReferral",
+      "owner": "admissions",
+      "records": [],
+      "gapRefs": [
+        "referral"
+      ],
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor",
+        "academy-counsellor"
+      ],
+      "inputs": [
+        "caseReference",
+        "destinationReference"
+      ],
+      "events": [
+        "referral-prepared"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    }
+  ],
+  "queries": [
+    {
+      "id": "current-queue",
+      "tier": 1,
+      "owner": "admissions",
+      "source": "authorized-case-queue-projection",
+      "scope": "tenant-organisation-funnel-queue",
+      "maxPageSize": 25,
+      "watermark": "current",
+      "rawFallback": false,
+      "authorization": "current-context-and-resource",
+      "availability": "held",
+      "missing": "unavailable",
+      "readBudget": "unmeasured"
+    },
+    {
+      "id": "case-workspace",
+      "tier": 1,
+      "owner": "admissions",
+      "source": "scoped-case-and-independent-record-projections",
+      "scope": "authorized-case",
+      "maxPageSize": 20,
+      "watermark": "current",
+      "rawFallback": false,
+      "authorization": "current-context-and-resource",
+      "availability": "held",
+      "missing": "unavailable",
+      "readBudget": "unmeasured"
+    },
+    {
+      "id": "due-tasks",
+      "tier": 1,
+      "owner": "admissions",
+      "source": "authorized-task-projection",
+      "scope": "tenant-organisation-actor-queue",
+      "maxPageSize": 25,
+      "watermark": "current",
+      "rawFallback": false,
+      "authorization": "current-context-and-resource",
+      "availability": "held",
+      "missing": "unavailable",
+      "readBudget": "unmeasured"
+    },
+    {
+      "id": "branch-performance",
+      "tier": 2,
+      "owner": "platform",
+      "source": "verified-t1-snapshot",
+      "scope": "tenant-organisation-campus-funnel",
+      "maxPageSize": 25,
+      "watermark": "prior-local-day",
+      "rawFallback": false,
+      "authorization": "current-context-and-resource",
+      "availability": "held",
+      "missing": "last-verified-or-unavailable",
+      "readBudget": "unmeasured"
+    },
+    {
+      "id": "campaign-performance",
+      "tier": 2,
+      "owner": "platform",
+      "source": "verified-t1-snapshot",
+      "scope": "tenant-organisation-campaign-cohort",
+      "maxPageSize": 25,
+      "watermark": "prior-local-day",
+      "rawFallback": false,
+      "authorization": "current-context-and-resource",
+      "availability": "held",
+      "missing": "last-verified-or-unavailable",
+      "readBudget": "unmeasured"
+    },
+    {
+      "id": "institution-performance",
+      "tier": 2,
+      "owner": "platform",
+      "source": "verified-t1-snapshot",
+      "scope": "tenant-organisation-funnel",
+      "maxPageSize": 25,
+      "watermark": "prior-local-day",
+      "rawFallback": false,
+      "authorization": "current-context-and-resource",
+      "availability": "held",
+      "missing": "last-verified-or-unavailable",
+      "readBudget": "unmeasured"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "inquiries",
+      "grain": "distinct-inquiry-receipt",
+      "source": "INQ",
+      "tier": 2
+    },
+    {
+      "id": "leads",
+      "grain": "distinct-lead-in-defined-cohort",
+      "source": "LED",
+      "tier": 2
+    },
+    {
+      "id": "cases",
+      "grain": "distinct-admission-case",
+      "source": "ADC",
+      "tier": 2
+    },
+    {
+      "id": "confirmed-conversions",
+      "grain": "verified-eligible-enrollment-receipt",
+      "source": "ENR",
+      "tier": 2,
+      "definition": "held-cohort-window-and-receipt-contract",
+      "referralReadyCounts": false
+    }
+  ],
+  "holds": [
+    "institution-and-delegation",
+    "central-registry-approval",
+    "trusted-authority-and-schema-compatibility",
+    "privacy-and-retention",
+    "physical-binding-and-measured-budgets",
+    "independent-acceptance"
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "status": "verification-required",
+  "sourceResearch": "EDX_ADMISSIONS_W02_LOCAL_RESEARCH.json",
+  "publicationEnabled": false,
+  "requirements": [
+    {
+      "id": "editorial-1",
+      "label": "identity and official naming",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-2",
+      "label": "full postal address and PIN",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-3",
+      "label": "verified map pin and visitor entrance",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-4",
+      "label": "authorized contact and office hours",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-5",
+      "label": "current academic cycle and board affiliation",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-6",
+      "label": "campus-specific approved offerings",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-7",
+      "label": "actual faculty and learning support",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-8",
+      "label": "teaching and assessment evidence",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-9",
+      "label": "campus facilities and student wellbeing",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-10",
+      "label": "format-specific schedule and fees",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-11",
+      "label": "admission eligibility and procedure",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-12",
+      "label": "approved original photographs and usage rights",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    },
+    {
+      "id": "editorial-13",
+      "label": "institutional publication approval",
+      "status": "missing",
+      "approvedValue": null,
+      "evidenceRef": null
+    }
+  ],
+  "campuses": [
+    {
+      "slug": "kukatpally",
+      "path": "/sri-rama/campuses/kukatpally/",
+      "priority": "Local commute, day timetable, approved streams, entrance preparation and exact campus entry.",
+      "hold": "Verify address, board affiliation, campus offerings and local contact.",
+      "required": [
+        "editorial-1",
+        "editorial-2",
+        "editorial-3",
+        "editorial-4",
+        "editorial-5",
+        "editorial-6",
+        "editorial-7",
+        "editorial-8",
+        "editorial-9",
+        "editorial-10",
+        "editorial-11",
+        "editorial-12",
+        "editorial-13"
+      ],
+      "publicationEnabled": false
+    },
+    {
+      "slug": "nizampet",
+      "path": "/sri-rama/campuses/nizampet/",
+      "priority": "Compare day and semi-residential timetable and fee inclusions; show confirmed visitor entrance.",
+      "hold": "Verify format-specific offerings, fees and contact.",
+      "required": [
+        "editorial-1",
+        "editorial-2",
+        "editorial-3",
+        "editorial-4",
+        "editorial-5",
+        "editorial-6",
+        "editorial-7",
+        "editorial-8",
+        "editorial-9",
+        "editorial-10",
+        "editorial-11",
+        "editorial-12",
+        "editorial-13"
+      ],
+      "publicationEnabled": false
+    },
+    {
+      "slug": "mehdipatnam",
+      "path": "/sri-rama/campuses/mehdipatnam/",
+      "priority": "Bus depot access, verified class schedule, campus photos and approved stream comparison.",
+      "hold": "Verify official spelling, address, affiliation, and admissions contact.",
+      "required": [
+        "editorial-1",
+        "editorial-2",
+        "editorial-3",
+        "editorial-4",
+        "editorial-5",
+        "editorial-6",
+        "editorial-7",
+        "editorial-8",
+        "editorial-9",
+        "editorial-10",
+        "editorial-11",
+        "editorial-12",
+        "editorial-13"
+      ],
+      "publicationEnabled": false
+    },
+    {
+      "slug": "miyapur-ac",
+      "path": "/sri-rama/campuses/miyapur-ac/",
+      "priority": "Accommodation allocation, supervision, meals, study routine and verified location.",
+      "hold": "Resolve boys/girls label conflict and shared short map link; no gender-specific targeting until confirmed.",
+      "required": [
+        "editorial-1",
+        "editorial-2",
+        "editorial-3",
+        "editorial-4",
+        "editorial-5",
+        "editorial-6",
+        "editorial-7",
+        "editorial-8",
+        "editorial-9",
+        "editorial-10",
+        "editorial-11",
+        "editorial-12",
+        "editorial-13"
+      ],
+      "publicationEnabled": false
+    },
+    {
+      "slug": "gokul-non-ac",
+      "path": "/sri-rama/campuses/gokul-non-ac/",
+      "priority": "Ventilation, fee inclusions and actual differences from other Gokul formats.",
+      "hold": "Shared physical identity unresolved; format-specific preview only.",
+      "required": [
+        "editorial-1",
+        "editorial-2",
+        "editorial-3",
+        "editorial-4",
+        "editorial-5",
+        "editorial-6",
+        "editorial-7",
+        "editorial-8",
+        "editorial-9",
+        "editorial-10",
+        "editorial-11",
+        "editorial-12",
+        "editorial-13"
+      ],
+      "publicationEnabled": false
+    },
+    {
+      "slug": "gokul-ac",
+      "path": "/sri-rama/campuses/gokul-ac/",
+      "priority": "A/C coverage, allocation and charges compared with other formats.",
+      "hold": "Shared physical identity unresolved; format-specific preview only.",
+      "required": [
+        "editorial-1",
+        "editorial-2",
+        "editorial-3",
+        "editorial-4",
+        "editorial-5",
+        "editorial-6",
+        "editorial-7",
+        "editorial-8",
+        "editorial-9",
+        "editorial-10",
+        "editorial-11",
+        "editorial-12",
+        "editorial-13"
+      ],
+      "publicationEnabled": false
+    },
+    {
+      "slug": "gokul-semi-ac",
+      "path": "/sri-rama/campuses/gokul-semi-ac/",
+      "priority": "Explain which spaces and hours are covered, and compare room arrangements.",
+      "hold": "Shared physical identity unresolved; format-specific preview only.",
+      "required": [
+        "editorial-1",
+        "editorial-2",
+        "editorial-3",
+        "editorial-4",
+        "editorial-5",
+        "editorial-6",
+        "editorial-7",
+        "editorial-8",
+        "editorial-9",
+        "editorial-10",
+        "editorial-11",
+        "editorial-12",
+        "editorial-13"
+      ],
+      "publicationEnabled": false
+    },
+    {
+      "slug": "miyapur-girls",
+      "path": "/sri-rama/campuses/miyapur-girls/",
+      "priority": "Verified girls accommodation, supervision and visiting policies, route and entrance.",
+      "hold": "Verify actual map link, campus identity, approved safety and accommodation facts.",
+      "required": [
+        "editorial-1",
+        "editorial-2",
+        "editorial-3",
+        "editorial-4",
+        "editorial-5",
+        "editorial-6",
+        "editorial-7",
+        "editorial-8",
+        "editorial-9",
+        "editorial-10",
+        "editorial-11",
+        "editorial-12",
+        "editorial-13"
+      ],
+      "publicationEnabled": false
+    },
+    {
+      "slug": "gudimalkapur",
+      "path": "/sri-rama/campuses/gudimalkapur/",
+      "priority": "Exact SBI Colony access, commute and verified programme/fee details.",
+      "hold": "No direct local competitor page confirmed in this search pass; Mehdipatnam is adjacent-market benchmark only.",
+      "required": [
+        "editorial-1",
+        "editorial-2",
+        "editorial-3",
+        "editorial-4",
+        "editorial-5",
+        "editorial-6",
+        "editorial-7",
+        "editorial-8",
+        "editorial-9",
+        "editorial-10",
+        "editorial-11",
+        "editorial-12",
+        "editorial-13"
+      ],
+      "publicationEnabled": false
+    }
+  ],
+  "programmeSlugs": [
+    "mpc",
+    "bipc",
+    "jee",
+    "neet",
+    "tg-eapcet"
+  ],
+  "programmeApproval": "held",
+  "mediaPolicy": "No placeholder photos or unverified claims; rights and campus identity must be reviewed."
+}

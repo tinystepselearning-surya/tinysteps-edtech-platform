@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "reviewDate": "2026-11-29",
+  "scope": "institutional brochure result reconciliation; nonpersonal editorial evidence",
+  "sources": {
+    "brochure2023": "https://www.sriraama.in/wp-content/uploads/2024/02/Sri_Raama_Folder_2023.pdf",
+    "brochure2025": "https://www.sriraama.in/wp-content/uploads/2025/01/Sri_Raama_Folder_2025.pdf",
+    "jeeOfficial": "https://jeeadv.ac.in/reports/2023.pdf",
+    "ccpa": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2073013&lang=2&reg=48",
+    "enforcement": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2261329&lang=1&reg=1"
+  },
+  "claims": [
+    {
+      "id": "medical-seat-ratio",
+      "source": "brochure2025",
+      "page": 2,
+      "sourceText": "ప్రతి ముగ్గురులో ఒకరు మెడికల్ సీటు సాధిస్తున్నారు",
+      "meaning": "One in every three obtains a medical seat",
+      "status": "held",
+      "missing": [
+        "defined cohort and year",
+        "unique eligible enrolments or exam takers (denominator)",
+        "verified unique actual admissions (numerator)",
+        "course type including MBBS vs other medical/veterinary",
+        "programme participation and duration",
+        "signed reconciliation"
+      ],
+      "publicAlternative": "Dated medical-related destination examples and result-panel counts, no success rate."
+    },
+    {
+      "id": "iit-seat-success",
+      "source": "brochure2025",
+      "page": 2,
+      "sourceText": "IIT సీట్లు సాధనలో అత్యధిక సక్సెస్ ఉండటం వలన",
+      "meaning": "High or highest success in obtaining IIT seats",
+      "status": "held",
+      "missing": [
+        "cohort and year",
+        "verified unique IIT admissions",
+        "denominator",
+        "comparison universe, period, methodology and benchmark if comparative",
+        "programme participation and duration"
+      ],
+      "publicAlternative": "Reported destinations at IIT Kharagpur, IIT (ISM) Dhanbad and IIT Roorkee; separate NIT Jamshedpur."
+    },
+    {
+      "id": "rank-55",
+      "source": "brochure2023",
+      "page": 2,
+      "printedRank": 55,
+      "printedExam": "IIT JEE - 2023",
+      "reportedDestination": "IIT Kharagpur",
+      "status": "held-conflicting-crl-allotment",
+      "officialFinding": "JEE Advanced 2023 JIC report section 15.1 lists rank 55 at institute code 102 (IIT Bombay); institute code table identifies Kharagpur as 106. This does not establish which rank list the brochure used, or rule out later admission changes. Do not infer category.",
+      "missing": [
+        "original scorecard with exam/year/rank type",
+        "admission/allotment document and year",
+        "programme enrolled, paid/free and duration",
+        "post-result written permission if named/photographed"
+      ],
+      "publicAlternative": "IIT Kharagpur destination in brochure, without rank or identity."
+    }
+  ],
+  "panels": [
+    {
+      "edition": 2023,
+      "engineering": 50,
+      "medicalRelated": 36,
+      "ipe": 10,
+      "sourcePages": [
+        2
+      ]
+    },
+    {
+      "edition": 2025,
+      "engineering": 54,
+      "medicalRelated": 42,
+      "ipe": 43,
+      "sourcePages": [
+        1,
+        2
+      ]
+    }
+  ],
+  "repeatCandidates": {
+    "method": "Visual comparison of printed name plus destination; no private identifiers persisted; matches are not identity verification.",
+    "engineering2025": {
+      "count": 3,
+      "positions": [
+        "p1 engineering row1 col2",
+        "p1 engineering row1 col3",
+        "p1 engineering row1 col4"
+      ]
+    },
+    "medical2025": {
+      "count": 18,
+      "positions": [
+        "p2 medical rows5–7, all six columns"
+      ]
+    },
+    "caveat": "Some 2025 results may be previously published; do not add editions or infer admission year for each entry; 2025 medical panel includes a veterinary-related listing."
+  },
+  "studentPublication": {
+    "status": "held-individual",
+    "requirements": [
+      "original result and admission evidence",
+      "actual course and duration and whether paid/free",
+      "written consent obtained after result for names/photos/testimonials",
+      "approved privacy-safe presentation; no hall ticket numbers in public HTML"
+    ]
+  }
+}

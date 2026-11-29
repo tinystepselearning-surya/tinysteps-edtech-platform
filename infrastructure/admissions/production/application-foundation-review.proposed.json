@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "0aa806ba4ffd28df95cb23853d41e49ac6a3e34f",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "registryManifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "canonicalFamilies": [
+    {
+      "code": "TEN",
+      "collectionCandidate": "tenants",
+      "itemRefs": [
+        "TEN-1001",
+        "TEN-1002",
+        "TEN-1003"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ORG",
+      "collectionCandidate": "organisations",
+      "itemRefs": [
+        "ORG-1001",
+        "ORG-1002",
+        "ORG-1003",
+        "ORG-1004",
+        "ORG-1005",
+        "ORG-1006",
+        "ORG-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CAM",
+      "collectionCandidate": "campuses",
+      "itemRefs": [
+        "CAM-1001",
+        "CAM-1002",
+        "CAM-1003",
+        "CAM-1004",
+        "CAM-1005",
+        "CAM-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "PER",
+      "collectionCandidate": "people",
+      "itemRefs": [
+        "PER-1001",
+        "PER-1002",
+        "PER-1003",
+        "PER-1004",
+        "PER-1005",
+        "PER-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "AUT",
+      "collectionCandidate": "authIdentities",
+      "itemRefs": [
+        "AUT-1001",
+        "AUT-1002",
+        "AUT-1003",
+        "AUT-1004",
+        "AUT-1005"
+      ],
+      "approved": false
+    },
+    {
+      "code": "LED",
+      "collectionCandidate": "leads",
+      "itemRefs": [
+        "LED-1001",
+        "LED-1002",
+        "LED-1003",
+        "LED-1004",
+        "LED-1005",
+        "LED-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ADC",
+      "collectionCandidate": "admissionCases",
+      "itemRefs": [
+        "ADC-1001",
+        "ADC-1002",
+        "ADC-1003",
+        "ADC-1004",
+        "ADC-1005",
+        "ADC-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ARQ",
+      "collectionCandidate": "admissionRecommendations",
+      "itemRefs": [
+        "ARQ-1001",
+        "ARQ-1002",
+        "ARQ-1003",
+        "ARQ-1004",
+        "ARQ-1005",
+        "ARQ-1006",
+        "ARQ-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CNS",
+      "collectionCandidate": "consentRecords",
+      "itemRefs": [
+        "CNS-1001",
+        "CNS-1002",
+        "CNS-1003",
+        "CNS-1004",
+        "CNS-1005",
+        "CNS-1006",
+        "CNS-1007",
+        "CNS-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "LRN",
+      "collectionCandidate": "learnerProfiles",
+      "itemRefs": [
+        "LRN-1001",
+        "LRN-1002",
+        "LRN-1003",
+        "LRN-1004",
+        "LRN-1005"
+      ],
+      "approved": false
+    },
+    {
+      "code": "GUA",
+      "collectionCandidate": "guardianRelationships",
+      "itemRefs": [
+        "GUA-1001",
+        "GUA-1002",
+        "GUA-1003",
+        "GUA-1004",
+        "GUA-1005",
+        "GUA-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "HOU",
+      "collectionCandidate": "households",
+      "itemRefs": [
+        "HOU-1001",
+        "HOU-1002",
+        "HOU-1003",
+        "HOU-1004"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ENR",
+      "collectionCandidate": "enrollments",
+      "itemRefs": [
+        "ENR-1001",
+        "ENR-1002",
+        "ENR-1003",
+        "ENR-1004",
+        "ENR-1005",
+        "ENR-1006",
+        "ENR-1007",
+        "ENR-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "PRG",
+      "collectionCandidate": "programmes",
+      "itemRefs": [
+        "PRG-1001",
+        "PRG-1002",
+        "PRG-1003",
+        "PRG-1004",
+        "PRG-1005",
+        "PRG-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CRS",
+      "collectionCandidate": "courses",
+      "itemRefs": [
+        "CRS-1001",
+        "CRS-1002",
+        "CRS-1003",
+        "CRS-1004",
+        "CRS-1005",
+        "CRS-1006",
+        "CRS-1007",
+        "CRS-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "DLV",
+      "collectionCandidate": "deliveryOfferings",
+      "itemRefs": [
+        "DLV-1001",
+        "DLV-1002",
+        "DLV-1003",
+        "DLV-1004",
+        "DLV-1005",
+        "DLV-1006",
+        "DLV-1007",
+        "DLV-1008",
+        "DLV-1009",
+        "DLV-1010",
+        "DLV-1011"
+      ],
+      "approved": false
+    },
+    {
+      "code": "AYR",
+      "collectionCandidate": "schools/{schoolId}/academicYears",
+      "itemRefs": [
+        "AYR-1001",
+        "AYR-1002",
+        "AYR-1003",
+        "AYR-1004",
+        "AYR-1005",
+        "AYR-1006",
+        "AYR-1007",
+        "AYR-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "PDT",
+      "collectionCandidate": "products",
+      "itemRefs": [
+        "PDT-1001",
+        "PDT-1002",
+        "PDT-1003",
+        "PDT-1004",
+        "PDT-1005",
+        "PDT-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "COF",
+      "collectionCandidate": "commercialOffers",
+      "itemRefs": [
+        "COF-1001",
+        "COF-1002",
+        "COF-1003",
+        "COF-1004",
+        "COF-1005",
+        "COF-1006",
+        "COF-1007",
+        "COF-1008",
+        "COF-1009",
+        "COF-1010"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CAG",
+      "collectionCandidate": "commercialAgreements",
+      "itemRefs": [
+        "CAG-1001",
+        "CAG-1002",
+        "CAG-1003",
+        "CAG-1004",
+        "CAG-1005",
+        "CAG-1006",
+        "CAG-1007",
+        "CAG-1008",
+        "CAG-1009",
+        "CAG-1010",
+        "CAG-1011",
+        "CAG-1012"
+      ],
+      "approved": false
+    },
+    {
+      "code": "BAC",
+      "collectionCandidate": "billingAccounts",
+      "itemRefs": [
+        "BAC-1001",
+        "BAC-1002",
+        "BAC-1003",
+        "BAC-1004",
+        "BAC-1005",
+        "BAC-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CHG",
+      "collectionCandidate": "billingCharges",
+      "itemRefs": [
+        "CHG-1001",
+        "CHG-1002",
+        "CHG-1003",
+        "CHG-1004",
+        "CHG-1005",
+        "CHG-1006",
+        "CHG-1007",
+        "CHG-1008",
+        "CHG-1009",
+        "CHG-1010",
+        "CHG-1011",
+        "CHG-1012",
+        "CHG-1013"
+      ],
+      "approved": false
+    },
+    {
+      "code": "PAY",
+      "collectionCandidate": "payments",
+      "itemRefs": [
+        "PAY-1001",
+        "PAY-1002",
+        "PAY-1003",
+        "PAY-1004",
+        "PAY-1005",
+        "PAY-1006",
+        "PAY-1007",
+        "PAY-1008",
+        "PAY-1009"
+      ],
+      "approved": false
+    },
+    {
+      "code": "AUD",
+      "collectionCandidate": "auditLogs",
+      "itemRefs": [
+        "AUD-1001",
+        "AUD-1002",
+        "AUD-1003",
+        "AUD-1004",
+        "AUD-1005",
+        "AUD-1006",
+        "AUD-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "OUT",
+      "collectionCandidate": "outboxEvents",
+      "itemRefs": [
+        "OUT-1001",
+        "OUT-1002",
+        "OUT-1003",
+        "OUT-1004",
+        "OUT-1005",
+        "OUT-1006",
+        "OUT-1007",
+        "OUT-1008"
+      ],
+      "approved": false
+    }
+  ],
+  "commandReferences": [
+    {
+      "name": "submitApplication",
+      "owner": "admissions",
+      "records": [],
+      "gapRefs": [
+        "application"
+      ],
+      "roleIds": [
+        "central-admissions",
+        "branch-counsellor"
+      ],
+      "inputs": [
+        "caseReference",
+        "applicationEvidenceReference"
+      ],
+      "events": [
+        "application-submitted"
+      ],
+      "availability": "held",
+      "freshness": "current",
+      "authority": "current-context-and-resource",
+      "audit": "transaction-bound",
+      "idempotency": "actor-scope-key-and-exact-payload",
+      "expectedRevision": "required-for-existing-record"
+    }
+  ],
+  "heldGaps": [
+    {
+      "id": "application",
+      "owner": "admissions",
+      "reason": "Application lifecycle and decision evidence, separate from enrollment",
+      "hold": "Central registry extension and institutional requirements"
+    },
+    {
+      "id": "prospect-contact",
+      "owner": "growth-crm",
+      "reason": "Restricted pre-enrollment contact evidence without fabricated Person or LearnerProfile",
+      "hold": "Identity/privacy owner review and retention policy"
+    },
+    {
+      "id": "prospect-consent",
+      "owner": "safeguarding-consent",
+      "reason": "Purpose-specific pre-enrollment consent and withdrawal; CNS currently learner-bound",
+      "hold": "Privacy/identity review and central registry decision"
+    },
+    {
+      "id": "referral",
+      "owner": "admissions",
+      "reason": "Source referral lifecycle, destination receipt and reconciliation",
+      "hold": "Cross-project authority and registry review"
+    },
+    {
+      "id": "closure-evidence",
+      "owner": "admissions",
+      "reason": "Case transitions, outcome and closure evidence",
+      "hold": "Central registry and lifecycle review"
+    }
+  ],
+  "authority": {
+    "physical": "application-physical-review",
+    "online": "application-online-review",
+    "requiresCurrentGuidanceGrant": true,
+    "grantIssuerEnabled": false,
+    "actualDelegation": false
+  },
+  "policy": {
+    "oneDraftPerCase": true,
+    "currentReadinessRevalidated": true,
+    "syntheticOnly": true,
+    "actualApplication": false,
+    "actualAdmission": false,
+    "seatReserved": false,
+    "identityCreated": false,
+    "enrollmentCreated": false,
+    "financialObligation": false,
+    "canonicalWrites": false
+  },
+  "extensionAllocation": null,
+  "productionEndpoint": null
+}

@@ -1,0 +1,114 @@
+{
+  "version": 2,
+  "status": "APPROVED_ADMISSIONS_BINDING",
+  "productionAuthorized": true,
+  "projectId": "tiny-steps-admissions",
+  "databaseId": "(default)",
+  "ownerScope": {
+    "tenant": "Tiny Steps Admissions operating tenant (stable opaque identifier pending binding)",
+    "organisation": "Tiny Steps operating organisation (company; stable opaque identifier pending binding)",
+    "notGranted": [
+      "Sri Raama institutional ownership",
+      "Academy or English project authority",
+      "global cross-tenant business access"
+    ]
+  },
+  "recordCandidates": [
+    {
+      "family": "TEN",
+      "purpose": "tenant boundary",
+      "binding": "pending central review"
+    },
+    {
+      "family": "ORG",
+      "collectionCandidate": "organisations",
+      "purpose": "operating company"
+    },
+    {
+      "family": "PER",
+      "collectionCandidate": "people",
+      "purpose": "adult person stable ID"
+    },
+    {
+      "family": "AUT",
+      "collectionCandidate": "authIdentities",
+      "purpose": "Firebase provider identity; unique subject"
+    },
+    {
+      "family": "MEM",
+      "collectionCandidate": "organisationMemberships",
+      "purpose": "active member"
+    },
+    {
+      "family": "TMB",
+      "purpose": "tenant membership",
+      "binding": "pending central review"
+    },
+    {
+      "family": "CFG",
+      "purpose": "one-time bootstrap marker",
+      "binding": "extension review required"
+    },
+    {
+      "family": "AUD",
+      "purpose": "bootstrap audit evidence",
+      "binding": "review required"
+    },
+    {
+      "family": null,
+      "purpose": "separate owner staff-administration grant, no global business role",
+      "binding": "extension review required"
+    }
+  ],
+  "constraints": [
+    "No new record/item IDs allocated",
+    "No fixture collections deployed",
+    "No owner email/UID in repo or public assets",
+    "No public bootstrap endpoint",
+    "No permanent deletion",
+    "No production write until approved storage mapping, authority, IAM and exact-head acceptance"
+  ],
+  "storageCandidates": {
+    "TEN": "tenants",
+    "ORG": "organisations",
+    "PER": "people",
+    "AUT": "authIdentities",
+    "MEM": "organisationMemberships",
+    "TMB": "tenantMemberships",
+    "CFG": "config",
+    "AUD": "auditLogs",
+    "ownerGrant": "admissionsAdministrationGrants"
+  },
+  "scopeLabels": {
+    "tenant": "Tiny Steps Admissions",
+    "organisation": "Tiny Steps",
+    "organisationType": "company"
+  },
+  "ownerPermission": "staff-administration",
+  "bootstrapMarker": "admissions-owner-bootstrap-v1",
+  "firstInstallPolicy": "empty database inventory, no competing writers; otherwise hold for reconciliation",
+  "approval": {
+    "ownerScope": true,
+    "registryStorageBinding": false,
+    "productionWrite": true
+  },
+  "note": "Owner-approved project-local bootstrap binding only. Independent central registry acceptance remains false; no new central item IDs or shared runtime adoption. No CRUD or partner data authorization.",
+  "businessApproval": {
+    "date": "2026-11-29",
+    "approved": true,
+    "scope": "Tiny Steps Admissions operating tenant, Tiny Steps EdTech company, nine proposed collection bindings, initial owner and delegated administration through /surya/",
+    "initialPermission": "staff-administration",
+    "futureModules": "full Admissions administration as each separate authorized capability is implemented",
+    "hostname": "admissions.tinystepslearning.com",
+    "source": "explicit owner approval in project conversation",
+    "notRegistryAllocation": true
+  },
+  "localBootstrapException": {
+    "id": "ADMISSIONS-OWNER-BOOTSTRAP-ONLY-2026-11-29",
+    "ownerApproved": true,
+    "date": "2026-11-29",
+    "scope": "nine initial owner records, tiny-steps-admissions/(default), no shared registry allocation, no other data or applications",
+    "independentReviewWaived": true,
+    "source": "explicit owner confirmation in project conversation"
+  }
+}

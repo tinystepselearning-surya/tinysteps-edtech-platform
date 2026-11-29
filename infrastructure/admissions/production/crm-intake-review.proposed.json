@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "source": {
+    "baseCommit": "ad24a03a4ad6fb321633e754db4ecf5abf1952af",
+    "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c"
+  },
+  "target": "demo-tiny-steps-admissions",
+  "authority": "existing-independent-crm-acquisition-review",
+  "sources": {
+    "physical": [
+      "website",
+      "whatsapp",
+      "telephone",
+      "walk-in",
+      "referral",
+      "digital-marketing"
+    ],
+    "online": [
+      "website",
+      "whatsapp",
+      "telephone",
+      "referral",
+      "digital-marketing"
+    ],
+    "syntheticOnly": true,
+    "liveConnectors": false
+  },
+  "duplicatePolicy": {
+    "scope": [
+      "tenant",
+      "organisation",
+      "channel"
+    ],
+    "candidateBasis": "opaque-synthetic-family-and-prospect-references",
+    "maxPageSize": 10,
+    "automaticMerge": false,
+    "explicitLink": true,
+    "sharedFamilyNotIdentity": true,
+    "separateReasons": [
+      "distinct-prospect",
+      "uncertain-match",
+      "new-admission-cycle"
+    ]
+  },
+  "prospectPolicy": {
+    "rawContactCapture": false,
+    "contactVerified": false,
+    "consentScenarios": [
+      "not-captured",
+      "sample-affirmed",
+      "sample-declined"
+    ],
+    "consentVerified": false,
+    "marketingAuthorized": false,
+    "canonicalCampaignWrite": false,
+    "campusPreferenceIsAssignment": false
+  },
+  "reopeningPolicy": {
+    "states": [
+      "review-ready",
+      "review-closed"
+    ],
+    "requiresNoCase": true,
+    "retainPriorDecision": true,
+    "requiresNewInquiryForRequalification": true,
+    "actualQualification": false,
+    "actualAdmission": false
+  },
+  "heldGaps": [
+    "prospect-contact",
+    "prospect-consent",
+    "qualification-evidence",
+    "closure-evidence"
+  ],
+  "canonicalCrmWrites": false,
+  "financialWrites": false,
+  "productionEndpoint": null,
+  "extensionAllocation": null
+}

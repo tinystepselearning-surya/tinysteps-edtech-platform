@@ -1,0 +1,517 @@
+{
+  "status": "candidate-only-no-storage-binding",
+  "source": {
+    "repository": "tinystepselearning-surya/tinysteps-react-v1",
+    "commit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+    "manifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
+    "registryVersion": "0.6-draft",
+    "shards": [
+      {
+        "path": "domains/identity-institutional.json",
+        "blobSha": "f4f0efc8e54b749148f5b54e1b1d37ee807e5ee1"
+      },
+      {
+        "path": "domains/academic-delivery.json",
+        "blobSha": "3d661e8dd3bc09feed5b666a7ebf7fc0648f8601"
+      },
+      {
+        "path": "domains/learning-resources.json",
+        "blobSha": "c20fbafee877e47fea59a25f2033e19d9213900a"
+      },
+      {
+        "path": "domains/commerce-operations.json",
+        "blobSha": "d5a8f9bf9dae3c3f875a243522bb3c782784be32"
+      },
+      {
+        "path": "domains/platform.json",
+        "blobSha": "1f116526d1bbd9017dbcd26aaed0277766e5079d"
+      }
+    ]
+  },
+  "productionEnabled": false,
+  "relationships": [
+    {
+      "itemId": "ORG-1007",
+      "from": "ORG",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "CAM-1002",
+      "from": "CAM",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "CAM-1003",
+      "from": "CAM",
+      "to": "ORG",
+      "field": "organisationId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "same-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "LED-1002",
+      "from": "LED",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "CMP-1002",
+      "from": "CMP",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "INQ-1002",
+      "from": "INQ",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "INQ-1003",
+      "from": "INQ",
+      "to": "LED",
+      "field": "leadId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "same-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "INQ-1005",
+      "from": "INQ",
+      "to": "CMP",
+      "field": "campaignId",
+      "cardinality": "0..1",
+      "nullable": true,
+      "policy": "same-tenant-if-present",
+      "availability": "held"
+    },
+    {
+      "itemId": "ADC-1002",
+      "from": "ADC",
+      "to": "TEN",
+      "field": "tenantId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "exact-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "ADC-1003",
+      "from": "ADC",
+      "to": "LED",
+      "field": "leadId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "same-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "ADC-1004",
+      "from": "ADC",
+      "to": "LRN",
+      "field": "learnerProfileId",
+      "cardinality": "0..1",
+      "nullable": true,
+      "policy": "verified-external-membership-if-present",
+      "availability": "held"
+    },
+    {
+      "itemId": "ARQ-1003",
+      "from": "ARQ",
+      "to": "ADC",
+      "field": "admissionCaseId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "same-tenant",
+      "availability": "held"
+    },
+    {
+      "itemId": "ARQ-1004",
+      "from": "ARQ",
+      "to": "DLV",
+      "field": "deliveryOfferingId",
+      "cardinality": "0..1",
+      "nullable": true,
+      "policy": "approved-offering-if-present",
+      "availability": "held"
+    },
+    {
+      "itemId": "BPT-1003",
+      "from": "BPT",
+      "to": "ORG",
+      "field": "customerOrganisationId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "approved-partnership-customer",
+      "availability": "held"
+    },
+    {
+      "itemId": "BPT-1004",
+      "from": "BPT",
+      "to": "ORG",
+      "field": "providerOrganisationId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "approved-partnership-provider",
+      "availability": "held"
+    },
+    {
+      "itemId": "DLV-1008",
+      "from": "DLV",
+      "to": "CAM",
+      "field": "campusId",
+      "cardinality": "0..1",
+      "nullable": true,
+      "policy": "approved-campus-if-present",
+      "availability": "held"
+    },
+    {
+      "itemId": "ENR-1002",
+      "from": "ENR",
+      "to": "LRN",
+      "field": "learnerProfileId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "verified-external-membership",
+      "availability": "held"
+    },
+    {
+      "itemId": "ENR-1003",
+      "from": "ENR",
+      "to": "DLV",
+      "field": "deliveryOfferingId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "approved-offering",
+      "availability": "held"
+    },
+    {
+      "itemId": "CNS-1003",
+      "from": "CNS",
+      "to": "LRN",
+      "field": "learnerProfileId",
+      "cardinality": "1",
+      "nullable": false,
+      "policy": "verified-external-membership",
+      "availability": "held"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "assignment",
+      "owner": "admissions",
+      "reason": "Effective-dated case ownership and independent assignment history",
+      "hold": "Central registry extension and delegation review",
+      "parent": "ADC",
+      "grain": "one effective assignment interval per case and responsible membership",
+      "candidateFields": [
+        "caseReference",
+        "responsibleMembershipReference",
+        "effectiveStartAt",
+        "effectiveEndAt",
+        "decisionEvidenceReference"
+      ],
+      "invariant": "one active primary assignment; end and successor recorded together; no cross-tenant transfer",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "admissions-task",
+      "owner": "admissions",
+      "reason": "Independent due date and task lifecycle; not Student Success FUP",
+      "hold": "Central registry extension and task policy review",
+      "parent": "ADC",
+      "grain": "one independent work task",
+      "candidateFields": [
+        "caseReference",
+        "ownerAssignmentReference",
+        "dueAt",
+        "taskType",
+        "status",
+        "outcomeReference"
+      ],
+      "invariant": "task completion does not mutate case stage; reschedule preserves history",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "visit",
+      "owner": "admissions",
+      "reason": "Physical campus visit request, slot and outcome; not DEM",
+      "hold": "Central registry extension and booking authority",
+      "parent": "ADC",
+      "grain": "one physical campus visit request",
+      "candidateFields": [
+        "caseReference",
+        "campusReference",
+        "requestedAt",
+        "confirmedSlotReference",
+        "status",
+        "outcomeReference"
+      ],
+      "invariant": "physical only; confirmed slot before scheduled; no DEM reuse",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "application",
+      "owner": "admissions",
+      "reason": "Application lifecycle and decision evidence, separate from enrollment",
+      "hold": "Central registry extension and institutional requirements",
+      "parent": "ADC",
+      "grain": "one application attempt",
+      "candidateFields": [
+        "caseReference",
+        "offeringReference",
+        "requirementsVersion",
+        "status",
+        "submittedAt",
+        "decisionEvidenceReference"
+      ],
+      "invariant": "submission and decision are distinct; no enrollment authority",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "prospect-contact",
+      "owner": "growth-crm",
+      "reason": "Restricted pre-enrollment contact evidence without fabricated Person or LearnerProfile",
+      "hold": "Identity/privacy owner review and retention policy",
+      "parent": "LED",
+      "grain": "one restricted prospective adult contact reference",
+      "candidateFields": [
+        "leadReference",
+        "purposeCode",
+        "contactEvidenceReference",
+        "retentionPolicyReference"
+      ],
+      "invariant": "restricted separate store; no identity merge or fabricated learner",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "prospect-consent",
+      "owner": "safeguarding-consent",
+      "reason": "Purpose-specific pre-enrollment consent and withdrawal; CNS currently learner-bound",
+      "hold": "Privacy/identity review and central registry decision",
+      "parent": "LED",
+      "grain": "one purpose-specific consent decision",
+      "candidateFields": [
+        "leadReference",
+        "adultContactReference",
+        "purposeCode",
+        "noticeVersion",
+        "decision",
+        "decidedAt",
+        "supersedesReference"
+      ],
+      "invariant": "withdrawal blocks future processing as applicable; no fake learner or CNS reinterpretation",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "referral",
+      "owner": "admissions",
+      "reason": "Source referral lifecycle, destination receipt and reconciliation",
+      "hold": "Cross-project authority and registry review",
+      "parent": "ADC",
+      "grain": "one scoped source referral and independent destination receipt",
+      "candidateFields": [
+        "caseReference",
+        "destinationReference",
+        "sourceRevision",
+        "correlationReference",
+        "status",
+        "receiptReference"
+      ],
+      "invariant": "destination owns acceptance; no inference of payment or enrollment; reconcile uncertain receipt",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "publication-evidence",
+      "owner": "school-partnerships",
+      "reason": "Verified campus profile, evidence and publication version",
+      "hold": "Identity/partnership publication authority and registry review",
+      "parent": "CAM",
+      "grain": "one versioned campus profile evidence/approval decision",
+      "candidateFields": [
+        "campusReference",
+        "profileVersion",
+        "evidenceReference",
+        "reviewDecision",
+        "reviewerReference",
+        "effectiveAt"
+      ],
+      "invariant": "approved content only; source change invalidates publication; no automatic approval",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "closure-evidence",
+      "owner": "admissions",
+      "reason": "Case transitions, outcome and closure evidence",
+      "hold": "Central registry and lifecycle review",
+      "parent": "ADC",
+      "grain": "one immutable case transition/closure decision",
+      "candidateFields": [
+        "caseReference",
+        "priorState",
+        "nextState",
+        "decisionReasonReference",
+        "actorReference",
+        "occurredAt"
+      ],
+      "invariant": "append-safe; no retrospective replacement; not enrollment authority",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    },
+    {
+      "id": "qualification-evidence",
+      "owner": "growth-crm",
+      "reason": "Explicit qualification and closure decision evidence",
+      "hold": "Central registry and lifecycle review",
+      "parent": "LED",
+      "grain": "one immutable qualification or closure decision",
+      "candidateFields": [
+        "leadReference",
+        "decision",
+        "decisionReasonReference",
+        "actorReference",
+        "occurredAt"
+      ],
+      "invariant": "separate from inbound inquiry evidence; no automatic suppression of sibling prospects",
+      "recordCode": null,
+      "fieldIds": [],
+      "storageBinding": null
+    }
+  ],
+  "queries": [
+    {
+      "id": "current-queue",
+      "tier": 1,
+      "pageLimit": 25,
+      "partition": "tenant-organisation-funnel-queue",
+      "readBudget": "unmeasured",
+      "indexBinding": null,
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "cutoff": "current",
+      "plan": "scoped point reads or bounded indexed page"
+    },
+    {
+      "id": "case-workspace",
+      "tier": 1,
+      "pageLimit": 20,
+      "partition": "authorized-case",
+      "readBudget": "unmeasured",
+      "indexBinding": null,
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "cutoff": "current",
+      "plan": "scoped point reads or bounded indexed page"
+    },
+    {
+      "id": "due-tasks",
+      "tier": 1,
+      "pageLimit": 25,
+      "partition": "tenant-organisation-actor-queue",
+      "readBudget": "unmeasured",
+      "indexBinding": null,
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "cutoff": "current",
+      "plan": "scoped point reads or bounded indexed page"
+    },
+    {
+      "id": "branch-performance",
+      "tier": 2,
+      "pageLimit": 25,
+      "partition": "tenant-organisation-campus-funnel",
+      "readBudget": "unmeasured",
+      "indexBinding": null,
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "cutoff": "prior-local-day",
+      "plan": "one verified generation pointer then scoped bounded page"
+    },
+    {
+      "id": "campaign-performance",
+      "tier": 2,
+      "pageLimit": 25,
+      "partition": "tenant-organisation-campaign-cohort",
+      "readBudget": "unmeasured",
+      "indexBinding": null,
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "cutoff": "prior-local-day",
+      "plan": "one verified generation pointer then scoped bounded page"
+    },
+    {
+      "id": "institution-performance",
+      "tier": 2,
+      "pageLimit": 25,
+      "partition": "tenant-organisation-funnel",
+      "readBudget": "unmeasured",
+      "indexBinding": null,
+      "rawFallback": false,
+      "currentAuthorityRequired": true,
+      "cutoff": "prior-local-day",
+      "plan": "one verified generation pointer then scoped bounded page"
+    }
+  ],
+  "retention": {
+    "status": "held",
+    "duration": null,
+    "requires": [
+      "purpose-and-legal-basis",
+      "privacy-owner-review",
+      "withdrawal-and-deletion-propagation",
+      "restricted-access-and-audit",
+      "backup-retention-and-recovery"
+    ]
+  },
+  "holds": [
+    "institution-and-delegation",
+    "central-registry-approval",
+    "trusted-authority-and-schema-compatibility",
+    "privacy-and-retention",
+    "physical-binding-and-measured-budgets",
+    "independent-acceptance"
+  ],
+  "physicalBinding": null
+}

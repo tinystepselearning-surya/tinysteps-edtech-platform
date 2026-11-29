@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "productionAuthorized": false,
+  "storageBindingApproved": false,
+  "osCommit": "a0bc68125036110a1f07513c313e256e05a5cd4c",
+  "registryManifestBlob": "7f0464dfb6b79a22ddfa43d412081b13930f04c3",
+  "baseCandidate": "a1ea8914a8a94ad188e7c631b3c8c77918a9ee6b",
+  "canonicalCandidates": [
+    {
+      "code": "TEN",
+      "name": "Tenant",
+      "ownerDomain": "identity",
+      "collectionCandidate": "tenants",
+      "itemRefs": [
+        "TEN-1001",
+        "TEN-1002",
+        "TEN-1003"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ORG",
+      "name": "Organisation",
+      "ownerDomain": "identity",
+      "collectionCandidate": "organisations",
+      "itemRefs": [
+        "ORG-1001",
+        "ORG-1002",
+        "ORG-1003",
+        "ORG-1004",
+        "ORG-1005",
+        "ORG-1006",
+        "ORG-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "CAM",
+      "name": "Campus",
+      "ownerDomain": "school-partnerships",
+      "collectionCandidate": "campuses",
+      "itemRefs": [
+        "CAM-1001",
+        "CAM-1002",
+        "CAM-1003",
+        "CAM-1004",
+        "CAM-1005",
+        "CAM-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "PER",
+      "name": "Person",
+      "ownerDomain": "identity",
+      "collectionCandidate": "people",
+      "itemRefs": [
+        "PER-1001",
+        "PER-1002",
+        "PER-1003",
+        "PER-1004",
+        "PER-1005",
+        "PER-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "AUT",
+      "name": "AuthIdentity",
+      "ownerDomain": "identity",
+      "collectionCandidate": "authIdentities",
+      "itemRefs": [
+        "AUT-1001",
+        "AUT-1002",
+        "AUT-1003",
+        "AUT-1004",
+        "AUT-1005"
+      ],
+      "approved": false
+    },
+    {
+      "code": "MEM",
+      "name": "OrganisationMembership",
+      "ownerDomain": "identity",
+      "collectionCandidate": "organisationMemberships",
+      "itemRefs": [
+        "MEM-1001",
+        "MEM-1002",
+        "MEM-1003",
+        "MEM-1004",
+        "MEM-1005",
+        "MEM-1006",
+        "MEM-1007",
+        "MEM-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "TMB",
+      "name": "TenantMembership",
+      "ownerDomain": "identity",
+      "collectionCandidate": "tenantMemberships",
+      "itemRefs": [
+        "TMB-1001",
+        "TMB-1002",
+        "TMB-1003",
+        "TMB-1004",
+        "TMB-1005",
+        "TMB-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "ROL",
+      "name": "RoleAssignment",
+      "ownerDomain": "identity",
+      "collectionCandidate": "roleAssignments",
+      "itemRefs": [
+        "ROL-1001",
+        "ROL-1002",
+        "ROL-1003",
+        "ROL-1004",
+        "ROL-1005",
+        "ROL-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "NIN",
+      "name": "NotificationIntent",
+      "ownerDomain": "communication",
+      "collectionCandidate": "notificationIntents",
+      "itemRefs": [
+        "NIN-1001",
+        "NIN-1002",
+        "NIN-1003",
+        "NIN-1004",
+        "NIN-1005",
+        "NIN-1006",
+        "NIN-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "NTF",
+      "name": "NotificationRecord",
+      "ownerDomain": "communication",
+      "collectionCandidate": "notifications",
+      "itemRefs": [
+        "NTF-1001",
+        "NTF-1002",
+        "NTF-1003",
+        "NTF-1004",
+        "NTF-1005",
+        "NTF-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "NDA",
+      "name": "NotificationDeliveryAttempt",
+      "ownerDomain": "communication",
+      "collectionCandidate": "notificationDeliveryAttempts",
+      "itemRefs": [
+        "NDA-1001",
+        "NDA-1002",
+        "NDA-1003",
+        "NDA-1004",
+        "NDA-1005",
+        "NDA-1006"
+      ],
+      "approved": false
+    },
+    {
+      "code": "AUD",
+      "name": "AuditEvent",
+      "ownerDomain": "platform",
+      "collectionCandidate": "auditLogs",
+      "itemRefs": [
+        "AUD-1001",
+        "AUD-1002",
+        "AUD-1003",
+        "AUD-1004",
+        "AUD-1005",
+        "AUD-1006",
+        "AUD-1007"
+      ],
+      "approved": false
+    },
+    {
+      "code": "OUT",
+      "name": "OutboxEvent",
+      "ownerDomain": "platform",
+      "collectionCandidate": "outboxEvents",
+      "itemRefs": [
+        "OUT-1001",
+        "OUT-1002",
+        "OUT-1003",
+        "OUT-1004",
+        "OUT-1005",
+        "OUT-1006",
+        "OUT-1007",
+        "OUT-1008"
+      ],
+      "approved": false
+    },
+    {
+      "code": "IJR",
+      "name": "IntegrationJobRun",
+      "ownerDomain": "platform",
+      "collectionCandidate": "integrationJobRuns",
+      "itemRefs": [
+        "IJR-1001",
+        "IJR-1002",
+        "IJR-1003",
+        "IJR-1004",
+        "IJR-1005",
+        "IJR-1006",
+        "IJR-1007",
+        "IJR-1008"
+      ],
+      "approved": false
+    }
+  ],
+  "unallocatedExtensions": [
+    {
+      "purpose": "Staff aggregate link and revision",
+      "owner": "identity",
+      "collectionCandidate": null,
+      "recordCode": null,
+      "itemIds": []
+    },
+    {
+      "purpose": "Separate staff command authority",
+      "owner": "identity/platform",
+      "collectionCandidate": null,
+      "recordCode": null,
+      "itemIds": []
+    },
+    {
+      "purpose": "Role funnel and campus scope",
+      "owner": "identity/school-partnerships",
+      "collectionCandidate": null,
+      "recordCode": null,
+      "itemIds": []
+    },
+    {
+      "purpose": "Command receipt and uniqueness",
+      "owner": "platform/identity",
+      "collectionCandidate": null,
+      "recordCode": null,
+      "itemIds": []
+    },
+    {
+      "purpose": "Invitation challenge and proof",
+      "owner": "identity/communication",
+      "collectionCandidate": null,
+      "recordCode": null,
+      "itemIds": []
+    },
+    {
+      "purpose": "Provider reconciliation and fencing",
+      "owner": "platform/identity",
+      "collectionCandidate": null,
+      "recordCode": null,
+      "itemIds": []
+    }
+  ],
+  "reviewOperations": [
+    {
+      "name": "staff.detail",
+      "kind": "query",
+      "availability": "emulator-only",
+      "families": [
+        "PER",
+        "MEM",
+        "TMB",
+        "AUT"
+      ]
+    },
+    {
+      "name": "staff.rename",
+      "kind": "command",
+      "availability": "emulator-only",
+      "families": [
+        "PER",
+        "MEM",
+        "TMB",
+        "AUT",
+        "AUD"
+      ],
+      "revisionRequired": true,
+      "idempotencyRequired": true
+    },
+    {
+      "name": "staff.create",
+      "kind": "command",
+      "availability": "held"
+    },
+    {
+      "name": "staff.assignResponsibility",
+      "kind": "command",
+      "availability": "held"
+    },
+    {
+      "name": "staff.invite",
+      "kind": "command",
+      "availability": "held"
+    },
+    {
+      "name": "staff.activate",
+      "kind": "command",
+      "availability": "held"
+    },
+    {
+      "name": "staff.suspend",
+      "kind": "command",
+      "availability": "held"
+    },
+    {
+      "name": "staff.restore",
+      "kind": "command",
+      "availability": "held"
+    },
+    {
+      "name": "staff.archive",
+      "kind": "command",
+      "availability": "held"
+    },
+    {
+      "name": "staff.delegate",
+      "kind": "command",
+      "availability": "held"
+    }
+  ],
+  "productionEndpoint": null
+}
