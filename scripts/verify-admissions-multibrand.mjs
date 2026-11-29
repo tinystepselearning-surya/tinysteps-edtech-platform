@@ -104,12 +104,16 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
    }
   }
   for(const p of editorialPages){
-   await tab.goto(origin+p.path);assert.equal(await tab.locator('.sr-editorial-panel').count(),1);assert.ok(await tab.locator('.sr-editorial-art').isVisible());
+   await tab.goto(origin+p.path);assert.equal(await tab.locator('.sr-editorial-panel').count(),1);if(p.kind==='achievements')assert.ok(await tab.locator('.sr-results-hero').isVisible());else assert.ok(await tab.locator('.sr-editorial-art').isVisible());
    for(const href of await tab.locator('.sr-editorial-panel a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))))assert.equal(await tab.locator(href).count(),1,p.path+' missing '+href);
    if(p.kind==='achievements'){
-    assert.deepEqual(await tab.locator('.sr-chart-row strong').allTextContents(),resultPanels.flatMap(r=>[r.engineering,r.medicalRelated,r.ipe]).map(String));
-    assert.equal(await tab.locator('.sr-mark-list>div').count(),ipeResults.reduce((sum,r)=>sum+r.rows.length,0));
-    assert.ok(await tab.locator('table').count()>=5);
+    assert.deepEqual(await tab.locator('#section-1 .sr-result-metrics strong').allTextContents(),['42 / 43','34 / 43','19','13']);
+    assert.deepEqual(await tab.locator('#section-2 .sr-result-metrics strong').allTextContents(),ipeResults.find(r=>r.edition===2025).rows.map(([,score,max])=>score+'/'+max));
+    assert.equal(await tab.locator('main table').count(),2);
+    assert.equal(await tab.locator('main a[href$=".pdf"]').count(),2);
+    assert.match(await tab.locator('#section-3').innerText(),/IIT Kharagpur/);
+    assert.match(await tab.locator('#section-3').innerText(),/Gandhi Medical College/);
+    assert.doesNotMatch(await tab.locator('main').innerText(),/993\/1000|468\/470|All India Rank 55/);
    }
    if(p.kind==='methodology')assert.equal(await tab.locator('.sr-editorial-journey li').count(),5);
    if(p.kind==='digital-learning')assert.equal(await tab.locator('.sr-digital-library article').count(),7);
