@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "exam": "ap-eapcet",
+  "baselineCycle": 2026,
+  "targetCycle": 2027,
+  "verifiedOn": "2026-11-29",
+  "currentCycleVerified": false,
+  "syllabusComplete": false,
+  "publicationReady": false,
+  "sources": {
+    "portal": "https://cets.apsche.ap.gov.in/EAPCET/",
+    "engineering": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf",
+    "agriculturePharmacy": "https://cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Instruction_Booklet_Agriculture_Pharmacy_V4.pdf",
+    "agriculturePharmacySyllabus": "https://cets.apsche.ap.gov.in/Eapcet/PDF/APEAPCET2026_Syllabus_Agriculture_and_Pharmacy.pdf"
+  },
+  "durationSeconds": 10800,
+  "scoring": {
+    "correct": 1,
+    "incorrect": 0,
+    "unanswered": 0
+  },
+  "streams": {
+    "engineering": {
+      "mathematics": 80,
+      "physics": 40,
+      "chemistry": 40
+    },
+    "agriculture-pharmacy": {
+      "botany": 40,
+      "zoology": 40,
+      "physics": 40,
+      "chemistry": 40
+    }
+  },
+  "chapters": [
+    {
+      "id": "ap26-matrices",
+      "subject": "mathematics",
+      "title": "Matrices and determinants",
+      "anchor": "Engineering Annexure I: Algebra c",
+      "sharedConceptIds": [
+        "math-matrix-operations",
+        "math-determinant"
+      ],
+      "revision": "For a 2 × 2 matrix with rows (a,b), (c,d), determinant = ad − bc. A nonzero determinant guarantees an inverse.",
+      "mappingStatus": "draft",
+      "streams": [
+        "engineering"
+      ]
+    },
+    {
+      "id": "ap26-kinematics",
+      "subject": "physics",
+      "title": "Uniformly accelerated motion",
+      "anchor": "Engineering Annexure I: Physics 3; Agriculture and Pharmacy Physics 3",
+      "sharedConceptIds": [
+        "physics-constant-acceleration"
+      ],
+      "revision": "For constant acceleration, v = u + at and s = ut + ½at². Use a consistent sign convention.",
+      "mappingStatus": "draft",
+      "streams": [
+        "engineering",
+        "agriculture-pharmacy"
+      ]
+    },
+    {
+      "id": "ap26-bonding",
+      "subject": "chemistry",
+      "title": "Chemical bonding and molecular geometry",
+      "anchor": "Agriculture and Pharmacy Chemistry 3; engineering mapping pending",
+      "sharedConceptIds": [
+        "chem-lewis-bonding",
+        "chem-molecular-shape"
+      ],
+      "revision": "Count electron domains around the central atom; distinguish electron-domain geometry from molecular shape. Lone pairs affect bond angles.",
+      "mappingStatus": "draft",
+      "streams": [
+        "agriculture-pharmacy"
+      ]
+    },
+    {
+      "id": "ap26-plant-reproduction",
+      "subject": "botany",
+      "title": "Sexual reproduction in flowering plants",
+      "anchor": "Agriculture and Pharmacy Botany III",
+      "sharedConceptIds": [],
+      "revision": "One sperm fertilises the egg, forming a diploid zygote; the other fuses with the two polar nuclei, typically forming triploid primary endosperm nucleus.",
+      "mappingStatus": "draft",
+      "streams": [
+        "agriculture-pharmacy"
+      ]
+    },
+    {
+      "id": "ap26-circulation",
+      "subject": "zoology",
+      "title": "Human circulation",
+      "anchor": "Agriculture and Pharmacy Zoology 10-A",
+      "sharedConceptIds": [],
+      "revision": "The right ventricle pumps blood into the pulmonary artery; the left ventricle pumps into the aorta. Cardiac output equals heart rate × stroke volume.",
+      "mappingStatus": "draft",
+      "streams": [
+        "agriculture-pharmacy"
+      ]
+    },
+    {
+      "id": "ap26-hyperbolic-functions",
+      "subject": "mathematics",
+      "title": "Hyperbolic functions",
+      "anchor": "Engineering Annexure I: Trigonometry d",
+      "sharedConceptIds": [],
+      "revision": "cosh x = (eˣ + e⁻ˣ)/2 and sinh x = (eˣ − e⁻ˣ)/2; cosh²x − sinh²x = 1.",
+      "mappingStatus": "draft",
+      "streams": [
+        "engineering"
+      ]
+    },
+    {
+      "id": "ap26-solid-state",
+      "subject": "chemistry",
+      "title": "Crystalline solids",
+      "anchor": "Agriculture and Pharmacy Chemistry 14; engineering mapping pending",
+      "sharedConceptIds": [],
+      "revision": "A conventional cubic unit cell contains 1 atom for simple cubic, 2 for body-centred cubic and 4 for face-centred cubic when all sites are occupied.",
+      "mappingStatus": "draft",
+      "streams": [
+        "agriculture-pharmacy"
+      ]
+    },
+    {
+      "id": "ap26-protozoa",
+      "subject": "zoology",
+      "title": "Protozoan movement and reproduction",
+      "anchor": "Agriculture and Pharmacy Zoology 5",
+      "sharedConceptIds": [],
+      "revision": "Paramecium moves using cilia and typically divides transversely; Euglena moves using a flagellum and divides longitudinally.",
+      "mappingStatus": "draft",
+      "streams": [
+        "agriculture-pharmacy"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ap26-original-001",
+      "chapterId": "ap26-matrices",
+      "type": "single-correct-mcq",
+      "stem": "Find the determinant of the matrix with rows (3, 2) and (5, 4).",
+      "options": [
+        "2",
+        "−2",
+        "22",
+        "7"
+      ],
+      "answer": 0,
+      "solution": "3 × 4 − 2 × 5 = 12 − 10 = 2.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-002",
+      "chapterId": "ap26-matrices",
+      "type": "single-correct-mcq",
+      "stem": "For which value of k is the matrix with rows (k, 2) and (6, 3) singular?",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "12"
+      ],
+      "answer": 1,
+      "solution": "A singular matrix has determinant zero. Thus 3k − 12 = 0, giving k = 4.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-003",
+      "chapterId": "ap26-kinematics",
+      "type": "single-correct-mcq",
+      "stem": "A body starts with velocity 3 m/s and accelerates uniformly at 2 m/s² for 4 s. What is its final velocity?",
+      "options": [
+        "8 m/s",
+        "9 m/s",
+        "11 m/s",
+        "14 m/s"
+      ],
+      "answer": 2,
+      "solution": "Use v = u + at = 3 + 2 × 4 = 11 m/s.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-004",
+      "chapterId": "ap26-kinematics",
+      "type": "single-correct-mcq",
+      "stem": "A particle starts from rest with constant acceleration 4 m/s². How far does it travel in 3 s?",
+      "options": [
+        "6 m",
+        "9 m",
+        "12 m",
+        "18 m"
+      ],
+      "answer": 3,
+      "solution": "s = ut + ½at² = 0 + ½ × 4 × 9 = 18 m.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-005",
+      "chapterId": "ap26-bonding",
+      "type": "single-correct-mcq",
+      "stem": "What is the molecular shape of NH₃?",
+      "options": [
+        "Trigonal pyramidal",
+        "Trigonal planar",
+        "Linear",
+        "Tetrahedral"
+      ],
+      "answer": 0,
+      "solution": "Nitrogen has three bonding pairs and one lone pair. Four electron domains give tetrahedral electron geometry, but the three atoms form a trigonal pyramidal molecule.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-006",
+      "chapterId": "ap26-bonding",
+      "type": "single-correct-mcq",
+      "stem": "Which species has a linear molecular shape?",
+      "options": [
+        "H₂O",
+        "CO₂",
+        "NH₃",
+        "CH₄"
+      ],
+      "answer": 1,
+      "solution": "In CO₂ the carbon has two bonding domains and no lone pair; the domains arrange at 180°.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-007",
+      "chapterId": "ap26-plant-reproduction",
+      "type": "single-correct-mcq",
+      "stem": "In a typical angiosperm embryo sac, the primary endosperm nucleus is formed by the fusion of one sperm with what?",
+      "options": [
+        "One synergid",
+        "One antipodal cell",
+        "Two polar nuclei",
+        "The egg alone"
+      ],
+      "answer": 2,
+      "solution": "Triple fusion combines one haploid sperm nucleus with two haploid polar nuclei, typically producing a triploid primary endosperm nucleus.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-008",
+      "chapterId": "ap26-plant-reproduction",
+      "type": "single-correct-mcq",
+      "stem": "Which structure normally develops into a seed after fertilisation?",
+      "options": [
+        "Anther",
+        "Stigma",
+        "Ovary wall",
+        "Ovule"
+      ],
+      "answer": 3,
+      "solution": "The fertilised ovule develops into a seed; the ovary typically develops into a fruit.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-009",
+      "chapterId": "ap26-circulation",
+      "type": "single-correct-mcq",
+      "stem": "A heart beats 75 times per minute and pumps 60 mL per beat. What is its cardiac output?",
+      "options": [
+        "4.5 L/min",
+        "1.25 L/min",
+        "45 L/min",
+        "0.8 L/min"
+      ],
+      "answer": 0,
+      "solution": "Cardiac output = 75 × 60 = 4500 mL/min = 4.5 L/min.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-010",
+      "chapterId": "ap26-circulation",
+      "type": "single-correct-mcq",
+      "stem": "Which vessel carries blood from the right ventricle toward the lungs?",
+      "options": [
+        "Pulmonary vein",
+        "Pulmonary artery",
+        "Aorta",
+        "Superior vena cava"
+      ],
+      "answer": 1,
+      "solution": "The pulmonary artery carries blood out of the right ventricle to the lungs for gas exchange.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-011",
+      "chapterId": "ap26-hyperbolic-functions",
+      "type": "single-correct-mcq",
+      "stem": "What is cosh²x − sinh²x for real x?",
+      "options": [
+        "0",
+        "−1",
+        "1",
+        "2"
+      ],
+      "answer": 2,
+      "solution": "Substitute the exponential definitions. The difference of squares is [(eˣ+e⁻ˣ)²−(eˣ−e⁻ˣ)²]/4 = 1.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-012",
+      "chapterId": "ap26-solid-state",
+      "type": "single-correct-mcq",
+      "stem": "How many atoms belong to a fully occupied conventional face-centred cubic unit cell?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3,
+      "solution": "Eight corner atoms contribute 8 × ⅛ = 1 and six face-centred atoms contribute 6 × ½ = 3, totalling 4.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    },
+    {
+      "id": "ap26-original-013",
+      "chapterId": "ap26-protozoa",
+      "type": "single-correct-mcq",
+      "stem": "Which pairing correctly identifies the normal locomotor structure of Paramecium?",
+      "options": [
+        "Paramecium — cilia",
+        "Paramecium — tube feet",
+        "Paramecium — parapodia",
+        "Paramecium — setae"
+      ],
+      "answer": 0,
+      "solution": "Paramecium uses coordinated ciliary beating for movement. The other structures occur in different animal groups.",
+      "origin": "original-academy-draft",
+      "review": "pending"
+    }
+  ]
+}
