@@ -72,3 +72,39 @@
 @media(max-width:920px){.academy-public .programme-hero,.programme-exam{grid-template-columns:1fr}.programme-exam-aside{border-left:0;border-top:1px solid #49637e;padding:18px 0 0}.programme-pathway{grid-template-columns:1fr}}
 @media(max-width:600px){.academy-public .premium-header .inst-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:0 12px 8px}.academy-public .premium-header .inst-nav a{white-space:normal;text-align:center;display:flex;justify-content:center;align-items:center;line-height:1.2;padding:5px 2px;font-size:.77rem}.academy-public .programme-hero h1{font-size:clamp(2rem,8vw,2.7rem)}.programme-pathway li{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px}.programme-symbol{width:40px;height:40px}.programme-arrow{display:none}.programme-exam-metrics{gap:6px}.programme-exam-metrics div{padding:10px 6px}.academy-public .test-setup{grid-template-columns:1fr}.academy-public .test-setup>button{width:100%}.study-session-banner .inst-primary{width:100%}.academy-public .recall-actions button{flex:1 1 44%;min-width:0}.academy-public .test-actions button{flex:1 1 44%;min-width:0;white-space:normal}}
 }
+
+@media screen {
+.academy-public .student-resource-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+.academy-public .student-resource-metrics>div{min-width:0;border:1px solid var(--ac-line);border-top:3px solid #075c9c;border-radius:12px;background:#fff;padding:clamp(10px,2vw,20px)}
+.academy-public .student-resource-metrics strong,.academy-public .student-resource-metrics span{display:block}
+.academy-public .student-resource-metrics strong{color:#142b50;font-size:clamp(1.35rem,3vw,2.15rem);line-height:1.2;font-variant-numeric:tabular-nums}
+.academy-public .student-resource-metrics span{font-size:.82rem;color:#425c74;margin-top:7px;overflow-wrap:anywhere}
+.academy-public .subject-chapter-card{display:flex;flex-direction:column;min-width:0;border-top:3px solid #075c9c}
+.academy-public .subject-physics .subject-chapter-card,.academy-public .subject-physics .student-resource-metrics>div{border-top-color:#6043a0}
+.academy-public .subject-chemistry .subject-chapter-card,.academy-public .subject-chemistry .student-resource-metrics>div{border-top-color:#00746e}
+.academy-public .subject-chapter-card h2{font-size:1.3rem;line-height:1.4}
+.academy-public .subject-chapter-card .inst-primary{margin-top:auto;align-self:start;white-space:normal}
+.academy-public .chapter-resource [aria-label="Chapter learning pathway"] .chapter-note{border-left:3px solid #075c9c;background:#fff}
+.academy-public .chapter-resource [aria-label="Chapter learning pathway"] .chapter-note h4{font-size:1.12rem;color:#142b50}
+.academy-public .chapter-resource .academic-figure{border-top:3px solid #075c9c}
+.academy-public .practice-session-status{background:#142b50;color:#fff;font-weight:650;padding:16px;border-radius:12px;font-variant-numeric:tabular-nums}
+.academy-public .practice-display-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:#edf5ff;border:1px solid #b6cce3;border-radius:12px;padding:12px;margin:12px 0}
+.academy-public .practice-display-controls label{margin:0;flex:1 1 180px}
+.academy-public .practice-display-controls p{margin:0;font-weight:650;color:#173959}
+.academy-public .practice-problem{border-top:3px solid #075c9c;padding:clamp(16px,3vw,28px)}
+.academy-public .practice-problem h4{font-size:1.15rem;color:#142b50}
+.academy-public .practice-problem>p{line-height:1.7}
+.academy-public .practice-live [hidden],.academy-public .test-numbers [hidden],.academy-public .student-outcome-bar [hidden]{display:none!important}
+.academy-public .practice-live>.inst-primary{margin-top:16px}
+.academy-public .student-next-action{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;padding:clamp(18px,3vw,28px);background:#eaf4ff;border:1px solid #a5c2dc;border-left:4px solid #075c9c;border-radius:16px;margin:18px 0}
+.academy-public .student-next-action>div{flex:1 1 240px;min-width:0}
+.academy-public .student-next-action h2{margin:4px 0 8px;color:#142b50;font-size:1.4rem}
+.academy-public .student-next-action p{margin:0;color:#334e68}
+.academy-public .student-outcome-bar{display:flex;gap:2px;overflow:hidden;border-radius:6px;min-height:14px;background:#e7edf5}
+.academy-public .student-outcome-bar span{flex-basis:0;min-width:0}
+.academy-public .student-outcome-bar .outcome-correct{background:#23774d}
+.academy-public .student-outcome-bar .outcome-incorrect{background:#a83a37}
+.academy-public .student-outcome-bar .outcome-blank{background:#63778d}
+.academy-public .revision-resource .records article{border-top:3px solid #075c9c}
+@media(max-width:600px){.academy-public .student-resource-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.academy-public .practice-display-controls>button,.academy-public .student-next-action>.inst-primary{width:100%}}
+}
