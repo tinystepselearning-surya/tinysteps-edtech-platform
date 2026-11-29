@@ -2060,6 +2060,122 @@
       "difficulty": "application",
       "status": "draft",
       "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-c114",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-20",
+      "conceptId": "chem-practical-preparation",
+      "stem": "Why is a hot saturated solution often cooled slowly during recrystallisation?",
+      "choices": [
+        {
+          "text": "To prevent crystallisation entirely",
+          "rationale": "Cooling usually reduces solubility."
+        },
+        {
+          "text": "To favour orderly crystal growth and reduce trapping of impurities",
+          "rationale": "Gradual cooling can improve crystal quality."
+        },
+        {
+          "text": "To increase the boiling point of the solvent indefinitely",
+          "rationale": "Boiling point is not the objective."
+        },
+        {
+          "text": "To remove the need for any purification",
+          "rationale": "Crystallisation itself is the purification."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-c115",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-20",
+      "conceptId": "chem-practical-salts",
+      "stem": "Which observation is consistent with carbonate reacting with dilute acid?",
+      "choices": [
+        {
+          "text": "Ammonia evolution as the characteristic carbonate reaction",
+          "rationale": "Ammonia release is associated with ammonium salts and base."
+        },
+        {
+          "text": "Universal blue precipitation",
+          "rationale": "Carbonate acid reaction does not inherently form a blue precipitate."
+        },
+        {
+          "text": "Carbon dioxide evolution",
+          "rationale": "Protonated carbonate decomposes to CO2 and water."
+        },
+        {
+          "text": "Oxygen evolution as the principal gas",
+          "rationale": "The characteristic gas is carbon dioxide."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-c116",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-01",
+      "conceptId": "chem-percent-composition",
+      "stem": "What is the mass fraction of carbon in pure methane, using C=12 and H=1?",
+      "choices": [
+        {
+          "text": "0.25",
+          "rationale": "This is the hydrogen mass fraction."
+        },
+        {
+          "text": "0.20",
+          "rationale": "This is carbon's fraction by atom count."
+        },
+        {
+          "text": "1.33",
+          "rationale": "A mass fraction cannot exceed one."
+        },
+        {
+          "text": "0.75",
+          "rationale": "Carbon contributes 12 of the 16 mass units."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-chemistry-c117",
+      "subject": "chemistry",
+      "unitId": "neet26-chemistry-06",
+      "conceptId": "chem-buffers-solubility",
+      "stem": "Why does addition of soluble NaCl generally decrease AgCl solubility in dilute aqueous solution under the simple common-ion model?",
+      "choices": [
+        {
+          "text": "Extra chloride shifts dissolution equilibrium toward solid AgCl",
+          "rationale": "The solubility product constrains the ion-activity product."
+        },
+        {
+          "text": "Sodium changes silver into a noble gas",
+          "rationale": "No such transformation occurs."
+        },
+        {
+          "text": "Chloride removes every silver atom from existence",
+          "rationale": "Silver is conserved."
+        },
+        {
+          "text": "The solubility product necessarily becomes zero",
+          "rationale": "Ksp at fixed temperature is unchanged in this model."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
     }
   ]
 }
