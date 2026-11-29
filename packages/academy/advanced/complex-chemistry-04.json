@@ -36,7 +36,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "Two chambers at the same temperature contain ideal gases X and Y, of molar masses 4 and 16 respectively, and equal volume. X initially has twice the pressure of Y. Both effuse through identical tiny orifices into vacuum. What is the ratio of their initial molecular effusion rates?",
       "correct": "4",
@@ -56,7 +56,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "A hydrogen-like ion has nuclear charge Z=2. Two photons are emitted in a cascade n=4→3→2. Using E_n=−13.6 Z²/n² eV, find the ratio of the second photon energy to the total cascade energy, multiplied by 27.",
       "correct": "20",
@@ -156,7 +156,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "A monatomic BCC metal expands isotropically so edge length increases by 10%. Simultaneously 12% of lattice sites become vacant; mass per occupied atom stays constant. Find defective density divided by original density, rounded to six decimals.",
       "correct": "0.661157",
@@ -176,7 +176,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "In an ideal dilute solution a solute forms trimers. At fixed analytical molality its freezing depression is 60% of the hypothetical undissociated monomer result. Find percentage of monomer units present in trimers.",
       "correct": "60",
@@ -217,7 +217,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "An acyclic saturated neutral compound has formula C₅H₁₂O and is a primary alcohol. Count constitutional isomers only.",
       "correct": "4",
@@ -240,10 +240,10 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "numeric",
-      "stem": "A 0.20 mol mixture contains ethanal and propanone only. In an idealized aldehyde-selective oxidation, 0.12 mol electrons are transferred; each ethanal molecule loses two electrons. A separate equivalent sample gives one mole of iodoform per mole of either compound. Find mass of the mixture in grams (molar masses 44 and 58).",
-      "correct": "10.76",
-      "solution": "Ethanal=.12/2=.06 mol; propanone=.20−.06=.14 mol. Mass=.06×44+.14×58=2.64+8.12=10.76 g. The iodoform signal alone would not distinguish them.",
-      "alternativeSolution": "Use electron balance to find aldehyde amount and total molecule count for ketone; both yield iodoform under stated ideal conditions.",
+      "stem": "An idealized mixture of propanal and butan-2-one has mass 13.0 g. Complete selective reduction of both carbonyl groups consumes 0.20 mol H₂ (one per carbonyl). Assume no other reactions. Find mmol of propanal, using molar masses 58 and 72 g/mol.",
+      "correct": "100",
+      "solution": "Let x,y be moles of aldehyde and ketone. Hydrogen consumption gives x+y=.20; mass gives 58x+72y=13.0. Substitute y=.20−x: 14.4−14x=13, x=.10 mol=100 mmol.",
+      "alternativeSolution": "Mass deficit compared with .20 mol pure ketone is 1.4 g. Replacing one mole ketone with aldehyde lowers mass by 14 g; hence .10 mol aldehyde.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -251,33 +251,31 @@
       "subject": "chemistry",
       "chapterId": "ja26-chemistry-bonding",
       "conceptIds": [
-        "ja26-chemistry-bonding-01",
-        "ja26-chemistry-bonding-02",
-        "ja26-chemistry-bonding-03"
+        "ja26-chemistry-bonding-02"
       ],
       "referenceCycle": 2026,
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "multiple-correct",
-      "stem": "Consider isolated N₂, N₂⁺, O₂ and O₂⁻ in the elementary molecular-orbital model. Which statements hold?",
+      "stem": "In the elementary Lewis and VSEPR model, compare isolated NO₂⁺, NO₂⁻ and CO₂. Which statements follow from their electron-domain structures?",
       "options": [
         {
           "id": "a",
-          "text": "N₂ and O₂ have different magnetic behaviour"
+          "text": "NO₂⁺ and CO₂ are both linear"
         },
         {
           "id": "b",
-          "text": "N₂⁺ has lower bond order than N₂"
+          "text": "NO₂⁻ is bent due to a lone pair on nitrogen"
         },
         {
           "id": "c",
-          "text": "O₂⁻ has greater bond order than O₂"
+          "text": "NO₂⁻ has a trigonal planar molecular shape"
         },
         {
           "id": "d",
-          "text": "O₂⁻ has one unpaired electron"
+          "text": "NO₂⁺ and CO₂ are isoelectronic"
         }
       ],
       "correct": [
@@ -285,8 +283,8 @@
         "b",
         "d"
       ],
-      "solution": "N₂ has bond order 3, diamagnetic; N₂⁺ loses bonding electron, order 2.5. O₂ has order 2 and two unpaired π* electrons; O₂⁻ adds one π* electron, order 1.5 and one unpaired.",
-      "alternativeSolution": "Count bonding and antibonding occupancy separately from unpaired electrons.",
+      "solution": "NO₂⁺ has 22 total electrons, as does CO₂; both have two bonding domains at the central atom and no central lone pair, giving linear shape. NO₂⁻ has 24 electrons; its two bonding domains and central lone pair give bent molecular shape.",
+      "alternativeSolution": "Draw Lewis structures and count central electron domains rather than merely counting attached atoms.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -385,7 +383,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "multiple-correct",
       "stem": "Two ideal cells are connected electrically in series and pass the same charge. One cathode deposits Ag from Ag⁺, the other deposits Cu from Cu²⁺. Assume 100% current efficiency. Which statements hold?",
       "options": [
@@ -509,7 +507,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "multiple-correct",
       "stem": "Compare idealized reaction intermediates and constitutional structures. Which statements hold?",
       "options": [
@@ -637,7 +635,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "multiple-correct",
       "stem": "Compare a theoretical sequence starting with propanenitrile, hydrolysing to acid, then converting that acid to amide. Which statements hold?",
       "options": [

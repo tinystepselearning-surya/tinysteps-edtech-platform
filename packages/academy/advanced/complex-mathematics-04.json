@@ -225,7 +225,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "multiple-correct",
       "stem": "Let P(x)=(1+x)^6(1−x)^4. Which statements about coefficients c_k of x^k hold?",
       "options": [
@@ -353,7 +353,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "multiple-correct",
       "stem": "For x∈[0,2π), consider sin 2x=cos x. Which statements hold?",
       "options": [
@@ -440,7 +440,7 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "multiple-correct",
-      "stem": "For f(x)=x⁴−4x² on [−3,3], which statements hold?",
+      "stem": "A continuous quartic y=x⁴−4x² is restricted to the closed interval from −3 to 3. Evaluate its absolute extrema and stationary-point classification. Which assertions are correct?",
       "options": [
         {
           "id": "a",
@@ -483,7 +483,7 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "multiple-correct",
-      "stem": "For f(x)=x²−x on [−1,2], which statements hold?",
+      "stem": "The curve y=x²−x crosses the horizontal axis twice within the interval from −1 to 2. Compare its signed accumulation with the total unsigned area on that interval. Which statements hold?",
       "options": [
         {
           "id": "a",
@@ -523,7 +523,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "On the integers 1 through 12, define x~y iff x−y is divisible by 4. How many ordered pairs (x,y) satisfy x~y and x≠y?",
       "correct": "24",
@@ -563,7 +563,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "Let positive roots α,β of x²−sx+1=0 satisfy α²+β²=7. Find (α−β)^4.",
       "correct": "25",
@@ -583,7 +583,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "Find the sum of all real x>1 satisfying log₂(x−1)+log₂(x+2)=log₂(2x+4).",
       "correct": "3",
@@ -683,7 +683,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "Two circles x²+y²=25 and (x−6)²+y²=25 intersect at P,Q. Find the area of triangle formed by their common chord and the origin.",
       "correct": "12",
@@ -704,7 +704,7 @@
       "targetCycle": 2027,
       "review": "pending",
       "provenance": "original-draft",
-      "difficulty": "advanced-candidate",
+      "difficulty": "bridge-or-advanced-candidate",
       "format": "numeric",
       "stem": "Lines L₁=(1,0,0)+s(1,1,0) and L₂=(0,0,2)+t(1,−1,0) are given. Find squared shortest distance.",
       "correct": "4",
@@ -726,10 +726,10 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "numeric",
-      "stem": "Find 12 times the area bounded by y=x and y=x³ in the first quadrant.",
-      "correct": "3",
-      "solution": "Intersections 0 and 1, x≥x³ there. Area=1/2−1/4=1/4, multiplied by 12=3.",
-      "alternativeSolution": "Integrate difference on exactly the bounded interval; outside [0,1] the curves do not bound this region.",
+      "stem": "The line y=x+2 intersects the parabola y=x² at two points. A vertical line x=0 splits their bounded region into two parts. Find six times the area of the smaller part.",
+      "correct": "7",
+      "solution": "Intersections satisfy x²−x−2=0, giving −1,2. Line lies above parabola between intersections. Left area=∫₋₁⁰(x+2−x²)dx=7/6; right area=∫₀²(x+2−x²)dx=10/3. Smaller left part scaled by 6 gives 7.",
+      "alternativeSolution": "Evaluate antiderivative x²/2+2x−x³/3 at −1,0,2 and compare the two positive differences.",
       "calibrationStatus": "pending-independent-review"
     },
     {
@@ -746,10 +746,10 @@
       "provenance": "original-draft",
       "difficulty": "advanced-candidate",
       "format": "numeric",
-      "stem": "For x>0, y′+2y/x=3x² and y(1)=0. Find 20y(2).",
-      "correct": "93",
-      "solution": "Integrating factor x² gives (x²y)′=3x⁴. Integrate: x²y=(3/5)(x⁵−1). At x=2 y=93/20, scaled 93.",
-      "alternativeSolution": "Integrate the product derivative directly from 1 to 2.",
+      "stem": "A differentiable positive function y obeys dy/dx=−2xy for real x, with y(0)=8. Find the ratio y(1)²/y(√2).",
+      "correct": "8",
+      "solution": "Separate variables: ln y=−x²+C. Initial value gives y=8e^(−x²). Then y(1)²/y(√2)=64e⁻²/(8e⁻²)=8.",
+      "alternativeSolution": "Because (ln y)′=−2x, the logarithm of the requested ratio is 2(ln8−1)−(ln8−2)=ln8.",
       "calibrationStatus": "pending-independent-review"
     }
   ]
