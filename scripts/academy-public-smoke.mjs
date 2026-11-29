@@ -21,7 +21,18 @@ try{
  homepageAssets=[...initialAssets].sort().map(path=>({path,...sizeMetrics(readFileSync(resolve('apps/academy-public/dist',path)))}));
  assert.ok(homepageAssets.length,'No initial JS assets captured');assert.ok(homepageAssets.reduce((n,a)=>n+a.gzipBytes,0)<=150000,'Homepage initial JS gzip budget exceeded');
  for(const label of ['Learning experience lab','Practice assessment lab','Timed test centre','Study material directory'])assert.equal(await page.getByRole('region',{name:label,exact:true,includeHidden:true}).count(),0,'Unvisited workspace mounted: '+label);
- await page.getByRole('heading',{name:'Build understanding. Practise with purpose.',exact:true}).waitFor();await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'Question bank'}).click();
+ await page.getByRole('heading',{name:'Build understanding. Practise with purpose.',exact:true}).waitFor();
+ const slider=page.getByRole('slider',{name:/Amplitude/});const wave=page.getByRole('img',{name:'Sine wave with amplitude 1',exact:true});
+ await wave.waitFor();await slider.focus();await slider.press('End');await page.getByRole('img',{name:'Sine wave with amplitude 2',exact:true}).waitFor();assert.match(await page.locator('.stem-equation').innerText(),/Peak \|y\| = 2\.0/);
+ await slider.press('Home');await page.getByRole('img',{name:'Sine wave with amplitude 0.5',exact:true}).waitFor();
+ await slider.press('ArrowRight');await wave.waitFor();
+ mkdirSync('release-evidence/academy-public-visuals',{recursive:true});
+ await page.screenshot({path:'release-evidence/academy-public-visuals/home-desktop.png',fullPage:true,animations:'disabled'});
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Home mobile overflow');
+ await page.screenshot({path:'release-evidence/academy-public-visuals/home-mobile.png',fullPage:true,animations:'disabled'});
+ await page.setViewportSize({width:320,height:720});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Home narrow mobile overflow');
+ await page.setViewportSize({width:1440,height:900});await page.emulateMedia({reducedMotion:'no-preference'});await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'Question bank'}).click();
  const bank=page.getByRole('region',{name:'Question bank'});await bank.getByRole('heading',{name:'JEE Main question bank',level:1}).waitFor();assert.match(await bank.innerText(),/435 matching questions/);
  await bank.getByLabel('Maximum questions').selectOption('5');await bank.getByRole('button',{name:'Prepare selected practice'}).click();
  const practice=page.getByRole('region',{name:'Practice assessment lab'});await practice.getByRole('button',{name:'Start sample practice'}).click();
@@ -36,6 +47,7 @@ try{
  await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'My learning'}).click();await page.getByRole('heading',{name:'My learning and revision',level:1}).waitFor();
  assert.match(await page.getByRole('region',{name:'Student performance workspace'}).innerText(),/1\s*Completed sessions/);
  await page.goto(origin+'/jee-main/physics/electrostatics/');await page.getByRole('heading',{name:'Electrostatics',level:1,exact:true}).waitFor();assert.ok(await page.getByRole('region',{name:'Quick academic answer'}).isVisible());
+ await page.screenshot({path:'release-evidence/academy-public-visuals/chapter-desktop.png',fullPage:true,animations:'disabled'});
  const pathway=page.getByRole('region',{name:'Chapter learning pathway'});await pathway.getByRole('heading',{name:'Learn and apply each concept'}).waitFor();await pathway.getByRole('heading',{name:'Consolidate the chapter'}).waitFor();
  const foundation=pathway.getByRole('button',{name:/^Practise foundation \(\d+\)$/});const label=await foundation.innerText(),count=Number(label.match(/\d+/)[0]);await foundation.click();
  await practice.getByRole('button',{name:'Start sample practice'}).waitFor();assert.match(await practice.innerText(),new RegExp(count+' available questions'));
