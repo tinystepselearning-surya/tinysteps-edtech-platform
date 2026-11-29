@@ -988,7 +988,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
  async function createCommercialDraft(token,input){
   const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','channel','expectedGrantRevision','kind','data'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&channelOk(input.channel)&&revision(input.expectedGrantRevision)&&commercialKind(input.kind));
   const d=input.data;
-  if(input.kind==='product')need(exact(d,['offeringDraftId','name','productType'])&&uuid(d.offeringDraftId)&&fictionalName(d.name,'Product')&&(input.channel==='physical'?d.productType==='annual-education':['online-long-term','online-crash'].includes(d.productType)));
+  if(input.kind==='product')need(exact(d,['offeringDraftId','name','productType'])&&uuid(d.offeringDraftId)&&typeof d.name==='string'&&d.name===d.name.trim()&&/^Sample Product [A-Za-z][A-Za-z0-9 -]{0,39}$/.test(d.name)&&(input.channel==='physical'?d.productType==='annual-education':['online-long-term','online-crash'].includes(d.productType)));
   const totals=input.kind==='offer'?validateTerms(d,input.channel):null;
   const draftId=randomUUID(),auditId=randomUUID();
   return db.runTransaction(async tx=>{
