@@ -216,11 +216,14 @@ try{
   await qa7.getByText(/36 of 36 starter science MCQs match/).waitFor();
   await qa7.getByText('Inspect science starter MCQ re-solve',{exact:true}).click();
   await qa7.getByText('Inspect full question inventory quality',{exact:true}).click();
-  await qa7.getByText(/536 authored items · 126 AI re-solved or recalculated/).waitFor();
+  await qa7.getByText(/536 authored items · 234 AI re-solved or recalculated/).waitFor();
   await qa7.getByText('Inspect full question inventory quality',{exact:true}).click();
   await qa7.getByText('Inspect expanded academic review',{exact:true}).click();
   await qa7.getByText(/27 of 27 expanded MCQs match/).waitFor();
   await qa7.getByText('Inspect expanded academic review',{exact:true}).click();
+  await qa7.getByText('Inspect scenario and completion bank review',{exact:true}).click();
+  await qa7.getByText(/108 of 108 remaining-bank MCQs match/).waitFor();
+  await qa7.getByText('Inspect scenario and completion bank review',{exact:true}).click();
   await qa7.getByText('Inspect Grades 6–7 release readiness',{exact:true}).click();
   await qa7.getByText('Release blocked — review-only candidate. Faculty approval is not recorded.',{exact:true}).waitFor();
   await qa7.getByText('Inspect Grades 6–7 release readiness',{exact:true}).click();
@@ -271,7 +274,7 @@ try{
   const qa6=page.getByRole('region',{name:'STEM curriculum quality review',exact:true});
   assert.match(await qa6.getByRole('status').innerText(),/19 of 22 chapter references.*12 of 12 numerical answers/);
   await qa6.getByText('Inspect full question inventory quality',{exact:true}).click();
-  await qa6.getByText(/450 authored items · 100 AI re-solved or recalculated/).waitFor();
+  await qa6.getByText(/450 authored items · 188 AI re-solved or recalculated/).waitFor();
   await qa6.getByText('Inspect full question inventory quality',{exact:true}).click();
   await page.getByRole('combobox',{name:'Chapter filter',exact:true}).selectOption('g6-math-1');
   await page.getByRole('heading',{name:'Build triangular numbers by adding rows',exact:true}).waitFor();
