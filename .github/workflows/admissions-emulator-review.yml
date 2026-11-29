@@ -91,6 +91,15 @@ jobs:
         run: |
           unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
           infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/commercial-review.test.mjs"
+      - name: Verify CRM foundation in fresh isolated emulator
+        env:
+          GCLOUD_PROJECT: demo-tiny-steps-admissions
+          FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
+          FIRESTORE_EMULATOR_HOST: 127.0.0.1:8080
+          CI: 'true'
+        run: |
+          unset GOOGLE_APPLICATION_CREDENTIALS FIREBASE_TOKEN GOOGLE_CLOUD_PROJECT GCP_PROJECT
+          infrastructure/admissions/emulator/node_modules/.bin/firebase emulators:exec --project demo-tiny-steps-admissions --config firebase.admissions-emulator-review.json --only auth,firestore "node --test infrastructure/admissions/emulator/crm-foundation-review.test.mjs"
       - name: Install isolated browser verification tooling
         run: |
           mkdir -p "$RUNNER_TEMP/admissions-browser"
