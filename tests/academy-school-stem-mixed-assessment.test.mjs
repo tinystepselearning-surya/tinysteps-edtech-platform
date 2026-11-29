@@ -47,7 +47,7 @@ test('mixed scoring never claims to grade written reasoning and keeps skipped it
 test('depth links and model boundaries remain valid without public release',()=>{
  assert.equal(deeperLessons.length,6);assert.equal(deeperLinks.length,6);assert.equal(deeperPrerequisites.length,6);
  for(const l of deeperLessons){assert.ok(lessons.some(x=>x.id===l.id));assert.ok(links.some(x=>x.lessonId===l.id));assert.ok(prerequisites.some(x=>x.lessonId===l.id));}
- assert.equal(lessonsFor(6).length,34);assert.equal(lessonsFor(7).length,38);assert.equal(isPublicRoute('foundation'),false);
+ assert.equal(lessonsFor(6).length,40);assert.equal(lessonsFor(7).length,46);assert.equal(isPublicRoute('foundation'),false);
  assert.deepEqual(numberLineMoves(-4,3),{start:-4,end:3,change:7,distance:7});assert.equal(numberLineMoves(3,-4).change,-7);assert.equal(numberLineMoves(3,-4).distance,7);
  assert.throws(()=>numberLineMoves(-11,0));assert.throws(()=>numberLineMoves(0,NaN));
  assert.deepEqual(dataOutlier(36),{values:[2,3,4,5,36],mean:10,median:4});assert.equal(dataOutlier(6).mean,4);
