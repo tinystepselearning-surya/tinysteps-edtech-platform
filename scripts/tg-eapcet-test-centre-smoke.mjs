@@ -10,7 +10,7 @@ try{
  const url='http://127.0.0.1:4178';let ready=false;
  for(let i=0;i<80;i++){try{if((await fetch(url)).ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,250));}
  assert.ok(ready);
- browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto(url);await page.getByRole('heading',{name:'Build your free test'}).waitFor();
  assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow');
  await page.getByRole('combobox',{name:'Examination stream'}).selectOption('agriculture-pharmacy');
@@ -46,7 +46,7 @@ try{
  await page.getByRole('button',{name:'Practise missed questions'}).click();
  await page.getByText(/selected revision questions/).waitFor();
  await page.getByRole('button',{name:'Clear revision selection'}).click();
- const second=await page.context().newPage();second.on('pageerror',e=>errors.push(String(e)));
+ const second=await context.newPage();second.on('pageerror',e=>errors.push(String(e)));
  await second.goto(url);await second.getByRole('heading',{name:'Learning progress'}).waitFor();
  await second.getByRole('combobox',{name:'History stream'}).selectOption('agriculture-pharmacy');
  assert.equal(await second.locator('.trend-row').count(),2);
