@@ -4,6 +4,7 @@ import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
+import {provision,writeIndexNowKey} from '../scripts/indexnow-key.mjs';
 import {origins,sitemapUrls,checkHtml,checkRobots,validateArtifact,delta} from '../scripts/search-release.mjs';
 const origin=origins.academy,home=origin+'/',other=origin+'/jee-main/';
 const xml=urls=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>\n';
@@ -13,6 +14,8 @@ test('sitemap rejects duplicates, foreign hosts, private routes and query string
  assert.deepEqual(sitemapUrls(xml([home,other]),origin),[home,other]);
  for(const bad of [home,origins.admissions+'/',origin+'/surya/',origin+'/jee-main/review/',home+'?q=1',origin+'/jee-main'])assert.throws(()=>sitemapUrls(xml([home,bad]),origin));
  assert.throws(()=>sitemapUrls(xml([other]),origin));
+ assert.throws(()=>sitemapUrls(xml([home,other]).replace('</url>',''),origin));
+ assert.throws(()=>sitemapUrls(xml([home]).replace('</urlset>','<url></url></urlset>'),origin));
 });
 test('canonical must match exactly and all supported robots directives must allow indexing',()=>{
  checkHtml(html(home),home);
@@ -49,4 +52,20 @@ test('IndexNow delta only changes and removals, rejects cross-host baseline',()=
  assert.deepEqual(delta(old,old),{changed:[],removed:[]});
  assert.throws(()=>delta(newer,{...old,origin:origins.admissions}));
  assert.throws(()=>delta(newer,{...old,urls:{[origin+'/surya/']:'a'.repeat(64)}}));
+});
+
+test('owner-local keys are distinct, persistent, host scoped and never silently overwritten',()=>{
+ const dir=mkdtempSync(join(tmpdir(),'indexnow-key-test-'));
+ try{
+  const keys=provision(join(dir,'keys'));
+  assert.notEqual(keys.academy,keys.admissions);
+  assert.deepEqual(provision(join(dir,'keys')),keys);
+  assert.equal(writeIndexNowKey('academy',dir,{}),null);
+  const env={EDX_INDEXNOW_KEY_SITE:'academy',EDX_INDEXNOW_KEY:keys.academy};
+  const file=writeIndexNowKey('academy',dir,env);
+  assert.equal(file.path,keys.academy+'.txt');
+  assert.equal(file.sha256,createHash('sha256').update(keys.academy).digest('hex'));
+  assert.throws(()=>writeIndexNowKey('admissions',dir,env));
+  assert.throws(()=>writeIndexNowKey('academy',dir,env));
+ }finally{rmSync(dir,{recursive:true,force:true});}
 });
