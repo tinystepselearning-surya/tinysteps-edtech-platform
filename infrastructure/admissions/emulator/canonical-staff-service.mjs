@@ -1,5 +1,5 @@
 // P05.7: production-shaped canonical experiment, isolated emulator only.
-import {createHash,randomUUID} from 'node:crypto';
+import {createHash,randomUUID,randomBytes,timingSafeEqual} from 'node:crypto';
 import {assertEmulatorEnvironment,projectId} from './staff-service.mjs';
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(x);
 const exact=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Reflect.ownKeys(x).length===keys.length&&keys.every(k=>{const d=Object.getOwnPropertyDescriptor(x,k);return d?.enumerable&&'value'in d;});
@@ -9,9 +9,9 @@ const revision=x=>Number.isSafeInteger(x)&&x>=1&&x<Number.MAX_SAFE_INTEGER;
 const snapshot=s=>s.exists?s.data():null;
 const currentStart=x=>{const ms=x instanceof Date?x.getTime():typeof x?.toMillis==='function'?x.toMillis():NaN;return Number.isFinite(ms)&&ms<=Date.now();};
 // The three review-only extensions are deliberately NOT allocated canonical record families.
-export const reviewCollections=Object.freeze({grant:'reviewCanonicalStaffGrants',link:'reviewCanonicalStaffLinks',receipt:'reviewCanonicalStaffReceipts',provisioning:'reviewCanonicalProvisioning',emailReservation:'reviewCanonicalEmailReservations'});
+export const reviewCollections=Object.freeze({grant:'reviewCanonicalStaffGrants',link:'reviewCanonicalStaffLinks',receipt:'reviewCanonicalStaffReceipts',provisioning:'reviewCanonicalProvisioning',emailReservation:'reviewCanonicalEmailReservations',lifecycle:'reviewCanonicalLifecycle'});
 export const reviewGrantKey=uid=>hash(uid);
-export function createCanonicalStaffService({auth,db,afterProviderCreated=async()=>{}}){
+export function createCanonicalStaffService({auth,db,afterProviderCreated=async()=>{},deliverInvitation=null}){
  function guard(){assertEmulatorEnvironment();need(auth.app.options.projectId===projectId&&db.projectId===projectId);}
  guard();
  const ref=(collection,id)=>db.collection(collection).doc(id);
@@ -171,5 +171,106 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return safeIntent({...current,state:'completed'});
   });
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff});
+ // P05.9: invitation possession proof and disabled-only lifecycle orchestration.
+ // Real provider verification, passwords, enabling login and active memberships are still held.
+ const ttlMs=15*60*1000;
+ const safeLifecycle=x=>({personId:x.personId,state:x.state,revision:x.revision,deliveryState:x.deliveryState??null,loginEnabled:false,productionAuthorized:false});
+ const matches=(secret,digest)=>typeof secret==='string'&&/^[a-f0-9]{64}$/.test(secret)&&typeof digest==='string'&&/^[a-f0-9]{64}$/.test(digest)&&timingSafeEqual(Buffer.from(hash(secret),'hex'),Buffer.from(digest,'hex'));
+ async function disabledTarget(tx,a,personId){
+  need(uuid(personId)&&personId!==a.personId);
+  const l=await get(tx,reviewCollections.link,personId);
+  need(l?.personId===personId&&l.kind==='ordinary-review-staff'&&sameScope(l,a)&&revision(l.revision)&&['authIdentityId','organisationMembershipId','tenantMembershipId'].every(k=>uuid(l[k]))&&new Set([personId,l.authIdentityId,l.organisationMembershipId,l.tenantMembershipId]).size===4);
+  const [p,i,m,t]=await Promise.all([get(tx,'people',personId),get(tx,'authIdentities',l.authIdentityId),get(tx,'organisationMemberships',l.organisationMembershipId),get(tx,'tenantMemberships',l.tenantMembershipId)]);
+  need(p?.personId===personId&&p.kind==='adult'&&p.status==='active'&&i?.authIdentityId===l.authIdentityId&&i.personId===personId&&i.provider==='firebase'&&i.status==='disabled'&&typeof i.providerSubject==='string'&&i.providerSubject.startsWith('staff-'));
+  need(m?.organisationMembershipId===l.organisationMembershipId&&m.personId===personId&&m.organisationId===a.organisationId&&m.role==='member'&&m.status==='inactive'&&m.effectiveStartAt===null&&m.effectiveEndAt===null);
+  need(t?.tenantMembershipId===l.tenantMembershipId&&t.personId===personId&&t.tenantId===a.tenantId&&t.status==='inactive'&&t.effectiveStartAt===null&&t.effectiveEndAt===null);
+  const rows=await Promise.all(['organisationMemberships','tenantMemberships','authIdentities'].map(k=>tx.get(db.collection(k).where('personId','==',personId).limit(2))));
+  need(rows.every((s,n)=>s.size===1&&s.docs[0].id===[l.organisationMembershipId,l.tenantMembershipId,l.authIdentityId][n]));
+  const aliases=await tx.get(db.collection('authIdentities').where('providerSubject','==',i.providerSubject).limit(2));
+  need(aliases.size===1&&aliases.docs[0].id===l.authIdentityId);
+  need(!await get(tx,reviewCollections.grant,reviewGrantKey(i.providerSubject)));
+  for(const collection of ['admissionsAdministrationGrants','roleAssignments']){
+   const rows=await tx.get(db.collection(collection).where('personId','==',personId).limit(1));need(rows.empty);
+  }
+  const intents=await tx.get(db.collection(reviewCollections.provisioning).where('personId','==',personId).limit(2));
+  need(intents.size===1);
+  const v=intents.docs[0].data();need(v.state==='completed'&&sameScope(v,a)&&v.providerSubject===i.providerSubject&&v.authIdentityId===l.authIdentityId&&v.organisationMembershipId===l.organisationMembershipId&&v.tenantMembershipId===l.tenantMembershipId);
+  const e=await get(tx,reviewCollections.emailReservation,v.emailKey);need(e?.personId===personId&&e.reservationKey===intents.docs[0].id);
+  return {l,p,i,m,t,v};
+ }
+ const audit=(tx,a,personId,action,id)=>tx.create(ref('auditLogs',id),{auditEventId:id,scopeType:'tenant',tenantId:a.tenantId,actorPersonId:a.personId,action,entityReference:personId,occurredAt:new Date()});
+ async function lifecycleStatus(token,input){
+  const t=await tokenClaims(token);need(exact(input,['personId'])&&uuid(input.personId));
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t),x=await disabledTarget(tx,a,input.personId),old=await get(tx,reviewCollections.lifecycle,input.personId);
+   if(old)need(sameScope(old,a)&&old.personId===input.personId&&old.revision===x.l.revision);
+   return safeLifecycle(old??{personId:input.personId,state:'provisioned-disabled',revision:x.l.revision});
+  },{readOnly:true});
+ }
+ async function issueCanonicalInvitation(token,input){
+  const t=await tokenClaims(token);need(typeof deliverInvitation==='function'&&exact(input,['personId','expectedRevision'])&&uuid(input.personId)&&revision(input.expectedRevision));
+  const prepared=await db.runTransaction(async tx=>{const a=await actor(tx,t);return disabledTarget(tx,a,input.personId);},{readOnly:true});
+  const u=await auth.getUser(prepared.i.providerSubject);
+  need(u.uid===prepared.i.providerSubject&&u.disabled===true&&u.emailVerified===false&&typeof u.email==='string'&&hash(u.email)===prepared.v.emailKey);
+  const secret=randomBytes(32).toString('hex'),inviteId=randomUUID(),notificationIntentId=randomUUID(),auditId=randomUUID();
+  const result=await db.runTransaction(async tx=>{
+   const a=await actor(tx,t),x=await disabledTarget(tx,a,input.personId),old=await get(tx,reviewCollections.lifecycle,input.personId);
+   need(x.l.revision===input.expectedRevision&&x.i.providerSubject===u.uid&&x.v.emailKey===hash(u.email));
+   need(!old||sameScope(old,a)&&old.revision===x.l.revision&&['issued','cancelled'].includes(old.state));
+   const prior=old?.state==='issued'?await get(tx,'notificationIntents',old.notificationIntentId):null;
+   if(old?.state==='issued')need(prior?.tenantId===a.tenantId&&prior.recipientPersonId===input.personId);
+   const v={personId:input.personId,tenantId:a.tenantId,organisationId:a.organisationId,issuer:a.personId,issuerUid:t.uid,issuerRevision:a.revision,inviteId,notificationIntentId,revision:x.l.revision+1,state:'issued',deliveryState:'pending',secretDigest:hash(secret),expiresAt:Date.now()+ttlMs};
+   if(prior)tx.update(ref('notificationIntents',old.notificationIntentId),{status:'superseded'});
+   tx.set(ref(reviewCollections.lifecycle,input.personId),v);tx.update(ref(reviewCollections.link,input.personId),{revision:v.revision});
+   tx.create(ref('notificationIntents',notificationIntentId),{notificationIntentId,tenantId:a.tenantId,recipientPersonId:input.personId,intentType:'staff-review-invitation',sourceEventKey:inviteId,idempotencyKey:inviteId,status:'pending'});
+   audit(tx,a,input.personId,'staff-review-invitation-issued',auditId);return v;
+  });
+  let deliveryState='adapter-accepted';
+  try{await deliverInvitation({email:u.email,personId:input.personId,secret,expiresAt:result.expiresAt});}catch{deliveryState='uncertain';}
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t),x=await disabledTarget(tx,a,input.personId),v=await get(tx,reviewCollections.lifecycle,input.personId),n=await get(tx,'notificationIntents',notificationIntentId);
+   need(v?.inviteId===inviteId&&v.state==='issued'&&v.revision===x.l.revision&&sameScope(v,a)&&n?.tenantId===a.tenantId&&n.recipientPersonId===input.personId&&n.status==='pending');
+   tx.update(ref(reviewCollections.lifecycle,input.personId),{deliveryState});
+   tx.update(ref('notificationIntents',notificationIntentId),{status:deliveryState});
+   return safeLifecycle({...v,deliveryState});
+  });
+ }
+ async function proveCanonicalInvitation(input){
+  guard();need(typeof deliverInvitation==='function'&&exact(input,['personId','secret'])&&uuid(input.personId));
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const v=await get(tx,reviewCollections.lifecycle,input.personId);
+   need(v?.state==='issued'&&Number.isSafeInteger(v.expiresAt)&&v.expiresAt>Date.now()&&matches(input.secret,v.secretDigest));
+   // Resolve the original issuer's CURRENT canonical authority; no recipient-supplied scope.
+   const a=await actor(tx,{uid:v.issuerUid});need(a.personId===v.issuer&&a.revision===v.issuerRevision&&sameScope(a,v));
+   const x=await disabledTarget(tx,a,input.personId),n=await get(tx,'notificationIntents',v.notificationIntentId);
+   need(v.revision===x.l.revision&&n?.tenantId===a.tenantId&&n.recipientPersonId===input.personId&&['pending','adapter-accepted','uncertain'].includes(n.status));
+   const next=v.revision+1,{secretDigest,expiresAt,issuerUid,...rest}=v;
+   tx.set(ref(reviewCollections.lifecycle,input.personId),{...rest,state:'proof-recorded',revision:next});
+   tx.update(ref(reviewCollections.link,input.personId),{revision:next});
+   tx.update(ref('notificationIntents',v.notificationIntentId),{status:'synthetic-proof-recorded'});
+   audit(tx,a,input.personId,'staff-review-invitation-proof',auditId);
+   return safeLifecycle({...rest,state:'proof-recorded',revision:next});
+  });
+ }
+ // Explicit readiness review and cancellation. Neither operation can enable access.
+ async function reviewLifecycle(token,input){
+  const t=await tokenClaims(token);need(exact(input,['personId','expectedRevision','action'])&&uuid(input.personId)&&revision(input.expectedRevision)&&['review-activation','cancel-invitation'].includes(input.action));
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const a=await actor(tx,t),x=await disabledTarget(tx,a,input.personId),v=await get(tx,reviewCollections.lifecycle,input.personId);
+   need(v&&sameScope(v,a)&&v.revision===x.l.revision&&v.revision===input.expectedRevision);
+   const activation=input.action==='review-activation';
+   need(activation?v.state==='proof-recorded':['issued','proof-recorded','activation-held'].includes(v.state));
+   const n=await get(tx,'notificationIntents',v.notificationIntentId);need(n?.tenantId===a.tenantId&&n.recipientPersonId===input.personId);
+   const next=v.revision+1,state=activation?'activation-held':'cancelled';
+   const {secretDigest,expiresAt,issuerUid,...rest}=v;
+   tx.set(ref(reviewCollections.lifecycle,input.personId),{...rest,state,revision:next});
+   tx.update(ref(reviewCollections.link,input.personId),{revision:next});
+   if(!activation)tx.update(ref('notificationIntents',v.notificationIntentId),{status:'cancelled'});
+   audit(tx,a,input.personId,'staff-review-'+state,auditId);
+   return safeLifecycle({...rest,state,revision:next});
+  });
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle});
 }
