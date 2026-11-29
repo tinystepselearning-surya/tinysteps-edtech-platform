@@ -9,7 +9,7 @@ import {prepareMixedAssessment} from '../packages/academy/content/school-stem-mi
 import {isPublicRoute} from '../packages/academy/site/public-routes.ts';
 test('revision-depth lessons preserve explicit links and chapter coverage',()=>{
  assert.equal(revisionDepthLessons.length,20);assert.equal(revisionDepthLinks.length,20);assert.equal(revisionDepthPrerequisites.length,20);
- assert.equal(lessonsFor(6).length,48);assert.equal(lessonsFor(7).length,58);
+ assert.equal(lessonsFor(6).length,70);assert.equal(lessonsFor(7).length,80);
  for(const l of revisionDepthLessons){assert.ok(lessons.some(x=>x.id===l.id));assert.ok(links.some(x=>x.lessonId===l.id));assert.ok(prerequisites.some(x=>x.lessonId===l.id));}
  assert.equal(isPublicRoute('foundation'),false);
 });
@@ -19,7 +19,7 @@ test('all 75 independently re-solved mathematics starter answers match unique st
  for(const x of a){assert.ok(x.match&&x.uniqueChoice,x.itemId);assert.ok(x.reason.trim());}
 });
 test('recall cards reuse existing lesson prompts and answers without counting new questions',()=>{
- assert.equal(recallCards.length,106);assert.equal(new Set(recallCards.map(c=>c.id)).size,106);
+ assert.equal(recallCards.length,150);assert.equal(new Set(recallCards.map(c=>c.id)).size,150);
  for(const c of recallCards){const l=lessons.find(x=>x.id===c.lessonId);assert.ok(l);assert.equal(c.prompt,l.questions[0].prompt);assert.equal(c.answer,l.questions[0].choices[l.questions[0].correct]);assert.ok(chapters.some(x=>x.id===c.chapterId&&x.grade===c.grade));}
 });
 test('revision planner validates grade, places transitive prerequisites before dependants, and never duplicates cards',()=>{
