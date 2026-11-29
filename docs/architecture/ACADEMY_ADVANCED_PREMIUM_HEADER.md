@@ -1,0 +1,3 @@
+# Advanced premium navigation alignment
+
+Owner visual review identified duplicate dark programme strip plus old white Advanced header. Match JEE Main navy header and brand, cyan CTA and active-link underline; keep programme navigation and use an accessible native details switch for all six programmes and TG resource links. Advanced-only: redundant static programme strip becomes a noscript fallback in unified public output; other programme shells unchanged. All 326 routes, existing academic disclosures, noindex policy and assessments retained. Verify header count, destinations, active states, menu open/close and mobile overflow through the existing unified Chromium/WebKit Hosting acceptance. No deploy or index expansion.

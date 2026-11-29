@@ -79,7 +79,7 @@ try{
   }else{
    assert.ok(h.includes('name="robots" content="'+(apSet.has(origin+path)?'index,follow':'noindex,follow')+'"'),path);
   }
-  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+nav);
+  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+(path.startsWith('/jee-advanced/')?'<noscript>'+nav+'</noscript>':nav));
   writeFileSync(p,h);
  }
  writeFileSync(join(site,'sitemap.xml'),read(join(base,'sitemap.xml')).replace('</urlset>',ap.indexable.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>'));
