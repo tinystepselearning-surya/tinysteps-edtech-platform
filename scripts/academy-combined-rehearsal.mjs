@@ -1,10 +1,18 @@
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
+import {provisionalApInputs,verifyProvisionalScope} from '../packages/academy/site/provisional-release-scope.mjs';
 const root=process.cwd(),out=resolve(root,'release-evidence/academy-combined-rehearsal.json');
-const m=JSON.parse(readFileSync(new URL('../docs/architecture/evidence/EDX_24_1_INTEGRATION_INPUTS.json',import.meta.url),'utf8'));
+const baseManifest=JSON.parse(readFileSync(new URL('../docs/architecture/evidence/EDX_24_1_INTEGRATION_INPUTS.json',import.meta.url),'utf8'));
+const args=process.argv.slice(2),provisional=args[0]==='--provisional-ap';
+assert.ok(args.length===0||(provisional&&args.length===2),'Usage: node scripts/academy-combined-rehearsal.mjs [--provisional-ap NEW_OUTPUT_DIRECTORY]');
+const overlay=provisional?JSON.parse(readFileSync(new URL('../docs/architecture/evidence/EDX_24_2_PROVISIONAL_RELEASE_INPUTS.json',import.meta.url),'utf8')):null;
+const m=provisional?provisionalApInputs(baseManifest,overlay):baseManifest;
+const releaseDir=provisional?resolve(args[1]):null;
+if(provisional){assert.ok(releaseDir!==root&&!releaseDir.startsWith(root+'/'),'Output must be outside source checkout');assert.ok(!existsSync(releaseDir),'Use a new output directory');}
+
 const temporary=mkdtempSync(join(tmpdir(),'academy-integration-')),index=join(temporary,'index'),worktree=join(temporary,'candidate');
 const env={...process.env,GIT_AUTHOR_NAME:'Academy integration rehearsal',GIT_AUTHOR_EMAIL:'rehearsal@example.invalid',GIT_COMMITTER_NAME:'Academy integration rehearsal',GIT_COMMITTER_EMAIL:'rehearsal@example.invalid'};
 const report={mode:'DISPOSABLE_COMBINED_REHEARSAL_NO_BRANCH_MERGE',inputs:m.programmes,steps:[],sourcePreservation:null,combinedBuildVerified:false,publicationAuthorized:false,deployAuthorized:false};
@@ -40,6 +48,7 @@ let worktreeCreated=false;
 try{
  assert.equal(m.publicationAuthorized,false);assert.equal(m.deployAuthorized,false);assert.equal(m.programmes.length,6);assert.equal(new Set(m.programmes.map(p=>p.id)).size,6);
  let current=git(['rev-parse','HEAD']);report.foundationCheckout=current;
+ if(provisional){git(['merge-base','--is-ancestor',overlay.foundation,current]);git(['merge-base','--is-ancestor',overlay.programmeOverrides[0].acceptedPredecessor,overlay.programmeOverrides[0].sha]);report.provisionalScope=overlay;save();}
  for(const p of m.programmes){assert.match(p.sha,/^[a-f0-9]{40}$/);git(['cat-file','-e',p.sha+'^{commit}']);git(['merge-base','--is-ancestor',m.commonAncestor,p.sha]);}
  git(['merge-base','--is-ancestor',m.foundation,current]);git(['merge-base','--is-ancestor',m.programmes.find(p=>p.id==='jee-main').sha,current]);
  for(const p of m.programmes.filter(p=>p.id!=='jee-main')){
@@ -74,5 +83,20 @@ try{
   const step={label,status:'started'};report.steps.push(step);save();const result=spawnSync('npm',args,{cwd:worktree,stdio:'inherit',env:{...env,CI:'true'}});step.exitCode=result.status;step.status=result.status===0?'passed':'failed';save();if(result.error)throw result.error;assert.equal(result.status,0,label+' failed');
  }
  report.combinedBuildVerified=true;save();
+ if(provisional){
+  const step={label:'unified AP provisional artifact rehearsal',status:'started'};report.steps.push(step);save();
+  mkdirSync(releaseDir,{recursive:true});
+  const apSha=m.programmes.find(p=>p.id==='ap-eapcet').sha,jeeSha=m.programmes.find(p=>p.id==='jee-main').sha;
+  const exec=(args)=>{const r=spawnSync(process.execPath,args,{cwd:worktree,stdio:'inherit',env:{...env,CI:'true'}});if(r.error)throw r.error;assert.equal(r.status,0,args[0]+' failed');};
+  exec(['scripts/build-ap-eapcet-provisional.mjs',join(releaseDir,'ap-student')]);
+  exec(['scripts/verify-ap-integrated-release.mjs',join(worktree,'apps/academy-public/dist'),join(releaseDir,'ap-student'),join(releaseDir,'combined'),join(worktree,'release-evidence/academy-public-build.json'),join(worktree,'firebase.academy-public.json'),jeeSha,apSha,join(releaseDir,'release.json')]);
+  const result=JSON.parse(readFileSync(join(releaseDir,'release.json'),'utf8'));
+  report.provisionalCandidate=verifyProvisionalScope(result,overlay);
+  report.provisionalCandidate.syntheticSourceHead=current;
+  report.provisionalCandidate.outputDirectory=releaseDir;
+  result.syntheticSourceHead=current;result.unifiedFoundationHead=report.foundationCheckout;
+  writeFileSync(join(releaseDir,'release.json'),JSON.stringify(result,null,2)+'\n');
+  step.status='passed';save();
+ }
 }catch(error){report.error=String(error);save();throw error;}
 finally{if(worktreeCreated)git(['worktree','remove','--force',worktree]);rmSync(temporary,{recursive:true,force:true});console.log(JSON.stringify(report,null,2));}
