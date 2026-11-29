@@ -3138,5 +3138,788 @@
     ],
     "editorialStatus": "draft",
     "publicationReady": false
+  },
+  {
+    "id": "tg-botany-01",
+    "heading": "Living diversity for TG EAPCET",
+    "title": "TG EAPCET Living diversity | Botany Concepts and Example",
+    "description": "Revise living diversity for TG EAPCET botany: How does a lichen differ from a single organism in a traditional classification? Study a worked example and key relationships.",
+    "answer": "Living diversity is organised through biological classification, evolutionary relationships and life-cycle characteristics rather than superficial resemblance alone.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Taxonomic ranks include species, genus, family, order, class, phylum or division and kingdom. Binomial names use capitalised genus and lowercase specific epithet. Plant life cycles alternate haploid gametophyte and diploid sporophyte phases."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Compare a moss with a fern: the conspicuous moss plant is a gametophyte, whereas the conspicuous fern plant is a sporophyte. Both produce spores through meiosis in the sporophyte generation."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A virus is acellular and cannot independently carry out the full metabolism and reproduction of a cellular organism."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How does a lichen differ from a single organism in a traditional classification?",
+        "answer": "It is an association involving a fungus and a photosynthetic partner, commonly an alga or cyanobacterium."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-02",
+    "heading": "Plant morphology for TG EAPCET",
+    "title": "TG EAPCET Plant morphology | Botany Concepts and Example",
+    "description": "Revise plant morphology for TG EAPCET botany: What is placentation? Study a worked example and key relationships.",
+    "answer": "Plant morphology identifies external structures and modifications of roots, stems, leaves, flowers and fruits, connecting visible form to function.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Distinguish roots by features such as root caps and absence of nodes; stems usually bear nodes and buds. Floral terminology includes aestivation, ovary position and placentation. Fruit development usually follows ovary maturation."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A potato tuber has eyes that are buds at nodes, supporting its identification as a modified stem. Sweet potato is a storage root and lacks ordinary stem nodes."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Do not classify every underground storage structure as a root; inspect its diagnostic morphological features."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is placentation?",
+        "answer": "The arrangement of ovules within the ovary, such as marginal, axile or parietal placentation."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-04",
+    "heading": "Plant systematics for TG EAPCET",
+    "title": "TG EAPCET Plant systematics | Botany Concepts and Example",
+    "description": "Revise plant systematics for TG EAPCET botany: Why are floral characters useful in classification? Study a worked example and key relationships.",
+    "answer": "Plant systematics uses classification and diagnostic characters, especially floral structures, to identify and compare plant families.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "A floral formula summarises symmetry, sexuality, calyx, corolla, androecium and gynoecium. Fabaceae often has papilionaceous flowers in its papilionoid members; Solanaceae commonly has five fused petals; Liliaceae commonly has trimerous flowers with tepals."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A flower with six tepals, six stamens and a three-carpellary superior ovary fits a typical lilioid pattern. Compare the complete characters before assigning a family."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Family identification must not rely on a single character; unrelated plants may share a feature."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why are floral characters useful in classification?",
+        "answer": "They often provide comparatively stable reproductive features for comparing related plants."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-05",
+    "heading": "Cell structure and function for TG EAPCET",
+    "title": "TG EAPCET Cell structure and function | Botany Concepts and Example",
+    "description": "Revise cell structure and function for TG EAPCET botany: Which cell division creates genetic variation through crossing over? Study a worked example and key relationships.",
+    "answer": "Cells are basic structural and functional units; membranes, organelles and chromosomes coordinate metabolism, inheritance and division.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Plant cells have a cell wall and typically a large vacuole; chloroplasts perform photosynthesis in green tissues. Mitochondria support aerobic energy metabolism. DNA replicates in S phase; mitosis separates sister chromatids, while meiosis reduces chromosome set number."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A diploid cell with 2n=12 has 12 chromosomes and 24 chromatids after S phase. Following normal meiosis, each haploid product has six chromosomes."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "DNA replication doubles DNA amount, not chromosome number as counted by centromeres."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which cell division creates genetic variation through crossing over?",
+        "answer": "Meiosis, particularly crossing over between homologous nonsister chromatids during prophase I."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-06",
+    "heading": "Plant internal organisation for TG EAPCET",
+    "title": "TG EAPCET Plant internal organisation | Botany Concepts and Example",
+    "description": "Revise plant internal organisation for TG EAPCET botany: What distinguishes primary and secondary growth? Study a worked example and key relationships.",
+    "answer": "Plant anatomy examines tissue systems and the internal arrangement of organs, including growth from meristems.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Meristems contain actively dividing cells. Xylem conducts water and minerals; phloem transports organic solutes. Typical dicot stems have vascular bundles in a ring, while typical monocot stems have scattered bundles. Vascular cambium produces secondary xylem inward and secondary phloem outward."
+      },
+      {
+        "heading": "Worked example",
+        "text": "In a woody stem section, concentric secondary xylem increments occur inside the vascular cambium. The accumulated xylem constitutes wood; secondary phloem lies outside the cambium."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Root and stem vascular arrangements differ; do not apply a stem identification rule directly to a root."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What distinguishes primary and secondary growth?",
+        "answer": "Primary growth increases length through apical meristems; secondary growth increases girth through lateral meristems."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-07",
+    "heading": "Plant ecology for TG EAPCET",
+    "title": "TG EAPCET Plant ecology | Botany Concepts and Example",
+    "description": "Revise plant ecology for TG EAPCET botany: How do plants contribute to the carbon cycle? Study a worked example and key relationships.",
+    "answer": "Plant ecology studies adaptations to water availability, environmental conditions and ecosystem processes.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Hydrophytes may have air spaces aiding buoyancy or aeration. Xerophytes often reduce water loss through thick cuticle, reduced leaves or stomatal adaptations. Succession involves changes in community composition over time."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Compare a floating aquatic leaf with a desert succulent: the former may have stomata on its upper surface, while the latter may store water and regulate gas exchange to limit water loss."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Adaptations are not universal checklists; the precise traits depend on species and habitat."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do plants contribute to the carbon cycle?",
+        "answer": "Photosynthesis incorporates carbon dioxide into organic molecules; respiration, decomposition and other processes return carbon to the environment."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-08",
+    "heading": "Plant physiology for TG EAPCET",
+    "title": "TG EAPCET Plant physiology | Botany Concepts and Example",
+    "description": "Revise plant physiology for TG EAPCET botany: Why do C4 plants often reduce photorespiration? Study a worked example and key relationships.",
+    "answer": "Plant physiology explains water and mineral transport, photosynthesis, respiration and growth regulation.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Water movement depends on water potential; xylem transport is supported by transpiration and cohesion. Photosynthetic light reactions generate ATP and NADPH, while the Calvin cycle fixes carbon. Respiration extracts chemical energy; hormones regulate growth."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A guard cell gains solutes, lowering its water potential. Water enters osmotically, turgor rises and the stomatal aperture can open; water loss reverses the process under appropriate conditions."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Photosynthetic oxygen originates from water splitting, not directly from carbon dioxide. Plants respire in both light and darkness."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why do C4 plants often reduce photorespiration?",
+        "answer": "They concentrate carbon dioxide around Rubisco through spatially organised initial fixation and decarboxylation."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-09",
+    "heading": "Microbiology for TG EAPCET",
+    "title": "TG EAPCET Microbiology | Botany Concepts and Example",
+    "description": "Revise microbiology for TG EAPCET botany: Why are antibiotics ineffective against ordinary viral replication? Study a worked example and key relationships.",
+    "answer": "Microbiology studies microorganisms and acellular infectious agents, including their structures, reproduction and ecological roles.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Bacteria are prokaryotic cells that commonly reproduce by binary fission. Transformation, transduction and conjugation transfer genetic material. Viruses require host machinery; a lytic cycle produces progeny and lyses susceptible cells, while lysogeny can maintain viral genetic material in a host."
+      },
+      {
+        "heading": "Worked example",
+        "text": "If one bacterium divides every 30 minutes under ideal conditions, after two hours four divisions yield 2⁴=16 cells, assuming no deaths or growth limitation."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Horizontal gene transfer is not itself a mechanism of bacterial reproduction; it changes genetic composition."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why are antibiotics ineffective against ordinary viral replication?",
+        "answer": "They target bacterial processes or structures that viruses lack; virus-specific treatments use different targets."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-10",
+    "heading": "Genetics for TG EAPCET",
+    "title": "TG EAPCET Genetics | Botany Concepts and Example",
+    "description": "Revise genetics for TG EAPCET botany: What is incomplete dominance? Study a worked example and key relationships.",
+    "answer": "Genetics explains inheritance through segregation of alleles, chromosome behaviour and recombination.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "For a single heterozygous locus, Aa×Aa gives genotype probabilities 1/4 AA, 1/2 Aa, 1/4 aa. Independent assortment applies to independently segregating loci. Linkage can cause departures from independent assortment."
+      },
+      {
+        "heading": "Worked example",
+        "text": "In a testcross Aa×aa, expected offspring genotypes are Aa and aa in equal proportions, assuming Mendelian segregation and equal viability."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Dominance does not mean an allele is common, advantageous or expressed in every environment."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is incomplete dominance?",
+        "answer": "A heterozygote shows a phenotype intermediate between the two homozygotes, such as typical red and white snapdragon flower colour crosses."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-11",
+    "heading": "Molecular biology for TG EAPCET",
+    "title": "TG EAPCET Molecular biology | Botany Concepts and Example",
+    "description": "Revise molecular biology for TG EAPCET botany: What does semiconservative replication mean? Study a worked example and key relationships.",
+    "answer": "Molecular biology studies how DNA stores information, how it is copied and how genetic information produces functional RNA and protein.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "DNA replication is semiconservative. RNA polymerase synthesises RNA from a template; ribosomes translate codons into amino-acid sequences. The lac operon illustrates regulation of gene expression in bacteria."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A coding DNA segment 5′-ATG GAA TAA-3′ gives mRNA 5′-AUG GAA UAA-3′. Translation starts at AUG, adds glutamate from GAA and terminates at UAA."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The coding DNA strand resembles the mRNA sequence, whereas the template strand is complementary and antiparallel."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What does semiconservative replication mean?",
+        "answer": "Each resulting DNA double helix contains one parental strand and one newly synthesised strand."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-12",
+    "heading": "Biotechnology for TG EAPCET",
+    "title": "TG EAPCET Biotechnology | Botany Concepts and Example",
+    "description": "Revise biotechnology for TG EAPCET botany: What is the role of gel electrophoresis in DNA analysis? Study a worked example and key relationships.",
+    "answer": "Biotechnology uses biological systems and molecular tools to analyse, modify or produce useful materials under controlled conditions.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Restriction enzymes recognise particular DNA sequences; ligase joins DNA fragments. PCR amplifies a target sequence using primers and polymerase; selectable markers help identify transformed cells. Application and biosafety require evaluation."
+      },
+      {
+        "heading": "Worked example",
+        "text": "In ideal PCR with 100% amplification efficiency, one target double-stranded DNA molecule becomes approximately 2¹⁰=1024 copies after ten cycles. Real efficiency may be lower."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A selectable marker identifies cells with a selected property; it does not alone prove that the intended insert has the correct sequence."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the role of gel electrophoresis in DNA analysis?",
+        "answer": "It separates DNA fragments primarily by length in a suitable gel and electric field, allowing comparison with a size marker."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-botany-13",
+    "heading": "Plants microbes and human welfare for TG EAPCET",
+    "title": "TG EAPCET Plants microbes and human welfare | Botany Concepts and Example",
+    "description": "Revise plants microbes and human welfare for TG EAPCET botany: How do biofertilisers differ from chemical fertilisers? Study a worked example and key relationships.",
+    "answer": "Plants and microbes support human welfare through crop improvement, fermentation, waste treatment and biological nutrient cycling.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Plant breeding selects desirable heritable traits. Tissue culture can regenerate plants from suitable explants. Microbes can ferment foods, process sewage, generate biogas, fix nitrogen or suppress certain pests."
+      },
+      {
+        "heading": "Worked example",
+        "text": "In legume root nodules, compatible nitrogen-fixing bacteria convert atmospheric nitrogen into biologically usable compounds; the plant supplies carbon resources to the association."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Micropropagation often produces genetically similar plants; it does not guarantee disease-free material unless appropriate source and testing procedures are used."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do biofertilisers differ from chemical fertilisers?",
+        "answer": "They use beneficial organisms or their activity to improve nutrient availability, rather than directly supplying only manufactured nutrient salts."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-01",
+    "heading": "Animal diversity and taxonomy for TG EAPCET",
+    "title": "TG EAPCET Animal diversity and taxonomy | Zoology Concepts and Example",
+    "description": "Revise animal diversity and taxonomy for TG EAPCET zoology: What is genetic diversity? Study a worked example and key relationships.",
+    "answer": "Animal diversity is classified using shared structural and evolutionary characteristics; biodiversity includes variation within species, among species and among ecosystems.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Binomial nomenclature specifies genus and specific epithet. Taxonomic hierarchy groups organisms at nested ranks. Conservation includes in-situ protection of natural habitats and ex-situ measures outside them."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Panthera leo and Panthera tigris share a genus but are distinct species; their shared generic name indicates classification within the same named group."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A classification name alone does not establish exact evolutionary distance; phylogenetic evidence is needed."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is genetic diversity?",
+        "answer": "Variation in genetic characteristics among individuals or populations of a species."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-02",
+    "heading": "Animal structural organisation for TG EAPCET",
+    "title": "TG EAPCET Animal structural organisation | Zoology Concepts and Example",
+    "description": "Revise animal structural organisation for TG EAPCET zoology: Why is simple squamous epithelium useful in alveoli? Study a worked example and key relationships.",
+    "answer": "Animal structural organisation compares levels of organisation, symmetry, embryonic germ layers, body cavities and specialised tissues.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Diploblastic animals have two primary germ layers; triploblastic animals have three. A true coelom is lined by mesoderm. Epithelial tissue covers surfaces; connective tissue supports; muscle contracts; nervous tissue transmits signals."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Compare a cnidarian’s radial symmetry with an earthworm’s bilateral symmetry: the latter has a defined left-right organisation along its longitudinal axis."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A pseudocoelom is not fully lined by mesoderm, unlike a true coelom."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why is simple squamous epithelium useful in alveoli?",
+        "answer": "Its thin cell layer supports efficient diffusion of respiratory gases."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-03",
+    "heading": "Invertebrate diversity for TG EAPCET",
+    "title": "TG EAPCET Invertebrate diversity | Zoology Concepts and Example",
+    "description": "Revise invertebrate diversity for TG EAPCET zoology: How does an earthworm exchange respiratory gases? Study a worked example and key relationships.",
+    "answer": "Invertebrate diversity spans animals with varied body plans, from porous sponges to segmented annelids, jointed arthropods and echinoderms.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Sponges have a canal system; cnidarians have cnidocytes; annelids exhibit segmentation; arthropods have jointed appendages and exoskeletons. Molluscs typically have a mantle; echinoderms have a water vascular system."
+      },
+      {
+        "heading": "Worked example",
+        "text": "Identify an animal with a segmented body, jointed limbs and chitinous exoskeleton as an arthropod on the basis of these combined traits."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Segmentation occurs in more than one phylum and alone cannot distinguish an annelid from an arthropod."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How does an earthworm exchange respiratory gases?",
+        "answer": "Through its moist body surface, with gases diffusing between the environment and circulatory system."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-04",
+    "heading": "Chordate diversity for TG EAPCET",
+    "title": "TG EAPCET Chordate diversity | Zoology Concepts and Example",
+    "description": "Revise chordate diversity for TG EAPCET zoology: What distinguishes a chordate nerve cord from a typical annelid nerve cord? Study a worked example and key relationships.",
+    "answer": "Chordates share diagnostic characteristics at some life stage, including a notochord, dorsal hollow nerve cord, pharyngeal slits and post-anal tail.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Tunicates show prominent chordate features in larvae; lancelets retain them throughout life. Vertebrates possess a cranium and typically a vertebral column. Amphibian traits include aquatic or moist reproductive and respiratory adaptations."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A tadpole has a tail and primarily aquatic respiration, while the adult frog undergoes metamorphosis and uses lungs and skin for gas exchange to varying degrees."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Not every adult chordate retains a conspicuous notochord; developmental stages are important."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What distinguishes a chordate nerve cord from a typical annelid nerve cord?",
+        "answer": "The chordate diagnostic nerve cord is dorsal and hollow, whereas the typical annelid nerve cord is ventral and solid."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-05",
+    "heading": "Protozoan locomotion and reproduction for TG EAPCET",
+    "title": "TG EAPCET Protozoan locomotion and reproduction | Zoology Concepts and Example",
+    "description": "Revise protozoan locomotion and reproduction for TG EAPCET zoology: How does a pseudopodium aid feeding? Study a worked example and key relationships.",
+    "answer": "Protozoan locomotion and reproduction illustrate how unicellular eukaryotes move, obtain resources and increase or exchange genetic material.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Amoeboid movement uses pseudopodia and cytoskeletal changes. Flagella and cilia produce movement through coordinated beating; ciliary effective and recovery strokes generate directional flow. Binary fission increases cell number."
+      },
+      {
+        "heading": "Worked example",
+        "text": "If a unicellular organism divides by binary fission three times under ideal conditions, one original cell yields 2³=8 descendants."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Conjugation in ciliates exchanges genetic material but does not immediately double the number of organisms."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How does a pseudopodium aid feeding?",
+        "answer": "It can surround particles through changes in cell shape, allowing engulfment by phagocytosis."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-06",
+    "heading": "Biology and human welfare for TG EAPCET",
+    "title": "TG EAPCET Biology and human welfare | Zoology Concepts and Example",
+    "description": "Revise biology and human welfare for TG EAPCET zoology: Why does hand hygiene help prevent some infectious diseases? Study a worked example and key relationships.",
+    "answer": "Biology and human welfare examines pathogens, parasites, transmission pathways and prevention through host biology and public health.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Infection can spread through vectors, contaminated food or water, contact and other routes. Parasites may have multiple hosts; preventive measures depend on the transmission cycle. Substance misuse can affect multiple organ systems."
+      },
+      {
+        "heading": "Worked example",
+        "text": "For a mosquito-transmitted infection, reducing breeding sites and preventing mosquito bites interrupts opportunities for vector-to-human transmission; treating a patient alone does not eliminate the vector pathway."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "A pathogen and its vector are different organisms; a vector carries the agent between hosts."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does hand hygiene help prevent some infectious diseases?",
+        "answer": "It reduces transfer of infectious agents from contaminated surfaces or hands to susceptible entry sites."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-07",
+    "heading": "Cockroach type study for TG EAPCET",
+    "title": "TG EAPCET Cockroach type study | Zoology Concepts and Example",
+    "description": "Revise cockroach type study for TG EAPCET zoology: Which structures are associated with locomotion in a typical cockroach? Study a worked example and key relationships.",
+    "answer": "The cockroach type study links an insect’s external segmentation and appendages to internal organ systems adapted for terrestrial life.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Head, thorax and abdomen form the main body regions. Tracheae deliver gases through spiracles; haemolymph circulates in an open system. Malpighian tubules participate in nitrogenous waste removal and water balance."
+      },
+      {
+        "heading": "Worked example",
+        "text": "When tracing oxygen movement in a cockroach, follow spiracle → trachea → tracheoles → tissues rather than a lung-to-blood route."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "In insects, haemolymph generally does not serve as the main oxygen carrier in the way vertebrate blood does."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which structures are associated with locomotion in a typical cockroach?",
+        "answer": "Three pairs of thoracic legs, and in typical winged adults, wings on the posterior thoracic segments."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-08",
+    "heading": "Ecology and environment for TG EAPCET",
+    "title": "TG EAPCET Ecology and environment | Zoology Concepts and Example",
+    "description": "Revise ecology and environment for TG EAPCET zoology: What is the difference between a food chain and a food web? Study a worked example and key relationships.",
+    "answer": "Ecology investigates how organisms interact with environments, how populations change and how energy and matter move through ecosystems.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Population growth depends on births, deaths, immigration and emigration. Food webs connect feeding relationships. Energy transfer between trophic levels is inefficient; carbon, nitrogen and phosphorus cycle through ecosystems."
+      },
+      {
+        "heading": "Worked example",
+        "text": "If producers store 10,000 units of energy and illustrative transfer efficiency is 10% at each step, primary consumers receive about 1,000 units and secondary consumers about 100 units."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "The ten-percent rule is an approximation, not an invariant efficiency for every ecosystem."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the difference between a food chain and a food web?",
+        "answer": "A chain represents one feeding pathway; a web represents interconnected feeding pathways."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-09",
+    "heading": "Human physiology I for TG EAPCET",
+    "title": "TG EAPCET Human physiology I | Zoology Concepts and Example",
+    "description": "Revise human physiology i for TG EAPCET zoology: Why does the small intestine have villi and microvilli? Study a worked example and key relationships.",
+    "answer": "Human physiology I links digestion and absorption with respiratory mechanics and gas transport.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Digestion converts large food molecules to absorbable products; intestinal villi increase surface area. Ventilation changes thoracic volume and pressure. Oxygen diffuses into blood and binds haemoglobin; carbon dioxide travels in several forms, mainly bicarbonate."
+      },
+      {
+        "heading": "Worked example",
+        "text": "During inhalation, contraction of the diaphragm increases thoracic volume, lowers alveolar pressure below atmospheric pressure and causes air to enter until pressures approach equilibrium."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Ventilation is movement of air; cellular respiration is metabolic energy extraction. They are related but not identical."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why does the small intestine have villi and microvilli?",
+        "answer": "They greatly increase absorptive surface area and support transfer of digested nutrients."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-11",
+    "heading": "Human physiology III for TG EAPCET",
+    "title": "TG EAPCET Human physiology III | Zoology Concepts and Example",
+    "description": "Revise human physiology iii for TG EAPCET zoology: What happens to the sarcomere during contraction? Study a worked example and key relationships.",
+    "answer": "Human physiology III examines how muscles, bones, joints, neurons and sensory organs coordinate movement and responses.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Skeletal muscle contraction involves actin-myosin interactions, calcium and ATP. Neurons propagate electrical signals; synapses transmit information to other cells. The central, peripheral and autonomic systems organise different aspects of control."
+      },
+      {
+        "heading": "Worked example",
+        "text": "In a simple withdrawal reflex, a sensory neuron carries information to the spinal cord, interneurons may relay it, and a motor neuron activates muscle before conscious processing is complete."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Muscle fibres actively generate tension; opposing skeletal movements commonly require antagonistic muscle arrangements."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What happens to the sarcomere during contraction?",
+        "answer": "Thin and thick filaments slide past one another, decreasing sarcomere length without shortening the filaments themselves."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-12",
+    "heading": "Human physiology IV for TG EAPCET",
+    "title": "TG EAPCET Human physiology IV | Zoology Concepts and Example",
+    "description": "Revise human physiology iv for TG EAPCET zoology: What distinguishes active and passive immunity? Study a worked example and key relationships.",
+    "answer": "Human physiology IV covers hormonal regulation and immune responses that help maintain homeostasis and protect against pathogens.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Endocrine glands release hormones acting on target cells with appropriate receptors. Innate immunity provides rapid general defences; adaptive immunity uses antigen-specific responses. Humoral immunity involves antibodies; cellular responses involve specialised immune cells."
+      },
+      {
+        "heading": "Worked example",
+        "text": "After a carbohydrate-rich meal in a healthy individual, rising blood glucose stimulates insulin secretion, promoting glucose uptake in responsive tissues and storage pathways; falling glucose reduces the stimulus."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Hormones are not universally effective on every cell; receptor expression and signalling context determine response."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What distinguishes active and passive immunity?",
+        "answer": "Active immunity develops through one’s own immune response; passive immunity transfers preformed protective components such as antibodies."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-13",
+    "heading": "Human reproduction for TG EAPCET",
+    "title": "TG EAPCET Human reproduction | Zoology Concepts and Example",
+    "description": "Revise human reproduction for TG EAPCET zoology: What is the biological function of the placenta? Study a worked example and key relationships.",
+    "answer": "Human reproduction involves gamete formation, hormonal cycles, fertilisation, implantation, development and birth, with reproductive health addressing informed prevention and care.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Meiosis produces haploid gametes; fertilisation restores diploidy. Ovulation and uterine changes are regulated by interacting hormones. Implantation follows early embryonic divisions. Placenta supports exchange between maternal and fetal systems."
+      },
+      {
+        "heading": "Worked example",
+        "text": "If normal gametes each carry 23 chromosomes, their fusion produces a zygote with 46 chromosomes, assuming normal chromosome segregation."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Fertilisation and implantation are separate events; in typical human development fertilisation occurs in the uterine tube and implantation occurs in the uterus."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the biological function of the placenta?",
+        "answer": "It supports exchange of gases, nutrients and wastes and produces hormones that help maintain pregnancy."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-14",
+    "heading": "Genetics for TG EAPCET",
+    "title": "TG EAPCET Genetics | Zoology Concepts and Example",
+    "description": "Revise genetics for TG EAPCET zoology: Why are X-linked recessive traits often observed more frequently in XY individuals? Study a worked example and key relationships.",
+    "answer": "Animal genetics uses inheritance patterns, linkage, multiple alleles and chromosome behaviour to explain variation and genetic conditions.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "ABO blood group illustrates multiple alleles and codominance of Iᴬ and Iᴮ. X-linked inheritance differs from autosomal inheritance because sex chromosome transmission differs. Polygenic traits involve contributions from multiple loci."
+      },
+      {
+        "heading": "Worked example",
+        "text": "A cross Iᴬi×Iᴮi gives IᴬIᴮ, Iᴬi, Iᴮi and ii with equal expected probabilities under ordinary Mendelian assumptions, corresponding to AB, A, B and O phenotypes."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Codominance means both allelic products are expressed in the heterozygote, not necessarily an intermediate phenotype."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why are X-linked recessive traits often observed more frequently in XY individuals?",
+        "answer": "They typically possess only one X chromosome, so a recessive allele on that X need not be paired with a second copy to be expressed."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-15",
+    "heading": "Evolution for TG EAPCET",
+    "title": "TG EAPCET Evolution | Zoology Concepts and Example",
+    "description": "Revise evolution for TG EAPCET zoology: How can reproductive isolation contribute to speciation? Study a worked example and key relationships.",
+    "answer": "Evolution explains changes in heritable characteristics of populations across generations through selection, mutation, gene flow, drift and isolation.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Hardy-Weinberg equilibrium for two alleles gives p+q=1 and genotype frequencies p², 2pq, q² under specified assumptions. Natural selection changes relative reproductive success; drift changes frequencies by chance."
+      },
+      {
+        "heading": "Worked example",
+        "text": "If p=0.7 and q=0.3 in an ideal Hardy-Weinberg population, expected heterozygote frequency is 2pq=0.42 and recessive homozygote frequency q²=0.09."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Individuals do not evolve genetically during their lifetimes in the population-genetic sense; allele frequencies change across generations."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How can reproductive isolation contribute to speciation?",
+        "answer": "Reduced gene flow allows populations to diverge, potentially accumulating differences that prevent successful interbreeding."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
+  },
+  {
+    "id": "tg-zoology-16",
+    "heading": "Applied biology for TG EAPCET",
+    "title": "TG EAPCET Applied biology | Zoology Concepts and Example",
+    "description": "Revise applied biology for TG EAPCET zoology: What makes stem cells distinct from many differentiated cells? Study a worked example and key relationships.",
+    "answer": "Applied biology uses knowledge of organisms, cells and physiological signals in animal production, diagnostics, prevention and biomedical research.",
+    "sections": [
+      {
+        "heading": "Key concepts and relationships",
+        "text": "Selective breeding changes trait frequencies over generations. ECG records cardiac electrical activity; EEG records brain electrical activity. Vaccines train immune responses; biotechnology supports molecular diagnostics and some therapies."
+      },
+      {
+        "heading": "Worked example",
+        "text": "An ECG records voltage differences related to cardiac electrical activity. It can help assess rhythm, but it does not directly measure blood flow through every coronary artery."
+      },
+      {
+        "heading": "Common mistake",
+        "text": "Diagnostic and screening methods have limits; a single result should not be treated as proof of every possible condition."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What makes stem cells distinct from many differentiated cells?",
+        "answer": "They can self-renew and generate differentiated descendants within the range permitted by their developmental potency."
+      }
+    ],
+    "editorialStatus": "draft",
+    "publicationReady": false
   }
 ]
