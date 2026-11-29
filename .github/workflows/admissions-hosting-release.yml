@@ -6,6 +6,9 @@ on:
       - 'scripts/admissions-multibrand-enrichment.css'
       - 'scripts/verify-admissions-multibrand.mjs'
       - 'scripts/build-admissions-hosting-release.mjs'
+      - 'scripts/admissions-academic-*.mjs'
+      - 'scripts/verify-admissions-academic-hosting.mjs'
+      - 'content/admissions/**'
       - 'firebase.admissions-multibrand-public.json'
       - '.github/workflows/admissions-hosting-release.yml'
 permissions:
@@ -28,9 +31,12 @@ jobs:
       - run: node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-multibrand.mjs
       - run: node scripts/build-admissions-hosting-release.mjs
+      - run: node scripts/verify-admissions-academic-hosting.mjs
       - name: Capture candidate manifest (not deployment approval)
         uses: actions/upload-artifact@v4
         with:
           name: admissions-hosting-release-candidate
-          path: release-evidence/admissions-hosting-release/manifest.json
+          path: |
+            release-evidence/admissions-hosting-release/manifest.json
+            release-evidence/admissions-hosting-release/academic-browser-acceptance.json
           if-no-files-found: error

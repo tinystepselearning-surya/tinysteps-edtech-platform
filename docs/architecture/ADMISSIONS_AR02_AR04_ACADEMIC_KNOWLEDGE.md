@@ -1,0 +1,11 @@
+# AR02–AR04 — Academic Achievement Knowledge candidate
+
+Base: W07.9D4 integration follow-up, not a deployment branch. The current repository is public. No real student data, credentials or review packet may enter Git, CI artifacts, or a public Hosting target.
+
+AR02: normalize an externally prepared private packet from the Admissions import (366 source rows), with explicit verified academic evidence, duplicate resolution, disclosure, and post-result written consent. Fail closed on missing approvals; preserve missing rank/marks; reject repeated approved claims. The approval flags are not substitutes for documentary evidence or authority. Keep the existing Firestore rules unchanged. The original 366 rows remain private and none is currently approved. No actual Firestore export, approval or mutation is performed by this candidate.
+
+AR03: static semantic HTML with source/course disclosures, historical institutional attribution, responsive table and accessible navigation. AR04: only nonempty category/year candidate routes below /sri-rama/achievements/records/. All output noindex,nofollow and local-only, with canonical candidates in a private manifest, no active sitemap, no schema or production route changes. Existing /sri-rama/achievements/ remains intact. Zero runtime database reads.
+
+Run `node --test tests/admissions-academic-knowledge.test.mjs`. Local preview: create a private JSON packet with top-level schema_version:1, organization_key:"sri-raama", records:[] outside the checkout; then run `node scripts/build-admissions-academic-knowledge.mjs /absolute/private-packet.json /absolute/new-private-preview`. The output directory must not exist and must be outside the repository. Serve only on loopback, or open the generated HTML directly (CSS requires a local server). No real approved packet should be shared in chat or committed. Real packet generation and authority verification remain held. 
+
+Next: authenticated read-only export, version-bound approval evidence, cross-year/category identity reconciliation and rank classification, reviewed marketing distribution, public build/verifier allowlist and sitemap/canonical/schema integration through W07/P08, and exact-head CI plus owner release approval. Do not deploy this candidate.
