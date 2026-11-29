@@ -5,6 +5,8 @@ on:
       - 'apps/admissions-homepage/**'
       - 'scripts/*admissions-multibrand*'
       - 'scripts/admissions-search-readiness.mjs'
+      - 'scripts/*admissions-permanent-review*'
+      - 'firebase.admissions-permanent-review.json'
       - '.github/workflows/admissions-multibrand.yml'
 permissions:
   contents: read
@@ -24,6 +26,7 @@ jobs:
       - run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.58.2
       - run: node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/verify-admissions-multibrand.mjs
+      - run: node scripts/prepare-admissions-permanent-review.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -33,3 +36,5 @@ jobs:
             release-evidence/admissions-multibrand/search-candidate.json
             release-evidence/admissions-multibrand/seo-audit.json
             release-evidence/admissions-multibrand/production-sitemap-candidate.xml
+            release-evidence/admissions-multibrand/browser-lab.json
+            release-evidence/admissions-multibrand/permanent-review-manifest.json
