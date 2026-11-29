@@ -13,11 +13,27 @@
       "ci": [
         {
           "run": 46252980648,
-          "status": "in_progress"
+          "status": "success",
+          "testedPrMergeSha": "a09a6744cef4759cb9e44d838df37a1f75464ceb",
+          "acceptanceArtifact": 15306852874
         }
       ],
       "surface": "existing public Academy candidate",
-      "publication": "existing JEE public scope only; promotion pending"
+      "publication": "existing JEE public scope only; promotion pending",
+      "verifiedAcceptance": {
+        "technicalEvidencePassed": true,
+        "questions": 628,
+        "lessons": 180,
+        "conceptsAtMinimum": 205,
+        "balancedChapters": 54,
+        "constructedPapers": 4,
+        "uniquePaperQuestions": 300,
+        "publicRoutes": 184,
+        "indexable": 177,
+        "seoErrors": 0,
+        "verifiedBuildFiles": 207,
+        "publicationReady": false
+      }
     },
     {
       "id": "neet",
