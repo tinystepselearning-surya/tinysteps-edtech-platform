@@ -1,7 +1,8 @@
 import {auditSharedCandidates} from './shared-candidate-audit.mjs';
 import scope from './pcm-unit-scope.json' with {type:'json'};
 export function createSharedReview(records){
- const audit=auditSharedCandidates(records),source=new Map(records.map(r=>[r.id,r]));
+ const audit=auditSharedCandidates(records),source=new Map();
+ for(const r of records)if(r?.body?.kind==='question'&&!source.has(r.id))source.set(r.id,r);
  const rows=audit.candidates.map(c=>{const r=source.get(c.id);return {...c,title:r.title,difficulty:r.body.difficulty,stem:r.body.stem,choices:r.body.answer.choices.map(({id,text})=>({id,text}))}});
  return Object.freeze({
   summary(){return structuredClone({counts:audit.counts,approved:audit.approved,publicationReady:false})},
