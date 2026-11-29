@@ -216,6 +216,46 @@ test('one-time owner bootstrap, scoped delegation, protected accounts and pagina
   // Old grant is tied to the prior activation epoch; explicit revoke and new grant required.
   await svc.delegate(owner.token,cmd('revoke',{personId:a.r.personId,expectedRevision:3}));
   await svc.delegate(owner.token,cmd('grant',{personId:a.r.personId,expectedRevision:4}));assert.equal((await svc.list(fresh)).people.length,3);
+  // P05.2: synthetic mailbox; no real email or public redemption endpoint.
+  const mailbox=[];let interrupt=true;
+  const inviteSvc=createStaffService({...env,deliverInvitation:async message=>mailbox.push(message),afterInvitationProvider:async()=>{if(interrupt){interrupt=false;throw Error('invitation provider interruption');}}});
+  const invitedEmail='sample-invited-staff@example.invalid',invitedPassword=randomUUID();
+  let invited=await svc.execute(owner.token,cmd('create',{displayName:'Sample Staff Invited',email:invitedEmail}));
+  invited=await svc.execute(owner.token,cmd('map',{...target(invited),role:'central-admissions',funnel:'physical',campus:null}));
+  const inviteTarget=target(invited);
+  await assert.rejects(()=>svc.issueInvitation(owner.token,inviteTarget),/delivery unavailable/);
+  await assert.rejects(()=>inviteSvc.issueInvitation(fresh,inviteTarget),/Owner authority/);
+  await assert.rejects(()=>inviteSvc.issueInvitation(owner.token,{...inviteTarget,expectedRevision:1}),/target unavailable/);
+  const issued=await inviteSvc.issueInvitation(owner.token,inviteTarget);
+  assert.equal(issued.state,'issued');assert.equal(issued.productionAuthorized,false);
+  assert.equal(mailbox[0].email,invitedEmail);assert.doesNotMatch(JSON.stringify(issued),new RegExp(mailbox[0].secret));
+  const old=mailbox[0].secret;
+  const stored=await doc('invitations',invited.personId).get();assert.equal(stored.data().secretDigest.length,64);
+  assert.notEqual(stored.data().secretDigest,old);assert.doesNotMatch(JSON.stringify(stored.data()),new RegExp(old));
+  const redeem=secret=>({personId:invited.personId,secret,password:invitedPassword});
+  await assert.rejects(()=>inviteSvc.redeemInvitation(redeem('0'.repeat(64))),/Invitation unavailable/);
+  await doc('invitations',invited.personId).update({expiresAt:Date.now()-1});
+  await assert.rejects(()=>inviteSvc.redeemInvitation(redeem(old)),/Invitation unavailable/);
+  await inviteSvc.issueInvitation(owner.token,inviteTarget);
+  const secret=mailbox[1].secret;assert.notEqual(secret,old);
+  await assert.rejects(()=>inviteSvc.redeemInvitation(redeem(old)),/Invitation unavailable/);
+  await assert.rejects(()=>svc.execute(owner.token,cmd('activate',inviteTarget)),/Activation unavailable/);
+  await assert.rejects(()=>inviteSvc.redeemInvitation(redeem(secret)),/invitation provider interruption/);
+  const provider=await auth.getUserByEmail(invitedEmail);assert.equal(provider.disabled,true);assert.equal(provider.emailVerified,true);
+  assert.equal((await doc('identities',invited.personId).get()).data().invitationState,'redeeming');
+  await assert.rejects(()=>svc.execute(owner.token,cmd('activate',inviteTarget)),/Activation unavailable/);
+  const complete=await inviteSvc.redeemInvitation(redeem(secret));assert.deepEqual(complete,{personId:invited.personId,state:'completed',loginStatus:'disabled',productionAuthorized:false});
+  const finalInvite=(await doc('invitations',invited.personId).get()).data();assert.equal(finalInvite.secretDigest,undefined);assert.equal(finalInvite.emailDigest,undefined);assert.equal(finalInvite.providerSubject,undefined);assert.doesNotMatch(JSON.stringify(finalInvite),new RegExp(invitedPassword));
+  await assert.rejects(()=>inviteSvc.redeemInvitation(redeem(secret)),/Invitation unavailable/);
+  await assert.rejects(()=>inviteSvc.issueInvitation(owner.token,inviteTarget),/cannot be replaced/);
+  invited=await svc.execute(owner.token,cmd('activate',inviteTarget));assert.equal(invited.provisioning,'enabled');
+  await new Promise(r=>setTimeout(r,1150));
+  const invitedToken=await signIn(auth,invitedEmail,invitedPassword);
+  assert.equal((await svc.myAccess(invitedToken)).mappings.length,1);
+  await assert.rejects(()=>svc.list(invitedToken));
+  const inviteHistory=await svc.auditHistory(owner.token,{personId:invited.personId,limit:25,after:null});
+  assert.ok(inviteHistory.events.some(e=>e.action==='invitation-completed'));
+  assert.doesNotMatch(JSON.stringify(inviteHistory),/secretDigest|password|example\\.invalid/);
   await doc('members',ownerPerson.personId).update({status:'inactive'});await assert.rejects(()=>svc.list(owner.token),/Owner identity unavailable/);await assert.rejects(()=>svc.bootstrapOwner(owner.token),/Owner identity unavailable/);
  }finally{await env.close();}
 });
