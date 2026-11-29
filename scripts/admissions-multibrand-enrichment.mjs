@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync,rmSync} from 'node:fs';
 import {leaders,authoritySources} from './admissions-leadership-content.mjs';
 import {refineInstitutionalPage,refineInnerPage} from './admissions-institutional-experience.mjs';
 import {enrichEnquiry,enquiryEvidence} from './admissions-enquiry-handoff.mjs';
+import {optimiseSearch} from './admissions-search-readiness.mjs';
 import {campusMaps} from './admissions-campus-map-evidence.mjs';
 import {pages,heldLocations,pathways,campusContacts,sources,admissionsEmail} from './admissions-public-content.mjs';
 const origin='https://admissions.tinystepslearning.com',base='/sri-rama/',fees=base+'fees/';
@@ -131,6 +132,7 @@ export function enrichMultibrand(out){
   for(const page of pages){const h=readFileSync(new URL(page.path.slice(1)+'index.html',out),'utf8');assert.ok(!h.includes('/assets/founder-vijay-vardhan.jpeg'),'Old portrait still referenced '+page.path);}
   rmSync(new URL('assets/founder-vijay-vardhan.jpeg',out));
  }
+ const seo=optimiseSearch(out);
  const all=[...pages.map(x=>x.path),fees],known=new Set(all),titles=new Set(),descs=new Set(),routes=[];
  for(const path of all){
   const html=readFileSync(new URL(path.slice(1)+'index.html',out),'utf8'),title=html.match(/<title>([^<]+)<\/title>/)?.[1],description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
@@ -143,5 +145,5 @@ export function enrichMultibrand(out){
  }
  const combinations=pages.filter(x=>x.campus).flatMap(x=>pathways.map(y=>({campus:x.campus.slug,programme:y.slug,publication:'BLOCKED',reason:heldLocations.includes(x.campus.slug)?'Campus identity and programme availability require confirmation':'Campus-specific programme availability and differentiated content require confirmation'})));
  assert.equal(combinations.length,63);
- return {routes,combinations,enquiry:enquiryEvidence(),campusMapEvidence:Object.values(campusMaps),feesPath:fees,leadershipPortraits:hasPortraits?'OWNER_WEBP_PAIR':'ORIGINAL_FALLBACK_AWAITING_UPLOAD',priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
+ return {routes,combinations,seo:{mode:seo.mode,reachableFromRoot:seo.reachableFromRoot,findings:seo.findings.length},enquiry:enquiryEvidence(),campusMapEvidence:Object.values(campusMaps),feesPath:fees,leadershipPortraits:hasPortraits?'OWNER_WEBP_PAIR':'ORIGINAL_FALLBACK_AWAITING_UPLOAD',priorEligible:routes.filter(x=>x.priorProductionEligibility).length};
 }

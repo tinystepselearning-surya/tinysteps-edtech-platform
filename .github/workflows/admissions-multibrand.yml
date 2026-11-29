@@ -4,6 +4,7 @@ on:
     paths:
       - 'apps/admissions-homepage/**'
       - 'scripts/*admissions-multibrand*'
+      - 'scripts/admissions-search-readiness.mjs'
       - '.github/workflows/admissions-multibrand.yml'
 permissions:
   contents: read
@@ -30,3 +31,5 @@ jobs:
           path: |
             release-evidence/admissions-multibrand/preview-manifest.json
             release-evidence/admissions-multibrand/search-candidate.json
+            release-evidence/admissions-multibrand/seo-audit.json
+            release-evidence/admissions-multibrand/production-sitemap-candidate.xml

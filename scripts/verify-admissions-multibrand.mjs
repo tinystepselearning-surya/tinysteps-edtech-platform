@@ -13,6 +13,12 @@ assert.equal(manifest.mode,'LOCAL_PREVIEW_ONLY');assert.equal(manifest.originalE
 const search=JSON.parse(readFileSync(new URL('../release-evidence/admissions-multibrand/search-candidate.json',import.meta.url),'utf8'));
 assert.equal(search.routes.length,29);assert.equal(search.enquiry.routes.length,28);assert.equal(search.enquiry.mode,'CONTACT_HANDOFF_ONLY');assert.equal(search.enquiry.whatsapp.enabled,false);assert.equal(search.enquiry.crm.enabled,false);assert.equal(search.campusMapEvidence.length,9);assert.equal(new Set(search.campusMapEvidence.map(x=>x.sourceLink)).size,6);assert.equal(search.campusMapEvidence.filter(x=>x.held).length,5);assert.equal(search.priorEligible,23);assert.equal(search.combinations.length,63);assert.ok(search.combinations.every(x=>x.publication==='BLOCKED'));
 const previewPages=[...pages,{path:'/sri-rama/fees/',kind:'fees'}];
+const audit=JSON.parse(readFileSync(new URL('../seo-audit.json',out),'utf8'));
+assert.equal(audit.mode,'PREVIEW_ONLY');assert.equal(audit.routes.length,29);assert.equal(audit.reachableFromRoot,29);assert.equal(audit.priorEligible,23);assert.equal(audit.held,6);
+assert.ok(audit.routes.every(r=>r.inboundRoutes>0&&r.previewIndexable===false));
+const sitemap=readFileSync(new URL('../production-sitemap-candidate.xml',out),'utf8');
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),audit.routes.filter(r=>!r.hold).map(r=>r.canonicalCandidate));
+assert.ok(audit.routes.filter(r=>r.hold).every(r=>r.schemaNodes===0&&r.canonicalCandidate===null));
 const campusRoutes=pages.filter(p=>p.campus),programmeRoutes=pages.filter(p=>p.programme);
 for(const c of campusRoutes)for(const p of programmeRoutes){
  const ctx=contactContext(c.path,{programme:p.programme.slug}),other=contactContext(p.path,{campus:c.campus.slug});
@@ -36,7 +42,7 @@ const server=await startPreview(0),origin='http://127.0.0.1:'+server.address().p
 let browser;
 try{
  for(const p of previewPages){const response=await fetch(origin+p.path);assert.equal(response.status,200,p.path);assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');const h=await response.text();assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1);assert.match(h,/noindex,nofollow/);if(p.path!=='/'){if(p.kind!=='institution')assert.match(h,/sr-inner-page/);else assert.doesNotMatch(h,/sr-inner-page/);assert.match(h,/sr-primary-brand/);assert.match(h,/Back to Tiny Steps/);assert.ok(!h.includes('ts-home'));if(heldLocations.includes(p.campus?.slug)||p.kind==='fees')assert.doesNotMatch(h,/rel="canonical"|type="application\/ld\+json"/);}else{assert.match(h,/Big ambitions/);assert.match(h,/href="\/sri-rama\/"/);assert.doesNotMatch(h,/CHOOSE YOUR PATHWAY/);}}
- for(const p of previewPages.filter(x=>x.path!=='/')){const h=await (await fetch(origin+p.path)).text();assert.equal((h.match(/id="admissions-enquiry"/g)||[]).length,1);assert.doesNotMatch(h,/<(?:form|input|textarea)\b|https:\/\/wa\.me\//i);}
+ for(const p of previewPages.filter(x=>x.path!=='/')){const h=await (await fetch(origin+p.path)).text();assert.equal((h.match(/id="search-answer"/g)||[]).length,1);assert.equal((h.match(/id="admissions-enquiry"/g)||[]).length,1);assert.doesNotMatch(h,/<(?:form|input|textarea)\b|https:\/\/wa\.me\//i);}
  for(const p of pages.filter(x=>x.campus)){
   const h=await (await fetch(origin+p.path)).text(),m=campusMaps[p.campus.slug];
   assert.match(h,/id="visit-campus"/);assert.match(h,/sr-campus-panel/);assert.doesNotMatch(h,/data-photo-slot="campus-/);
