@@ -8,6 +8,7 @@ import {resolve,extname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createReviewSessionGateway} from './admissions-enterprise-local-session.mjs';
 import {configurationCrosswalk,inspectScope,assertPublicationAuthorized} from './admissions-configuration-reconciliation.mjs';
+import {createReviewProposal,publish} from './admissions-publication-review.mjs';
 const root=new URL('../',import.meta.url),evidence=new URL('release-evidence/admissions-multibrand/',root);
 const pin=JSON.parse(readFileSync(new URL('infrastructure/admissions/w079c-integration-pin.json',root),'utf8'));
 const [mode,adminArg]=process.argv.slice(2);
@@ -100,18 +101,27 @@ try{
    const p=await cat('programme','Sample Programme Connectivity',null),c=await cat('course','Sample Course Connectivity',p.draftId);
    const y=await create('planning-create',scope.planningRevision,'year',{startYear:2027,endYear:2028,startDay:'2027-06-01',endDay:'2028-05-31'});
    const o=await create('planning-create',scope.planningRevision,'offering',{yearDraftId:y.draftId,courseDraftId:c.draftId,campusId:campus,studyFormat:campus?'day':'online',durationMinutes:60,maxStudentsPerSession:20});
+   await create('planning-create',scope.planningRevision,'intake',{offeringDraftId:o.draftId,admissionStartDay:'2027-01-01',admissionEndDay:'2027-05-31',proposedCapacity:200});
    const product=await create('commercial-create',scope.commercialRevision,'product',{offeringDraftId:o.draftId,name:'Sample Product Connectivity',productType:campus?'annual-education':'online-crash'});
    await create('commercial-create',scope.commercialRevision,'offer',{productDraftId:product.draftId,startDay:'2027-01-01',endDay:'2027-05-31',currency:'INR',tuitionMinor:300000,accommodationMinor:0,additionalMinor:0,concessionMinor:0,concessionReason:null,installments:[{dueDay:'2027-01-01',amountMinor:300000}]});
+   return {course:c.draftId,year:y.draftId,offering:o.draftId};
   }
   const campusPage=await call('campus-list',{organisationId:physical.organisationId,limit:10,after:null});assert.ok(campusPage.campuses.length);
-  await make(physical,campusPage.campuses[0].campusId);await make(online,null);
+  const physicalDraft=await make(physical,campusPage.campuses[0].campusId),onlineDraft=await make(online,null);
+  const invalid={organisationId:online.organisationId,channel:'online',version:1,requestId:randomUUID(),expectedGrantRevision:online.planningRevision,kind:'offering',data:{yearDraftId:onlineDraft.year,courseDraftId:physicalDraft.course,campusId:null,studyFormat:'online',durationMinutes:60,maxStudentsPerSession:20}};
+  assert.equal((await post('planning-create',invalid,handle)).status,403);
+  assert.equal((await post('planning-create',{...invalid,requestId:randomUUID(),data:{...invalid.data,courseDraftId:onlineDraft.course,campusId:campusPage.campuses[0].campusId}},handle)).status,403);
+  assert.equal((await post('commercial-create',{organisationId:online.organisationId,channel:'online',version:1,requestId:randomUUID(),expectedGrantRevision:online.commercialRevision,kind:'product',data:{offeringDraftId:physicalDraft.offering,name:'Sample Product Cross Scope',productType:'online-crash'}},handle)).status,403);
   const scopedInspection=[await inspectScope(call,physical,campusGrant.grantRevision),await inspectScope(call,online,null)];
-  assert.ok(scopedInspection.every(x=>x.linkedOfferingsInWindow===1&&x.counts.offer.returned===1&&x.unresolvedReferences.length===0&&!x.canonicalPublicationAuthorized));
+  assert.ok(scopedInspection.every(x=>x.linkedOfferingsInWindow===1&&x.counts.offer.returned===1&&x.counts.intake.returned===1&&x.unresolvedReferences.length===0&&!x.canonicalPublicationAuthorized));
   assert.equal(scopedInspection[0].readRequests,7);assert.equal(scopedInspection[1].readRequests,6);
   assert.equal((await post('campus-list',{organisationId:online.organisationId,limit:10,after:null},handle)).status,403);
   for(const collection of ['products','commercialOffers','commercialAgreements','billingCharges','payments','paymentAllocations','enrollments'])assert.equal((await env.db.collection(collection).limit(1).get()).size,0);
   const configurationEvidence={...crosswalk,scopedInspection,financialWrites:false,productionAuthorized:false};
   writeFileSync(new URL('configuration-reconciliation.json',evidence),JSON.stringify(configurationEvidence,null,2)+'\n');
+  const publicationProposal=createReviewProposal(crosswalk,{publicCommit:manifest.commit,adminCommit:pin.adminRef,evidenceHash:sha(Buffer.from(JSON.stringify(configurationEvidence))),revision:1,previousReceiptHash:null});
+  assert.throws(()=>publish(publicationProposal),/not allocated/);
+  writeFileSync(new URL('publication-review-proposal.json',evidence),JSON.stringify(publicationProposal,null,2)+'\n');
   console.log('W07.9C.4 configuration '+JSON.stringify({campusSourceMatches:crosswalk.campuses.length,programmeSourceMatches:crosswalk.programmes.filter(x=>x.reviewMapping==='SOURCE_KEY_MATCH_ONLY').length,unmapped:crosswalk.programmes.filter(x=>x.reviewMapping==='UNMAPPED').map(x=>x.sourceKey),blockedCombinations:crosswalk.combinations.length,scopedInspection,productionAuthorized:false}));
   for(const path of ['/surya/api/session','/surya/api/crm-intake','/surya/crm/','/sitemap.xml','/__/firebase/init.json','/not-a-route/'])assert.equal((await fetch(origin+path)).status,404,path);
   assert.equal((await post('crm-intake',{},handle)).status,404);
@@ -148,7 +158,7 @@ try{
   const user=await env.auth.getUserByEmail('sample-canonical-owner@example.invalid');const grant=env.db.collection(reviewCollections.grant).doc(reviewGrantKey(user.uid));
   await grant.update({status:'revoked'});
   assert.equal((await post('list',{limit:8,after:null},active)).status,403);assert.equal((await post('review-session-status',{},active)).status,401);assert.equal((await post('list',{limit:8,after:null},active)).status,401);
-  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,configurationConnectivity:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmAndProductionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
+  const result={mode:pin.mode,publicCommit:manifest.commit,adminCommit:pin.adminRef,publicRoutes:29,adminPages:pin.adminPages,observations,actualDemoAuthentication:true,unifiedLocalSession:true,canonicalRevocationDenied:true,configurationConnectivity:true,intakeConnectivity:true,crossChannelDependenciesDenied:true,publicationEnabled:false,unauthenticatedAndCrossOriginDenied:true,publicPostDenied:true,crmAndProductionSessionAbsent:true,productionAuthorized:false,visualAcceptance:'PENDING_OWNER_REVIEW'};
   writeFileSync(new URL('enterprise-integration.json',evidence),JSON.stringify(result,null,2)+'\n');
   console.log('W07.9C verified '+JSON.stringify(result));
  }
