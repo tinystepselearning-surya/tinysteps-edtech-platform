@@ -41,7 +41,7 @@ export function openStaffEmulator(){
  const auth=getAuth(app),db=getFirestore(app);
  return {auth,db,close:()=>deleteApp(app)};
 }
-export function createStaffService({auth,db,afterProviderCreated=async()=>{},afterLifecycleProvider=async()=>{},bootstrapPolicy=null,deliverInvitation=null,afterInvitationProvider=async()=>{}}){
+export function createStaffService({auth,db,afterProviderCreated=async()=>{},afterLifecycleProvider=async()=>{},bootstrapPolicy=null,deliverInvitation=null,afterInvitationProvider=async()=>{},afterInvitationReset=async()=>{}}){
  assertEmulatorEnvironment();
  fail(auth.app.options.projectId===projectId&&db.projectId===projectId,'Non-demo SDK binding denied');
  const bootstrap=bootstrapPolicy===null?null:structuredClone(bootstrapPolicy);
@@ -375,8 +375,8 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
    const a=await grant(tx,t.uid,t.auth_time);fail(a.kind==='owner','Owner authority required');
    const p=data(await tx.get(doc('people',input.personId))),i=data(await tx.get(doc('identities',input.personId))),m=data(await tx.get(doc('members',input.personId))),old=data(await tx.get(doc('invitations',input.personId)));
    fail(p&&i&&m&&same(p,a)&&same(i,a)&&same(m,a)&&p.status==='active'&&m.status==='active'&&p.revision===input.expectedRevision&&i.provider==='firebase'&&i.status==='disabled'&&i.providerSubject!==t.uid,'Invitation target unavailable');
-   fail(!old||same(old,a)&&old.personId===input.personId&&old.state==='issued','Invitation cannot be replaced');
-   fail(!i.invitationState||i.invitationState==='issued','Invitation state unavailable');
+   fail(!old||same(old,a)&&old.personId===input.personId&&['issued','revoked'].includes(old.state),'Invitation cannot be replaced');
+   fail(!i.invitationState||['issued','revoked'].includes(i.invitationState),'Invitation state unavailable');
    const protectedGrant=data(await tx.get(doc('admins',i.providerSubject)));fail(!protectedGrant,'Privileged account cannot be invited');
    return {a,i};
   };
@@ -386,14 +386,24 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
   const secret=randomBytes(32).toString('hex'),inviteId='invite-'+randomUUID(),at=new Date(),expiresAt=at.getTime()+invitationTtlMs;
   await db.runTransaction(async tx=>{
    const {a,i:current}=await target(tx);fail(current.providerSubject===u.uid,'Identity changed');
-   tx.set(doc('invitations',input.personId),{inviteId,personId:input.personId,providerSubject:u.uid,issuer:t.uid,secretDigest:sha(secret),emailDigest:sha(u.email),expiresAt,state:'issued',...scopeOf(a)});
+   tx.set(doc('invitations',input.personId),{inviteId,personId:input.personId,providerSubject:u.uid,issuer:t.uid,secretDigest:sha(secret),emailDigest:sha(u.email),expiresAt,state:'issued',deliveryState:'pending',...scopeOf(a)});
    tx.update(doc('identities',input.personId),{invitationState:'issued'});
    tx.create(doc('audit',sha(inviteId)),{actor:t.uid,...scopeOf(a),action:'invitation-issued',entityReference:input.personId,occurredAt:at.toISOString()});
   });
   // Only the trusted adapter receives the secret; never include it in an admin receipt.
   // An uncertain delivery may be replaced explicitly; replacement invalidates the previous secret.
-  await deliverInvitation({email:u.email,personId:input.personId,secret,expiresAt});
-  return {personId:input.personId,state:'issued',expiresAt,productionAuthorized:false};
+  let deliveryState='adapter-accepted';
+  try{await deliverInvitation({email:u.email,personId:input.personId,secret,expiresAt});}
+  catch{deliveryState='uncertain';}
+  // Adapter acknowledgement is not proof of mailbox delivery. Never persist an adapter error or secret.
+  await db.runTransaction(async tx=>{
+   const a=await grant(tx,t.uid,t.auth_time);
+   const v=data(await tx.get(doc('invitations',input.personId)));
+   fail(v&&same(v,a)&&v.inviteId===inviteId&&v.state==='issued'&&v.deliveryState==='pending','Delivery state unavailable');
+   tx.update(doc('invitations',input.personId),{deliveryState});
+   tx.create(doc('audit',sha(inviteId+'-delivery')),{actor:t.uid,...scopeOf(a),action:'invitation-delivery-'+deliveryState,entityReference:input.personId,occurredAt:new Date().toISOString()});
+  });
+  return {personId:input.personId,state:'issued',expiresAt,deliveryState,productionAuthorized:false};
  });}
  async function redeemInvitation(input){return serial(async()=>{
   assertEmulatorEnvironment();fail(typeof deliverInvitation==='function','Invitation delivery unavailable');
@@ -432,5 +442,57 @@ export function createStaffService({auth,db,afterProviderCreated=async()=>{},aft
    return {personId:input.personId,state:'completed',loginStatus:'disabled',productionAuthorized:false};
   });
  });}
- return {execute,list,detail,myAccess,bootstrapOwner,delegate,delegationState,auditHistory,issueInvitation,redeemInvitation};
+ // P05.3: explicit owner reconciliation of issued or interrupted invitation. No automatic activation.
+ async function invitationStatus(token,personId){
+  const t=await verified(token);fail(ref(personId,'person'),'Invalid target');
+  return db.runTransaction(async tx=>{
+   const a=await grant(tx,t.uid,t.auth_time);fail(a.kind==='owner','Owner authority required');
+   const p=data(await tx.get(doc('people',personId))),i=data(await tx.get(doc('identities',personId))),v=data(await tx.get(doc('invitations',personId)));
+   fail(p&&same(p,a)&&(!i||same(i,a))&&(!v||same(v,a)&&v.personId===personId),'Invitation unavailable');
+   if(!v)return {personId,state:'not-issued',productionAuthorized:false};
+   return {personId,inviteId:v.inviteId,state:v.state,deliveryState:v.deliveryState??null,expired:Number.isSafeInteger(v.expiresAt)&&Date.now()>=v.expiresAt,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function revokeInvitation(token,input){return serial(async()=>{
+  const t=await verified(token);
+  fail(exact(input,['personId','inviteId','expectedRevision'])&&ref(input.personId,'person')&&ref(input.inviteId,'invite')&&rev(input.expectedRevision),'Invalid revocation request');
+  const target=async tx=>{
+   const a=await grant(tx,t.uid,t.auth_time);fail(a.kind==='owner','Owner authority required');
+   const p=data(await tx.get(doc('people',input.personId))),i=data(await tx.get(doc('identities',input.personId))),m=data(await tx.get(doc('members',input.personId))),v=data(await tx.get(doc('invitations',input.personId)));
+   fail(p&&i&&m&&v&&same(p,a)&&same(i,a)&&same(m,a)&&same(v,a)&&p.revision===input.expectedRevision&&v.inviteId===input.inviteId&&v.personId===input.personId&&i.provider==='firebase'&&i.status==='disabled'&&i.providerSubject!==t.uid&&p.status==='active'&&m.status==='active'&&i.invitationState===v.state,'Revocation unavailable');
+   const g=data(await tx.get(doc('admins',i.providerSubject)));fail(!g,'Protected identity');
+   fail(['issued','redeeming','revocation-pending','revoked'].includes(v.state),'Revocation unavailable');
+   if(v.state!=='revoked')fail(v.providerSubject===i.providerSubject&&typeof v.emailDigest==='string','Identity mismatch');
+   return {a,i,v};
+  };
+  const reserved=await db.runTransaction(async tx=>{
+   const x=await target(tx);
+   if(x.v.state==='revoked')return x;
+   if(x.v.state!=='revocation-pending'){
+    tx.update(doc('invitations',input.personId),{state:'revocation-pending',secretDigest:null});
+    tx.update(doc('identities',input.personId),{invitationState:'revocation-pending'});
+    tx.create(doc('audit',sha(x.v.inviteId+'-revocation-pending')),{actor:t.uid,...scopeOf(x.a),action:'invitation-revocation-pending',entityReference:input.personId,occurredAt:new Date().toISOString()});
+   }
+   return x;
+  });
+  const result={personId:input.personId,inviteId:input.inviteId,state:'revoked',productionAuthorized:false};
+  if(reserved.v.state==='revoked')return result;
+  const u=await auth.getUser(reserved.i.providerSubject);
+  fail(u.uid===reserved.i.providerSubject&&u.disabled===true&&typeof u.email==='string'&&sha(u.email)===reserved.v.emailDigest,'Provider identity unavailable');
+  // Reset even if a prior redemption set credentials before failing. Never disclose the random replacement.
+  await auth.updateUser(u.uid,{password:randomBytes(32).toString('hex'),emailVerified:false});
+  await auth.revokeRefreshTokens(u.uid);
+  await afterInvitationReset();
+  const observed=await auth.getUser(u.uid);
+  fail(observed.disabled===true&&observed.emailVerified===false&&sha(observed.email)===reserved.v.emailDigest,'Provider reset unavailable');
+  await db.runTransaction(async tx=>{
+   const x=await target(tx);fail(x.v.state==='revocation-pending'&&x.i.providerSubject===observed.uid,'Revocation unavailable');
+   const at=new Date().toISOString();
+   tx.set(doc('invitations',input.personId),{inviteId:x.v.inviteId,personId:input.personId,state:'revoked',...scopeOf(x.a),revokedAt:at});
+   tx.update(doc('identities',input.personId),{invitationState:'revoked'});
+   tx.create(doc('audit',sha(x.v.inviteId+'-revoked')),{actor:t.uid,...scopeOf(x.a),action:'invitation-revoked',entityReference:input.personId,occurredAt:at});
+  });
+  return result;
+ });}
+ return {execute,list,detail,myAccess,bootstrapOwner,delegate,delegationState,auditHistory,issueInvitation,redeemInvitation,invitationStatus,revokeInvitation};
 }
