@@ -19,6 +19,8 @@ import seventeenth from './jee-seventeenth-units-drafts.json' with {type:'json'}
 import eighteenth from './jee-eighteenth-units-drafts.json' with {type:'json'};
 import nineteenth from './jee-nineteenth-units-drafts.json' with {type:'json'};
 import twentieth from './jee-twentieth-units-drafts.json' with {type:'json'};
+import targetedGaps from './jee-targeted-gap-drafts.json' with {type:'json'};
+export const targetedGapDrafts=targetedGaps;
 export const twentiethDrafts=twentieth;
 export const nineteenthDrafts=nineteenth;
 export const eighteenthDrafts=eighteenth;
@@ -40,4 +42,4 @@ export const initialDrafts=initial;
 export const openingDrafts=opening;
 export const secondDrafts=second;
 export const thirdDrafts=third;
-export const allDrafts=[...initial,...opening,...second,...third,...fourth,...fifth,...sixth,...seventh,...eighth,...ninth,...tenth,...eleventh,...twelfth,...thirteenth,...fourteenth,...fifteenth,...sixteenth,...seventeenth,...eighteenth,...nineteenth,...twentieth];
+export const allDrafts=[...initial,...opening,...second,...third,...fourth,...fifth,...sixth,...seventh,...eighth,...ninth,...tenth,...eleventh,...twelfth,...thirteenth,...fourteenth,...fifteenth,...sixteenth,...seventeenth,...eighteenth,...nineteenth,...twentieth,...targetedGaps];
