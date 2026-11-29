@@ -190,11 +190,11 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  assert.equal(await particles.count(),3);assert.equal(await sparks.count(),2);
  assert.equal(await motionTab.locator('.sr-hero-orbits .sr-orbit-axis').count(),0);
  assert.equal(await motionTab.locator('.sr-hero-orbits svg > path').count(),0);
- const nucleus=motionTab.locator('.sr-orbit-core');assert.equal(await nucleus.count(),1);assert.equal(await nucleus.getAttribute('r'),'7');assert.equal(await nucleus.evaluate(n=>getComputedStyle(n).fill),'rgb(255, 255, 255)');
+ const nucleus=motionTab.locator('.sr-orbit-core');assert.equal(await nucleus.count(),1);assert.equal(await nucleus.getAttribute('r'),'13');assert.equal(await motionTab.locator('.sr-orbit-halo').getAttribute('r'),'39');assert.equal(await nucleus.evaluate(n=>getComputedStyle(n).fill),'rgb(255, 255, 255)');
  assert.deepEqual(await particles.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).fill)),Array(3).fill('rgb(255, 255, 255)'));
  assert.ok(await particles.evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).filter.includes('drop-shadow'))));
  assert.deepEqual(await tracks.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).color)),Array(3).fill('rgb(255, 255, 255)'));
- for(let i=0;i<3;i++){await links.nth(i).hover();await motionTab.waitForFunction(i=>getComputedStyle(document.querySelectorAll('.sr-orbit-line')[i]).strokeOpacity==='1',i);assert.match(await links.nth(i).getAttribute('href'),/\/sri-rama\/programmes\//);}
+ for(let i=0;i<3;i++){await links.nth(i).hover();await motionTab.waitForFunction(i=>getComputedStyle(document.querySelectorAll('.sr-orbit-line')[i]).strokeOpacity==='1',i);assert.equal(await links.nth(i).getAttribute('href'),['/sri-rama/programmes/jee/','/sri-rama/programmes/neet/','/sri-rama/apply/'][i]);}
  await motionTab.mouse.move(0,0);await links.first().focus();await motionTab.keyboard.press('Tab');
  assert.equal(await links.nth(1).evaluate(el=>el.matches(':focus-visible')),true);
  await motionTab.waitForFunction(()=>getComputedStyle(document.querySelector('.sr-orbit-neet .sr-orbit-line')).strokeOpacity==='1');
@@ -216,14 +216,20 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
  await motionTab.emulateMedia({reducedMotion:'reduce'});
  assert.deepEqual(await travellers.evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).animationName)),['none','none','none']);
  assert.ok(await sparks.evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).animationName==='none'&&Number(getComputedStyle(n).opacity)===0)));
- assert.equal(await motionTab.locator('.sr-hero-paths a').count(),3);
+ assert.deepEqual(await links.allTextContents(),['JEE','NEET','EAPCET (TG & AP)']);
+ assert.equal(await motionTab.locator('.sr-hero-stats strong').innerText(),'9');
+ assert.equal(await motionTab.locator('.sr-hero-campus-link span').innerText(),'Offline campuses across Hyderabad');
+ assert.equal(await motionTab.locator('.sr-hero-campus-link').getAttribute('href'),'/sri-rama/campuses/');
  await motionContext.close();
  // Compact overview only. Measure real layout with motion disabled, no screenshots.
  for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[1440,900]]){
   const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce',serviceWorkers:'block'});const tab=await ctx.newPage();await tab.goto(origin+'/sri-rama/');
-  const layout=await tab.evaluate(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();const hero=box('.sr-hero'),copy=box('.sr-hero .hero-copy'),eyebrow=box('.sr-hero .eyebrow'),panel=box('.sr-hero-graphic'),cta=box('.sr-hero .hero-actions'),stats=box('.sr-hero-stats');return {headingGap:eyebrow.top-hero.top,copyTop:copy.top,panelTop:panel.top,ctaBottom:cta.bottom,panelBottom:panel.bottom,statsBottom:stats.bottom,heroBottom:hero.bottom,scrollWidth:document.documentElement.scrollWidth};});
+  const layout=await tab.evaluate(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();const hero=box('.sr-hero'),copy=box('.sr-hero .hero-copy'),eyebrow=box('.sr-hero .eyebrow'),panel=box('.sr-hero-graphic'),cta=box('.sr-hero .hero-actions'),stats=box('.sr-hero-stats'),art=box('.sr-hero-orbits');const tracks=[...document.querySelectorAll('.sr-orbit-line')].map(n=>n.getBoundingClientRect());const row=[...document.querySelectorAll('.sr-hero-paths a')].map(n=>n.getBoundingClientRect());return {artShare:art.height/panel.height,trackShare:(Math.max(...tracks.map(r=>r.right))-Math.min(...tracks.map(r=>r.left)))/panel.width,programmeRow:row.length===3&&Math.max(...row.map(r=>r.top))-Math.min(...row.map(r=>r.top))<1&&row.every(r=>r.width>0&&r.height>=44),headingGap:eyebrow.top-hero.top,copyTop:copy.top,panelTop:panel.top,ctaBottom:cta.bottom,panelBottom:panel.bottom,statsBottom:stats.bottom,heroBottom:hero.bottom,scrollWidth:document.documentElement.scrollWidth};});
   assert.ok(layout.headingGap>=0&&layout.headingGap<=42,'Hero starts too far below breadcrumb '+width+' '+JSON.stringify(layout));
   assert.ok(layout.scrollWidth<=width+1,'Compact overview overflow '+width);
+  assert.ok(layout.artShare>=.59,'Artwork must occupy at least approximately 60% of tile height '+width+' '+JSON.stringify(layout));
+  assert.ok(layout.trackShare>=.60,'Visible orbit must occupy at least 60% of tile width '+width+' '+JSON.stringify(layout));
+  assert.ok(layout.programmeRow,'Three programme cells on one row '+width);
   if(width>900){assert.ok(Math.abs(layout.copyTop-layout.panelTop)<=2,'Desktop columns not top-aligned '+width);assert.ok(layout.statsBottom<=height,'Desktop stats below first fold '+width+' '+JSON.stringify(layout));assert.ok(layout.ctaBottom<=height,'Desktop CTA below first fold '+width);}
   else{assert.ok(layout.ctaBottom<=layout.panelTop,'Mobile CTA must precede graphic '+width);assert.ok(layout.panelBottom<=layout.heroBottom,'Graphic clipped '+width);}
   await ctx.close();
