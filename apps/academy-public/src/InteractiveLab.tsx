@@ -6,7 +6,7 @@ import './interactive.css';
 type Model='math'|'physics'|'chemistry';
 const models=[{id:'math',name:'Mathematics',label:'Quadratic functions',symbol:'ƒ'},{id:'physics',name:'Physics',label:'Projectile motion',symbol:'↗'},{id:'chemistry',name:'Chemistry',label:'Solution dilution',symbol:'C'}] as const;
 function Control({label,value,min,max,step,unit='',onChange}:{label:string;value:number;min:number;max:number;step:number;unit?:string;onChange:(n:number)=>void}){
- return <label className="lab-control"><span>{label}</span><output>{value.toFixed(step<1?1:0)}{unit}</output><input type="range" min={min} max={max} step={step} value={value} onChange={e=>onChange(Number(e.target.value))}/></label>;
+ return <label className="lab-control"><span>{label}</span><output>{value.toFixed(step<1?1:0)}{unit}</output><input aria-label={label} type="range" min={min} max={max} step={step} value={value} onChange={e=>onChange(Number(e.target.value))}/></label>;
 }
 function PlotGrid(){return <g stroke="currentColor" opacity=".14" fill="none">{[20,60,100,140,180].map(y=><path key={y} d={'M24 '+y+'H336'}/>)}{[24,76,128,180,232,284,336].map(x=><path key={x} d={'M'+x+' 20V180'}/>)}</g>;}
 function Metric({label,value}:{label:string;value:string}){return <div><span>{label}</span><strong>{value}</strong></div>;}
