@@ -24,3 +24,13 @@ test('P08B keeps source attribution separate from funnel and never approves pros
  for(const k of ['requiresNoCase','retainPriorDecision','requiresNewInquiryForRequalification'])assert.equal(m.reopeningPolicy[k],true);
  assert.equal(m.reopeningPolicy.actualQualification,false);assert.equal(m.reopeningPolicy.actualAdmission,false);assert.ok(m.heldGaps.every(x=>b.heldGaps.includes(x)));assert.equal(m.canonicalCrmWrites,false);assert.equal(m.financialWrites,false);
 });
+
+test('P08C pipeline preserves held commands and does not confer business access or admission',()=>{
+ const m=read('../infrastructure/admissions/production/crm-pipeline-review.proposed.json'),b=read('../infrastructure/admissions/production/crm-foundation-review.proposed.json'),v=read('../docs/architecture/EDX_ADMISSIONS_A05_G1C_CONTRACT_MANIFEST.json');
+ assert.equal(m.source.osCommit,b.source.osCommit);assert.equal(m.status,'review-only');assert.equal(m.productionAuthorized,false);assert.equal(m.productionEndpoint,null);assert.equal(m.extensionAllocation,null);
+ assert.deepEqual(m.commandReferences,v.commands.filter(x=>['assignCase','transitionCase','scheduleTask','completeTask'].includes(x.name)).map(x=>({name:x.name,roleIds:x.roleIds,gapRefs:x.gapRefs,availability:'held'})));assert.ok(m.heldGaps.every(x=>b.heldGaps.includes(x)));
+ assert.notEqual(m.authority.physical,m.authority.online);assert.equal(m.authority.requiresCurrentCaseGrant,true);assert.equal(m.authority.grantIssuerEnabled,false);assert.equal(m.authority.actualDelegation,false);
+ assert.equal(m.assignment.roster,'fictional-only');assert.equal(m.assignment.personBinding,false);assert.equal(m.assignment.physicalCampusRequired,true);assert.equal(m.assignment.onlineCampusAllowed,false);assert.equal(m.assignment.historyRetained,true);assert.equal(m.assignment.endsOnClosure,true);assert.equal(m.assignment.reassignWithPendingTasks,false);assert.equal(m.assignment.businessAccess,false);
+ assert.equal(m.tasks.dueDateRevisionHistory,true);assert.equal(m.tasks.communicationSent,false);assert.equal(m.tasks.automaticReminders,false);
+ assert.equal(m.pipeline.caseRecordRemainsHeld,true);assert.equal(m.pipeline.recommendationRequiresCounsellingAndNoPendingTasks,true);assert.equal(m.pipeline.closureRequiresNoPendingTasks,true);assert.equal(m.pipeline.actualAdmission,false);assert.equal(m.pipeline.applicationReady,false);assert.equal(m.canonicalCrmWrites,false);assert.equal(m.financialWrites,false);
+});
