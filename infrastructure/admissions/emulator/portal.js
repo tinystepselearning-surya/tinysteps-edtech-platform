@@ -62,13 +62,14 @@ function clearGovernance(){
 async function refreshInvitation(){
  if(!selected||!grantState?.available)return;
  inviteState=null;$('issueInvite').disabled=true;$('revokeInvite').disabled=true;
+ const activate=document.querySelector('[data-action="activate"]');activate.disabled=true;
  const v=await api('invitation-status',{personId:selected.personId});inviteState=v;$('invitations').hidden=false;
  $('inviteState').textContent='State: '+v.state+(v.deliveryState?' · Delivery: '+v.deliveryState:'')+(v.expired?' · Expired':'');
  const eligible=selected.status==='active'&&selected.loginStatus==='disabled'&&selected.membershipStatus==='active';
  $('issueInvite').disabled=!(eligible&&['not-issued','issued','revoked'].includes(v.state));
  $('revokeInvite').disabled=!(eligible&&['issued','redeeming','revocation-pending'].includes(v.state));
  // Backend is authoritative; UI gating is only a convenience.
- if(v.state!=='not-issued'&&v.state!=='completed')document.querySelector('[data-action="activate"]').disabled=true;
+ activate.disabled=!(eligible&&['not-issued','completed'].includes(v.state));
 }
 async function invitationAction(action){
  if(pending){status('Resolve the last uncertain command before changing invitations.');return;}
