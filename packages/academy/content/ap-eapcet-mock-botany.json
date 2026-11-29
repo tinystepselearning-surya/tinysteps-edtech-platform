@@ -465,15 +465,15 @@
     "conceptId": "ap26-botany-inheritance-topic-2",
     "subject": "botany",
     "difficulty": "application",
-    "stem": "In codominance, an individual with IᴬIᴮ blood-group genotype expresses what phenotype?",
+    "stem": "In a hypothetical plant, alleles R and W are codominant for petal markings. What phenotype is expected in an RW heterozygote?",
     "options": [
-      "A only",
-      "B only",
-      "O",
-      "AB"
+      "Only red markings",
+      "Only white markings",
+      "No markings",
+      "Both red and white markings expressed distinctly"
     ],
     "answer": 3,
-    "solution": "Both alleles produce their corresponding antigen; neither masks the other.",
+    "solution": "Codominance means both allelic traits are expressed distinctly in the heterozygote; neither allele masks the other.",
     "type": "single-correct-mcq",
     "origin": "original-academy-draft",
     "review": "pending",
