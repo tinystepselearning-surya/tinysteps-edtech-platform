@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "phase": "18.7B.1",
+  "date": "2026-11-29",
+  "baseline": "0a07ff995e7d6f96b6d63c373caef3072b16ebca",
+  "baselineCI": 46238375304,
+  "method": "AI-assisted re-derivation from problem premises, comparison to existing keys and manual option-by-option rationale revision; not independent human faculty review. Source and revised records compared by ID, excluding only stem, solution and rationale fields.",
+  "counts": {
+    "questions": 459,
+    "lessons": 180,
+    "reviewedQuestions": 57,
+    "numericExpectedChecks": 39,
+    "mcqExpectedChecks": 18,
+    "previousDisjointExpectedChecks": 111,
+    "combinedDocumentedExpectedChecks": 168,
+    "changedStems": 16,
+    "changedKeys": 0,
+    "changedChoiceTexts": 0,
+    "changedQuestionIds": 0,
+    "shortSolutionsBefore": 255,
+    "shortSolutionsAfter": 198,
+    "shortRationaleQuestionsBefore": 175,
+    "shortRationaleQuestionsAfter": 157,
+    "shortRationalesBefore": 534,
+    "shortRationalesAfter": 472,
+    "bareCorrectBefore": 143,
+    "bareCorrectAfter": 126,
+    "formulaCorrections": 3,
+    "modelCorrections": 1
+  },
+  "scope": [
+    {
+      "batch": "fifth",
+      "questions": 18
+    },
+    {
+      "batch": "sixth",
+      "questions": 18
+    },
+    {
+      "batch": "seventh",
+      "questions": 18
+    },
+    {
+      "id": "q-matter-wave-momentum",
+      "questions": 1
+    },
+    {
+      "id": "q-refraction-critical-angle",
+      "questions": 1
+    },
+    {
+      "id": "q-bridge-resistance-observation",
+      "questions": 1
+    }
+  ],
+  "findings": [
+    {
+      "id": "A17-01",
+      "status": "open",
+      "reason": "No fresh official atomic subtopic reconciliation or faculty signoff."
+    },
+    {
+      "id": "A17-02",
+      "status": "partial",
+      "reason": "57 additional explicit expected-answer checks; documented nonoverlapping total 168. Not a complete independent faculty review."
+    },
+    {
+      "id": "A17-03",
+      "status": "open",
+      "reason": "No new scored questions or concept mappings; depth unchanged."
+    },
+    {
+      "id": "A17-04",
+      "status": "partial",
+      "reason": "57 flagged solutions and 18 flagged MCQs remediated; 198 short solutions and 157 MCQs with short rationales remain."
+    },
+    {
+      "id": "A17-05",
+      "status": "targeted-pair-remediated",
+      "reason": "Physics item now requires kinetic energy to momentum derivation, rather than directly repeating Chemistry momentum premise; full semantic-family policy remains open under A17-07."
+    },
+    {
+      "id": "A17-06",
+      "status": "targeted-items-remediated",
+      "reason": "All three listed stems clarified; additional assumptions improved in 12 other stems including odd-power indexing, dilute colligative approximation and gravitational potential energy."
+    },
+    {
+      "id": "A17-07",
+      "status": "open",
+      "reason": "No paper-planner or inventory changes."
+    },
+    {
+      "id": "A17-08",
+      "status": "targeted-items-remediated",
+      "reason": "Three canonical formula entries corrected; same IDs and count, derived cards inherit changes."
+    },
+    {
+      "id": "A17-09",
+      "status": "implemented-test-pending",
+      "reason": "Signed-zero argument normalised; regression assertions added."
+    },
+    {
+      "id": "A17-10",
+      "status": "open",
+      "reason": "No new cards or models and full scientific visual audit outstanding."
+    }
+  ],
+  "verification": {
+    "sourceReadback": true,
+    "keysPreserved": true,
+    "metadataPreserved": true,
+    "integratedCI": "pending at report creation",
+    "currentCycleVerified": false,
+    "facultyApproved": false,
+    "publicationReady": false,
+    "productionDeployment": false,
+    "merge": false
+  },
+  "test": "tests/academy-phase18-7b-remediation.test.mjs"
+}
