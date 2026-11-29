@@ -11,7 +11,7 @@ import {seedCanonicalPilot} from './seed-canonical-pilot.mjs';
 test('canonical workspace: reservation to archived record, proof, reconciliation and permissions held',{timeout:120000},async()=>{
  const env=openStaffEmulator();let server,browser;
  const origin='http://127.0.0.1:4178',email='sample-canonical-owner@example.invalid',password=randomUUID(),mailboxKey=randomUUID(),staffEmail='sample-canonical-workspace@example.invalid';
- const waitText=(page,id,part)=>page.waitForFunction(({id,part})=>document.getElementById(id)?.textContent.includes(part),{id,part});
+ const waitText=async(page,id,part)=>{try{await page.waitForFunction(({id,part})=>document.querySelector('main').getAttribute('aria-busy')!=='true'&&document.getElementById(id)?.textContent.includes(part),{id,part});}catch(e){throw Error('Expected '+id+' to contain '+part+'; current status: '+await page.locator('#status').textContent()+'; observed: '+await page.locator('#'+id).textContent(),{cause:e});}};
  try{
   const {idToken}=await seedCanonicalPilot(env,{email,password});
   const mailbox=createCanonicalReviewMailbox(mailboxKey);
@@ -21,6 +21,9 @@ test('canonical workspace: reservation to archived record, proof, reconciliation
   assert.equal((await post('list',{limit:8,after:null})).status,403);
   assert.equal((await post('list',{limit:8,after:null},idToken,'https://example.invalid')).status,403);
   assert.equal((await post('list',{limit:9,after:null},idToken)).status,403);
+  assert.deepEqual(await service.workspaceSession(idToken),{authenticated:true,activationReviewEnabled:true,invitationReviewEnabled:true,productionAuthorized:false});
+  const defaultService=createCanonicalStaffService(env);
+  assert.deepEqual(await defaultService.workspaceSession(idToken),{authenticated:true,activationReviewEnabled:false,invitationReviewEnabled:false,productionAuthorized:false});
   assert.equal((await post('accept',{email:staffEmail,mailboxKey:'wrong'})).status,403);
   const tooling=process.env.EDX_BROWSER_TOOL_DIR;assert.ok(tooling);
   const {chromium}=await import(pathToFileURL(resolve(tooling,'node_modules/playwright/index.mjs')).href);
@@ -43,7 +46,10 @@ test('canonical workspace: reservation to archived record, proof, reconciliation
   const user=await env.auth.getUserByEmail(staffEmail);assert.equal(user.disabled,true);assert.equal(user.emailVerified,false);
   await env.auth.updateUser(user.uid,{emailVerified:true,password:randomUUID()});
   await p.locator('#activate').click();await waitText(p,'meta','State: active-no-role');
-  await p.locator('#preview').click();await waitText(p,'permissionResult','Assignment held');
+  await p.locator('#role').selectOption('academy-counsellor');assert.equal(await p.locator('#funnel').inputValue(),'online');
+  await p.locator('#role').selectOption('branch-counsellor');assert.equal(await p.locator('#funnel').inputValue(),'physical');
+  await p.locator('#role').selectOption('acquisition');
+  await p.locator('#preview').click();await waitText(p,'permissionResult','Candidate commands:');assert.match(await p.locator('#permissionResult').textContent(),/Assignment held.*No access granted/);
   await p.locator('#reconcile').click();await waitText(p,'reconcileResult','consistent-observation');
   await p.locator('#audit').click();await waitText(p,'auditEvents','staff-review-');
   await p.locator('#search').fill('does-not-match');await waitText(p,'directory','No matching');await p.locator('#search').fill('');
