@@ -702,6 +702,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
      need(!await get(tx,campusNames,nameKey));need((await tx.get(db.collection('campuses').where('organisationId','==',org.organisationId).where('name','==',input.name).limit(1))).empty);
     }
    }
+   if(input.action==='archive')need((await tx.get(db.collection(planning).where('campusId','==',v.campusId).limit(1))).empty);
    const state=input.action==='archive'?'archived':input.action==='review-readiness'?'activation-held':'draft',result={campusId:v.campusId,state,status:'inactive',revision:m.revision+1};
    // Keep prior name reservations as historical aliases; no reuse or physical deletion.
    if(nameKey!==m.nameKey)tx.create(ref(campusNames,nameKey),{tenantId:a.tenantId,organisationId:org.organisationId,campusId:v.campusId});
@@ -835,11 +836,118 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    }else{
     const parent=await get(tx,academicDrafts,v.programmeDraftId);need(draftScope(parent,a,input)&&parent.kind==='programme'&&parent.state!=='archived');
    }
+   if(input.action==='archive'&&v.kind==='course')need((await tx.get(db.collection(planning).where('courseDraftId','==',v.draftId).limit(1))).empty);
    const result={draftId:v.draftId,kind:v.kind,state:input.action==='archive'?'archived':'review-held',revision:v.revision+1,productionAuthorized:false};
    tx.update(ref(academicDrafts,v.draftId),{state:result.state,revision:result.revision});
    tx.create(ref(academicReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint,result});
    audit(tx,a,v.draftId,'academic-review-'+result.state,auditId);return result;
   });
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft});
+ // P07B: independent planning grants and review-only academic year / offering / intake records.
+ const planning='reviewAcademicPlanningDrafts',planningKeys='reviewAcademicPlanningKeys',planningReceipts='reviewAcademicPlanningReceipts';
+ const planKind=x=>['year','offering','intake'].includes(x);
+ const safeInt=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+ const planFormats=['day','semi-residential','residential-non-ac','residential-ac','residential-semi-ac'];
+ const planScope=(a,input)=>hash(JSON.stringify([a.tenantId,input.organisationId,input.channel]));
+ async function planningContext(tx,t,input){
+  const {a,g,org}=await academicContext(tx,t,input),permission='academic-planning-'+input.channel+'-review';
+  const p=await get(tx,'reviewAcademicPlanningGrants',hash(JSON.stringify([a.personId,a.tenantId,input.organisationId,permission])));
+  need(p?.kind==='academic-planning-review'&&p.permission===permission&&p.status==='active'&&p.actorPersonId===a.personId&&p.tenantId===a.tenantId&&p.organisationId===input.organisationId&&p.staffGrantRevision===a.revision&&p.catalogueGrantRevision===g.revision&&revision(p.revision));
+  return {a,p,org,scopeKey:planScope(a,input)};
+ }
+ async function planningRecord(tx,a,input,id,kind){
+  const v=await get(tx,planning,id);
+  need(v?.draftId===id&&draftScope(v,a,input)&&v.scopeKey===planScope(a,input)&&v.kind===kind&&revision(v.revision)&&['draft','review-held','archived'].includes(v.state));
+  return v;
+ }
+ async function offeringDependencies(tx,a,input,data){
+  const year=await planningRecord(tx,a,input,data.yearDraftId,'year');
+  const course=await get(tx,academicDrafts,data.courseDraftId);
+  need(year.state!=='archived'&&course?.draftId===data.courseDraftId&&draftScope(course,a,input)&&course.kind==='course'&&['draft','review-held'].includes(course.state));
+  const programme=await get(tx,academicDrafts,course.programmeDraftId);
+  need(programme?.draftId===course.programmeDraftId&&draftScope(programme,a,input)&&programme.kind==='programme'&&['draft','review-held'].includes(programme.state));
+  if(input.channel==='physical'){
+   const campus=await get(tx,'campuses',data.campusId),master=await get(tx,campusMasters,data.campusId);
+   need(campus?.campusId===data.campusId&&campus.tenantId===a.tenantId&&campus.organisationId===input.organisationId&&campus.status==='inactive'&&master?.campusId===data.campusId&&sameScope(master,campus)&&['draft','activation-held'].includes(master.state));
+  }else need(data.campusId===null&&data.studyFormat==='online');
+  return {year,course};
+ }
+ async function intakeDependencies(tx,a,input,data){
+  const offering=await planningRecord(tx,a,input,data.offeringDraftId,'offering');need(offering.state!=='archived');
+  const {year}=await offeringDependencies(tx,a,input,offering);
+  // Admission planning can precede teaching. Dates are inclusive local calendar days.
+  need(data.admissionStartDay>=String(year.startYear-1)+'-01-01'&&data.admissionEndDay<=year.endDay);
+  return {offering,year};
+ }
+ const planResult=v=>({draftId:v.draftId,kind:v.kind,state:v.state,revision:v.revision,productionAuthorized:false});
+ async function createPlanningDraft(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','channel','expectedGrantRevision','kind','data'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&channelOk(input.channel)&&revision(input.expectedGrantRevision)&&planKind(input.kind));
+  const d=input.data;
+  if(input.kind==='year')need(exact(d,['startYear','endYear','startDay','endDay'])&&safeInt(d.startYear,2001,2098)&&d.endYear===d.startYear+1&&validDay(d.startDay)&&validDay(d.endDay)&&d.startDay.slice(0,4)===String(d.startYear)&&d.endDay.slice(0,4)===String(d.endYear));
+  if(input.kind==='offering')need(exact(d,['yearDraftId','courseDraftId','campusId','studyFormat','durationMinutes','maxStudentsPerSession'])&&uuid(d.yearDraftId)&&uuid(d.courseDraftId)&&(input.channel==='physical'?uuid(d.campusId)&&planFormats.includes(d.studyFormat):d.campusId===null&&d.studyFormat==='online')&&safeInt(d.durationMinutes,1,720)&&safeInt(d.maxStudentsPerSession,1,1000));
+  if(input.kind==='intake')need(exact(d,['offeringDraftId','admissionStartDay','admissionEndDay','proposedCapacity'])&&uuid(d.offeringDraftId)&&validDay(d.admissionStartDay)&&validDay(d.admissionEndDay)&&d.admissionStartDay<=d.admissionEndDay&&safeInt(d.proposedCapacity,1,10000));
+  const draftId=randomUUID(),auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,p,scopeKey}=await planningContext(tx,t,input);need(p.revision===input.expectedGrantRevision);
+   const key=hash(JSON.stringify([a.personId,scopeKey,'plan-create',input.requestId])),fingerprint=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.kind,Object.keys(d).sort().map(k=>[k,d[k]])])),old=await get(tx,planningReceipts,key);
+   if(old){need(receiptMatches(old,a,fingerprint)&&old.scopeKey===scopeKey&&uuid(old.result?.draftId));return old.result;}
+   let natural;
+   if(input.kind==='year'){
+    natural=[d.startYear];
+    // The adjacent start-year slots cover every possible overlap for a two-calendar-year period.
+    for(const n of [d.startYear-1,d.startYear+1]){
+     const adjacent=await get(tx,planningKeys,hash(JSON.stringify([scopeKey,'year',n])));
+     if(adjacent){const y=await planningRecord(tx,a,input,adjacent.draftId,'year');need(y.endDay<d.startDay||y.startDay>d.endDay);}
+    }
+   }else if(input.kind==='offering'){
+    await offeringDependencies(tx,a,input,d);natural=[d.yearDraftId,d.courseDraftId,d.campusId,d.studyFormat];
+   }else{
+    await intakeDependencies(tx,a,input,d);natural=[d.offeringDraftId];
+   }
+   const nameKey=hash(JSON.stringify([scopeKey,input.kind,...natural]));need(!await get(tx,planningKeys,nameKey));
+   const v={...d,draftId,tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey,kind:input.kind,state:'draft',revision:1};
+   const result=planResult(v);
+   tx.create(ref(planning,draftId),v);tx.create(ref(planningKeys,nameKey),{draftId,scopeKey,kind:input.kind});
+   tx.create(ref(planningReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint,result});
+   audit(tx,a,draftId,'academic-planning-'+input.kind+'-created',auditId);return result;
+  });
+ }
+ async function planningOverview(token,input){
+  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','kind','limit','after'])&&uuid(input.organisationId)&&channelOk(input.channel)&&planKind(input.kind)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a,p,scopeKey}=await planningContext(tx,t,input);
+   let q=db.collection(planning).where('scopeKey','==',scopeKey).where('kind','==',input.kind).orderBy('__name__');
+   if(input.after){await planningRecord(tx,a,input,input.after,input.kind);q=q.startAfter(ref(planning,input.after));}
+   const rows=await tx.get(q.limit(input.limit+1)),drafts=rows.docs.slice(0,input.limit).map(row=>{
+    const v=row.data();need(v.draftId===row.id&&draftScope(v,a,input)&&v.kind===input.kind&&v.scopeKey===scopeKey&&revision(v.revision)&&['draft','review-held','archived'].includes(v.state));
+    const base=planResult(v);
+    if(v.kind==='year')return {...base,startYear:v.startYear,endYear:v.endYear,startDay:v.startDay,endDay:v.endDay};
+    if(v.kind==='offering')return {...base,yearDraftId:v.yearDraftId,courseDraftId:v.courseDraftId,campusId:v.campusId,studyFormat:v.studyFormat,durationMinutes:v.durationMinutes,maxStudentsPerSession:v.maxStudentsPerSession};
+    return {...base,offeringDraftId:v.offeringDraftId,admissionStartDay:v.admissionStartDay,admissionEndDay:v.admissionEndDay,proposedCapacity:v.proposedCapacity,confirmedCapacity:null,availableSeats:null,admissionsOpen:false};
+   });
+   return {drafts,grantRevision:p.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function reviewPlanningDraft(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','channel','expectedGrantRevision','kind','draftId','expectedRevision','action','proposedCapacity'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&channelOk(input.channel)&&revision(input.expectedGrantRevision)&&planKind(input.kind)&&uuid(input.draftId)&&revision(input.expectedRevision)&&['review-readiness','archive','revise-capacity'].includes(input.action)&&(input.action==='revise-capacity'?input.kind==='intake'&&safeInt(input.proposedCapacity,1,10000):input.proposedCapacity===null));
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,p,scopeKey}=await planningContext(tx,t,input);need(p.revision===input.expectedGrantRevision);
+   const v=await planningRecord(tx,a,input,input.draftId,input.kind),key=hash(JSON.stringify([a.personId,scopeKey,'plan-lifecycle',input.requestId])),fingerprint=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.kind,input.draftId,input.expectedRevision,input.action,input.proposedCapacity])),old=await get(tx,planningReceipts,key);
+   if(old){need(receiptMatches(old,a,fingerprint)&&old.scopeKey===scopeKey&&old.result?.draftId===v.draftId);return old.result;}
+   need(v.revision===input.expectedRevision&&['draft','review-held'].includes(v.state)&&(input.action!=='review-readiness'||v.state==='draft'));
+   if(input.action==='archive'){
+    if(v.kind==='year'||v.kind==='offering')need((await tx.get(db.collection(planning).where(v.kind==='year'?'yearDraftId':'offeringDraftId','==',v.draftId).limit(1))).empty);
+   }else if(v.kind==='offering')await offeringDependencies(tx,a,input,v);
+   else if(v.kind==='intake')await intakeDependencies(tx,a,input,v);
+   if(input.action==='revise-capacity')need(v.proposedCapacity!==input.proposedCapacity);
+   const changes={state:input.action==='archive'?'archived':input.action==='review-readiness'?'review-held':'draft',revision:v.revision+1};
+   if(input.action==='revise-capacity')changes.proposedCapacity=input.proposedCapacity;
+   const result=planResult({...v,...changes});
+   tx.update(ref(planning,v.draftId),changes);
+   tx.create(ref(planningReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint,result});
+   audit(tx,a,v.draftId,'academic-planning-'+input.action,auditId);return result;
+  });
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft});
 }
