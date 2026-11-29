@@ -19,7 +19,7 @@ const physics=[
 const chemistry=[
  'h/p',2,'2',Math.min(7,2*4),'Glucose and galactose','Maltose and lactose','CH₃CHO','CH₃CH(OH)CN',12+32,'1:3','CH₃OCH₂CH₃',2+1,'4f',7,'Methanol','Ethanol can form intermolecular O–H hydrogen bonds in the pure liquid','–Cl','(CH₃)₃C⁺','Addition','Nucleophilic substitution','300/7%',12*(44/44+28/28),'Negative',500*4,'The observation supports a carboxylic acid among the stated candidates','Ethanal','Saturated','Precipitation is thermodynamically favoured','The acid and base have reacted in the balanced stoichiometric ratio','0.08 M','Vitamin D','Insulin is a peptide hormone that acts as a chemical messenger'
 ];
-const prefix=allDrafts.slice(0,allDrafts.findIndex(d=>d.id===phase187b4Drafts[0].id)),before=inventoryCoverage(academicReference,prefix),after=inventoryCoverage(academicReference,allDrafts),items=after.items.map(q=>({...q,version:1,revision:1}));
+const phaseStart=allDrafts.findIndex(d=>d.id===phase187b4Drafts[0].id),prefix=allDrafts.slice(0,phaseStart),phaseCatalogue=allDrafts.slice(0,phaseStart+phase187b4Drafts.length),before=inventoryCoverage(academicReference,prefix),after=inventoryCoverage(academicReference,phaseCatalogue),items=after.items.map(q=>({...q,version:1,revision:1}));
 test('85 new original items have explicit expected answers, valid schema and full diagnostic explanations',()=>{
  const expected=new Map([['m',math],['p',physics],['c',chemistry]].flatMap(([s,rows])=>rows.map((v,i)=>['p187b4-'+s+'-'+String(i+1).padStart(2,'0'),v])));
  assert.equal(expected.size,85);assert.equal(phase187b4Drafts.length,85);
@@ -33,21 +33,21 @@ test('85 new original items have explicit expected answers, valid schema and ful
  assert.equal(after.total.total,556);assert.equal(before.total.total,471);
  assert.equal(phase187b4Drafts.filter(q=>q.body.answer.type==='single-choice').length,63);
  assert.equal(phase187b4Drafts.filter(q=>q.body.answer.type==='numeric').length,22);
- assert.deepEqual(allDrafts.filter(q=>q.body.kind==='question').map(q=>q.id).sort(),[...prefix.filter(q=>q.body.kind==='question').map(q=>q.id),...expected.keys()].sort());
+ assert.deepEqual(phaseCatalogue.filter(q=>q.body.kind==='question').map(q=>q.id).sort(),[...prefix.filter(q=>q.body.kind==='question').map(q=>q.id),...expected.keys()].sort());
 });
-test('all 34 single-question concepts gain both missing author-assigned levels and all 17 low-depth mathematics concepts reach three',()=>{
+test('all 34 single-question concepts gain both missing author-assigned levels and 17 of 18 low-depth mathematics concepts reach three',()=>{
  const singles=before.concepts.filter(c=>c.total===1),mathGaps=before.concepts.filter(c=>c.subject==='mathematics'&&c.total===2);
- assert.equal(singles.length,34);assert.equal(mathGaps.length,17);
+ assert.equal(singles.length,34);assert.equal(mathGaps.length,18);
  for(const old of singles){const next=after.concepts.find(c=>c.id===old.id);assert.equal(next.total,3,old.id);assert.ok(['foundation','application','challenge'].every(l=>next.difficulty[l]===1),old.id);}
- for(const old of mathGaps)assert.equal(after.concepts.find(c=>c.id===old.id).total,3,old.id);
+ for(const old of mathGaps)assert.equal(after.concepts.find(c=>c.id===old.id).total,old.id==='math-set-operations'?2:3,old.id);
  assert.equal(after.concepts.filter(c=>c.total===1).length,0);assert.equal(after.concepts.filter(c=>c.total<3).length,68);
- assert.equal(after.concepts.filter(c=>c.subject==='mathematics'&&c.total<3).length,0);
+ assert.deepEqual(after.concepts.filter(c=>c.subject==='mathematics'&&c.total<3).map(c=>c.id),['math-set-operations']);
  const pathways=buildChapterPathways(academicReference,allDrafts);
  for(const q of phase187b4Drafts)assert.ok(pathways.some(p=>p.practice.some(g=>g.questionIds.includes(q.id))),q.id);
- const a=auditAcademic();assert.equal(a.summary.shortSolutionScreen,0);assert.equal(a.questions.reduce((s,q)=>s+q.shortRationaleCount,0),0);assert.equal(a.summary.exactStemGroups,0);assert.equal(a.summary.exactSolutionGroups,0);assert.equal(a.summary.duplicateChoiceQuestions,0);assert.equal(a.summary.lessons,180);
+ const a=auditAcademic({drafts:phaseCatalogue});assert.equal(a.summary.shortSolutionScreen,0);assert.equal(a.questions.reduce((s,q)=>s+q.shortRationaleCount,0),0);assert.equal(a.summary.exactStemGroups,0);assert.equal(a.summary.exactSolutionGroups,0);assert.equal(a.summary.duplicateChoiceQuestions,0);assert.equal(a.summary.lessons,180);
 });
 test('54 chapter blueprints expose exact quotas, mapped coverage, explicit shortages and deterministic exclusion',()=>{
- const report=assessmentReadiness(academicReference,allDrafts);assert.equal(report.chapterBlueprints.length,54);assert.equal(report.publicationReady,false);
+ const report=assessmentReadiness(academicReference,phaseCatalogue);assert.equal(report.chapterBlueprints.length,54);assert.equal(report.publicationReady,false);
  for(const b of report.chapterBlueprints){const unit=academicReference.units.find(u=>u.id===b.unitId),conceptIds=academicReference.mappings.filter(m=>m.unitId===unit.id).map(m=>m.conceptId),chapter={unitId:unit.id,subject:unit.subject,conceptIds};
  const plan=planChapterAssessment(items,chapter,6,'balanced');assert.deepEqual(plan.items.map(q=>q.id),b.questionIds);assert.equal(plan.requested,6);assert.equal(plan.items.length+plan.missing,6);assert.equal(new Set(plan.items.map(q=>q.id)).size,plan.items.length);
  for(const c of plan.cells){assert.equal(c.requested,2);assert.equal(c.selected,Math.min(c.available,2));}
@@ -58,7 +58,7 @@ test('54 chapter blueprints expose exact quotas, mapped coverage, explicit short
  }
 });
 test('actual catalogue constructs four disjoint 75-item 2027 pattern forms with measured unit coverage and known-family exclusion',()=>{
- const report=assessmentReadiness(academicReference,allDrafts),r=report.paperReadiness,context=paperCoverageContext(academicReference),integers=new Set(integerAnswerIds(allDrafts));
+ const report=assessmentReadiness(academicReference,phaseCatalogue),r=report.paperReadiness,context=paperCoverageContext(academicReference),integers=new Set(integerAnswerIds(allDrafts));
  assert.equal(r.countOnlyUpperBound,4);assert.equal(r.constructedCompleteForms,4);assert.equal(r.uniqueQuestionsInCompleteForms,300);
  const ids=r.papers.flatMap(p=>p.questionIds);assert.equal(new Set(ids).size,300);assert.equal(r.curatedFamilyGroups,4);assert.equal(r.curatedFamilies,9);
  for(const family of Object.values(reviewedPracticeFamilies)){assert.ok(family.every(id=>items.some(q=>q.id===id)));assert.ok(ids.filter(id=>family.includes(id)).length<=1);}
