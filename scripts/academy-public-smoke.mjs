@@ -44,7 +44,7 @@ try{
  await page.setViewportSize({width:320,height:720});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Home narrow mobile overflow');
  await page.setViewportSize({width:1440,height:900});await page.emulateMedia({reducedMotion:'no-preference'});await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'Question bank'}).click();
  const bank=page.getByRole('region',{name:'Question bank'});await bank.getByRole('heading',{name:'JEE Main question bank',level:1}).waitFor();assert.match(await bank.innerText(),/628 matching questions/);
- await bank.getByLabel('Maximum questions').selectOption('5');await bank.getByRole('button',{name:'Prepare selected practice'}).click();
+ await bank.getByLabel('Bank subject').selectOption('physics');assert.match(await bank.getByRole('status').innerText(),/234 matching questions/);await bank.getByRole('button',{name:'Reset filters'}).click();assert.match(await bank.getByRole('status').innerText(),/628 matching questions/);await bank.getByLabel('Maximum questions').selectOption('5');await bank.getByRole('button',{name:'Prepare selected practice'}).click();
  const practice=page.getByRole('region',{name:'Practice assessment lab'});await practice.getByRole('button',{name:'Start sample practice'}).click();
  await practice.getByText(/Saved 0 responses/).waitFor();
  const focus=page.getByRole('button',{name:'Focus mode',exact:true});await focus.click();assert.equal(await focus.getAttribute('aria-pressed'),'true');await practice.getByText(/Saved 0 responses/).waitFor();await focus.click();assert.equal(await focus.getAttribute('aria-pressed'),'false');
@@ -55,7 +55,7 @@ try{
  assert.match(await page.locator('main').innerText(),/Practise without hints/);
  const activeBanner=page.getByRole('complementary',{name:'Active assessment'});await activeBanner.getByRole('link',{name:'Resume practice',exact:true}).waitFor();assert.match(await activeBanner.innerText(),/Practice in progress/);
  assert.equal(await page.getByRole('navigation',{name:'Academy website navigation'}).getByRole('link',{name:'JEE Main',exact:true}).getAttribute('aria-current'),'page');
- assert.equal(await page.evaluate(()=>document.activeElement?.id),'academy-main');
+ await page.waitForFunction(()=>document.activeElement?.id==='academy-main');
  await page.getByRole('heading',{name:'Original 2027-pattern practice',exact:true}).waitFor();
  await page.screenshot({path:'release-evidence/academy-public-visuals/jee-programme-desktop.png',fullPage:true,animations:'disabled'});
 
@@ -96,7 +96,7 @@ try{
  await page.setViewportSize({width:390,height:844});await page.screenshot({path:'release-evidence/academy-public-visuals/jee-programme-mobile.png',fullPage:true,animations:'disabled'});
  const nav=page.getByRole('navigation',{name:'Academy website navigation'});await nav.getByRole('link',{name:'Study materials',exact:true}).click();
  const directory=page.getByRole('region',{name:'Study material directory'});await directory.getByRole('status').waitFor();assert.match(await directory.getByRole('status').innerText(),/54 matching chapters/);
- await directory.getByLabel('Search chapters or concepts').fill('electrostatics');assert.match(await directory.getByRole('status').innerText(),/1 matching chapters/);
+ await directory.getByLabel('Study subject').selectOption('physics');await directory.getByLabel('Search chapters or concepts').fill('electrostatics');assert.match(await directory.getByRole('status').innerText(),/1 matching chapters/);
  const card=directory.locator('.directory-card');await card.getByText(/Explore \d+ lessons/).click();assert.ok(await card.locator('details[open] button').first().isVisible());
  await page.screenshot({path:'release-evidence/academy-public-visuals/directory-mobile.png',fullPage:false,animations:'disabled'});
  await directory.getByRole('button',{name:'Reset filters'}).click();assert.match(await directory.getByRole('status').innerText(),/54 matching chapters/);
