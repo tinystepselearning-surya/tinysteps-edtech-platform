@@ -7,8 +7,8 @@ import {pathToFileURL} from 'node:url';
 
 export const origin='https://academy.tinystepslearning.com';
 // Pin to the independently CI-verified premium landing release now observed on Hosting.
-export const accepted='711fb9b5a502de6a2c8b664576f2312138d66c2a';
-export const acceptedRun=46291007069;
+export const accepted='f09ebc6c39ed9f539f4a399a8aec4d37e2d5183d';
+export const acceptedRun=46294856400;
 export function integrityGate(summary,expectedFiles){return summary.fetchFailures===0&&summary.critical===0&&summary.matchingFiles===expectedFiles;}
 const sha=b=>createHash('sha256').update(b).digest('hex');
 export function historicalBaseline(path,bytes){
@@ -20,12 +20,6 @@ export function historicalBaseline(path,bytes){
   const corrected=Buffer.concat([bytes.subarray(0,at),replacement,bytes.subarray(at+old.length)]);
   assert.equal(sha(corrected),'e600cb1797576359d68d2653ceec5a0b0d34e6750e0f32956e1e02affacd831a');
   return {bytes:corrected,reason:'Single verified historical SVG coordinate digit; no other bytes changed',original};
- }
- if(path==='/sitemap.xml'){
-  assert.equal(original,'0990c8ad4d134bd25df2fc1126141c25bb1d920834fd90f28328a323c7ee657d');
-  let count=0;const corrected=Buffer.from(bytes.toString('utf8').replace(/(<url><loc>[^<]+<\/loc>)(?!<\/url>)/g,(_,entry)=>{count++;return entry+'</url>';}));
-  assert.equal(count,8);assert.equal(sha(corrected),'e31b7226806d6cd7b5c08f0505bb6604021941c06b5134a44fe9514592b75252');
-  return {bytes:corrected,reason:'Eight precisely reconstructed missing URL closing tags; unchanged URL set',original};
  }
  return {bytes,reason:null,original};
 }
@@ -118,9 +112,7 @@ export async function audit(release,out){
  assertExactInventory(scan(root),manifest.files.map(f=>f.path));
  const policy=config.hosting.headers.find(h=>h.source==='**').headers.find(h=>h.key==='Content-Security-Policy').value;
  const originalSitemap=readFileSync(join(root,'sitemap.xml'));
- const correctedSitemap=historicalBaseline('/sitemap.xml',originalSitemap).bytes.toString('utf8');
- const indexed=new Set(strictSitemap(correctedSitemap));
- assert.deepEqual([...indexed],sitemap(originalSitemap.toString('utf8')),'Historical sitemap repair changed URL membership');
+ const indexed=new Set(strictSitemap(originalSitemap.toString('utf8')));
  assert.equal(indexed.size,185);
  const paths=new Set(manifest.files.map(f=>route(f.path)));
  const report={mode:'READ_ONLY_PRODUCTION_OBSERVATION',origin,acceptedSource:accepted,acceptedWorkflowRun:acceptedRun,observedAt:new Date().toISOString(),expected:{files:831,routes:786,indexable:185},rows:[],findings:[],academicApproval:false,automaticIndexPromotion:false,deployAuthorized:false};
