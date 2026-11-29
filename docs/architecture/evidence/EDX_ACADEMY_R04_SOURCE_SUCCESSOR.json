@@ -1,8 +1,8 @@
 {
   "scope": "ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT",
   "priorAcceptedSource": "702f5ef48c56b237a36ab40b3550f7f9fee26536",
-  "baselineMain": "0b3efd7e85ee62ff248b1b2930e08ac97632da22",
-  "baselineTree": "75c59f2949abaee50eaaff10f6805a2bc72dc206",
+  "baselineMain": "686f6f084d1fc04b1e953148d43d9cb45fb0d30f",
+  "baselineTree": "d102444a24f21c2cb3a512eafc817ce101dc695c",
   "priorAcceptedChanges": [
     ".github/pull_request_template.md",
     ".github/workflows/academy-responsive.yml",

@@ -58,11 +58,30 @@ export function evaluatePage({path,html,header,indexed}){
 }
 export function assertExactInventory(actual,expected){assert.equal(new Set(actual).size,actual.length,'duplicate actual path');assert.equal(new Set(expected).size,expected.length,'duplicate manifest path');assert.deepEqual([...actual].sort(),[...expected].sort(),'artifact inventory mismatch');}
 function scan(root){const names=[];function visit(d){for(const n of readdirSync(d).sort()){const p=join(d,n),s=lstatSync(p);assert.ok(!s.isSymbolicLink(),p);if(s.isDirectory())visit(p);else{assert.ok(s.isFile());names.push(relative(root,p).split(sep).join('/'));}}}visit(root);return names;}
+// Retry only a mismatched expected file, and require two consecutive exact responses.
+// Keep the original failure evidence; never accept a different digest as equivalent.
+export async function recheckFile(path,initial,expectedHash,request,delay=()=>Promise.resolve()){
+ const summarize=res=>({status:res.status??null,sha256:res.body?sha(res.body):null,csp:res.csp??null,error:res.error??null,headers:res.diagnostics??{}});
+ const attempts=[summarize(initial)];
+ if(attempts[0].sha256===expectedHash||initial.status!==200)return {response:initial,attempts,converged:false};
+ let consecutive=0,last=initial;
+ for(let i=0;i<4;i++){
+  await delay();last=await request(path);attempts.push(summarize(last));
+  if(last.status===200&&sha(last.body)===expectedHash&&last.csp===initial.csp)consecutive++;else consecutive=0;
+  if(consecutive===2)return {response:last,attempts,converged:true};
+ }
+ return {response:initial,attempts,converged:false,last};
+}
+export function byteDifference(expected,actual){
+ let start=0;while(start<Math.min(expected.length,actual.length)&&expected[start]===actual[start])start++;
+ let end=0;while(end<Math.min(expected.length,actual.length)-start&&expected[expected.length-1-end]===actual[actual.length-1-end])end++;
+ return {expectedLength:expected.length,observedLength:actual.length,commonPrefixBytes:start,commonSuffixBytes:end,expectedWindow:expected.subarray(Math.max(0,start-60),Math.min(expected.length,start+180)).toString('utf8'),observedWindow:actual.subarray(Math.max(0,start-60),Math.min(actual.length,start+180)).toString('utf8')};
+}
 async function readLive(path){
  // Never follow redirects or contact linked external sites.
  try{
   const res=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'user-agent':'TinySteps-R05-Owner-Acceptance/1.0','cache-control':'no-cache'}});
-  return {status:res.status,header:res.headers.get('x-robots-tag')??'',csp:res.headers.get('content-security-policy')??'',type:res.headers.get('content-type')??'',body:Buffer.from(await res.arrayBuffer())};
+  return {status:res.status,header:res.headers.get('x-robots-tag')??'',csp:res.headers.get('content-security-policy')??'',type:res.headers.get('content-type')??'',diagnostics:Object.fromEntries(['etag','last-modified','age','cache-control','content-encoding','content-length','x-cache','via'].map(k=>[k,res.headers.get(k)])),body:Buffer.from(await res.arrayBuffer())};
  }catch(e){return {error:String(e)};}
 }
 export async function audit(release,out){
@@ -86,7 +105,17 @@ export async function audit(release,out){
   while(cursor<queue.length){
    const f=queue[cursor++],p=f.requestPath,row={path:p,kind:f.kind,programme:classifyPath(p),findings:[]};
    if(f.sha256)assert.equal(sha(readFileSync(join(root,f.path))),f.sha256,'local artifact hash '+f.path);
-   const res=await readLive(p);row.status=res.status??null;
+   const initial=await readLive(p);
+   let res=initial;
+   if(f.sha256&&initial.status===200&&sha(initial.body)!==f.sha256){
+    const recheck=await recheckFile(p,initial,f.sha256,readLive,()=>sleep(900));
+    res=recheck.response;row.integrityAttempts=recheck.attempts;
+    row.initialMismatch=true;row.converged=recheck.converged;
+    // Diagnostic is bounded and contains only public bytes, no credentials or request headers.
+    row.byteDifference=byteDifference(readFileSync(join(root,f.path)),initial.body);
+    if(recheck.converged)add(row,'TRANSIENT_BYTE_DRIFT_REVALIDATED','review');
+   }
+   row.status=res.status??null;
    if(res.error){row.error=res.error;add(row,'FETCH_UNAVAILABLE','blocker');}
    else{
     const expectedStatus=expectedProductionStatus(f.kind);
@@ -120,6 +149,7 @@ export async function audit(release,out){
  writeFileSync(join(out,'held-route-review.json'),JSON.stringify({mode:'PENDING_REVIEW_ONLY',sourceHead:accepted,publicationAuthorized:false,rows:heldReview},null,2)+'\n');
  console.log('Finding counts: '+JSON.stringify(report.findingCounts));
  console.log('Critical findings: '+JSON.stringify(report.findings.filter(f=>f.severity==='critical')));
+ console.log('Integrity mismatch diagnostics: '+JSON.stringify(report.rows.filter(r=>r.initialMismatch||r.hashMatches===false).map(r=>({path:r.path,hashMatches:r.hashMatches,converged:r.converged??false,attempts:r.integrityAttempts??[],byteDifference:r.byteDifference??null}))));
  const md=['# R05A production observation','',JSON.stringify(report.summary),'','| Programme | Routes | Observed sitemap members | Observed held | Unavailable | Hash drift |','|---|---:|---:|---:|---:|---:|',...Object.entries(groups).map(([k,v])=>'| '+k+' | '+[v.routes,v.indexed,v.held,v.fetchFailed,v.hashMismatch].join(' | ')+' |'),'','Full findings: production-audit.json. Static HTML inspection is not rendered browser, accessibility, academic, search-index or conversion acceptance. No release or indexing changes.'];
  writeFileSync(join(out,'summary.md'),md.join('\n')+'\n');console.log(md.join('\n'));
  return report;

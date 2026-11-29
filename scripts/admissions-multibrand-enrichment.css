@@ -299,3 +299,62 @@ footer{color:#dce3eb}footer a{color:#edf1f6}
 
 /* Results-first achievement presentation; public aggregate facts only. */
 .sr-results-hero-number{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid #ffffff36}.sr-results-hero-number strong{font:700 clamp(2.2rem,4vw,3.8rem)/1 var(--display);color:white;letter-spacing:-.04em}.sr-results-hero-number small{font-size:.48em;font-weight:500;color:#d7e6f7}.sr-results-hero-number span{color:#edf4ff;font-size:.9rem}.sr-result-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}.sr-result-metrics article{min-width:0;padding:clamp(14px,2vw,24px);background:linear-gradient(140deg,#12365e,#20527c);border-radius:14px;color:white}.sr-result-metrics strong{font:700 clamp(1.6rem,2.8vw,2.65rem)/1.1 var(--display);color:#fff;overflow-wrap:anywhere}.sr-result-metrics h3{font-size:1rem;color:#fff;margin:12px 0 6px}.sr-result-metrics p{font-size:.86rem;color:#dce8f7;margin:0}.sr-result-streams{grid-template-columns:repeat(3,minmax(0,1fr))}.sr-result-destinations{grid-template-columns:repeat(3,minmax(0,1fr))}.sr-result-destinations li{overflow-wrap:anywhere}.sr-results-section details summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}.sr-results-section .table-scroll{margin-top:20px}@media(max-width:760px){.sr-result-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sr-result-destinations{grid-template-columns:minmax(0,1fr)}}@media(max-width:360px){.sr-result-metrics{gap:8px}.sr-result-metrics article{padding:12px}.sr-result-metrics strong{font-size:1.4rem}}
+
+
+/* Programme hero motion: scoped illustrations, no external assets or runtime JS. */
+.sr-motion-control{display:flex;justify-content:flex-end;margin:0 0 4px;color:#e4edf8;background:transparent;border:0;padding:0}
+.sr-motion-control summary{display:flex;align-items:center;justify-content:flex-end;min-height:44px;font-size:.68rem;font-weight:650;color:inherit;cursor:pointer;list-style:none}
+.sr-motion-control summary::-webkit-details-marker{display:none}
+.sr-motion-control summary:focus-visible{outline:2px solid #f7d69a;outline-offset:3px}
+.sr-motion-control .sr-motion-resume,.sr-motion-control[open] .sr-motion-pause{display:none}
+.sr-motion-control[open] .sr-motion-resume{display:inline}
+.sr-profile-art[data-motion-art],.sr-inner-art[data-motion-art]{pointer-events:none;transform:none!important;transition:none!important}
+.sr-inner-programmes .sr-inner-art[data-motion-art="pathways"]{height:clamp(115px,13vw,190px)}
+.sr-course-neet .sr-profile-panel,.sr-course-jee .sr-profile-panel,.sr-course-tg-eapcet .sr-profile-panel{background:linear-gradient(145deg,#ffffff12,#ffffff05)}
+.sr-course-neet .sr-focus-tags span{background:#0c344a38;border-color:#b9e4f54f}
+.sr-neet-heart path,.sr-pathways-node,.sr-eapcet-ripple,.sr-jee-origin{transform-box:fill-box;transform-origin:center}
+.sr-eapcet-ripple{opacity:0}
+@keyframes sr-programme-ecg{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+@keyframes sr-programme-heart{0%,100%{transform:scale(1)}13%{transform:scale(1.08)}25%{transform:scale(1)}39%{transform:scale(1.045)}52%{transform:scale(1)}}
+@keyframes sr-programme-flow{0%{stroke-dashoffset:100;opacity:.25}45%,75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-100;opacity:.25}}
+@keyframes sr-programme-node{0%,38%,100%{transform:scale(1);opacity:.7}52%,68%{transform:scale(1.5);opacity:1}}
+@keyframes sr-programme-cube{
+ 0%{d:path("M99.94 51.13L169.51 25.27 M169.51 25.27L220.06 60.87 M220.06 60.87L150.49 86.73 M150.49 86.73L99.94 51.13 M99.94 137.13L169.51 111.27 M169.51 111.27L220.06 146.87 M220.06 146.87L150.49 172.73 M150.49 172.73L99.94 137.13 M99.94 51.13L99.94 137.13 M169.51 25.27L169.51 111.27 M220.06 60.87L220.06 146.87 M150.49 86.73L150.49 172.73")}
+ 6.25%{d:path("M100.87 63.26L145.80 25.75 M145.80 25.75L219.13 48.74 M219.13 48.74L174.20 86.25 M174.20 86.25L100.87 63.26 M100.87 149.26L145.80 111.75 M145.80 111.75L219.13 134.74 M219.13 134.74L174.20 172.25 M174.20 172.25L100.87 149.26 M100.87 63.26L100.87 149.26 M145.80 25.75L145.80 111.75 M219.13 48.74L219.13 134.74 M174.20 86.25L174.20 172.25")}
+ 12.5%{d:path("M110.80 74.29L124.26 30.83 M124.26 30.83L209.20 37.71 M209.20 37.71L195.74 81.17 M195.74 81.17L110.80 74.29 M110.80 160.29L124.26 116.83 M124.26 116.83L209.20 123.71 M209.20 123.71L195.74 167.17 M195.74 167.17L110.80 160.29 M110.80 74.29L110.80 160.29 M124.26 30.83L124.26 116.83 M209.20 37.71L209.20 123.71 M195.74 81.17L195.74 167.17")}
+ 18.75%{d:path("M128.23 82.53L108.15 39.74 M108.15 39.74L191.77 29.47 M191.77 29.47L211.85 72.26 M211.85 72.26L128.23 82.53 M128.23 168.53L108.15 125.74 M108.15 125.74L191.77 115.47 M191.77 115.47L211.85 158.26 M211.85 158.26L128.23 168.53 M128.23 82.53L128.23 168.53 M108.15 39.74L108.15 125.74 M191.77 29.47L191.77 115.47 M211.85 72.26L211.85 158.26")}
+ 25%{d:path("M150.49 86.73L99.94 51.13 M99.94 51.13L169.51 25.27 M169.51 25.27L220.06 60.87 M220.06 60.87L150.49 86.73 M150.49 172.73L99.94 137.13 M99.94 137.13L169.51 111.27 M169.51 111.27L220.06 146.87 M220.06 146.87L150.49 172.73 M150.49 86.73L150.49 172.73 M99.94 51.13L99.94 137.13 M169.51 25.27L169.51 111.27 M220.06 60.87L220.06 146.87")}
+ 31.25%{d:path("M174.20 86.25L100.87 63.26 M100.87 63.26L145.80 25.75 M145.80 25.75L219.13 48.74 M219.13 48.74L174.20 86.25 M174.20 172.25L100.87 149.26 M100.87 149.26L145.80 111.75 M145.80 111.75L219.13 134.74 M219.13 134.74L174.20 172.25 M174.20 86.25L174.20 172.25 M100.87 63.26L100.87 149.26 M145.80 25.75L145.80 111.75 M219.13 48.74L219.13 134.74")}
+ 37.5%{d:path("M195.74 81.17L110.80 74.29 M110.80 74.29L124.26 30.83 M124.26 30.83L209.20 37.71 M209.20 37.71L195.74 81.17 M195.74 167.17L110.80 160.29 M110.80 160.29L124.26 116.83 M124.26 116.83L209.20 123.71 M209.20 123.71L195.74 167.17 M195.74 81.17L195.74 167.17 M110.80 74.29L110.80 160.29 M124.26 30.83L124.26 116.83 M209.20 37.71L209.20 123.71")}
+ 43.75%{d:path("M211.85 72.26L128.23 82.53 M128.23 82.53L108.15 39.74 M108.15 39.74L191.77 29.47 M191.77 29.47L211.85 72.26 M211.85 158.26L128.23 168.53 M128.23 168.53L108.15 125.74 M108.15 125.74L191.77 115.47 M191.77 115.47L211.85 158.26 M211.85 72.26L211.85 158.26 M128.23 82.53L128.23 168.53 M108.15 39.74L108.15 125.74 M191.77 29.47L191.77 115.47")}
+ 50%{d:path("M220.06 60.87L150.49 86.73 M150.49 86.73L99.94 51.13 M99.94 51.13L169.51 25.27 M169.51 25.27L220.06 60.87 M220.06 146.87L150.49 172.73 M150.49 172.73L99.94 137.13 M99.94 137.13L169.51 111.27 M169.51 111.27L220.06 146.87 M220.06 60.87L220.06 146.87 M150.49 86.73L150.49 172.73 M99.94 51.13L99.94 137.13 M169.51 25.27L169.51 111.27")}
+ 56.25%{d:path("M219.13 48.74L174.20 86.25 M174.20 86.25L100.87 63.26 M100.87 63.26L145.80 25.75 M145.80 25.75L219.13 48.74 M219.13 134.74L174.20 172.25 M174.20 172.25L100.87 149.26 M100.87 149.26L145.80 111.75 M145.80 111.75L219.13 134.74 M219.13 48.74L219.13 134.74 M174.20 86.25L174.20 172.25 M100.87 63.26L100.87 149.26 M145.80 25.75L145.80 111.75")}
+ 62.5%{d:path("M209.20 37.71L195.74 81.17 M195.74 81.17L110.80 74.29 M110.80 74.29L124.26 30.83 M124.26 30.83L209.20 37.71 M209.20 123.71L195.74 167.17 M195.74 167.17L110.80 160.29 M110.80 160.29L124.26 116.83 M124.26 116.83L209.20 123.71 M209.20 37.71L209.20 123.71 M195.74 81.17L195.74 167.17 M110.80 74.29L110.80 160.29 M124.26 30.83L124.26 116.83")}
+ 68.75%{d:path("M191.77 29.47L211.85 72.26 M211.85 72.26L128.23 82.53 M128.23 82.53L108.15 39.74 M108.15 39.74L191.77 29.47 M191.77 115.47L211.85 158.26 M211.85 158.26L128.23 168.53 M128.23 168.53L108.15 125.74 M108.15 125.74L191.77 115.47 M191.77 29.47L191.77 115.47 M211.85 72.26L211.85 158.26 M128.23 82.53L128.23 168.53 M108.15 39.74L108.15 125.74")}
+ 75%{d:path("M169.51 25.27L220.06 60.87 M220.06 60.87L150.49 86.73 M150.49 86.73L99.94 51.13 M99.94 51.13L169.51 25.27 M169.51 111.27L220.06 146.87 M220.06 146.87L150.49 172.73 M150.49 172.73L99.94 137.13 M99.94 137.13L169.51 111.27 M169.51 25.27L169.51 111.27 M220.06 60.87L220.06 146.87 M150.49 86.73L150.49 172.73 M99.94 51.13L99.94 137.13")}
+ 81.25%{d:path("M145.80 25.75L219.13 48.74 M219.13 48.74L174.20 86.25 M174.20 86.25L100.87 63.26 M100.87 63.26L145.80 25.75 M145.80 111.75L219.13 134.74 M219.13 134.74L174.20 172.25 M174.20 172.25L100.87 149.26 M100.87 149.26L145.80 111.75 M145.80 25.75L145.80 111.75 M219.13 48.74L219.13 134.74 M174.20 86.25L174.20 172.25 M100.87 63.26L100.87 149.26")}
+ 87.5%{d:path("M124.26 30.83L209.20 37.71 M209.20 37.71L195.74 81.17 M195.74 81.17L110.80 74.29 M110.80 74.29L124.26 30.83 M124.26 116.83L209.20 123.71 M209.20 123.71L195.74 167.17 M195.74 167.17L110.80 160.29 M110.80 160.29L124.26 116.83 M124.26 30.83L124.26 116.83 M209.20 37.71L209.20 123.71 M195.74 81.17L195.74 167.17 M110.80 74.29L110.80 160.29")}
+ 93.75%{d:path("M108.15 39.74L191.77 29.47 M191.77 29.47L211.85 72.26 M211.85 72.26L128.23 82.53 M128.23 82.53L108.15 39.74 M108.15 125.74L191.77 115.47 M191.77 115.47L211.85 158.26 M211.85 158.26L128.23 168.53 M128.23 168.53L108.15 125.74 M108.15 39.74L108.15 125.74 M191.77 29.47L191.77 115.47 M211.85 72.26L211.85 158.26 M128.23 82.53L128.23 168.53")}
+ 100%{d:path("M99.94 51.13L169.51 25.27 M169.51 25.27L220.06 60.87 M220.06 60.87L150.49 86.73 M150.49 86.73L99.94 51.13 M99.94 137.13L169.51 111.27 M169.51 111.27L220.06 146.87 M220.06 146.87L150.49 172.73 M150.49 172.73L99.94 137.13 M99.94 51.13L99.94 137.13 M169.51 25.27L169.51 111.27 M220.06 60.87L220.06 146.87 M150.49 86.73L150.49 172.73")}
+}
+@keyframes sr-programme-curve{0%,100%{stroke-dashoffset:0;opacity:.8}50%{stroke-dashoffset:18;opacity:1}}
+@keyframes sr-programme-target{0%{transform:scale(1);opacity:0}12%{opacity:.65}85%,100%{transform:scale(2.96);opacity:0}}
+@keyframes sr-programme-arrow{0%,10%{stroke-dashoffset:100;opacity:.15}48%,78%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.15}}
+@media(prefers-reduced-motion:no-preference){
+ .sr-neet-wave{animation:sr-programme-ecg 4.4s linear infinite}
+ .sr-neet-heart path{animation:sr-programme-heart 4.4s ease-in-out infinite}
+ .sr-pathways-flow{stroke-dasharray:100 100;animation:sr-programme-flow 5.4s ease-in-out infinite}
+ .sr-pathways-node{animation:sr-programme-node 5.4s ease-in-out infinite}
+ .sr-pathways-flow-mid,.sr-pathways-node-mid{animation-delay:-1.8s}
+ .sr-pathways-flow-bottom,.sr-pathways-node-bottom{animation-delay:-3.6s}
+ .sr-jee-cube{animation:sr-programme-cube 18s linear infinite}
+ .sr-jee-curve{stroke-dasharray:100 100;animation:sr-programme-curve 6s ease-in-out infinite}
+ .sr-jee-origin{animation:sr-programme-node 6s ease-in-out infinite}
+ .sr-eapcet-ripple{animation:sr-programme-target 4.8s ease-out infinite}
+ .sr-eapcet-ripple-b{animation-delay:-2.4s}
+ .sr-eapcet-arrow{stroke-dasharray:100 100;animation:sr-programme-arrow 4.8s ease-in-out infinite}
+ .sr-motion-control[open]~svg *{animation-play-state:paused!important}
+}
+@media(prefers-reduced-motion:reduce){.sr-motion-control{display:none}}
+@media(max-width:760px){.sr-inner-programmes .sr-inner-art[data-motion-art="pathways"]{height:120px}}
+@media print{.sr-motion-control{display:none}.sr-neet-wave{transform:none!important}.sr-pathways-flow,.sr-jee-curve,.sr-eapcet-arrow{stroke-dashoffset:0!important;opacity:1!important}.sr-eapcet-ripple{opacity:0!important}}
