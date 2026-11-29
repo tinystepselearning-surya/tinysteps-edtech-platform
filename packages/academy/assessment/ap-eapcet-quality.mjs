@@ -5,6 +5,7 @@ import firstCandidates from '../content/ap-eapcet-quality-gap-drafts.json' with 
 import secondCandidates from '../content/ap-eapcet-quality-gap-batch-02.json' with {type:'json'};
 import firstSamples from '../content/ap-eapcet-quality-review-samples.json' with {type:'json'};
 import secondSamples from '../content/ap-eapcet-quality-review-batch-02.json' with {type:'json'};
+import clauseTargets from '../knowledge/ap-eapcet-quality-clause-batch-02.json' with {type:'json'};
 const candidates=[...firstCandidates,...secondCandidates];
 const samples=[...firstSamples,...secondSamples];
 import {inventory} from '../../../apps/ap-eapcet-review/src/data.mjs';
@@ -55,7 +56,19 @@ export function buildApQualityRegister({existing=inventory.config.questions,addi
   return {id:q.id,subject:u.subject,chapterId:q.chapterId,conceptId:q.conceptId??null,proposedConceptId:r?.proposedConceptId??null,fingerprint:questionFingerprint(q),structural:'pass',assistantAnswerCheck:r?'rederived':fresh?'author-checked':'pending',optionRationale:r?.optionRationales??q.distractorRationales??null,answerReason:r?.reason??(fresh?q.solution:null),historicalClause:a,faculty:'pending',semanticReview:'pending',currentCycle:'unverified',eligible:false,revision:revisedIds.includes(q.id)?'remediated-existing':fresh?'new-clause-draft':'unchanged-existing'};
  });
  const byChapter=cross.units.map(u=>({unitId:u.id,subject:u.subject,sourceSections:u.sourceSections,review:'pending',clusters:u.conceptClusters.map(c=>({conceptId:c.id,title:c.title,questionIds:rows.filter(r=>r.conceptId===c.id).map(r=>r.id),exactAnchorQuestionIds:rows.filter(r=>r.conceptId===c.id&&r.historicalClause).map(r=>r.id),exhaustiveClauseReview:false}))}));
- return {rows,byChapter,summary:{baseline:existing.length,newDrafts:additional.length,total:rows.length,structuralPass:rows.length,assistantRederived:rows.filter(r=>r.assistantAnswerCheck==='rederived').length,newAuthorChecked:rows.filter(r=>r.assistantAnswerCheck==='author-checked').length,existingAwaitingAnswerReview:existing.length-reviews.size,withAllOptionRationales:rows.filter(r=>r.optionRationale).length,exactHistoricalAnchors:rows.filter(r=>r.historicalClause).length,remediated:rows.filter(r=>r.revision==='remediated-existing').length,untaggedExisting:existing.filter(q=>!q.conceptId).length,proposedStarterMappings:rows.filter(r=>r.proposedConceptId).length,facultyApproved:0,publicationEligible:0},publicationReady:false};
+ const clauses=structuredClone(clauseTargets);
+ need(new Set(clauses.map(x=>x.id)).size===clauses.length,'Duplicate clause target');
+ for(const target of clauses){
+  const unit=units.get(target.unitId);
+  need(unit&&target.faculty==='pending'&&target.publicationEligible===false&&Array.isArray(target.questionIds)&&new Set(target.questionIds).size===target.questionIds.length,'Invalid clause target');
+  checkAnchor(target,target,unit);
+  need(target.status===(target.questionIds.length?'linked-to-new-draft':'targeted-gap-in-reviewed-unit-inventory'),'Invalid clause target status');
+  for(const id of target.questionIds){
+   const q=byId.get(id);
+   need(q?.chapterId===unit.id&&q.sourceStatus==='historical-clause-candidate'&&JSON.stringify(q.sourcePages)===JSON.stringify(target.sourcePages),'Invalid linked clause draft');
+  }
+ }
+ return {rows,byChapter,clauses,summary:{baseline:existing.length,newDrafts:additional.length,total:rows.length,structuralPass:rows.length,assistantRederived:rows.filter(r=>r.assistantAnswerCheck==='rederived').length,newAuthorChecked:rows.filter(r=>r.assistantAnswerCheck==='author-checked').length,existingAwaitingAnswerReview:existing.length-reviews.size,withAllOptionRationales:rows.filter(r=>r.optionRationale).length,exactHistoricalAnchors:rows.filter(r=>r.historicalClause).length,remediated:rows.filter(r=>r.revision==='remediated-existing').length,untaggedExisting:existing.filter(q=>!q.conceptId).length,proposedStarterMappings:rows.filter(r=>r.proposedConceptId).length,facultyApproved:0,publicationEligible:0},publicationReady:false};
 }
 // A batch is a review work packet, not a public release. Per-item gate is intentionally
 // closed until separately authenticated faculty and release evidence is implemented.
@@ -72,7 +85,7 @@ function progress(rows){
  return {total:rows.length,existing:existing.length,assistantRederived:existing.filter(r=>r.assistantAnswerCheck==='rederived').length,existingAwaitingAnswerReview:existing.filter(r=>r.assistantAnswerCheck==='pending').length,newAuthorChecked:rows.filter(r=>r.assistantAnswerCheck==='author-checked').length,withAllOptionRationales:rows.filter(r=>r.optionRationale).length,withHistoricalPageAnchor:rows.filter(r=>r.historicalClause).length,facultyApproved:0,publicationEligible:0};
 }
 export function apQualityProgress(register){
- return {subjects:[...new Set(register.byChapter.map(u=>u.subject))].map(subject=>({subject,...progress(register.rows.filter(r=>r.subject===subject))})),chapters:register.byChapter.map(u=>({unitId:u.unitId,subject:u.subject,...progress(register.rows.filter(r=>r.chapterId===u.unitId)),exhaustiveClauseReview:false,releaseEligible:false})),deployAuthorized:false};
+ return {clauseTargets:{total:register.clauses.length,linkedDrafts:register.clauses.filter(x=>x.questionIds.length).length,targetedGaps:register.clauses.filter(x=>!x.questionIds.length).length,exhaustiveClauseReview:false},subjects:[...new Set(register.byChapter.map(u=>u.subject))].map(subject=>({subject,...progress(register.rows.filter(r=>r.subject===subject))})),chapters:register.byChapter.map(u=>({unitId:u.unitId,subject:u.subject,...progress(register.rows.filter(r=>r.chapterId===u.unitId)),exhaustiveClauseReview:false,releaseEligible:false})),deployAuthorized:false};
 }
 export function apQualityChapterBatch(register,{unitId,pendingOnly=false}={}){
  const u=register.byChapter.find(u=>u.unitId===unitId);need(u,'Unknown chapter');
