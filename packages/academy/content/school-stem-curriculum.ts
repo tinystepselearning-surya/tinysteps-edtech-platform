@@ -1,12 +1,13 @@
 // EDX 23B.2: chapter-level planning registry; topics are Academy labels, not verbatim textbook contents.
 import type {Lesson,Question} from './school-stem.ts';
+import {gapLinks} from './school-stem-gap-closure.ts';
 type BookId='g6-math'|'g6-science'|'g7-math-1'|'g7-math-2'|'g7-science';
 type Book={id:BookId;grade:6|7;title:string;source:string;corroboration:string;edition:string;topics:readonly string[];officialChapterNumbers:readonly number[]};
 export const books:readonly Book[]=[
  {id:'g6-math',grade:6,title:'Ganita Prakash',source:'https://ciet.ncert.gov.in/activity/grade6',corroboration:'https://ncert.ai/book/ganita-prakash-6/',edition:'2026–27 catalogue; direct prelims unavailable',topics:['Patterns','Lines and angles','Number puzzles','Data displays','Factors and primes','Perimeter and area','Fractions','Geometric construction','Symmetry','Integers'],officialChapterNumbers:[1,2,3,4,5,6,7,8,10]},
  {id:'g6-science',grade:6,title:'Curiosity',source:'https://ciet.ncert.gov.in/activity/grade6',corroboration:'https://ncert.ai/book/curiosity-6/',edition:'2026–27 catalogue; direct prelims unavailable',topics:['Scientific inquiry','Diversity of life','Food and nutrition','Magnets','Length and motion','Material properties','Temperature','Water states','Separating mixtures','Characteristics of life','Natural resources','Space and astronomy'],officialChapterNumbers:[2,3,4,5,6,7,8,9,10,11]},
  {id:'g7-math-1',grade:7,title:'Ganita Prakash Part I',source:'https://ncert.nic.in/textbook/pdf/gegp1ps.pdf',corroboration:'https://ciet.ncert.gov.in/activity/grade7?lang=en',edition:'First edition April 2025; reprint January 2026',topics:['Large numbers','Arithmetic expressions','Decimal place value and operations','Algebraic expressions','Parallel and intersecting lines','Number puzzles','Triangle properties','Fraction operations'],officialChapterNumbers:[1,2,3,4,5,6,7,8]},
- {id:'g7-math-2',grade:7,title:'Ganita Prakash Part II',source:'https://ciet.ncert.gov.in/audio-book/137',corroboration:'https://ncert.philoid.app/book/gegp2',edition:'Official audio listing; print edition and chapter numbering pending',topics:['Geometric congruence','Integer operations','Common ground in number relationships','Further decimal operations','Connecting geometric points','Constructions and tilings','Finding unknown quantities'],officialChapterNumbers:[]},
+ {id:'g7-math-2',grade:7,title:'Ganita Prakash Part II',source:'https://ciet.ncert.gov.in/audio-book/137',corroboration:'https://ncert.philoid.app/book/gegp2',edition:'Official seven-chapter audio listing; chapter topics corroborated by independent 2026–27 catalogues; print edition pending',topics:['Geometric congruence','Integer operations','Common factors and multiples','Further decimal operations','Data and averages','Constructions and tilings','Finding unknown quantities'],officialChapterNumbers:[]},
  {id:'g7-science',grade:7,title:'Curiosity',source:'https://ciet.ncert.gov.in/activity/grade7?lang=en',corroboration:'https://ncert.ai/book/curiosity-7/',edition:'2026–27 catalogue; direct prelims unavailable',topics:['Scientific inquiry','Acids and bases','Electric circuits','Metals and non-metals','Physical and chemical changes','Adolescent development','Heat transfer','Time and motion','Animal life processes','Plant life processes','Light and shadows','Earth, Moon and Sun'],officialChapterNumbers:[2,3,4,5,7,8,9,10]}
 ];
 export const chapters=books.flatMap(b=>b.topics.map((topic,i)=>({id:b.id+'-'+(i+1),bookId:b.id,grade:b.grade,sequence:i+1,topic,source:b.source,sourceStatus:b.officialChapterNumbers.includes(i+1)?'official-topic-checked' as const:'catalogue-provisional' as const})));
@@ -21,7 +22,7 @@ export const links:readonly {chapterId:string;lessonId:string;kind:'selected-con
  {chapterId:'g6-science-5',lessonId:'stem-motion',kind:'selected-concept'},
  {chapterId:'g6-science-8',lessonId:'stem-water',kind:'selected-concept'},
  {chapterId:'g6-science-9',lessonId:'stem-mixtures',kind:'selected-concept'},
- {chapterId:'g7-math-1-3',lessonId:'stem-decimals',kind:'extension'},
+ {chapterId:'g7-math-1-3',lessonId:'stem-decimals',kind:'selected-concept'},
  {chapterId:'g7-math-1-7',lessonId:'stem-triangle-reasoning',kind:'selected-concept'},
  {chapterId:'g7-science-1',lessonId:'stem-repeat-measurements',kind:'selected-concept'},
  {chapterId:'g7-science-2',lessonId:'stem-indicators',kind:'selected-concept'},
@@ -32,7 +33,8 @@ export const links:readonly {chapterId:string;lessonId:string;kind:'selected-con
  {chapterId:'g6-science-7',lessonId:'stem-temperature',kind:'selected-concept'},
  {chapterId:'g7-math-1-4',lessonId:'stem-expression',kind:'selected-concept'},
  {chapterId:'g7-science-7',lessonId:'stem-heat',kind:'selected-concept'},
- {chapterId:'g7-science-9',lessonId:'stem-breathing',kind:'selected-concept'}
+ {chapterId:'g7-science-9',lessonId:'stem-breathing',kind:'selected-concept'},
+ ...gapLinks
 ];
 export const prerequisites:readonly {lessonId:string;requires:readonly string[]}[]=[
  {lessonId:'stem-decimals',requires:['stem-fractions']},
@@ -41,7 +43,14 @@ export const prerequisites:readonly {lessonId:string;requires:readonly string[]}
  {lessonId:'stem-heat',requires:['stem-temperature']},
  {lessonId:'stem-repeat-measurements',requires:['stem-fair-tests','stem-motion']},
  {lessonId:'stem-breathing',requires:['stem-habitats']},
- {lessonId:'stem-plant-food',requires:['stem-germination']}
+ {lessonId:'stem-plant-food',requires:['stem-germination']},
+ {lessonId:'stem-gap-integer-products',requires:['stem-gap-signed-number-line']},
+ {lessonId:'stem-gap-common-factors',requires:['stem-prime-factors']},
+ {lessonId:'stem-gap-decimal-division',requires:['stem-decimals']},
+ {lessonId:'stem-gap-data-centre',requires:['stem-gap-data-bars']},
+ {lessonId:'stem-gap-balance-equation',requires:['stem-expression']},
+ {lessonId:'stem-gap-light-reflection',requires:['stem-angle-turn']},
+ {lessonId:'stem-gap-fraction-product',requires:['stem-fractions']}
 ];
 export function chapterInventory(grade:6|7){
  return chapters.filter(c=>c.grade===grade).map(c=>({...c,lessonIds:links.filter(l=>l.chapterId===c.id&&l.kind==='selected-concept').map(l=>l.lessonId),extensionIds:links.filter(l=>l.chapterId===c.id&&l.kind==='extension').map(l=>l.lessonId)}));
