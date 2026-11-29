@@ -1,8 +1,8 @@
 {
   "scope": "ACADEMY_R04_SOURCE_SUCCESSOR_NO_DEPLOYMENT",
   "priorAcceptedSource": "702f5ef48c56b237a36ab40b3550f7f9fee26536",
-  "baselineMain": "d85c437e5956aba4f576d0ac6c4f6d573489bd9f",
-  "baselineTree": "21e21cd0d54571739fc841150ae869c904c9ce9b",
+  "baselineMain": "7b74283b9e78e713ab8d6f7f1505757063941b29",
+  "baselineTree": "c549fb050bcc3b67b6393b594b6ba70e21855031",
   "priorAcceptedChanges": [
     ".github/workflows/academy-responsive.yml",
     ".github/workflows/admissions-hosting-release.yml",
