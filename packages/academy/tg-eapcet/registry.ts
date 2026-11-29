@@ -19,8 +19,8 @@ export function validateRegistry(input=registry){
  if(streams.length!==required.length||!required.every(s=>streams.includes(s)))throw Error('Wrong stream anchors');
  for(const t of c.topics){if(topics.has(t.id)||!t.id.startsWith(c.id+'-c')||!t.title.trim()||t.review!=='draft')throw Error('Invalid concept');topics.add(t.id);}
  for(const r of c.reuseCandidates){
- if(r.programme==='jee-main'){const concept=jee.concepts.find(x=>x.id===r.conceptId);if(!concept||concept.subject!==c.subject||!r.unitIds?.length||r.unitIds.some(u=>!jee.mappings.some(m=>m.unitId===u&&m.conceptId===r.conceptId)))throw Error('Unknown JEE mapping');}
- else if(r.programme==='neet-ug'){if(!['botany','zoology'].includes(c.subject)||!r.chapterId||!r.conceptIds?.length||r.commit!=='ef13a482e197836dc2397a0455214cc42144d4c4')throw Error('Invalid pinned NEET candidate');}
+ if(r.programme==='jee-main'&&'conceptId' in r){const concept=jee.concepts.find(x=>x.id===r.conceptId);if(!concept||concept.subject!==c.subject||!r.unitIds?.length||r.unitIds.some(u=>!jee.mappings.some(m=>m.unitId===u&&m.conceptId===r.conceptId)))throw Error('Unknown JEE mapping');}
+ else if(r.programme==='neet-ug'&&'chapterId' in r){if(!['botany','zoology'].includes(c.subject)||!r.chapterId||!r.conceptIds?.length||r.commit!=='ef13a482e197836dc2397a0455214cc42144d4c4')throw Error('Invalid pinned NEET candidate');}
  else throw Error('Unknown reuse source');
  }
  }
@@ -30,9 +30,9 @@ export function validateRegistry(input=registry){
 export function reuseInventory(){
  const data=validateRegistry();
  return data.chapters.map(c=>{
- const ids=new Set(c.reuseCandidates.filter(r=>r.programme==='jee-main').map(r=>r.conceptId));
+ const ids=new Set(c.reuseCandidates.flatMap(r=>r.programme==='jee-main'&&'conceptId' in r?[r.conceptId]:[]));
  const drafts=allDrafts.filter(d=>d.conceptIds.some(id=>ids.has(id)));
- const neetIds=[...new Set(c.reuseCandidates.flatMap(r=>r.programme==='neet-ug'?r.resourceIds??[]:[]))].sort();
+ const neetIds=[...new Set(c.reuseCandidates.flatMap(r=>r.programme==='neet-ug'&&'resourceIds' in r?r.resourceIds:[]))].sort();
  return {chapterId:c.id,subject:c.subject,jeeLessonIds:drafts.filter(d=>d.body.kind==='lesson').map(d=>d.id).sort(),jeeQuestionIds:drafts.filter(d=>d.body.kind==='question'&&d.body.answer?.type==='single-choice').map(d=>d.id).sort(),neetDraftResourceIds:neetIds,status:c.reuseCandidates.length?'candidate-only':'new-authoring-required',review:'pending',publicationReady:false};
  });
 }

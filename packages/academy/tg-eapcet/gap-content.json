@@ -1,0 +1,1197 @@
+{
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "facultyReview": "pending",
+  "lessons": [
+    {
+      "id": "tg-mathematics-02-lesson-01",
+      "chapterId": "tg-mathematics-02",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-02-c1"
+      ],
+      "title": "Induction: a chain of implications",
+      "explanation": "Verify P(1), then assume P(k) and derive P(k+1) for arbitrary positive k. Both steps are indispensable.",
+      "workedExample": "Prove 1+2+…+n=n(n+1)/2: adding k+1 to k(k+1)/2 gives (k+1)(k+2)/2.",
+      "practice": "Show that 1+3+…+(2n−1)=n².",
+      "practiceAnswer": "At n=1 both sides are 1; k²+2k+1=(k+1)².",
+      "speedTip": "In the inductive step substitute k+1 into the claimed formula and compare.",
+      "misconception": "Checking many examples is not a proof.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-05-lesson-01",
+      "chapterId": "tg-mathematics-05",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-05-c1"
+      ],
+      "title": "Complex powers and roots",
+      "explanation": "For integer n, (cos θ+i sin θ)^n=cos(nθ)+i sin(nθ). For nonzero z=r cis θ, nth roots have modulus r^(1/n) and arguments (θ+2πk)/n.",
+      "workedExample": "(cos π/6+i sin π/6)^3=cos π/2+i sin π/2=i.",
+      "practice": "Find all cube roots of 8.",
+      "practiceAnswer": "2 cis 0, 2 cis(2π/3), 2 cis(4π/3).",
+      "speedTip": "Multiply the angle for powers; divide the angle and distribute roots evenly for roots.",
+      "misconception": "A complex nth root is not generally unique.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-10-lesson-01",
+      "chapterId": "tg-mathematics-10",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-10-c1"
+      ],
+      "title": "Partial fractions with linear factors",
+      "explanation": "For distinct linear factors, split a proper rational function into A/(x−a)+B/(x−b); multiply through by the denominator and compare coefficients or substitute the roots.",
+      "workedExample": "5/((x−1)(x+2))=5/3·1/(x−1)−5/3·1/(x+2).",
+      "practice": "Decompose 1/((x−2)(x+1)).",
+      "practiceAnswer": "1/[3(x−2)]−1/[3(x+1)].",
+      "speedTip": "Use cover-up at distinct simple roots after checking that the fraction is proper.",
+      "misconception": "Repeated roots require separate terms for each power.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-14-lesson-01",
+      "chapterId": "tg-mathematics-14",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-14-c1"
+      ],
+      "title": "Hyperbolic functions",
+      "explanation": "sinh x=(e^x−e^(−x))/2; cosh x=(e^x+e^(−x))/2; tanh x=sinh x/cosh x. Unlike circular functions, cosh²x−sinh²x=1.",
+      "workedExample": "If sinh x=3/4, cosh x=5/4 and tanh x=3/5 because cosh x is positive for real x.",
+      "practice": "If cosh x=13/5 and x>0, find sinh x.",
+      "practiceAnswer": "12/5.",
+      "speedTip": "Recognise the hyperbolic identity as a difference of squares.",
+      "misconception": "cosh x is never negative for real x.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-15-lesson-01",
+      "chapterId": "tg-mathematics-15",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-15-c1"
+      ],
+      "title": "Triangle sine and cosine rules",
+      "explanation": "For sides a,b,c opposite A,B,C, a/sin A=2R and c²=a²+b²−2ab cos C. The cosine rule handles two sides and their included angle.",
+      "workedExample": "a=3, b=5, C=60° gives c²=9+25−15=19, so c=√19.",
+      "practice": "Find c when a=b=4 and C=120°.",
+      "practiceAnswer": "4√3.",
+      "speedTip": "Use the cosine rule before solving angles if two sides and their included angle are known.",
+      "misconception": "The included angle must be opposite the side being calculated.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-22-lesson-01",
+      "chapterId": "tg-mathematics-22",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-22-c1"
+      ],
+      "title": "Translation of coordinate axes",
+      "explanation": "When the origin moves to (h,k) and axes remain parallel, old coordinates satisfy x=X+h, y=Y+k. Substitute these into the original equation.",
+      "workedExample": "Moving the origin to (2,3) transforms x+y=7 into X+Y=2.",
+      "practice": "Translate x²+y²−4x−6y=0 to origin (2,3).",
+      "practiceAnswer": "X²+Y²=13.",
+      "speedTip": "Complete the square to identify the translation directly.",
+      "misconception": "The axes move, not the geometric locus.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-24-lesson-01",
+      "chapterId": "tg-mathematics-24",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-24-c1"
+      ],
+      "title": "Homogeneous pair of lines",
+      "explanation": "The equation ax²+2hxy+by²=0 represents two real distinct lines through the origin if h²>ab. For nonvertical lines, slopes solve bm²+2hm+a=0.",
+      "workedExample": "x²−5xy+6y²=(x−2y)(x−3y)=0 gives slopes 1/2 and 1/3.",
+      "practice": "Factor x²−4y²=0 and find its slopes.",
+      "practiceAnswer": "(x−2y)(x+2y)=0; m=±1/2.",
+      "speedTip": "Factor first when easy; it also reveals vertical lines that y=mx would miss.",
+      "misconception": "The coefficient of xy is 2h, not h.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-mathematics-32-lesson-01",
+      "chapterId": "tg-mathematics-32",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-32-c1"
+      ],
+      "title": "Equation of a plane",
+      "explanation": "Ax+By+Cz+D=0 has normal vector (A,B,C), which must be nonzero. Distance from P is ",
+      "workedExample": "Ax₀+By₀+Cz₀+D",
+      "practice": "/√(A²+B²+C²).",
+      "practiceAnswer": "Distance of (1,2,3) from x+2y+2z−2=0 is ",
+      "speedTip": "1+4+6−2",
+      "misconception": "/3=3.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-physics-01-lesson-01",
+      "chapterId": "tg-physics-01",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-01-c2"
+      ],
+      "title": "Fundamental interactions",
+      "explanation": "Gravity acts on mass-energy; electromagnetism acts on electric charge; strong interactions bind quarks and help bind nuclei; weak interactions participate in beta decay.",
+      "workedExample": "A compass aligning in Earth's magnetic field illustrates electromagnetic interaction.",
+      "practice": "Which interaction is responsible for ordinary beta decay?",
+      "practiceAnswer": "Weak interaction.",
+      "speedTip": "Classify the physical process, not simply the size of the object.",
+      "misconception": "A nuclear process is not automatically caused by the strong interaction.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-physics-30-lesson-01",
+      "chapterId": "tg-physics-30",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-30-c3"
+      ],
+      "title": "Amplitude modulation",
+      "explanation": "In conventional AM, the carrier amplitude follows the message while carrier frequency remains fixed. A single sinusoidal message at fₘ produces sidebands f꜀±fₘ; total bandwidth is 2fₘ.",
+      "workedExample": "For carrier 800 kHz and message 5 kHz, sidebands are 795 and 805 kHz and bandwidth is 10 kHz.",
+      "practice": "Find sidebands and bandwidth for carrier 600 kHz and message 3 kHz.",
+      "practiceAnswer": "597 and 603 kHz; bandwidth 6 kHz.",
+      "speedTip": "Take the difference and sum once, then subtract sideband frequencies.",
+      "misconception": "Bandwidth is not the carrier frequency.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-04-lesson-01",
+      "chapterId": "tg-chemistry-04",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-04-c1"
+      ],
+      "title": "Ideal and real gases",
+      "explanation": "For an ideal gas PV=nRT using absolute temperature. Real gases deviate because molecules have finite volume and interact, especially at high pressure and low temperature.",
+      "workedExample": "At fixed n and T, doubling volume halves ideal gas pressure.",
+      "practice": "A gas at 300 K and fixed pressure occupies 2 L. Find volume at 450 K.",
+      "practiceAnswer": "3 L.",
+      "speedTip": "Use Kelvin and identify the fixed variables before taking ratios.",
+      "misconception": "Celsius temperatures cannot be used in gas-law ratios.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-08-lesson-01",
+      "chapterId": "tg-chemistry-08",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-08-c2"
+      ],
+      "title": "Water hardness and hydrides",
+      "explanation": "Temporary hardness arises chiefly from dissolved calcium and magnesium hydrogencarbonates; boiling precipitates poorly soluble compounds. Permanent hardness from salts such as sulfates is not removed by ordinary boiling.",
+      "workedExample": "Ca(HCO₃)₂ → CaCO₃↓+CO₂+H₂O on heating.",
+      "practice": "Would boiling alone reliably remove hardness due to CaSO₄?",
+      "practiceAnswer": "No; use suitable treatment such as ion exchange.",
+      "speedTip": "Identify the anion first: hydrogencarbonate suggests temporary hardness.",
+      "misconception": "Hardness is not simply the total concentration of all dissolved salts.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-09-lesson-01",
+      "chapterId": "tg-chemistry-09",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-09-c1"
+      ],
+      "title": "Alkali and alkaline-earth metals",
+      "explanation": "Group 1 metals generally form M⁺ and Group 2 metals M²⁺. Within Group 1, atomic radius generally increases and first ionisation energy decreases down the group.",
+      "workedExample": "Na forms NaCl, while Mg forms MgCl₂ because their usual cation charges differ.",
+      "practice": "Predict the chloride formula of calcium.",
+      "practiceAnswer": "CaCl₂.",
+      "speedTip": "Balance ionic charges before writing formulae.",
+      "misconception": "Group 2 metals are not normally monovalent.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-12-lesson-01",
+      "chapterId": "tg-chemistry-12",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-12-c2"
+      ],
+      "title": "Environmental chemistry: ozone",
+      "explanation": "Stratospheric ozone absorbs much ultraviolet radiation. Chlorine radicals released from certain CFCs catalyse its depletion; ozone at ground level is instead an air pollutant.",
+      "workedExample": "Cl·+O₃→ClO·+O₂; ClO·+O→Cl·+O₂ gives net O₃+O→2O₂.",
+      "practice": "Why can one chlorine radical destroy more than one ozone molecule?",
+      "practiceAnswer": "It is regenerated in the catalytic cycle.",
+      "speedTip": "Cancel intermediate and regenerated species to obtain the net reaction.",
+      "misconception": "Stratospheric ozone and ground-level ozone have different environmental effects.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-14-lesson-01",
+      "chapterId": "tg-chemistry-14",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-14-c1"
+      ],
+      "title": "Crystal unit cells and density",
+      "explanation": "For a cubic unit cell, density=ZM/(Nₐa³), with consistent units. Corner atoms contribute 1/8, face atoms 1/2 and a body-centre atom 1.",
+      "workedExample": "A face-centred cubic cell contains 8×1/8+6×1/2=4 atoms.",
+      "practice": "Count atoms in a body-centred cubic cell.",
+      "practiceAnswer": "2.",
+      "speedTip": "Count shared atoms before substituting density; convert edge length to cm for g/cm³.",
+      "misconception": "Do not count every corner atom as a full atom.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-17-lesson-01",
+      "chapterId": "tg-chemistry-17",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-17-c1"
+      ],
+      "title": "Adsorption and catalysis",
+      "explanation": "Adsorption is accumulation at a surface; absorption occurs throughout the bulk. Physical adsorption involves weak intermolecular forces; chemisorption involves chemical bonding. Catalysts provide a lower activation-energy pathway.",
+      "workedExample": "Activated charcoal adsorbs many dissolved coloured substances on its large surface.",
+      "practice": "Does a catalyst change the equilibrium constant at fixed temperature?",
+      "practiceAnswer": "No, it accelerates attainment of equilibrium.",
+      "speedTip": "The word surface signals adsorption; the word bulk signals absorption.",
+      "misconception": "Catalysts do not change equilibrium composition at fixed temperature.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-18-lesson-01",
+      "chapterId": "tg-chemistry-18",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-18-c2"
+      ],
+      "title": "Metallurgy: concentration and extraction",
+      "explanation": "Ore concentration removes gangue. Extraction converts the metal compound into metal; refining increases purity. Highly reactive metals often require electrolysis of molten compounds.",
+      "workedExample": "Aluminium is obtained industrially by electrolysis of alumina dissolved in molten cryolite, not by carbon reduction.",
+      "practice": "Why is sodium not prepared by electrolysis of aqueous NaCl at the cathode?",
+      "practiceAnswer": "Water is preferentially reduced under ordinary aqueous conditions.",
+      "speedTip": "Use metal reactivity to select the broad extraction route.",
+      "misconception": "Concentration does not itself produce pure metal.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-21-lesson-01",
+      "chapterId": "tg-chemistry-21",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-21-c1"
+      ],
+      "title": "Polymers and monomers",
+      "explanation": "Chain-growth polymerisation of ethene produces polyethylene without elimination of a small molecule. Step-growth condensation may release small molecules, as in nylon-6,6 synthesis.",
+      "workedExample": "n CH₂=CH₂ → (−CH₂−CH₂−)ₙ.",
+      "practice": "Identify the monomer of PVC.",
+      "practiceAnswer": "Chloroethene (vinyl chloride), CH₂=CHCl.",
+      "speedTip": "For simple vinyl polymers, reconstruct the C=C bond in the repeat unit.",
+      "misconception": "Not all step-growth reactions release a small molecule.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-chemistry-23-lesson-01",
+      "chapterId": "tg-chemistry-23",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-23-c3"
+      ],
+      "title": "Soaps and detergents",
+      "explanation": "Soaps are salts of long-chain fatty acids. Their hydrophobic tails and hydrophilic heads form aggregates that help remove grease. Calcium and magnesium can form insoluble soap salts.",
+      "workedExample": "Soap lathers poorly in hard water because calcium and magnesium ions form insoluble salts.",
+      "practice": "Why do many synthetic detergents work better in hard water?",
+      "practiceAnswer": "Their calcium and magnesium salts are generally more soluble than corresponding soaps.",
+      "speedTip": "Identify the ionic head group and long hydrophobic tail.",
+      "misconception": "Micelles are aggregates, not a new covalent molecule.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-botany-07-lesson-01",
+      "chapterId": "tg-botany-07",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-07-c1"
+      ],
+      "title": "Adaptations of aquatic and dry-land plants",
+      "explanation": "Many submerged hydrophytes have reduced supporting tissue and cuticle; many xerophytes reduce water loss through thick cuticles, reduced leaf area and sunken stomata. Adaptations vary by species.",
+      "workedExample": "A cactus often has photosynthetic stems and spines derived from leaves, reducing leaf water loss.",
+      "practice": "Explain how sunken stomata can reduce transpiration.",
+      "practiceAnswer": "They help retain humid air around pores, reducing the water-vapour gradient.",
+      "speedTip": "Match the adaptation to the environmental constraint.",
+      "misconception": "Not all aquatic plants lack stomata.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-zoology-05-lesson-01",
+      "chapterId": "tg-zoology-05",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-05-c1"
+      ],
+      "title": "Locomotion and reproduction in protists",
+      "explanation": "Amoeba moves using temporary pseudopodia; Paramecium uses coordinated cilia; Euglena commonly uses a flagellum. Binary fission produces new individuals, while conjugation in ciliates exchanges genetic material.",
+      "workedExample": "Paramecium uses cilia for propulsion and feeding currents; its usual asexual multiplication is transverse binary fission.",
+      "practice": "Does conjugation directly increase the number of Paramecium individuals?",
+      "practiceAnswer": "No; it exchanges genetic material without directly multiplying individuals.",
+      "speedTip": "Match organism to locomotory structure before considering reproduction.",
+      "misconception": "Conjugation is not the same process as binary fission.",
+      "review": "draft"
+    },
+    {
+      "id": "tg-zoology-07-lesson-01",
+      "chapterId": "tg-zoology-07",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-07-c2"
+      ],
+      "title": "Cockroach respiration and excretion",
+      "explanation": "Cockroaches exchange gases through spiracles and a tracheal network that supplies tissues directly. Malpighian tubules remove nitrogenous waste and help conserve water; uric acid is a major waste product.",
+      "workedExample": "Air travels from spiracles into tracheae and fine tracheoles near cells.",
+      "practice": "Name the principal excretory structures in a cockroach.",
+      "practiceAnswer": "Malpighian tubules.",
+      "speedTip": "Separate tracheal respiration from the open circulatory system.",
+      "misconception": "Haemolymph is not the main oxygen transport medium in cockroaches.",
+      "review": "draft"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tg-math-003",
+      "chapterId": "tg-mathematics-02",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-02-c1"
+      ],
+      "stem": "Which statement must be established in the inductive step?",
+      "choices": [
+        "P(k) implies P(k+1)",
+        "P(k+1) is assumed true without proof",
+        "P(1) implies P(100) immediately",
+        "P(k) fails for every k"
+      ],
+      "correctIndex": 0,
+      "solution": "For arbitrary k in the domain, show that truth of P(k) forces truth of P(k+1).",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-004",
+      "chapterId": "tg-mathematics-02",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-02-c1"
+      ],
+      "stem": "If the base case P(1) is true and P(k) implies P(k+2), what follows directly?",
+      "choices": [
+        "All integers",
+        "All positive odd integers",
+        "All positive even integers",
+        "No positive integers"
+      ],
+      "correctIndex": 1,
+      "solution": "Repeatedly applying the implication yields 1,3,5,…; the even chain needs another base case.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-005",
+      "chapterId": "tg-mathematics-05",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-05-c1"
+      ],
+      "stem": "Evaluate (cos π/4+i sin π/4)^4.",
+      "choices": [
+        "i",
+        "1",
+        "−1",
+        "−i"
+      ],
+      "correctIndex": 2,
+      "solution": "De Moivre multiplies the angle by 4, giving cos π+i sin π=−1.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-006",
+      "chapterId": "tg-mathematics-05",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-05-c1"
+      ],
+      "stem": "How many distinct complex fourth roots does 16 have?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 3,
+      "solution": "A nonzero complex number has four distinct fourth roots, spaced by π/2.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-007",
+      "chapterId": "tg-mathematics-10",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-10-c1"
+      ],
+      "stem": "In 7/((x−1)(x+6))=A/(x−1)+B/(x+6), find A.",
+      "choices": [
+        "1",
+        "−1",
+        "7",
+        "1/7"
+      ],
+      "correctIndex": 0,
+      "solution": "Multiply by the denominator and set x=1: 7=7A.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-008",
+      "chapterId": "tg-mathematics-10",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-10-c1"
+      ],
+      "stem": "Which terms are required for a proper fraction with denominator (x−2)²?",
+      "choices": [
+        "A/(x−2) only",
+        "A/(x−2)+B/(x−2)²",
+        "Ax+B only",
+        "A/(x−2)³"
+      ],
+      "correctIndex": 1,
+      "solution": "Every power up to the multiplicity of the repeated linear factor requires a term.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-009",
+      "chapterId": "tg-mathematics-14",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-14-c1"
+      ],
+      "stem": "For real x, cosh²x−sinh²x equals what?",
+      "choices": [
+        "0",
+        "−1",
+        "1",
+        "2"
+      ],
+      "correctIndex": 2,
+      "solution": "Expanding the exponential definitions leaves 4/4=1.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-010",
+      "chapterId": "tg-mathematics-14",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-14-c1"
+      ],
+      "stem": "If sinh x=5/12, find tanh x.",
+      "choices": [
+        "12/13",
+        "13/5",
+        "5/12",
+        "5/13"
+      ],
+      "correctIndex": 3,
+      "solution": "cosh x=√(1+25/144)=13/12, so the ratio is 5/13.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-011",
+      "chapterId": "tg-mathematics-15",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-15-c1"
+      ],
+      "stem": "Sides 6 and 8 enclose a right angle. Find the opposite side.",
+      "choices": [
+        "10",
+        "14",
+        "2",
+        "√28"
+      ],
+      "correctIndex": 0,
+      "solution": "The cosine term is zero: c²=36+64=100.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-012",
+      "chapterId": "tg-mathematics-15",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-15-c1"
+      ],
+      "stem": "If a=6 and A=30°, what is the circumradius?",
+      "choices": [
+        "3",
+        "6",
+        "12",
+        "24"
+      ],
+      "correctIndex": 1,
+      "solution": "a/sin A=2R gives 6/(1/2)=12=2R.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-013",
+      "chapterId": "tg-mathematics-22",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-22-c1"
+      ],
+      "stem": "Shift the origin to (3,−2). What is the new coordinate of the old point (5,1)?",
+      "choices": [
+        "(8,−1)",
+        "(−2,−3)",
+        "(2,3)",
+        "(5,1)"
+      ],
+      "correctIndex": 2,
+      "solution": "Subtract the new origin from the old coordinates: (5−3,1+2).",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-014",
+      "chapterId": "tg-mathematics-22",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-22-c1"
+      ],
+      "stem": "Translate x−2y=4 to origin (2,1), axes parallel.",
+      "choices": [
+        "X−2Y=0",
+        "X−2Y=2",
+        "X−2Y=6",
+        "X−2Y=4"
+      ],
+      "correctIndex": 3,
+      "solution": "Substitution x=X+2,y=Y+1 cancels the constants.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-015",
+      "chapterId": "tg-mathematics-24",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-24-c1"
+      ],
+      "stem": "Which equation gives the coordinate axes as a pair of lines?",
+      "choices": [
+        "xy=0",
+        "x²+y²=0",
+        "x²=0",
+        "x+y=0"
+      ],
+      "correctIndex": 0,
+      "solution": "The product vanishes when either x=0 or y=0.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-016",
+      "chapterId": "tg-mathematics-24",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-24-c1"
+      ],
+      "stem": "For x²−9y²=0, what are the slopes?",
+      "choices": [
+        "±3",
+        "±1/3",
+        "0 and 3",
+        "±9"
+      ],
+      "correctIndex": 1,
+      "solution": "Factor (x−3y)(x+3y)=0 and express y in terms of x.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-017",
+      "chapterId": "tg-mathematics-32",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-32-c1"
+      ],
+      "stem": "Which is normal to 3x−2y+z=5?",
+      "choices": [
+        "(3,2,1)",
+        "(5,0,0)",
+        "(3,−2,1)",
+        "(1,−2,3)"
+      ],
+      "correctIndex": 2,
+      "solution": "The coefficients of x,y,z are the components of a normal.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-math-018",
+      "chapterId": "tg-mathematics-32",
+      "subject": "mathematics",
+      "conceptIds": [
+        "tg-mathematics-32-c1"
+      ],
+      "stem": "Distance from the origin to 2x−2y+z=12 is what?",
+      "choices": [
+        "12",
+        "3",
+        "6",
+        "4"
+      ],
+      "correctIndex": 3,
+      "solution": "Distance=12/√(4+4+1)=4.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-003",
+      "chapterId": "tg-physics-01",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-01-c2"
+      ],
+      "stem": "Which fundamental interaction holds electrons in atoms?",
+      "choices": [
+        "Electromagnetic",
+        "Strong",
+        "Weak",
+        "Gravitational"
+      ],
+      "correctIndex": 0,
+      "solution": "Attraction between negative electrons and the positive nucleus is electromagnetic.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-004",
+      "chapterId": "tg-physics-01",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-01-c2"
+      ],
+      "stem": "Which fundamental interaction primarily governs planetary orbits?",
+      "choices": [
+        "Strong",
+        "Gravitational",
+        "Weak",
+        "Electromagnetic"
+      ],
+      "correctIndex": 1,
+      "solution": "Gravity dominates the large-scale motion of electrically near-neutral planets.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-005",
+      "chapterId": "tg-physics-30",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-30-c3"
+      ],
+      "stem": "An AM carrier at 1000 kHz has a single 4 kHz message. What is the upper sideband?",
+      "choices": [
+        "996 kHz",
+        "4 kHz",
+        "1004 kHz",
+        "1008 kHz"
+      ],
+      "correctIndex": 2,
+      "solution": "Upper sideband equals carrier plus message frequency.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-phys-006",
+      "chapterId": "tg-physics-30",
+      "subject": "physics",
+      "conceptIds": [
+        "tg-physics-30-c3"
+      ],
+      "stem": "A conventional AM signal has sidebands at 495 and 505 kHz. What is its bandwidth?",
+      "choices": [
+        "5 kHz",
+        "500 kHz",
+        "1000 kHz",
+        "10 kHz"
+      ],
+      "correctIndex": 3,
+      "solution": "Bandwidth is the upper minus lower sideband, 505−495.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-003",
+      "chapterId": "tg-chemistry-04",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-04-c1"
+      ],
+      "stem": "At constant temperature, pressure triples for a fixed amount of ideal gas. Its volume becomes what?",
+      "choices": [
+        "One-third",
+        "Three times",
+        "Unchanged",
+        "Nine times"
+      ],
+      "correctIndex": 0,
+      "solution": "Boyle's law gives P₁V₁=P₂V₂.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-004",
+      "chapterId": "tg-chemistry-04",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-04-c1"
+      ],
+      "stem": "Under which conditions are real-gas deviations generally greatest?",
+      "choices": [
+        "Low pressure and high temperature",
+        "High pressure and low temperature",
+        "Low pressure and low density",
+        "Very high temperature at low pressure"
+      ],
+      "correctIndex": 1,
+      "solution": "Finite molecular volume and intermolecular attractions become more important.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-005",
+      "chapterId": "tg-chemistry-08",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-08-c2"
+      ],
+      "stem": "Which dissolved salt commonly causes temporary hardness?",
+      "choices": [
+        "NaCl",
+        "KNO₃",
+        "Ca(HCO₃)₂",
+        "Na₂SO₄"
+      ],
+      "correctIndex": 2,
+      "solution": "Calcium hydrogencarbonate decomposes on boiling and contributes temporary hardness.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-006",
+      "chapterId": "tg-chemistry-08",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-08-c2"
+      ],
+      "stem": "Which precipitate forms when calcium hydrogencarbonate decomposes on boiling?",
+      "choices": [
+        "CaCl₂",
+        "CaSO₄",
+        "Na₂CO₃",
+        "CaCO₃"
+      ],
+      "correctIndex": 3,
+      "solution": "The decomposition produces insoluble calcium carbonate, carbon dioxide and water.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-007",
+      "chapterId": "tg-chemistry-09",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-09-c1"
+      ],
+      "stem": "Which ion is usually formed by potassium?",
+      "choices": [
+        "K⁺",
+        "K²⁺",
+        "K⁻",
+        "K³⁺"
+      ],
+      "correctIndex": 0,
+      "solution": "Potassium is a Group 1 metal with one valence electron.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-008",
+      "chapterId": "tg-chemistry-09",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-09-c1"
+      ],
+      "stem": "Which Group 1 element generally has the lower first ionisation energy?",
+      "choices": [
+        "Lithium",
+        "Sodium",
+        "Both are equal",
+        "Neither has a first ionisation energy"
+      ],
+      "correctIndex": 1,
+      "solution": "Sodium's outer electron is farther from the nucleus and more shielded.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-009",
+      "chapterId": "tg-chemistry-12",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-12-c2"
+      ],
+      "stem": "Which atmospheric region contains the protective ozone layer?",
+      "choices": [
+        "Troposphere exclusively",
+        "Thermosphere exclusively",
+        "Stratosphere",
+        "Exosphere"
+      ],
+      "correctIndex": 2,
+      "solution": "The stratospheric ozone layer absorbs much incoming UV.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-010",
+      "chapterId": "tg-chemistry-12",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-12-c2"
+      ],
+      "stem": "In Cl·+O₃→ClO·+O₂ and ClO·+O→Cl·+O₂, which species is regenerated?",
+      "choices": [
+        "O₃",
+        "O",
+        "O₂",
+        "Cl·"
+      ],
+      "correctIndex": 3,
+      "solution": "Chlorine radical appears as a reactant in the first reaction and product in the second.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-011",
+      "chapterId": "tg-chemistry-14",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-14-c1"
+      ],
+      "stem": "How many atoms are present per simple cubic unit cell?",
+      "choices": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "correctIndex": 0,
+      "solution": "Eight corners each contribute one eighth.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-012",
+      "chapterId": "tg-chemistry-14",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-14-c1"
+      ],
+      "stem": "For the same Z and molar mass, doubling the cubic unit-cell edge changes density by what factor?",
+      "choices": [
+        "1/2",
+        "1/8",
+        "2",
+        "8"
+      ],
+      "correctIndex": 1,
+      "solution": "Density is inversely proportional to a³, so the factor is 1/2³.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-013",
+      "chapterId": "tg-chemistry-17",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-17-c1"
+      ],
+      "stem": "Which process is primarily surface accumulation?",
+      "choices": [
+        "Absorption",
+        "Evaporation",
+        "Adsorption",
+        "Osmosis"
+      ],
+      "correctIndex": 2,
+      "solution": "Adsorption refers to accumulation at an interface.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-014",
+      "chapterId": "tg-chemistry-17",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-17-c1"
+      ],
+      "stem": "At fixed temperature, a catalyst directly changes which property of a reaction pathway?",
+      "choices": [
+        "Equilibrium constant",
+        "Overall reaction enthalpy",
+        "Equilibrium composition",
+        "Activation energy"
+      ],
+      "correctIndex": 3,
+      "solution": "An alternative pathway can have a lower activation barrier without changing thermodynamic equilibrium.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-015",
+      "chapterId": "tg-chemistry-18",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-18-c2"
+      ],
+      "stem": "What is the primary objective of ore concentration?",
+      "choices": [
+        "Remove gangue",
+        "Convert every ore to pure metal",
+        "Increase atomic number",
+        "Change metal into alloy"
+      ],
+      "correctIndex": 0,
+      "solution": "Concentration separates useful ore components from unwanted material.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-016",
+      "chapterId": "tg-chemistry-18",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-18-c2"
+      ],
+      "stem": "Which operation primarily increases the purity of an already extracted metal?",
+      "choices": [
+        "Crushing",
+        "Refining",
+        "Froth flotation of raw ore",
+        "Calcination of raw ore"
+      ],
+      "correctIndex": 1,
+      "solution": "Refining removes impurities from the extracted metal.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-017",
+      "chapterId": "tg-chemistry-21",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-21-c1"
+      ],
+      "stem": "Which monomer produces polyethylene?",
+      "choices": [
+        "Propene",
+        "Styrene",
+        "Ethene",
+        "Chloroethene"
+      ],
+      "correctIndex": 2,
+      "solution": "Opening the ethene double bond produces the −CH₂−CH₂− repeat unit.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-018",
+      "chapterId": "tg-chemistry-21",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-21-c1"
+      ],
+      "stem": "Which polymer is commonly made from hexamethylenediamine and adipic acid?",
+      "choices": [
+        "Polyethylene",
+        "PVC",
+        "Polystyrene",
+        "Nylon-6,6"
+      ],
+      "correctIndex": 3,
+      "solution": "Diamine and dicarboxylic acid form amide linkages through condensation.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-019",
+      "chapterId": "tg-chemistry-23",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-23-c3"
+      ],
+      "stem": "Which ions are principally responsible for ordinary water hardness?",
+      "choices": [
+        "Ca²⁺ and Mg²⁺",
+        "Na⁺ and K⁺",
+        "Cl⁻ and Br⁻",
+        "H⁺ and OH⁻"
+      ],
+      "correctIndex": 0,
+      "solution": "Calcium and magnesium ions form insoluble salts with many soaps.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-chem-020",
+      "chapterId": "tg-chemistry-23",
+      "subject": "chemistry",
+      "conceptIds": [
+        "tg-chemistry-23-c3"
+      ],
+      "stem": "In a typical soap micelle in water, which direction do hydrophobic tails point?",
+      "choices": [
+        "Out towards water",
+        "Inwards towards the nonpolar core",
+        "Randomly with no preference",
+        "Towards the ionic heads outside"
+      ],
+      "correctIndex": 1,
+      "solution": "Nonpolar tails cluster away from water and polar heads contact water.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-003",
+      "chapterId": "tg-botany-07",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-07-c1"
+      ],
+      "stem": "Which feature commonly reduces water loss in xerophytes?",
+      "choices": [
+        "Very thin cuticle",
+        "Large exposed stomatal pores",
+        "Thick waxy cuticle",
+        "Complete absence of vascular tissue"
+      ],
+      "correctIndex": 2,
+      "solution": "A waxy cuticle reduces evaporation from plant surfaces.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-bot-004",
+      "chapterId": "tg-botany-07",
+      "subject": "botany",
+      "conceptIds": [
+        "tg-botany-07-c1"
+      ],
+      "stem": "Which tissue with large air spaces often aids buoyancy in aquatic plants?",
+      "choices": [
+        "Sclerenchyma fibres",
+        "Cork cambium",
+        "Secondary xylem",
+        "Aerenchyma"
+      ],
+      "correctIndex": 3,
+      "solution": "Air-filled spaces reduce tissue density and facilitate internal gas movement.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-003",
+      "chapterId": "tg-zoology-05",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-05-c1"
+      ],
+      "stem": "Which structure chiefly propels a typical Amoeba?",
+      "choices": [
+        "Pseudopodia",
+        "Jointed appendages",
+        "Setae",
+        "Wings"
+      ],
+      "correctIndex": 0,
+      "solution": "Temporary cytoplasmic extensions support amoeboid locomotion.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-004",
+      "chapterId": "tg-zoology-05",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-05-c1"
+      ],
+      "stem": "Which process usually produces two daughter Paramecium individuals from one parent?",
+      "choices": [
+        "Conjugation",
+        "Binary fission",
+        "Pollination",
+        "Fragmentation of a multicellular body"
+      ],
+      "correctIndex": 1,
+      "solution": "Asexual binary fission divides the parent into two individuals.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-005",
+      "chapterId": "tg-zoology-07",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-07-c2"
+      ],
+      "stem": "Which system delivers oxygen directly to tissues in a cockroach?",
+      "choices": [
+        "Closed blood vessels",
+        "Lung alveoli",
+        "Tracheae and tracheoles",
+        "Gills"
+      ],
+      "correctIndex": 2,
+      "solution": "The tracheal system conducts air through branching tubes to tissues.",
+      "review": "draft",
+      "targetSeconds": 60
+    },
+    {
+      "id": "tg-zoo-006",
+      "chapterId": "tg-zoology-07",
+      "subject": "zoology",
+      "conceptIds": [
+        "tg-zoology-07-c2"
+      ],
+      "stem": "What is a major nitrogenous waste of cockroaches?",
+      "choices": [
+        "Ammonia exclusively",
+        "Glucose",
+        "Carbon dioxide exclusively",
+        "Uric acid"
+      ],
+      "correctIndex": 3,
+      "solution": "Uric acid excretion conserves water compared with highly soluble nitrogenous waste.",
+      "review": "draft",
+      "targetSeconds": 60
+    }
+  ]
+}

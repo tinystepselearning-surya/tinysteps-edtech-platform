@@ -1,3 +1,4 @@
+import registry from './registry.json' with {type:'json'};
 // Phase 22A.1: isolated, local authoring and assessment preview. Not publication authority.
 export const subjects=['mathematics','physics','chemistry','botany','zoology'] as const;
 export type Subject=typeof subjects[number];
@@ -49,7 +50,7 @@ export const questions:readonly Question[]=[
 export function validateInventory(items:readonly Question[]=questions){
  const ids=new Set<string>(),stems=new Set<string>();
  for(const item of items){
-  const ch=chapters.find(c=>c.id===item.chapterId);
+  const ch=registry.chapters.find(c=>c.id===item.chapterId);
   const stem=item.stem.trim().replace(/\s+/g,' ');
   if(!ch||ch.subject!==item.subject||!/^tg-[a-z]+-\d{3}$/.test(item.id)||ids.has(item.id)||!stem||stems.has(stem)||item.choices.length!==4||new Set(item.choices.map(x=>x.trim().toLowerCase())).size!==4||item.choices.some(x=>!x.trim())||!Number.isInteger(item.correctIndex)||item.correctIndex<0||item.correctIndex>3||!item.solution.trim()||item.review!=='draft'||!Number.isInteger(item.targetSeconds)||item.targetSeconds<=0)throw Error('Invalid or duplicate TG EAPCET draft: '+item.id);
   ids.add(item.id);stems.add(stem);
@@ -66,7 +67,7 @@ export function planFullMock(stream:Stream,items:readonly Question[]=questions){
  return {profile:p,cells,missing,complete:missing===0,publicationReady:false as const};
 }
 export function planChapterDrill(stream:Stream,chapterId:string,limit:number,items:readonly Question[]=questions){
- validateInventory(items);const p=examProfile(stream),ch=chapters.find(c=>c.id===chapterId);
+ validateInventory(items);const p=examProfile(stream),ch=registry.chapters.find(c=>c.id===chapterId);
  if(!ch||!p.quotas[ch.subject]||!Number.isSafeInteger(limit)||limit<1||limit>40)throw Error('Invalid chapter drill');
  const selected=items.filter(q=>q.chapterId===chapterId).sort((a,b)=>a.id.localeCompare(b.id)).slice(0,limit);
  return {selected,missing:limit-selected.length,complete:selected.length===limit,durationSeconds:selected.reduce((n,q)=>n+q.targetSeconds,0),publicationReady:false as const};
