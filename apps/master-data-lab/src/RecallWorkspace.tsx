@@ -12,7 +12,7 @@ import type {SessionRecord} from '../../../packages/academy/assessment/performan
 import type {ReviewView} from '../../../packages/academy/site/review-routes';
 import {SiteLink} from './InstitutionalPages';
 const deck=buildRecallDeck(formulaDirectory(chapterPages),conceptCards,academicReference);
-const chapterById=new Map(chapterPages.map(c=>[c.unitId,c]));
+const chapterById=new Map<string,typeof chapterPages[number]>(chapterPages.map(c=>[c.unitId,c]));
 export type RecallProps={ratings:RecallRatings;onRate:(id:string,rating:RecallRating)=>void};
 export function RecallWorkspace({subject,unit,history,ratings,onRate,go,onPractice,onLesson}:{subject:Subject|'all';unit:string;history:readonly SessionRecord[];go:(v:ReviewView)=>void;onPractice:(ids:string[])=>void;onLesson:(id:string)=>void}&RecallProps){
  const [ready,setReady]=useState(false),[mode,setMode]=useState<'all'|'unreviewed'|'revisit'>('all'),[kind,setKind]=useState<RecallCard['kind']|'all'>('all'),[chosen,setChosen]=useState(''),[revealed,setRevealed]=useState('');
