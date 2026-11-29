@@ -12,6 +12,8 @@ test('dedicated /surya/ HTTP portal connects to actual emulator and denies unaut
   const page=await fetch(base+'/surya/');assert.equal(page.status,200);assert.match(page.headers.get('x-robots-tag'),/noindex/);assert.match(await page.text(),/Administration workspace/);assert.equal((await fetch(base+'/admin/')).status,404);assert.equal((await fetch(base+'/surya/portal.js')).status,200);assert.equal((await fetch(base+'/surya/portal.css')).status,200);
   const post=(path,input,token,origin=base)=>fetch(base+'/surya/api/'+path,{method:'POST',headers:{origin,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(input)});
   assert.equal((await post('list',{limit:25,after:null})).status,403);
+  assert.equal((await post('accept',{email:'sample-unavailable@example.invalid',mailboxKey:'fictional-not-configured',password:'fictional-password'})).status,403);
+  assert.equal((await post('invitation-status',{personId:'person-unknown'})).status,403);
   assert.equal((await post('login',{email,password},null,'https://example.test')).status,403);
   assert.equal((await post('login',{email,password:'incorrect-password'})).status,403);
   const login=await post('login',{email,password});assert.equal(login.status,200);const {token}=await login.json();
@@ -22,6 +24,9 @@ test('dedicated /surya/ HTTP portal connects to actual emulator and denies unaut
   const map=await post('command',{version:1,key:'request-portal-map',action:'map',personId:r.personId,expectedRevision:r.revision,role:'branch-counsellor',funnel:'physical',campus:'campus-portaltest'},token);assert.equal(map.status,200);
   const detail=await (await post('detail',{personId:r.personId},token)).json();assert.equal(detail.mappings.length,1);assert.equal(detail.loginStatus,'disabled');
   assert.deepEqual(await (await post('delegation-state',{personId:r.personId},token)).json(),{available:false,productionAuthorized:false});
+  assert.equal((await post('invitation-status',{personId:r.personId},token)).status,403);
+  assert.equal((await post('invitation-issue',{personId:r.personId,expectedRevision:r.revision},token)).status,403);
+  assert.equal((await post('invitation-revoke',{personId:r.personId,expectedRevision:r.revision,inviteId:'invite-unknown'},token)).status,403);
   const delegation={version:1,key:'request-portal-grant',action:'grant',personId:r.personId,expectedRevision:0};
   assert.equal((await post('delegate',delegation,token)).status,403);
   assert.equal((await post('audit',{personId:r.personId,limit:1,after:null},token)).status,403);
