@@ -560,6 +560,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
  }
  // P06A: separately authorized institution/campus review. No partner delegation or public route.
  const institutionGrants='reviewInstitutionAdministrationGrants',institutionReceipts='reviewInstitutionCommandReceipts',campusNames='reviewInstitutionCampusNames';
+ const institutionMasters='reviewInstitutionMasters',campusMasters='reviewInstitutionCampusMasters',organisationNames='reviewInstitutionOrganisationNames',partnershipDrafts='reviewInstitutionPartnershipDrafts';
  async function institutionContext(tx,t,organisationId){
   need(uuid(organisationId));
   const a=await actor(tx,t),key=hash(JSON.stringify([a.personId,a.tenantId,organisationId]));
@@ -591,7 +592,8 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    if(prior){
     need(prior.fingerprint===fingerprint&&prior.actorPersonId===a.personId&&prior.tenantId===a.tenantId&&prior.organisationId===org.organisationId&&uuid(prior.campusId));
     const existing=await get(tx,'campuses',prior.campusId);
-    need(existing?.campusId===prior.campusId&&existing.tenantId===a.tenantId&&existing.organisationId===org.organisationId&&existing.name===input.name&&existing.status==='inactive');
+    need(existing?.campusId===prior.campusId&&existing.tenantId===a.tenantId&&existing.organisationId===org.organisationId);
+    // Creation receipt is historical; subsequent lifecycle changes do not re-create the campus.
     return {campusId:prior.campusId,status:'inactive',productionAuthorized:false};
    }
    const nameKey=hash(JSON.stringify([a.tenantId,org.organisationId,normalized]));
@@ -600,10 +602,120 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const exactNames=await tx.get(db.collection('campuses').where('organisationId','==',org.organisationId).where('name','==',input.name).limit(1));need(exactNames.empty);
    tx.create(ref('campuses',campusId),{campusId,tenantId:a.tenantId,organisationId:org.organisationId,name:input.name,timeZone:'Asia/Kolkata',status:'inactive'});
    tx.create(ref(campusNames,nameKey),{tenantId:a.tenantId,organisationId:org.organisationId,campusId});
+   tx.create(ref(campusMasters,campusId),{campusId,tenantId:a.tenantId,organisationId:org.organisationId,revision:1,state:'draft',nameKey});
    tx.create(ref(institutionReceipts,key),{fingerprint,actorPersonId:a.personId,tenantId:a.tenantId,organisationId:org.organisationId,campusId});
    audit(tx,a,campusId,'institution-review-campus-created',auditId);
    return {campusId,status:'inactive',productionAuthorized:false};
   });
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus});
+ // P06B: separate tenant onboarding and partnership review authority.
+ const normalizedName=s=>s.toLowerCase().replace(/ +/g,' ');
+ const fictionalName=(s,prefix)=>typeof s==='string'&&s===s.trim()&&new RegExp('^Sample '+prefix+' [A-Za-z][A-Za-z0-9 -]{0,39}
+}
+).test(s);
+ async function domainGrant(tx,t,permission){
+  const a=await actor(tx,t),key=hash(JSON.stringify([a.personId,a.tenantId,permission]));
+  const g=await get(tx,'reviewInstitutionDomainGrants',key);
+  need(g?.kind==='institution-domain-review'&&g.permission===permission&&g.status==='active'&&g.actorPersonId===a.personId&&g.tenantId===a.tenantId&&g.staffGrantRevision===a.revision&&revision(g.revision));
+  return {a,g};
+ }
+ const receiptKey=(a,operation,requestId)=>hash(JSON.stringify([a.personId,a.tenantId,operation,requestId]));
+ const receiptMatches=(r,a,fingerprint)=>r?.actorPersonId===a.personId&&r.tenantId===a.tenantId&&r.fingerprint===fingerprint;
+ async function onboardReviewInstitution(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','expectedGrantRevision','name'])&&input.version===1&&uuid(input.requestId)&&revision(input.expectedGrantRevision)&&fictionalName(input.name,'School'));
+  const organisationId=randomUUID(),auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,g}=await domainGrant(tx,t,'institution-onboarding-review');need(g.revision===input.expectedGrantRevision);
+   const key=receiptKey(a,'onboard',input.requestId),fingerprint=hash(JSON.stringify([input.version,input.name,input.expectedGrantRevision])),prior=await get(tx,institutionReceipts,key);
+   if(prior){need(receiptMatches(prior,a,fingerprint)&&uuid(prior.organisationId));return {organisationId:prior.organisationId,status:'paused',revision:1,productionAuthorized:false};}
+   const nameKey=hash(JSON.stringify([a.tenantId,normalizedName(input.name)]));
+   need(!await get(tx,organisationNames,nameKey));
+   need((await tx.get(db.collection('organisations').where('tenantId','==',a.tenantId).where('name','==',input.name).limit(1))).empty);
+   const at=new Date();
+   tx.create(ref('organisations',organisationId),{organisationId,tenantId:a.tenantId,type:'school',name:input.name,status:'paused',countryCode:'IN',schemaVersion:1,createdAt:at,updatedAt:at,createdBy:a.personId,updatedBy:a.personId});
+   tx.create(ref(institutionMasters,organisationId),{organisationId,tenantId:a.tenantId,revision:1,state:'draft',legalIdentityVerified:false,nameKey});
+   tx.create(ref(organisationNames,nameKey),{tenantId:a.tenantId,organisationId});
+   tx.create(ref(institutionReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,fingerprint,organisationId});
+   audit(tx,a,organisationId,'institution-review-onboarded-paused',auditId);
+   return {organisationId,status:'paused',revision:1,productionAuthorized:false};
+  });
+ }
+ async function reviewInstitutionLifecycle(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','expectedGrantRevision','expectedRevision','action'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&revision(input.expectedGrantRevision)&&revision(input.expectedRevision)&&['review-readiness','archive'].includes(input.action));
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,g}=await domainGrant(tx,t,'institution-onboarding-review');need(g.revision===input.expectedGrantRevision);
+   const org=await get(tx,'organisations',input.organisationId),m=await get(tx,institutionMasters,input.organisationId);
+   need(org?.organisationId===input.organisationId&&org.tenantId===a.tenantId&&org.type==='school'&&m?.organisationId===org.organisationId&&m.tenantId===a.tenantId&&m.legalIdentityVerified===false&&revision(m.revision));
+   const key=receiptKey(a,'institution-lifecycle',input.requestId),fingerprint=hash(JSON.stringify([input.organisationId,input.expectedGrantRevision,input.expectedRevision,input.action])),prior=await get(tx,institutionReceipts,key);
+   if(prior){need(receiptMatches(prior,a,fingerprint)&&prior.organisationId===org.organisationId);return {...prior.result,productionAuthorized:false};}
+   need(org.status==='paused'&&m.revision===input.expectedRevision&&['draft','activation-held'].includes(m.state));
+   need(input.action==='archive'||m.state==='draft');
+   // Never archive an institution with dependent campus/partnership records in this slice.
+   if(input.action==='archive'){
+    need((await tx.get(db.collection('campuses').where('organisationId','==',org.organisationId).limit(1))).empty);
+    for(const collection of ['schoolPartnerships',partnershipDrafts])for(const field of ['customerOrganisationId','providerOrganisationId'])need((await tx.get(db.collection(collection).where(field,'==',org.organisationId).limit(1))).empty);
+    need((await tx.get(db.collection('organisationMemberships').where('organisationId','==',org.organisationId).limit(1))).empty);
+   }
+   const result={organisationId:org.organisationId,status:input.action==='archive'?'archived':'paused',state:input.action==='archive'?'archived':'activation-held',revision:m.revision+1};
+   tx.update(ref('organisations',org.organisationId),{status:result.status,updatedAt:new Date(),updatedBy:a.personId});
+   tx.update(ref(institutionMasters,org.organisationId),{state:result.state,revision:result.revision});
+   tx.create(ref(institutionReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,organisationId:org.organisationId,fingerprint,result});
+   audit(tx,a,org.organisationId,'institution-review-'+result.state,auditId);return {...result,productionAuthorized:false};
+  });
+ }
+ async function campusLifecycle(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','campusId','expectedGrantRevision','expectedRevision','action','name'])&&input.version===1&&uuid(input.requestId)&&uuid(input.organisationId)&&uuid(input.campusId)&&revision(input.expectedGrantRevision)&&revision(input.expectedRevision)&&['rename','review-readiness','archive'].includes(input.action)&&(input.action==='rename'?fictionalName(input.name,'Campus'):input.name===null));
+  const auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,grant,org}=await institutionContext(tx,t,input.organisationId);need(grant.revision===input.expectedGrantRevision);
+   const v=await get(tx,'campuses',input.campusId),m=await get(tx,campusMasters,input.campusId);
+   need(v?.campusId===input.campusId&&v.tenantId===a.tenantId&&v.organisationId===org.organisationId&&v.status==='inactive'&&m?.campusId===v.campusId&&sameScope(m,v)&&revision(m.revision));
+   const key=receiptKey(a,'campus-lifecycle',input.requestId),fingerprint=hash(JSON.stringify([input.organisationId,input.campusId,input.expectedGrantRevision,input.expectedRevision,input.action,input.name])),prior=await get(tx,institutionReceipts,key);
+   if(prior){need(receiptMatches(prior,a,fingerprint)&&prior.organisationId===org.organisationId&&prior.campusId===v.campusId);return {...prior.result,productionAuthorized:false};}
+   need(m.revision===input.expectedRevision&&['draft','activation-held'].includes(m.state)&& (input.action!=='review-readiness'||m.state==='draft'));
+   const currentName=await get(tx,campusNames,m.nameKey);need(currentName?.campusId===v.campusId&&sameScope(currentName,v)&&m.nameKey===hash(JSON.stringify([a.tenantId,org.organisationId,normalizedName(v.name)])));
+   let nameKey=m.nameKey;
+   if(input.action==='rename'){
+    need(input.name!==v.name);
+    nameKey=hash(JSON.stringify([a.tenantId,org.organisationId,normalizedName(input.name)]));
+    if(nameKey!==m.nameKey){
+     need(!await get(tx,campusNames,nameKey));need((await tx.get(db.collection('campuses').where('organisationId','==',org.organisationId).where('name','==',input.name).limit(1))).empty);
+    }
+   }
+   const state=input.action==='archive'?'archived':input.action==='review-readiness'?'activation-held':'draft',result={campusId:v.campusId,state,status:'inactive',revision:m.revision+1};
+   // Keep prior name reservations as historical aliases; no reuse or physical deletion.
+   if(nameKey!==m.nameKey)tx.create(ref(campusNames,nameKey),{tenantId:a.tenantId,organisationId:org.organisationId,campusId:v.campusId});
+   if(input.action==='rename')tx.update(ref('campuses',v.campusId),{name:input.name});
+   tx.update(ref(campusMasters,v.campusId),{revision:result.revision,state,nameKey});
+   tx.create(ref(institutionReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,organisationId:org.organisationId,campusId:v.campusId,fingerprint,result});
+   audit(tx,a,v.campusId,'institution-review-campus-'+input.action,auditId);
+   return {...result,productionAuthorized:false};
+  });
+ }
+ // Fictional BPT-shaped proposal only, kept outside the canonical collection.
+ const validDay=s=>typeof s==='string'&&/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+ async function proposePartnership(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','expectedGrantRevision','customerOrganisationId','providerOrganisationId','startDay','endDay'])&&input.version===1&&uuid(input.requestId)&&revision(input.expectedGrantRevision)&&uuid(input.customerOrganisationId)&&uuid(input.providerOrganisationId)&&input.customerOrganisationId!==input.providerOrganisationId&&validDay(input.startDay)&&validDay(input.endDay)&&input.startDay<input.endDay);
+  const proposalId=randomUUID(),auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,g}=await domainGrant(tx,t,'partnership-review');need(g.revision===input.expectedGrantRevision);
+   // Both parties must be in the pilot tenant, one is the pilot's operating company.
+   const customer=await get(tx,'organisations',input.customerOrganisationId),provider=await get(tx,'organisations',input.providerOrganisationId);
+   const parties=[customer,provider];need(parties.every(x=>x?.tenantId===a.tenantId&&['active','paused'].includes(x.status))&&customer.organisationId===input.customerOrganisationId&&provider.organisationId===input.providerOrganisationId);
+   const company=parties.find(x=>x.organisationId===a.organisationId),school=parties.find(x=>x.organisationId!==a.organisationId);
+   need(company?.type==='company'&&company.status==='active'&&school?.type==='school'&&school.status==='paused');
+   const master=await get(tx,institutionMasters,school.organisationId);need(master?.organisationId===school.organisationId&&master.tenantId===a.tenantId&&['draft','activation-held'].includes(master.state)&&master.legalIdentityVerified===false);
+   const key=receiptKey(a,'partnership-proposal',input.requestId),fingerprint=hash(JSON.stringify([input.expectedGrantRevision,input.customerOrganisationId,input.providerOrganisationId,input.startDay,input.endDay])),prior=await get(tx,institutionReceipts,key);
+   if(prior){need(receiptMatches(prior,a,fingerprint)&&uuid(prior.proposalId));return {proposalId:prior.proposalId,status:'held',delegationApproved:false,productionAuthorized:false};}
+   // Single held proposal per unordered party pair; overlaps/direction changes require review.
+   const pair=hash(JSON.stringify([a.tenantId,...[customer.organisationId,provider.organisationId].sort()]));
+   need(!await get(tx,'reviewInstitutionPartnershipPairs',pair));
+   tx.create(ref(partnershipDrafts,proposalId),{proposalId,tenantId:a.tenantId,customerOrganisationId:customer.organisationId,providerOrganisationId:provider.organisationId,startDay:input.startDay,endDay:input.endDay,status:'held',delegationApproved:false,physicalScopeApproved:false,onlineScopeApproved:false});
+   tx.create(ref('reviewInstitutionPartnershipPairs',pair),{proposalId,tenantId:a.tenantId});
+   tx.create(ref(institutionReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,fingerprint,proposalId});
+   audit(tx,a,proposalId,'institution-review-partnership-proposed',auditId);return {proposalId,status:'held',delegationApproved:false,productionAuthorized:false};
+  });
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,reviewInstitutionLifecycle,campusLifecycle,proposePartnership});
 }
