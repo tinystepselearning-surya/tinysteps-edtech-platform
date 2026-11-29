@@ -7,6 +7,8 @@ import {academicReference,conceptPages} from '../packages/academy/site/academic-
 import {allDrafts} from '../packages/academy/content/draft-inventory.ts';
 import {chapterPages} from '../packages/academy/site/knowledge-pages.ts';
 import {additionalVisuals} from '../packages/academy/content/science-models.ts';
+import {advancedVisuals} from '../packages/academy/content/advanced-visuals.ts';
+const registeredModels=[...additionalVisuals,...advancedVisuals];
 import {guidedExperiments} from '../packages/academy/content/guided-experiments.ts';
 import {inventoryCoverage,responseMixCapacity} from '../packages/academy/assessment/inventory.ts';
 
@@ -21,7 +23,7 @@ function duplicateGroups(rows,key){
  const map=new Map();for(const row of rows){const k=key(row);if(!k)continue;map.set(k,[...(map.get(k)||[]),row.id]);}
  return [...map.values()].filter(ids=>ids.length>1).map(ids=>ids.sort()).sort((a,b)=>a[0].localeCompare(b[0]));
 }
-export function auditAcademic({reference=academicReference,drafts=allDrafts,chapters=chapterPages,conceptRoutes=conceptPages,models=additionalVisuals,experiments=guidedExperiments}={}){
+export function auditAcademic({reference=academicReference,drafts=allDrafts,chapters=chapterPages,conceptRoutes=conceptPages,models=registeredModels,experiments=guidedExperiments}={}){
  const inventory=inventoryCoverage(reference,drafts),conceptMap=new Map(reference.concepts.map(c=>[c.id,c])),draftMap=new Map(drafts.map(d=>[d.id,d]));
  assert.equal(draftMap.size,drafts.length,'Duplicate draft ID');
  for(const d of drafts){assert.ok(d.conceptIds.length&&d.conceptIds.every(c=>conceptMap.get(c)?.subject===conceptMap.get(d.conceptIds[0])?.subject)&&conceptMap.has(d.conceptIds[0]),'Invalid draft linkage: '+d.id);}
