@@ -39,7 +39,7 @@ export function buildApQualityRegister({existing=inventory.config.questions,addi
  const byId=new Map(all.map(q=>[q.id,q]));
  const reviews=new Map();
  for(const r of reviewSamples){
-  const q=byId.get(r.id);need(q&&!reviews.has(r.id),'Unknown or duplicate review');
+  const q=byId.get(r.id);need(q&&existing.some(x=>x.id===r.id)&&!reviews.has(r.id),'Unknown, new-draft or duplicate review');
   need(r.reviewMethod==='assistant-rederivation-not-independent-faculty'&&r.expectedStem===q.stem&&JSON.stringify(r.expectedOptions)===JSON.stringify(q.options)&&r.expectedAnswer===q.answer&&r.expectedSolution===q.solution&&r.expectedChapterId===q.chapterId&&r.expectedConceptId===(q.conceptId??null)&&r.expectedDifficulty===(q.difficulty??null)&&r.expectedSubject===(q.subject??null),'Stale assistant review '+r.id);
   need(r.reason.trim()&&r.optionRationales.length===4&&r.optionRationales.every(x=>x.trim()),'Incomplete rationale '+r.id);
   if(r.proposedConceptId)need(units.get(q.chapterId).conceptClusters.some(c=>c.id===r.proposedConceptId),'Invalid proposed mapping');
