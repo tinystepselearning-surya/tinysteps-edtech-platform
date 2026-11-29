@@ -14,9 +14,11 @@ const plain=s=>s.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' 
 const tags=(s,t)=>[...s.matchAll(new RegExp('<'+t+'\\b[^>]*>','gi'))].map(m=>m[0]);
 export const route=p=>p==='index.html'?'/':p.endsWith('/index.html')?'/'+p.slice(0,-10):'/'+p;
 export function inspectHtml(html,header=''){
- const title=[...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map(m=>plain(m[1]));
+ // Only document head titles are page metadata. SVG <title> is accessible diagram text.
+ const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]??'';
+ const title=[...head.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map(m=>plain(m[1]));
  const h1=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m=>plain(m[1]));
- const meta=tags(html,'meta'),links=tags(html,'link');
+ const meta=tags(head,'meta'),links=tags(head,'link');
  const getMeta=name=>meta.filter(x=>(attr(x,'name')??'').toLowerCase()===name).map(x=>attr(x,'content')??'');
  const robots=[...getMeta('robots'),...getMeta('googlebot'),header].join(',').toLowerCase();
  const noindex=/(?:^|[\s,;:])(?:noindex|none)(?:$|[\s,;])/.test(robots);
@@ -24,6 +26,8 @@ export function inspectHtml(html,header=''){
  const schema=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>attr(m[1],'type')==='application/ld+json').map(m=>{try{JSON.parse(m[2]);return true}catch{return false}});
  return {title,h1,description:getMeta('description'),canonical,robots,noindex,schemaCount:schema.length,invalidSchema:schema.filter(x=>!x).length,anchors:tags(html,'a').map(x=>attr(x,'href')).filter(Boolean)};
 }
+// Explicit /404.html is a real Hosting file; missing/excluded URLs must return 404.
+export function expectedProductionStatus(kind){return kind==='excluded'?404:200;}
 export function classifyPath(path){
  if(path==='/')return 'academy';
  for(const [prefix,id] of [['/jee-advanced/','jee-advanced'],['/neet/','neet'],['/tg-eapcet/','tg-eapcet'],['/ap-eapcet/','ap-eapcet'],['/classes-6-10/','school-stem']])if(path.startsWith(prefix))return id;
@@ -82,7 +86,7 @@ export async function audit(release,out){
    const res=await readLive(p);row.status=res.status??null;
    if(res.error){row.error=res.error;add(row,'FETCH_UNAVAILABLE','blocker');}
    else{
-    const expectedStatus=f.kind==='excluded'||f.path==='404.html'?404:200;
+    const expectedStatus=expectedProductionStatus(f.kind);
     if(res.status!==expectedStatus)add(row,'HTTP_STATUS_MISMATCH','critical');
     if(res.csp!==policy)add(row,'SECURITY_POLICY_DRIFT','critical');
     if(f.sha256){row.hashMatches=sha(res.body)===f.sha256;if(!row.hashMatches)add(row,'DEPLOYED_BYTES_DIFFER_FROM_ACCEPTED_BASELINE','high');}
@@ -103,8 +107,15 @@ export async function audit(release,out){
  for(const r of pages){const g=groups[r.programme]??={routes:0,indexed:0,held:0,fetchFailed:0,hashMismatch:0};g.routes++;if(r.indexed===true)g.indexed++;else if(r.indexed===false)g.held++;else g.fetchFailed++;if(r.hashMatches===false)g.hashMismatch++;}
  for(const key of ['title','description']){const map=new Map();for(const r of pages.filter(x=>x.indexed&&x.metadata)){const value=r.metadata[key][0]?.toLowerCase().trim();if(value){const a=map.get(value)??[];a.push(r.path);map.set(value,a);}}for(const [value,rs] of map)if(rs.length>1)report.findings.push({code:'DUPLICATE_INDEXED_'+key.toUpperCase(),severity:'review',value,paths:rs});}
  report.programmes=groups;report.findings.push(...report.rows.flatMap(r=>r.findings.map(f=>({...f,path:r.path}))));
+ // R05C/D work queue, not publication authority. One entry per currently held route.
+ const heldReview=pages.filter(r=>r.indexed===false).map(r=>({path:r.path,programme:r.programme,observedNoindex:r.metadata?.noindex??null,staticH1:r.metadata?.h1??[],reviewState:'pending',academicEvidence:'pending',currentCycleEvidence:'pending',independentFacultyReview:'pending',renderedExperience:r.metadata?.h1?.length?'not-tested':'required',searchIntent:'pending',citationReview:'pending',indexPromotionAuthorized:false}));
+ report.heldReviewCount=heldReview.length;
+ report.findingCounts=Object.fromEntries([...new Set(report.findings.map(f=>f.code.split(':')[0]))].map(code=>[code,report.findings.filter(f=>f.code.split(':')[0]===code).length]));
  report.summary={requests:report.rows.length,successfulResponses:report.rows.filter(r=>r.status!==null).length,fetchFailures:report.rows.filter(r=>r.status===null).length,matchingFiles:report.rows.filter(r=>r.hashMatches===true).length,findings:report.findings.length,critical:report.findings.filter(f=>f.severity==='critical').length};
  mkdirSync(out,{recursive:true});writeFileSync(join(out,'production-audit.json'),JSON.stringify(report,null,2)+'\n');
+ writeFileSync(join(out,'held-route-review.json'),JSON.stringify({mode:'PENDING_REVIEW_ONLY',sourceHead:accepted,publicationAuthorized:false,rows:heldReview},null,2)+'\n');
+ console.log('Finding counts: '+JSON.stringify(report.findingCounts));
+ console.log('Critical findings: '+JSON.stringify(report.findings.filter(f=>f.severity==='critical')));
  const md=['# R05A production observation','',JSON.stringify(report.summary),'','| Programme | Routes | Observed sitemap members | Observed held | Unavailable | Hash drift |','|---|---:|---:|---:|---:|---:|',...Object.entries(groups).map(([k,v])=>'| '+k+' | '+[v.routes,v.indexed,v.held,v.fetchFailed,v.hashMismatch].join(' | ')+' |'),'','Full findings: production-audit.json. Static HTML inspection is not rendered browser, accessibility, academic, search-index or conversion acceptance. No release or indexing changes.'];
  writeFileSync(join(out,'summary.md'),md.join('\n')+'\n');console.log(md.join('\n'));
  return report;

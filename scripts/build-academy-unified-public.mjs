@@ -64,8 +64,9 @@ try{
   writeFileSync(dest,html);guideCount++;
  }
  assert.equal(guideCount,135);
- const nav='<nav class="academy-release-nav" aria-label="All Academy programmes"><a href="/">Academy home</a>'+programmeRegistry.map(p=>'<a href="'+p.entry+'">'+p.title+'</a>').join('')+'<a href="/tg-eapcet/study-guides/">TG study guides</a><a href="/tg-eapcet/test-centre/">TG test centre</a></nav>';
- writeFileSync(join(site,'academy-navigation.css'),'.academy-release-nav{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:10px clamp(12px,3vw,42px);background:#10283f;color:#eff8ff;font:650 14px/1.4 system-ui,sans-serif}.academy-release-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;color:#e4f4ff;text-decoration:underline;text-underline-offset:3px}.academy-release-nav a:focus-visible{outline:3px solid #7ce5f5;outline-offset:2px}.academy-release-nav a:first-child{color:#8ee9f6;font-weight:750}');
+ // Shared programme navigation styling across all six student surfaces.
+ const navFor=path=>'<nav class="academy-release-nav" aria-label="All Academy programmes"><div class="academy-release-inner"><a class="academy-release-home" href="/">Academy home</a>'+programmeRegistry.map(p=>'<span data-programme-nav="'+p.id+'"'+(path.startsWith(p.entry)?' data-active="true"':'')+'><a href="'+p.entry+'"'+(path===p.entry?' aria-current="page"':path.startsWith(p.entry)?' aria-current="location"':'')+'>'+p.title+'</a></span>').join('')+'</div></nav>';
+ writeFileSync(join(site,'academy-navigation.css'),read(join(root,'packages/design-system/academy-programme-navigation.css')));
  const apSet=new Set(ap.indexable),baseSitemap=sitemapUrls(read(join(base,'sitemap.xml')));
  const indexable=[...baseSitemap,...ap.indexable];assert.equal(new Set(indexable).size,185);
  for(const f of scan(site).filter(f=>f.path.endsWith('index.html')&&safeNames.some(n=>f.path.startsWith(n+'/')))){
@@ -78,7 +79,8 @@ try{
   }else{
    assert.ok(h.includes('name="robots" content="'+(apSet.has(origin+path)?'index,follow':'noindex,follow')+'"'),path);
   }
-  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+nav);
+  h=h.replace('</head>','<link rel="stylesheet" href="/academy-navigation.css"></head>').replace(/<body\b[^>]*>/i,m=>m+navFor(path));
+  if(path.startsWith('/tg-eapcet/'))h=h.replace('</nav>','</nav><nav class="academy-programme-local" aria-label="TG EAPCET study links"><a href="/tg-eapcet/">TG EAPCET workspace</a><a href="/tg-eapcet/study-guides/">Study guides</a><a href="/tg-eapcet/test-centre/">Test centre</a></nav>');
   writeFileSync(p,h);
  }
  writeFileSync(join(site,'sitemap.xml'),read(join(base,'sitemap.xml')).replace('</urlset>',ap.indexable.map(u=>'  <url><loc>'+u+'</loc>').join('\n')+'\n</urlset>'));
