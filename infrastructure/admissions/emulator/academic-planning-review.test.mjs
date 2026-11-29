@@ -58,6 +58,8 @@ test('academic planning: years, scoped offerings, proposed intake, retained depe
   const ready=await svc.reviewPlanningDraft(idToken,lifecycle(physical,'intake',i.draftId,1,'review-readiness'));assert.equal(ready.state,'review-held');
   const revise=lifecycle(physical,'intake',i.draftId,2,'revise-capacity',180);
   const revised=await svc.reviewPlanningDraft(idToken,revise);assert.equal(revised.state,'draft');assert.deepEqual(await svc.reviewPlanningDraft(idToken,revise),revised);
+  const history=(await db.collection('reviewAcademicCapacityHistory').where('intakeDraftId','==',i.draftId).get()).docs.map(x=>x.data()).sort((a,b)=>a.revision-b.revision);
+  assert.deepEqual(history.map(x=>[x.revision,x.previousCapacity,x.proposedCapacity]),[[1,null,200],[3,200,180]]);
   await assert.rejects(()=>svc.reviewPlanningDraft(idToken,lifecycle(physical,'intake',i.draftId,2,'archive')),/unavailable/);
   await assert.rejects(()=>svc.reviewPlanningDraft(idToken,lifecycle(physical,'year',y.draftId,1,'archive')),/unavailable/);
   await assert.rejects(()=>svc.reviewPlanningDraft(idToken,lifecycle(physical,'offering',o.draftId,1,'archive')),/unavailable/);
