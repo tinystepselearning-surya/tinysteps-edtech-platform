@@ -249,6 +249,54 @@ assert.equal((await fetch(origin+'/not-a-route/')).status,404);
   assert.equal(await card.getAttribute('href'),'/sri-rama/programmes/tg-eapcet/');
  }
  await motionTab.goto(origin+'/sri-rama/');assert.equal(await motionTab.locator('.sr-campus-tile,.w77-leader-profile,.sr-pathway').count(),0);assert.equal(await motionTab.locator('#leadership a[href="/sri-rama/about-us/"]').count(),1);assert.equal(await motionTab.locator('#campuses a[href="/sri-rama/campuses/"]').count(),1);assert.match(await motionTab.locator('#academic-pathways').innerText(),/EAPCET \(TG & AP\)/);
+
+ // Page-specific decorative programme illustrations: deterministic animation sampling,
+ // static reduced-motion fallback, and keyboard-operated pause controls.
+ const heroMotionCases=[
+  {path:'/sri-rama/programmes/',kind:'pathways',selector:'.sr-pathways-flow-top',name:'sr-programme-flow',property:'strokeDashoffset'},
+  {path:'/sri-rama/programmes/neet/',kind:'neet',selector:'.sr-neet-wave',name:'sr-programme-ecg',property:'transform'},
+  {path:'/sri-rama/programmes/jee/',kind:'jee',selector:'.sr-jee-cube',name:'sr-programme-cube',property:'d'},
+  {path:'/sri-rama/programmes/tg-eapcet/',kind:'tg-eapcet',selector:'.sr-eapcet-arrow',name:'sr-programme-arrow',property:'strokeDashoffset'}
+ ];
+ for(const c of heroMotionCases){
+  await motionTab.emulateMedia({reducedMotion:'no-preference'});
+  await motionTab.goto(origin+c.path);
+  const art=motionTab.locator('svg[data-motion-art="'+c.kind+'"]'),control=motionTab.locator('#sr-motion-'+c.kind);
+  assert.equal(await art.count(),1);assert.ok(await art.isVisible());assert.equal(await art.getAttribute('aria-hidden'),'true');
+  assert.equal(await motionTab.locator('h1').count(),1);assert.equal(await motionTab.locator('.hero-actions a').count(),2);
+  const node=art.locator(c.selector);
+  assert.equal(await node.evaluate(e=>getComputedStyle(e).animationName),c.name);
+  const sample=await node.evaluate(async(e,property)=>{
+   const a=e.getAnimations()[0];if(!a)return null;a.pause();await a.ready;
+   a.currentTime=0;await new Promise(requestAnimationFrame);const first=getComputedStyle(e)[property];
+   a.currentTime=Number(a.effect.getTiming().duration)*.26;await new Promise(requestAnimationFrame);const next=getComputedStyle(e)[property];
+   a.play();return {first,next};
+  },c.property);
+  assert.ok(sample&&sample.first!==sample.next,c.kind+' must visibly change');
+  await control.locator('summary').focus();await motionTab.keyboard.press('Space');assert.ok(await control.evaluate(e=>e.open));
+  assert.equal(await node.evaluate(e=>getComputedStyle(e).animationPlayState),'paused',c.kind+' pause');
+  await motionTab.keyboard.press('Space');assert.equal(await control.evaluate(e=>e.open),false);
+  assert.equal(await node.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
+  await motionTab.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await node.evaluate(e=>getComputedStyle(e).animationName),'none');
+  assert.equal(await control.isVisible(),false);
+  assert.ok(await art.isVisible());
+  if(c.kind==='neet'){
+   assert.equal(await art.locator('.sr-neet-heart').count(),1);
+   assert.equal(await art.locator('.sr-neet-wave path').count(),3);
+   assert.deepEqual(await motionTab.locator('.sr-focus-tags span').allTextContents(),['Biology','Chemistry','Physics']);
+  }
+ }
+ await motionTab.emulateMedia({reducedMotion:'no-preference'});
+ for(const width of [360,768,1440]){
+  await motionTab.setViewportSize({width,height:900});
+  for(const c of heroMotionCases){
+   await motionTab.goto(origin+c.path);const art=motionTab.locator('svg[data-motion-art="'+c.kind+'"]');
+   const bounds=await art.evaluate(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return {w:r.width,h:r.height,inside:r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1,viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}});
+   assert.ok(bounds.w>0&&bounds.h>=90&&bounds.inside&&bounds.scroll<=bounds.viewport+2,c.kind+' at '+width);
+  }
+ }
+ console.log('Programme hero motion: 4 animation, pause and reduced-motion cases plus 12 responsive checks.');
  await motionContext.close();
  // Compact overview only. Measure real layout with motion disabled, no screenshots.
  for(const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1280,720],[1440,900]]){
