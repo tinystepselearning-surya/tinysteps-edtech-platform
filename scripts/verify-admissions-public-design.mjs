@@ -9,7 +9,7 @@ import {pages,heldLocations} from './admissions-public-content.mjs';
 const root=fileURLToPath(new URL('../release-evidence/admissions-public/site/',import.meta.url));
 const evidence=fileURLToPath(new URL('../release-evidence/admissions-public/design/',import.meta.url));
 mkdirSync(evidence,{recursive:true});
-const server=createServer((req,res)=>{try{const path=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);let f=resolve(root,'.'+path);assert.ok(f===resolve(root)||f.startsWith(resolve(root)+sep));if(statSync(f).isDirectory())f=resolve(f,'index.html');const data=readFileSync(f);res.writeHead(200,{'content-type':extname(f)==='.css'?'text/css; charset=utf-8':'text/html; charset=utf-8'});res.end(data);}catch{res.writeHead(404);res.end('Not found');}});
+const server=createServer((req,res)=>{try{const path=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);let f=resolve(root,'.'+path);assert.ok(f===resolve(root)||f.startsWith(resolve(root)+sep));if(statSync(f).isDirectory())f=resolve(f,'index.html');const data=readFileSync(f);res.writeHead(200,{'content-type':extname(f)==='.css'?'text/css; charset=utf-8':['.jpg','.jpeg'].includes(extname(f))?'image/jpeg':'text/html; charset=utf-8'});res.end(data);}catch{res.writeHead(404);res.end('Not found');}});
 await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
 const origin='http://127.0.0.1:'+server.address().port,checks=[];
 let browser;
@@ -25,6 +25,10 @@ try{
    assert.equal(await tab.locator('h1').count(),1);
    assert.ok(await tab.getByRole('navigation',{name:'Main navigation'}).isVisible());
    assert.ok(await tab.locator('.hero-visual').isVisible());
+   assert.ok(await tab.locator('.institution-logo').evaluate(img=>img.complete&&img.naturalWidth>0));
+   if(['home','institution','leadership'].includes(page.kind)){const portrait=tab.locator('.portrait-photo img');await portrait.scrollIntoViewIfNeeded();await portrait.evaluate(img=>img.decode());assert.ok(await portrait.evaluate(img=>img.naturalWidth>0));await tab.evaluate(()=>scrollTo(0,0));}
+   if(page.programme)assert.equal(await tab.locator('.stem-art').count(),1);
+   if(page.kind==='achievements')assert.equal(await tab.locator('.result-evidence article').count(),2);
    const family=page.campus?'campus':page.programme?'programme':page.kind==='leadership'?'leadership':page.kind==='achievements'?'achievements':['digital-learning','methodology'].includes(page.kind)?'learning':['directory','campus-life'].includes(page.kind)?'directory':page.kind==='guidance'?'guidance':'pathways';
    assert.equal(await tab.locator('.hero-visual.visual-'+family).count(),1,page.path);
    if(['home','institution'].includes(page.kind))assert.equal(await tab.getByRole('navigation',{name:'Explore admissions'}).locator('a').count(),4);

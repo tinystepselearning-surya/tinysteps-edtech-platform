@@ -30,6 +30,7 @@ on:
       - 'scripts/verify-admissions-browser.mjs'
       - 'scripts/build-admissions-public.mjs'
       - 'scripts/admissions-public-theme.css'
+      - 'scripts/admissions-media/**'
       - 'scripts/verify-admissions-public-design.mjs'
       - 'scripts/admissions-public-content.mjs'
       - 'scripts/admissions-leadership-content.mjs'

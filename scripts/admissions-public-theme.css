@@ -1,5 +1,5 @@
 /* Public admissions design system — deliberately independent of internal review styles. */
-:root{color-scheme:light;--ink:#101d35;--muted:#52647d;--navy:#0b1731;--navy2:#142b50;--red:#cf2437;--red-hover:#aa1729;--blue:#215aca;--cyan:#65dcff;--line:#dce5f2;--surface:#f3f6fc;--white:#fff;--radius:20px;--shadow:0 12px 40px #142b5010;--max:1240px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none}
+:root{color-scheme:light;--ink:#101d35;--muted:#52647d;--navy:#0b1731;--navy2:#142b50;--red:#c41224;--red-hover:#a30f1d;--blue:#215aca;--cyan:#65dcff;--line:#dce5f2;--surface:#f3f6fc;--white:#fff;--radius:20px;--shadow:0 12px 40px #142b5010;--max:1240px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
 a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
@@ -122,3 +122,24 @@ footer nav,.footer-contact{display:flex;flex-wrap:wrap;align-content:flex-start;
 @media(max-width:1050px){.quick-explore{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero-visual{padding:16px;gap:12px}.course-display,.campus-emblem,.year-display{min-height:92px}.quick-explore{margin-top:-12px}.quick-explore>a{padding:11px}.quick-explore>a>span:last-child{display:none}.quick-mark{width:32px;height:32px}}
 @media(max-width:420px){.quick-explore{gap:7px}.quick-explore>a{gap:6px;padding:9px}.quick-mark{width:26px;height:26px;font-size:.68rem}.quick-explore strong{font-size:.78rem}.quick-explore small{font-size:.67rem}}
+
+/* W07.3 — original brand assets, differentiated academic illustrations and result evidence. */
+.institution-logo{display:block;width:clamp(124px,14vw,190px);height:48px;object-fit:contain;object-position:left center}
+.brand{gap:12px}.brand-text{border-left:1px solid var(--line);padding-left:10px;font-size:.87rem}.brand-text span{font-size:.58rem}
+.nav-shell{gap:16px}.top nav{gap:4px 12px}
+.portrait-photo{margin:0 0 18px;border-radius:16px;overflow:hidden;background:#edf3ff;border:1px solid var(--line)}
+.portrait-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#eaf0fa}
+.portrait-photo figcaption{padding:8px 14px;color:var(--muted);font-size:.85rem;font-weight:650}
+.leader:has(.portrait-photo){padding-top:20px}
+.course-display{position:relative;min-height:145px;isolation:isolate;align-items:flex-start;justify-content:center;padding:18px}
+.course-label{position:relative;z-index:1;max-width:100%}.course-code{text-align:left}
+.stem-art{position:absolute;right:0;top:0;height:100%;width:58%;opacity:.52;z-index:0}
+.course-display small{display:block}
+.result-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+.result-evidence article{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:white;box-shadow:var(--shadow)}
+.result-evidence dl{margin:16px 0 0;display:grid;gap:10px}
+.result-evidence dl>div{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+.result-evidence dt{color:var(--muted);font-size:.88rem}.result-evidence dd{margin:0;color:var(--navy2);font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:1050px){.brand-text{display:none}.nav-shell{min-height:72px}}
+@media(max-width:760px){.result-evidence{grid-template-columns:1fr}.course-display{min-height:112px}.top nav{gap:4px 12px}}
+@media(max-width:420px){.institution-logo{width:130px;height:44px}.nav-cta{padding:9px 10px}.stem-art{opacity:.32}}
