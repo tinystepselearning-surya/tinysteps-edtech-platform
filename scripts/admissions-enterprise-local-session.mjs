@@ -23,12 +23,18 @@ export function createReviewSessions({now=Date.now,idleMs=15*60*1000,absoluteMs=
   clear(){rows.clear();}
  });
 }
-const scripts={'/surya/canonical.js':['canonical-portal.js','await list();','canonical'],'/surya/institution.js':['institution-portal.js',"await loadContext();await show('institutions');",'institutional'],'/surya/academic.js':['academic-portal.js',"await context();await show('catalogue');",'academic']};
+const scripts={'/surya/crm.js':['crm-portal.js',"await refreshContext();await show('leads');",'CRM'],'/surya/canonical.js':['canonical-portal.js','await list();','canonical'],'/surya/institution.js':['institution-portal.js',"await loadContext();await show('institutions');",'institutional'],'/surya/academic.js':['academic-portal.js',"await context();await show('catalogue');",'academic']};
 // The approved admin checkout stays byte-identical. Only three known browser
 // scripts are adapted in memory, with exact replacement assertions.
 export function adaptWorkspace(source,load,label){
  const one=(re,value)=>{const matches=[...source.matchAll(new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g'))];assert.equal(matches.length,1,'Admin source drift '+label+' '+re);source=source.replace(re,()=>value);};
+ if(label==='CRM'){
+  // Preserve P08F's multiline denial and uncertain-request recovery logic.
+  one(/,\.\.\.\(token\?\{Authorization:'Bearer '\+token\}:\{\}\)/,"");
+  one(/cache:'no-store'\}\);const v=await r.json\(\);if\(!r.ok\)\{/,"cache:'no-store',credentials:'same-origin'});const v=await r.json();if(!r.ok){if(r.status===401&&path!=='review-session-status'){document.getElementById('workspace').hidden=true;location.reload();}");
+ }else{
  one(/async function api\(path,input\)\{[^\n]+\}/,"async function api(path,input){const r=await fetch('/surya/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),cache:'no-store',credentials:'same-origin'});const v=await r.json();if(!r.ok){if(r.status===401&&path!=='review-session-status'){document.getElementById('workspace').hidden=true;location.reload();}throw Error(v.error??'Operation unavailable');}return v;}");
+ }
  const login=source.match(/on\('signin',async\(\)=>\{[^\n]+\}\);/);
  assert.ok(login&&login[0].includes(load)&&login[0].includes('token=')&&login[0].includes("api('login'"));
  const credentials=login[0].match(/api\('login',(\{email:[\s\S]*?password:[\s\S]*?\})\)/)?.[1];assert.ok(credentials);
