@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "questions": [
+    {
+      "id": "neet19-7-biology-c063",
+      "subject": "biology",
+      "unitId": "neet26-biology-01",
+      "chapterId": "neet-bio-plant-kingdom",
+      "conceptId": "neet-bio-plant-kingdom-05",
+      "stem": "A field specimen has vascular tissues, true roots and sporangia on leaves but no flowers or seeds. Which group is best supported?",
+      "choices": [
+        {
+          "text": "Bryophytes",
+          "rationale": "They lack true vascular tissues."
+        },
+        {
+          "text": "Angiosperms",
+          "rationale": "These produce flowers and seeds."
+        },
+        {
+          "text": "Pteridophytes",
+          "rationale": "Vascular spore-bearing plants include ferns and their allies."
+        },
+        {
+          "text": "Gymnosperms",
+          "rationale": "These produce seeds without flowers in the angiosperm sense."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c064",
+      "subject": "biology",
+      "unitId": "neet26-biology-02",
+      "chapterId": "neet-bio-flowering-plant-morphology",
+      "conceptId": "neet-bio-flowering-plant-morphology-04",
+      "stem": "A composite flower head contains numerous small florets on a shared receptacle. Which prescribed family is most consistent?",
+      "choices": [
+        {
+          "text": "Poaceae",
+          "rationale": "Grasses characteristically have spikelets."
+        },
+        {
+          "text": "Malvaceae",
+          "rationale": "Hibiscus-like flowers typically have a staminal column."
+        },
+        {
+          "text": "Brassicaceae",
+          "rationale": "The characteristic flower is often cruciform with tetradynamous stamens."
+        },
+        {
+          "text": "Asteraceae",
+          "rationale": "The capitulum is a diagnostic inflorescence in this family."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c065",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell",
+      "conceptId": "neet-bio-cell-04",
+      "stem": "What will happen to a typical animal cell placed in a sufficiently hypotonic solution lacking membrane-permeant osmolytes?",
+      "choices": [
+        {
+          "text": "It takes up water and may lyse",
+          "rationale": "Osmotic water entry increases cell volume; animal cells lack a rigid wall."
+        },
+        {
+          "text": "It necessarily loses water and shrinks",
+          "rationale": "The water-potential gradient favours entry."
+        },
+        {
+          "text": "It becomes a plant cell",
+          "rationale": "Osmotic conditions do not change cell identity."
+        },
+        {
+          "text": "Its membrane instantly becomes completely impermeable",
+          "rationale": "Water can cross the plasma membrane."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c066",
+      "subject": "biology",
+      "unitId": "neet26-biology-03",
+      "chapterId": "neet-bio-cell-division",
+      "conceptId": "neet-bio-cell-division-03",
+      "stem": "A diploid organism has 2n=8. At metaphase I before separation, how many bivalents are expected in one meiocyte if pairing is complete?",
+      "choices": [
+        {
+          "text": "8",
+          "rationale": "This counts individual chromosomes, not pairs."
+        },
+        {
+          "text": "4",
+          "rationale": "Each bivalent comprises two homologous chromosomes; there are four pairs."
+        },
+        {
+          "text": "16",
+          "rationale": "This counts chromatids rather than bivalents."
+        },
+        {
+          "text": "2",
+          "rationale": "There are four homologous pairs, not two."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c067",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-photosynthesis",
+      "conceptId": "neet-bio-photosynthesis-06",
+      "stem": "Which enzyme catalyses initial bicarbonate fixation into a four-carbon compound in typical C4 mesophyll cells?",
+      "choices": [
+        {
+          "text": "Rubisco exclusively",
+          "rationale": "Rubisco carries out the Calvin-cycle carboxylation step, mainly in bundle sheath in typical C4 leaves."
+        },
+        {
+          "text": "ATP synthase",
+          "rationale": "It generates ATP using a proton gradient."
+        },
+        {
+          "text": "PEP carboxylase",
+          "rationale": "It carboxylates phosphoenolpyruvate to form oxaloacetate."
+        },
+        {
+          "text": "Nitrogenase",
+          "rationale": "Nitrogenase fixes nitrogen, not this carbon substrate."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c068",
+      "subject": "biology",
+      "unitId": "neet26-biology-04",
+      "chapterId": "neet-bio-plant-respiration",
+      "conceptId": "neet-bio-plant-respiration-04",
+      "stem": "Which reduced coenzyme is produced when succinate is oxidised to fumarate in the standard citric acid cycle accounting?",
+      "choices": [
+        {
+          "text": "NADPH exclusively",
+          "rationale": "This is not the characteristic cofactor for succinate dehydrogenase."
+        },
+        {
+          "text": "ATP directly by substrate-level phosphorylation",
+          "rationale": "This oxidation does not directly generate ATP."
+        },
+        {
+          "text": "Oxygen gas",
+          "rationale": "The reaction is an oxidation of succinate, not oxygen evolution."
+        },
+        {
+          "text": "FADH2",
+          "rationale": "Succinate dehydrogenase transfers reducing equivalents to its FAD cofactor."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c069",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-breathing",
+      "conceptId": "neet-bio-breathing-05",
+      "stem": "Which chemical form carries most carbon dioxide in human blood under ordinary physiological conditions?",
+      "choices": [
+        {
+          "text": "Bicarbonate",
+          "rationale": "Most transported CO2 is converted to bicarbonate through carbonic-anhydrase-associated equilibria."
+        },
+        {
+          "text": "Oxygen bound to haemoglobin",
+          "rationale": "Oxygen transport is distinct from carbon dioxide transport."
+        },
+        {
+          "text": "Pure gaseous bubbles in healthy blood",
+          "rationale": "Normal blood carries dissolved and chemically bound CO2, not gas bubbles."
+        },
+        {
+          "text": "Glucose molecules",
+          "rationale": "Glucose is not the main carbon dioxide transport form."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c070",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-circulation",
+      "conceptId": "neet-bio-circulation-02",
+      "stem": "What is the role of fibrin during blood clotting?",
+      "choices": [
+        {
+          "text": "It carries most oxygen in red cells",
+          "rationale": "Haemoglobin performs that role."
+        },
+        {
+          "text": "It forms a fibrous network that stabilises a clot",
+          "rationale": "Thrombin converts fibrinogen into fibrin which supports clot formation."
+        },
+        {
+          "text": "It digests all red blood cells in circulation",
+          "rationale": "Fibrin is a structural component of clots."
+        },
+        {
+          "text": "It inhibits every platelet action",
+          "rationale": "Fibrin contributes to clot stabilisation."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c071",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-excretion",
+      "conceptId": "neet-bio-excretion-03",
+      "stem": "What distinguishes tubular secretion from glomerular filtration in the kidney?",
+      "choices": [
+        {
+          "text": "Secretion is the movement of all filtrate into blood",
+          "rationale": "That would resemble reabsorption."
+        },
+        {
+          "text": "Both occur exclusively in the ureter",
+          "rationale": "Nephron structures mediate these processes."
+        },
+        {
+          "text": "Secretion transfers selected substances from blood or interstitial fluid into the tubule downstream of filtration",
+          "rationale": "Transport processes add selected solutes to tubular fluid."
+        },
+        {
+          "text": "Filtration requires active pumping of every individual water molecule",
+          "rationale": "Glomerular filtration is largely driven by pressure differences."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c072",
+      "subject": "biology",
+      "unitId": "neet26-biology-05",
+      "chapterId": "neet-bio-endocrine-control",
+      "conceptId": "neet-bio-endocrine-control-04",
+      "stem": "Why does a peptide hormone such as glucagon commonly bind a receptor at the cell surface?",
+      "choices": [
+        {
+          "text": "It has no molecular structure",
+          "rationale": "It is a peptide molecule."
+        },
+        {
+          "text": "It must become a chromosome before signalling",
+          "rationale": "Hormones do not need to become DNA."
+        },
+        {
+          "text": "All peptide hormones are freely lipid soluble",
+          "rationale": "Most peptide hormones signal via membrane receptors."
+        },
+        {
+          "text": "Its hydrophilic structure limits direct passage through the lipid bilayer",
+          "rationale": "Membrane receptors transduce the extracellular signal."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c073",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-plant-reproduction",
+      "conceptId": "neet-bio-plant-reproduction-02",
+      "stem": "Which observation demonstrates geitonogamy rather than autogamy?",
+      "choices": [
+        {
+          "text": "Pollen moves between two flowers of the same plant",
+          "rationale": "Geitonogamy involves different flowers on one individual and is genetically self-pollination."
+        },
+        {
+          "text": "Pollen transfers within the same flower",
+          "rationale": "That is autogamy."
+        },
+        {
+          "text": "Pollen moves between flowers of different plants of the species",
+          "rationale": "That is xenogamy."
+        },
+        {
+          "text": "A seed forms without fertilisation",
+          "rationale": "That is apomixis in the relevant context."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c074",
+      "subject": "biology",
+      "unitId": "neet26-biology-06",
+      "chapterId": "neet-bio-human-reproduction",
+      "conceptId": "neet-bio-human-reproduction-02",
+      "stem": "How many sperm cells can normally result from one primary spermatocyte after both meiotic divisions and differentiation?",
+      "choices": [
+        {
+          "text": "One",
+          "rationale": "This is not the usual male meiotic output."
+        },
+        {
+          "text": "Four",
+          "rationale": "Meiosis produces four haploid spermatids that can differentiate into sperm."
+        },
+        {
+          "text": "Two",
+          "rationale": "Two secondary spermatocytes are formed after meiosis I."
+        },
+        {
+          "text": "Eight",
+          "rationale": "Only two meiotic divisions occur."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c075",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-inheritance",
+      "conceptId": "neet-bio-inheritance-03",
+      "stem": "In a cross of IAIB and ii parents, which offspring ABO phenotypes are expected under ordinary inheritance?",
+      "choices": [
+        {
+          "text": "AB and O in equal proportions",
+          "rationale": "Neither child can receive two i alleles or both IA and IB from these parents."
+        },
+        {
+          "text": "O only",
+          "rationale": "Each child inherits IA or IB."
+        },
+        {
+          "text": "A and B in equal expected proportions",
+          "rationale": "The AB parent contributes IA or IB; the O parent contributes i."
+        },
+        {
+          "text": "A, B, AB and O in equal proportions",
+          "rationale": "These parental genotypes restrict offspring to A and B."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c076",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-molecular-inheritance",
+      "conceptId": "neet-bio-molecular-inheritance-04",
+      "stem": "Why does semiconservative replication require each parental DNA strand to act as a template?",
+      "choices": [
+        {
+          "text": "The two parental strands are always discarded",
+          "rationale": "They are retained in the daughter duplexes."
+        },
+        {
+          "text": "The new DNA strands are all RNA permanently",
+          "rationale": "DNA polymerase produces DNA."
+        },
+        {
+          "text": "Both daughter duplexes contain the same two physical parental strands",
+          "rationale": "The parental strands segregate into separate duplexes."
+        },
+        {
+          "text": "Complementary base pairing directs synthesis of a new partner strand",
+          "rationale": "Each daughter duplex contains one parental and one newly synthesised strand."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c077",
+      "subject": "biology",
+      "unitId": "neet26-biology-07",
+      "chapterId": "neet-bio-evolution",
+      "conceptId": "neet-bio-evolution-05",
+      "stem": "After random loss of many individuals in a small population, allele frequencies differ from their pre-event values without evidence of differential fitness. What mechanism is most consistent?",
+      "choices": [
+        {
+          "text": "Genetic drift through a bottleneck",
+          "rationale": "A drastic reduction can change allele frequencies by chance."
+        },
+        {
+          "text": "Convergent evolution",
+          "rationale": "Convergence is independently evolved similarity."
+        },
+        {
+          "text": "Directed mutation for adaptation",
+          "rationale": "No directed mutation is implied."
+        },
+        {
+          "text": "Complete absence of evolution",
+          "rationale": "Changes in allele frequencies are evolutionary change."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c078",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-health-disease",
+      "conceptId": "neet-bio-health-disease-02",
+      "stem": "Which cell type is principally responsible for directly killing infected host cells through antigen-specific recognition in a conventional adaptive response?",
+      "choices": [
+        {
+          "text": "Mature erythrocyte",
+          "rationale": "Red cells primarily transport respiratory gases."
+        },
+        {
+          "text": "Cytotoxic T lymphocyte",
+          "rationale": "These recognise presented antigens and can induce death of infected cells."
+        },
+        {
+          "text": "Platelet",
+          "rationale": "Platelets contribute to haemostasis."
+        },
+        {
+          "text": "Plasma cell",
+          "rationale": "Plasma cells secrete antibodies rather than being the principal cytotoxic effector."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c079",
+      "subject": "biology",
+      "unitId": "neet26-biology-08",
+      "chapterId": "neet-bio-microbes",
+      "conceptId": "neet-bio-microbes-04",
+      "stem": "How can mycorrhizal associations benefit many plants?",
+      "choices": [
+        {
+          "text": "They prevent all nutrient absorption",
+          "rationale": "They can enhance nutrient acquisition."
+        },
+        {
+          "text": "They replace photosynthesis in every plant",
+          "rationale": "Most mycorrhizal plants continue photosynthesis."
+        },
+        {
+          "text": "Fungal hyphae can improve access to mineral nutrients such as phosphorus",
+          "rationale": "The fungal partner explores soil beyond the root surface and receives plant carbon."
+        },
+        {
+          "text": "They consist exclusively of viruses",
+          "rationale": "Mycorrhizae involve fungi and plant roots."
+        }
+      ],
+      "correct": 2,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c080",
+      "subject": "biology",
+      "unitId": "neet26-biology-09",
+      "chapterId": "neet-bio-biotech-principles",
+      "conceptId": "neet-bio-biotech-principles-03",
+      "stem": "Why is a DNA size marker included beside sample lanes in gel electrophoresis?",
+      "choices": [
+        {
+          "text": "It guarantees that all unknown fragments have identical sequences",
+          "rationale": "Length comparisons do not establish sequence identity."
+        },
+        {
+          "text": "It converts DNA into protein",
+          "rationale": "A marker contains reference DNA fragments."
+        },
+        {
+          "text": "It makes every sample migrate at the same speed",
+          "rationale": "Fragments of different lengths can migrate differently."
+        },
+        {
+          "text": "Known fragment lengths provide a reference for estimating sample fragment sizes",
+          "rationale": "Migration can be compared with calibrated marker bands."
+        }
+      ],
+      "correct": 3,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c081",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-populations",
+      "conceptId": "neet-bio-populations-01",
+      "stem": "A predator consumes a herbivore, which in turn feeds on a plant. Which interaction occurs directly between the predator and herbivore?",
+      "choices": [
+        {
+          "text": "Predation",
+          "rationale": "The predator obtains food by consuming its prey."
+        },
+        {
+          "text": "Commensalism",
+          "rationale": "The prey is harmed by consumption."
+        },
+        {
+          "text": "Mutualism",
+          "rationale": "The prey does not benefit from being consumed."
+        },
+        {
+          "text": "Competition only",
+          "rationale": "The described direct interaction is consumption, not shared resource competition."
+        }
+      ],
+      "correct": 0,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    },
+    {
+      "id": "neet19-7-biology-c082",
+      "subject": "biology",
+      "unitId": "neet26-biology-10",
+      "chapterId": "neet-bio-ecosystems",
+      "conceptId": "neet-bio-ecosystems-03",
+      "stem": "What is humification in the decomposition of organic litter?",
+      "choices": [
+        {
+          "text": "Complete conversion of all litter directly into oxygen gas",
+          "rationale": "Decomposition has multiple products and stages."
+        },
+        {
+          "text": "Formation of relatively resistant humus from decomposing organic matter",
+          "rationale": "Humus accumulates through transformation of organic residues."
+        },
+        {
+          "text": "Formation of pollen grains in anthers",
+          "rationale": "This is plant reproduction."
+        },
+        {
+          "text": "Immediate removal of all mineral nutrients from soil",
+          "rationale": "Humification concerns organic matter transformation."
+        }
+      ],
+      "correct": 1,
+      "difficulty": "application",
+      "status": "draft",
+      "publicationReady": false
+    }
+  ]
+}
