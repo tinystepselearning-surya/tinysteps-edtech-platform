@@ -1557,5 +1557,21 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    return {records,grantRevision:p.revision,nextCursor:page.size>input.limit?page.docs[input.limit-1].id:null,countsArePageOnly:true,productionAuthorized:false};
   },{readOnly:true});
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft,academicWorkspaceContext,planningCampusReferences,receiveReviewInquiry,reviewLeadQualification,openReviewAdmissionCase,crmOverview,findReviewDuplicateCandidates,receiveChannelReviewInquiry,reopenReviewLead,prospectReviewProfile,assignReviewCase,scheduleReviewTask,rescheduleReviewTask,completeReviewTask,transitionReviewCase,pipelineOverview,recordReviewRecommendation,requestReviewVisit,resolveReviewVisit,markReviewApplicationReadiness,guidanceOverview,crmWorkspaceContext,crmBoardPage});
+ // Acquisition-only read reference; not campus administration or assignment permission.
+ async function crmCampusPreferences(token,input){
+  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','limit','after'])&&uuid(input.organisationId)&&input.channel==='physical'&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a}=await crmContext(tx,t,input,'acquisition');
+   let q=db.collection('campuses').where('organisationId','==',input.organisationId).orderBy('__name__');
+   if(input.after){const v=await get(tx,'campuses',input.after);need(v?.campusId===input.after&&v.tenantId===a.tenantId&&v.organisationId===input.organisationId);q=q.startAfter(ref('campuses',input.after));}
+   const page=await tx.get(q.limit(input.limit+1)),records=[];
+   for(const row of page.docs.slice(0,input.limit)){
+    const v=row.data();need(v.campusId===row.id&&v.tenantId===a.tenantId&&v.organisationId===input.organisationId);
+    const m=await get(tx,campusMasters,row.id);
+    if(v.status==='inactive'&&m?.campusId===row.id&&sameScope(m,v)&&['draft','activation-held'].includes(m.state)&&typeof v.name==='string')records.push({campusId:row.id,name:v.name});
+   }
+   return {records,nextCursor:page.size>input.limit?page.docs[input.limit-1].id:null,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft,academicWorkspaceContext,planningCampusReferences,receiveReviewInquiry,reviewLeadQualification,openReviewAdmissionCase,crmOverview,findReviewDuplicateCandidates,receiveChannelReviewInquiry,reopenReviewLead,prospectReviewProfile,assignReviewCase,scheduleReviewTask,rescheduleReviewTask,completeReviewTask,transitionReviewCase,pipelineOverview,recordReviewRecommendation,requestReviewVisit,resolveReviewVisit,markReviewApplicationReadiness,guidanceOverview,crmWorkspaceContext,crmBoardPage,crmCampusPreferences});
 }
