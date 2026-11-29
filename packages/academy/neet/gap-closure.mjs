@@ -30,6 +30,7 @@ const diagrams=validateDiagrams(visual.diagrams,visual.questions);
 require(revision.schemaVersion===1&&revision.referenceCycle===2026&&revision.cards.length===units.size&&new Set(revision.cards.map(c=>c.unitId)).size===units.size&&revision.cards.every(c=>units.has(c.unitId)&&['title','rule','example','trap'].every(k=>typeof c[k]==='string'&&c[k].trim())&&c.status==='draft'&&c.publicationReady===false),'Invalid unit revision catalogue');
 export function unitRevision(unitId){require(units.has(unitId),'Unknown unit');return structuredClone(revision.cards.find(c=>c.unitId===unitId))}
 export function gapInventory(){return structuredClone(added)}
+export function gapBatches(){return structuredClone(batches)}
 export function expandedDepthQuestions(subject,unitId,chapterId){
  require(['physics','chemistry','biology'].includes(subject),'Unknown subject');
  if(unitId!==undefined)require(units.get(unitId)?.subject===subject,'Invalid unit');
