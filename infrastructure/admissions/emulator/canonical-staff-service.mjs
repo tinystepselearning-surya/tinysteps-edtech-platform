@@ -1137,6 +1137,11 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const l=await crmLead(tx,a,input,input.leadId),key=crmKey(a,scopeKey,'qualify',input.requestId),f=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.leadId,input.expectedRevision,input.decision])),old=await get(tx,crmReceipts,key);
    if(old){need(crmReceipt(old,a,scopeKey,f)&&old.result?.leadId===l.leadId);return old.result;}
    need(l.state==='received'&&l.revision===input.expectedRevision&&(input.decision==='close-review'||l.interestTrack!=='undecided'));
+   if(l.familyKey!==undefined||l.prospectKey!==undefined){
+    need(typeof l.familyKey==='string'&&typeof l.prospectKey==='string'&&uuid(l.latestEvidenceId));
+    const evidence=await get(tx,crmEvidence,l.latestEvidenceId);
+    need(evidence?.evidenceId===l.latestEvidenceId&&crmScope(evidence,a,input)&&evidence.leadId===l.leadId&&evidence.familyKey===l.familyKey&&evidence.prospectKey===l.prospectKey&&evidence.consentVerified===false&&evidence.contactVerified===false&&evidence.marketingAuthorized===false);
+   }
    const state=input.decision==='close-review'?'review-closed':'review-ready',result={leadId:l.leadId,decisionId,state,revision:l.revision+1,productionAuthorized:false};
    tx.create(ref(crmDecisions,decisionId),{decisionId,leadId:l.leadId,tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey,decision:input.decision,sourceRevision:l.revision,resultRevision:result.revision,actorPersonId:a.personId,recordedAt:new Date(),actualQualification:false});
    tx.update(ref(crmLeads,l.leadId),{state,revision:result.revision,decisionId});
