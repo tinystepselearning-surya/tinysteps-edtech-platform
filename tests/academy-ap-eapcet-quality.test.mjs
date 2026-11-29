@@ -84,3 +84,16 @@ test('new clause candidate arithmetic and option keys are consistent',()=>{
  assert.equal(parseFloat(a[3].options[a[3].answer]),Math.hypot(2*3,2*4)/4);
  assert.equal(parseFloat(a[5].options[a[5].answer]),2/5*150);
 });
+
+test('30 targeted historical clauses preserve question linkage and explicit gaps',()=>{
+ assert.equal(reg.clauses.length,30);
+ assert.equal(new Set(reg.clauses.map(c=>c.unitId)).size,10);
+ assert.equal(reg.clauses.filter(c=>c.questionIds.length).length,10);
+ assert.ok(reg.clauses.every(c=>c.faculty==='pending'&&!c.publicationEligible));
+ assert.deepEqual(apQualityProgress(reg).clauseTargets,{total:30,linkedDrafts:10,targetedGaps:20,exhaustiveClauseReview:false});
+ for(const c of reg.clauses.filter(c=>c.questionIds.length)){
+  const draft=qualityGapCandidates.find(q=>q.id===c.questionIds[0]);
+  assert.equal(draft.chapterId,c.unitId);
+  assert.deepEqual(draft.sourcePages,c.sourcePages);
+ }
+});
