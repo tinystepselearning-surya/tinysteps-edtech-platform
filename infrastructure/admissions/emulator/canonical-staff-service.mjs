@@ -1116,7 +1116,7 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const key=crmKey(a,scopeKey,'receive',input.requestId),f=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.submissionReference,input.leadId,input.expectedRevision,input.interestTrack])),prior=await get(tx,crmReceipts,key);
    if(prior){need(crmReceipt(prior,a,scopeKey,f)&&uuid(prior.result?.inquiryId)&&uuid(prior.result?.leadId));return prior.result;}
    const submissionKey=hash(JSON.stringify([scopeKey,input.submissionReference]));need(!await get(tx,crmSubmissions,submissionKey));
-   let l=null;if(input.leadId!==null){l=await crmLead(tx,a,input,input.leadId);need(l.revision===input.expectedRevision&&l.state==='received'&&l.interestTrack===input.interestTrack&&l.inquiryCount<1000);}
+   let l=null;if(input.leadId!==null){l=await crmLead(tx,a,input,input.leadId);need(l.revision===input.expectedRevision&&l.state==='received'&&l.interestTrack===input.interestTrack&&l.inquiryCount<1000&&l.familyKey===undefined&&l.prospectKey===undefined);}
    const now=new Date(),leadId=l?.leadId??newLeadId;
    if(l){const last=l.lastInquiryAt?.toMillis?.()??NaN;need(Number.isFinite(last)&&last<=now.getTime());}
    const scope={tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey};
@@ -1174,11 +1174,89 @@ export function createCanonicalStaffService({auth,db,afterProviderCreated=async(
    const rows=await tx.get(q.limit(input.limit+1)),records=rows.docs.slice(0,input.limit).map(row=>{
     const v=row.data();need(v[idKey]===row.id&&crmScope(v,a,input));
     if(input.kind==='lead'){need(revision(v.revision)&&['received','review-ready','review-closed'].includes(v.state)&&v.learnerProfileId===null&&reviewInterests.includes(v.interestTrack)&&safeInt(v.inquiryCount,1,1000));return {leadId:v.leadId,interestTrack:v.interestTrack,state:v.state,revision:v.revision,inquiryCount:v.inquiryCount,firstInquiryAt:v.firstInquiryAt.toDate().toISOString(),lastInquiryAt:v.lastInquiryAt.toDate().toISOString()};}
-    if(input.kind==='inquiry'){need(v.leadId===input.leadId&&v.source==='synthetic-review'&&v.campaignId===null);return {inquiryId:v.inquiryId,leadId:v.leadId,receivedAt:v.receivedAt.toDate().toISOString(),source:v.source,interestTrack:v.interestTrack};}
+    if(input.kind==='inquiry'){need(v.leadId===input.leadId&&(v.source==='synthetic-review'||v.syntheticOnly===true&&safeSource(input.channel,v.source))&&v.campaignId===null);return {inquiryId:v.inquiryId,leadId:v.leadId,receivedAt:v.receivedAt.toDate().toISOString(),source:v.source,interestTrack:v.interestTrack};}
     need(v.state==='review-held'&&v.actualAdmission===false&&v.learnerProfileId===null&&v.assignedPersonId===null&&v.campusId===null&&revision(v.revision));return {admissionCaseId:v.admissionCaseId,leadId:v.leadId,state:v.state,revision:v.revision,openedAt:v.openedAt.toDate().toISOString(),actualAdmission:false};
    });
    return {records,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,productionAuthorized:false};
   },{readOnly:true});
  }
- return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft,academicWorkspaceContext,planningCampusReferences,receiveReviewInquiry,reviewLeadQualification,openReviewAdmissionCase,crmOverview});
+ // P08B: synthetic source attribution and family/prospect candidates, never real contacts.
+ const crmSources=['website','whatsapp','telephone','walk-in','referral','digital-marketing'];
+ const crmEvidence='reviewCrmProspectEvidence',crmReopen='reviewCrmReopeningEvidence';
+ const fixtureKey=(scopeKey,type,id)=>hash(JSON.stringify([scopeKey,type,id]));
+ const safeSource=(channel,source)=>crmSources.includes(source)&&(channel==='physical'||source!=='walk-in');
+ async function findReviewDuplicateCandidates(token,input){
+  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','familyReference','prospectReference','limit','after'])&&uuid(input.organisationId)&&channelOk(input.channel)&&uuid(input.familyReference)&&uuid(input.prospectReference)&&safeInt(input.limit,1,10)&&(input.after===null||uuid(input.after)));
+  return db.runTransaction(async tx=>{
+   const {a,g,scopeKey}=await crmContext(tx,t,input,'acquisition'),familyKey=fixtureKey(scopeKey,'family',input.familyReference),prospectKey=fixtureKey(scopeKey,'prospect',input.prospectReference);
+   let q=db.collection(crmLeads).where('scopeKey','==',scopeKey).where('familyKey','==',familyKey).orderBy('__name__');
+   if(input.after){const v=await crmLead(tx,a,input,input.after);need(v.familyKey===familyKey);q=q.startAfter(ref(crmLeads,input.after));}
+   const rows=await tx.get(q.limit(input.limit+1)),candidates=rows.docs.slice(0,input.limit).map(row=>{
+    const v=row.data();need(v.leadId===row.id&&crmScope(v,a,input)&&v.familyKey===familyKey&&typeof v.prospectKey==='string'&&revision(v.revision)&&['received','review-ready','review-closed'].includes(v.state)&&reviewInterests.includes(v.interestTrack));
+    return {leadId:v.leadId,revision:v.revision,state:v.state,interestTrack:v.interestTrack,match:v.prospectKey===prospectKey?'same-synthetic-prospect':'shared-synthetic-family',identityVerified:false};
+   });
+   return {candidates,grantRevision:g.revision,nextCursor:rows.size>input.limit?rows.docs[input.limit-1].id:null,automaticMerge:false,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ async function receiveChannelReviewInquiry(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','channel','expectedGrantRevision','submissionReference','source','interestTrack','familyReference','prospectReference','campusPreference','campaignReference','consentScenario','leadId','expectedRevision','separateReason'])&&input.version===2&&uuid(input.requestId)&&uuid(input.organisationId)&&channelOk(input.channel)&&revision(input.expectedGrantRevision)&&uuid(input.submissionReference)&&safeSource(input.channel,input.source)&&reviewInterests.includes(input.interestTrack)&&uuid(input.familyReference)&&uuid(input.prospectReference)&&(input.channel==='physical'?(input.campusPreference===null||uuid(input.campusPreference)):input.campusPreference===null)&&(input.campaignReference===null||input.source==='digital-marketing'&&uuid(input.campaignReference))&&['not-captured','sample-affirmed','sample-declined'].includes(input.consentScenario)&&(input.leadId===null?input.expectedRevision===null&&[null,'distinct-prospect','uncertain-match','new-admission-cycle'].includes(input.separateReason):uuid(input.leadId)&&revision(input.expectedRevision)&&input.separateReason===null));
+  const newLeadId=randomUUID(),inquiryId=randomUUID(),auditId=randomUUID(),evidenceId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,g,scopeKey}=await crmContext(tx,t,input,'acquisition');need(g.revision===input.expectedGrantRevision);
+   const familyKey=fixtureKey(scopeKey,'family',input.familyReference),prospectKey=fixtureKey(scopeKey,'prospect',input.prospectReference);
+   const key=crmKey(a,scopeKey,'receive-channel',input.requestId),f=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.submissionReference,input.source,input.interestTrack,input.familyReference,input.prospectReference,input.campusPreference,input.campaignReference,input.consentScenario,input.leadId,input.expectedRevision,input.separateReason])),prior=await get(tx,crmReceipts,key);
+   if(prior){need(crmReceipt(prior,a,scopeKey,f)&&uuid(prior.result?.leadId)&&uuid(prior.result?.inquiryId));return prior.result;}
+   const submissionKey=hash(JSON.stringify([scopeKey,input.submissionReference]));need(!await get(tx,crmSubmissions,submissionKey));
+   if(input.campusPreference!==null){const campus=await get(tx,'campuses',input.campusPreference),master=await get(tx,campusMasters,input.campusPreference);need(campus?.campusId===input.campusPreference&&campus.tenantId===a.tenantId&&campus.organisationId===input.organisationId&&campus.status==='inactive'&&master?.campusId===campus.campusId&&sameScope(master,campus)&&['draft','activation-held'].includes(master.state));}
+   const groupKey=fixtureKey(scopeKey,'family-group',input.familyReference),group=await get(tx,'reviewCrmFamilyGroups',groupKey);
+   if(group)need(group.scopeKey===scopeKey&&group.familyKey===familyKey&&safeInt(group.leadCount,1,1000));
+   let l=null;
+   if(input.leadId!==null){l=await crmLead(tx,a,input,input.leadId);need(group&&l.familyKey===familyKey&&l.prospectKey===prospectKey&&l.revision===input.expectedRevision&&l.state==='received'&&l.interestTrack===input.interestTrack&&l.inquiryCount<1000);}
+   else{
+    // Serialize new records sharing a fixture family. No automatic linking, even for exact tokens.
+    if(group){need(group.leadCount<1000&&input.separateReason!==null);if(input.separateReason==='distinct-prospect')need((await tx.get(db.collection(crmLeads).where('scopeKey','==',scopeKey).where('familyKey','==',familyKey).where('prospectKey','==',prospectKey).limit(1))).empty);}
+    else need(input.separateReason===null);
+   }
+   const now=new Date(),leadId=l?.leadId??newLeadId,scope={tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey};
+   if(l){const last=l.lastInquiryAt?.toMillis?.()??NaN;need(Number.isFinite(last)&&last<=now.getTime());}
+   const result={inquiryId,leadId,revision:l?l.revision+1:1,state:'received',duplicateReviewRequired:!l&&!!group,productionAuthorized:false};
+   if(l)tx.update(ref(crmLeads,leadId),{lastInquiryAt:now,inquiryCount:l.inquiryCount+1,revision:result.revision,latestEvidenceId:evidenceId});
+   else{
+    tx.create(ref(crmLeads,leadId),{...scope,leadId,firstInquiryAt:now,lastInquiryAt:now,interestTrack:input.interestTrack,state:'received',revision:1,inquiryCount:1,learnerProfileId:null,familyKey,prospectKey,latestEvidenceId:evidenceId});
+    if(group)tx.update(ref('reviewCrmFamilyGroups',groupKey),{leadCount:group.leadCount+1});else tx.create(ref('reviewCrmFamilyGroups',groupKey),{scopeKey,familyKey,leadCount:1});
+   }
+   tx.create(ref(crmInquiries,inquiryId),{...scope,inquiryId,leadId,receivedAt:now,source:input.source,campaignId:null,interestTrack:input.interestTrack,evidenceId,syntheticOnly:true});
+   tx.create(ref(crmEvidence,evidenceId),{...scope,evidenceId,inquiryId,leadId,familyKey,prospectKey,campusPreference:input.campusPreference,campaignKey:input.campaignReference===null?null:fixtureKey(scopeKey,'campaign',input.campaignReference),consentScenario:input.consentScenario,consentVerified:false,contactVerified:false,marketingAuthorized:false,separateReason:input.separateReason,actorPersonId:a.personId,recordedAt:now});
+   tx.create(ref(crmSubmissions,submissionKey),{scopeKey,inquiryId,leadId});tx.create(ref(crmReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint:f,result});
+   audit(tx,a,inquiryId,'crm-review-channel-inquiry-received',auditId);return result;
+  });
+ }
+ async function reopenReviewLead(token,input){
+  const t=await tokenClaims(token);need(exact(input,['version','requestId','organisationId','channel','expectedGrantRevision','leadId','expectedRevision','interestTrack','reason'])&&input.version===2&&uuid(input.requestId)&&uuid(input.organisationId)&&channelOk(input.channel)&&revision(input.expectedGrantRevision)&&uuid(input.leadId)&&revision(input.expectedRevision)&&reviewInterests.includes(input.interestTrack)&&['repeat-enquiry','interest-changed'].includes(input.reason));
+  const evidenceId=randomUUID(),auditId=randomUUID();
+  return db.runTransaction(async tx=>{
+   const {a,g,scopeKey}=await crmContext(tx,t,input,'acquisition');need(g.revision===input.expectedGrantRevision);
+   const l=await crmLead(tx,a,input,input.leadId),key=crmKey(a,scopeKey,'reopen',input.requestId),f=hash(JSON.stringify([input.version,input.expectedGrantRevision,input.leadId,input.expectedRevision,input.interestTrack,input.reason])),prior=await get(tx,crmReceipts,key);
+   if(prior){need(crmReceipt(prior,a,scopeKey,f)&&prior.result?.leadId===l.leadId);return prior.result;}
+   need(typeof l.familyKey==='string'&&typeof l.prospectKey==='string'&&l.revision===input.expectedRevision&&['review-ready','review-closed'].includes(l.state)&&uuid(l.decisionId)&&(input.reason==='repeat-enquiry'?input.interestTrack===l.interestTrack:input.interestTrack!==l.interestTrack));
+   const d=await get(tx,crmDecisions,l.decisionId);
+   need(d?.decisionId===l.decisionId&&crmScope(d,a,input)&&d.leadId===l.leadId&&d.resultRevision===l.revision&&d.actualQualification===false);
+   need(!await get(tx,crmCaseKeys,hash(JSON.stringify([scopeKey,l.leadId]))));
+   need((await tx.get(db.collection(crmCases).where('leadId','==',l.leadId).limit(1))).empty);
+   const result={leadId:l.leadId,state:'received',revision:l.revision+1,productionAuthorized:false};
+   tx.create(ref(crmReopen,evidenceId),{evidenceId,tenantId:a.tenantId,organisationId:input.organisationId,channel:input.channel,scopeKey,leadId:l.leadId,previousDecisionId:l.decisionId,previousInterest:l.interestTrack,interestTrack:input.interestTrack,reason:input.reason,sourceRevision:l.revision,resultRevision:result.revision,actorPersonId:a.personId,recordedAt:new Date()});
+   tx.update(ref(crmLeads,l.leadId),{state:'received',revision:result.revision,interestTrack:input.interestTrack,decisionId:null,latestReopeningId:evidenceId});
+   tx.create(ref(crmReceipts,key),{actorPersonId:a.personId,tenantId:a.tenantId,scopeKey,fingerprint:f,result});audit(tx,a,l.leadId,'crm-review-lead-reopened',auditId);return result;
+  });
+ }
+ async function prospectReviewProfile(token,input){
+  const t=await tokenClaims(token);need(exact(input,['organisationId','channel','leadId'])&&uuid(input.organisationId)&&channelOk(input.channel)&&uuid(input.leadId));
+  return db.runTransaction(async tx=>{
+   const {a,g}=await crmContext(tx,t,input,'acquisition'),l=await crmLead(tx,a,input,input.leadId);need(uuid(l.latestEvidenceId));
+   const e=await get(tx,crmEvidence,l.latestEvidenceId);need(e?.evidenceId===l.latestEvidenceId&&crmScope(e,a,input)&&e.leadId===l.leadId&&e.familyKey===l.familyKey&&e.prospectKey===l.prospectKey&&e.consentVerified===false&&e.contactVerified===false&&e.marketingAuthorized===false);
+   const i=await get(tx,crmInquiries,e.inquiryId);need(i?.inquiryId===e.inquiryId&&crmScope(i,a,input)&&i.leadId===l.leadId&&i.evidenceId===e.evidenceId&&i.syntheticOnly===true&&safeSource(input.channel,i.source));
+   return {leadId:l.leadId,state:l.state,revision:l.revision,interestTrack:l.interestTrack,inquiryCount:l.inquiryCount,latestSource:i.source,campusPreference:e.campusPreference,campaignAttributed:e.campaignKey!==null,consentScenario:e.consentScenario,contactVerified:false,consentVerified:false,marketingAuthorized:false,grantRevision:g.revision,productionAuthorized:false};
+  },{readOnly:true});
+ }
+ return Object.freeze({detail,rename,reserveStaff,recoverStaff,lifecycleStatus,issueCanonicalInvitation,proveCanonicalInvitation,reviewLifecycle,startActivation,recoverActivation,providerLifecycleStatus,revokeCanonicalAccess,recoverRevocation,reconcileStaff,retainStaff,cancelUnclaimedProvisioning,responsibilityPreview,workspaceSession,workspaceList,workspaceProfile,workspaceAudit,institutionOverview,createReviewCampus,onboardReviewInstitution,onboardingOverview,reviewInstitutionLifecycle,campusLifecycle,proposePartnership,partnershipOverview,institutionWorkspaceContext,academicCatalogueOverview,createAcademicDraft,reviewAcademicDraft,createPlanningDraft,planningOverview,reviewPlanningDraft,createCommercialDraft,commercialOverview,reviewCommercialDraft,academicWorkspaceContext,planningCampusReferences,receiveReviewInquiry,reviewLeadQualification,openReviewAdmissionCase,crmOverview,findReviewDuplicateCandidates,receiveChannelReviewInquiry,reopenReviewLead,prospectReviewProfile});
 }
