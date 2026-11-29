@@ -1,0 +1,1982 @@
+{
+  "schemaVersion": 1,
+  "referenceCycle": 2026,
+  "publicationReady": false,
+  "evidence": [
+    {
+      "id": "question-thermal-equilibrium-law",
+      "sourceFile": "jee-eighth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A and B are each in thermal equilibrium with C. What follows?",
+        "choices": [
+          {
+            "text": "Their masses are equal",
+            "rationale": "Mass need not agree."
+          },
+          {
+            "text": "Their volumes are equal",
+            "rationale": "Volume need not agree."
+          },
+          {
+            "text": "A and B are in thermal equilibrium",
+            "rationale": "Correct."
+          },
+          {
+            "text": "All contain equal internal energy",
+            "rationale": "Temperature equality does not imply equal energy."
+          }
+        ],
+        "correct": 2,
+        "solution": "Zeroth law implies A and B are in thermal equilibrium.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-thermal-equilibrium"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Zeroth law: thermal equilibrium is transitive.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-thermal-adiabatic-condition",
+      "sourceFile": "jee-eighth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "What defines an adiabatic process?",
+        "choices": [
+          {
+            "text": "Constant temperature",
+            "rationale": "This defines isothermal."
+          },
+          {
+            "text": "No heat transfer",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Zero pressure",
+            "rationale": "Not required."
+          },
+          {
+            "text": "No volume change",
+            "rationale": "This defines isochoric."
+          }
+        ],
+        "correct": 1,
+        "solution": "No heat transfer across the system boundary.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-thermo-processes"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Adiabatic means Q=0; temperature and volume may change.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-kinetics-order-units",
+      "sourceFile": "jee-eighth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For rate in mol L⁻¹ s⁻¹ and first-order concentration in mol L⁻¹, what are k units?",
+        "choices": [
+          {
+            "text": "mol L⁻¹",
+            "rationale": "Concentration only."
+          },
+          {
+            "text": "s⁻¹",
+            "rationale": "Correct."
+          },
+          {
+            "text": "L mol⁻¹ s⁻¹",
+            "rationale": "Second-order units."
+          },
+          {
+            "text": "s",
+            "rationale": "Time, not reciprocal time."
+          }
+        ],
+        "correct": 1,
+        "solution": "Rate divided by concentration gives s⁻¹.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-rate-law"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Divide mol L⁻¹ s⁻¹ by mol L⁻¹: k has units s⁻¹.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-kinetics-first-order-graph",
+      "sourceFile": "jee-eighth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which quantity plotted against time is linear for first-order disappearance?",
+        "choices": [
+          {
+            "text": "[A]",
+            "rationale": "Exponential decay."
+          },
+          {
+            "text": "[A]²",
+            "rationale": "Not linear in time."
+          },
+          {
+            "text": "ln([A]/[A]₀)",
+            "rationale": "Correct."
+          },
+          {
+            "text": "1/[A]",
+            "rationale": "Not first-order linearization."
+          }
+        ],
+        "correct": 2,
+        "solution": "ln([A]/[A]₀)=−kt.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-integrated-rate"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Integrated first-order law ln([A]/[A]₀)=−kt is linear.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-gas-mean-energy",
+      "sourceFile": "jee-ninth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Two ideal gases of different molecular masses have equal temperature. Which mean quantity is equal per molecule?",
+        "choices": [
+          {
+            "text": "RMS speed",
+            "rationale": "Depends on molecular mass."
+          },
+          {
+            "text": "Momentum magnitude",
+            "rationale": "Depends on mass and speed."
+          },
+          {
+            "text": "Translational kinetic energy",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Molecular mass",
+            "rationale": "Given different."
+          }
+        ],
+        "correct": 2,
+        "solution": "Mean translational kinetic energy is 3kBT/2.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-molecular-motion"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Mean translational kinetic energy is 3kBT/2, independent of mass.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-periodic-modern-order",
+      "sourceFile": "jee-ninth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Modern periodic table orders elements by which quantity?",
+        "choices": [
+          {
+            "text": "Atomic mass",
+            "rationale": "Historical ordering is not modern principle."
+          },
+          {
+            "text": "Atomic number",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Neutron count",
+            "rationale": "Isotopes differ."
+          },
+          {
+            "text": "Density",
+            "rationale": "Not the ordering principle."
+          }
+        ],
+        "correct": 1,
+        "solution": "Atomic number is number of protons.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-periodic-table"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Atomic number Z is the ordering parameter.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-periodic-isoelectronic-size",
+      "sourceFile": "jee-ninth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which ten-electron ion generally has smallest radius?",
+        "choices": [
+          {
+            "text": "O²⁻",
+            "rationale": "Lower nuclear charge."
+          },
+          {
+            "text": "F⁻",
+            "rationale": "Lower nuclear charge."
+          },
+          {
+            "text": "Na⁺",
+            "rationale": "Lower nuclear charge."
+          },
+          {
+            "text": "Al³⁺",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "Al³⁺ has highest nuclear charge among the choices.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-periodic-trends"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Among ten-electron ions, Al³⁺ has the largest nuclear charge and strongest attraction.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-periodic-ionization-exception",
+      "sourceFile": "jee-ninth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Why can B have lower first ionization enthalpy than Be?",
+        "choices": [
+          {
+            "text": "B has fewer protons",
+            "rationale": "B has more."
+          },
+          {
+            "text": "B loses a 2p electron",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Be loses a 1s electron",
+            "rationale": "Be loses a valence 2s electron."
+          },
+          {
+            "text": "B has no valence electrons",
+            "rationale": "Incorrect."
+          }
+        ],
+        "correct": 1,
+        "solution": "B loses a higher-energy 2p electron rather than a 2s electron.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-periodic-trends"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "B loses its higher-energy 2p electron, whereas Be loses a 2s electron.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-periodic-affinity-exception",
+      "sourceFile": "jee-ninth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which halogen has generally more negative first electron gain enthalpy than fluorine?",
+        "choices": [
+          {
+            "text": "Chlorine",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Iodine",
+            "rationale": "Less negative than fluorine generally."
+          },
+          {
+            "text": "Astatine",
+            "rationale": "Not the usual more negative comparison."
+          },
+          {
+            "text": "None",
+            "rationale": "Chlorine is the known exception."
+          }
+        ],
+        "correct": 0,
+        "solution": "Chlorine's less compact valence subshell reduces added-electron repulsion.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-periodic-trends"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Cl has less electron-electron crowding in its larger 3p shell, so its first electron gain enthalpy is more negative than F.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "question-periodic-electronegativity",
+      "sourceFile": "jee-ninth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Electronegativity describes which tendency?",
+        "choices": [
+          {
+            "text": "Removing a neutron",
+            "rationale": "Unrelated."
+          },
+          {
+            "text": "Attracting shared electron density",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Increasing nuclear radius",
+            "rationale": "Unrelated."
+          },
+          {
+            "text": "Releasing heat on any reaction",
+            "rationale": "Not its definition."
+          }
+        ],
+        "correct": 1,
+        "solution": "It describes attraction of shared electron density in a bond.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-periodic-trends"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Electronegativity describes attraction for shared electron density in a bond.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-shm-phase",
+      "sourceFile": "jee-tenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "An undamped oscillator is at its positive maximum displacement. Which statement is correct?",
+        "choices": [
+          {
+            "text": "Speed zero; acceleration negative and maximum in magnitude",
+            "rationale": "Correct: a=−ω²A."
+          },
+          {
+            "text": "Speed maximum; acceleration zero",
+            "rationale": "This describes equilibrium."
+          },
+          {
+            "text": "Both speed and acceleration zero",
+            "rationale": "Restoring acceleration remains nonzero."
+          },
+          {
+            "text": "Speed zero; acceleration positive",
+            "rationale": "Acceleration points toward equilibrium."
+          }
+        ],
+        "correct": 0,
+        "solution": "At x=A the speed is zero and acceleration is −ω²A; the acceleration magnitude is greatest.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-shm"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "At x=A, v=0 and a=−ω²A, maximal magnitude toward equilibrium.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-wave-direction",
+      "sourceFile": "jee-tenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For y=0.02 sin(4πx+20πt) in SI units, identify propagation direction and speed.",
+        "choices": [
+          {
+            "text": "Positive x, 5 m/s",
+            "rationale": "The plus sign corresponds to negative x."
+          },
+          {
+            "text": "Negative x, 5 m/s",
+            "rationale": "Correct: constant phase gives dx/dt=−20π/(4π)."
+          },
+          {
+            "text": "Negative x, 20π m/s",
+            "rationale": "20π is angular frequency, not propagation speed."
+          },
+          {
+            "text": "Positive x, 0.2 m/s",
+            "rationale": "This uses an inverted ratio and incorrect direction."
+          }
+        ],
+        "correct": 1,
+        "solution": "A constant phase satisfies 4πx+20πt=constant. Hence dx/dt=−5 m/s.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-traveling-waves"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Constant phase 4πx+20πt implies x decreases with t; speed ω/k=5 m/s.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-wave-beat-harmonic",
+      "sourceFile": "jee-tenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A fixed string of length 0.8 m has wave speed 128 m/s. Its third harmonic interferes with a 244 Hz source. What is the beat frequency?",
+        "choices": [
+          {
+            "text": "80 Hz",
+            "rationale": "This is the fundamental frequency."
+          },
+          {
+            "text": "164 Hz",
+            "rationale": "This subtracts the fundamental rather than the third harmonic."
+          },
+          {
+            "text": "4 Hz",
+            "rationale": "Correct: third harmonic is 240 Hz."
+          },
+          {
+            "text": "484 Hz",
+            "rationale": "Beat frequency is the difference, not the sum."
+          }
+        ],
+        "correct": 2,
+        "solution": "Fundamental=128/(2×0.8)=80 Hz. Third harmonic=240 Hz. Beat frequency=|244−240|=4 Hz.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-standing-waves",
+          "physics-traveling-waves"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Fundamental v/(2L)=128/1.6=80 Hz; third harmonic 240 Hz; beats=4 Hz.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-pblock-group",
+      "sourceFile": "jee-tenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "An atom has outer configuration ns²np⁵ (n≥2). Which group is it in?",
+        "choices": [
+          {
+            "text": "Group 15",
+            "rationale": "Group 15 typically has np³."
+          },
+          {
+            "text": "Group 16",
+            "rationale": "Group 16 typically has np⁴."
+          },
+          {
+            "text": "Group 18",
+            "rationale": "Group 18 typically has np⁶, except helium."
+          },
+          {
+            "text": "Group 17",
+            "rationale": "Correct: seven valence electrons."
+          }
+        ],
+        "correct": 3,
+        "solution": "For p-block groups 13–18, the group number is 10 plus the typical valence electron count. ns²np⁵ has seven.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-p-block"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "ns²np⁵ has seven valence electrons, group 17.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-pblock-inert-pair",
+      "sourceFile": "jee-tenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which pair illustrates the greater relative stability of a lower oxidation state in heavier group 14 chemistry?",
+        "choices": [
+          {
+            "text": "Pb(II) compared with Pb(IV)",
+            "rationale": "Correct: the lower state is increasingly favoured down the group."
+          },
+          {
+            "text": "C(II) compared with C(IV)",
+            "rationale": "This does not illustrate the heavier-element trend."
+          },
+          {
+            "text": "F(I) compared with F(−I)",
+            "rationale": "Fluorine has oxidation number −1 in compounds."
+          },
+          {
+            "text": "Ne(II) compared with Ne(IV)",
+            "rationale": "These are not common neon oxidation states."
+          }
+        ],
+        "correct": 0,
+        "solution": "The ns² pair becomes less available for bonding in heavier congeners; Pb(II) is relatively stable. Conditions still matter.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-p-block"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Inert-pair trend stabilises Pb(II) relative to Pb(IV).",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-pblock-hydrogen-bond",
+      "sourceFile": "jee-tenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Why does water have a substantially higher normal boiling point than H₂S?",
+        "choices": [
+          {
+            "text": "Water has greater molar mass",
+            "rationale": "Water has lower molar mass."
+          },
+          {
+            "text": "Water forms strong intermolecular hydrogen bonds",
+            "rationale": "Correct: intermolecular association raises its boiling point."
+          },
+          {
+            "text": "H₂S is nonpolar",
+            "rationale": "H₂S is bent and polar."
+          },
+          {
+            "text": "Water has ionic O−H bonds",
+            "rationale": "O−H bonds are polar covalent."
+          }
+        ],
+        "correct": 1,
+        "solution": "Hydrogen bonding between water molecules requires additional energy to overcome during vaporisation.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-p-block-anomalies"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Water forms intermolecular hydrogen bonds that require energy to disrupt.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-pblock-multiple-bonds",
+      "sourceFile": "jee-tenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which explanation best connects nitrogen's strong N≡N bond with first-element behaviour?",
+        "choices": [
+          {
+            "text": "A larger atomic radius always strengthens π overlap",
+            "rationale": "Large diffuse orbitals do not guarantee strong overlap."
+          },
+          {
+            "text": "Nitrogen uses occupied 3d orbitals to form its triple bond",
+            "rationale": "Nitrogen's valence shell is n=2."
+          },
+          {
+            "text": "Compact 2p orbitals overlap effectively for π bonding",
+            "rationale": "Correct: the short bond allows effective lateral overlap."
+          },
+          {
+            "text": "Nitrogen has a completely filled p subshell",
+            "rationale": "Its ground-state valence configuration is 2s²2p³."
+          }
+        ],
+        "correct": 2,
+        "solution": "N₂ has one σ and two π bonds; effective overlap of compact 2p orbitals contributes to strong multiple bonding.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-p-block-anomalies"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Compact 2p orbitals permit effective sideways π overlap.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-pblock-compare",
+      "sourceFile": "jee-tenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which statement is scientifically defensible?",
+        "choices": [
+          {
+            "text": "All first-member anomalies arise exclusively from hydrogen bonding",
+            "rationale": "Many involve size, charge density or orbital overlap."
+          },
+          {
+            "text": "Oxidation number always equals measured atomic charge",
+            "rationale": "Oxidation number is formal bookkeeping."
+          },
+          {
+            "text": "Every trend across a period is strictly monotonic",
+            "rationale": "Subshell and pairing effects produce exceptions."
+          },
+          {
+            "text": "Compact 2p orbitals help explain multiple bonding; heavier-element lower oxidation states may be favoured by the inert-pair trend",
+            "rationale": "Correct: these are distinct explanatory mechanisms."
+          }
+        ],
+        "correct": 3,
+        "solution": "Different periodic trends have different physical causes. The statement distinguishes effective 2p overlap from the relative availability of ns² electrons.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-p-block",
+          "chem-p-block-anomalies"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Compact 2p orbitals favour π bonding; the inert pair can stabilise lower oxidation states in heavier elements.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-electrostatic-field-sign",
+      "sourceFile": "jee-eleventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A negative point charge produces an electric field at P. Which way does the force on a positive test charge at P point?",
+        "choices": [
+          {
+            "text": "Away from the source",
+            "rationale": "That would be the field of a positive source."
+          },
+          {
+            "text": "Toward the source",
+            "rationale": "Correct: attraction."
+          },
+          {
+            "text": "Always upward",
+            "rationale": "No fixed vertical direction is implied."
+          },
+          {
+            "text": "Perpendicular to the source direction",
+            "rationale": "The point-charge field is radial."
+          }
+        ],
+        "correct": 1,
+        "solution": "Field points toward a negative source; a positive test charge experiences force along E.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-electric-force",
+          "physics-electric-field"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "A positive test charge experiences attraction toward the negative source.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-electrostatic-flux",
+      "sourceFile": "jee-eleventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A closed surface encloses +q and −q; a third charge +2q lies outside. What is the net outward electric flux?",
+        "choices": [
+          {
+            "text": "q/ε₀",
+            "rationale": "The negative enclosed charge must be included."
+          },
+          {
+            "text": "2q/ε₀",
+            "rationale": "The external charge is not enclosed."
+          },
+          {
+            "text": "Zero",
+            "rationale": "Correct: net enclosed charge is zero."
+          },
+          {
+            "text": "4q/ε₀",
+            "rationale": "Neither unsigned magnitudes nor external charges determine net flux."
+          }
+        ],
+        "correct": 2,
+        "solution": "Enclosed charge sums to zero; external charges do not contribute net flux.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-electric-field"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Gauss's law: net enclosed charge +q−q=0; external charge contributes zero net flux.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-electrostatic-work",
+      "sourceFile": "jee-eleventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A +2 μC charge moves from 100 V to 40 V. What is the work done by the electrostatic field?",
+        "choices": [
+          {
+            "text": "−120 μJ",
+            "rationale": "This is the change in potential energy."
+          },
+          {
+            "text": "+280 μJ",
+            "rationale": "Potential difference, not sum, determines work."
+          },
+          {
+            "text": "Zero",
+            "rationale": "The potentials differ."
+          },
+          {
+            "text": "+120 μJ",
+            "rationale": "Correct: Wfield=−ΔU."
+          }
+        ],
+        "correct": 3,
+        "solution": "ΔU=qΔV=−120 μJ; field work=+120 μJ.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-electric-potential"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "W_field=q(V_i−V_f)=2 μC×60 V=120 μJ.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-capacitor-isolated-dielectric",
+      "sourceFile": "jee-eleventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "An isolated charged capacitor receives a dielectric completely filling its gap with K=3. Which combination is correct?",
+        "choices": [
+          {
+            "text": "Q unchanged, V/3, U/3",
+            "rationale": "Correct for an isolated linear capacitor."
+          },
+          {
+            "text": "Q triples, V unchanged, U triples",
+            "rationale": "This describes the connected ideal battery case."
+          },
+          {
+            "text": "Q unchanged, V triples, U triples",
+            "rationale": "The voltage decreases when capacitance increases at fixed charge."
+          },
+          {
+            "text": "Q/3, V unchanged, U/3",
+            "rationale": "The isolated plates cannot exchange free charge with a battery."
+          }
+        ],
+        "correct": 0,
+        "solution": "Q is fixed, C triples, V=Q/C becomes one third and U=Q²/(2C) becomes one third.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-capacitance"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Isolated capacitor retains Q; C triples, so V=Q/C and U=Q²/(2C) become one-third.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-transition-definition",
+      "sourceFile": "jee-eleventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which element is not classified as a transition element under the incomplete-d-subshell definition, considering its common ions?",
+        "choices": [
+          {
+            "text": "Sc",
+            "rationale": "Sc atom has 3d¹."
+          },
+          {
+            "text": "Fe",
+            "rationale": "Fe and common cations have incomplete d subshells."
+          },
+          {
+            "text": "Zn",
+            "rationale": "Correct: its common ion has a filled 3d subshell."
+          },
+          {
+            "text": "Cu",
+            "rationale": "Cu²⁺ has 3d⁹."
+          }
+        ],
+        "correct": 2,
+        "solution": "Zn has 3d¹⁰4s² and Zn²⁺ has 3d¹⁰; both have full d subshells.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-transition-metals"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Zn atom and common Zn²⁺ ion have filled 3d¹⁰ subshells.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-transition-magnetic",
+      "sourceFile": "jee-eleventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A high-spin d⁵ ion has five unpaired electrons. What is its spin-only magnetic moment?",
+        "choices": [
+          {
+            "text": "√15 BM",
+            "rationale": "This corresponds to n=3."
+          },
+          {
+            "text": "√35 BM",
+            "rationale": "Correct: n=5."
+          },
+          {
+            "text": "5 BM",
+            "rationale": "The spin-only expression is not simply n."
+          },
+          {
+            "text": "0 BM",
+            "rationale": "Five unpaired electrons give paramagnetism."
+          }
+        ],
+        "correct": 1,
+        "solution": "μ=√[n(n+2)]=√35 BM.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-transition-metals"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Spin-only μ=√(n(n+2))=√35 BM.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-transition-permanganate-medium",
+      "sourceFile": "jee-eleventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Compare reduction of MnO₄⁻ to Mn²⁺ in acid with reduction to MnO₂ in neutral medium. How many electrons are accepted per Mn in each case?",
+        "choices": [
+          {
+            "text": "3 and 5",
+            "rationale": "The products have been interchanged."
+          },
+          {
+            "text": "5 and 1",
+            "rationale": "MnO₂ has Mn(+4), not +6."
+          },
+          {
+            "text": "7 and 4",
+            "rationale": "Oxidation numbers are not electron changes from +7."
+          },
+          {
+            "text": "5 and 3",
+            "rationale": "Correct: +7→+2 and +7→+4."
+          }
+        ],
+        "correct": 3,
+        "solution": "Mn starts at +7. Mn²⁺ is +2, accepting 5; MnO₂ has Mn(+4), accepting 3.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-transition-oxidants"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Mn oxidation state +7 becomes +2 or +4, accepting five or three electrons.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-inner-transition-contraction",
+      "sourceFile": "jee-eleventh-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which explanation accounts for comparable radii of Zr and Hf despite Hf having an additional principal shell?",
+        "choices": [
+          {
+            "text": "Imperfect 4f shielding and lanthanoid contraction",
+            "rationale": "Correct: the contraction offsets much of the expected increase."
+          },
+          {
+            "text": "Perfect shielding by 4f electrons",
+            "rationale": "Perfect shielding would not explain increased effective attraction."
+          },
+          {
+            "text": "Identical atomic numbers",
+            "rationale": "Zr and Hf have different atomic numbers."
+          },
+          {
+            "text": "Complete loss of the 5d shell in neutral Hf",
+            "rationale": "Neutral Hf has occupied 5d orbitals."
+          }
+        ],
+        "correct": 0,
+        "solution": "Imperfect 4f shielding across the lanthanoids increases effective nuclear attraction and contracts the subsequent 5d series.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-inner-transition"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Poor 4f shielding increases effective nuclear attraction, giving lanthanoid contraction.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-resistance-geometry",
+      "sourceFile": "jee-twelfth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Same material and temperature: wire B is twice as long and twice the cross-sectional area of A. Find RB/RA.",
+        "choices": [
+          {
+            "text": "2",
+            "rationale": "Area also doubles."
+          },
+          {
+            "text": "1",
+            "rationale": "Correct."
+          },
+          {
+            "text": "4",
+            "rationale": "Factors divide, not multiply."
+          },
+          {
+            "text": "0.5",
+            "rationale": "Length also doubles."
+          }
+        ],
+        "correct": 1,
+        "solution": "R=ρL/A; factors cancel.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-current-resistance"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "R=ρL/A; both L and A double, ratio one.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-dc-parallel",
+      "sourceFile": "jee-twelfth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Find equivalent resistance of 6 Ω and 12 Ω in parallel.",
+        "choices": [
+          {
+            "text": "18 Ω",
+            "rationale": "Series sum."
+          },
+          {
+            "text": "9 Ω",
+            "rationale": "Arithmetic average."
+          },
+          {
+            "text": "4 Ω",
+            "rationale": "Correct."
+          },
+          {
+            "text": "2 Ω",
+            "rationale": "Incorrect reciprocal sum."
+          }
+        ],
+        "correct": 2,
+        "solution": "1/R=1/6+1/12=1/4.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dc-networks"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "1/R=1/6+1/12=1/4; R=4 Ω.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-dc-junction",
+      "sourceFile": "jee-twelfth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Incoming currents at a steady junction are 5 A and 2 A. One outgoing current is 3 A. Find other outgoing current.",
+        "choices": [
+          {
+            "text": "10 A",
+            "rationale": "Wrong sign."
+          },
+          {
+            "text": "0 A",
+            "rationale": "Incoming exceeds 3 A."
+          },
+          {
+            "text": "7 A",
+            "rationale": "Known outgoing must be subtracted."
+          },
+          {
+            "text": "4 A",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "5+2=3+I; I=4 A.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-dc-networks"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Kirchhoff current law: outgoing current=5+2−3=4 A.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-cell-energy-loss",
+      "sourceFile": "jee-twelfth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A 10 V cell with r=1 Ω supplies 4 Ω for 20 s. Find energy dissipated inside cell.",
+        "choices": [
+          {
+            "text": "80 J",
+            "rationale": "Correct."
+          },
+          {
+            "text": "320 J",
+            "rationale": "External energy."
+          },
+          {
+            "text": "400 J",
+            "rationale": "Total emf energy."
+          },
+          {
+            "text": "20 J",
+            "rationale": "Omitted current squared."
+          }
+        ],
+        "correct": 0,
+        "solution": "I=2 A; I²rt=80 J.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-electrical-power"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Current=10/(1+4)=2 A; internal heat I²rt=4×1×20=80 J.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-coordination-oxidation",
+      "sourceFile": "jee-twelfth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Find Fe oxidation state in [Fe(CN)₆]³⁻ with each cyanido −1.",
+        "choices": [
+          {
+            "text": "+2",
+            "rationale": "Would give −4 charge."
+          },
+          {
+            "text": "+3",
+            "rationale": "Correct."
+          },
+          {
+            "text": "−3",
+            "rationale": "Overall charge."
+          },
+          {
+            "text": "+6",
+            "rationale": "Would give neutral complex."
+          }
+        ],
+        "correct": 1,
+        "solution": "x−6=−3, x=+3.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-coordination-names"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "x+6(−1)=−3 gives Fe +3.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-coordination-linkage",
+      "sourceFile": "jee-twelfth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Otherwise identical complexes bind NO₂⁻ through N and O respectively. Identify isomerism.",
+        "choices": [
+          {
+            "text": "Optical",
+            "rationale": "Not mirror images."
+          },
+          {
+            "text": "Geometrical",
+            "rationale": "Connectivity differs."
+          },
+          {
+            "text": "Linkage",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Ionisation",
+            "rationale": "No counter-ion exchange."
+          }
+        ],
+        "correct": 2,
+        "solution": "Different donor atoms give linkage isomerism.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-coordination-isomers"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Ambidentate nitrite binds via N or O, giving linkage isomers.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-coordination-fac-mer",
+      "sourceFile": "jee-twelfth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For ideal octahedral [MA₃B₃], which arrangement contains a 180° A–M–A angle?",
+        "choices": [
+          {
+            "text": "Fac only",
+            "rationale": "All fac pairs cis."
+          },
+          {
+            "text": "Both",
+            "rationale": "Fac has no trans pair."
+          },
+          {
+            "text": "Neither",
+            "rationale": "Mer has a trans pair."
+          },
+          {
+            "text": "Mer only",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "Mer contains a trans pair; fac all cis.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-coordination-isomers"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Meridional arrangement includes a trans A–M–A pair; facial has all A pairs cis.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-crystal-spin-compare",
+      "sourceFile": "jee-twelfth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "For octahedral d⁵, give high-spin then low-spin unpaired counts.",
+        "choices": [
+          {
+            "text": "5 and 1",
+            "rationale": "Correct."
+          },
+          {
+            "text": "5 and 0",
+            "rationale": "Odd d count cannot all pair."
+          },
+          {
+            "text": "3 and 1",
+            "rationale": "High spin occupies all five orbitals singly."
+          },
+          {
+            "text": "1 and 5",
+            "rationale": "Reversed states."
+          }
+        ],
+        "correct": 0,
+        "solution": "t₂g³e_g² gives five; t₂g⁵ gives one.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-crystal-field"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "High-spin d⁵ has five unpaired; low-spin t₂g⁵ has one.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-magnetic-material-sign",
+      "sourceFile": "jee-thirteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which material class has weak negative magnetic susceptibility?",
+        "choices": [
+          {
+            "text": "Paramagnetic",
+            "rationale": "Weak positive susceptibility."
+          },
+          {
+            "text": "Diamagnetic",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Ferromagnetic",
+            "rationale": "Strong cooperative response."
+          },
+          {
+            "text": "All three",
+            "rationale": "Their responses differ."
+          }
+        ],
+        "correct": 1,
+        "solution": "Diamagnetism opposes applied field.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-magnetic-materials"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Diamagnetism has small negative susceptibility.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-magnetic-charge-force",
+      "sourceFile": "jee-thirteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A charge moves parallel to a uniform magnetic field. What is the magnetic force?",
+        "choices": [
+          {
+            "text": "qvB",
+            "rationale": "Applies at 90° in magnitude."
+          },
+          {
+            "text": "qB/v",
+            "rationale": "Incorrect relation."
+          },
+          {
+            "text": "Zero",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Along velocity",
+            "rationale": "Magnetic force is perpendicular when nonzero."
+          }
+        ],
+        "correct": 2,
+        "solution": "sin 0=0, so force vanishes.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-magnetic-force"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "F=qvB sinθ; θ=0 yields zero.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-magnetic-coil-ratio",
+      "sourceFile": "jee-thirteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "An ideal circular coil doubles its turns and radius, keeping current fixed. How does central field change?",
+        "choices": [
+          {
+            "text": "Doubles",
+            "rationale": "Radius also doubles."
+          },
+          {
+            "text": "Halves",
+            "rationale": "Turns also double."
+          },
+          {
+            "text": "Quadruples",
+            "rationale": "Factors divide."
+          },
+          {
+            "text": "Unchanged",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "B∝NI/R, so factors cancel.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-magnetic-fields"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Central field B=μ₀NI/(2R); doubling N and R leaves B unchanged.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-magnetic-loop-torque",
+      "sourceFile": "jee-thirteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "At what angle between magnetic moment and uniform field is torque magnitude maximal?",
+        "choices": [
+          {
+            "text": "90°",
+            "rationale": "Correct."
+          },
+          {
+            "text": "0°",
+            "rationale": "Torque zero."
+          },
+          {
+            "text": "180°",
+            "rationale": "Torque zero."
+          },
+          {
+            "text": "30°",
+            "rationale": "Only half maximum."
+          }
+        ],
+        "correct": 0,
+        "solution": "τ=mB sin θ reaches maximum at 90°.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-magnetic-force"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "τ=mB sinθ is maximum at 90°.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-organic-sublimation",
+      "sourceFile": "jee-thirteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A solid sublimes readily while its solid impurity is nonvolatile. Which method is suitable?",
+        "choices": [
+          {
+            "text": "Fractional distillation",
+            "rationale": "For volatile liquids."
+          },
+          {
+            "text": "Sublimation",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Decantation",
+            "rationale": "Not based on sublimation."
+          },
+          {
+            "text": "Simple filtration",
+            "rationale": "Does not separate mixed solids by volatility."
+          }
+        ],
+        "correct": 1,
+        "solution": "Sublimation separates the volatile solid from nonvolatile residue.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-organic-purification"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Sublimation separates a readily subliming solid from nonvolatile impurity.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-organic-fractional",
+      "sourceFile": "jee-thirteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Two miscible liquids have close boiling points and no azeotrope in the relevant composition range. Which method is usually preferable to simple distillation?",
+        "choices": [
+          {
+            "text": "Sublimation",
+            "rationale": "For suitable solids."
+          },
+          {
+            "text": "Filtration",
+            "rationale": "Miscible liquids pass through."
+          },
+          {
+            "text": "Fractional distillation",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Recrystallisation",
+            "rationale": "Usually for solids."
+          }
+        ],
+        "correct": 2,
+        "solution": "Fractionating column enables repeated vapour-liquid equilibration.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-organic-purification"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Fractional distillation provides repeated vapour-liquid equilibrations for close-boiling miscible liquids.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-organic-hydrogen-percent",
+      "sourceFile": "jee-thirteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A 0.20 g sample yields 0.18 g H₂O in complete combustion. Find hydrogen mass percentage using H=1,O=16.",
+        "choices": [
+          {
+            "text": "90%",
+            "rationale": "Water mass is not hydrogen mass."
+          },
+          {
+            "text": "20%",
+            "rationale": "Incorrect hydrogen fraction."
+          },
+          {
+            "text": "5%",
+            "rationale": "Incorrect division."
+          },
+          {
+            "text": "10%",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "H mass=0.18×2/18=0.02 g; percentage=10%.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-organic-analysis"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Hydrogen mass in 0.18 g water=0.18×2/18=0.02 g; 10% of 0.20 g.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-organic-vacuum-distillation",
+      "sourceFile": "jee-thirteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A high-boiling organic liquid decomposes near its normal boiling point but can be distilled at reduced pressure. Which method is appropriate?",
+        "choices": [
+          {
+            "text": "Reduced-pressure distillation",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Atmospheric fractional distillation",
+            "rationale": "May still reach decomposition temperature."
+          },
+          {
+            "text": "Filtration",
+            "rationale": "Does not exploit boiling point."
+          },
+          {
+            "text": "Sublimation",
+            "rationale": "Not the stated liquid process."
+          }
+        ],
+        "correct": 0,
+        "solution": "Lower pressure lowers boiling temperature.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-organic-purification"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Reduced pressure lowers boiling temperature, helping avoid decomposition.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-induction-lenz",
+      "sourceFile": "jee-fourteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "The upward magnetic flux through a closed stationary loop increases. What direction is the induced field through the loop?",
+        "choices": [
+          {
+            "text": "Upward",
+            "rationale": "Reinforces the increase."
+          },
+          {
+            "text": "Downward",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Zero",
+            "rationale": "Flux changes in a closed conducting loop."
+          },
+          {
+            "text": "Always horizontal",
+            "rationale": "Not Lenz's law."
+          }
+        ],
+        "correct": 1,
+        "solution": "Induced field opposes increase of upward flux, so downward.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-induction"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Lenz law opposes increasing upward flux, inducing downward field.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-ac-rms",
+      "sourceFile": "jee-fourteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "A sinusoidal source has peak voltage 100√2 V. What is its RMS voltage?",
+        "choices": [
+          {
+            "text": "100√2 V",
+            "rationale": "Peak value."
+          },
+          {
+            "text": "200 V",
+            "rationale": "Wrong conversion."
+          },
+          {
+            "text": "100 V",
+            "rationale": "Correct."
+          },
+          {
+            "text": "50 V",
+            "rationale": "Wrong conversion."
+          }
+        ],
+        "correct": 2,
+        "solution": "Vrms=Vm/√2=100 V.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-ac-circuit"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Sinusoidal RMS=peak/√2=100 V.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-ac-series-resonance",
+      "sourceFile": "jee-fourteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "At resonance in a series RLC circuit with positive resistance, what is the impedance?",
+        "choices": [
+          {
+            "text": "XL+XC",
+            "rationale": "Reactances oppose."
+          },
+          {
+            "text": "Zero",
+            "rationale": "Positive resistance remains."
+          },
+          {
+            "text": "R+XL",
+            "rationale": "Reactive contributions cancel."
+          },
+          {
+            "text": "R",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "XL=XC, so Z=R.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-ac-circuit"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "At series resonance XL=XC, so impedance magnitude equals R.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-transformer-power",
+      "sourceFile": "jee-fourteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "An ideal transformer supplies a 40 V RMS resistive load drawing 3 A. Primary voltage is 120 V RMS. Find primary current.",
+        "choices": [
+          {
+            "text": "1 A",
+            "rationale": "Correct."
+          },
+          {
+            "text": "3 A",
+            "rationale": "Voltage differs."
+          },
+          {
+            "text": "9 A",
+            "rationale": "Turns/current relationship reversed."
+          },
+          {
+            "text": "120 A",
+            "rationale": "Power confused with current."
+          }
+        ],
+        "correct": 0,
+        "solution": "Power=120 W; primary current=120/120=1 A.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-transformer"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Ideal transformer real power conserved: 40×3=120×Ip; Ip=1 A.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-organic-aldehyde-name",
+      "sourceFile": "jee-fourteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "What is the IUPAC name of CH₃CH₂CHO?",
+        "choices": [
+          {
+            "text": "Propanone",
+            "rationale": "Ketone suffix."
+          },
+          {
+            "text": "Propanal",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Ethanal",
+            "rationale": "Incorrect carbon count."
+          },
+          {
+            "text": "Propanol",
+            "rationale": "Alcohol suffix."
+          }
+        ],
+        "correct": 1,
+        "solution": "Three carbons including aldehyde carbon; propanal.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-organic-names"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Three-carbon aldehyde has suffix -al: propanal.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-organic-functional-isomers",
+      "sourceFile": "jee-fourteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Ethanol and methoxymethane have formula C₂H₆O. How are they related?",
+        "choices": [
+          {
+            "text": "Enantiomers",
+            "rationale": "Different connectivity."
+          },
+          {
+            "text": "Identical compounds",
+            "rationale": "Different functional groups."
+          },
+          {
+            "text": "Functional-group isomers",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Geometrical isomers",
+            "rationale": "Not spatial arrangement of the same connectivity."
+          }
+        ],
+        "correct": 2,
+        "solution": "Alcohol versus ether connectivity; functional-group isomers.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-organic-isomerism"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Same formula but alcohol versus ether functional groups.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-organic-resonance",
+      "sourceFile": "jee-fourteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which feature must be unchanged between valid resonance contributors?",
+        "choices": [
+          {
+            "text": "Positions of all electron pairs",
+            "rationale": "Electron distribution changes."
+          },
+          {
+            "text": "All formal charges on each atom",
+            "rationale": "Formal charge can redistribute."
+          },
+          {
+            "text": "All bond orders",
+            "rationale": "Bond orders can differ."
+          },
+          {
+            "text": "Atom connectivity",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "Atom connectivity remains; electrons redistribute.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-organic-electron-effects"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Resonance changes electron distribution, not nuclear connectivity.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-organic-elimination",
+      "sourceFile": "jee-fourteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Conversion of a suitable haloalkane to an alkene by net removal of HX is which reaction class?",
+        "choices": [
+          {
+            "text": "Elimination",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Addition",
+            "rationale": "Opposite bond transformation."
+          },
+          {
+            "text": "Substitution",
+            "rationale": "No replacement group forms the product."
+          },
+          {
+            "text": "Polymerisation",
+            "rationale": "No repeating chain formed."
+          }
+        ],
+        "correct": 0,
+        "solution": "Removal of groups and formation of a double bond is elimination.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-organic-reaction-types"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "Loss of HX forms C=C, an elimination.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-em-band-order",
+      "sourceFile": "jee-fifteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which sequence is in increasing frequency?",
+        "choices": [
+          {
+            "text": "Visible, infrared, radio, ultraviolet",
+            "rationale": "First three are decreasing."
+          },
+          {
+            "text": "Radio, infrared, visible, ultraviolet",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Ultraviolet, visible, infrared, radio",
+            "rationale": "Decreasing frequency."
+          },
+          {
+            "text": "Infrared, radio, ultraviolet, visible",
+            "rationale": "Radio should precede infrared."
+          }
+        ],
+        "correct": 1,
+        "solution": "Radio, infrared, visible, ultraviolet is an increasing-frequency subsequence.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "physics-em-spectrum"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Frequency increases from radio to infrared to visible to ultraviolet.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-em-field-direction",
+      "sourceFile": "jee-fifteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "In a vacuum plane wave, E points along positive y and B along positive z. What is the propagation direction?",
+        "choices": [
+          {
+            "text": "Positive z",
+            "rationale": "Parallel to B, not perpendicular."
+          },
+          {
+            "text": "Negative x",
+            "rationale": "Cross product sign reversed."
+          },
+          {
+            "text": "Positive x",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Positive y",
+            "rationale": "Parallel to E."
+          }
+        ],
+        "correct": 2,
+        "solution": "E×B points along positive x.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-em-propagation"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Propagation follows E×B; +y×+z=+x.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-em-displacement",
+      "sourceFile": "jee-fifteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Between the plates of an ideal charging capacitor with a vacuum gap, which quantity accounts for the magnetic-field contribution in Maxwell's law?",
+        "choices": [
+          {
+            "text": "Steady conduction of electrons across vacuum",
+            "rationale": "No such conduction in the ideal gap."
+          },
+          {
+            "text": "Constant magnetic flux alone",
+            "rationale": "Not Maxwell's correction."
+          },
+          {
+            "text": "Zero current term in every surface",
+            "rationale": "Inconsistent with charging circuit."
+          },
+          {
+            "text": "Displacement current from changing electric flux",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "Changing electric flux gives displacement current ε₀ dΦE/dt.",
+        "difficulty": "application",
+        "conceptIds": [
+          "physics-em-propagation"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Changing electric flux gives displacement current even without conduction through the vacuum gap.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-em-photon-ratio",
+      "sourceFile": "jee-fifteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Two photons in vacuum have wavelengths 400 nm and 800 nm. Find the ratio of the first photon energy to the second.",
+        "choices": [
+          {
+            "text": "2",
+            "rationale": "Correct."
+          },
+          {
+            "text": "1/2",
+            "rationale": "Energy is inversely proportional to wavelength."
+          },
+          {
+            "text": "1",
+            "rationale": "Different wavelengths imply different energies."
+          },
+          {
+            "text": "4",
+            "rationale": "The dependence is inverse linear."
+          }
+        ],
+        "correct": 0,
+        "solution": "E=hc/λ, so E₁/E₂=800/400=2.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "physics-em-spectrum"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "E=hc/λ; E400/E800=800/400=2.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-alkane-substitution-class",
+      "sourceFile": "jee-fifteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Replacement of a hydrogen atom in methane by chlorine is what net reaction class?",
+        "choices": [
+          {
+            "text": "Addition",
+            "rationale": "No multiple bond is consumed."
+          },
+          {
+            "text": "Substitution",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Elimination",
+            "rationale": "No multiple bond is formed."
+          },
+          {
+            "text": "Polymerisation",
+            "rationale": "No polymer is produced."
+          }
+        ],
+        "correct": 1,
+        "solution": "One atom replaces another; substitution.",
+        "difficulty": "foundation",
+        "conceptIds": [
+          "chem-alkane-conformations"
+        ]
+      },
+      "independentAnswer": 1,
+      "reasoning": "Replacing H by Cl is substitution.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-propene-hbr-orientation",
+      "sourceFile": "jee-fifteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Under ordinary electrophilic addition conditions without radical initiators, which is the typical major product of propene with HBr?",
+        "choices": [
+          {
+            "text": "1,2-dibromopropane",
+            "rationale": "Requires addition of two bromine atoms."
+          },
+          {
+            "text": "1-bromopropane",
+            "rationale": "Opposite orientation."
+          },
+          {
+            "text": "2-bromopropane",
+            "rationale": "Correct."
+          },
+          {
+            "text": "Propane",
+            "rationale": "Bromine incorporation is missing."
+          }
+        ],
+        "correct": 2,
+        "solution": "Markovnikov orientation gives 2-bromopropane.",
+        "difficulty": "application",
+        "conceptIds": [
+          "chem-alkene-alkyne"
+        ]
+      },
+      "independentAnswer": 2,
+      "reasoning": "Ionic Markovnikov HBr addition favours 2-bromopropane via secondary carbocation.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-aromatic-halogen-direction",
+      "sourceFile": "jee-fifteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which describes chlorobenzene in typical electrophilic aromatic substitution relative to benzene?",
+        "choices": [
+          {
+            "text": "Activating and meta directing",
+            "rationale": "Incorrect on both."
+          },
+          {
+            "text": "Activating and ortho/para directing",
+            "rationale": "Direction correct but activation wrong."
+          },
+          {
+            "text": "Deactivating and meta directing",
+            "rationale": "Direction wrong."
+          },
+          {
+            "text": "Deactivating and ortho/para directing",
+            "rationale": "Correct."
+          }
+        ],
+        "correct": 3,
+        "solution": "Inductive withdrawal deactivates, while resonance donation favours ortho and para orientation.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-aromaticity"
+        ]
+      },
+      "independentAnswer": 3,
+      "reasoning": "Chlorine inductively deactivates but resonance donation directs ortho/para.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    },
+    {
+      "id": "q-aromatic-electron-count",
+      "sourceFile": "jee-fifteenth-units-drafts.json",
+      "sourceSnapshot": {
+        "stem": "Which π-electron count meets the 4n+2 criterion for a planar cyclic fully conjugated ring?",
+        "choices": [
+          {
+            "text": "6",
+            "rationale": "Correct."
+          },
+          {
+            "text": "4",
+            "rationale": "4n, not 4n+2."
+          },
+          {
+            "text": "8",
+            "rationale": "4n, not 4n+2."
+          },
+          {
+            "text": "12",
+            "rationale": "4n, not 4n+2."
+          }
+        ],
+        "correct": 0,
+        "solution": "Six π electrons satisfy 4(1)+2.",
+        "difficulty": "challenge",
+        "conceptIds": [
+          "chem-aromaticity"
+        ]
+      },
+      "independentAnswer": 0,
+      "reasoning": "6=4(1)+2; other counts fail Hückel's 4n+2 criterion.",
+      "reviewer": "AI-assisted reasoned answer check; not faculty validation"
+    }
+  ]
+}
