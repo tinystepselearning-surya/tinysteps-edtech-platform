@@ -7,11 +7,11 @@ import {makeBlindReviewPacket,makeFormatBalancedMock} from '../packages/academy/
 const load=n=>JSON.parse(readFileSync(new URL('../packages/academy/advanced/'+n+'.json',import.meta.url),'utf8'));
 const batches=["exclusive-chemistry-03","exclusive-mathematics-03","exclusive-physics-03","exclusive-challenges-03"].map(load),items=batches.flatMap(b=>b.questions),ledger=load('exclusive-review-ledger-03'),previous=load('depth-review-ledger-02'),registry=load('syllabus-registry-2026');
 test('130 new questions; 118 exact gap closures, 241 objectives with exclusive items',()=>{
- assert.equal(items.length,130);assert.equal(draftBank.length,548);assert.equal(new Set(draftBank.map(q=>q.id)).size,548);
- assert.equal(new Set(draftBank.map(q=>q.stem.toLowerCase().normalize('NFKC').replace(/\s+/g,' ').trim())).size,548);
+ assert.equal(items.length,130);assert.equal(draftBank.length,620);assert.equal(new Set(draftBank.map(q=>q.id)).size,620);
+ assert.equal(new Set(draftBank.map(q=>q.stem.toLowerCase().normalize('NFKC').replace(/\s+/g,' ').trim())).size,620);
  const prior=previous.objectiveDepth.filter(r=>r.exactAfter===0).map(r=>r.id).sort();
  assert.deepEqual(items.filter(q=>q.conceptIds.length===1).map(q=>q.conceptIds[0]).sort(),prior);assert.equal(prior.length,118);
- assert.equal(ledger.objectiveDepth.length,241);const base=draftBank.filter(q=>!q.id.startsWith('ja-exclusive-')&&!['ja-p-001','ja-p-002','ja-c-001','ja-c-002','ja-m-001','ja-m-002'].includes(q.id));const all=[...base,...items];
+ assert.equal(ledger.objectiveDepth.length,241);const base=draftBank.filter(q=>!q.id.startsWith('ja-exclusive-')&&!q.id.startsWith('ja-complex-')&&!['ja-p-001','ja-p-002','ja-c-001','ja-c-002','ja-m-001','ja-m-002'].includes(q.id));const all=[...base,...items];
  for(const row of ledger.objectiveDepth){assert.equal(row.baseline,base.filter(q=>q.conceptIds.includes(row.id)).length);assert.equal(row.after,all.filter(q=>q.conceptIds.includes(row.id)).length);assert.equal(row.exactAfter,all.filter(q=>q.conceptIds.length===1&&q.conceptIds[0]===row.id).length);assert.ok(row.exactAfter>=1);}
  for(const b of batches){assert.equal(b.facultyApproved,false);assert.equal(b.publicationReady,false);}
  for(const q of items){const ch=registry.chapters.find(c=>c.id===q.chapterId);assert.ok(ch&&ch.subject===q.subject&&q.conceptIds.every(id=>ch.objectives.some(o=>o.id===id)));assert.equal(q.review,'pending');assert.equal(q.calibrationStatus,'pending-independent-review');validateItem(q);assert.ok(q.solution.trim());const rule={full:4,wrong:-1,blank:0,partialPerCorrect:q.format==='multiple-correct'?1:0};assert.equal(scoreAdvanced(q,q.correct,rule).points,4);assert.equal(scoreAdvanced(q,null,rule).points,0);if(q.options){assert.equal(new Set(q.options.map(o=>o.text)).size,4);for(const o of q.options.filter(o=>!q.correct.includes(o.id)))assert.equal(scoreAdvanced(q,[o.id],rule).points,-1);}}
