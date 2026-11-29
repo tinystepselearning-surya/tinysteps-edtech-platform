@@ -21,6 +21,12 @@ test('dedicated /surya/ HTTP portal connects to actual emulator and denies unaut
   const list=await (await post('list',{limit:25,after:null},token)).json();assert.equal(list.people.length,1);
   const map=await post('command',{version:1,key:'request-portal-map',action:'map',personId:r.personId,expectedRevision:r.revision,role:'branch-counsellor',funnel:'physical',campus:'campus-portaltest'},token);assert.equal(map.status,200);
   const detail=await (await post('detail',{personId:r.personId},token)).json();assert.equal(detail.mappings.length,1);assert.equal(detail.loginStatus,'disabled');
+  assert.deepEqual(await (await post('delegation-state',{personId:r.personId},token)).json(),{available:false,productionAuthorized:false});
+  const delegation={version:1,key:'request-portal-grant',action:'grant',personId:r.personId,expectedRevision:0};
+  assert.equal((await post('delegate',delegation,token)).status,403);
+  assert.equal((await post('audit',{personId:r.personId,limit:1,after:null},token)).status,403);
+  assert.equal((await post('delegation-state',{personId:r.personId})).status,403);
+  assert.equal((await post('delegate',delegation,token,'https://example.test')).status,403);
   await db.collection(collections.admins).doc(u.uid).update({active:false,revision:2});
   assert.equal((await post('list',{limit:25,after:null},token)).status,403);
  }finally{await new Promise(resolve=>server.close(resolve));await env.close();}
