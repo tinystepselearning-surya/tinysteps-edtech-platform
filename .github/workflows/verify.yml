@@ -100,7 +100,9 @@ jobs:
           if-no-files-found: ignore
 
       - name: Build public Academy candidate (no deployment)
-        run: npm run build:academy-public
+        run: |
+          npm run build:academy-public
+          node scripts/academy-public-seo-audit.mjs
       - name: Verify public-only Academy hosting
         env:
           CI: "true"
@@ -118,4 +120,5 @@ jobs:
           path: |
             release-evidence/academy-public-build.json
             release-evidence/academy-public-hosting.json
+            release-evidence/academy-public-seo-audit.json
           if-no-files-found: ignore
