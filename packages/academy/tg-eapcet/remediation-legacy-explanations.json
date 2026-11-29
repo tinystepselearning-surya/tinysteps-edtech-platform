@@ -1,0 +1,1864 @@
+[
+  {
+    "id": "tg-math-001",
+    "expectedChoices": [
+      "3",
+      "5",
+      "15",
+      "17"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Solve 3x−7=8, giving 3x=15 and x=5.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "At x=3 the function gives 2, not 8",
+      "Solve 3x−7=8, giving 3x=15 and x=5.",
+      "15 is the intermediate value 3x, not x",
+      "17 does not satisfy 3x−7=8"
+    ]
+  },
+  {
+    "id": "tg-math-002",
+    "expectedChoices": [
+      "x ≥ 5/2",
+      "All real x",
+      "x ≤ 5/2",
+      "x ≠ 5/2"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The radicand must be nonnegative: 5−2x ≥ 0, so x ≤ 5/2. Equality is allowed.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Reverses the inequality after division by a negative coefficient",
+      "Inputs larger than 5/2 make the radicand negative",
+      "The radicand must be nonnegative: 5−2x ≥ 0, so x ≤ 5/2. Equality is allowed.",
+      "Equality is valid and values above 5/2 are invalid"
+    ]
+  },
+  {
+    "id": "tg-math-003",
+    "expectedChoices": [
+      "P(k+1) is assumed true without proof",
+      "P(1) implies P(100) immediately",
+      "P(k) implies P(k+1)",
+      "P(k) fails for every k"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "For arbitrary k in the domain, show that truth of P(k) forces truth of P(k+1).",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Assuming the conclusion is circular",
+      "The step is a general implication, not a single distant case",
+      "For arbitrary k in the domain, show that truth of P(k) forces truth of P(k+1).",
+      "Induction aims to prove the implication, not universal failure"
+    ]
+  },
+  {
+    "id": "tg-math-004",
+    "expectedChoices": [
+      "All positive odd integers",
+      "All integers",
+      "All positive even integers",
+      "No positive integers"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Repeatedly applying the implication yields 1,3,5,…; the even chain needs another base case.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Repeatedly applying the implication yields 1,3,5,…; the even chain needs another base case.",
+      "Negative and even integers have no established base case",
+      "The step preserves parity and begins at an odd integer",
+      "P(1) is already established"
+    ]
+  },
+  {
+    "id": "tg-math-005",
+    "expectedChoices": [
+      "i",
+      "1",
+      "−i",
+      "−1"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "De Moivre multiplies the angle by 4, giving cos π+i sin π=−1.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "i corresponds to angle π/2, not π",
+      "1 corresponds to angle 0 modulo 2π",
+      "−i corresponds to angle 3π/2",
+      "De Moivre multiplies the angle by 4, giving cos π+i sin π=−1."
+    ]
+  },
+  {
+    "id": "tg-math-006",
+    "expectedChoices": [
+      "1",
+      "4",
+      "2",
+      "3"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "A nonzero complex number has four distinct fourth roots, spaced by π/2.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "A nonzero fourth-power equation has four distinct roots, not one",
+      "A nonzero complex number has four distinct fourth roots, spaced by π/2.",
+      "Two would omit two distinct arguments",
+      "Three omits one of the four roots"
+    ]
+  },
+  {
+    "id": "tg-math-007",
+    "expectedChoices": [
+      "−1",
+      "1",
+      "7",
+      "1/7"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Multiply by the denominator and set x=1: 7=7A.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "At x=1, 7=7A, so A cannot be negative",
+      "Multiply by the denominator and set x=1: 7=7A.",
+      "7 is the numerator, not the coefficient",
+      "Dividing 7 by 7 gives 1, not 1/7"
+    ]
+  },
+  {
+    "id": "tg-math-008",
+    "expectedChoices": [
+      "A/(x−2) only",
+      "Ax+B only",
+      "A/(x−2)³",
+      "A/(x−2)+B/(x−2)²"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Every power up to the multiplicity of the repeated linear factor requires a term.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "A first-power term alone cannot represent the repeated pole in general",
+      "A polynomial alone has no pole",
+      "The denominator has multiplicity two, not three",
+      "Every power up to the multiplicity of the repeated linear factor requires a term."
+    ]
+  },
+  {
+    "id": "tg-math-009",
+    "expectedChoices": [
+      "0",
+      "−1",
+      "1",
+      "2"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Expanding the exponential definitions leaves 4/4=1.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "The hyperbolic identity is not zero",
+      "This reverses the subtraction",
+      "Expanding the exponential definitions leaves 4/4=1.",
+      "The difference is constant one, not two"
+    ]
+  },
+  {
+    "id": "tg-math-010",
+    "expectedChoices": [
+      "5/13",
+      "12/13",
+      "13/5",
+      "5/12"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "cosh x=√(1+25/144)=13/12, so the ratio is 5/13.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "cosh x=√(1+25/144)=13/12, so the ratio is 5/13.",
+      "12/13 is reciprocal cosh x, not sinh x divided by cosh x",
+      "13/5 is coth x",
+      "5/12 is sinh x, not tanh x"
+    ]
+  },
+  {
+    "id": "tg-math-011",
+    "expectedChoices": [
+      "14",
+      "2",
+      "√28",
+      "10"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "The cosine term is zero: c²=36+64=100.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Adding perpendicular sides overestimates the hypotenuse",
+      "Subtracting legs does not give hypotenuse",
+      "The squares must be added, not subtracted",
+      "The cosine term is zero: c²=36+64=100."
+    ]
+  },
+  {
+    "id": "tg-math-012",
+    "expectedChoices": [
+      "3",
+      "12",
+      "6",
+      "24"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "a/sin A=2R gives 6/(1/2)=12=2R.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "3 would give a/sin A=6 instead of 12",
+      "12 is the diameter 2R",
+      "a/sin A=2R gives 6/(1/2)=12=2R.",
+      "24 doubles the diameter"
+    ]
+  },
+  {
+    "id": "tg-math-013",
+    "expectedChoices": [
+      "(2,3)",
+      "(8,−1)",
+      "(−2,−3)",
+      "(5,1)"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Subtract the new origin from the old coordinates: (5−3,1+2).",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Subtract the new origin from the old coordinates: (5−3,1+2).",
+      "Adds the new origin instead of subtracting",
+      "Reverses the displacement vector",
+      "Leaves the old coordinates unchanged"
+    ]
+  },
+  {
+    "id": "tg-math-014",
+    "expectedChoices": [
+      "X−2Y=0",
+      "X−2Y=4",
+      "X−2Y=2",
+      "X−2Y=6"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Substitution x=X+2,y=Y+1 cancels the constants.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "The translated constant remains 4",
+      "Substitution x=X+2,y=Y+1 cancels the constants.",
+      "The x and y translation contributions cancel rather than reduce the constant to 2",
+      "The translation contributions cancel rather than increase the constant to 6"
+    ]
+  },
+  {
+    "id": "tg-math-015",
+    "expectedChoices": [
+      "xy=0",
+      "x²+y²=0",
+      "x²=0",
+      "x+y=0"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "The product vanishes when either x=0 or y=0.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "The product vanishes when either x=0 or y=0.",
+      "Over the reals this equation gives only the origin",
+      "This represents only the y-axis",
+      "This is a single diagonal line"
+    ]
+  },
+  {
+    "id": "tg-math-016",
+    "expectedChoices": [
+      "±3",
+      "0 and 3",
+      "±1/3",
+      "±9"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Factor (x−3y)(x+3y)=0 and express y in terms of x.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Confuses x/y with the slope y/x",
+      "Neither line is horizontal",
+      "Factor (x−3y)(x+3y)=0 and express y in terms of x.",
+      "Uses the coefficient 9 instead of its square root and reciprocal"
+    ]
+  },
+  {
+    "id": "tg-math-017",
+    "expectedChoices": [
+      "(3,2,1)",
+      "(3,−2,1)",
+      "(5,0,0)",
+      "(1,−2,3)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "The coefficients of x,y,z are the components of a normal.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "The y coefficient has the wrong sign",
+      "The coefficients of x,y,z are the components of a normal.",
+      "The constant term is not the normal vector",
+      "Swaps the x and z coefficients"
+    ]
+  },
+  {
+    "id": "tg-math-018",
+    "expectedChoices": [
+      "12",
+      "3",
+      "6",
+      "4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Distance=12/√(4+4+1)=4.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "12 is the numerator before division by the normal length",
+      "3 is the normal length, not distance",
+      "6 results from using an incorrect normal length",
+      "Distance=12/√(4+4+1)=4."
+    ]
+  },
+  {
+    "id": "tg-math-019",
+    "expectedChoices": [
+      "2",
+      "0",
+      "1",
+      "3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Rows are nonzero and proportional.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "The two rows are dependent, so rank cannot be two",
+      "At least one row is nonzero",
+      "Rows are nonzero and proportional.",
+      "A 2×2 matrix cannot have rank three"
+    ]
+  },
+  {
+    "id": "tg-math-020",
+    "expectedChoices": [
+      "Trace nonzero",
+      "Determinant nonzero",
+      "Rank two",
+      "All entries positive"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Nonzero determinant implies full rank.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Nonzero trace does not imply full rank",
+      "Nonzero determinant implies full rank.",
+      "Rank two is deficient for a 3×3 matrix",
+      "Positive entries can occur in dependent rows"
+    ]
+  },
+  {
+    "id": "tg-math-021",
+    "expectedChoices": [
+      "1/r",
+      "−r",
+      "r²",
+      "−1/r"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "The polynomial is reciprocal and has nonzero constant term.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "The polynomial is reciprocal and has nonzero constant term.",
+      "A reciprocal polynomial need not be even",
+      "Reciprocity gives inverse roots, not squared roots",
+      "Reciprocity does not introduce a negative sign"
+    ]
+  },
+  {
+    "id": "tg-math-022",
+    "expectedChoices": [
+      "5",
+      "6",
+      "9",
+      "7"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Square and subtract 2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Subtracting 4 instead of 2 from 9 gives 5",
+      "Subtracting 3 instead of 2 gives 6",
+      "9 includes the cross term 2",
+      "Square and subtract 2."
+    ]
+  },
+  {
+    "id": "tg-math-023",
+    "expectedChoices": [
+      "24",
+      "6",
+      "12",
+      "4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "3!=6.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "24 counts rotations as different",
+      "3!=6.",
+      "12 is not the circular permutation count",
+      "4 counts positions rather than distinct circular arrangements"
+    ]
+  },
+  {
+    "id": "tg-math-024",
+    "expectedChoices": [
+      "48",
+      "24",
+      "120",
+      "240"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Treat the pair as one block: 4!×2=48.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "optionRationales": [
+      "Treat the pair as one block: 4!×2=48.",
+      "24 ignores the two possible orders within the adjacent pair",
+      "120 is the unconstrained circular count",
+      "240 overcounts rotations or block arrangements"
+    ]
+  },
+  {
+    "id": "tg-math-025",
+    "expectedChoices": [
+      "3",
+      "−1",
+      "1/3",
+      "−3"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "The linear coefficient is α.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Reverses the sign of the exponent",
+      "Confuses the exponent −3 with −1",
+      "Inverts the exponent",
+      "The linear coefficient is α."
+    ]
+  },
+  {
+    "id": "tg-math-026",
+    "expectedChoices": [
+      "−2",
+      "2",
+      "3",
+      "−3"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "(-2)(-3)/2=3.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "−2 is the coefficient of x",
+      "2 does not include the product with the next exponent factor",
+      "(-2)(-3)/2=3.",
+      "The product of two negative factors is positive"
+    ]
+  },
+  {
+    "id": "tg-math-027",
+    "expectedChoices": [
+      "4",
+      "2",
+      "8",
+      "16"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Variance equals mean.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Variance equals mean.",
+      "Poisson variance is λ, not λ/2",
+      "Variance does not equal twice λ",
+      "16 is λ², not variance"
+    ]
+  },
+  {
+    "id": "tg-math-028",
+    "expectedChoices": [
+      "e^(−2)",
+      "4e^(−2)",
+      "1−e^(−2)",
+      "2e^(−2)"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "2²e^(−2)/2!=2e^(−2).",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "e^(−2) is P(X=0)",
+      "Omits the division by 2!",
+      "This is P(X≥1)",
+      "2²e^(−2)/2!=2e^(−2)."
+    ]
+  },
+  {
+    "id": "tg-math-029",
+    "expectedChoices": [
+      "y=4",
+      "x=16",
+      "x=4",
+      "y=0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "4x=16.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "The given point lies on the x-axis, so the polar has constant x",
+      "Fails to divide 4x=16 by 4",
+      "4x=16.",
+      "y=0 passes through the centre and is not the polar"
+    ]
+  },
+  {
+    "id": "tg-math-030",
+    "expectedChoices": [
+      "3x+4y=25",
+      "3x+4y=4",
+      "4x+3y=4",
+      "x+y=4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Substitute point into the polar formula.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "25 is the external point's squared distance, not the circle radius squared",
+      "Substitute point into the polar formula.",
+      "Swaps the external point coordinates",
+      "The coefficients must be 3 and 4"
+    ]
+  },
+  {
+    "id": "tg-phys-001",
+    "expectedChoices": [
+      "10 m/s",
+      "7 m/s",
+      "14 m/s",
+      "6 m/s"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Apply v=u+at=4+3×2=10 m/s.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Apply v=u+at=4+3×2=10 m/s.",
+      "Adds acceleration once instead of multiplying by two seconds",
+      "Uses an incorrect velocity increment",
+      "6 m/s is the change in velocity, not final speed"
+    ]
+  },
+  {
+    "id": "tg-phys-002",
+    "expectedChoices": [
+      "5 m",
+      "10 m",
+      "50 m",
+      "25 m"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "With u=0 and constant acceleration, s=at²/2=2×25/2=25 m.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "5 is the time value, not displacement",
+      "10 m/s is final speed, not distance",
+      "Omits the factor one-half",
+      "With u=0 and constant acceleration, s=at²/2=2×25/2=25 m."
+    ]
+  },
+  {
+    "id": "tg-phys-003",
+    "expectedChoices": [
+      "Strong",
+      "Weak",
+      "Electromagnetic",
+      "Gravitational"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Attraction between negative electrons and the positive nucleus is electromagnetic.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Strong interaction binds nucleons or quarks, not orbital electrons",
+      "Weak interaction governs processes such as beta decay",
+      "Attraction between negative electrons and the positive nucleus is electromagnetic.",
+      "Gravity is negligible compared with Coulomb attraction in atoms"
+    ]
+  },
+  {
+    "id": "tg-phys-004",
+    "expectedChoices": [
+      "Strong",
+      "Gravitational",
+      "Weak",
+      "Electromagnetic"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Gravity dominates the large-scale motion of electrically near-neutral planets.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Strong interaction is short-range at nuclear scales",
+      "Gravity dominates the large-scale motion of electrically near-neutral planets.",
+      "Weak interaction does not bind planets",
+      "Near-neutral planets have no dominant large-scale Coulomb attraction"
+    ]
+  },
+  {
+    "id": "tg-phys-005",
+    "expectedChoices": [
+      "996 kHz",
+      "4 kHz",
+      "1008 kHz",
+      "1004 kHz"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Upper sideband equals carrier plus message frequency.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "996 kHz is the lower sideband",
+      "4 kHz is the message frequency",
+      "1008 kHz adds twice the message frequency",
+      "Upper sideband equals carrier plus message frequency."
+    ]
+  },
+  {
+    "id": "tg-phys-006",
+    "expectedChoices": [
+      "10 kHz",
+      "5 kHz",
+      "500 kHz",
+      "1000 kHz"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Bandwidth is the upper minus lower sideband, 505−495.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Bandwidth is the upper minus lower sideband, 505−495.",
+      "5 kHz is the message frequency, half the bandwidth",
+      "500 kHz is the carrier",
+      "1000 kHz is twice the carrier"
+    ]
+  },
+  {
+    "id": "tg-phys-007",
+    "expectedChoices": [
+      "2",
+      "4",
+      "1/2",
+      "√2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "For frictionless banking, tanθ=v²/(rg). Thus v=√(rg tanθ), so the ratio is √2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Speed scales with square root of radius, not radius",
+      "This incorrectly squares the radius factor",
+      "The speed increases, not decreases",
+      "For frictionless banking, tanθ=v²/(rg). Thus v=√(rg tanθ), so the ratio is √2."
+    ]
+  },
+  {
+    "id": "tg-phys-008",
+    "expectedChoices": [
+      "2",
+      "1/4",
+      "1/2",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The horizontal normal-force component supplies centripetal acceleration; dividing by its vertical component gives tanθ=v²/(rg)=400/800=1/2.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "optionRationales": [
+      "Inverts the ratio rg/v²",
+      "Uses a smaller incorrect squared-speed ratio",
+      "The horizontal normal-force component supplies centripetal acceleration; dividing by its vertical component gives tanθ=v²/(rg)=400/800=1/2.",
+      "Would require v²=rg, which is not true here"
+    ]
+  },
+  {
+    "id": "tg-phys-009",
+    "expectedChoices": [
+      "mv²/2",
+      "7mv²/10",
+      "3mv²/5",
+      "mv²"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "For no-slip rolling, ω=v/R. K=mv²/2+Iω²/2=mv²/2+mv²/5=7mv²/10.",
+    "difficulty": "multi-step",
+    "targetSeconds": 90,
+    "optionRationales": [
+      "Includes translation only and ignores rotation",
+      "For no-slip rolling, ω=v/R. K=mv²/2+Iω²/2=mv²/2+mv²/5=7mv²/10.",
+      "Rotational energy of a uniform solid sphere is mv²/5, not mv²/10",
+      "The actual sum is 0.7mv², not mv²"
+    ]
+  },
+  {
+    "id": "tg-phys-010",
+    "expectedChoices": [
+      "5 rad/s",
+      "0.8 rad/s",
+      "2.4 rad/s",
+      "0.2 rad/s"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "No slip gives v=ωR, hence ω=2/0.4=5 rad/s.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "No slip gives v=ωR, hence ω=2/0.4=5 rad/s.",
+      "Multiplies v and R rather than dividing",
+      "Adds a speed and length, which have different units",
+      "Inverts v/R"
+    ]
+  },
+  {
+    "id": "tg-phys-011",
+    "expectedChoices": [
+      "0 K",
+      "20 K",
+      "15 K",
+      "25 K"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Excess temperature follows ΔT(t)=ΔT₀e^(−kt). Each equal 5-min interval multiplies excess by 1/2, giving 15 K.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Exponential cooling approaches zero excess asymptotically",
+      "Subtracts an arbitrary fixed temperature instead of halving",
+      "Excess temperature follows ΔT(t)=ΔT₀e^(−kt). Each equal 5-min interval multiplies excess by 1/2, giving 15 K.",
+      "The second interval must have the same ratio as the first"
+    ]
+  },
+  {
+    "id": "tg-phys-012",
+    "expectedChoices": [
+      "15°C",
+      "35°C",
+      "20°C",
+      "30°C"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Add ambient and excess.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "15 is the excess, not the object temperature",
+      "Add ambient and excess.",
+      "20°C is the ambient temperature alone",
+      "Adds only 10 K instead of 15 K"
+    ]
+  },
+  {
+    "id": "tg-phys-013",
+    "expectedChoices": [
+      "425 Hz",
+      "375 Hz",
+      "400 Hz",
+      "450 Hz"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "400×340/320=425.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "400×340/320=425.",
+      "A receding source would lower the observed frequency",
+      "No shift would require no relative radial motion",
+      "Uses an incorrect denominator for approaching source"
+    ]
+  },
+  {
+    "id": "tg-phys-014",
+    "expectedChoices": [
+      "550 Hz",
+      "500 Hz",
+      "475 Hz",
+      "450 Hz"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "500×306/340=450.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "An approaching observer would increase frequency",
+      "A stationary observer would observe 500 Hz",
+      "The observer speed is 10% of sound speed, not 5%",
+      "500×306/340=450."
+    ]
+  },
+  {
+    "id": "tg-chem-001",
+    "expectedChoices": [
+      "3",
+      "5",
+      "7",
+      "10"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "For d, l=2. The number of orbitals is 2l+1=5; ten is the maximum electron count.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Three orbitals correspond to p subshell",
+      "For d, l=2. The number of orbitals is 2l+1=5; ten is the maximum electron count.",
+      "Seven orbitals correspond to f subshell",
+      "Ten is electron capacity, not orbital count"
+    ]
+  },
+  {
+    "id": "tg-chem-002",
+    "expectedChoices": [
+      "8",
+      "10",
+      "18",
+      "32"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The shell capacity is 2n². For n=3, this is 2×9=18.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Eight is capacity of n=2",
+      "Ten is d subshell capacity alone",
+      "The shell capacity is 2n². For n=3, this is 2×9=18.",
+      "32 is capacity of n=4"
+    ]
+  },
+  {
+    "id": "tg-chem-003",
+    "expectedChoices": [
+      "One-third",
+      "Three times",
+      "Unchanged",
+      "Nine times"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Boyle's law gives P₁V₁=P₂V₂.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Boyle's law gives P₁V₁=P₂V₂.",
+      "Pressure and volume are inversely proportional",
+      "Volume cannot remain fixed when pressure triples at fixed T and n",
+      "The ratio is reciprocal, not squared"
+    ]
+  },
+  {
+    "id": "tg-chem-004",
+    "expectedChoices": [
+      "Low pressure and high temperature",
+      "Low pressure and low density",
+      "Very high temperature at low pressure",
+      "High pressure and low temperature"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Finite molecular volume and intermolecular attractions become more important.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Low density and high thermal energy favour ideal behaviour",
+      "Widely spaced molecules interact less",
+      "High temperature and low pressure favour ideal behaviour",
+      "Finite molecular volume and intermolecular attractions become more important."
+    ]
+  },
+  {
+    "id": "tg-chem-005",
+    "expectedChoices": [
+      "NaCl",
+      "Ca(HCO₃)₂",
+      "KNO₃",
+      "Na₂SO₄"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Calcium hydrogencarbonate decomposes on boiling and contributes temporary hardness.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Sodium ions do not cause ordinary calcium-magnesium hardness",
+      "Calcium hydrogencarbonate decomposes on boiling and contributes temporary hardness.",
+      "Potassium nitrate contains neither calcium nor magnesium",
+      "Sodium sulfate contains neither hardness cation"
+    ]
+  },
+  {
+    "id": "tg-chem-006",
+    "expectedChoices": [
+      "CaCl₂",
+      "CaSO₄",
+      "CaCO₃",
+      "Na₂CO₃"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The decomposition produces insoluble calcium carbonate, carbon dioxide and water.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Chloride is not supplied by hydrogencarbonate decomposition",
+      "Sulfate is not supplied by the reactant",
+      "The decomposition produces insoluble calcium carbonate, carbon dioxide and water.",
+      "No sodium is present in the reactant"
+    ]
+  },
+  {
+    "id": "tg-chem-007",
+    "expectedChoices": [
+      "K²⁺",
+      "K⁻",
+      "K³⁺",
+      "K⁺"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Potassium is a Group 1 metal with one valence electron.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Removing a second electron requires disrupting the noble-gas core",
+      "Potassium usually loses rather than gains a valence electron",
+      "Three-electron removal is not its normal ionic state",
+      "Potassium is a Group 1 metal with one valence electron."
+    ]
+  },
+  {
+    "id": "tg-chem-008",
+    "expectedChoices": [
+      "Sodium",
+      "Lithium",
+      "Both are equal",
+      "Neither has a first ionisation energy"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Sodium's outer electron is farther from the nucleus and more shielded.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Sodium's outer electron is farther from the nucleus and more shielded.",
+      "Lithium's valence electron is closer to the nucleus and less shielded",
+      "The two ionisation energies differ",
+      "Both atoms have measurable first ionisation energies"
+    ]
+  },
+  {
+    "id": "tg-chem-009",
+    "expectedChoices": [
+      "Troposphere exclusively",
+      "Thermosphere exclusively",
+      "Stratosphere",
+      "Exosphere"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The stratospheric ozone layer absorbs much incoming UV.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Tropospheric ozone is not the main protective ozone layer",
+      "The thermosphere is far above the main ozone maximum",
+      "The stratospheric ozone layer absorbs much incoming UV.",
+      "The exosphere is too high for the main ozone layer"
+    ]
+  },
+  {
+    "id": "tg-chem-010",
+    "expectedChoices": [
+      "O₃",
+      "Cl·",
+      "O",
+      "O₂"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Chlorine radical appears as a reactant in the first reaction and product in the second.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Ozone is consumed in the first reaction",
+      "Chlorine radical appears as a reactant in the first reaction and product in the second.",
+      "Atomic oxygen is consumed in the second reaction",
+      "O₂ is a product in both reactions, not a consumed-and-regenerated intermediate"
+    ]
+  },
+  {
+    "id": "tg-chem-011",
+    "expectedChoices": [
+      "2",
+      "4",
+      "1",
+      "8"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Eight corners each contribute one eighth.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Two atoms per cell is the BCC count",
+      "Four is the FCC count",
+      "Eight corners each contribute one eighth.",
+      "Eight corners are shared among eight cells each"
+    ]
+  },
+  {
+    "id": "tg-chem-012",
+    "expectedChoices": [
+      "1/2",
+      "2",
+      "8",
+      "1/8"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Density is inversely proportional to a³, so the factor is 1/2³.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Density scales with inverse cube of edge, not inverse first power",
+      "Density decreases rather than doubles",
+      "Eight is the volume factor, not density factor",
+      "Density is inversely proportional to a³, so the factor is 1/2³."
+    ]
+  },
+  {
+    "id": "tg-chem-013",
+    "expectedChoices": [
+      "Adsorption",
+      "Absorption",
+      "Evaporation",
+      "Osmosis"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Adsorption refers to accumulation at an interface.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Adsorption refers to accumulation at an interface.",
+      "Absorption is uptake into the bulk",
+      "Evaporation is conversion of liquid to vapour",
+      "Osmosis is solvent movement through a selectively permeable membrane"
+    ]
+  },
+  {
+    "id": "tg-chem-014",
+    "expectedChoices": [
+      "Equilibrium constant",
+      "Activation energy",
+      "Overall reaction enthalpy",
+      "Equilibrium composition"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "An alternative pathway can have a lower activation barrier without changing thermodynamic equilibrium.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "A catalyst does not change equilibrium constant at fixed temperature",
+      "An alternative pathway can have a lower activation barrier without changing thermodynamic equilibrium.",
+      "Overall reaction enthalpy depends on endpoints, not pathway",
+      "Equilibrium composition is unchanged at fixed conditions"
+    ]
+  },
+  {
+    "id": "tg-chem-015",
+    "expectedChoices": [
+      "Convert every ore to pure metal",
+      "Remove gangue",
+      "Increase atomic number",
+      "Change metal into alloy"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Concentration separates useful ore components from unwanted material.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Concentration precedes extraction and does not yield pure metal by itself",
+      "Concentration separates useful ore components from unwanted material.",
+      "Nuclear atomic number is unchanged by separation",
+      "Alloying is a separate operation"
+    ]
+  },
+  {
+    "id": "tg-chem-016",
+    "expectedChoices": [
+      "Refining",
+      "Crushing",
+      "Froth flotation of raw ore",
+      "Calcination of raw ore"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Refining removes impurities from the extracted metal.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Refining removes impurities from the extracted metal.",
+      "Crushing reduces ore particle size",
+      "Froth flotation concentrates ore before extraction",
+      "Calcination treats ore rather than purifying already extracted metal"
+    ]
+  },
+  {
+    "id": "tg-chem-017",
+    "expectedChoices": [
+      "Propene",
+      "Styrene",
+      "Chloroethene",
+      "Ethene"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Opening the ethene double bond produces the −CH₂−CH₂− repeat unit.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Propene forms polypropylene",
+      "Styrene forms polystyrene",
+      "Chloroethene forms PVC",
+      "Opening the ethene double bond produces the −CH₂−CH₂− repeat unit."
+    ]
+  },
+  {
+    "id": "tg-chem-018",
+    "expectedChoices": [
+      "Polyethylene",
+      "PVC",
+      "Nylon-6,6",
+      "Polystyrene"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Diamine and dicarboxylic acid form amide linkages through condensation.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Polyethylene comes from ethene",
+      "PVC comes from chloroethene",
+      "Diamine and dicarboxylic acid form amide linkages through condensation.",
+      "Polystyrene comes from styrene"
+    ]
+  },
+  {
+    "id": "tg-chem-019",
+    "expectedChoices": [
+      "Ca²⁺ and Mg²⁺",
+      "Na⁺ and K⁺",
+      "Cl⁻ and Br⁻",
+      "H⁺ and OH⁻"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Calcium and magnesium ions form insoluble salts with many soaps.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Calcium and magnesium ions form insoluble salts with many soaps.",
+      "Sodium and potassium salts do not cause ordinary hardness",
+      "Halide anions alone do not define hardness",
+      "Hydrogen and hydroxide ions determine acidity or alkalinity"
+    ]
+  },
+  {
+    "id": "tg-chem-020",
+    "expectedChoices": [
+      "Out towards water",
+      "Randomly with no preference",
+      "Inwards towards the nonpolar core",
+      "Towards the ionic heads outside"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Nonpolar tails cluster away from water and polar heads contact water.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Nonpolar tails avoid contact with water",
+      "Amphiphiles have a preferred orientation in micelles",
+      "Nonpolar tails cluster away from water and polar heads contact water.",
+      "The ionic heads face water while tails cluster inward"
+    ]
+  },
+  {
+    "id": "tg-chem-021",
+    "expectedChoices": [
+      "1",
+      "2",
+      "4",
+      "6"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Two H atoms occupy bridging positions.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Diborane has two bridges, not one",
+      "Two H atoms occupy bridging positions.",
+      "Four are terminal hydrogens",
+      "Six is the total hydrogen count"
+    ]
+  },
+  {
+    "id": "tg-chem-022",
+    "expectedChoices": [
+      "Three-centre two-electron",
+      "Two-centre four-electron",
+      "Ionic only",
+      "Hydrogen bond only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "One electron pair is shared across three atoms.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "One electron pair is shared across three atoms.",
+      "A bridging bond shares one pair over three centres",
+      "A covalent electron-deficient model is needed, not ionic-only bonding",
+      "These are bridging covalent bonds rather than ordinary hydrogen bonds"
+    ]
+  },
+  {
+    "id": "tg-chem-023",
+    "expectedChoices": [
+      "Si₂O₈⁸⁻",
+      "SiO₂",
+      "Si₂O₅²⁻",
+      "Si₂O₇⁶⁻"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Two Si and seven O remain. Formal total charge is 2(+4)+7(−2)=−6, giving Si₂O₇⁶⁻.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Represents unlinked tetrahedra",
+      "Silica network formula is not the isolated dimer",
+      "Sharing one oxygen leaves seven oxygens, not five",
+      "Two Si and seven O remain. Formal total charge is 2(+4)+7(−2)=−6, giving Si₂O₇⁶⁻."
+    ]
+  },
+  {
+    "id": "tg-chem-024",
+    "expectedChoices": [
+      "1:4",
+      "1:2",
+      "1:3",
+      "2:5"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Each tetrahedron effectively contributes three oxygens.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "1:4 is an isolated silicate tetrahedron ratio",
+      "1:2 is the silica network ratio",
+      "Each tetrahedron effectively contributes three oxygens.",
+      "2:5 is typical of sheet silicates"
+    ]
+  },
+  {
+    "id": "tg-chem-025",
+    "expectedChoices": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Three ionisable P–OH hydrogens.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Three ionisable P–OH hydrogens.",
+      "Phosphoric acid has three P–OH groups, not one",
+      "Two acidic hydrogens applies to phosphorous acid",
+      "There are only three hydrogens in H₃PO₄"
+    ]
+  },
+  {
+    "id": "tg-chem-026",
+    "expectedChoices": [
+      "H₃PO₄",
+      "H₃PO₃",
+      "H₄P₂O₇",
+      "H₃PO₂"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Only one P–OH group.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "H₃PO₄ has three ionisable OH hydrogens",
+      "H₃PO₃ has two ionisable OH hydrogens",
+      "H₄P₂O₇ has four ionisable OH hydrogens",
+      "Only one P–OH group."
+    ]
+  },
+  {
+    "id": "tg-chem-027",
+    "expectedChoices": [
+      "Ethene",
+      "Ethane",
+      "Ethanol",
+      "Ethanal"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "OH replaces Br.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Ethene is favoured in elimination conditions such as alcoholic base, not the specified substitution",
+      "Replacing Br by H is reduction, not hydroxide substitution",
+      "OH replaces Br.",
+      "Aldehyde formation needs an oxidation step"
+    ]
+  },
+  {
+    "id": "tg-chem-028",
+    "expectedChoices": [
+      "Bromoethane",
+      "Bromomethane",
+      "1-bromopropane",
+      "2-bromopropane"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Bromomethane has no beta carbon.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Bromoethane has a beta carbon with beta hydrogens",
+      "Bromomethane has no beta carbon.",
+      "1-bromopropane has beta hydrogens",
+      "2-bromopropane has beta hydrogens on adjacent methyl groups"
+    ]
+  },
+  {
+    "id": "tg-bot-001",
+    "expectedChoices": [
+      "3n",
+      "2n",
+      "n",
+      "4n"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "The three haploid nuclei contribute one set each: n+n+n=3n.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "The three haploid nuclei contribute one set each: n+n+n=3n.",
+      "Syngamy produces a diploid zygote",
+      "A single haploid set omits two nuclei",
+      "Only three haploid nuclei fuse in typical triple fusion"
+    ]
+  },
+  {
+    "id": "tg-bot-002",
+    "expectedChoices": [
+      "Ovary wall",
+      "Stigma",
+      "Anther",
+      "Ovule"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "The fertilised ovule develops into the seed; the ovary usually develops into the fruit.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Ovary wall usually becomes pericarp",
+      "Stigma receives pollen but does not become the seed",
+      "Anther produces pollen",
+      "The fertilised ovule develops into the seed; the ovary usually develops into the fruit."
+    ]
+  },
+  {
+    "id": "tg-bot-003",
+    "expectedChoices": [
+      "Very thin cuticle",
+      "Large exposed stomatal pores",
+      "Complete absence of vascular tissue",
+      "Thick waxy cuticle"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "A waxy cuticle reduces evaporation from plant surfaces.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Thin cuticle permits greater evaporative loss",
+      "Exposed wide stomata can increase water loss",
+      "Vascular tissue is important for water transport",
+      "A waxy cuticle reduces evaporation from plant surfaces."
+    ]
+  },
+  {
+    "id": "tg-bot-004",
+    "expectedChoices": [
+      "Sclerenchyma fibres",
+      "Aerenchyma",
+      "Cork cambium",
+      "Secondary xylem"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Air-filled spaces reduce tissue density and facilitate internal gas movement.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Sclerenchyma primarily provides mechanical support",
+      "Air-filled spaces reduce tissue density and facilitate internal gas movement.",
+      "Cork cambium produces protective secondary tissues",
+      "Secondary xylem principally conducts water and supports the plant"
+    ]
+  },
+  {
+    "id": "tg-bot-005",
+    "expectedChoices": [
+      "Cork",
+      "Secondary phloem",
+      "Epidermis",
+      "Secondary xylem"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Xylem is added towards the centre.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Cork is produced by cork cambium",
+      "Secondary phloem is produced outward",
+      "Epidermis is a primary protective tissue",
+      "Xylem is added towards the centre."
+    ]
+  },
+  {
+    "id": "tg-bot-006",
+    "expectedChoices": [
+      "Apical meristem",
+      "Intercalary meristem",
+      "Phellogen",
+      "Procambium only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Phellogen is cork cambium.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Apical meristem supports primary growth",
+      "Intercalary meristem supports elongation in certain organs",
+      "Phellogen is cork cambium.",
+      "Procambium produces primary vascular tissues"
+    ]
+  },
+  {
+    "id": "tg-bot-007",
+    "expectedChoices": [
+      "−1 MPa",
+      "−0.4 MPa",
+      "1 MPa",
+      "0.4 MPa"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Add both potentials.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Adds magnitudes without respecting the positive pressure potential",
+      "Add both potentials.",
+      "Wrong sign and magnitude",
+      "The total remains negative because solute potential dominates"
+    ]
+  },
+  {
+    "id": "tg-bot-008",
+    "expectedChoices": [
+      "−0.1 MPa to −0.5 MPa",
+      "−0.5 MPa to −0.1 MPa",
+      "Equal potentials with net flow always",
+      "Lower to higher always"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Higher to lower water potential.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Higher to lower water potential.",
+      "Water moves from higher to lower potential, not the reverse",
+      "Equal water potentials give no net movement in the simple model",
+      "Lower-to-higher net movement is not spontaneous osmosis"
+    ]
+  },
+  {
+    "id": "tg-bot-009",
+    "expectedChoices": [
+      "Young leaves always",
+      "Root cap only",
+      "Older leaves",
+      "Flowers only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Older leaves supply mobile nutrients to sinks.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Mobile nutrients are redistributed to younger leaves, delaying symptoms there",
+      "Deficiency is not restricted to the root cap",
+      "Older leaves supply mobile nutrients to sinks.",
+      "Symptoms are not restricted to flowers"
+    ]
+  },
+  {
+    "id": "tg-bot-010",
+    "expectedChoices": [
+      "Nitrogen",
+      "Calcium",
+      "Potassium",
+      "Magnesium"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Calcium has limited phloem mobility.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Nitrogen is commonly remobilised from older tissues",
+      "Calcium has limited phloem mobility.",
+      "Potassium is relatively mobile",
+      "Magnesium is relatively mobile"
+    ]
+  },
+  {
+    "id": "tg-bot-011",
+    "expectedChoices": [
+      "Transformation",
+      "Transduction",
+      "Conjugation",
+      "Mitosis"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Transformation involves uptake of DNA.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Transformation involves uptake of DNA.",
+      "Transduction is bacteriophage-mediated DNA transfer",
+      "Conjugation usually requires direct contact",
+      "Mitosis is eukaryotic nuclear division"
+    ]
+  },
+  {
+    "id": "tg-bot-012",
+    "expectedChoices": [
+      "Pollen tube",
+      "Ribosome",
+      "Chloroplast",
+      "Bacteriophage"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Phages transfer bacterial genetic material.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Pollen tubes transport plant male gametes",
+      "Ribosomes synthesise proteins",
+      "Chloroplasts are photosynthetic organelles",
+      "Phages transfer bacterial genetic material."
+    ]
+  },
+  {
+    "id": "tg-zoo-001",
+    "expectedChoices": [
+      "0.6 L/min",
+      "6 L/min",
+      "60 L/min",
+      "1.55 L/min"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Cardiac output =75×80=6000 mL/min=6 L/min.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "Converts 6000 mL incorrectly by a factor of ten",
+      "Cardiac output =75×80=6000 mL/min=6 L/min.",
+      "Overstates output by a factor of ten",
+      "Does not equal heart rate times stroke volume"
+    ]
+  },
+  {
+    "id": "tg-zoo-002",
+    "expectedChoices": [
+      "Aorta",
+      "Pulmonary vein",
+      "Pulmonary artery",
+      "Superior vena cava"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "The pulmonary artery carries blood from the right ventricle towards the lungs; pulmonary veins return it to the left atrium.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Aorta carries blood from the left ventricle to systemic circulation",
+      "Pulmonary veins return blood from lungs to left atrium",
+      "The pulmonary artery carries blood from the right ventricle towards the lungs; pulmonary veins return it to the left atrium.",
+      "Superior vena cava returns systemic venous blood to right atrium"
+    ]
+  },
+  {
+    "id": "tg-zoo-003",
+    "expectedChoices": [
+      "Jointed appendages",
+      "Setae",
+      "Wings",
+      "Pseudopodia"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Temporary cytoplasmic extensions support amoeboid locomotion.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Jointed appendages are typical arthropod structures",
+      "Setae aid locomotion in some annelids",
+      "Amoeba has no wings",
+      "Temporary cytoplasmic extensions support amoeboid locomotion."
+    ]
+  },
+  {
+    "id": "tg-zoo-004",
+    "expectedChoices": [
+      "Conjugation",
+      "Binary fission",
+      "Pollination",
+      "Fragmentation of a multicellular body"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Asexual binary fission divides the parent into two individuals.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Conjugation exchanges genetic material without immediate multiplication",
+      "Asexual binary fission divides the parent into two individuals.",
+      "Pollination is pollen transfer in seed plants",
+      "Paramecium is unicellular, not a fragmented multicellular organism"
+    ]
+  },
+  {
+    "id": "tg-zoo-005",
+    "expectedChoices": [
+      "Tracheae and tracheoles",
+      "Closed blood vessels",
+      "Lung alveoli",
+      "Gills"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "The tracheal system conducts air through branching tubes to tissues.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "The tracheal system conducts air through branching tubes to tissues.",
+      "Cockroach has open circulation, not closed oxygen-carrying vessels",
+      "Cockroaches lack alveolar lungs",
+      "Cockroaches do not use gills for typical terrestrial respiration"
+    ]
+  },
+  {
+    "id": "tg-zoo-006",
+    "expectedChoices": [
+      "Ammonia exclusively",
+      "Glucose",
+      "Uric acid",
+      "Carbon dioxide exclusively"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Uric acid excretion conserves water compared with highly soluble nitrogenous waste.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Cockroaches are predominantly uricotelic, not exclusively ammonotelic",
+      "Glucose is an energy substrate rather than nitrogenous waste",
+      "Uric acid excretion conserves water compared with highly soluble nitrogenous waste.",
+      "CO₂ contains no nitrogen"
+    ]
+  },
+  {
+    "id": "tg-zoo-007",
+    "expectedChoices": [
+      "Malpighian tubules",
+      "Nephridia",
+      "Flame cells",
+      "Green glands"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Nephridia remove wastes.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Malpighian tubules are typical insect excretory structures",
+      "Nephridia remove wastes.",
+      "Flame cells occur in flatworms",
+      "Green glands are excretory structures in certain crustaceans"
+    ]
+  },
+  {
+    "id": "tg-zoo-008",
+    "expectedChoices": [
+      "Closed",
+      "Open",
+      "Absent",
+      "Only lymphatic"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Blood remains within vessels.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Blood remains within vessels.",
+      "An open system allows haemolymph to bathe tissues directly, unlike earthworm blood vessels",
+      "Earthworms have a functioning circulatory system",
+      "An earthworm has blood vessels, not merely lymphatic channels"
+    ]
+  },
+  {
+    "id": "tg-zoo-009",
+    "expectedChoices": [
+      "Pepsin",
+      "Lipase",
+      "Trypsin",
+      "Salivary amylase"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Amylase hydrolyses starch.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Pepsin digests protein in stomach",
+      "Lipase digests fats",
+      "Trypsin digests proteins in the small intestine",
+      "Amylase hydrolyses starch."
+    ]
+  },
+  {
+    "id": "tg-zoo-010",
+    "expectedChoices": [
+      "Protein hydrolysis",
+      "DNA replication",
+      "Emulsification",
+      "Starch hydrolysis"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Bile salts disperse fat droplets.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Bile does not hydrolyse proteins",
+      "DNA replication is unrelated to bile",
+      "Bile salts disperse fat droplets.",
+      "Starch hydrolysis is catalysed by amylase"
+    ]
+  },
+  {
+    "id": "tg-zoo-011",
+    "expectedChoices": [
+      "Rods",
+      "Cones",
+      "Ganglion cells only",
+      "Bipolar cells only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Rods support scotopic vision.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "Rods support scotopic vision.",
+      "Cones mainly serve colour and high-acuity vision in bright light",
+      "Ganglion cells principally transmit retinal signals, not conventional dim-light photoreception",
+      "Bipolar cells relay signals from photoreceptors"
+    ]
+  },
+  {
+    "id": "tg-zoo-012",
+    "expectedChoices": [
+      "Too many cones",
+      "Only rods",
+      "Covered by iris",
+      "No photoreceptors"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Optic nerve fibres exit there.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "The optic disc lacks cones",
+      "It also lacks rods",
+      "The iris is anterior to the lens, not covering the optic disc",
+      "Optic nerve fibres exit there."
+    ]
+  },
+  {
+    "id": "tg-zoo-013",
+    "expectedChoices": [
+      "X only",
+      "Both X and Y",
+      "Y",
+      "Neither"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Sons receive paternal Y.",
+    "difficulty": "foundation",
+    "targetSeconds": 45,
+    "optionRationales": [
+      "A typical son receives the X chromosome from the mother",
+      "A normal sperm carries either X or Y",
+      "Sons receive paternal Y.",
+      "A typical father supplies Y to his sons"
+    ]
+  },
+  {
+    "id": "tg-zoo-014",
+    "expectedChoices": [
+      "1/4",
+      "1/2",
+      "All",
+      "None"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Sons receive Y from the father and either Xᴬ or Xᵃ from the mother with equal probability. XᵃY sons express the trait, so the fraction among sons is 1/2.",
+    "difficulty": "application",
+    "targetSeconds": 65,
+    "optionRationales": [
+      "1/4 is the fraction of all children assuming equal sex probability, not the fraction of sons",
+      "Sons receive Y from the father and either Xᴬ or Xᵃ from the mother with equal probability. XᵃY sons express the trait, so the fraction among sons is 1/2.",
+      "Only half of sons inherit the recessive maternal X",
+      "A carrier mother can transmit the recessive allele to sons"
+    ]
+  }
+]
