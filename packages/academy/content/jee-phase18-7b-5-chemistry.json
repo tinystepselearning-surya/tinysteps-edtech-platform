@@ -1,0 +1,833 @@
+[
+  {
+    "id": "p187b5-c-01",
+    "title": "Amount from gas particles",
+    "conceptIds": [
+      "chem-amount-substance"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A sample contains 3.011×10²³ nitrogen molecules. Using NA=6.022×10²³ mol⁻¹, find the mass of nitrogen atoms in grams using N=14.",
+      "solution": "The amount of N₂ molecules is 3.011/6.022=0.5 mol. Each contains two nitrogen atoms, giving one mole of N atoms. Their mass is 1×14=14 g.",
+      "answer": {
+        "type": "numeric",
+        "value": "14"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-02",
+    "title": "Empirical formula reduction",
+    "conceptIds": [
+      "chem-empirical-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "What is the empirical formula of a compound with molecular formula C₂H₆O₂?",
+      "solution": "The empirical formula is the simplest whole-number ratio of constituent atoms. Dividing every subscript by their common factor two gives CH₃O.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "C₂H₃O",
+            "rationale": "This changes the carbon-to-hydrogen ratio of the molecule."
+          },
+          {
+            "id": "option-b",
+            "text": "CH₃O",
+            "rationale": "The empirical formula is the simplest whole-number ratio of constituent atoms. Dividing every subscript by their common factor two gives CH₃O."
+          },
+          {
+            "id": "option-c",
+            "text": "C₂H₆O₂",
+            "rationale": "This is the molecular formula and its subscripts share a factor two."
+          },
+          {
+            "id": "option-d",
+            "text": "CH₆O",
+            "rationale": "All subscripts must be divided by the same factor."
+          }
+        ],
+        "correctId": "option-b"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-03",
+    "title": "Molecular multiplier",
+    "conceptIds": [
+      "chem-molecular-formula"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "An organic compound has empirical formula C₂H₃ and molar mass 54 g/mol. Using C=12 and H=1, find the total number of atoms in one molecule.",
+      "solution": "The empirical unit has mass 2×12+3=27 g/mol. The multiplier is 54/27=2, so the molecular formula is C₄H₆. Each molecule contains ten atoms.",
+      "answer": {
+        "type": "numeric",
+        "value": "10"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-04",
+    "title": "Product mole ratio",
+    "conceptIds": [
+      "chem-stoichiometry"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In the reaction N₂+3H₂→2NH₃, with excess hydrogen, find the amount of ammonia in moles formed by complete reaction of 3 mol nitrogen.",
+      "solution": "The balanced equation gives two moles of ammonia per mole of nitrogen. With excess hydrogen, three moles of nitrogen produce 3×2=6 mol ammonia.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-05",
+    "title": "Subshell quantum count",
+    "conceptIds": [
+      "chem-quantum-orbitals"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "For electrons in the n=3 shell with magnetic quantum number mₗ=0, how many distinct orbitals are permitted?",
+      "solution": "For n=3, allowed orbital quantum numbers are l=0,1,2. Each of those subshells has exactly one orbital with mₗ=0. Thus three orbitals meet the condition.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-06",
+    "title": "Unpaired nitrogen electrons",
+    "conceptIds": [
+      "chem-electron-configuration"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "How many unpaired electrons are present in a neutral ground-state nitrogen atom (Z=7)?",
+      "solution": "The configuration is 1s²2s²2p³. Hund's rule fills the three degenerate 2p orbitals singly before pairing, while the s orbitals are paired. Three electrons are unpaired.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-07",
+    "title": "Carbon dioxide shape",
+    "conceptIds": [
+      "chem-molecular-shape"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which molecular shape is predicted for isolated CO₂ by the usual VSEPR model?",
+      "solution": "The central carbon has two bonding domains and no lone pair in the usual Lewis structure. Two domains orient 180° apart, producing a linear molecule.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Trigonal planar",
+            "rationale": "The carbon has two electron domains, not three."
+          },
+          {
+            "id": "option-b",
+            "text": "Tetrahedral",
+            "rationale": "Four central electron domains would be needed for tetrahedral geometry."
+          },
+          {
+            "id": "option-c",
+            "text": "Linear",
+            "rationale": "The central carbon has two bonding domains and no lone pair in the usual Lewis structure. Two domains orient 180° apart, producing a linear molecule."
+          },
+          {
+            "id": "option-d",
+            "text": "Bent",
+            "rationale": "A bent arrangement would require a different central domain arrangement."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-08",
+    "title": "Combined equilibrium constants",
+    "conceptIds": [
+      "chem-equilibrium-constant"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "At a fixed temperature, A⇌B has equilibrium constant 4 and B⇌C has equilibrium constant 3. Find the equilibrium constant for A⇌C in the same activity convention.",
+      "solution": "For reactions added together, the equilibrium constants multiply because their activity ratios multiply and the intermediate cancels. Hence K=[a(B)/a(A)]×[a(C)/a(B)]=4×3=12.",
+      "answer": {
+        "type": "numeric",
+        "value": "12"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-09",
+    "title": "Conductivity carriers",
+    "conceptIds": [
+      "chem-electrolyte-conduction"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "What primarily transports charge through an aqueous electrolyte solution?",
+      "solution": "An applied electric field causes positive and negative ions to migrate in opposite directions. Their motion carries electrical current through the electrolyte, unlike electron conduction in a metal.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Mobile ions",
+            "rationale": "An applied electric field causes positive and negative ions to migrate in opposite directions. Their motion carries electrical current through the electrolyte, unlike electron conduction in a metal."
+          },
+          {
+            "id": "option-b",
+            "text": "Only free electrons",
+            "rationale": "Aqueous electrolyte conduction principally involves migrating ions."
+          },
+          {
+            "id": "option-c",
+            "text": "Stationary neutral molecules",
+            "rationale": "Stationary neutral molecules do not carry net electrical current."
+          },
+          {
+            "id": "option-d",
+            "text": "Only solvent molecules regardless of charge",
+            "rationale": "The dissolved charged species provide the ionic current."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-10",
+    "title": "Rate factor with two reactants",
+    "conceptIds": [
+      "chem-rate-law"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A reaction obeys rate=k[A]²[B]. With fixed k, concentration A triples and concentration B decreases to one third of its initial value. Find the rate multiplication factor.",
+      "solution": "The rate ratio is (3)²×(1/3)=9/3=3. The squared dependence on A and the linear dependence on B must both be applied, rather than adding concentration factors.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-11",
+    "title": "Catalyst and barrier",
+    "conceptIds": [
+      "chem-activation-energy"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How does a catalyst ordinarily accelerate a reaction at fixed temperature?",
+      "solution": "Catalysis provides an alternative reaction mechanism with a lower effective kinetic barrier, increasing reaction rate at a fixed temperature. It does not change the equilibrium constant.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Permanently raises the reactant temperature",
+            "rationale": "Catalysis can increase the reaction rate without changing temperature."
+          },
+          {
+            "id": "option-b",
+            "text": "Changes the balanced overall stoichiometry",
+            "rationale": "The catalyst is regenerated in the overall catalytic cycle."
+          },
+          {
+            "id": "option-c",
+            "text": "Provides an alternative mechanism with a lower effective activation barrier",
+            "rationale": "Catalysis provides an alternative reaction mechanism with a lower effective kinetic barrier, increasing reaction rate at a fixed temperature. It does not change the equilibrium constant."
+          },
+          {
+            "id": "option-d",
+            "text": "Increases the equilibrium constant",
+            "rationale": "At fixed temperature a catalyst does not change equilibrium thermodynamics."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-12",
+    "title": "Periodic position from configuration",
+    "conceptIds": [
+      "chem-periodic-table"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A neutral main-group atom has ground-state outer configuration 4s²4p⁴. Which period and group contain it?",
+      "solution": "The largest occupied principal shell number is four, giving period four. The six valence electrons in the p-block configuration imply group 10+6=16.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Period 4, group 14",
+            "rationale": "Group 14 has four valence electrons in the usual main-group count."
+          },
+          {
+            "id": "option-b",
+            "text": "Period 3, group 16",
+            "rationale": "The outer shell has principal quantum number four, not three."
+          },
+          {
+            "id": "option-c",
+            "text": "Period 4, group 6",
+            "rationale": "The p-block group number is ten plus the valence electron count."
+          },
+          {
+            "id": "option-d",
+            "text": "Period 4, group 16",
+            "rationale": "The largest occupied principal shell number is four, giving period four. The six valence electrons in the p-block configuration imply group 10+6=16."
+          }
+        ],
+        "correctId": "option-d"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-13",
+    "title": "Dichromate chromium state",
+    "conceptIds": [
+      "chem-transition-oxidants"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Find the oxidation number of chromium in Cr₂O₇²⁻, taking oxygen as −2.",
+      "solution": "The oxidation numbers sum to the ionic charge. For chromium oxidation number x, 2x+7(−2)=−2, giving 2x=12 and x=+6 for each equivalent chromium.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-14",
+    "title": "Coordination donor count",
+    "conceptIds": [
+      "chem-coordination-names"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "In [Co(NH₃)₄Cl₂]⁺, what is the coordination number of cobalt?",
+      "solution": "Four ammonia molecules each donate through one nitrogen, and two chlorido ligands each contribute one donor atom. The coordination number is four plus two, equal to six.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-15",
+    "title": "Geometrical isomerism",
+    "conceptIds": [
+      "chem-coordination-isomers"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which pair of arrangements is possible for a square-planar complex MA₂B₂ with monodentate ligands?",
+      "solution": "In a square-planar arrangement the two A ligands can occupy adjacent positions (cis) or opposite positions (trans). These arrangements have identical connectivity but different geometry.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Only cis",
+            "rationale": "Two A ligands can also occupy opposite square-planar sites."
+          },
+          {
+            "id": "option-b",
+            "text": "Only trans",
+            "rationale": "Adjacent A sites are also possible in the square plane."
+          },
+          {
+            "id": "option-c",
+            "text": "Cis and trans",
+            "rationale": "In a square-planar arrangement the two A ligands can occupy adjacent positions (cis) or opposite positions (trans). These arrangements have identical connectivity but different geometry."
+          },
+          {
+            "id": "option-d",
+            "text": "Fac and mer",
+            "rationale": "Those labels describe three identical ligands in an octahedral arrangement."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-16",
+    "title": "Octahedral d-orbital groups",
+    "conceptIds": [
+      "chem-crystal-field"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "In the standard octahedral crystal-field splitting diagram, how many orbitals belong to the lower t₂g set?",
+      "solution": "Five d orbitals split into a lower set of three t₂g orbitals and an upper set of two e_g orbitals in the ideal octahedral crystal-field model.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-17",
+    "title": "Ketone naming",
+    "conceptIds": [
+      "chem-organic-names"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "What is the systematic name of CH₃COCH₂CH₂CH₃?",
+      "solution": "The longest chain containing the ketone group has five carbons. Number from the nearer end so the carbonyl carbon has locant two, giving pentan-2-one.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Pentan-2-one",
+            "rationale": "The longest chain containing the ketone group has five carbons. Number from the nearer end so the carbonyl carbon has locant two, giving pentan-2-one."
+          },
+          {
+            "id": "option-b",
+            "text": "Pentan-4-one",
+            "rationale": "Numbering from the nearer end gives the lower locant two."
+          },
+          {
+            "id": "option-c",
+            "text": "Pentan-2-ol",
+            "rationale": "The internal C=O group is a ketone, not an alcohol."
+          },
+          {
+            "id": "option-d",
+            "text": "Butan-2-one",
+            "rationale": "The displayed chain has five carbon atoms, not four."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-18",
+    "title": "Alcohol carbon skeletons",
+    "conceptIds": [
+      "chem-organic-isomerism"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "How many acyclic saturated alcohol constitutional isomers have formula C₄H₁₀O, counting each connectivity once?",
+      "solution": "The straight chain permits butan-1-ol and butan-2-ol. The branched skeleton permits 2-methylpropan-1-ol and 2-methylpropan-2-ol. These give four distinct connectivities; stereoisomers are not counted.",
+      "answer": {
+        "type": "numeric",
+        "value": "4"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-19",
+    "title": "Ethane conformation energy",
+    "conceptIds": [
+      "chem-alkane-conformations"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which ideal ethane conformation corresponds to the lower torsional energy?",
+      "solution": "In staggered ethane the front and rear C–H bonds are offset in a Newman projection. Its torsional energy is lower than the eclipsed arrangement.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Both always equal",
+            "rationale": "Ethane has a nonzero rotational energy barrier."
+          },
+          {
+            "id": "option-b",
+            "text": "A planar carbon double bond",
+            "rationale": "Ethane contains a carbon-carbon single bond, not a double bond."
+          },
+          {
+            "id": "option-c",
+            "text": "Staggered",
+            "rationale": "In staggered ethane the front and rear C–H bonds are offset in a Newman projection. Its torsional energy is lower than the eclipsed arrangement."
+          },
+          {
+            "id": "option-d",
+            "text": "Eclipsed",
+            "rationale": "Alignment of front and rear bonds gives a higher torsional energy."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-20",
+    "title": "Unsaturation hydrogen addition",
+    "conceptIds": [
+      "chem-alkene-alkyne"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Complete hydrogenation of one mole of ethene to ethane consumes how many moles of H₂?",
+      "solution": "Ethene has formula C₂H₄ and ethane C₂H₆. The two extra hydrogen atoms are supplied by one H₂ molecule, so one mole of ethene consumes one mole of hydrogen.",
+      "answer": {
+        "type": "numeric",
+        "value": "1"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-21",
+    "title": "Benzene pi count",
+    "conceptIds": [
+      "chem-aromaticity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "How many pi electrons participate in the conjugated ring of benzene?",
+      "solution": "Each of the six sp² carbon atoms contributes one electron from its perpendicular p orbital. The ring therefore contains six delocalised pi electrons, satisfying the 4n+2 count for n=1.",
+      "answer": {
+        "type": "numeric",
+        "value": "6"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-22",
+    "title": "Alcohol oxidation class",
+    "conceptIds": [
+      "chem-alcohol-phenol"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "Which product is expected on controlled oxidation of propan-2-ol to a carbonyl compound?",
+      "solution": "The hydroxyl-bearing carbon in propan-2-ol is bonded to two carbon groups. Oxidation of this secondary alcohol gives a ketone, propanone, without changing the carbon skeleton.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Methoxyethane",
+            "rationale": "This ether is not the carbonyl oxidation product."
+          },
+          {
+            "id": "option-b",
+            "text": "Propanone",
+            "rationale": "The hydroxyl-bearing carbon in propan-2-ol is bonded to two carbon groups. Oxidation of this secondary alcohol gives a ketone, propanone, without changing the carbon skeleton."
+          },
+          {
+            "id": "option-c",
+            "text": "Propanal",
+            "rationale": "This aldehyde corresponds to oxidation of the primary propan-1-ol."
+          },
+          {
+            "id": "option-d",
+            "text": "Propanoic acid",
+            "rationale": "This is not the corresponding simple secondary-alcohol oxidation product."
+          }
+        ],
+        "correctId": "option-b"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-23",
+    "title": "Acid conjugate base",
+    "conceptIds": [
+      "chem-carboxylic-acidity"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which ion forms when ethanoic acid loses its acidic proton?",
+      "solution": "The acidic proton belongs to the carboxyl OH group. Its loss leaves the acetate ion, with negative charge delocalised over the two oxygen atoms.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "CH₃CO⁺",
+            "rationale": "Proton loss produces a negatively charged conjugate base, not this cation."
+          },
+          {
+            "id": "option-b",
+            "text": "CH₃⁻",
+            "rationale": "Removing the acidic proton does not remove the carboxyl group."
+          },
+          {
+            "id": "option-c",
+            "text": "CH₃COO⁻",
+            "rationale": "The acidic proton belongs to the carboxyl OH group. Its loss leaves the acetate ion, with negative charge delocalised over the two oxygen atoms."
+          },
+          {
+            "id": "option-d",
+            "text": "CH₃CH₂O⁻",
+            "rationale": "This is ethoxide, the conjugate base of ethanol."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-24",
+    "title": "Peptide condensation count",
+    "conceptIds": [
+      "chem-proteins"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "challenge",
+      "stem": "A single unbranched tetrapeptide is formed by joining four amino acid residues through ordinary peptide bonds. Find the number of water molecules released per peptide in the formal condensation accounting.",
+      "solution": "A linear chain of four residues contains three peptide links. Each formal condensation forms one peptide bond with loss of one water molecule, giving three water molecules.",
+      "answer": {
+        "type": "numeric",
+        "value": "3"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-25",
+    "title": "DNA sugar",
+    "conceptIds": [
+      "chem-nucleic-acids"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "Which pentose sugar is a characteristic component of standard DNA nucleotides?",
+      "solution": "DNA nucleotides contain 2-deoxyribose, with hydrogen rather than hydroxyl at the sugar's 2-prime carbon. RNA nucleotides instead contain ribose.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "2-Deoxyribose",
+            "rationale": "DNA nucleotides contain 2-deoxyribose, with hydrogen rather than hydroxyl at the sugar's 2-prime carbon. RNA nucleotides instead contain ribose."
+          },
+          {
+            "id": "option-b",
+            "text": "Ribose",
+            "rationale": "Ribose is the characteristic sugar of standard RNA nucleotides."
+          },
+          {
+            "id": "option-c",
+            "text": "Glucose",
+            "rationale": "Glucose is a six-carbon sugar, not the DNA nucleotide pentose."
+          },
+          {
+            "id": "option-d",
+            "text": "Fructose",
+            "rationale": "Fructose is not the characteristic DNA nucleotide sugar."
+          }
+        ],
+        "correctId": "option-a"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-26",
+    "title": "Recovered product mass",
+    "conceptIds": [
+      "chem-practical-preparation"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "application",
+      "stem": "A preparation has a theoretical yield of 12 g and yields 9 g of dry pure product. Find the percentage yield.",
+      "solution": "Percent yield is actual pure product mass divided by theoretical mass times 100. The calculation is 9/12×100=75 percent. The missing theoretical fraction is 25 percent.",
+      "answer": {
+        "type": "numeric",
+        "value": "75"
+      }
+    }
+  },
+  {
+    "id": "p187b5-c-27",
+    "title": "Scattering observation",
+    "conceptIds": [
+      "chem-practical-colloids-kinetics"
+    ],
+    "provenance": {
+      "kind": "original-draft",
+      "referenceCycle": 2026
+    },
+    "body": {
+      "kind": "question",
+      "difficulty": "foundation",
+      "stem": "What name is given to the scattering of a light beam by sufficiently dispersed colloidal particles?",
+      "solution": "Colloidal particles can scatter incident light, making a beam path visible under suitable conditions. This observation is termed the Tyndall effect and does not alone identify a particular substance.",
+      "answer": {
+        "type": "single-choice",
+        "choices": [
+          {
+            "id": "option-a",
+            "text": "Sublimation",
+            "rationale": "Sublimation is direct transition from solid to vapour."
+          },
+          {
+            "id": "option-b",
+            "text": "Neutralisation",
+            "rationale": "Neutralisation describes an acid-base reaction, not light scattering."
+          },
+          {
+            "id": "option-c",
+            "text": "Tyndall effect",
+            "rationale": "Colloidal particles can scatter incident light, making a beam path visible under suitable conditions. This observation is termed the Tyndall effect and does not alone identify a particular substance."
+          },
+          {
+            "id": "option-d",
+            "text": "Electrolysis",
+            "rationale": "Electrolysis is chemical change driven by an electrical current."
+          }
+        ],
+        "correctId": "option-c"
+      }
+    }
+  }
+]
