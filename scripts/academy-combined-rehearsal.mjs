@@ -92,6 +92,18 @@ try{
  for(const [label,args] of [['dependency install',['ci','--ignore-scripts','--no-fund','--no-audit']],['unit tests',['test']],['platform build',['run','build']],['review build',['run','build:academy-review']],['public build',['run','build:academy-public']]]){
   const step={label,status:'started'};report.steps.push(step);save();const result=spawnSync('npm',args,{cwd:worktree,stdio:'inherit',env:{...env,CI:'true'}});step.exitCode=result.status;step.status=result.status===0?'passed':'failed';save();if(result.error)throw result.error;assert.equal(result.status,0,label+' failed');
  }
+ // TG editorial preview is independently verified inside the combined worktree, never the public output.
+ const tgStep={label:'TG EAPCET isolated search preview acceptance',status:'started'};report.steps.push(tgStep);save();
+ const tgBuild=spawnSync(process.execPath,['scripts/build-tg-eapcet-search-preview.mjs'],{cwd:worktree,stdio:'inherit',env:{...env,CI:'true'}});
+ if(tgBuild.error)throw tgBuild.error;assert.equal(tgBuild.status,0,'TG search preview build failed');
+ const tgEvidence=JSON.parse(readFileSync(join(worktree,'release-evidence/tg-eapcet-search-preview.json'),'utf8'));
+ assert.equal(tgEvidence.authored,135);assert.equal(tgEvidence.planned,731);
+ assert.equal(tgEvidence.publiclyIndexable,0);assert.equal(tgEvidence.deployAuthorized,false);
+ assert.equal(tgEvidence.depthAudit.chaptersWithDepth,123);assert.equal(tgEvidence.depthAudit.blocks,132);
+ assert.equal(tgEvidence.depthAudit.historicalTopicExplanationCandidates,88);assert.equal(tgEvidence.depthAudit.publicationReady,false);
+ assert.ok(!tgEvidence.files.some(f=>f.path==='sitemap.xml'||f.path.endsWith('.js')||f.path.endsWith('.json')));
+ report.tgSearchAcceptance={sourceSha:m.programmes.find(p=>p.id==='tg-eapcet').sha,authored:tgEvidence.authored,planned:tgEvidence.planned,chapters:tgEvidence.depthAudit.chaptersWithDepth,blocks:tgEvidence.depthAudit.blocks,indexable:0,deployAuthorized:false,publicationReady:false};
+ tgStep.status='passed';save();
  report.combinedBuildVerified=true;save();
  if(provisional){
   const step={label:'unified AP provisional artifact rehearsal',status:'started'};report.steps.push(step);save();

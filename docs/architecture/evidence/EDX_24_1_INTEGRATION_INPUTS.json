@@ -34,18 +34,26 @@
     {
       "id": "tg-eapcet",
       "branch": "dev/edx-22a-tg-eapcet",
-      "sha": "b98b0a1eca72415c51430d81ffa890ffaf94e0b0",
+      "sha": "3010f90ae97eea816034082d1bb226724621699e",
       "ci": [
         {
-          "run": 46253108558,
+          "run": 46258761846,
           "status": "success"
         },
         {
-          "run": 46253108525,
+          "run": 46258761872,
           "status": "success"
         },
         {
-          "run": 46253108537,
+          "run": 46258761832,
+          "status": "success"
+        },
+        {
+          "run": 46258761913,
+          "status": "success"
+        },
+        {
+          "run": 46258761862,
           "status": "success"
         }
       ]
