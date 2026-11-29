@@ -28,7 +28,8 @@ import phase187b4Physics from './jee-phase18-7b-4-physics.json' with {type:'json
 import phase187b4Chemistry from './jee-phase18-7b-4-chemistry.json' with {type:'json'};
 import phase187b5MathPhysics from './jee-phase18-7b-5-math-physics.json' with {type:'json'};
 import phase187b5Chemistry from './jee-phase18-7b-5-chemistry.json' with {type:'json'};
-export const phase187b5Drafts=[...phase187b5MathPhysics,...phase187b5Chemistry];
+import phase187b5ChapterQuota from './jee-phase18-7b-5-chapter-quota.json' with {type:'json'};
+export const phase187b5Drafts=[...phase187b5MathPhysics,...phase187b5Chemistry,...phase187b5ChapterQuota];
 export const phase187b4Drafts=[...phase187b4Math,...phase187b4Physics,...phase187b4Chemistry];
 export const phase187b3Drafts=phase187b3;
 export const phase183Drafts=phase183;
