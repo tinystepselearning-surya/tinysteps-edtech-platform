@@ -1,0 +1,3197 @@
+[
+  {
+    "questionId": "tg-math-072",
+    "clauseId": "tg26-m1-02",
+    "expectedStem": "Which real function is even?",
+    "expectedChoices": [
+      "x³",
+      "x²",
+      "sin x",
+      "x+1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "f(−x)=f(x) for x².",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-073",
+    "clauseId": "tg26-m3-02",
+    "expectedStem": "For A=[[1,2],[0,1]], B=[[2,0],[3,1]], find entry (1,1) of AB.",
+    "expectedChoices": [
+      "8",
+      "2",
+      "5",
+      "3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Row 1 dot column 1 gives 2+6=8.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-074",
+    "clauseId": "tg26-m3-04",
+    "expectedStem": "Determinant of [[3,2],[5,4]]?",
+    "expectedChoices": [
+      "22",
+      "−2",
+      "12",
+      "2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "3×4−2×5=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-075",
+    "clauseId": "tg26-m4-04",
+    "expectedStem": "Argand quadrant of −2+3i?",
+    "expectedChoices": [
+      "I",
+      "III",
+      "II",
+      "IV"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Negative real and positive imaginary components.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-076",
+    "clauseId": "tg26-m4-02",
+    "expectedStem": "Evaluate (2+i)(3−2i).",
+    "expectedChoices": [
+      "8−i",
+      "4−i",
+      "6−i",
+      "8+i"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Expand using i²=−1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-077",
+    "clauseId": "tg26-m6-01",
+    "expectedStem": "Larger root of x²−7x+12=0?",
+    "expectedChoices": [
+      "3",
+      "7",
+      "12",
+      "4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Factor (x−3)(x−4).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-078",
+    "clauseId": "tg26-m6-02",
+    "expectedStem": "Where is (x−1)(x−5) negative?",
+    "expectedChoices": [
+      "x<1 or x>5",
+      "All x",
+      "1<x<5",
+      "x=1 or 5"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Opposite factor signs occur between roots.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-079",
+    "clauseId": "tg26-m7-03",
+    "expectedStem": "Real-coefficient polynomial has root 2−3i. Which must also be a root?",
+    "expectedChoices": [
+      "−2−3i",
+      "2+3i",
+      "−2+3i",
+      "3+2i"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Nonreal roots occur in conjugate pairs.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-080",
+    "clauseId": "tg26-m8-02",
+    "expectedStem": "Choose captain and deputy from 7 students. Number of assignments?",
+    "expectedChoices": [
+      "21",
+      "49",
+      "14",
+      "42"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Ordered roles: 7×6.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-081",
+    "clauseId": "tg26-m9-03",
+    "expectedStem": "First-order binomial estimate of (1.02)^5?",
+    "expectedChoices": [
+      "1.02",
+      "1.50",
+      "1.10",
+      "1.01"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "1+5×0.02, ignoring higher powers.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-082",
+    "clauseId": "tg26-m11-03",
+    "expectedStem": "Evaluate cos(60°−30°).",
+    "expectedChoices": [
+      "1/2",
+      "√3/2",
+      "0",
+      "1"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "cos30°=√3/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-083",
+    "clauseId": "tg26-m11-02",
+    "expectedStem": "Least positive period of sin(4x) in radians?",
+    "expectedChoices": [
+      "π/2",
+      "2π",
+      "4π",
+      "π/4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "2π/4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-084",
+    "clauseId": "tg26-m12-01",
+    "expectedStem": "General solution of cos x=0, n integer?",
+    "expectedChoices": [
+      "x=nπ",
+      "x=2nπ",
+      "x=π/2+nπ",
+      "x=π/2+2nπ"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Zeros are spaced π apart.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-085",
+    "clauseId": "tg26-m13-01",
+    "expectedStem": "Domain of real arcsin x?",
+    "expectedChoices": [
+      "All real numbers",
+      "[−1,1]",
+      "[0,π]",
+      "(−∞,0]"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Sine takes values between −1 and 1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-086",
+    "clauseId": "tg26-m13-02",
+    "expectedStem": "Horizontal asymptotes of arctan x?",
+    "expectedChoices": [
+      "y=±π/2",
+      "y=±π",
+      "x=±π/2",
+      "y=0"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Limits at ±∞ are ±π/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-087",
+    "clauseId": "tg26-m16-01",
+    "expectedStem": "Vector magnitude 10 at 60° to positive x-axis. x component?",
+    "expectedChoices": [
+      "5√3",
+      "10",
+      "0",
+      "5"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "10cos60°=5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-088",
+    "clauseId": "tg26-m16-04",
+    "expectedStem": "Parametric line through (1,2,3) with direction (2,0,−1)?",
+    "expectedChoices": [
+      "(2+t,t,−1+3t)",
+      "(1+2t,2,3−t)",
+      "(1,2+t,3)",
+      "(2t,0,−t)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Point plus t times direction.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-089",
+    "clauseId": "tg26-m17-01",
+    "expectedStem": "Dot product of (1,2,0) and (3,−1,4)?",
+    "expectedChoices": [
+      "1",
+      "5",
+      "−1",
+      "4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "3−2+0=1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-090",
+    "clauseId": "tg26-m17-04",
+    "expectedStem": "Which condition is necessary and sufficient for three vectors to be coplanar?",
+    "expectedChoices": [
+      "All pairwise dot products positive",
+      "All magnitudes equal",
+      "Every cross product zero",
+      "Scalar triple product zero"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Determinant zero implies linear dependence.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-091",
+    "clauseId": "tg26-m17-05",
+    "expectedStem": "Lines r=(t,0,0) and r=(0,s,3) have shortest separation?",
+    "expectedChoices": [
+      "0",
+      "√3",
+      "3",
+      "6"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Squared separation t²+s²+9 minimized at t=s=0.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-092",
+    "clauseId": "tg26-m18-02",
+    "expectedStem": "Population variance 49. Standard deviation?",
+    "expectedChoices": [
+      "7",
+      "49",
+      "2401",
+      "24.5"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Nonnegative square root.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-093",
+    "clauseId": "tg26-m18-03",
+    "expectedStem": "Mean 40, SD 8. Coefficient of variation?",
+    "expectedChoices": [
+      "5%",
+      "32%",
+      "80%",
+      "20%"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "100×8/40.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-094",
+    "clauseId": "tg26-m19-04",
+    "expectedStem": "P(A∩B)=0.12, P(B)=0.3. P(A given B)?",
+    "expectedChoices": [
+      "0.036",
+      "0.18",
+      "0.4",
+      "2.5"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "0.12/0.3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-095",
+    "clauseId": "tg26-m19-05",
+    "expectedStem": "Independent events probabilities 0.4 and 0.5. Joint probability?",
+    "expectedChoices": [
+      "0.9",
+      "0.2",
+      "0.1",
+      "0.45"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Multiply independent probabilities.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-096",
+    "clauseId": "tg26-m21-02",
+    "expectedStem": "Point (x,y) lies 4 units from (1,−2). Condition?",
+    "expectedChoices": [
+      "(x+1)²+(y−2)²=16",
+      "(x−1)²+(y+2)²=4",
+      "x+y=4",
+      "(x−1)²+(y+2)²=16"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Square distance equals 16.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-097",
+    "clauseId": "tg26-m23-02",
+    "expectedStem": "Line with x-intercept 4 and y-intercept 6 in intercept form?",
+    "expectedChoices": [
+      "x/6+y/4=1",
+      "4x+6y=1",
+      "x/4+y/6=1",
+      "x/4+y/6=0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Use x/a+y/b=1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-098",
+    "clauseId": "tg26-m23-05",
+    "expectedStem": "Distance from (2,1) to 3x+4y−5=0?",
+    "expectedChoices": [
+      "5",
+      "1",
+      "2",
+      "11/5"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Absolute numerator 5 divided by normal length 5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-099",
+    "clauseId": "tg26-m23-04",
+    "expectedStem": "Lines x+y=5 and x−y=1 intersect. Which third line is concurrent?",
+    "expectedChoices": [
+      "2x+y=8",
+      "x+y=6",
+      "x=2",
+      "y=3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Intersection (3,2) satisfies first option.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-100",
+    "clauseId": "tg26-m24-05",
+    "expectedStem": "Which equation represents two distinct parallel lines?",
+    "expectedChoices": [
+      "x²−y²=0",
+      "x²+y²=4",
+      "x²−5x+6=0",
+      "xy=0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Factors x−2 and x−3 define vertical lines.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-101",
+    "clauseId": "tg26-m25-02",
+    "expectedStem": "Tangent to x²+y²=25 at (3,4)?",
+    "expectedChoices": [
+      "4x+3y=25",
+      "3x+4y=25",
+      "3x−4y=25",
+      "x+y=25"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Normal is radius vector (3,4).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-102",
+    "clauseId": "tg26-m27-02",
+    "expectedStem": "Tangent to y²=8x at (2,4)?",
+    "expectedChoices": [
+      "y=x+2",
+      "y=2x",
+      "y=−x+6",
+      "y=4"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Derivative 8/(2y)=1 at point.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-103",
+    "clauseId": "tg26-m28-02",
+    "expectedStem": "Tangent to x²/16+y²/9=1 at (4,0)?",
+    "expectedChoices": [
+      "y=0",
+      "x=16",
+      "y=3",
+      "x=4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Right vertex has horizontal normal.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-104",
+    "clauseId": "tg26-m29-02",
+    "expectedStem": "Tangent to x²/9−y²/4=1 at (3,0)?",
+    "expectedChoices": [
+      "y=0",
+      "x=3",
+      "x=−3",
+      "y=2"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Right vertex has vertical tangent.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-105",
+    "clauseId": "tg26-m30-01",
+    "expectedStem": "Distance between (1,2,3) and (3,5,9)?",
+    "expectedChoices": [
+      "7",
+      "11",
+      "49",
+      "5"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "√(4+9+36)=7.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-106",
+    "clauseId": "tg26-m31-01",
+    "expectedStem": "Angle between directions (1,1,0) and (1,−1,0)?",
+    "expectedChoices": [
+      "0°",
+      "45°",
+      "180°",
+      "90°"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Dot product zero.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-107",
+    "clauseId": "tg26-m33-03",
+    "expectedStem": "f(x)=x² for x≠2, f(2)=k. Which k makes f continuous?",
+    "expectedChoices": [
+      "2",
+      "0",
+      "4",
+      "8"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Limit at 2 equals 4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-108",
+    "clauseId": "tg26-m34-04",
+    "expectedStem": "Derivative of x²eˣ?",
+    "expectedChoices": [
+      "eˣ(x²+2x)",
+      "2xeˣ",
+      "x²eˣ",
+      "eˣ(2+x)"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Differentiate both factors using product rule.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-109",
+    "clauseId": "tg26-m34-04",
+    "expectedStem": "Second derivative of x⁴−3x²?",
+    "expectedChoices": [
+      "4x³−6x",
+      "12x−6",
+      "24x",
+      "12x²−6"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Differentiate 4x³−6x again.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-110",
+    "clauseId": "tg26-m35-02",
+    "expectedStem": "Normal to y=x² at (1,1) has slope?",
+    "expectedChoices": [
+      "2",
+      "1/2",
+      "−1/2",
+      "−2"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Negative reciprocal of tangent slope 2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-111",
+    "clauseId": "tg26-m35-04",
+    "expectedStem": "Circle radius increases at 3 cm/s. Rate of area increase at radius 4 cm?",
+    "expectedChoices": [
+      "12π cm²/s",
+      "24π cm²/s",
+      "16π cm²/s",
+      "6π cm²/s"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "dA/dt=2πr dr/dt.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-112",
+    "clauseId": "tg26-m35-05",
+    "expectedStem": "Mean value theorem for f(x)=x² on [1,5]. Find c.",
+    "expectedChoices": [
+      "2",
+      "4",
+      "6",
+      "3"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Secant slope 6, so 2c=6.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-113",
+    "clauseId": "tg26-m36-04",
+    "expectedStem": "Integral of xeˣ dx?",
+    "expectedChoices": [
+      "xeˣ+C",
+      "eˣ(x+1)+C",
+      "eˣ(x−1)+C",
+      "x²eˣ/2+C"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Integration by parts gives xeˣ−eˣ.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-114",
+    "clauseId": "tg26-m36-05",
+    "expectedStem": "Integral of 1/((x−1)(x+1)) on x>1?",
+    "expectedChoices": [
+      "ln((x−1)/(x+1))+C",
+      "½ ln((x−1)/(x+1))+C",
+      "½ ln((x−1)(x+1))+C",
+      "arctan x+C"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Split into half the difference of reciprocal factors.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-115",
+    "clauseId": "tg26-m36-06",
+    "expectedStem": "Iₙ=∫₀^(π/2)sinⁿx dx. Ratio I₄/I₂?",
+    "expectedChoices": [
+      "3/4",
+      "1/2",
+      "4/3",
+      "2/3"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Iₙ=(n−1)Iₙ₋₂/n.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-116",
+    "clauseId": "tg26-m37-02",
+    "expectedStem": "Derivative of F(x)=∫₀ˣ cos(t²)dt?",
+    "expectedChoices": [
+      "−2x sin(x²)",
+      "cos x",
+      "cos(x²)",
+      "0"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Fundamental theorem gives integrand at upper limit.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-117",
+    "clauseId": "tg26-m37-03",
+    "expectedStem": "Integral of continuous odd f over [−3,3]?",
+    "expectedChoices": [
+      "2∫₀³ f(x)dx",
+      "0",
+      "3f(3)",
+      "∫₀³ f(x)dx"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Opposite halves cancel.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-118",
+    "clauseId": "tg26-m38-01",
+    "expectedStem": "Order and degree of (y″)³+y′=0?",
+    "expectedChoices": [
+      "2 and 3",
+      "3 and 2",
+      "1 and 3",
+      "2 and 1"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Highest derivative order 2, power 3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-119",
+    "clauseId": "tg26-m38-03",
+    "expectedStem": "For x≠0 substitute y=vx in dy/dx=y/x+1. Result?",
+    "expectedChoices": [
+      "dv/dx=1",
+      "v+x dv/dx=1",
+      "x dv/dx=v+1",
+      "x dv/dx=1"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "v+xv′=v+1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-120",
+    "clauseId": "tg26-m38-04",
+    "expectedStem": "Integrating factor for y′+3y=x?",
+    "expectedChoices": [
+      "e^(−3x)",
+      "e^(3x)",
+      "3x",
+      "e^(x²/2)"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "exp(∫3dx).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-048",
+    "clauseId": "tg26-p1-01",
+    "expectedStem": "Which activity illustrates a central purpose of physics?",
+    "expectedChoices": [
+      "Classifying words by spelling",
+      "Memorising measurements without comparison",
+      "Testing quantitative models of natural phenomena",
+      "Replacing experiments with opinion"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Physics develops and tests explanations using observation and measurement.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-049",
+    "clauseId": "tg26-p2-01",
+    "expectedStem": "SI base unit of electric current?",
+    "expectedChoices": [
+      "Volt",
+      "Ampere",
+      "Coulomb",
+      "Ohm"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Current is a base quantity with unit ampere.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-050",
+    "clauseId": "tg26-p2-04",
+    "expectedStem": "Measured length 20 cm with absolute uncertainty 0.2 cm. Percentage uncertainty?",
+    "expectedChoices": [
+      "1%",
+      "10%",
+      "0.1%",
+      "2%"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "100×0.2/20=1%.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-051",
+    "clauseId": "tg26-p2-05",
+    "expectedStem": "How many significant figures in 0.004050?",
+    "expectedChoices": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Leading zeros excluded, internal and final decimal zeros count.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-052",
+    "clauseId": "tg26-p3-02",
+    "expectedStem": "Position x=3t² in metres, t in seconds. Instantaneous velocity at t=2 s?",
+    "expectedChoices": [
+      "6 m/s",
+      "12 m/s",
+      "3 m/s",
+      "24 m/s"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "dx/dt=6t=12.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-053",
+    "clauseId": "tg26-p3-04",
+    "expectedStem": "Two trains travel east at 25 and 15 m/s. Velocity of faster relative to slower?",
+    "expectedChoices": [
+      "10 m/s east",
+      "40 m/s east",
+      "10 m/s west",
+      "15 m/s east"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Subtract reference velocity: 25−15.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-054",
+    "clauseId": "tg26-p4-01",
+    "expectedStem": "Perpendicular displacements 6 m north and 8 m east. Resultant magnitude?",
+    "expectedChoices": [
+      "14 m",
+      "2 m",
+      "48 m",
+      "10 m"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "√(36+64)=10.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-055",
+    "clauseId": "tg26-p4-04",
+    "expectedStem": "Body moves in a circle of radius 2 m at constant speed 6 m/s. Acceleration magnitude?",
+    "expectedChoices": [
+      "3 m/s²",
+      "12 m/s²",
+      "18 m/s²",
+      "0 m/s²"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Centripetal acceleration v²/r=36/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-056",
+    "clauseId": "tg26-p5-01",
+    "expectedStem": "Net force on 3 kg body is 12 N. Acceleration magnitude?",
+    "expectedChoices": [
+      "4 m/s²",
+      "36 m/s²",
+      "0.25 m/s²",
+      "12 m/s²"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "F=ma gives 12/3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-057",
+    "clauseId": "tg26-p5-02",
+    "expectedStem": "Constant 8 N force acts for 0.5 s. Impulse magnitude?",
+    "expectedChoices": [
+      "16 N s",
+      "8 N s",
+      "0.0625 N s",
+      "4 N s"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Impulse FΔt=4.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-058",
+    "clauseId": "tg26-p6-02",
+    "expectedStem": "Net work 18 J on a stationary 4 kg block. Final speed?",
+    "expectedChoices": [
+      "9 m/s",
+      "4.5 m/s",
+      "3 m/s",
+      "6 m/s"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "18=mv²/2=2v², so v=3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-059",
+    "clauseId": "tg26-p6-05",
+    "expectedStem": "A motor lifts 120 J of load work in 4 s. Average useful power?",
+    "expectedChoices": [
+      "480 W",
+      "30 W",
+      "116 W",
+      "120 W"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Power is work/time.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-060",
+    "clauseId": "tg26-p7-01",
+    "expectedStem": "Masses 2 kg at x=0 and 3 kg at x=10 m. Centre of mass?",
+    "expectedChoices": [
+      "4 m",
+      "5 m",
+      "10 m",
+      "6 m"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Weighted mean (2×0+3×10)/5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-061",
+    "clauseId": "tg26-p7-04",
+    "expectedStem": "Rigid rotor I=2 kg m², angular speed 5 rad/s. Angular momentum magnitude?",
+    "expectedChoices": [
+      "2.5 kg m²/s",
+      "25 kg m²/s",
+      "10 kg m²/s",
+      "5 kg m²/s"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "L=Iω=10.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-062",
+    "clauseId": "tg26-p8-04",
+    "expectedStem": "For a lightly damped driven oscillator, resonance amplitude is largest near which frequency?",
+    "expectedChoices": [
+      "Zero frequency always",
+      "Natural frequency",
+      "Infinite frequency",
+      "Twice the driving frequency always"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Resonant response peaks near natural frequency for weak damping.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-063",
+    "clauseId": "tg26-p9-01",
+    "expectedStem": "Two planets orbit same star. Second orbit semimajor axis four times first. Period ratio T₂/T₁?",
+    "expectedChoices": [
+      "8",
+      "4",
+      "2",
+      "16"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Kepler T²∝a³, ratio 4^(3/2)=8.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-064",
+    "clauseId": "tg26-p9-03",
+    "expectedStem": "Outside spherical mass M, gravitational potential with zero at infinity?",
+    "expectedChoices": [
+      "GM/r²",
+      "GM/r",
+      "−GM/r",
+      "−GM/r²"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Potential is negative work per unit mass from infinity.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-065",
+    "clauseId": "tg26-p10-02",
+    "expectedStem": "Wire area 2 mm² carries tensile force 100 N. Stress?",
+    "expectedChoices": [
+      "50 Pa",
+      "5×10⁷ Pa",
+      "2×10⁸ Pa",
+      "200 Pa"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "2 mm²=2×10⁻⁶ m²; force/area.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-066",
+    "clauseId": "tg26-p11-03",
+    "expectedStem": "Horizontal ideal steady water flow speeds 2 and 4 m/s, density 1000 kg/m³. Downstream pressure change?",
+    "expectedChoices": [
+      "−6000 Pa",
+      "+6000 Pa",
+      "−2000 Pa",
+      "−12000 Pa"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Bernoulli ΔP=ρ(v₁²−v₂²)/2=−6000.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-067",
+    "clauseId": "tg26-p11-05",
+    "expectedStem": "SI unit of dynamic viscosity?",
+    "expectedChoices": [
+      "Pa/s",
+      "N/m",
+      "kg/m³",
+      "Pa s"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Viscosity relates shear stress to velocity gradient.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-068",
+    "clauseId": "tg26-p11-06",
+    "expectedStem": "A soap film has two surfaces, surface tension 0.03 N/m and movable edge length 0.1 m. Force magnitude?",
+    "expectedChoices": [
+      "0.003 N",
+      "0.006 N",
+      "0.3 N",
+      "0.06 N"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Two surfaces give 2γL.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-069",
+    "clauseId": "tg26-p12-01",
+    "expectedStem": "Rod length 2 m, linear expansion coefficient 10⁻⁵ K⁻¹, temperature rise 50 K. Length increase?",
+    "expectedChoices": [
+      "1 mm",
+      "10 mm",
+      "0.1 mm",
+      "100 mm"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "αLΔT=0.001 m.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-070",
+    "clauseId": "tg26-p12-03",
+    "expectedStem": "Which heat transfer can occur through vacuum?",
+    "expectedChoices": [
+      "Conduction only",
+      "Convection only",
+      "Both conduction and convection",
+      "Thermal radiation"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Electromagnetic radiation requires no material medium.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-071",
+    "clauseId": "tg26-p13-03",
+    "expectedStem": "Ideal gas undergoes isothermal expansion. Internal energy change?",
+    "expectedChoices": [
+      "Always positive",
+      "Always negative",
+      "Zero",
+      "Equal to pressure"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Ideal-gas internal energy depends on temperature alone.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-072",
+    "clauseId": "tg26-p13-04",
+    "expectedStem": "Engine absorbs 800 J and rejects 500 J per cycle. Efficiency?",
+    "expectedChoices": [
+      "37.5%",
+      "62.5%",
+      "60%",
+      "100%"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Work 300 J, efficiency 300/800.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-073",
+    "clauseId": "tg26-p13-05",
+    "expectedStem": "Carnot engine works between 600 K and 300 K. Efficiency?",
+    "expectedChoices": [
+      "25%",
+      "75%",
+      "100%",
+      "50%"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "1−Tc/Th=0.5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-074",
+    "clauseId": "tg26-p14-01",
+    "expectedStem": "Ideal gas at constant volume, temperature doubles in kelvin. Pressure factor?",
+    "expectedChoices": [
+      "1/2",
+      "4",
+      "2",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "At fixed n,V, P∝T.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-075",
+    "clauseId": "tg26-p14-05",
+    "expectedStem": "At fixed temperature, increasing density of a dilute gas generally changes molecular mean free path how?",
+    "expectedChoices": [
+      "Increases",
+      "Decreases",
+      "Exactly unchanged",
+      "Becomes infinite"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "More molecules per volume increase collision probability.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-076",
+    "clauseId": "tg26-p15-01",
+    "expectedStem": "Wave frequency 50 Hz, wavelength 0.4 m. Speed?",
+    "expectedChoices": [
+      "125 m/s",
+      "0.008 m/s",
+      "50 m/s",
+      "20 m/s"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "v=fλ=20.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-077",
+    "clauseId": "tg26-p15-03",
+    "expectedStem": "String fixed at both ends, length 1.5 m, wave speed 120 m/s. Fundamental frequency?",
+    "expectedChoices": [
+      "80 Hz",
+      "180 Hz",
+      "40 Hz",
+      "60 Hz"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Fundamental λ=2L=3 m, f=120/3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-078",
+    "clauseId": "tg26-p16-01",
+    "expectedStem": "Concave mirror radius of curvature magnitude 30 cm. Focal length magnitude?",
+    "expectedChoices": [
+      "30 cm",
+      "15 cm",
+      "60 cm",
+      "10 cm"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Paraxial spherical mirror f=R/2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-079",
+    "clauseId": "tg26-p16-04",
+    "expectedStem": "For ordinary glass in visible light, which colour typically deviates most through a prism?",
+    "expectedChoices": [
+      "Violet",
+      "Red",
+      "Yellow",
+      "All exactly equally"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Normal dispersion gives larger refractive index at shorter visible wavelengths.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-080",
+    "clauseId": "tg26-p16-05",
+    "expectedStem": "In a simple astronomical refracting telescope, the objective typically has what relative focal length?",
+    "expectedChoices": [
+      "Always shorter",
+      "Zero",
+      "Longer than eyepiece",
+      "Exactly equal always"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Angular magnification magnitude is fo/fe for normal adjustment.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-081",
+    "clauseId": "tg26-p17-01",
+    "expectedStem": "Huygens principle treats each point on a wavefront as what?",
+    "expectedChoices": [
+      "Stationary barrier",
+      "Source of secondary wavelets",
+      "Independent charged particle",
+      "Permanent node"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Envelope of secondary wavelets constructs next wavefront.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-082",
+    "clauseId": "tg26-p17-04",
+    "expectedStem": "Single-slit diffraction first minimum satisfies which condition for width a?",
+    "expectedChoices": [
+      "a sinθ=λ",
+      "a sinθ=λ/2",
+      "a cosθ=λ",
+      "θ=0"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "First destructive minimum occurs at a sinθ=λ.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-083",
+    "clauseId": "tg26-p17-05",
+    "expectedStem": "Polarisation of light demonstrates which property?",
+    "expectedChoices": [
+      "Longitudinal-only motion",
+      "Zero electromagnetic field",
+      "Absence of interference",
+      "Transverse wave nature"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Polarisation selects transverse field orientation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-084",
+    "clauseId": "tg26-p18-05",
+    "expectedStem": "Uniform 10 N/C field perpendicular to flat area 3 m². Flux magnitude?",
+    "expectedChoices": [
+      "10/3 N m²/C",
+      "30 N m²/C",
+      "0",
+      "13 N m²/C"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Flux EA cos0=30.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-085",
+    "clauseId": "tg26-p18-05",
+    "expectedStem": "Closed surface encloses net charge 2q. Net electric flux?",
+    "expectedChoices": [
+      "2q/ε₀",
+      "q/ε₀",
+      "Zero always",
+      "2qε₀"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Gauss law flux equals enclosed charge/ε₀.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-086",
+    "clauseId": "tg26-p19-03",
+    "expectedStem": "Work by external agent to slowly move +2 C between points with potential rise 3 V?",
+    "expectedChoices": [
+      "1.5 J",
+      "−6 J",
+      "0 J",
+      "6 J"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "ΔU=qΔV=6 J.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-087",
+    "clauseId": "tg26-p19-05",
+    "expectedStem": "Isolated charged capacitor fully filled with dielectric constant 4. Capacitance factor?",
+    "expectedChoices": [
+      "1/4",
+      "2",
+      "4",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "For fixed geometry C=κε₀A/d.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-088",
+    "clauseId": "tg26-p20-01",
+    "expectedStem": "For fixed carrier density and area, doubling drift speed changes current how?",
+    "expectedChoices": [
+      "Doubles",
+      "Halves",
+      "Quadruples",
+      "Unchanged"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "I=nqAvd.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-089",
+    "clauseId": "tg26-p20-02",
+    "expectedStem": "Uniform wire length doubles with material and cross-sectional area fixed. Resistance factor?",
+    "expectedChoices": [
+      "1/2",
+      "4",
+      "1",
+      "2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "R=ρL/A.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-090",
+    "clauseId": "tg26-p20-03",
+    "expectedStem": "A 12 V supply delivers 2 A to load for 5 s. Electrical energy supplied?",
+    "expectedChoices": [
+      "24 J",
+      "60 J",
+      "120 J",
+      "10 J"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "E=VIt=120.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-091",
+    "clauseId": "tg26-p21-02",
+    "expectedStem": "For a long straight wire, magnetic field at fixed current and distance doubled changes by?",
+    "expectedChoices": [
+      "2",
+      "1/2",
+      "1/4",
+      "4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "B=μ₀I/(2πr).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-092",
+    "clauseId": "tg26-p21-03",
+    "expectedStem": "Ampere law for circular path around long wire carrying I gives circulation of B equal to?",
+    "expectedChoices": [
+      "I/μ₀",
+      "Zero",
+      "μ₀I²",
+      "μ₀I"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Line integral of B·dl=μ₀ enclosed current.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-093",
+    "clauseId": "tg26-p21-06",
+    "expectedStem": "To convert galvanometer into ammeter, connect what?",
+    "expectedChoices": [
+      "High resistance in series",
+      "Capacitor in series",
+      "Low resistance in parallel",
+      "Open circuit"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Shunt carries most current.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-094",
+    "clauseId": "tg26-p22-02",
+    "expectedStem": "Magnetic dipole moment m perpendicular to uniform B. Torque magnitude?",
+    "expectedChoices": [
+      "Zero",
+      "mB",
+      "m/B",
+      "2mB"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "τ=mB sin90°.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-095",
+    "clauseId": "tg26-p22-03",
+    "expectedStem": "Magnetic inclination at magnetic equator ideally is?",
+    "expectedChoices": [
+      "0°",
+      "90°",
+      "180°",
+      "45° always"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Field is horizontal at dip equator.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-096",
+    "clauseId": "tg26-p23-01",
+    "expectedStem": "Uniform magnetic field 0.5 T passes normally through loop area 0.2 m². Flux?",
+    "expectedChoices": [
+      "2.5 Wb",
+      "0 Wb",
+      "0.1 Wb",
+      "0.7 Wb"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Φ=BA=0.1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-097",
+    "clauseId": "tg26-p23-04",
+    "expectedStem": "Inductor L=0.4 H, current changes at 5 A/s. Self-induced emf magnitude?",
+    "expectedChoices": [
+      "12.5 V",
+      "2 V",
+      "0.08 V",
+      "5 V"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Magnitude L di/dt=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-098",
+    "clauseId": "tg26-p24-03",
+    "expectedStem": "Series RL circuit has R=3 Ω and inductive reactance 4 Ω. Impedance magnitude?",
+    "expectedChoices": [
+      "5 Ω",
+      "7 Ω",
+      "1 Ω",
+      "12 Ω"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "√(R²+XL²)=5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-099",
+    "clauseId": "tg26-p24-04",
+    "expectedStem": "At series RLC resonance, which equality holds?",
+    "expectedChoices": [
+      "R=0 always",
+      "XL=0 always",
+      "XC=0 always",
+      "XL=XC"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Inductive and capacitive reactances cancel.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-100",
+    "clauseId": "tg26-p25-01",
+    "expectedStem": "Displacement current in vacuum is proportional to rate of change of what?",
+    "expectedChoices": [
+      "Gravitational potential",
+      "Electric flux",
+      "Mass",
+      "Temperature only"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Id=ε₀ dΦE/dt.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-101",
+    "clauseId": "tg26-p25-02",
+    "expectedStem": "EM wave frequency 150 MHz in vacuum. Wavelength with c=3×10⁸ m/s?",
+    "expectedChoices": [
+      "2 m",
+      "0.5 m",
+      "150 m",
+      "450 m"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "λ=c/f=2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-102",
+    "clauseId": "tg26-p26-04",
+    "expectedStem": "Nonrelativistic particle momentum doubles. de Broglie wavelength factor?",
+    "expectedChoices": [
+      "2",
+      "4",
+      "1",
+      "1/2"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "λ=h/p.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-103",
+    "clauseId": "tg26-p27-01",
+    "expectedStem": "Rutherford scattering supports which atomic feature?",
+    "expectedChoices": [
+      "Uniform positive charge throughout atom",
+      "No nucleus",
+      "Small dense positively charged nucleus",
+      "Electrons fixed in nucleus"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Large-angle scattering implies concentrated positive charge.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-104",
+    "clauseId": "tg26-p28-02",
+    "expectedStem": "Nuclear mass defect 0.01 u, with 1 u c²=931.5 MeV. Binding energy?",
+    "expectedChoices": [
+      "9.315 MeV",
+      "93.15 MeV",
+      "931.5 MeV",
+      "0.01 MeV"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Δmc²=0.01×931.5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-105",
+    "clauseId": "tg26-p28-04",
+    "expectedStem": "Which process powers main-sequence stars such as the Sun?",
+    "expectedChoices": [
+      "Chemical combustion",
+      "Radioactive alpha decay alone",
+      "Nuclear fission of uranium",
+      "Nuclear fusion"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Light nuclei combine, releasing binding energy.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-106",
+    "clauseId": "tg26-p29-02",
+    "expectedStem": "At equilibrium, depletion region of p–n junction contains mainly what fixed charges?",
+    "expectedChoices": [
+      "Free electrons only",
+      "Free holes only",
+      "Ionised donor and acceptor atoms",
+      "Neutral water molecules"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Carrier diffusion leaves ionised dopants.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-107",
+    "clauseId": "tg26-p29-02",
+    "expectedStem": "In an ideal diode circuit under reverse bias, current is?",
+    "expectedChoices": [
+      "Very large always",
+      "Zero",
+      "Equal to forward current",
+      "Independent of bias at all values"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Ideal reverse-biased diode is open circuit.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-108",
+    "clauseId": "tg26-p29-05",
+    "expectedStem": "Transistor base current 30 μA, collector current 3 mA in active operation. β?",
+    "expectedChoices": [
+      "10",
+      "0.01",
+      "90",
+      "100"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "β=3000/30.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-109",
+    "clauseId": "tg26-p30-03",
+    "expectedStem": "Main purpose of modulation in radio communication?",
+    "expectedChoices": [
+      "Eliminate all noise",
+      "Remove message permanently",
+      "Encode information onto a carrier suited to transmission",
+      "Make electromagnetic waves longitudinal"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Modulation varies carrier properties with message.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-phys-110",
+    "clauseId": "tg26-p30-02",
+    "expectedStem": "Which radio propagation mode uses ionospheric refraction to reach beyond horizon?",
+    "expectedChoices": [
+      "Direct line of sight only",
+      "Sky wave",
+      "Optical fibre only",
+      "Sound wave"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Sky waves can return from ionosphere to Earth.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-058",
+    "clauseId": "tg26-c1-01",
+    "expectedStem": "Which feature was central to Bohr's hydrogen atom model?",
+    "expectedChoices": [
+      "Discrete allowed electron energies",
+      "Continuous spectrum of allowed energies",
+      "No nucleus",
+      "Electrons stationary inside nucleus"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Bohr postulated allowed stationary states with quantised energies.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-059",
+    "clauseId": "tg26-c1-02",
+    "expectedStem": "Hydrogen electron drops from energy −1.5 eV to −3.4 eV. Photon energy?",
+    "expectedChoices": [
+      "4.9 eV",
+      "−1.9 eV",
+      "3.4 eV",
+      "1.9 eV"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Emitted energy=initial minus final=−1.5+3.4=1.9.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-060",
+    "clauseId": "tg26-c2-03",
+    "expectedStem": "Across period 3 from Na to Cl, atomic radius generally does what?",
+    "expectedChoices": [
+      "Increases",
+      "Remains exactly constant",
+      "Decreases",
+      "Becomes zero"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Increasing effective nuclear charge pulls same-shell electrons closer.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-061",
+    "clauseId": "tg26-c3-01",
+    "expectedStem": "Number of lone pairs on nitrogen in neutral NH₃ Lewis structure?",
+    "expectedChoices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Nitrogen has five valence electrons, three form bonds and two remain as one lone pair.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-062",
+    "clauseId": "tg26-c3-06",
+    "expectedStem": "Hybridisation of carbon in methane in standard valence-bond model?",
+    "expectedChoices": [
+      "sp",
+      "sp²",
+      "dsp²",
+      "sp³"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Four equivalent tetrahedral bonding directions are represented by sp³ hybrids.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-063",
+    "clauseId": "tg26-c3-07",
+    "expectedStem": "Bond order of N₂ if 8 bonding and 2 antibonding valence electrons are counted?",
+    "expectedChoices": [
+      "5",
+      "6",
+      "3",
+      "1"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Bond order=(8−2)/2=3.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-064",
+    "clauseId": "tg26-c4-01",
+    "expectedStem": "At fixed temperature, stronger intermolecular attractions in comparable liquids generally lead to what vapour pressure?",
+    "expectedChoices": [
+      "Higher",
+      "Lower",
+      "Always identical",
+      "Infinite"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Stronger attractions make escape from liquid to vapour less favourable.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-065",
+    "clauseId": "tg26-c5-03",
+    "expectedStem": "Compound contains 40% C, 6.67% H, 53.33% O by mass. Use C=12,H=1,O=16. Empirical formula?",
+    "expectedChoices": [
+      "CH₂O",
+      "C₂H₄O₂",
+      "CHO",
+      "CH₄O"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "For 100 g, mole amounts≈3.33,6.67,3.33; divide by 3.33 for 1:2:1.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-066",
+    "clauseId": "tg26-c6-03",
+    "expectedStem": "Reaction at constant pressure releases 25 kJ heat per mole, with only PV work. Enthalpy change?",
+    "expectedChoices": [
+      "+25 kJ/mol",
+      "0",
+      "−25 kJ/mol",
+      "−50 kJ/mol"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "At constant pressure qₚ=ΔH, heat release is negative.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-067",
+    "clauseId": "tg26-c6-05",
+    "expectedStem": "Which phase change normally increases entropy of the substance at equilibrium?",
+    "expectedChoices": [
+      "Gas to liquid",
+      "Liquid to gas",
+      "Liquid to solid",
+      "Gas to solid"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Vapour has more accessible molecular configurations.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-068",
+    "clauseId": "tg26-c6-05",
+    "expectedStem": "At 300 K, ΔH=−20 kJ/mol and ΔS=−50 J/mol/K. ΔG?",
+    "expectedChoices": [
+      "−5 kJ/mol",
+      "−35 kJ/mol",
+      "+5 kJ/mol",
+      "−15020 kJ/mol"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Convert ΔS to −0.05 kJ/mol/K; ΔG=−20−300(−0.05)=−5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-069",
+    "clauseId": "tg26-c7-01",
+    "expectedStem": "For equilibrium N₂(g)+3H₂(g)⇌2NH₃(g), which Kc expression is correct?",
+    "expectedChoices": [
+      "[N₂][H₂]³/[NH₃]²",
+      "[NH₃]/([N₂][H₂])",
+      "[NH₃]²/[H₂]³",
+      "[NH₃]²/([N₂][H₂]³)"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Product concentrations raised to coefficients divided by reactant terms.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-070",
+    "clauseId": "tg26-c7-05",
+    "expectedStem": "At 25°C, ideal dilute NaOH has pOH 4. pH?",
+    "expectedChoices": [
+      "4",
+      "10",
+      "14",
+      "−4"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "pH+pOH=14 at 25°C.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-071",
+    "clauseId": "tg26-c7-07",
+    "expectedStem": "Sparingly soluble AB(s)⇌A⁺+B⁻ has Ksp=9×10⁻¹⁰ in ideal pure water. Molar solubility?",
+    "expectedChoices": [
+      "3×10⁻⁵ M",
+      "9×10⁻¹⁰ M",
+      "9×10⁻⁵ M",
+      "3×10⁻¹⁰ M"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Ksp=s², so s=√(9×10⁻¹⁰).",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-072",
+    "clauseId": "tg26-c8-03",
+    "expectedStem": "Which is an example of an ionic saline hydride?",
+    "expectedChoices": [
+      "CH₄",
+      "NH₃",
+      "H₂S",
+      "NaH"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Sodium hydride consists of Na⁺ and H⁻.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-073",
+    "clauseId": "tg26-c9-02",
+    "expectedStem": "Which pair illustrates the classic diagonal relationship in the periodic table?",
+    "expectedChoices": [
+      "Na and Mg",
+      "Li and Be",
+      "Li and Mg",
+      "K and Ca"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Lithium and magnesium share similarities in several compound properties.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-074",
+    "clauseId": "tg26-c10-02",
+    "expectedStem": "Borax is commonly represented by which formula?",
+    "expectedChoices": [
+      "Na₂B₄O₇·10H₂O",
+      "NaCl",
+      "Na₂CO₃·10H₂O",
+      "H₃PO₄"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Borax decahydrate is sodium tetraborate decahydrate.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-075",
+    "clauseId": "tg26-c11-01",
+    "expectedStem": "Down group 14, stability of +2 oxidation state generally changes how?",
+    "expectedChoices": [
+      "Decreases",
+      "Always zero",
+      "Exactly unchanged",
+      "Increases"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Inert-pair effect favours lower oxidation state in heavier elements.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-076",
+    "clauseId": "tg26-c12-01",
+    "expectedStem": "Which pollutant is a major precursor of sulfuric acid in acid rain?",
+    "expectedChoices": [
+      "O₂",
+      "N₂",
+      "SO₂",
+      "Ar"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Sulfur dioxide can oxidise and form sulfuric acid in atmosphere.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-077",
+    "clauseId": "tg26-c13-01",
+    "expectedStem": "IUPAC name of CH₃CH(CH₃)CH₂CH₃?",
+    "expectedChoices": [
+      "3-methylbutane",
+      "2-methylbutane",
+      "2-methylpentane",
+      "Pent-2-ene"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Longest chain has four carbons; branch gets locant 2.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-078",
+    "clauseId": "tg26-c13-04",
+    "expectedStem": "Which substituent shows a strong electron-withdrawing inductive effect relative to hydrogen?",
+    "expectedChoices": [
+      "−CH₃",
+      "−C₂H₅",
+      "−CH(CH₃)₂",
+      "−NO₂"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Nitro group withdraws electron density through sigma bonds.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-079",
+    "clauseId": "tg26-c13-05",
+    "expectedStem": "Which method best separates two miscible liquids with close boiling points?",
+    "expectedChoices": [
+      "Filtration",
+      "Magnetic separation",
+      "Fractional distillation",
+      "Sublimation"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Repeated vapour-liquid equilibria improve separation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-080",
+    "clauseId": "tg26-c13-08",
+    "expectedStem": "Major product of catalytic hydrogenation of ethene with one equivalent H₂?",
+    "expectedChoices": [
+      "Ethyne",
+      "Ethane",
+      "Ethanol",
+      "Ethanal"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Hydrogen adds across C=C, forming saturated C₂H₆.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-081",
+    "clauseId": "tg26-c14-04",
+    "expectedStem": "In ideal Schottky defect of NaCl-type crystal, what happens to density?",
+    "expectedChoices": [
+      "Decreases",
+      "Increases",
+      "Remains exactly constant",
+      "Becomes zero"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Equal numbers of cation and anion vacancies reduce mass in comparable volume.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-082",
+    "clauseId": "tg26-c15-01",
+    "expectedStem": "0.25 mol solute in 500 mL final solution. Molarity?",
+    "expectedChoices": [
+      "0.125 M",
+      "2 M",
+      "0.50 M",
+      "0.25 M"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Moles per litre=0.25/0.5.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-083",
+    "clauseId": "tg26-c15-03",
+    "expectedStem": "Ideal solution has nonvolatile solute and solvent mole fraction 0.8. Pure solvent vapour pressure 100 kPa. Solution vapour pressure?",
+    "expectedChoices": [
+      "20 kPa",
+      "80 kPa",
+      "125 kPa",
+      "100 kPa"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Raoult law p=xsolvent p°=80.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-084",
+    "clauseId": "tg26-c16-03",
+    "expectedStem": "Conductance of resistor-like electrolyte cell with resistance 200 Ω?",
+    "expectedChoices": [
+      "0.005 S",
+      "200 S",
+      "0.02 S",
+      "100 S"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Conductance=1/R=1/200.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-085",
+    "clauseId": "tg26-c16-06",
+    "expectedStem": "Rate law r=k[A]². If [A] triples at fixed conditions, rate factor?",
+    "expectedChoices": [
+      "3",
+      "6",
+      "1/9",
+      "9"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Rate proportional to square of concentration.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-086",
+    "clauseId": "tg26-c16-08",
+    "expectedStem": "At fixed temperature, how does an effective catalyst usually increase reaction rate?",
+    "expectedChoices": [
+      "Raises reaction enthalpy",
+      "Alternative pathway with lower activation barrier",
+      "Changes equilibrium constant",
+      "Increases molecular mass"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Catalyst changes kinetic pathway, not equilibrium thermodynamics.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-087",
+    "clauseId": "tg26-c17-06",
+    "expectedStem": "Milk is commonly classified as what type of colloidal dispersion?",
+    "expectedChoices": [
+      "Oil-in-water emulsion",
+      "Gas in solid",
+      "Solid in gas",
+      "True solution only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Fat droplets are dispersed in aqueous continuous phase.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-088",
+    "clauseId": "tg26-c18-04",
+    "expectedStem": "Which method is used industrially to extract highly reactive aluminium from alumina?",
+    "expectedChoices": [
+      "Simple filtration",
+      "Direct water washing",
+      "Magnetic separation alone",
+      "Electrolysis of molten electrolyte"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Alumina dissolved in molten cryolite is electrolytically reduced.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-089",
+    "clauseId": "tg26-c19-03",
+    "expectedStem": "Among F₂, Cl₂, Br₂, I₂ at ordinary conditions, which is strongest oxidising agent in standard aqueous reduction-potential comparison?",
+    "expectedChoices": [
+      "Cl₂",
+      "Br₂",
+      "F₂",
+      "I₂"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Fluorine has highest standard reduction potential among these halogens.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-090",
+    "clauseId": "tg26-c20-02",
+    "expectedStem": "Why do many transition-metal ions form coloured compounds?",
+    "expectedChoices": [
+      "Electronic transitions involving split d orbitals",
+      "All d orbitals are always empty",
+      "All compounds emit X-rays",
+      "Only nuclear transitions"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Ligand fields can split partially filled d levels, allowing visible absorption.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-091",
+    "clauseId": "tg26-c20-06",
+    "expectedStem": "Which geometry permits cis and trans isomers of [MA₂B₂] with monodentate ligands?",
+    "expectedChoices": [
+      "Linear",
+      "Tetrahedral with equivalent sites",
+      "Isolated atom",
+      "Square planar"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Adjacent and opposite positions differ in square-planar complexes.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-092",
+    "clauseId": "tg26-c20-07",
+    "expectedStem": "In octahedral crystal field, which d set lies lower in energy?",
+    "expectedChoices": [
+      "e_g",
+      "Both always equal",
+      "t₂g",
+      "All d orbitals absent"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "t₂g orbitals point between ligands and experience less repulsion.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-093",
+    "clauseId": "tg26-c21-01",
+    "expectedStem": "Which is a typical chain-growth addition polymer?",
+    "expectedChoices": [
+      "Nylon-6,6",
+      "Polyethylene",
+      "Polyester from diol and diacid",
+      "Protein"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Ethene double bonds open during chain propagation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-094",
+    "clauseId": "tg26-c21-04",
+    "expectedStem": "Which polymer is known as a biodegradable polyester?",
+    "expectedChoices": [
+      "PVC",
+      "PTFE",
+      "Polystyrene",
+      "PHBV"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "PHBV is a microbial polyester susceptible to biological degradation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-095",
+    "clauseId": "tg26-c22-01",
+    "expectedStem": "Which carbohydrate is a nonreducing disaccharide?",
+    "expectedChoices": [
+      "Maltose",
+      "Lactose",
+      "Sucrose",
+      "Glucose"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Both anomeric carbons are involved in sucrose linkage.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-096",
+    "clauseId": "tg26-c22-05",
+    "expectedStem": "Which base occurs in RNA in place of thymine in typical nucleic acid structure?",
+    "expectedChoices": [
+      "Guanine",
+      "Uracil",
+      "Adenine",
+      "Cytosine"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "RNA commonly uses uracil instead of thymine.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-097",
+    "clauseId": "tg26-c22-04",
+    "expectedStem": "Which vitamin is required for normal blood clotting factor activation?",
+    "expectedChoices": [
+      "Vitamin K",
+      "Vitamin C",
+      "Vitamin B₁",
+      "Vitamin D"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Vitamin K supports gamma-carboxylation of certain clotting proteins.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-098",
+    "clauseId": "tg26-c23-02",
+    "expectedStem": "Which drug class is intended to relieve pain?",
+    "expectedChoices": [
+      "Antacids only",
+      "Antiseptics only",
+      "Analgesics",
+      "Antihistamines only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Analgesics reduce pain perception or signalling.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-099",
+    "clauseId": "tg26-c24-04",
+    "expectedStem": "In typical aqueous hydroxide substitution, CH₃Br gives which organic product?",
+    "expectedChoices": [
+      "Methane",
+      "Methanol",
+      "Ethene",
+      "Ethanol"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "OH⁻ replaces bromide on methyl carbon.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-100",
+    "clauseId": "tg26-c25-01",
+    "expectedStem": "Which compound is an ether?",
+    "expectedChoices": [
+      "CH₃OCH₃",
+      "CH₃CH₂OH",
+      "CH₃CHO",
+      "CH₃COOH"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Ether oxygen connects two carbon groups.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-101",
+    "clauseId": "tg26-c25-06",
+    "expectedStem": "Which listed compound contains a carboxyl group?",
+    "expectedChoices": [
+      "Ethanol",
+      "Ethanal",
+      "Ethene",
+      "Ethanoic acid"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Carboxyl group is −COOH.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-chem-102",
+    "clauseId": "tg26-c26-03",
+    "expectedStem": "Aniline treated with nitrous acid at 0–5°C typically forms what intermediate?",
+    "expectedChoices": [
+      "Benzene directly only",
+      "Benzenediazonium salt",
+      "Cyclohexane",
+      "Ethylamine"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "A primary aromatic amine undergoes diazotisation at low temperature.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-028",
+    "clauseId": "tg26-b1-03",
+    "expectedStem": "Five-kingdom classification of Whittaker places bacteria primarily in which kingdom?",
+    "expectedChoices": [
+      "Protista",
+      "Fungi",
+      "Plantae",
+      "Monera"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Monera is the historical kingdom for prokaryotes in this system.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-029",
+    "clauseId": "tg26-b1-06",
+    "expectedStem": "Which plant group has dominant gametophyte and dependent sporophyte?",
+    "expectedChoices": [
+      "Angiosperms",
+      "Gymnosperms",
+      "Bryophytes",
+      "Most ferns"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Bryophyte sporophyte is nutritionally dependent on gametophyte.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-030",
+    "clauseId": "tg26-b1-04",
+    "expectedStem": "A prion is primarily an infectious form of what?",
+    "expectedChoices": [
+      "Double-stranded DNA virus",
+      "Misfolded protein",
+      "Bacterium",
+      "Polysaccharide"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Prions propagate aberrant protein conformations without nucleic acid genome.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-031",
+    "clauseId": "tg26-b2-03",
+    "expectedStem": "In racemose inflorescence, main axis typically does what?",
+    "expectedChoices": [
+      "Continues growth with younger flowers toward apex",
+      "Terminates in oldest central flower always",
+      "Produces no flowers",
+      "Becomes a root"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Racemose inflorescence has indeterminate axis and acropetal flowering.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-032",
+    "clauseId": "tg26-b2-05",
+    "expectedStem": "A typical mature tomato fruit develops primarily from which floral structure?",
+    "expectedChoices": [
+      "Anther",
+      "Stigma only",
+      "Ovary",
+      "Sepal only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Ovary develops into fruit after fertilisation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-033",
+    "clauseId": "tg26-b3-01",
+    "expectedStem": "Which method is an example of vegetative propagation?",
+    "expectedChoices": [
+      "Fusion of gametes",
+      "Stem cutting",
+      "Cross-pollination",
+      "Meiosis alone"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "A stem cutting can develop into new genetically similar plant.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-034",
+    "clauseId": "tg26-b3-02",
+    "expectedStem": "In typical angiosperms, pollen grain represents what?",
+    "expectedChoices": [
+      "Male gametophyte",
+      "Diploid embryo",
+      "Female gametophyte",
+      "Triploid endosperm"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Microspore develops into haploid male gametophyte.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-035",
+    "clauseId": "tg26-b4-01",
+    "expectedStem": "Phylogenetic classification primarily aims to reflect what?",
+    "expectedChoices": [
+      "Only plant height",
+      "Alphabetical order",
+      "Only habitat colour",
+      "Evolutionary relationships"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Phylogenetic systems group taxa by common ancestry.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-036",
+    "clauseId": "tg26-b5-03",
+    "expectedStem": "Which organelle contains thylakoid membranes?",
+    "expectedChoices": [
+      "Nucleus",
+      "Chloroplast",
+      "Golgi apparatus",
+      "Peroxisome"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Light-dependent photosynthetic reactions occur on thylakoid membranes.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-037",
+    "clauseId": "tg26-b5-05",
+    "expectedStem": "What chromosome region holds sister chromatids together through cohesion before separation?",
+    "expectedChoices": [
+      "Centromere region",
+      "Cell wall",
+      "Nucleolus only",
+      "Plasma membrane"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Cohesion at centromeres persists until appropriate separation stage.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-038",
+    "clauseId": "tg26-b5-06",
+    "expectedStem": "Which biomolecule is composed of glucose units joined mainly by β(1→4) linkages?",
+    "expectedChoices": [
+      "Starch amylose",
+      "Protein",
+      "DNA",
+      "Cellulose"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Cellulose chains contain β-linked glucose units.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-039",
+    "clauseId": "tg26-b6-03",
+    "expectedStem": "Which tissue regulates radial entry of water into root vascular cylinder through Casparian strips?",
+    "expectedChoices": [
+      "Epidermis only",
+      "Pith",
+      "Endodermis",
+      "Cork of mature bark only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Casparian strips restrict apoplastic passage at root endodermis.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-040",
+    "clauseId": "tg26-b7-03",
+    "expectedStem": "Which is an ecosystem service of flowering plants and their pollinators?",
+    "expectedChoices": [
+      "Pollination enabling crop reproduction",
+      "Eliminating all pathogens",
+      "Stopping all erosion instantly",
+      "Creating energy from nothing"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Animal-mediated pollination supports seed and fruit formation in many crops.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-041",
+    "clauseId": "tg26-b8-07",
+    "expectedStem": "Most enzymes increase reaction rates by changing what?",
+    "expectedChoices": [
+      "Overall equilibrium constant",
+      "Atomic numbers",
+      "Net standard Gibbs energy change",
+      "Activation energy"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Enzymes lower effective activation barriers without changing equilibrium.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-042",
+    "clauseId": "tg26-b8-10",
+    "expectedStem": "Where does glycolysis occur in typical plant cells?",
+    "expectedChoices": [
+      "Thylakoid lumen",
+      "Cell wall",
+      "Cytosol",
+      "Nucleolus"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Glycolytic enzymes act in cytosol.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-043",
+    "clauseId": "tg26-b8-12",
+    "expectedStem": "Which hormone commonly promotes seed dormancy and stomatal closure under water stress?",
+    "expectedChoices": [
+      "Gibberellin only",
+      "Abscisic acid",
+      "Auxin only",
+      "Ethylene only"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "ABA supports dormancy and stress responses including closure.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-044",
+    "clauseId": "tg26-b9-01",
+    "expectedStem": "What polymer is typical of most bacterial cell walls?",
+    "expectedChoices": [
+      "Cellulose exclusively",
+      "Chitin exclusively",
+      "Starch",
+      "Peptidoglycan"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Peptidoglycan is characteristic of bacterial walls.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-045",
+    "clauseId": "tg26-b10-04",
+    "expectedStem": "Two loci show recombination frequency 8% in a standard mapping cross. Approximate map distance for closely linked loci?",
+    "expectedChoices": [
+      "0.08 cM",
+      "80 cM",
+      "8 cM",
+      "50 cM"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "For small distances, percent recombination approximates centimorgans.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-046",
+    "clauseId": "tg26-b10-05",
+    "expectedStem": "A change in DNA sequence that is heritable by daughter cells is called what?",
+    "expectedChoices": [
+      "Translation",
+      "Mutation",
+      "Transpiration",
+      "Pollination"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Mutation is a change in genetic sequence.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-047",
+    "clauseId": "tg26-b11-04",
+    "expectedStem": "Which enzyme synthesises RNA using DNA template during transcription?",
+    "expectedChoices": [
+      "RNA polymerase",
+      "DNA ligase",
+      "Ribosome",
+      "ATP synthase"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "RNA polymerase copies DNA sequence into RNA.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-048",
+    "clauseId": "tg26-b11-05",
+    "expectedStem": "What molecule matches an mRNA codon with an amino acid during translation?",
+    "expectedChoices": [
+      "rRNA alone",
+      "DNA ligase",
+      "tRNA",
+      "Cellulose"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Transfer RNA bears an anticodon and a corresponding amino acid.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-049",
+    "clauseId": "tg26-b11-06",
+    "expectedStem": "In the classic lac operon, allolactose induces expression primarily by doing what?",
+    "expectedChoices": [
+      "Destroying RNA polymerase",
+      "Binding repressor and reducing its operator binding",
+      "Binding ribosome to stop all translation",
+      "Deleting lac genes"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Inducer changes repressor conformation, reducing operator affinity.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-050",
+    "clauseId": "tg26-b12-01",
+    "expectedStem": "Which enzyme joins compatible DNA fragments by forming phosphodiester bonds?",
+    "expectedChoices": [
+      "DNA ligase",
+      "Restriction endonuclease only",
+      "Pepsin",
+      "Lipase"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Ligase seals DNA backbone.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-051",
+    "clauseId": "tg26-b12-05",
+    "expectedStem": "Bt cotton contains genes derived from which organism?",
+    "expectedChoices": [
+      "Rhizobium leguminosarum",
+      "Saccharomyces cerevisiae",
+      "Plasmodium",
+      "Bacillus thuringiensis"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Bt cry genes originate from B. thuringiensis.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-052",
+    "clauseId": "tg26-b12-07",
+    "expectedStem": "Why assess non-target organism effects before releasing a genetically engineered crop?",
+    "expectedChoices": [
+      "Guarantee every crop is identical",
+      "Evaluate ecological risks",
+      "Avoid all evidence collection",
+      "Prove no mutation ever occurs"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Biosafety assessment examines intended and unintended environmental effects.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-053",
+    "clauseId": "tg26-b13-01",
+    "expectedStem": "Crossing selected genetically distinct plant parents to combine desirable traits is what?",
+    "expectedChoices": [
+      "Hybridisation",
+      "Transpiration",
+      "Seed dormancy",
+      "Photolysis"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Plant breeding uses controlled crosses to combine traits.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-054",
+    "clauseId": "tg26-b13-03",
+    "expectedStem": "Which material is normally cultured to initiate plant micropropagation?",
+    "expectedChoices": [
+      "Pure mineral salt only",
+      "Carbon dioxide gas only",
+      "Dead lignin only",
+      "Explant"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Explant is living plant material used to establish culture.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-055",
+    "clauseId": "tg26-b13-04",
+    "expectedStem": "Yeast alcoholic fermentation converts sugars principally into what products?",
+    "expectedChoices": [
+      "Oxygen and cellulose",
+      "Urea and oxygen",
+      "Ethanol and CO₂",
+      "Starch and nitrogen"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Anaerobic alcoholic fermentation regenerates NAD⁺ and produces ethanol and CO₂.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-056",
+    "clauseId": "tg26-b13-05",
+    "expectedStem": "In activated-sludge sewage treatment, aeration primarily supports what?",
+    "expectedChoices": [
+      "Aerobic microorganisms degrading organic matter",
+      "Immediate evaporation of all wastewater",
+      "Photosynthesis exclusively",
+      "Sterilisation by boiling"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Aerobic microbes reduce biodegradable organic load.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-034",
+    "clauseId": "tg26-z1-03",
+    "expectedStem": "On a rooted phylogenetic tree, a branching node usually represents what?",
+    "expectedChoices": [
+      "A fixed absolute age without scale",
+      "A living organism always",
+      "A habitat boundary",
+      "Common ancestor of descendant lineages"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Branch point represents ancestral lineage splitting.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-035",
+    "clauseId": "tg26-z1-05",
+    "expectedStem": "Which is an example of in situ biodiversity conservation?",
+    "expectedChoices": [
+      "Seed bank alone",
+      "Captive breeding alone",
+      "Protected natural habitat",
+      "Museum specimen storage"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "In situ conservation protects organisms in native ecosystems.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-036",
+    "clauseId": "tg26-z2-02",
+    "expectedStem": "Which symmetry divides an animal into matching left and right halves along one principal plane?",
+    "expectedChoices": [
+      "Radial",
+      "Bilateral",
+      "Spherical",
+      "Asymmetry"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Bilateral symmetry has a single principal mirror plane.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-037",
+    "clauseId": "tg26-z2-04",
+    "expectedStem": "Which tissue connects muscle to bone in a typical vertebrate tendon?",
+    "expectedChoices": [
+      "Nervous tissue",
+      "Simple squamous epithelium",
+      "Cardiac muscle",
+      "Dense regular connective tissue"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Parallel collagen bundles resist tensile forces.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-038",
+    "clauseId": "tg26-z4-03",
+    "expectedStem": "Which vertebrate class typically has feathers?",
+    "expectedChoices": [
+      "Reptilia other than birds in traditional classification",
+      "Amphibia",
+      "Aves",
+      "Mammalia"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Feathers are characteristic of birds.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-039",
+    "clauseId": "tg26-z6-01",
+    "expectedStem": "Which stage of Plasmodium is injected into humans by an infected female Anopheles mosquito?",
+    "expectedChoices": [
+      "Gametocyte",
+      "Sporozoite",
+      "Ookinete",
+      "Oocyst"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Sporozoites travel to liver after mosquito transmission.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-040",
+    "clauseId": "tg26-z6-03",
+    "expectedStem": "What is a key characteristic of substance dependence?",
+    "expectedChoices": [
+      "Difficulty controlling use despite harmful consequences",
+      "Every occasional use always implies dependence",
+      "Permanent immunity to drug effects",
+      "Guaranteed improved health"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Dependence can involve impaired control and persistent use despite harm.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-041",
+    "clauseId": "tg26-z7-01",
+    "expectedStem": "How many pairs of walking legs does an adult cockroach normally have?",
+    "expectedChoices": [
+      "Two",
+      "Four",
+      "Three",
+      "Five"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "One pair attaches to each of three thoracic segments.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-042",
+    "clauseId": "tg26-z8-07",
+    "expectedStem": "Population starts at 100, with 20 births, 8 deaths, 5 immigrants and 7 emigrants. Final count?",
+    "expectedChoices": [
+      "120",
+      "110",
+      "100",
+      "140"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "100+20−8+5−7=110.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-043",
+    "clauseId": "tg26-z8-03",
+    "expectedStem": "Which organisms are primary producers in many open-water lake ecosystems?",
+    "expectedChoices": [
+      "Phytoplankton",
+      "Carnivorous fish",
+      "Zooplankton only",
+      "Decomposer bacteria only"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Photosynthetic plankton fix carbon and support food webs.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-044",
+    "clauseId": "tg26-z8-06",
+    "expectedStem": "Which nitrogen-cycle process converts ammonium to nitrite and then nitrate?",
+    "expectedChoices": [
+      "Denitrification",
+      "Nitrogen fixation",
+      "Transpiration",
+      "Nitrification"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Nitrifying microbes oxidise reduced inorganic nitrogen.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-045",
+    "clauseId": "tg26-z9-04",
+    "expectedStem": "During quiet inspiration in humans, diaphragm does what?",
+    "expectedChoices": [
+      "Relaxes and domes upward",
+      "Contracts and flattens",
+      "Does not move",
+      "Contracts and raises thoracic floor"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Contraction increases thoracic volume and lowers alveolar pressure.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-046",
+    "clauseId": "tg26-z10-06",
+    "expectedStem": "ADH normally increases water reabsorption mainly by acting on which nephron region?",
+    "expectedChoices": [
+      "Collecting ducts",
+      "Glomerular capillary only",
+      "Bowman capsule only",
+      "Ureter"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "ADH promotes aquaporin insertion in collecting duct principal cells.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-047",
+    "clauseId": "tg26-z11-01",
+    "expectedStem": "During skeletal muscle contraction, which sarcomere band retains its length?",
+    "expectedChoices": [
+      "I band",
+      "H zone",
+      "All bands shorten equally",
+      "A band"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Thick filament length stays constant while overlap increases.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-048",
+    "clauseId": "tg26-z12-02",
+    "expectedStem": "Long-term deficiency of thyroid hormone in adults generally causes which pattern?",
+    "expectedChoices": [
+      "Uncontrolled increase in metabolism always",
+      "No physiological change",
+      "Reduced metabolic rate",
+      "Excess insulin secretion always"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Thyroid hormones regulate basal metabolic activity.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-049",
+    "clauseId": "tg26-z12-04",
+    "expectedStem": "Which cells secrete large quantities of antibodies in adaptive immunity?",
+    "expectedChoices": [
+      "Plasma cells",
+      "Erythrocytes",
+      "Platelets",
+      "Skeletal muscle fibres"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Activated B cells differentiate into antibody-secreting plasma cells.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-050",
+    "clauseId": "tg26-z13-02",
+    "expectedStem": "One primary spermatocyte normally produces how many haploid spermatids after meiosis?",
+    "expectedChoices": [
+      "One",
+      "Two",
+      "Eight",
+      "Four"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Meiosis I and II produce four haploid products.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-051",
+    "clauseId": "tg26-z13-03",
+    "expectedStem": "In typical human reproduction, fertilisation most commonly occurs in which region?",
+    "expectedChoices": [
+      "Cervix",
+      "Ovary surface always",
+      "Ampulla of uterine tube",
+      "Vagina"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Sperm and oocyte typically meet in the ampullary region.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-052",
+    "clauseId": "tg26-z13-05",
+    "expectedStem": "Which contraceptive method also reduces risk of many sexually transmitted infections when used correctly?",
+    "expectedChoices": [
+      "Copper IUD alone",
+      "Condom",
+      "Oral hormonal pill alone",
+      "Calendar method alone"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Barrier condoms reduce contact and exchange of infectious fluids.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-053",
+    "clauseId": "tg26-z14-05",
+    "expectedStem": "In typical human XX/XY inheritance, which gamete determines whether embryo receives paternal X or Y?",
+    "expectedChoices": [
+      "Oocyte",
+      "Both always carry Y",
+      "Neither gamete",
+      "Sperm"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Oocyte normally carries X, sperm can carry X or Y.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-054",
+    "clauseId": "tg26-z14-07",
+    "expectedStem": "Sickle-cell disease is classically associated with a mutation in which protein chain?",
+    "expectedChoices": [
+      "Collagen type I",
+      "Insulin A chain",
+      "β-globin",
+      "Actin only"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "A variant of HBB alters the β-globin chain.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-055",
+    "clauseId": "tg26-z15-01",
+    "expectedStem": "Vertebrate forelimbs sharing basic bone arrangement despite different functions illustrate what?",
+    "expectedChoices": [
+      "Analogy only",
+      "Homology",
+      "No shared ancestry",
+      "Identical functions always"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Shared structural plan reflects common ancestry.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-056",
+    "clauseId": "tg26-z15-02",
+    "expectedStem": "If a heritable trait increases reproductive success in a particular environment, natural selection tends to do what?",
+    "expectedChoices": [
+      "Increase its frequency over generations",
+      "Guarantee all individuals acquire it instantly",
+      "Remove all variation",
+      "Stop inheritance"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Differential reproduction changes allele frequencies over generations.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-057",
+    "clauseId": "tg26-z15-07",
+    "expectedStem": "Which process can contribute to allopatric speciation?",
+    "expectedChoices": [
+      "Complete unrestricted gene flow forever",
+      "Identical selection with constant interbreeding only",
+      "Geographic isolation reducing gene flow",
+      "No heritable variation ever"
+    ],
+    "expectedCorrectIndex": 2,
+    "expectedSolution": "Physical isolation can permit divergence and reproductive isolation.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-058",
+    "clauseId": "tg26-z16-02",
+    "expectedStem": "In animal breeding, mating unrelated individuals within same breed is termed what?",
+    "expectedChoices": [
+      "Inbreeding",
+      "Outcrossing",
+      "Interspecific hybridisation",
+      "Cloning"
+    ],
+    "expectedCorrectIndex": 1,
+    "expectedSolution": "Outcrossing can increase heterozygosity within a breed.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-059",
+    "clauseId": "tg26-z16-04",
+    "expectedStem": "Recombinant human insulin production commonly uses what principle?",
+    "expectedChoices": [
+      "Engineered cells expressing human insulin-related sequences",
+      "Extracting insulin from rocks",
+      "Turning antibodies into DNA without enzymes",
+      "Producing hormones solely by filtration"
+    ],
+    "expectedCorrectIndex": 0,
+    "expectedSolution": "Recombinant DNA permits host cells to express target protein sequences.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-zoo-060",
+    "clauseId": "tg26-z16-06",
+    "expectedStem": "Which property defines pluripotent stem cells?",
+    "expectedChoices": [
+      "Can form only red blood cells",
+      "Cannot divide",
+      "Always form complete organism including placenta",
+      "Can differentiate into derivatives of all three embryonic germ layers"
+    ],
+    "expectedCorrectIndex": 3,
+    "expectedSolution": "Pluripotency allows diverse body-cell lineages but not full totipotent development.",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "questionId": "tg-math-241",
+    "clauseId": "tg26-m1-01",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-242",
+    "clauseId": "tg26-m1-04",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-243",
+    "clauseId": "tg26-m3-03",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-244",
+    "clauseId": "tg26-m3-05",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-245",
+    "clauseId": "tg26-m3-06",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-246",
+    "clauseId": "tg26-m11-04",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-247",
+    "clauseId": "tg26-m11-04",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-248",
+    "clauseId": "tg26-m14-03",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-249",
+    "clauseId": "tg26-m18-01",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-250",
+    "clauseId": "tg26-m18-01",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-math-251",
+    "clauseId": "tg26-m18-02",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-121",
+    "clauseId": "tg26-b1-02",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-122",
+    "clauseId": "tg26-b1-03",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-123",
+    "clauseId": "tg26-b1-04",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-124",
+    "clauseId": "tg26-b2-02",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-125",
+    "clauseId": "tg26-b2-02",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-126",
+    "clauseId": "tg26-b2-04",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-127",
+    "clauseId": "tg26-b2-03",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-128",
+    "clauseId": "tg26-b3-03",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-129",
+    "clauseId": "tg26-b3-04",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-130",
+    "clauseId": "tg26-b3-07",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-131",
+    "clauseId": "tg26-b3-07",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  },
+  {
+    "questionId": "tg-bot-132",
+    "clauseId": "tg26-b3-07",
+    "scope": "partial-topic-evidence",
+    "review": "pending"
+  }
+]
